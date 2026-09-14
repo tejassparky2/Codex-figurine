@@ -326,6 +326,19 @@ def main(argv=None):
         if n_fill:
             print(f"  closed  : {n_loops} boundary loop(s) with {n_fill} new "
                   f"face(s), inheriting the neighbouring colour")
+            # The patch faces were created after the winding pass, so they have
+            # never been oriented against their neighbours. Re-run it, or the
+            # slicer reports "reversed faces detected" on the new triangles --
+            # trading the open-edge Info for an ERROR.
+            f, n_flip2, _, _, comp, ncomp = orient(v, f)
+            print(f"  winding: re-checked after filling, flipped "
+                  f"{n_flip2:,} of the new face(s)")
+            if not a.keep_inward:
+                for c in range(ncomp):
+                    sel = comp == c
+                    if signed_volume(v, f[sel]) < 0:
+                        idx = np.nonzero(sel)[0]
+                        f[idx] = f[idx][:, [0, 2, 1]]
 
     nb, nnm = boundary_edges(f)
     print(f"  out: {len(v):,} vertices, {len(f):,} faces")

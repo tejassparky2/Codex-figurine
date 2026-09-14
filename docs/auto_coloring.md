@@ -704,3 +704,45 @@ from the face that owned each boundary edge so patches are never a different
 colour. The array-size trap: the per-shell component labelling is computed
 during the winding pass, so the inside-out volume check must run BEFORE the
 fill adds faces, or the boolean mask no longer matches.
+
+### EXP-032c -- filling holes creates reversed faces; re-orient AFTER the fill
+
+Shipped the hole-filling of EXP-032b and the client came back with
+**"Error: reversed faces detected"** -- an error the file did not have before.
+
+**Measured:** of the 6 patch faces, **4 were wound backwards**. Independent
+check (count edges whose two faces traverse them in the same direction):
+shipped file **4**, fixed file **0**.
+
+**Cause:** the fill ran after the winding pass, so the patch triangles were the
+only faces in the mesh that had never been oriented against their neighbours.
+A fan's winding follows the boundary loop's direction, which is not necessarily
+consistent with the surface it is closing.
+
+**Fix:** re-run `orient()` after `close_holes()`, then redo the inside-out
+volume check. Costs one extra pass and flips exactly the new faces.
+
+**The general lesson, and it is the second time this exact shape of bug has
+appeared in this file:** any repair that ADDS geometry must re-run every check
+that ran before it. EXP-032b hit it with the non-manifold guard; this is the
+same mistake one step later. A repair pipeline is not a list of independent
+fixes -- each step invalidates the ones before it.
+
+**Trading an INFO for an ERROR is always a regression**, even when the INFO was
+the thing the client complained about. Verify the class of problem you removed
+is not smaller than the class you introduced.
+
+### Colour leaks in the beard -- `--open` on both competing slots
+
+Client reported dark flecks through a white beard and patches around the eyes.
+These are speckle, not a palette fault: single faces of the dark slot sitting
+inside the light region and vice versa.
+
+    --open "#DEAB8D=4"   components 48 -> 6,   tiny(<20 faces) 41 -> 0
+    --open "#2D1106=3"   components 126 -> 24, tiny(<20 faces) 103 -> 0
+
+**Open BOTH sides of the boundary.** Opening only the light slot removes light
+slivers in dark regions but leaves the dark flecks inside the beard, which is
+what the client actually sees. Radius on the dark slot must stay small (3 here):
+eyebrows and eyelashes are genuinely thin, and radius 6 erodes them -- the same
+limit EXP-023 documents from the other direction.
