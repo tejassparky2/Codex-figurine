@@ -1076,3 +1076,93 @@ regions -- not the art's clean colours. Copying it ships the wrong colours in
 the one file that exists to be a fallback. It is rewritten from the FINAL
 relabelled mesh instead; verified by reading the .mtl back (`Kd 0.176471
 0.054902 0.007843` = `#2D0E02`, the art colour).
+
+---
+
+## EXP-037 -- Bambu DISCARDS a foreign project's palette; ship the standard 3MF
+
+Shipped a `paint_color` Bambu project as the "Bambu" deliverable. The client
+opened it and the figure was in completely wrong colours, with **no filament
+picker**.
+
+**Cause, and it is stated plainly by the slicer itself:**
+
+    "The 3mf is not from Bambu Lab, load geometry data and color data only."
+
+Bambu Studio refuses project settings from a file it did not author. The
+`filament_colour` we write into `Metadata/project_settings.config` is
+**discarded**, so the `paint_color` codes -- which are slot INDICES, not
+colours (EXP-032) -- index whatever spools happen to be loaded. And because it
+loads as a project, the **"Standard 3mf Import color" dialog never appears**,
+so there is no chance to map them.
+
+**The standard `<m:colorgroup>` 3MF is the right file for Bambu too.** It is
+not recognised as a project, so Bambu shows the import dialog, asks for the
+number of colours, and lets the client map each to a filament. That dialog is
+the feature, not an inconvenience.
+
+`paint_color` is only useful when the palette is ALREADY loaded in the right
+slot order -- so it moved to `bambu/paint_color_advanced/` with that written on
+it. Both folders now hold the standard 3MF.
+
+**Lesson:** a vendor-native format is not automatically the better one for that
+vendor. What matters is which path preserves the client's ability to map
+colours; here the generic format does and the native one does not.
+
+## EXP-038 -- ICM smoothing removes leaks WITHOUT eroding features
+
+EXP-023 measured a majority filter as strictly worse for fringe. That result
+stands, and the reason is now clear enough to fix: a majority filter **discards
+the face's own evidence** and votes purely on neighbours, so anything narrower
+than its window erodes.
+
+`paint_exact.py --smooth LAMBDA` keeps the evidence. Each face has its K
+texture samples' votes per palette entry; iterated conditional modes then
+minimises
+
+    (samples against a label) + lambda * (neighbours against that label)
+
+A face with strong evidence outvotes its neighbours and survives; a lone speck
+-- weak evidence, every neighbour disagreeing -- flips. Measured on the saffron
+figure, 768,408 faces:
+
+| lambda | components | tiny (<10 faces) | toolchanges |
+|---|---|---|---|
+| 0 | 7,382 | 6,605 | 3,380 |
+| 4 | 3,801 | 3,092 | 3,229 |
+| 8 | **3,149** | **2,493** | 3,147 |
+
+Chained with `optimize_toolchanges.py`: **components 2,483, tiny 1,895,
+toolchanges 2,521** -- 66% fewer components and 25% fewer toolchanges than raw
+per-face painting, with the tilak, the eyes and the brows all intact (checked
+by rendering, not by the numbers).
+
+**The two tools fix different things and both are needed.** Smoothing removes
+scattered specks and ragged boundaries but barely touches toolchanges (3,380 ->
+3,147), because a smoothed speck is still a speck in that layer. The toolchange
+optimizer removes colour that costs a tool swap but contributes nothing, and
+does not tidy boundaries. Run smoothing first, then the optimizer.
+
+## EXP-039 -- three looks, and why the eye rule must be per-style
+
+Clients want different looks, and the difference is not cosmetic once it
+reaches the printer:
+
+| style | base | proportion pass | eyes |
+|---|---|---|---|
+| Pixar | `pixar` | `proportion_fix` (head ~40%) | oversized, big white sclera |
+| Realistic | `pixar` | **none** | **natural size, true to the photo** |
+| Funky | `funko` | `proportion_fix` | oversized, flat graphic blocks |
+
+Two things this got right that are easy to get wrong:
+
+1. **Realistic must FORBID big eyes, not merely omit the instruction.** The
+   base pixar prompt drifts toward large eyes on its own; silence is not a
+   constraint. `styles.py` states the natural-size rule explicitly.
+2. **Realistic must skip the proportion pass entirely.** That pass exists to
+   enlarge the head to ~40% of frame, which is precisely what a realistic
+   figurine must not do.
+
+The eye rule is also restated in the SECOND pass (`keep_prompt`), because a
+proportion pass that is only told "keep the face" will quietly re-stylise the
+eyes it was not told to protect.

@@ -35,6 +35,9 @@ S = Path(__file__).resolve().parent
 PROJECTS = ROOT / "projects"
 DEFAULT_HEIGHT = 120.0
 DEFAULT_K = 24
+# Boundary smoothing. Measured: components 7,382 -> 3,149 and tiny specks
+# 6,605 -> 2,493 at lambda 8, without eroding the tilak or the eyes.
+SMOOTH = 8
 
 
 # ---------------------------------------------------------------- console
@@ -210,9 +213,24 @@ FORMAT_NOTES = {
         "wrong colour.",
     ],
     "bambu": [
-        "Bambu Studio.",
+        "Bambu Studio -- USE THE STANDARD 3MF HERE TOO.",
         "",
-        "These are Bambu PROJECT files: the mesh lives in",
+        "Bambu Studio refuses project settings from a file it did not author:",
+        "it says 'The 3mf is not from Bambu Lab, load geometry data and color",
+        "data only', DISCARDS the filament palette written into the project,",
+        "and skips the colour-mapping dialog. paint_color codes then index",
+        "whatever spools happen to be loaded, so the model appears in the",
+        "wrong colours entirely.",
+        "",
+        "The standard 3MF in this folder is the one to open: it triggers the",
+        "'Standard 3mf Import color' dialog, where you pick the number of",
+        "colours and map each to a filament. That dialog is what you want.",
+        "",
+        "paint_color_advanced/ holds the Bambu project encoding for",
+        "completeness. It is only useful if the palette is already loaded in",
+        "the right slot order.",
+        "",
+        "For reference, the project encoding is: the mesh lives in",
         "3D/Objects/object_1.model, the build items in 3D/3dmodel.model, and the",
         "colour is a per-triangle paint_color attribute with the filament",
         "palette in Metadata/project_settings.config.",
@@ -245,7 +263,8 @@ def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
     ensure_dir(d["work"])
     out = d["work"] / f"{stem}_p2_{tag}{n}.3mf"
     args = [PY, S / "paint_exact.py", glb, "--geometry", geo, "-o", out,
-            "--palette", assign, "--height", height, "-k", K, "--obj"]
+            "--palette", assign, "--height", height, "-k", K, "--obj",
+            "--smooth", SMOOTH]
     for o in opens:
         args += ["--open", o]
     if not run(args, f"{n}-slot copy, {K} texture samples per face"):
@@ -288,10 +307,20 @@ def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
         "MANDATORY. This is what the slicer shows. Never --preview.")
     run([PY, S / "verify_3mf.py", snap], "MANDATORY structural check")
 
+    # Bambu discards a foreign project's palette and skips the mapping
+    # dialog, so the STANDARD 3MF is the right file for Bambu as well. Ship it
+    # there too, and keep paint_color beside it as the advanced option.
     ensure_dir(d["bambu"])
-    bam = d["bambu"] / f"{stem}_{tag}{n}_painted.3mf"
+    (d["bambu"] / snap.name).write_bytes(snap.read_bytes())
+    for ext in (".obj", ".mtl"):
+        if snap.with_suffix(ext).exists():
+            (d["bambu"] / snap.with_suffix(ext).name).write_bytes(
+                snap.with_suffix(ext).read_bytes())
+    adv = d["bambu"] / "paint_color_advanced"
+    ensure_dir(adv)
+    bam = adv / f"{stem}_{tag}{n}_painted.3mf"
     if run([PY, S / "colorgroup_to_painted.py", snap, "-o", bam],
-           "same mesh, Bambu paint_color encoding"):
+           "same mesh, Bambu paint_color encoding (advanced)"):
         run([PY, S / "verify_3mf.py", bam])
     return snap, views
 
@@ -441,6 +470,124 @@ def step_bambu(job):
         say("  region shows the wrong colour.")
 
 
+# ---------------------------------------------------------------- style
+import os as _os
+
+_ANSI = _os.environ.get("NO_COLOR") is None
+def _c(code, t):
+    return f"[{code}m{t}[0m" if _ANSI else t
+
+
+def bold(t):
+    return _c("1", t)
+
+
+def dim(t):
+    return _c("2", t)
+
+
+def cyan(t):
+    return _c("36", t)
+
+
+def yellow(t):
+    return _c("33", t)
+
+
+def green(t):
+    return _c("32", t)
+
+
+def banner(title, sub=""):
+    w = 72
+    say("")
+    say(cyan("+" + "-" * (w - 2) + "+"))
+    say(cyan("|") + bold(title.center(w - 2)) + cyan("|"))
+    if sub:
+        say(cyan("|") + dim(sub.center(w - 2)) + cyan("|"))
+    say(cyan("+" + "-" * (w - 2) + "+"))
+
+
+def style_cards():
+    """Show the three looks as cards the client can be walked through."""
+    import styles as _st
+    keys = list(_st.STYLES)
+    banner("CHOOSE A LOOK", "the client picks; each is a different render, not a filter")
+    for i, k in enumerate(keys, 1):
+        v = _st.STYLES[k]
+        prop = v["proportion"] or "true proportions, head NOT enlarged"
+        say("")
+        say(f"  {yellow(str(i) + ')')} {bold(v['label'])}")
+        say(f"      {v['blurb']}")
+        say(dim(f"      eyes: {'oversized, big white sclera' if k != 'realistic' else 'NATURAL SIZE, true to the photo'}"))
+        say(dim(f"      pass: {prop}"))
+    say("")
+    g = ask("  which look", "1")
+    if g.isdigit() and 1 <= int(g) <= len(keys):
+        return keys[int(g) - 1]
+    return g.strip().lower() if g.strip().lower() in _st.STYLES else keys[0]
+
+
+def step_render(job):
+    """Stage 1-2 with a chosen look. Stops at the approval gate."""
+    import styles as _st
+    d = dirs(job)
+    ensure_dir(d["input"])
+    photos = images_in(d["input"])
+    if not photos:
+        say("")
+        say(f"  !! no photo in {d['input']}")
+        say("     Put one photo per person there and run this again.")
+        return
+    say("")
+    say(f"  {len(photos)} photo(s): " + ", ".join(p.name for p in photos))
+    key = style_cards()
+    st = _st.get(key)
+    say("")
+    say(green(f"  -> {st['label']}: {st['blurb']}"))
+
+    nobg = d["base"] / "nobg"
+    if not run([PY, S / "remove_bg.py", d["input"], "-o", nobg],
+               "background -> white, cropped, padded square"):
+        return
+    q = ask("  quality low/medium/high", "medium")
+    v = ask("  options per person", "2")
+    extra = ask("  anything about the clothing or jewellery?", "")
+    prompt = st["extra"] + ((" " + extra) if extra else "")
+
+    renders = d["base"] / f"renders_{key}"
+    if not run([PY, S / "generate_render.py", nobg, "-o", renders,
+                "-s", st["base"], "-q", q, "-v", v, "-e", prompt],
+               f"pass 1 -- {st['label']} style render"):
+        return
+
+    final = renders
+    if st["proportion"]:
+        fixed = d["base"] / f"renders_{key}_fixed"
+        if not run([PY, S / "generate_render.py", renders, "-o", fixed,
+                    "-s", st["proportion"], "-q", q,
+                    "-e", _st.keep_prompt(key)],
+                   "pass 2 -- proportion, restating the eye rule so it "
+                   "cannot be undone"):
+            return
+        final = fixed
+    else:
+        say("")
+        say("  no proportion pass: Realistic keeps the true head size, which")
+        say("  is the whole point of the look.")
+
+    run([PY, S / "make_review_pdf.py", nobg, final,
+         "-o", d["base"] / f"review_{key}.pdf", "--source-dir", d["input"],
+         "--title", f"Figurine Review - {st['label']} - {job}"])
+    banner("APPROVAL GATE", "nothing below this spends 3D credits")
+    say(f"  review PDF : review_{key}.pdf")
+    say(f"  renders    : {final}")
+    say("")
+    say("  Send the PDF. When the client picks one, copy that PNG into")
+    say(f"     {d['approved']}")
+    say("  then build the model and come back to step 1.")
+
+
 def step_optimize(job):
     """Cut filament changes, which cost print time and cause purge bleed."""
     d = dirs(job)
@@ -489,13 +636,15 @@ MENU = [
     ("6", "Convert for the slicer  -> Bambu project", step_bambu),
     ("7", "Cut filament changes    -> fewer toolchanges, less purge bleed",
      step_optimize),
+    ("8", "Render from a PHOTO     -> Pixar / Realistic / Funky, then the gate",
+     step_render),
 ]
 
 
 def menu(job):
     while True:
         d = dirs(job)
-        rule(f"P2  job: {job}")
+        banner(f"P2   job: {job}", "art-driven, per-face exact painting")
         say(f"  art     : {len(images_in(d['input']) + images_in(d['approved']))}")
         say(f"  models  : {len(list(d['models'].glob('*_textured.glb')))} GLB, "
             f"{len(list(d['models'].glob('*_geometry.3mf')))} geometry")

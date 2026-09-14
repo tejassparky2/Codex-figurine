@@ -148,6 +148,10 @@ def main(argv=None):
                     help="texture samples per face (default 16)")
     ap.add_argument("--open", action="append", default=[], metavar="#HEX=N",
                     help="morphological open on a slot, repeatable")
+    ap.add_argument("--smooth", type=float, default=0.0, metavar="LAMBDA",
+                    help="boundary smoothing strength; 4-8 removes leaks "
+                         "without eroding features (0 = off)")
+    ap.add_argument("--smooth-iters", type=int, default=6)
     ap.add_argument("--obj", action="store_true")
     ap.add_argument("--up-axis", default="auto")
     ap.add_argument("--geometry-up-axis", default="auto")
@@ -187,6 +191,7 @@ def main(argv=None):
     K = max(1, a.supersample)
     rng = np.random.default_rng(0)
     labels = np.empty(len(mf), np.int32)
+    votes = np.zeros((len(mf), len(pal)), np.int32)
     CH = 40000
     for s in range(0, len(mf), CH):
         e = min(s + CH, len(mf))
@@ -208,10 +213,39 @@ def main(argv=None):
         for p in range(len(pal)):
             cnt[p] = (lab_idx == p).sum(0)
         labels[s:e] = cnt.argmax(0)
+        votes[s:e] = cnt.T
         if s == 0:
             mixed = (lab_idx != lab_idx[0]).any(0).mean()
             print(f"  faces whose {K} samples disagree (a boundary runs "
                   f"through them): {100*mixed:.1f}%")
+
+    if a.smooth > 0:
+        # Iterated conditional modes. Each face keeps its own evidence (how
+        # many of its K texture samples voted for each palette entry) but pays
+        # a penalty for disagreeing with its neighbours. Minimising
+        #     (samples against a label) + lambda * (neighbours against it)
+        # is the standard energy for label smoothing on a mesh.
+        #
+        # This is NOT a majority filter, which EXP-023 measured as worse: a
+        # majority filter DISCARDS the face's own evidence and votes purely on
+        # neighbours, so it erodes any feature narrower than its window. Here
+        # a face with strong evidence outvotes its neighbours and survives,
+        # while a lone speck -- weak evidence, every neighbour disagreeing --
+        # flips. That is exactly the difference between removing a leak and
+        # removing a feature.
+        adj_s = meshutil.face_adjacency(mf)
+        before_lab = labels.copy()
+        for it in range(a.smooth_iters):
+            nb = np.zeros((len(mf), len(pal)), np.int32)
+            np.add.at(nb, (adj_s[:, 0], labels[adj_s[:, 1]]), 1)
+            np.add.at(nb, (adj_s[:, 1], labels[adj_s[:, 0]]), 1)
+            new_lab = (votes + a.smooth * nb).argmax(1).astype(np.int32)
+            moved = int((new_lab != labels).sum())
+            labels = new_lab
+            if moved == 0:
+                break
+        print(f"  --smooth {a.smooth}: {int((labels != before_lab).sum()):,} "
+              f"face(s) changed over {it + 1} pass(es)")
 
     if a.open:
         adj = meshutil.face_adjacency(mf)
