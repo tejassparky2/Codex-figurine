@@ -363,10 +363,25 @@ def palette_from_model(glb: Path, n: int = 5):
     # a real region -- measured on a saffron-robed figure, pure white took 0.05%
     # of surface while skin got pushed into the gold slot. So take the ends from
     # the model's OWN darkest and lightest populations, not from constants.
-    o_l = np.argsort(L)
-    cw = np.cumsum(w[o_l]) / w.sum()
-    dark_sel = o_l[cw <= 0.03]
-    light_sel = o_l[cw >= 0.97]
+    # Prefer LOW-CHROMA extremes. The lightest surface by L alone is usually
+    # light *skin*, which covers far more area than the thing you actually want
+    # the slot for -- a white beard, a forehead mark, the sclera. Restricting to
+    # low chroma finds the near-neutral end instead of the brightest warm tone.
+    # Measured on a saffron figure: by-L alone gave #E4A675 (skin); low-chroma
+    # gave the beard's real cream.
+    Cv = np.hypot(A, B)
+    def ends(mask):
+        oo = np.argsort(L[mask])
+        ww = w[mask][oo]
+        cc = np.cumsum(ww) / max(ww.sum(), 1e-9)
+        ids = np.nonzero(mask)[0][oo]
+        return ids[cc <= 0.10], ids[cc >= 0.90]
+
+    neutral = Cv < 25
+    if w[neutral].sum() / w.sum() > 0.005:
+        dark_sel, light_sel = ends(neutral)
+    else:
+        dark_sel, light_sel = ends(np.ones(len(L), bool))
     light_frac = float(w[(L >= 85) & (A ** 2 + B ** 2 < 144)].sum() / w.sum())
 
     def wmean_hex(sel):
