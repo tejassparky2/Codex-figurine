@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Paint each face from the TEXTURE ITSELF, supersampled -- not from 3 corners.
+
+    python scripts/paint_exact.py <n>_textured.glb --geometry <n>_geometry.3mf \
+        -o <n>_exact.3mf --palette "#...,#..." --height 120 --obj
+
+What this does differently
+--------------------------
+`colorize_3mf.py` samples the texture at each VERTEX, quantises the vertex, and
+gives every face the majority of its three vertices. Measured on a 768,408-face
+model with a 4096x4096 texture:
+
+    texels per face .............. 21.8
+    samples actually used ........  3   (the corners)
+    faces where the 3-corner majority differs
+      from a 24-sample area mode .. 2.43%
+    faces straddling a colour boundary . 12.25%
+
+So ~22 texels of evidence per face are reduced to 3 corner samples and a vote.
+The faces that change are exactly the ones carrying boundaries and small
+features -- eyes, a tilak line, the edge of a beard. That is where the eye
+looks.
+
+This tool instead, for every face of the WATERTIGHT mesh:
+
+  1. scatters K sample points uniformly over the triangle (area-uniform
+     barycentric sampling, so the mode is an area majority, not a corner vote),
+  2. finds the nearest triangle of the textured GLB for each sample,
+  3. projects the sample into that triangle's barycentric coordinates and
+     interpolates its UV -- so the texture is read AT THE SAMPLE'S OWN POSITION,
+     not at a neighbouring vertex,
+  4. reads the texel, converts to Lab, snaps to the palette,
+  5. gives the face the most common palette entry among its K samples.
+
+Why K samples and not more
+--------------------------
+The physical limit is the nozzle, not the texture. Measured on the same model:
+median face edge 0.288 mm against a 0.2 mm nozzle -- faces are already 1.44x the
+finest bead the printer can lay down. Sampling more texels per face recovers
+real detail; SUBDIVIDING past ~2x cannot, because the printer cannot place a
+colour boundary finer than its own bead. K=12..24 is the useful range.
+
+This is per-face exact assignment. It is not dithering: adjacent faces are not
+deliberately alternated to fake intermediate colours. Dithering raises the
+apparent colour count but puts visible grain on a face, and on a figurine that
+reads as the speckle this pipeline spent EXP-023 and EXP-032c removing.
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import glbread            # noqa: E402
+import meshutil           # noqa: E402
+from mesh3mf import read_3mf, write_colorgroup_3mf, write_obj_mtl  # noqa: E402
+from _common import parse_palette, hex_of  # noqa: E402
+
+
+def srgb_to_lab(rgb):
+    a = np.asarray(rgb, float) / 255.0
+    a = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    M = np.array([[0.4124, 0.3576, 0.1805],
+                  [0.2126, 0.7152, 0.0722],
+                  [0.0193, 0.1192, 0.9505]])
+    x = a @ M.T / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(x > 0.008856, np.cbrt(x), 7.787 * x + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16,
+                     500 * (f[..., 0] - f[..., 1]),
+                     200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def glb_uv_texture(path):
+    """Positions, faces, UVs and the base-colour image of the first textured
+    primitive. Colour lives on the texture, so a GLB without UVs is useless
+    here and says so rather than silently painting flat."""
+    g = glbread.GLB(path)
+    for mesh_idx, world, _ in g._walk():
+        for prim in g.gltf["meshes"][mesh_idx].get("primitives", []):
+            attrs = prim.get("attributes", {})
+            if prim.get("mode", 4) != 4 or "TEXCOORD_0" not in attrs:
+                continue
+            tex, factor = g._material_color(prim.get("material"))
+            if tex is None:
+                continue
+            pos = np.atleast_2d(np.asarray(g.accessor(attrs["POSITION"]), float))
+            uv = np.atleast_2d(np.asarray(g.accessor(attrs["TEXCOORD_0"]), float))
+            idx = (np.asarray(g.accessor(prim["indices"])).astype(np.int64).ravel()
+                   if "indices" in prim else np.arange(len(pos), dtype=np.int64))
+            faces = idx[: (len(idx) // 3) * 3].reshape(-1, 3)
+            hom = np.hstack([pos, np.ones((len(pos), 1))])
+            return (hom @ world.T)[:, :3], faces, uv, np.asarray(tex), factor
+    raise SystemExit(
+        f"{path}: no triangle primitive with TEXCOORD_0 and a base-colour "
+        f"texture. This tool reads colour from the texture image; a GLB "
+        f"without UVs cannot be painted this way.")
+
+
+def sample_texture(tex, uv):
+    """Nearest-texel read, via the pipeline's own sampler.
+
+    Deliberately NOT bilinear: bilinear averages across a boundary and invents
+    colours that are in neither region, which is what puts a light rim on every
+    hairline (EXP-023). We are choosing among palette entries, so the honest
+    read is the texel actually under the sample.
+
+    Use glbread._sample rather than a private copy. glTF's UV origin is
+    TOP-LEFT, so v maps straight to the row with NO flip -- a hand-written
+    sampler that flips v reads a different chart of the atlas and produces a
+    chaotic patchwork that looks like a quantisation bug but is not.
+    """
+    return glbread._sample(tex, uv, "nearest")[:, :3]
+
+
+def bary_uv(P, A, B, C, uvA, uvB, uvC):
+    """UV of P, from its barycentric coordinates in triangle ABC."""
+    v0, v1, v2 = B - A, C - A, P - A
+    d00 = np.einsum("ij,ij->i", v0, v0)
+    d01 = np.einsum("ij,ij->i", v0, v1)
+    d11 = np.einsum("ij,ij->i", v1, v1)
+    d20 = np.einsum("ij,ij->i", v2, v0)
+    d21 = np.einsum("ij,ij->i", v2, v1)
+    den = d00 * d11 - d01 * d01
+    den = np.where(np.abs(den) < 1e-20, 1e-20, den)
+    b = (d11 * d20 - d01 * d21) / den
+    c = (d00 * d21 - d01 * d20) / den
+    a = 1.0 - b - c
+    # clamp into the triangle: a sample can sit a hair outside because the two
+    # meshes are not the same surface, only nearly so
+    bc = np.clip(np.stack([a, b, c], 1), 0.0, 1.0)
+    bc /= np.maximum(bc.sum(1, keepdims=True), 1e-20)
+    return (bc[:, :1] * uvA + bc[:, 1:2] * uvB + bc[:, 2:3] * uvC)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("glb")
+    ap.add_argument("--geometry", required=True)
+    ap.add_argument("-o", "--out", required=True)
+    ap.add_argument("--palette", required=True)
+    ap.add_argument("--height", type=float, default=120.0)
+    ap.add_argument("-k", "--supersample", type=int, default=16,
+                    help="texture samples per face (default 16)")
+    ap.add_argument("--open", action="append", default=[], metavar="#HEX=N",
+                    help="morphological open on a slot, repeatable")
+    ap.add_argument("--obj", action="store_true")
+    ap.add_argument("--up-axis", default="auto")
+    ap.add_argument("--geometry-up-axis", default="auto")
+    a = ap.parse_args(argv)
+
+    from scipy.spatial import cKDTree
+
+    pal = np.asarray(parse_palette(a.palette), float)
+    plab = srgb_to_lab(pal)
+    pal_hex = [hex_of(c) for c in pal]
+
+    gv, gf, guv, tex, factor = glb_uv_texture(a.glb)
+    if tex.ndim == 3 and tex.shape[2] > 3:
+        tex = tex[:, :, :3]
+    gv = meshutil.normalize(gv, a.height, meshutil.resolve_up(gv, a.up_axis))
+
+    tm = read_3mf(a.geometry)
+    m = tm.mesh
+    mv = np.asarray(m.vertices, float)
+    mf = np.asarray(m.triangles, np.int64)
+    mv = meshutil.normalize(mv, a.height,
+                            meshutil.resolve_up(mv, a.geometry_up_axis))
+
+    print(f"paint_exact: {Path(a.glb).name} + {Path(a.geometry).name}")
+    print(f"  texture {tex.shape[1]}x{tex.shape[0]} = "
+          f"{tex.shape[0]*tex.shape[1]/1e6:.1f}M texels")
+    print(f"  colour source {len(gv):,} verts / {len(gf):,} faces")
+    print(f"  geometry      {len(mv):,} verts / {len(mf):,} faces")
+    print(f"  texels per geometry face: "
+          f"{tex.shape[0]*tex.shape[1]/max(len(mf),1):.1f}   "
+          f"sampling {a.supersample} of them")
+
+    A, B, C = gv[gf[:, 0]], gv[gf[:, 1]], gv[gf[:, 2]]
+    uvA, uvB, uvC = guv[gf[:, 0]], guv[gf[:, 1]], guv[gf[:, 2]]
+    tree = cKDTree(gv[gf].mean(1))
+
+    K = max(1, a.supersample)
+    rng = np.random.default_rng(0)
+    labels = np.empty(len(mf), np.int32)
+    CH = 40000
+    for s in range(0, len(mf), CH):
+        e = min(s + CH, len(mf))
+        fa, fb, fc = mv[mf[s:e, 0]], mv[mf[s:e, 1]], mv[mf[s:e, 2]]
+        n = e - s
+        # area-uniform barycentric samples -> the mode is an AREA majority
+        r1 = np.sqrt(rng.random((K, n)))[:, :, None]
+        r2 = rng.random((K, n))[:, :, None]
+        P = ((1 - r1) * fa + r1 * (1 - r2) * fb + r1 * r2 * fc).reshape(-1, 3)
+
+        _, near = tree.query(P, k=1, workers=-1)
+        uv = bary_uv(P, A[near], B[near], C[near],
+                     uvA[near], uvB[near], uvC[near])
+        rgb = sample_texture(tex, uv) * (np.asarray(factor)[:3] / 255.0)
+        d = np.linalg.norm(srgb_to_lab(rgb)[:, None, :] - plab[None], axis=2)
+        lab_idx = d.argmin(1).reshape(K, n)
+
+        cnt = np.zeros((len(pal), n), np.int32)
+        for p in range(len(pal)):
+            cnt[p] = (lab_idx == p).sum(0)
+        labels[s:e] = cnt.argmax(0)
+        if s == 0:
+            mixed = (lab_idx != lab_idx[0]).any(0).mean()
+            print(f"  faces whose {K} samples disagree (a boundary runs "
+                  f"through them): {100*mixed:.1f}%")
+
+    if a.open:
+        adj = meshutil.face_adjacency(mf)
+        for spec in a.open:
+            hx, _, rad = spec.partition("=")
+            hx = "#" + hx.strip().lstrip("#").upper()
+            if hx not in pal_hex:
+                print(f"  !! --open {hx}: not in the palette, ignored")
+                continue
+            t = pal_hex.index(hx)
+            before = meshutil.label_components(labels, t, adj, len(mf))
+            labels = meshutil.morphological_open(labels, t, int(rad), adj, len(mf))
+            after = meshutil.label_components(labels, t, adj, len(mf))
+            print(f"  --open {hx}={rad}: components "
+                  f"{len(before)} -> {len(after)}")
+
+    print("\n  face distribution (by face count / by area):")
+    areas = meshutil.face_areas(mv, mf)
+    for i, h in enumerate(pal_hex):
+        sel = labels == i
+        print(f"    {h}   {100*sel.mean():6.2f}%  /  "
+              f"{100*areas[sel].sum()/areas.sum():6.2f}%")
+
+    out = Path(a.out)
+    write_colorgroup_3mf(out, mv, mf, labels, pal_hex)
+    print(f"\n  -> {out}")
+    if a.obj:
+        write_obj_mtl(out.with_suffix(".obj"), mv, mf, labels, pal_hex)
+        print(f"  -> {out.with_suffix('.obj')}")
+    print("\nnext (mandatory):")
+    print(f"  python3 scripts/repair_3mf.py {out} -o {out.stem}_repaired.3mf")
+    print(f"  python3 scripts/render_3mf.py ... ; python3 scripts/verify_3mf.py ...")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

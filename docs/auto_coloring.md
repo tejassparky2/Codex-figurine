@@ -863,3 +863,71 @@ folder, but its source image is still in `input/`. When art is found it runs
 to the PRINT palette, and prints the coverage check. Measured on the saffron
 figure: every art colour represented, robe 41% / skin 22% / cushion 22% /
 dark 11% / cream 3.4%, and the skin prints as skin rather than orange.
+
+---
+
+## EXP-034 -- paint per FACE from the texture, not per vertex from 3 corners
+
+`colorize_3mf.py` samples the texture at each VERTEX, quantises the vertex, and
+gives a face the majority of its three vertices. Measured on a 768,408-face
+model with a 4096x4096 texture:
+
+    texels per face .............................. 21.8
+    samples actually used ........................  3  (the corners)
+    faces where the 3-corner majority differs from
+      a 24-sample area mode ......................  2.43%
+    faces with a colour boundary running through them . 12.25%
+
+**~22 texels of evidence per face are reduced to 3 corner samples and a vote.**
+The faces that change are exactly the ones carrying boundaries and fine
+features -- eyes, a tilak line, the gold trim on a robe. That is where a viewer
+looks.
+
+`paint_exact.py` instead scatters K area-uniform barycentric samples over each
+face of the WATERTIGHT mesh, finds the nearest triangle of the textured GLB for
+each sample, projects it into that triangle's barycentric coordinates to get its
+own UV, reads the texel, snaps to the palette, and takes the mode. The mode of
+area-uniform samples is an AREA majority, not a corner vote.
+
+Measured on the same model, per-vertex vs paint_exact: the robe's scattered dark
+streaks disappear, the gold trim resolves as a continuous line instead of a
+broken dashed one, and the tilak becomes a clean shape. Runtime 20 s.
+
+### Where the useful detail stops -- it is the nozzle, not the texture
+
+    median face edge .... 0.288 mm
+    nozzle .............. 0.200 mm
+    -> faces are 1.44x the finest bead the printer can lay
+
+So **sampling more texels per face recovers real detail, but SUBDIVIDING past
+about 2x cannot** -- the printer cannot place a colour boundary finer than its
+own bead. K = 12..24 is the useful range. This is why the answer to "paint it
+pixel by pixel" is more samples per face, not more faces.
+
+### The cost of exactness, and the cleanup
+
+Resolving honestly also resolves detail that is *printable but ugly*:
+
+| | colour components | under 10 faces |
+|---|---|---|
+| per-vertex | 517 | 309 |
+| paint_exact | **7,382** | **6,605** (1.74% of the model) |
+
+A 10-face patch here is ~0.9 mm across, which a 0.2 mm nozzle CAN print -- so
+these are genuine fabric grain, not noise. Whether you want them is aesthetic,
+and on a devotional figurine rendered in 5 filaments the grain reads as the
+speckle EXP-023 and EXP-032c spent effort removing. `--open` on the affected
+slots takes it back out (1457 -> 198, 1539 -> 12, 611 -> 77), which is the
+version to ship.
+
+### Two bugs worth keeping
+
+1. **glTF's UV origin is TOP-LEFT -- there is no V flip.** A hand-written
+   sampler that flips V reads a different chart of the atlas and produces a
+   chaotic patchwork that looks like a quantisation failure but is not. Use
+   `glbread._sample`, do not write a second sampler.
+2. **Nearest-FACE matching is not nearest-VERTEX matching.** The per-vertex path
+   works because the two meshes share vertices to 0.0000 mm. Face centroids do
+   not correspond: same face COUNT, different ORDER (measured mean centroid
+   delta 0.427 on a unit-normalised model). The projection into barycentric
+   coordinates is what makes face matching safe.
