@@ -624,3 +624,54 @@ texture that merged two regions.
 root cause, at its source) and at 4K, then re-download the GLB and re-run the
 colour step. Colour tuning can only redistribute colour that is already present
 -- the same conclusion as EXP-029, arriving from the other direction.
+
+---
+
+## EXP-032 -- separate the slot that GATHERS from the colour that PRINTS
+
+A palette hex does two jobs at once and they pull in opposite directions:
+
+1. it decides **which vertices group together** (nearest-colour assignment), and
+2. it decides **what colour prints**.
+
+For job 1 the hex must sit near the model's ACTUAL baked tone or the region does
+not gather cleanly. For job 2 you want the clean colour from the client's source
+art. On a saffron figure the beard is baked `#E4BBA4` cream; a pure white
+`#F5F1E8` in the palette does not gather it, because skin at `#DCA789` is nearer.
+
+**`recolor_slots.py` splits the two.** Cluster with tones measured off the
+model, then relabel the slots to the colours you want to print. Faces never move
+between slots -- only the `<m:colorgroup>` entries change -- so relabelling
+cannot introduce speckle or leaks. Measured: assignment on `#2D1106`/`#DEAB8D`,
+printed as `#1A1A1A`/`#F5F1E8`.
+
+### Two defects this session, both mine, both instructive
+
+**A. Never give one region two slots.** The beard printed as a mottled
+cream-and-white mix because the palette held BOTH `#EBB98F` and `#E8C4AB` in the
+beard's tone range, so its vertices split between them at random. One region,
+one slot. The mottling looks like a quantisation bug and is not -- it is two
+slots competing over a single population.
+
+**B. A brown iris and a wooden base are the same colour.** The client asked why
+the eyes stayed brown. Measured in the head region: the iris sits at L 15-35,
+chroma 33-62. The wooden base sits at median L 20.2, chroma 32.8. **They are the
+same tone.** Any mid-brown slot kept for the base also collects the iris, and
+no amount of palette tuning separates them, because the difference is spatial,
+not chromatic.
+
+**Fix: use a spatial rule for the spatial region.** Drop the mid-brown from the
+assignment palette entirely, force the base with
+`--floor-color "#55220A" --floor-frac 0.13`, and add `--dark-below 36` so the
+remaining darks snap to the darkest slot. The iris goes black and the base stays
+brown.
+
+**Choosing the `--dark-below` threshold is not free:** the red robe sits at
+L 40-45, so 36 is safe and anything above ~40 turns the robe black. Always
+histogram the Lab L of the large regions before picking it -- the same warning
+as EXP-024, from the other direction.
+
+**Concluded:** when two regions share a tone, stop looking for a colour that
+separates them. Ask whether one of them has a *spatial* definition -- a floor, a
+height band, a part -- and use that instead. `--floor-color`, `--dark-below` and
+`--open` are the spatial tools; the palette is not one.
