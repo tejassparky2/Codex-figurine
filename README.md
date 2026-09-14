@@ -201,7 +201,7 @@ stage you actually have material for**:
 | 1 | a client photo (or a group photo) | `renders_fixed/` + `review.pdf` — cents |
 | 2 | a stylised render you already have | puts it through the approval gate |
 | 3 | an approved render | textured GLB + watertight 3MF — **~35 credits** |
-| 4 | GLB + geometry 3MF | coloured 3MF + views — **free, repeat freely** |
+| 4 | GLB + geometry 3MF | **TWO** coloured 3MFs + views — **free, repeat freely** |
 | 5 | a coloured 3MF | Bambu project with `paint_color` |
 | 6 | any 3MF | render + `verify_3mf.py` |
 | 7 | a painted 3MF | split into parts — 30–40 credits |
@@ -235,6 +235,16 @@ What the driver enforces, so you do not have to remember it:
 - **The colour recipe** is the measured one: `--color-space lab
   --luma-weight 0.35`, `--obj`, `--open` on the lightest slot at radius 6 and
   on the skin slot at radius 12, and **no** `--black-chroma`.
+
+**Step 4 always writes two files, not one** — this is the default, not an
+option:
+
+- `<name>_print<N>.3mf` at the printer's real slot count (default 5), which
+  prints as-is; and
+- `<name>_hifi<N>.3mf` at full fidelity (default 9), whose slots you map to
+  spools by hand in the slicer's import dialog.
+
+Both are repaired, rendered and verified.
 
 The palette is a suggestion — press enter to accept it or paste your own. Redo
 step 4 as often as you like; it costs nothing and the Tripo artefacts are cached.

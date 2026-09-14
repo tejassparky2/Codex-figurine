@@ -746,3 +746,24 @@ slivers in dark regions but leaves the dark flecks inside the beard, which is
 what the client actually sees. Radius on the dark slot must stay small (3 here):
 eyebrows and eyelashes are genuinely thin, and radius 6 erodes them -- the same
 limit EXP-023 documents from the other direction.
+
+### EXP-032d -- ship two files, always
+
+A client with a 5-slot printer and a slicer that can hand-map colours wants
+BOTH: a file that prints as-is, and a high-fidelity file whose slots they assign
+themselves. Asking which one they wanted was the wrong question -- the answer
+is always both, so `figurine.py` step 4 now writes both by default:
+
+    <name>_print5.3mf   printer's real slot count, prints as-is
+    <name>_hifi9.3mf    full fidelity, slots mapped by hand
+
+Each is repaired, rendered and verified. Nine is the default for the second
+because that is where the error curve knees on a busy subject
+(dE 4.42 at n=8 -> 3.58 at n=9 -> 3.56 at n=10); 7 and 8 buy almost nothing.
+
+**Also now default: `--open` on the DARKEST slot at radius 3.** The recipe only
+opened the light slots, which leaves dark flecks inside light regions -- speckle
+through a white beard, which is exactly what a client notices. Measured on the
+saffron figure, dark-slot components 660 -> 102 (5 slots) and 845 -> 142 (9),
+tiny(<20 faces) 522 -> 2 and 660 -> 1. Radius 3, not 6: brows and lashes are
+genuinely thin.

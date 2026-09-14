@@ -504,12 +504,19 @@ def colour_flags(pal_sorted, height):
     """
     lightest = pal_sorted[-1]
     skin = pal_sorted[-2] if len(pal_sorted) >= 2 else None
+    darkest = pal_sorted[0]
     flags = ["--palette", ",".join(pal_sorted),
              "--height", str(height), "--obj",
              "--color-space", "lab", "--luma-weight", "0.35",
              "--open", f"{lightest}=6"]
     if skin:
         flags += ["--open", f"{skin}=12"]
+    # Open BOTH sides of the boundary. Opening only the light slots removes
+    # light slivers from dark regions but leaves the DARK flecks inside light
+    # ones -- speckle through a white beard is exactly what a client notices.
+    # Radius stays small here: eyebrows and eyelashes are genuinely thin and a
+    # radius of 6 erodes them (EXP-032c, and EXP-023 from the other direction).
+    flags += ["--open", f"{darkest}=3"]
     return flags
 
 
@@ -658,61 +665,73 @@ def step_colour(job):
             art = p
     art = art or (apr[0] if apr else None)
 
-    n_slots = int(ask("  how many filament slots can you print?", "5"))
-    pal = None
-    try:
-        say(f"\n  reading the colour actually on {glb.name} ...")
-        pal_a, _dE, pal_b = palette_from_model(glb, n_slots)
-        say("\n  a) area-optimal    b) with black+white forced    "
-            "c) type my own")
-        pick = ask("  which", "b" if pal_b else "a").lower()
-        if pick == "a" or not pal_b:
-            pal = pal_a
-        elif pick == "b":
-            pal = pal_b
-    except Exception as exc:
-        say(f"  (could not read the model's colour: {exc})")
-    if pal is None and art:
-        say(f"  falling back to the source art {art.name}")
-        try:
-            pal = suggest_palette(art, max(1, n_slots - 2))
-        except Exception:
-            pal = None
-    if pal is None:
-        pal = ["#1E1611", "#B81E1E", "#B594C4", "#E8A878", "#F2F0EA"]
-
-    pal_sorted = edit_palette(pal)
+    n_print = int(ask("  how many filament slots can the printer do?", "5"))
+    n_hi = int(ask("  slots for the high-fidelity copy (you map these"
+                   " to spools by hand; 9 is usually where extra slots"
+                   " stop paying)", "9"))
     height = float(ask("  height in mm (couples: man 120, woman 110)",
                        str(DEFAULT_HEIGHT)))
-    out = d["models"] / f"{stem}_colored.3mf"
-    if out.exists():
-        tag = ask("  a coloured file exists. suffix for this attempt", "v2")
-        out = d["models"] / f"{stem}_colored_{tag}.3mf"
 
-    if not run([PY, S / "colorize_3mf.py", glb, "--geometry", geo, "-o", out]
-               + colour_flags(pal_sorted, height),
-               "per-vertex colour, no --black-chroma (EXP-030)"):
-        return
+    # ALWAYS both: one that prints as-is on the printer's real slot count, and
+    # one at full fidelity whose slots you map to spools yourself. Asking which
+    # one you wanted was the wrong question -- you want both, every time.
+    made = []
+    for tag, n in (("print", n_print), ("hifi", n_hi)):
+        rule(f"{tag.upper()} COPY -- {n} slot(s)")
+        pal = None
+        try:
+            pal_a, _dE, pal_b = palette_from_model(glb, n)
+            pal = pal_b or pal_a
+        except Exception as exc:
+            say(f"  (could not read the model's colour: {exc})")
+            if art:
+                try:
+                    pal = suggest_palette(art, max(1, n - 2))
+                except Exception:
+                    pal = None
+        if pal is None:
+            say("  !! no palette could be derived; skipping this copy.")
+            continue
+        pal_sorted = show_palette(pal)
+        if tag == "print":
+            say("")
+            say("  [enter] accept   |   type a full comma-separated palette")
+            got = ask("  palette", "")
+            if got:
+                pal_sorted = show_palette(
+                    ["#" + h.strip().lstrip("#").upper()
+                     for h in got.split(",") if h.strip()])
 
-    # Reversed faces and non-manifold edges are hard ERRORS in the slicer and
-    # it will offer to "Repair". Fix them here instead, so the file the client
-    # gets opens clean. Colour is index-based and survives exactly.
-    fixed = out.with_name(out.stem + "_repaired.3mf")
-    if run([PY, S / "repair_3mf.py", out, "-o", fixed],
-           "winding + non-manifold repair, so the slicer stops asking"):
-        out = fixed
+        out = d["models"] / f"{stem}_{tag}{n}.3mf"
+        if not run([PY, S / "colorize_3mf.py", glb, "--geometry", geo,
+                    "-o", out] + colour_flags(pal_sorted, height),
+                   f"{n}-slot copy, per-vertex, no --black-chroma (EXP-030)"):
+            continue
 
-    views = out.with_name(out.stem + "_views.png")
-    run([PY, S / "render_3mf.py", out, "-o", views],
-        "MANDATORY -- this is what the slicer shows. Never --preview.")
-    run([PY, S / "verify_3mf.py", out], "MANDATORY structural check")
+        # Reversed faces, non-manifold edges and open boundary loops are all
+        # things the slicer offers to Repair. Fix them here so the client
+        # never sees the prompt. Colour is index-based and survives exactly.
+        fixed = out.with_name(out.stem + "_repaired.3mf")
+        if run([PY, S / "repair_3mf.py", out, "-o", fixed],
+               "winding + non-manifold + hole repair"):
+            out = fixed
 
-    rule("COLOURED")
-    say(f"  file  : {out}")
-    say(f"  views : {views}")
-    say("\n  OPEN THE VIEWS PNG and compare it against the approved render.")
-    say("  Wrong colours? Re-run step 4 with a different palette -- it is free.")
-    say("  Happy? Step 5 converts it for the slicer.")
+        views = out.with_name(out.stem + "_views.png")
+        run([PY, S / "render_3mf.py", out, "-o", views],
+            "MANDATORY -- this is what the slicer shows. Never --preview.")
+        run([PY, S / "verify_3mf.py", out], "MANDATORY structural check")
+        made.append((tag, n, out, views))
+
+    rule("BOTH COPIES DONE")
+    for tag, n, out, views in made:
+        label = ("prints as-is" if tag == "print"
+                 else "map the slots to spools yourself in the slicer")
+        say(f"  {n:2d} slots  {out.name}")
+        say(f"            {label}")
+        say(f"            views: {views.name}")
+    say("")
+    say("  OPEN THE VIEWS PNGs and compare against the approved render.")
+    say("  Colours wrong? Re-run this step -- it is free and costs no credits.")
 
 
 def step_verify(job):
