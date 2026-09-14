@@ -99,10 +99,18 @@ def main(argv=None):
     ap.add_argument("src")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--layer-height", type=float, default=0.1)
-    ap.add_argument("--min-faces", type=int, default=25,
-                    help="a colour with this many faces or fewer in a layer is "
-                         "not worth a toolchange (default 25)")
-    ap.add_argument("--keep-component", type=int, default=150,
+    ap.add_argument("--min-area", type=float, default=5.5, metavar="MM2",
+                    help="a colour holding less than this much surface in a "
+                         "layer is not worth a toolchange (default 5.5 mm2). "
+                         "Area, not face count: face size varies almost 4x "
+                         "between models, so a face threshold is not portable")
+    ap.add_argument("--min-faces", type=int, default=0,
+                    help="override --min-area with a raw face count")
+    ap.add_argument("--keep-area", type=float, default=8.0, metavar="MM2",
+                    help="never touch a connected component holding at least "
+                         "this much surface -- protects thin vertical features "
+                         "like a tilak line (default 8.0 mm2)")
+    ap.add_argument("--keep-component", type=int, default=0,
                     help="never touch a connected component with at least this "
                          "many faces -- protects thin vertical features like a "
                          "tilak line (default 150; 0 disables)")
@@ -122,6 +130,15 @@ def main(argv=None):
     nC = len(pal)
     protect = {("#" + h.strip().lstrip("#").upper()) for h in a.protect}
     keep_slots = {i for i, h in enumerate(pal) if h in protect}
+
+    areas0 = meshutil.face_areas(v, f)
+    mean_face = float(areas0.mean())
+    if a.min_faces <= 0:
+        a.min_faces = max(1, int(round(a.min_area / mean_face)))
+    if a.keep_component <= 0:
+        a.keep_component = max(1, int(round(a.keep_area / mean_face)))
+    print(f"  mean face {mean_face:.4f} mm2  ->  min-faces {a.min_faces}, "
+          f"keep-component {a.keep_component}")
 
     lo, hi, nL = layer_span(v, f, a.layer_height)
     counts, _, _ = cell_counts(ci, lo, hi, nC, nL)

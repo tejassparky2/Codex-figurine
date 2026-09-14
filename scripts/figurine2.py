@@ -266,7 +266,7 @@ def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
             "--palette", assign, "--height", height, "-k", K, "--obj",
             "--smooth", SMOOTH]
     for o in opens:
-        args += ["--open", o]
+        args += ["--open-mm", o]
     if not run(args, f"{n}-slot copy, {K} texture samples per face"):
         return None
     if printed:
@@ -334,7 +334,9 @@ def default_opens(assign):
     trim lines are legitimately thin (EXP-023, EXP-032c).
     """
     p = [h.strip() for h in assign.split(",") if h.strip()]
-    return [f"{p[-1]}=3", f"{p[0]}=2"] if len(p) >= 2 else []
+    # In MILLIMETRES, not faces: face size varies almost 4x between models
+    # (0.0145 vs 0.0556 mm2 measured), so a face radius is not portable.
+    return [f"{p[-1]}=1.0", f"{p[0]}=0.7"] if len(p) >= 2 else []
 
 
 # ---------------------------------------------------------------- steps
@@ -367,7 +369,7 @@ def step_paint(job, custom=False):
             if not assign:
                 continue
         opens = default_opens(assign)
-        if not ask_yes(f"  clean speckle with --open {' '.join(opens)}?", True):
+        if not ask_yes(f"  clean speckle with --open-mm {' '.join(opens)}?", True):
             opens = []
         r = paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens)
         if r:

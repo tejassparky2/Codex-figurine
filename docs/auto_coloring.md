@@ -1166,3 +1166,80 @@ Two things this got right that are easy to get wrong:
 The eye rule is also restated in the SECOND pass (`keep_prompt`), because a
 proportion pass that is only told "keep the face" will quietly re-stylise the
 eyes it was not told to protect.
+
+---
+
+## EXP-040 -- production polish: five optimisations, two of which were wrong
+
+Worked through five proposed optimisations, measuring each. **Two did not
+survive contact with the measurement**, and that is the useful part.
+
+### 1. Adaptive sampling -- CONFIRMED, and the probe size does not matter
+
+Probe each face with 4 cheap samples; only faces whose probe DISAGREES get the
+full 24. On the saffron figure **91.5% of faces settle on the probe.**
+
+The important measurement is that accuracy is flat in probe size:
+
+| probe | time | differs from full budget |
+|---|---|---|
+| 4 | 15.8 s | 1.253% |
+| 6 | 18.3 s | 1.252% |
+| 8 | 22.8 s | 1.236% |
+| 12 | 26.9 s | 1.246% |
+
+**The residual 1.25% is Monte-Carlo variance on boundary faces, not an error
+in the shortcut** -- if the probe were too small, raising it would close the
+gap, and it does not. So probe 4 is correct and 40% faster than probe 12.
+
+### 2. "Replace --open with MRF smoothing" -- WRONG, they are complementary
+
+| variant | components | tiny <10 | toolchanges |
+|---|---|---|---|
+| `--open` only | 3,441 | 2,788 | 3,315 |
+| `--smooth` only | 3,487 | 2,804 | 3,159 |
+| **both** | **1,817** | **1,243** | **3,105** |
+
+They remove different things: `--open` removes what is THIN (morphological),
+smoothing removes what is WEAKLY EVIDENCED (energy). Either alone leaves about
+twice the components of both together. **Replacing would have lost half the
+benefit.** Run smoothing first, then open.
+
+### 3. "Derive the --open radius from the nozzle" -- WRONG PREMISE, but it
+### exposed a real portability bug
+
+Measured, at 120 mm and a 0.2 mm nozzle:
+
+| model | faces | mean face | one bead |
+|---|---|---|---|
+| rayaru | 768,408 | 0.0556 mm² | 0.72 faces |
+| raya | 850,678 | 0.0628 mm² | 0.64 faces |
+| livetest | 1,460,536 | 0.0145 mm² | 2.77 faces |
+
+**A single face is already wider than one bead**, so the physical floor is ~1
+face and the nozzle cannot be what sets the radius. The radii come from texture
+noise and toolchange economics instead.
+
+But the same table shows the real defect: **face area varies almost 4x between
+models, so every threshold expressed in FACES means something different on each
+one.** `--open 3` is 1.07 mm on rayaru and 0.55 mm on livetest. Fixed by
+expressing thresholds in millimetres and square millimetres and converting per
+model: `--open-mm`, `--min-area`, `--keep-area`. The area-based defaults
+reproduce the hand-tuned face counts on the model they were tuned on (99 vs
+100, 144 vs 150) while now transferring correctly to the others.
+
+### 4. Auto slot count from the error knee -- CONFIRMED
+
+`--auto-slots 5-11` sweeps and takes the knee. Note the curve is **not
+monotonic** -- n=7 scored worse than n=6 -- because k-means lands in different
+local optima at different k. So the rule takes the LAST slot count whose
+marginal gain clears a threshold, not the first drop.
+
+### 5. Boundary-only subdivision -- DECLINED on the numbers
+
+Face edge 0.358 mm against a 0.2 mm bead: boundaries are placed to **1.79
+bead-widths** today, and one subdivision reaches 0.89 -- below the bead, where
+further precision cannot be printed. So the entire available gain is a factor
+of 1.79 and it runs out after a single level, for **+99% faces** on a
+boundary-only split (768k -> ~1.53M). Not worth it. The remaining visible
+sawtooth is already sub-nozzle.

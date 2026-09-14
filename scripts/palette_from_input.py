@@ -126,6 +126,34 @@ def salient_palette(lab, w, n, alpha=0.5, over=32, seed=1):
     return cc[o], ww[o] / ww.sum()
 
 
+def _score_for_n(a, n):
+    """Mean area-weighted dE of quantising the model to an n-colour art
+    palette. Used only by the slot sweep."""
+    import numpy as _np
+    from PIL import Image as _Image
+    from glbread import load_colored as _lc
+    img = _np.asarray(_Image.open(a.image).convert("RGB")).reshape(-1, 3)
+    img = img[~((img > 242).all(axis=1))]
+    lab_i = to_lab(img)
+    cent, _sh = salient_palette(lab_i, _np.ones(len(lab_i)), n, alpha=a.alpha)
+    v, f, col = _lc(a.glb)[:3]
+    col = _np.asarray(col, float)
+    col = col * 255 if col.max() <= 1.0001 else col
+    p0, p1, p2 = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]
+    fa = 0.5 * _np.linalg.norm(_np.cross(p1 - p0, p2 - p0), axis=1)
+    w = _np.zeros(len(v))
+    for k in range(3):
+        _np.add.at(w, f[:, k], fa / 3.0)
+    w = _np.maximum(w, 1e-12)
+    lab_m = to_lab(col)
+    mu_m = _np.average(lab_m, axis=0, weights=w)
+    sd_m = _np.sqrt(_np.average((lab_m - mu_m) ** 2, axis=0, weights=w))
+    mu_i, sd_i = lab_i.mean(0), lab_i.std(0)
+    lab_ma = (lab_m - mu_m) / _np.maximum(sd_m, 1e-6) * sd_i + mu_i
+    d = _np.linalg.norm(lab_ma[:, None, :] - cent[None, :, :], axis=2)
+    return float((d.min(1) * w).sum() / w.sum())
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -133,6 +161,9 @@ def main(argv=None):
     ap.add_argument("image", help="the input art the model was generated from")
     ap.add_argument("--glb", required=True, help="the textured GLB")
     ap.add_argument("-n", type=int, default=5, help="filament slots")
+    ap.add_argument("--auto-slots", nargs="?", const="5-12", metavar="LO-HI",
+                    help="sweep the slot count and take the KNEE of the error "
+                         "curve instead of guessing (default range 5-12)")
     ap.add_argument("--alpha", type=float, default=0.5,
                     help="saliency damping, 0..1 (default 0.5; 1 = plain area)")
     ap.add_argument("--min-coverage", type=float, default=0.3,
@@ -141,12 +172,44 @@ def main(argv=None):
                     help="%% of art needed before reserving a neutral end slot")
     ap.add_argument("--family-de", type=float, default=20.0,
                     help="how far a cluster must be before a slot is reserved")
+    ap.add_argument("--knee-gain", type=float, default=0.4,
+                    help="a slot must reduce dE by at least this to count "
+                         "(default 0.4)")
     ap.add_argument("--no-align", action="store_true",
                     help="skip the Reinhard tone alignment")
     a = ap.parse_args(argv)
 
     from PIL import Image
     from glbread import load_colored
+
+    # ---- optional: find the knee of the error curve ---------------------
+    # Extra slots stop paying at some point, and where that is depends on how
+    # many distinct colour families the subject actually has. Sweeping is a few
+    # seconds of arithmetic, so it should not be a manual step: measured on one
+    # subject 7 and 8 bought 0.01 and 0.09 dE while 9 bought 0.84.
+    if a.auto_slots:
+        lo_s, _, hi_s = a.auto_slots.partition("-")
+        lo_n, hi_n = int(lo_s), int(hi_s or lo_s)
+        best, rows = None, []
+        prev = None
+        for nn in range(lo_n, hi_n + 1):
+            dd = _score_for_n(a, nn)
+            gain = None if prev is None else prev - dd
+            rows.append((nn, dd, gain))
+            prev = dd
+        print("=== slot sweep (mean dE against the model surface)")
+        for nn, dd, gain in rows:
+            g = "" if gain is None else f"   gain {gain:+.2f}"
+            print(f"      n={nn:2d}   dE {dd:.2f}{g}")
+        # the knee: the last slot count whose gain still clears a real
+        # threshold, so we stop paying for slots that buy nothing
+        knee = rows[0][0]
+        for nn, dd, gain in rows[1:]:
+            if gain is not None and gain >= a.knee_gain:
+                knee = nn
+        a.n = knee
+        print(f"    -> knee at n={knee} (a slot must buy at least "
+              f"{a.knee_gain} dE to be worth loading)")
 
     # ---- the art -------------------------------------------------------
     img = np.asarray(Image.open(a.image).convert("RGB")).reshape(-1, 3)
