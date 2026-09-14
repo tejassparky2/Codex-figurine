@@ -839,3 +839,27 @@ Verified on a lavender-saree model, where it correctly flagged the red lips
 It emits two palettes -- ASSIGN (in the model's tone space, for
 `colorize_3mf.py`) and PRINT (the clean art colours, for `recolor_slots.py`) --
 which is EXP-032's split between gathering and printing, applied automatically.
+
+### EXP-033b -- the art was on disk the whole time
+
+Two conclusions in this log were drawn from a search that could not have
+succeeded. `find projects -iname "*<slug>*"` matches the FILENAME, and the art
+is named `input.png` / `input (1).png` -- so it never matched, and the absence
+of results was read as "no art on disk". It was there from the start, in
+`projects/<slug>/input/`.
+
+**Cost:** a whole model-only workaround was designed and shipped on a false
+premise, and the client was told twice that a file they had already saved did
+not exist.
+
+**Rule:** when a search returns nothing, check that the search COULD have found
+the thing. List the directory before concluding a file is absent. An empty
+result is evidence about the query at least as much as about the filesystem.
+
+**Now wired in:** `figurine.py` step 4 looks for the art in `approved/` first,
+then `input/` -- a model built directly in Tripo Studio never has an `approved/`
+folder, but its source image is still in `input/`. When art is found it runs
+`palette_from_input.py` automatically, colours with the ASSIGN palette, relabels
+to the PRINT palette, and prints the coverage check. Measured on the saffron
+figure: every art colour represented, robe 41% / skin 22% / cushion 22% /
+dark 11% / cream 3.4%, and the skin prints as skin rather than orange.

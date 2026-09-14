@@ -455,6 +455,37 @@ def _verdict(dE):
             "   (acceptable)")
 
 
+def art_palettes(art: Path, glb: Path, n: int):
+    """Ask palette_from_input.py for (assign, print) palettes and coverage.
+
+    The ART is the authority on what colour a thing IS -- the model's texture
+    has lighting baked in, which drags every tone toward the dominant one. Any
+    art colour with almost no surface on the model is reported, because that is
+    a region of the client's picture that will not appear on the print.
+    """
+    import subprocess
+    r = subprocess.run(
+        [str(PY), str(S / "palette_from_input.py"), str(art),
+         "--glb", str(glb), "-n", str(n)],
+        capture_output=True, text=True)
+    out = r.stdout or ""
+    assign = printed = None
+    lines = out.splitlines()
+    for i, l in enumerate(lines):
+        if l.startswith("--- ASSIGN") and i + 1 < len(lines):
+            assign = [h.strip() for h in lines[i + 1].split(",") if h.strip()]
+        if l.startswith("--- PRINT") and i + 1 < len(lines):
+            printed = [h.strip() for h in lines[i + 1].split(",") if h.strip()]
+    for l in lines:
+        if "NOT REPRESENTED" in l or l.startswith("!!") or "every art colour" in l:
+            say("  " + l.strip())
+    if assign and printed and len(assign) == len(printed):
+        return assign, printed
+    if r.returncode not in (0, 1):
+        say(f"  (palette_from_input failed: {(r.stderr or '').strip()[:200]})")
+    return None, None
+
+
 def show_palette(pal):
     import numpy as np
     rgb = np.array([[int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16)]
@@ -675,12 +706,17 @@ def step_colour(job):
             say("  !! no geometry 3MF -- Stage 4 fuses the two, it needs both.")
             return
 
+    # The art is whatever the model was generated from. Prefer an approved
+    # render whose name matches the model, then any approved render, then the
+    # raw input -- a model built directly in Tripo Studio never has an
+    # approved/ folder, but its source image is still in input/.
     art = None
-    apr = images_in(d["approved"])
-    for p in apr:
-        if p.stem == stem:
-            art = p
-    art = art or (apr[0] if apr else None)
+    cands = images_in(d["approved"]) + images_in(d["input"])
+    for q in cands:
+        if q.stem == stem:
+            art = q
+            break
+    art = art or (cands[0] if cands else None)
 
     n_print = int(ask("  how many filament slots can the printer do?", "5"))
     n_hi = int(ask("  slots for the high-fidelity copy (you map these"
@@ -696,7 +732,13 @@ def step_colour(job):
     for tag, n in (("print", n_print), ("hifi", n_hi)):
         rule(f"{tag.upper()} COPY -- {n} slot(s)")
         pal = None
+        printed = None
+        if art:
+            say(f"  comparing against the art: {art.name}")
+            pal, printed = art_palettes(art, glb, n)
         try:
+            if pal is not None:
+                raise StopIteration
             pal_a, dE_a, pal_b, dE_b = palette_from_model(glb, n)
             # Prefer the forced-ends palette, but only if it does not cost much
             # accuracy. Measured on a saffron figure at 5 slots: A scored 6.3
@@ -713,6 +755,8 @@ def step_colour(job):
                 if pal_b:
                     say("")
                     say(f"-> using B (dE {dE_b:.1f} vs A {dE_a:.1f}).")
+        except StopIteration:
+            pass
         except Exception as exc:
             say(f"  (could not read the model's colour: {exc})")
             if art:
@@ -742,6 +786,17 @@ def step_colour(job):
         # Reversed faces, non-manifold edges and open boundary loops are all
         # things the slicer offers to Repair. Fix them here so the client
         # never sees the prompt. Colour is index-based and survives exactly.
+        if printed and len(printed) == len(pal_sorted):
+            # Gather on the model's tones, print the art's clean colours
+            # (EXP-032). Faces never move between slots.
+            order = [pal.index(h) for h in pal_sorted] if pal else None
+            clean = ([printed[i] for i in order] if order else printed)
+            relabelled = out.with_name(out.stem + "_art.3mf")
+            if run([PY, S / "recolor_slots.py", out, "-o", relabelled,
+                    "--palette", ",".join(clean)],
+                   "relabel slots to the ART's colours"):
+                out = relabelled
+
         fixed = out.with_name(out.stem + "_repaired.3mf")
         if run([PY, S / "repair_3mf.py", out, "-o", fixed],
                "winding + non-manifold + hole repair"):
