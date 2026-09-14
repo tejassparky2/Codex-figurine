@@ -1032,3 +1032,47 @@ both are needed. Judging colour only by how much of a LAYER it occupies
 destroys anything tall and thin; judging only by component size keeps scattered
 specks that each cost a toolchange. Use both, and when a feature disappears
 raise `--keep-component` rather than lowering `--min-faces`.
+
+---
+
+## EXP-036 -- one mesh, two encodings: Bambu and Snapmaker are not interchangeable
+
+The client prints on BOTH a Bambu and a Snapmaker U1, and reported that the
+Bambu files "won't show colours" on the U1. That is a real format split, not a
+setting:
+
+| encoding | written by | read by |
+|---|---|---|
+| `<m:colorgroup>` per-triangle index (3MF Materials Extension) | `colorize_3mf.py`, `paint_exact.py` | **Bambu Studio, OrcaSlicer, PrusaSlicer -- all of them** |
+| `paint_color` per-triangle attribute + `project_settings.config` | `colorgroup_to_painted.py` | Bambu Studio natively |
+| `slic3rpe:mmu_segmentation` | PrusaSlicer / Orca painting | PrusaSlicer, OrcaSlicer |
+
+Snapmaker's slicer is an **OrcaSlicer fork**. Orca does read both
+`mmu_segmentation` and Bambu-style `paint_color`, but cross-loading a Bambu
+PROJECT into an Orca fork is exactly where colours get reported lost, and
+plates/colours are known to break in the other direction too.
+
+**The standard `<m:colorgroup>` 3MF is the one every slicer accepts natively** --
+it is what produced the "Standard 3mf Import color" dialog on the client's own
+U1, with the colour intact. So that is the Snapmaker deliverable; the
+`paint_color` project is the Bambu deliverable; and both are the SAME MESH,
+written twice.
+
+**Layout, P2 keeps its own tree so the two pipelines cannot overwrite each
+other:**
+
+    projects/<job>/
+      models/                     P1 output, plus the GLB + geometry that BOTH
+                                  pipelines read (Tripo credits -- never copied)
+      p2/
+        work/                     intermediates
+        models/
+          snapmaker_u1/           standard 3MF + OBJ/MTL fallback + README
+          bambu/                  paint_color project + README
+
+**The OBJ fallback must be regenerated, not copied.** The OBJ `paint_exact.py`
+writes carries the ASSIGN palette -- the model's baked tones used for gathering
+regions -- not the art's clean colours. Copying it ships the wrong colours in
+the one file that exists to be a fallback. It is rewritten from the FINAL
+relabelled mesh instead; verified by reading the .mtl back (`Kd 0.176471
+0.054902 0.007843` = `#2D0E02`, the art colour).

@@ -102,9 +102,19 @@ def pick(paths, what, allow_none=False):
 
 # ---------------------------------------------------------------- job
 def dirs(job):
+    """P2 keeps its own tree so P1 and P2 never overwrite each other.
+
+    The GLB and the watertight geometry stay in models/ -- they are inputs to
+    both pipelines and are expensive (Tripo credits), so they are not copied.
+    Everything P2 WRITES goes under p2/.
+    """
     b = PROJECTS / job
     return {"base": b, "input": b / "input", "approved": b / "approved",
-            "models": b / "models"}
+            "models": b / "models",
+            "p2": b / "p2",
+            "work": b / "p2" / "work",
+            "bambu": b / "p2" / "models" / "bambu",
+            "snap": b / "p2" / "models" / "snapmaker_u1"}
 
 
 def pick_job(preset):
@@ -182,8 +192,58 @@ def art_palette(art, glb, n, extra=()):
     return assign, printed
 
 
+FORMAT_NOTES = {
+    "snap": [
+        "Snapmaker U1 / Snapmaker Orca -- and anything else.",
+        "",
+        "These are STANDARD 3MF files: geometry plus a <m:colorgroup> with one",
+        "colour index per triangle. That is the 3MF Materials Extension, which",
+        "Bambu Studio, OrcaSlicer and PrusaSlicer all read natively -- the",
+        "slicer shows a 'Standard 3mf Import color' dialog and maps each region",
+        "to a filament slot you choose.",
+        "",
+        "The .obj + .mtl beside each 3MF is the last-resort fallback: five plain",
+        "materials, no vendor encoding at all. If a slicer shows no colour from",
+        "the 3MF, the OBJ still carries the assignment.",
+        "",
+        "Set the filament colours in slot order, or every region shows the",
+        "wrong colour.",
+    ],
+    "bambu": [
+        "Bambu Studio.",
+        "",
+        "These are Bambu PROJECT files: the mesh lives in",
+        "3D/Objects/object_1.model, the build items in 3D/3dmodel.model, and the",
+        "colour is a per-triangle paint_color attribute with the filament",
+        "palette in Metadata/project_settings.config.",
+        "",
+        "paint_color is Bambu's own encoding. PrusaSlicer and OrcaSlicer use",
+        "slic3rpe:mmu_segmentation instead; Orca reads both, but cross-loading a",
+        "Bambu project into an Orca fork is where colours are reported lost.",
+        "If Snapmaker shows no colour, use the file in snapmaker_u1/ -- that is",
+        "the whole reason these are separated.",
+        "",
+        "trimesh cannot follow the p:path reference into the external object",
+        "file, so verify_3mf.py reports its independent check as INCONCLUSIVE",
+        "here. That is expected and is not a fault in the file (EXP-028).",
+    ],
+}
+
+
+NL = chr(10)
+
+
+def write_notes(d):
+    for key, title in (("snap", "SNAPMAKER U1"), ("bambu", "BAMBU LAB")):
+        ensure_dir(d[key])
+        lines = [f"# {title}", ""] + FORMAT_NOTES[key] + [""]
+        (d[key] / "README.txt").write_text(NL.join(lines) + NL,
+                                           encoding="utf-8")
+
+
 def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
-    out = d["models"] / f"{stem}_p2_{tag}{n}.3mf"
+    ensure_dir(d["work"])
+    out = d["work"] / f"{stem}_p2_{tag}{n}.3mf"
     args = [PY, S / "paint_exact.py", glb, "--geometry", geo, "-o", out,
             "--palette", assign, "--height", height, "-k", K, "--obj"]
     for o in opens:
@@ -200,11 +260,40 @@ def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
     if run([PY, S / "repair_3mf.py", out, "-o", fixed],
            "winding + non-manifold + hole repair"):
         out = fixed
-    views = out.with_name(out.stem + "_views.png")
-    run([PY, S / "render_3mf.py", out, "-o", views],
+    # Ship the SAME mesh in both encodings, in separate folders.
+    write_notes(d)
+    snap = d["snap"] / f"{stem}_{tag}{n}.3mf"
+    ensure_dir(d["snap"])
+    snap.write_bytes(out.read_bytes())
+    # Regenerate the OBJ from the FINAL mesh. The one paint_exact wrote carries
+    # the ASSIGN palette -- the model's baked tones used for gathering -- not
+    # the art's clean colours, so copying it would ship the wrong colours in
+    # the fallback file.
+    try:
+        import numpy as np
+        from mesh3mf import read_3mf as _r, write_obj_mtl as _w
+        _tm = _r(snap)
+        _m = _tm.mesh
+        _w(snap.with_suffix(".obj"), np.asarray(_m.vertices, float),
+           np.asarray(_m.triangles, np.int64),
+           np.asarray(_m.face_color_index),
+           [h[:7] for h in _tm.colorgroup])
+        say(f"  -> {snap.with_suffix('.obj').name} (+ .mtl) slicer-agnostic "
+            f"fallback, regenerated from the final mesh")
+    except Exception as exc:
+        say(f"  (could not write the OBJ fallback: {exc})")
+
+    views = snap.with_name(snap.stem + "_views.png")
+    run([PY, S / "render_3mf.py", snap, "-o", views],
         "MANDATORY. This is what the slicer shows. Never --preview.")
-    run([PY, S / "verify_3mf.py", out], "MANDATORY structural check")
-    return out, views
+    run([PY, S / "verify_3mf.py", snap], "MANDATORY structural check")
+
+    ensure_dir(d["bambu"])
+    bam = d["bambu"] / f"{stem}_{tag}{n}_painted.3mf"
+    if run([PY, S / "colorgroup_to_painted.py", snap, "-o", bam],
+           "same mesh, Bambu paint_color encoding"):
+        run([PY, S / "verify_3mf.py", bam])
+    return snap, views
 
 
 def default_opens(assign):
@@ -259,6 +348,8 @@ def step_paint(job, custom=False):
     for tag, n, out, views in made:
         say(f"  {n:2d} slots  {out.name}")
         say(f"            {'prints as-is' if tag == 'print' else 'map slots to spools yourself'}")
+        say(f"            snapmaker_u1/  standard 3MF + OBJ fallback")
+        say(f"            bambu/         paint_color project")
         say(f"            views: {views.name}")
     say("\n  Open the views PNGs and compare against the art.")
     say("  Re-run freely -- painting costs nothing and spends no credits.")
@@ -323,8 +414,9 @@ def step_compare(job):
 
 def step_verify(job):
     d = dirs(job)
-    files = sorted(p for p in d["models"].glob("*.3mf")
-                   if not p.name.endswith("_geometry.3mf"))
+    files = sorted(list(d["snap"].glob("*.3mf")) + list(d["bambu"].glob("*.3mf")) +
+                   [p for p in d["models"].glob("*.3mf")
+                    if not p.name.endswith("_geometry.3mf")])
     f = pick(files, "3MF to check", allow_none=True)
     if not f:
         say("  !! nothing to check.")
@@ -352,8 +444,9 @@ def step_bambu(job):
 def step_optimize(job):
     """Cut filament changes, which cost print time and cause purge bleed."""
     d = dirs(job)
-    files = sorted(p for p in d["models"].glob("*.3mf")
-                   if not p.name.endswith(("_geometry.3mf", "_painted.3mf")))
+    files = sorted(list(d["snap"].glob("*.3mf")) +
+                   [p for p in d["models"].glob("*.3mf")
+                    if not p.name.endswith(("_geometry.3mf", "_painted.3mf"))])
     f = pick(files, "coloured 3MF to optimize", allow_none=True)
     if not f:
         say("  !! nothing to optimize.")
@@ -406,7 +499,8 @@ def menu(job):
         say(f"  art     : {len(images_in(d['input']) + images_in(d['approved']))}")
         say(f"  models  : {len(list(d['models'].glob('*_textured.glb')))} GLB, "
             f"{len(list(d['models'].glob('*_geometry.3mf')))} geometry")
-        say(f"  P2 files: {len(list(d['models'].glob('*_p2_*_final.3mf')))}")
+        say(f"  p2/snapmaker_u1: {len(list(d['snap'].glob('*.3mf')))} file(s)")
+        say(f"  p2/bambu       : {len(list(d['bambu'].glob('*.3mf')))} file(s)")
         say("\n  what do you want to do?")
         for k, label, _ in MENU:
             say(f"   {k}) {label}")
