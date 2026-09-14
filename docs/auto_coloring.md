@@ -675,3 +675,32 @@ as EXP-024, from the other direction.
 separates them. Ask whether one of them has a *spatial* definition -- a floor, a
 height band, a part -- and use that instead. `--floor-color`, `--dark-below` and
 `--open` are the spatial tools; the palette is not one.
+
+### EXP-032b -- closing the last 8 open edges, and why it is worth doing
+
+EXP-026 says sub-nozzle pinholes never improved a print. Still true. But the
+slicer prints `Info: N open edges (Repair)` and **a client will click Repair**
+on a file that does not need it. Closing them is cheap, so `repair_3mf.py` now
+does (`--keep-open` opts out).
+
+Measured on the saffron figure: 8 boundary edges forming **two clean 4-loops**,
+every boundary vertex of degree 2, edge lengths 0.07-1.00 mm.
+
+Three things went wrong writing it, all worth knowing:
+
+1. **Fill AFTER the winding pass, not before.** Filling first produced a new
+   non-manifold edge, because the fan was wound against inconsistent neighbours.
+2. **A fan chord that already exists makes the hole worse.** Closing a loop by
+   fanning from vertex 0 adds chord (v0, v2). On one loop that edge already
+   existed elsewhere in the mesh, so the patch created an edge with three faces
+   -- trading an INFO for an ERROR. Guard every chord against the existing edge
+   set.
+3. **A quad whose BOTH diagonals already exist cannot be fanned at all.** No
+   apex works. Fall back to inserting a vertex at the loop centroid and fanning
+   to that: every new edge is brand new, so it cannot go non-manifold.
+
+Result: `open edges 0, non-manifold edges 0`, 6 new faces, colour inherited
+from the face that owned each boundary edge so patches are never a different
+colour. The array-size trap: the per-shell component labelling is computed
+during the winding pass, so the inside-out volume check must run BEFORE the
+fill adds faces, or the boolean mask no longer matches.

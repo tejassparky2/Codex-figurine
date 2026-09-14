@@ -12,8 +12,10 @@ Bambu / Orca report three different things and they are NOT equally important:
     triangles. This tool removes those.
   * "N open edges"             -- INFO. Sub-nozzle pinholes. EXP-026 measured
     these at orders of magnitude below a 0.4 mm nozzle and concluded chasing
-    them has never improved a print. This tool REPORTS them and leaves them
-    alone, on purpose.
+    them never improved a PRINT -- which is still true. But the slicer puts a
+    "(Repair)" link next to the Info line, and a client handed such a file will
+    click it. So this tool closes the loops too: cheap, and it removes the
+    prompt. Pass --keep-open to leave them.
 
 Colour is preserved exactly: a triangle's colour is an index, and flipping a
 triangle only swaps two of its vertex indices, so the index rides along. Faces
@@ -89,6 +91,100 @@ def drop_nonmanifold(v, f, ci):
     keep = np.ones(len(f), bool)
     keep[list(doomed)] = False
     return f[keep], (ci[keep] if ci is not None else None), len(doomed)
+
+
+def close_holes(v, f, ci):
+    """Fill boundary loops with fans so nothing is left open.
+
+    EXP-026 says sub-nozzle pinholes are not worth chasing, and that is still
+    true of the PRINT -- Bambu auto-repairs them on import. But it also reports
+    them, and an "Info: N open edges (Repair)" line on a file you hand a client
+    invites them to click Repair on a file that does not need it. Closing a
+    handful of 3-4 edge loops is cheap and removes the prompt entirely.
+
+    Each new triangle inherits the colour of the face that owned its boundary
+    edge, so the patch is never a different colour from what surrounds it.
+    """
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+    owner = np.tile(np.arange(len(f)), 3)
+    key = np.sort(e, axis=1)
+    _, inv, cnt = np.unique(key, axis=0, return_inverse=True, return_counts=True)
+    bnd = cnt[inv] == 1
+    if not bnd.any():
+        return v, f, ci, 0, 0
+
+    # directed boundary edges, as the owning face traverses them
+    be = e[bnd]
+    bo = owner[bnd]
+    nxt = {}
+    own = {}
+    for (a, b), o in zip(be, bo):
+        nxt[int(a)] = int(b)
+        own[int(a)] = int(o)
+
+    existing = set()
+    for tri in f:
+        a_, b_, c_ = int(tri[0]), int(tri[1]), int(tri[2])
+        for u, w_ in ((a_, b_), (b_, c_), (c_, a_)):
+            existing.add((u, w_) if u < w_ else (w_, u))
+
+    new_faces, new_ci = [], []
+    v_out = list(v)
+    seen = set()
+    loops = 0
+    for start in list(nxt):
+        if start in seen:
+            continue
+        loop, cur = [], start
+        while cur in nxt and cur not in seen:
+            seen.add(cur)
+            loop.append(cur)
+            cur = nxt[cur]
+            if cur == start:
+                break
+        if len(loop) < 3:
+            continue
+        # A fan chord that already exists elsewhere in the mesh would create an
+        # edge with three faces -- a hard ERROR, worse than the open edge being
+        # fixed. A loop has one valid fan per apex, so try each apex and take
+        # the first whose chords are all new; only give up if none is.
+        n = len(loop)
+        apex = None
+        for r in range(n):
+            rot = loop[r:] + loop[:r]
+            chords = [(rot[0], rot[k]) for k in range(2, n - 1)]
+            if not any((min(u, w_), max(u, w_)) in existing for u, w_ in chords):
+                apex = rot
+                break
+        if apex is None:
+            # Every diagonal of this loop already exists elsewhere in the mesh
+            # (common on a 4-loop whose two diagonals are both real edges), so
+            # no fan can close it. Add a vertex at the loop centroid and fan to
+            # that instead: brand-new edges, so it cannot go non-manifold.
+            centre = len(v_out)
+            v_out.append(v[loop].mean(axis=0))
+            src = own.get(loop[0], 0)
+            for k in range(len(loop)):
+                a_, b_ = loop[k], loop[(k + 1) % len(loop)]
+                new_faces.append([centre, a_, b_])
+                if ci is not None:
+                    new_ci.append(ci[src])
+            loops += 1
+            continue
+        loops += 1
+        src = own.get(apex[0], own.get(loop[0], 0))
+        # fan, wound opposite to the boundary so the patch faces outward
+        for k in range(1, n - 1):
+            new_faces.append([apex[0], apex[k + 1], apex[k]])
+            existing.add((min(apex[0], apex[k + 1]), max(apex[0], apex[k + 1])))
+            if ci is not None:
+                new_ci.append(ci[src])
+    if not new_faces:
+        return v, f, ci, 0, 0
+    f2 = np.vstack([f, np.array(new_faces, np.int64)])
+    ci2 = (None if ci is None
+           else np.concatenate([ci, np.array(new_ci, ci.dtype)]))
+    return np.asarray(v_out, float), f2, ci2, len(new_faces), loops
 
 
 def orient(v, f):
@@ -167,6 +263,8 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("src")
     ap.add_argument("-o", "--out", help="default: <src>_repaired.3mf")
+    ap.add_argument("--keep-open", action="store_true",
+                    help="leave boundary loops open instead of filling them")
     ap.add_argument("--keep-inward", action="store_true",
                     help="do not flip components whose volume comes out negative")
     a = ap.parse_args(argv)
@@ -223,12 +321,20 @@ def main(argv=None):
             print(f"  volume : flipped {flipped_shells} shell(s) that were "
                   f"inside-out")
 
+    if not a.keep_open:
+        v, f, ci, n_fill, n_loops = close_holes(v, f, ci)
+        if n_fill:
+            print(f"  closed  : {n_loops} boundary loop(s) with {n_fill} new "
+                  f"face(s), inheriting the neighbouring colour")
+
     nb, nnm = boundary_edges(f)
     print(f"  out: {len(v):,} vertices, {len(f):,} faces")
     print(f"       open edges {nb}, non-manifold edges {nnm}")
     if nb:
-        print(f"       {nb} open edge(s) left ON PURPOSE -- sub-nozzle "
-              f"pinholes, auto-repaired on import (EXP-026).")
+        print(f"       {nb} open edge(s) remain -- these did not form closed "
+              f"loops, so there was nothing to fill.")
+    else:
+        print("       watertight: the slicer has nothing left to report.")
 
     assert ci is None or len(ci) == len(f), "face/colour arrays fell out of step"
     write_colorgroup_3mf(out, v, f, ci, [h[:7] for h in pal])
