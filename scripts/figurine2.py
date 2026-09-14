@@ -349,6 +349,41 @@ def step_bambu(job):
         say("  region shows the wrong colour.")
 
 
+def step_optimize(job):
+    """Cut filament changes, which cost print time and cause purge bleed."""
+    d = dirs(job)
+    files = sorted(p for p in d["models"].glob("*.3mf")
+                   if not p.name.endswith(("_geometry.3mf", "_painted.3mf")))
+    f = pick(files, "coloured 3MF to optimize", allow_none=True)
+    if not f:
+        say("  !! nothing to optimize.")
+        return
+    say("")
+    say("A printer changes tools PER LAYER. One stray face of a fifth")
+    say("  colour in a layer costs a full load-purge-purge cycle, whether it")
+    say("  covers half the layer or one triangle -- and the purge is what")
+    say("  bleeds colour into its neighbour.")
+    lh = ask("  layer height mm", "0.1")
+    mf = ask("  drop a colour holding this many faces or fewer in a layer",
+             "100")
+    kc = ask("  but never touch a component of at least this many faces"
+             " (protects thin vertical features: a tilak, a thread)", "150")
+    out = f.with_name(f.stem + "_opt.3mf")
+    if not run([PY, S / "optimize_toolchanges.py", f, "-o", out,
+                "--layer-height", lh, "--min-faces", mf,
+                "--keep-component", kc],
+               "fewer toolchanges, for a fraction of a percent of surface"):
+        return
+    fixed = out.with_name(out.stem + "_final.3mf")
+    if run([PY, S / "repair_3mf.py", out, "-o", fixed]):
+        out = fixed
+    run([PY, S / "render_3mf.py", out, "-o", out.with_name(out.stem + "_views.png")])
+    run([PY, S / "verify_3mf.py", out])
+    say("")
+    say("LOOK at the views before shipping. If a thin feature vanished,")
+    say("  raise --keep-component rather than lowering --min-faces.")
+
+
 MENU = [
     ("1", "Paint from the ART      -> print + hifi copies (free)", step_paint),
     ("2", "Paint with MY palette   -> same, palette you type",
@@ -359,6 +394,8 @@ MENU = [
      step_compare),
     ("5", "Verify + render a 3MF", step_verify),
     ("6", "Convert for the slicer  -> Bambu project", step_bambu),
+    ("7", "Cut filament changes    -> fewer toolchanges, less purge bleed",
+     step_optimize),
 ]
 
 

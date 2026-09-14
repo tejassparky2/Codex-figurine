@@ -971,3 +971,64 @@ Live test results, three subjects, all passed and watertight:
 
 The boundary percentage tracks how busy the texture is, and is a useful read on
 how much a subject will gain from per-face sampling over corner votes.
+
+---
+
+## EXP-035 -- the cost that matters is TOOLCHANGES PER LAYER, not speckle
+
+The client named the real objective: **a multi-filament printer changes tools
+per layer, and one stray face of a fifth colour in a layer costs a full
+load-purge-purge cycle** -- paid in full whether that colour covers half the
+layer or a single triangle. The purge is also what bleeds colour into its
+neighbour, so stray colour costs time AND evenness.
+
+That reframes every cleanup decision in this log. `--open` was tuned to make
+renders look clean; the thing actually worth minimising is the number of
+(colour, layer) cells that exist at all.
+
+**Measured**, 120 mm seated figure, 0.1 mm layers, 5 filaments:
+
+    layers with geometry ......... 1,201
+    mean filaments per layer ..... 3.75      max 5
+    layers needing >= 4 .......... 69.4%
+    toolchange lower bound ....... 3,297
+
+At 15-25 s per change that is **13-22 hours of the print spent switching**.
+
+**Where it goes:** 18.2% of all present (colour, layer) cells hold 25 faces or
+fewer. Dropping cells under a threshold:
+
+| threshold | toolchanges | vs baseline | surface changed |
+|---|---|---|---|
+| <= 2 faces | 3,015 | -8.6% | 0.010% |
+| <= 25 faces | 2,478 | -24.8% | 0.124% |
+| <= 50 faces | 2,341 | -29.0% | 0.209% |
+
+**A quarter of the toolchanges buy one eighth of one percent of surface.**
+
+### `optimize_toolchanges.py`, and why it protects the eyes by itself
+
+A face is wasteful only when its colour is thin in **every layer that face
+touches**. A feature that is small in area but lives in layers where its colour
+is used anyway -- eyes and brows, in the layers that also carry hair or a bead
+necklace -- costs no extra toolchange and is kept. That falls out of the cost
+model; no special case was needed. Measured: the dark slot went 23.70% ->
+23.74% of faces, i.e. the eyes were untouched.
+
+### The failure that needed a second criterion
+
+At `--min-faces 50` a **forehead tilak was cut down to a dot.** A thin VERTICAL
+feature -- a tilak, a sacred thread, a nose ridge -- has few faces in any single
+layer while being a coherent feature across many, so a purely per-layer test
+truncates it from the top down.
+
+**Fix: `--keep-component` (default 150).** Never touch a face belonging to a
+connected component that is a real feature in its own right. With
+`--min-faces 100 --keep-component 150`: 4,160 faces rescued, tilak fully
+restored, and still **24.7% fewer toolchanges for 0.192% of surface**.
+
+**Concluded:** per-layer cost and per-feature coherence are different axes and
+both are needed. Judging colour only by how much of a LAYER it occupies
+destroys anything tall and thin; judging only by component size keeps scattered
+specks that each cost a toolchange. Use both, and when a feature disappears
+raise `--keep-component` rather than lowering `--min-faces`.
