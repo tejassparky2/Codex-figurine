@@ -931,3 +931,43 @@ version to ship.
    not correspond: same face COUNT, different ORDER (measured mean centroid
    delta 0.427 on a unit-normalised model). The projection into barycentric
    coordinates is what makes face matching safe.
+
+### EXP-034b -- the live test caught a regression the unit checks could not
+
+Running `paint_exact.py` across all three real jobs (not one) immediately found
+a fault that every programmatic check passed: verify PASSED, watertight,
+render ok -- and the figure came out **without its silver saree border and
+without eye whites**, plus the reddish ombré hair that EXP-030 had removed.
+
+**Cause:** the art-derived palette had **no slot above L=82**. Measured, the art
+is **2.96% near-neutral light** (mean RGB 226,218,218 -- the silver trim and the
+sclera), but that family sits close in Lab to the large pale lavender mass and
+saliency damping alone was not enough to stop it being merged in.
+
+**Fix:** reserve a slot for a near-neutral EXTREME the art actually contains.
+A family qualifies when it is at least `--min-family` (0.5%) of the art AND no
+cluster lands within `--family-de` (20) of it; then the palette is clustered at
+n-k and the family means are appended. On this subject it reserves one LIGHT
+slot and the border, necklace, earrings and sclera all return.
+
+**Why the live test mattered:** the failure is invisible to every structural
+check. Nothing was malformed -- the file was watertight, verified and rendered.
+The only way to see it was to run the real thing on more than one subject and
+LOOK. One model is not a test of a tool that claims to be universal.
+
+**Known and correct:** the hair keeps its reddish ombré, because the ART has it.
+This tool is faithful to the art by design; the all-black hair on an earlier job
+was a deliberate DEVIATION from the art that the client asked for. Faithfulness
+and what the client wants are not the same thing, and the tool should not
+silently choose.
+
+Live test results, three subjects, all passed and watertight:
+
+| job | texels/face | faces with a boundary | time |
+|---|---|---|---|
+| livetest (saree) | 11.5 | 1.0% | 147 s |
+| teja (seated, idol) | 19.7 | 6.2% | 95 s |
+| rayaru (seated, book) | 21.8 | 32.8% | 79 s |
+
+The boundary percentage tracks how busy the texture is, and is a useful read on
+how much a subject will gain from per-face sampling over corner votes.

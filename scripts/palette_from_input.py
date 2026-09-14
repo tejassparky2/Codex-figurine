@@ -137,6 +137,10 @@ def main(argv=None):
                     help="saliency damping, 0..1 (default 0.5; 1 = plain area)")
     ap.add_argument("--min-coverage", type=float, default=0.3,
                     help="warn below this %% of model surface (default 0.3)")
+    ap.add_argument("--min-family", type=float, default=0.5,
+                    help="%% of art needed before reserving a neutral end slot")
+    ap.add_argument("--family-de", type=float, default=20.0,
+                    help="how far a cluster must be before a slot is reserved")
     ap.add_argument("--no-align", action="store_true",
                     help="skip the Reinhard tone alignment")
     a = ap.parse_args(argv)
@@ -151,11 +155,49 @@ def main(argv=None):
         raise SystemExit("the image is almost entirely white -- wrong file?")
     lab_i = to_lab(img)
     w_i = np.ones(len(lab_i))
-    cent, share = salient_palette(lab_i, w_i, a.n, alpha=a.alpha)
+    # Reserve a slot for a near-neutral EXTREME the art really contains.
+    # Saliency damping compresses size, but a near-white family (eye sclera,
+    # silver trim, a beard) sits close in Lab to a big pale region and gets
+    # merged into it anyway. Measured: a lavender-saree subject has 2.96%
+    # light-neutral pixels and the plain clustering still produced no slot
+    # above L=82, so the silver border and the eye whites had nowhere to go.
+    # Same argument at the dark end for brows, lashes and pupils.
+    Ci = np.hypot(lab_i[:, 1], lab_i[:, 2])
+    fams = []
+    for nm, mask in (("light", (lab_i[:, 0] >= 82) & (Ci < 14)),
+                     ("dark", (lab_i[:, 0] <= 22) & (Ci < 18))):
+        frac = float(mask.mean())
+        if frac >= a.min_family / 100.0:
+            fams.append((nm, frac, lab_i[mask].mean(0)))
+
+    forced = []
+    if fams and a.n > len(fams) + 1:
+        probe, _ = salient_palette(lab_i, w_i, a.n, alpha=a.alpha)
+        for nm, frac, mu in fams:
+            if np.linalg.norm(probe - mu, axis=1).min() > a.family_de:
+                forced.append((nm, frac, mu))
+
+    if forced:
+        cent, share = salient_palette(lab_i, w_i, a.n - len(forced),
+                                      alpha=a.alpha)
+        cent = np.vstack([cent] + [f[2] for f in forced])
+        o = np.argsort(cent[:, 0])
+        cent = cent[o]
+        share = None
+    else:
+        cent, share = salient_palette(lab_i, w_i, a.n, alpha=a.alpha)
     print(f"=== palette from the ART: {Path(a.image).name}")
     print(f"    {len(img):,} subject pixels, saliency alpha={a.alpha}")
-    for h, s in zip(hexes(to_rgb(cent)), share):
-        print(f"      {h}   {100*s:5.1f}% of the art")
+    if share is not None:
+        for h, sh in zip(hexes(to_rgb(cent)), share):
+            print(f"      {h}   {100*sh:5.1f}% of the art")
+    else:
+        for h in hexes(to_rgb(cent)):
+            print(f"      {h}")
+    for nm, frac, mu in forced:
+        print(f"    reserved a {nm.upper()} slot: the art is {100*frac:.2f}% "
+              f"near-neutral {nm}, and no cluster came within dE {a.family_de:.0f} "
+              f"of it")
 
     # ---- the model -----------------------------------------------------
     v, f, col = load_colored(a.glb)[:3]
