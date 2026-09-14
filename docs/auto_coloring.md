@@ -578,3 +578,49 @@ comparing face distributions before and after, which matched to the digit.
 **Concluded:** EXP-026's "don't chase mesh defects" is about *sub-nozzle
 geometry*, not about winding. A reversed normal is not a small hole -- it costs
 nothing to fix and the slicer nags the client about it.
+
+### EXP-031b -- where "paint it exactly like the image" actually stops
+
+Follow-up on the same saffron figure, after the client compared the print to the
+source art. Two residual mismatches, and **neither is fixable in Stage 4.**
+
+**1. The white beard is not white on the model.** Measured on the GLB:
+
+    L>=75, C<20 :   973 verts   0.22%
+    L>=85, C<12 :   209 verts   0.05%
+    max L anywhere on the model: 97.4
+
+The source art has a large, obviously white beard. Tripo's bake left 0.05%.
+Forcing a pure-white filament slot therefore spends a filament on nothing **and
+costs a real region its slot** -- that is exactly what happened: white took
+0.0-1.8% while skin got pushed into the gold slot.
+
+**Fix in the tool:** take the two forced end slots from the model's OWN darkest
+and lightest populations (area-weighted mean of the bottom/top 3% by L), not
+from hardcoded `#1E1611`/`#F2F0EA`, and print the light-neutral fraction so the
+decision is visible. On this model the light end resolved to `#E4A675` -- the
+beard's actual baked tone -- instead of a white that was not there.
+
+**2. k-means merges distinct modes.** The gold idol and the bare torso came out
+as ONE slot. The fused cluster is plainly bimodal:
+
+    chroma C 20-38 : ~14k verts   (skin)
+    chroma C 46-55 :  ~1k verts   (empty valley)
+    chroma C 64-90 : ~155k verts  (gold)
+
+Area-weighted k-means merges them because the gold mass dominates the error.
+**Fix:** over-cluster to 4N (capped 16-32) and then merge the two *closest*
+centroids repeatedly until N remain. Merging by centroid distance rather than by
+population keeps a small, well-separated mode alive. Costs about +0.3 dE on
+average and preserves the features that carry the likeness.
+
+**3. What is left is the texture, not the palette.** After both fixes the torso
+still prints more orange than the art, because Tripo baked it that way -- the
+model's torso genuinely sits in the gold chroma range. No palette can undo a
+texture that merged two regions.
+
+**The lever that remains is in Tripo, not here:** regenerate the texture with
+**Remove Lighting ON** (it stops shading being baked into albedo, the EXP-022
+root cause, at its source) and at 4K, then re-download the GLB and re-run the
+colour step. Colour tuning can only redistribute colour that is already present
+-- the same conclusion as EXP-029, arriving from the other direction.

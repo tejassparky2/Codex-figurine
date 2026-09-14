@@ -272,7 +272,41 @@ def palette_from_model(glb: Path, n: int = 5):
     rng = np.random.default_rng(0)
     idx = rng.choice(len(v), size=min(120000, len(v)), replace=True,
                      p=w / w.sum())
-    cent, _ = kmeans2(lab[idx], n, minit="++", seed=1, iter=40)
+
+    def mode_preserving(k):
+        """Over-cluster, then merge the two CLOSEST centroids until k remain.
+
+        Plain k-means minimises area-weighted error, so a small population sat
+        far from everything else -- gold trim next to skin, eyes, a white beard
+        -- gets swallowed by whatever large mass is nearest. Measured on a
+        saffron figure: a single cluster held a clearly bimodal gold+skin
+        family (C 20-38 and C 64-90, with an empty valley between).
+
+        Merging by centroid distance instead of by population keeps distinct
+        modes alive: a small cluster only merges when something is genuinely
+        close to it, regardless of how little surface it covers.
+        """
+        k0 = min(max(4 * k, 16), 32)
+        cc, _ = kmeans2(lab[idx], k0, minit="++", seed=1, iter=40)
+        cc = cc[~np.isnan(cc).any(1)]
+        # weight each seed cluster by the surface it owns
+        dd = np.linalg.norm(lab[:, None, :] - cc[None, :, :], axis=2)
+        own = dd.argmin(1)
+        ww = np.array([w[own == i].sum() for i in range(len(cc))])
+        keep = ww > 0
+        cc, ww = cc[keep], ww[keep]
+        while len(cc) > k:
+            d2 = np.linalg.norm(cc[:, None, :] - cc[None, :, :], axis=2)
+            np.fill_diagonal(d2, np.inf)
+            i, j = np.unravel_index(d2.argmin(), d2.shape)
+            tot = ww[i] + ww[j]
+            cc[i] = (cc[i] * ww[i] + cc[j] * ww[j]) / tot
+            ww[i] = tot
+            cc = np.delete(cc, j, 0)
+            ww = np.delete(ww, j, 0)
+        return cc
+
+    cent = mode_preserving(n)
 
     # nearest-centroid error over the whole surface, area weighted
     d = np.linalg.norm(lab[:, None, :] - cent[None, :, :], axis=2)
@@ -324,9 +358,38 @@ def palette_from_model(glb: Path, n: int = 5):
     has_light = any(srgb_to_lab(np.array([[int(h[1:3], 16), int(h[3:5], 16),
                                            int(h[5:7], 16)]], float))[0][0] > 85
                     for h in pal)
+    # How much genuinely light-neutral surface is there? Forcing a pure white
+    # slot onto a model that has none spends a filament on nothing and starves
+    # a real region -- measured on a saffron-robed figure, pure white took 0.05%
+    # of surface while skin got pushed into the gold slot. So take the ends from
+    # the model's OWN darkest and lightest populations, not from constants.
+    o_l = np.argsort(L)
+    cw = np.cumsum(w[o_l]) / w.sum()
+    dark_sel = o_l[cw <= 0.03]
+    light_sel = o_l[cw >= 0.97]
+    light_frac = float(w[(L >= 85) & (A ** 2 + B ** 2 < 144)].sum() / w.sum())
+
+    def wmean_hex(sel):
+        if len(sel) == 0:
+            return None
+        ww = w[sel][:, None]
+        m_lab = (lab[sel] * ww).sum(0) / ww.sum()
+        fy_ = (m_lab[0] + 16) / 116
+        fx_, fz_ = fy_ + m_lab[1] / 500, fy_ - m_lab[2] / 200
+        xyz_ = np.array([inv(fx_) * 0.95047, inv(fy_), inv(fz_) * 1.08883])
+        r_ = xyz_ @ M.T
+        r_ = np.where(r_ <= 0.0031308, r_ * 12.92,
+                      1.055 * np.maximum(r_, 0) ** (1 / 2.4) - 0.055)
+        return "#%02X%02X%02X" % tuple(int(x) for x in np.clip(r_ * 255, 0, 255))
+
     alt = None
     if not (has_dark and has_light) and n >= 4:
-        cent2, _ = kmeans2(lab[idx], n - 2, minit="++", seed=1, iter=40)
+        say(f"\n  genuinely light-neutral surface on this model: "
+            f"{100*light_frac:.2f}%"
+            + ("  <- too little to deserve a slot; the light end will be taken "
+               "from the model's own lightest tone instead"
+               if light_frac < 0.5 else ""))
+        cent2 = mode_preserving(n - 2)
         fy2 = (cent2[:, 0] + 16) / 116
         fx2, fz2 = fy2 + cent2[:, 1] / 500, fy2 - cent2[:, 2] / 200
         xyz2 = np.stack([inv(fx2) * 0.95047, inv(fy2), inv(fz2) * 1.08883], 1)
@@ -334,9 +397,11 @@ def palette_from_model(glb: Path, n: int = 5):
         rgb2 = np.where(rgb2 <= 0.0031308, rgb2 * 12.92,
                         1.055 * np.maximum(rgb2, 0) ** (1 / 2.4) - 0.055)
         rgb2 = np.clip(rgb2 * 255, 0, 255)
-        alt = (["#1E1611"]
+        dark_hex = wmean_hex(dark_sel) or "#1E1611"
+        light_hex = wmean_hex(light_sel) or "#F2F0EA"
+        alt = ([dark_hex]
                + ["#%02X%02X%02X" % tuple(int(x) for x in r) for r in rgb2]
-               + ["#F2F0EA"])
+               + [light_hex])
         dE2, share2 = score(alt)
         o2 = np.argsort(-share2)
         say("\n  B) same, but a black and a white slot forced in:")
@@ -344,9 +409,11 @@ def palette_from_model(glb: Path, n: int = 5):
             say(f"       {alt[i]}   {100*share2[i]:5.1f}% of surface")
         say(f"     mean error dE = {dE2:.1f}" + _verdict(dE2))
         say("\n     A scores better on raw area. B is usually the one you want:")
-        say("     it costs 2 slots to buy back eyes, brows and anything white,")
-        say("     which k-means will never spend a slot on and which carry the")
-        say("     likeness (EXP-029).")
+        say("     it spends its two end slots on the model's OWN darkest and")
+        say("     lightest tones, which buys back eyes, brows and any light")
+        say("     region. k-means will never spend a slot on those -- they are")
+        say("     a fraction of a percent of surface -- but they carry the")
+        say("     likeness (EXP-029/EXP-031).")
     return pal, dE, alt
 
 
