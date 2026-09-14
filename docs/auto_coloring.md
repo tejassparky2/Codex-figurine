@@ -767,3 +767,75 @@ through a white beard, which is exactly what a client notices. Measured on the
 saffron figure, dark-slot components 660 -> 102 (5 slots) and 845 -> 142 (9),
 tiny(<20 faces) 522 -> 2 and 660 -> 1. Radius 3, not 6: brows and lashes are
 genuinely thin.
+
+---
+
+## EXP-033 -- saliency damping: why a whole figure printed one colour
+
+A saffron-robed seated figure came back from the slicer **entirely red** -- face,
+torso and hands all merged into the robe.
+
+**The palette was not obviously wrong.** It contained a skin slot. But the robe
+held **60% of the surface in a single slot that had swallowed the face**, and
+skin got 2.6%.
+
+### The mechanism, and the bug in the first fix
+
+Area-weighted k-means minimises mean error, which large regions dominate. The
+literature is explicit that standard k-means assigns on colour similarity alone,
+ignores which regions a viewer actually attends to, and so degrades exactly the
+small salient areas that carry recognition; saliency-aware quantisation is the
+documented remedy.
+
+Damping was added as `weight ** alpha` in the MERGE step -- and **changed almost
+nothing** (alpha 1.0 -> 0.25 moved the palette by a hair). The reason is worth
+keeping:
+
+> **Sampling proportional to raw area means the over-clustering step never puts
+> a centroid inside a small region at all.** No amount of careful merging
+> afterwards recovers a mode that was never found.
+
+Damping the **sampling** as well as the merge is what worked:
+
+| alpha | the big orange mass |
+|---|---|
+| 1.0 | one slot, **60.1%** -- robe and face merged |
+| 0.5 | **41.9% robe + 19.0% face/torso**, split correctly |
+
+alpha = 0.5 is now the default (`SALIENCY_ALPHA`). 1.0 is plain area weighting;
+0.0 ignores size and over-serves noise.
+
+### Second bug: preferring the forced-ends palette blindly
+
+EXP-031 added a palette variant with the tonal extremes forced in, and the
+driver always preferred it. On this subject that was **much worse**: its two end
+slots left too few for the body, so the face merged back into the robe.
+
+    5 slots:  A (area-optimal) dE 6.3     B (forced ends) dE 14.1
+
+The choice is now made on the **measured** error -- take B unless it costs more
+than 1.5x + 1.0 dE over A -- and the driver prints which it chose and why. At 9
+slots on the same model B wins (4.7 vs 4.4) and is taken. **A heuristic that was
+right on one subject was catastrophic on another; measure, do not assume.**
+
+### `palette_from_input.py` -- use the art as the authority
+
+The model's texture has lighting baked in, which drags every tone toward the
+dominant one. The **art** is clean and is the authority on what colour a thing
+IS. The new tool:
+
+1. clusters the ART with saliency damping,
+2. aligns the model's tones to the art per Lab axis (mean and standard
+   deviation -- Reinhard et al. 2001, in Lab because its axes are
+   near-decorrelated),
+3. matches every art colour back onto the model and **reports its surface
+   share**, flagging any that lands under a threshold.
+
+That last step is the safeguard this log was missing: a region present in the
+art but absent from the print is now **detected before slicing**, not after.
+Verified on a lavender-saree model, where it correctly flagged the red lips
+(0.6% of art) as reaching only 0.21% of surface.
+
+It emits two palettes -- ASSIGN (in the model's tone space, for
+`colorize_3mf.py`) and PRINT (the clean art colours, for `recolor_slots.py`) --
+which is EXP-032's split between gathering and printing, applied automatically.

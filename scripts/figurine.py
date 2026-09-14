@@ -62,6 +62,11 @@ EYE_PROMPT_KEEP = (
 
 DEFAULT_HEIGHT = 120.0
 
+# How hard to damp region size when choosing palette colours. 1.0 = weight
+# purely by surface area, which loses small regions; 0.0 = ignore size, which
+# over-serves noise. 0.5 is what recovered a face that a robe had swallowed.
+SALIENCY_ALPHA = 0.5
+
 
 # --------------------------------------------------------------------------
 # small console helpers
@@ -287,7 +292,18 @@ def palette_from_model(glb: Path, n: int = 5):
         close to it, regardless of how little surface it covers.
         """
         k0 = min(max(4 * k, 16), 32)
-        cc, _ = kmeans2(lab[idx], k0, minit="++", seed=1, iter=40)
+        # SALIENCY DAMPING (alpha). Sampling proportional to raw area means the
+        # over-clustering step never places a centroid inside a small region,
+        # so no careful merging afterwards can recover it -- the mode was never
+        # found. Measured on a saffron-robed figure: at alpha=1 the robe held
+        # one 60% slot that had swallowed the face, and the print came out
+        # entirely red; at alpha=0.5 it splits into robe 41.9% and face/torso
+        # 19.0%. Saliency-aware quantisation is the documented fix for
+        # k-means degrading exactly the small regions a viewer looks at.
+        ws = w ** SALIENCY_ALPHA
+        sidx = rng.choice(len(v), size=min(120000, len(v)), replace=True,
+                          p=ws / ws.sum())
+        cc, _ = kmeans2(lab[sidx], k0, minit="++", seed=1, iter=40)
         cc = cc[~np.isnan(cc).any(1)]
         # weight each seed cluster by the surface it owns
         dd = np.linalg.norm(lab[:, None, :] - cc[None, :, :], axis=2)
@@ -429,7 +445,8 @@ def palette_from_model(glb: Path, n: int = 5):
         say("     region. k-means will never spend a slot on those -- they are")
         say("     a fraction of a percent of surface -- but they carry the")
         say("     likeness (EXP-029/EXP-031).")
-    return pal, dE, alt
+        return pal, dE, alt, dE2
+    return pal, dE, alt, None
 
 
 def _verdict(dE):
@@ -680,8 +697,22 @@ def step_colour(job):
         rule(f"{tag.upper()} COPY -- {n} slot(s)")
         pal = None
         try:
-            pal_a, _dE, pal_b = palette_from_model(glb, n)
-            pal = pal_b or pal_a
+            pal_a, dE_a, pal_b, dE_b = palette_from_model(glb, n)
+            # Prefer the forced-ends palette, but only if it does not cost much
+            # accuracy. Measured on a saffron figure at 5 slots: A scored 6.3
+            # and B 14.1, because B's two end slots left too few for the body
+            # and the face got merged back into the robe. Blindly preferring B
+            # is how a figure prints entirely one colour.
+            if pal_b and dE_b is not None and dE_b > dE_a * 1.5 + 1.0:
+                pal = pal_a
+                say("")
+                say(f"-> using A: B costs too much accuracy here "
+                    f"(dE {dE_b:.1f} vs {dE_a:.1f}).")
+            else:
+                pal = pal_b or pal_a
+                if pal_b:
+                    say("")
+                    say(f"-> using B (dE {dE_b:.1f} vs A {dE_a:.1f}).")
         except Exception as exc:
             say(f"  (could not read the model's colour: {exc})")
             if art:
