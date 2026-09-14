@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""Offline checks for the P2 tools. No keys, no network, no credits.
+
+    python scripts/selftest_p2.py
+
+`selftest.py` covers the P1 pipeline and is left alone. Nothing covered P2 --
+paint_exact, palette_from_input, recolor_slots, optimize_toolchanges, styles --
+which meant any change to glbread or meshutil could break the whole colour path
+silently. These are the checks that would have caught the bugs actually hit
+while building it:
+
+  * the UV V-flip that produced a chaotic patchwork (glTF origin is TOP-LEFT)
+  * relabelling that moved faces between slots instead of only renaming them
+  * a threshold in FACES behaving differently on meshes of different density
+  * a repair that added geometry without re-running the checks before it
+  * a "realistic" style that quietly kept the enlarge-the-head pass
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+PY = sys.executable
+
+OK, BAD = 0, 0
+
+
+def check(name, cond, detail=""):
+    global OK, BAD
+    if cond:
+        OK += 1
+        print(f"  ok    {name}" + (f"   {detail}" if detail else ""))
+    else:
+        BAD += 1
+        print(f"  FAIL  {name}" + (f"   {detail}" if detail else ""))
+    return bool(cond)
+
+
+def run(args):
+    return subprocess.run([str(a) for a in args], capture_output=True,
+                          text=True)
+
+
+def face_labels(path):
+    from mesh3mf import read_3mf
+    tm = read_3mf(path)
+    return (np.asarray(tm.mesh.face_color_index),
+            [h[:7].upper() for h in tm.colorgroup],
+            tm)
+
+
+def main():
+    import make_test_fixture
+    import meshutil
+
+    work = Path(tempfile.mkdtemp(prefix="figurines-p2-"))
+    print(f"workspace {work}\n")
+
+    print("fixture")
+    make_test_fixture.build(work)
+    glb = work / "fixture_textured.glb"
+    geo = work / "fixture_geometry.3mf"
+    check("fixture files exist", glb.exists() and geo.exists())
+    if not (glb.exists() and geo.exists()):
+        return 1
+
+    PAL = "#1E1611,#B81E1E,#B594C4,#E8A878,#F2F0EA"
+    npal = len(PAL.split(","))
+
+    print("\npaint_exact")
+    out = work / "p.3mf"
+    r = run([PY, HERE / "paint_exact.py", glb, "--geometry", geo,
+             "-o", out, "--palette", PAL, "--height", 120, "-k", 16])
+    check("paint_exact runs", r.returncode == 0, (r.stderr or "")[-120:])
+    if out.exists():
+        lab, pal, tm = face_labels(out)
+        check("palette written verbatim", pal == PAL.upper().split(","))
+        check("every face has a label", len(lab) == len(tm.mesh.triangles),
+              f"{len(lab):,} faces")
+        check("labels are in range",
+              int(lab.min()) >= 0 and int(lab.max()) < npal)
+        check("more than one colour is used", len(set(lab.tolist())) > 1,
+              f"{len(set(lab.tolist()))} of {npal} slots used")
+
+    # The UV-flip bug produced a chaotic patchwork: neighbouring faces landing
+    # on unrelated charts of the atlas. A correct sampling gives large coherent
+    # regions, so the count of boundary edges stays a small fraction of edges.
+    if out.exists():
+        f = np.asarray(tm.mesh.triangles, np.int64)
+        adj = meshutil.face_adjacency(f)
+        frac = float((lab[adj[:, 0]] != lab[adj[:, 1]]).mean())
+        check("regions are coherent, not a patchwork", frac < 0.25,
+              f"{100*frac:.1f}% of edges are colour boundaries")
+
+    print("\npaint_exact: determinism and adaptive sampling")
+    out2 = work / "p2.3mf"
+    run([PY, HERE / "paint_exact.py", glb, "--geometry", geo, "-o", out2,
+         "--palette", PAL, "--height", 120, "-k", 16])
+    if out.exists() and out2.exists():
+        l1, _, _ = face_labels(out)
+        l2, _, _ = face_labels(out2)
+        check("same input gives the same output", np.array_equal(l1, l2))
+
+    outf = work / "pf.3mf"
+    run([PY, HERE / "paint_exact.py", glb, "--geometry", geo, "-o", outf,
+         "--palette", PAL, "--height", 120, "-k", 16, "--probe", 16])
+    if out.exists() and outf.exists():
+        l1, _, _ = face_labels(out)
+        l3, _, _ = face_labels(outf)
+        d = float((l1 != l3).mean())
+        check("adaptive tracks the full budget", d < 0.05,
+              f"{100*d:.2f}% of faces differ")
+
+    # ---- exact rasterisation --------------------------------------------
+    # The bug this catches: the rasteriser assigns each texel to the nearest
+    # face of the WATERTIGHT mesh, but a second KD-tree in the same file
+    # indexes the COLOUR mesh. Both meshes have the same face count and a
+    # different order, so using the wrong tree scatters every texel onto an
+    # unrelated face. It does not crash -- it produces a chaotic patchwork.
+    ex1 = work / "ex1.3mf"
+    r = run([PY, HERE / "paint_exact.py", glb, "--geometry", geo, "-o", ex1,
+             "--palette", PAL, "--height", 120, "--exact"])
+    check("exact mode runs", r.returncode == 0, (r.stderr or "")[-160:])
+    check("exact mode reports the texels it used",
+          "texels used" in (r.stdout or ""),
+          [l.strip() for l in (r.stdout or "").splitlines()
+           if "texels used" in l][:1])
+    if ex1.exists():
+        le, _pe, tme = face_labels(ex1)
+        fe = np.asarray(tme.mesh.triangles, np.int64)
+        adje = meshutil.face_adjacency(fe)
+        fr = float((le[adje[:, 0]] != le[adje[:, 1]]).mean())
+        check("exact output is coherent, NOT a patchwork", fr < 0.25,
+              f"{100*fr:.1f}% of edges are colour boundaries")
+        ls, _ps, _ts = face_labels(out)
+        agree = float((le == ls).mean())
+        check("exact agrees with sampling on the bulk", agree > 0.80,
+              f"{100*agree:.1f}% of faces match the sampled run")
+        ex2 = work / "ex2.3mf"
+        run([PY, HERE / "paint_exact.py", glb, "--geometry", geo, "-o", ex2,
+             "--palette", PAL, "--height", 120, "--exact"])
+        if ex2.exists():
+            check("exact mode is DETERMINISTIC",
+                  np.array_equal(le, face_labels(ex2)[0]),
+                  "no sampling, so two runs must be identical")
+
+
+    print("\nrecolor_slots")
+    NEW = "#111111,#222222,#333333,#444444,#555555"
+    rec = work / "r.3mf"
+    r = run([PY, HERE / "recolor_slots.py", out, "-o", rec, "--palette", NEW])
+    check("recolor runs", r.returncode == 0, (r.stderr or "")[-120:])
+    if rec.exists():
+        l1, _, _ = face_labels(out)
+        l2, pal2, _ = face_labels(rec)
+        check("NO face moves between slots", np.array_equal(l1, l2),
+              "relabelling must not repaint")
+        check("the palette is replaced", pal2 == NEW.upper().split(","))
+    r = run([PY, HERE / "recolor_slots.py", out, "-o", work / "bad.3mf",
+             "--palette", "#111111,#222222"])
+    check("a wrong-length palette is refused", r.returncode != 0)
+
+    print("\noptimize_toolchanges")
+    opt = work / "o.3mf"
+    r = run([PY, HERE / "optimize_toolchanges.py", out, "-o", opt,
+             "--layer-height", 0.1])
+    check("optimizer runs", r.returncode == 0, (r.stderr or "")[-120:])
+    txt = r.stdout or ""
+    check("it derives face thresholds from AREA", "mean face" in txt,
+          "a face count is not portable between meshes")
+    if opt.exists():
+        l1, _, _ = face_labels(out)
+        l2, _, _ = face_labels(opt)
+        moved = float((l1 != l2).mean())
+        check("it changes only a sliver of the surface", moved < 0.05,
+              f"{100*moved:.2f}% of faces")
+        check("the palette is untouched",
+              face_labels(opt)[1] == face_labels(out)[1])
+    # a protected slot must come through completely untouched
+    keep = face_labels(out)[1][0]
+    optp = work / "op.3mf"
+    run([PY, HERE / "optimize_toolchanges.py", out, "-o", optp,
+         "--protect", keep])
+    if optp.exists():
+        l1, _, _ = face_labels(out)
+        l2, _, _ = face_labels(optp)
+        check("--protect keeps every face of that slot",
+              int(((l1 == 0) & (l2 != 0)).sum()) == 0)
+
+    # The block above may be a no-op on a coarse fixture. Force real work so
+    # the mechanism itself is exercised, not just its early return.
+    optw = work / "ow.3mf"
+    r = run([PY, HERE / "optimize_toolchanges.py", out, "-o", optw,
+             "--layer-height", 0.1, "--min-area", 100.0, "--keep-area", 0.0])
+    check("optimizer writes output when it HAS work", optw.exists(),
+          (r.stderr or "")[-120:])
+    if optw.exists():
+        lw, palw, _ = face_labels(optw)
+        l0, pal0, _ = face_labels(out)
+        moved = float((lw != l0).mean())
+        check("a high threshold actually changes faces", moved > 0,
+              f"{100*moved:.2f}% of faces")
+        check("even then it changes only a sliver", moved < 0.05,
+              f"{100*moved:.2f}% of faces")
+        check("the palette survives the optimizer", palw == pal0)
+        tcl = [l.strip() for l in (r.stdout or "").splitlines()
+               if "toolchanges" in l]
+        check("it reports the toolchange saving", bool(tcl),
+              tcl[0] if tcl else "")
+
+    print("\nrepair_3mf on P2 output")
+    rep = work / "rep.3mf"
+    r = run([PY, HERE / "repair_3mf.py", out, "-o", rep])
+    check("repair runs", r.returncode == 0, (r.stderr or "")[-120:])
+    if rep.exists():
+        from mesh3mf import read_3mf
+        m = read_3mf(rep).mesh
+        f = np.asarray(m.triangles, np.int64)
+        e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]])
+        _u, c = np.unique(np.sort(e, axis=1), axis=0, return_counts=True)
+        check("no non-manifold edges remain", int((c > 2).sum()) == 0)
+        # winding: two faces sharing an edge must traverse it oppositely
+        fwd = e[:, 0] < e[:, 1]
+        key = np.sort(e, axis=1)
+        _uu, inv = np.unique(key, axis=0, return_inverse=True)
+        o = np.argsort(inv, kind="stable")
+        inv_s, fwd_s = inv[o], fwd[o]
+        st = np.searchsorted(inv_s, np.arange(inv_s[-1] + 1), side="left")
+        en = np.searchsorted(inv_s, np.arange(inv_s[-1] + 1), side="right")
+        pr = (en - st) == 2
+        bad = int((fwd_s[st[pr]] == fwd_s[st[pr] + 1]).sum())
+        check("winding is consistent everywhere", bad == 0,
+              f"{bad} inconsistent edge(s)")
+        lr, _, _ = face_labels(rep)
+        check("repair keeps a colour for every face",
+              len(lr) == len(np.asarray(m.triangles)))
+
+    print("\nverify_3mf accepts the result")
+    r = run([PY, HERE / "verify_3mf.py", rep])
+    check("verify passes", "=> passed" in (r.stdout or ""))
+
+    print("\nstyles")
+    import styles
+    check("all three looks exist",
+          set(styles.STYLES) == {"pixar", "realistic", "funky"})
+    rs = styles.get("realistic")
+    check("realistic does NOT enlarge the head", rs["proportion"] is None,
+          "that pass exists to make the head ~40% of frame")
+    check("realistic FORBIDS enlarged eyes, not merely omits it",
+          "do NOT enlarge" in rs["extra"] or "NATURAL, REALISTIC size"
+          in rs["extra"])
+    for k in ("pixar", "funky"):
+        check(f"{k} asks for oversized eyes",
+              "oversized" in styles.STYLES[k]["extra"])
+    check("realistic's second pass keeps natural eyes",
+          "NATURAL" in styles.keep_prompt("realistic").upper())
+    check("pixar's second pass defends the big eyes",
+          "shrink" in styles.keep_prompt("pixar").lower())
+    for k in styles.STYLES:
+        check(f"{k} forbids ombre hair", "ombre" in styles.STYLES[k]["extra"])
+
+    print("\nmillimetre thresholds convert per mesh")
+    r = run([PY, HERE / "paint_exact.py", glb, "--geometry", geo,
+             "-o", work / "mm.3mf", "--palette", PAL, "--height", 120,
+             "-k", 8, "--open-mm", f"{PAL.split(',')[-1]}=1.0"])
+    check("--open-mm reports the radius it derived",
+          "-> radius" in (r.stdout or ""),
+          [l.strip() for l in (r.stdout or "").splitlines()
+           if "-> radius" in l][:1])
+
+    print(f"\n{OK} passed, {BAD} failed")
+    print(f"\nworkspace kept at {work}")
+    return 1 if BAD else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

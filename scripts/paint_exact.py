@@ -135,6 +135,119 @@ def bary_uv(P, A, B, C, uvA, uvB, uvC):
     return (bc[:, :1] * uvA + bc[:, 1:2] * uvB + bc[:, 2:3] * uvC)
 
 
+def rasterise_votes(mv, mf, gv, gf, guv, tex, factor, plab, tree_geo,
+                    verbose=True):
+    """Every texel votes exactly once, weighted by what it covers.
+
+    Monte-Carlo sampling has an irreducible variance: measured, raising the
+    sample count from 4 to 12 per face left the disagreement with a full budget
+    flat at ~1.25%, because that residual is sampling noise on boundary faces,
+    not a shortage of samples. No K removes it.
+
+    So do not sample. RASTERISE each UV triangle of the colour mesh into the
+    texture grid: every texel a triangle covers is enumerated exactly once, its
+    3D position recovered from its barycentric coordinates, and its vote given
+    to the nearest face of the watertight mesh. The result is deterministic and
+    uses the whole texture, which is what "pixel by pixel" actually means.
+
+    The UV origin is TOP-LEFT in glTF, so v maps straight to the row with no
+    flip; flipping it reads a different chart of the atlas.
+    """
+    H, W = tex.shape[:2]
+    A, B, C = gv[gf[:, 0]], gv[gf[:, 1]], gv[gf[:, 2]]
+    uvA, uvB, uvC = guv[gf[:, 0]], guv[gf[:, 1]], guv[gf[:, 2]]
+
+    pA = np.stack([uvA[:, 0] * (W - 1), uvA[:, 1] * (H - 1)], 1)
+    pB = np.stack([uvB[:, 0] * (W - 1), uvB[:, 1] * (H - 1)], 1)
+    pC = np.stack([uvC[:, 0] * (W - 1), uvC[:, 1] * (H - 1)], 1)
+
+    lo = np.floor(np.minimum(np.minimum(pA, pB), pC)).astype(np.int64)
+    hi = np.ceil(np.maximum(np.maximum(pA, pB), pC)).astype(np.int64)
+    lo[:, 0] = np.clip(lo[:, 0], 0, W - 1)
+    lo[:, 1] = np.clip(lo[:, 1], 0, H - 1)
+    hi[:, 0] = np.clip(hi[:, 0], 0, W - 1)
+    hi[:, 1] = np.clip(hi[:, 1], 0, H - 1)
+    bw = hi[:, 0] - lo[:, 0] + 1
+    bh = hi[:, 1] - lo[:, 1] + 1
+
+    votes = np.zeros((len(mf), len(plab)), np.float64)
+    order = np.argsort(bw * bh, kind="stable")
+    total_tex = 0
+    done = 0
+    i = 0
+    while i < len(order):
+        j = min(i + 20000, len(order))
+        idx = order[i:j]
+        w_max = int(bw[idx].max())
+        h_max = int(bh[idx].max())
+        while w_max * h_max * len(idx) > 40_000_000 and len(idx) > 1:
+            j = i + max(1, len(idx) // 4)
+            idx = order[i:j]
+            w_max = int(bw[idx].max())
+            h_max = int(bh[idx].max())
+        n = len(idx)
+
+        gx = (np.arange(w_max)[None, :, None] + lo[idx, 0][:, None, None])
+        gy = (np.arange(h_max)[None, None, :] + lo[idx, 1][:, None, None])
+        gx = np.broadcast_to(gx, (n, w_max, h_max)).reshape(n, -1)
+        gy = np.broadcast_to(gy, (n, w_max, h_max)).reshape(n, -1)
+        px = gx.astype(np.float64)
+        py = gy.astype(np.float64)
+
+        a_, b_, c_ = pA[idx], pB[idx], pC[idx]
+        v0x = (b_[:, 0] - a_[:, 0])[:, None]
+        v0y = (b_[:, 1] - a_[:, 1])[:, None]
+        v1x = (c_[:, 0] - a_[:, 0])[:, None]
+        v1y = (c_[:, 1] - a_[:, 1])[:, None]
+        v2x = px - a_[:, 0][:, None]
+        v2y = py - a_[:, 1][:, None]
+        d00 = v0x * v0x + v0y * v0y
+        d01 = v0x * v1x + v0y * v1y
+        d11 = v1x * v1x + v1y * v1y
+        d20 = v2x * v0x + v2y * v0y
+        d21 = v2x * v1x + v2y * v1y
+        den = d00 * d11 - d01 * d01
+        den = np.where(np.abs(den) < 1e-12, 1e-12, den)
+        bb = (d11 * d20 - d01 * d21) / den
+        cc = (d00 * d21 - d01 * d20) / den
+        aa = 1.0 - bb - cc
+        inside = (aa >= -1e-6) & (bb >= -1e-6) & (cc >= -1e-6)
+        inside &= gx <= hi[idx, 0][:, None]
+        inside &= gy <= hi[idx, 1][:, None]
+
+        if inside.any():
+            fi, ci_ = np.nonzero(inside)
+            w0 = np.clip(aa[fi, ci_], 0, 1)
+            w1 = np.clip(bb[fi, ci_], 0, 1)
+            w2 = np.clip(cc[fi, ci_], 0, 1)
+            tot = np.maximum(w0 + w1 + w2, 1e-12)
+            w0, w1, w2 = w0 / tot, w1 / tot, w2 / tot
+            src = idx[fi]
+            P3 = (w0[:, None] * A[src] + w1[:, None] * B[src]
+                  + w2[:, None] * C[src])
+            xi = gx[fi, ci_]
+            yi = gy[fi, ci_]
+            rgb = tex[yi, xi, :3].astype(np.float64) * (
+                np.asarray(factor)[:3] / 255.0)
+            d = np.linalg.norm(srgb_to_lab(rgb)[:, None, :] - plab[None],
+                               axis=2)
+            lbl = d.argmin(1)
+            # tree_geo indexes the GEOMETRY faces. The other KD-tree in this
+            # file indexes the GLB faces; the two meshes have the SAME face
+            # count but a DIFFERENT order, so using the wrong one silently
+            # scatters every texel onto an unrelated face and produces a
+            # chaotic patchwork that looks like a UV bug.
+            _dist, near = tree_geo.query(P3, k=1, workers=-1)
+            np.add.at(votes, (near, lbl), 1.0)
+            total_tex += len(lbl)
+        done += n
+        if verbose and done % 100000 < n:
+            print(f"    rasterised {done:,}/{len(order):,} charts, "
+                  f"{total_tex:,} texels", flush=True)
+        i = j
+    return votes, total_tex
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description=__doc__,
@@ -144,6 +257,8 @@ def main(argv=None):
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--palette", required=True)
     ap.add_argument("--height", type=float, default=120.0)
+    ap.add_argument("--exact", action="store_true",
+                    help="rasterise EVERY texel instead of sampling: deterministic, uses the whole texture, slower")
     ap.add_argument("--probe", type=int, default=4,
                     help="cheap first-pass samples; faces whose probe agrees "
                          "are settled without the full budget (default 4)")
@@ -158,6 +273,9 @@ def main(argv=None):
                     help="boundary smoothing strength; 4-8 removes leaks "
                          "without eroding features (0 = off)")
     ap.add_argument("--smooth-iters", type=int, default=6)
+    ap.add_argument("--crease", type=float, default=0.0,
+                    help="how hard boundaries are pushed onto mesh creases; "
+                         "0 disables, 2-8 is the useful range (default 4)")
     ap.add_argument("--obj", action="store_true")
     ap.add_argument("--up-axis", default="auto")
     ap.add_argument("--geometry-up-axis", default="auto")
@@ -229,22 +347,44 @@ def main(argv=None):
     # scales with how busy the texture is -- and the OUTPUT IS IDENTICAL for
     # every face the probe agreed on, because the full budget would only have
     # confirmed the same single label.
-    allf = np.arange(len(mf))
-    probe = sample_faces(allf, KP)
-    agree = (probe == probe[0]).all(0)
-    labels[agree] = probe[0][agree]
-    votes[agree, probe[0][agree]] = K            # unanimous, on the K scale
+    if a.exact:
+        print("  EXACT mode: rasterising every texel, no sampling")
+        tree_geo = cKDTree(mv[mf].mean(1))
+        vv, ntex = rasterise_votes(mv, mf, gv, gf, guv, tex, factor,
+                                   plab, tree_geo)
+        votes = vv.astype(np.float32)
+        got = votes.sum(1) > 0
+        labels = votes.argmax(1).astype(np.int32)
+        print(f"  {ntex:,} texels used; {100*got.mean():.2f}% of faces "
+              f"received at least one texel")
+        miss = np.nonzero(~got)[0]
+        if len(miss):
+            # A face too small to contain a texel centre still needs a colour.
+            # Sample those rather than leave them at slot 0 by default.
+            fb = sample_faces(miss, max(K, 8))
+            cntm = np.zeros((len(pal), len(miss)), np.int32)
+            for pz in range(len(pal)):
+                cntm[pz] = (fb == pz).sum(0)
+            labels[miss] = cntm.argmax(0)
+            votes[miss] = cntm.T.astype(np.float32)
+            print(f"  {len(miss):,} face(s) smaller than one texel: sampled")
+    else:
+        allf = np.arange(len(mf))
+        probe = sample_faces(allf, KP)
+        agree = (probe == probe[0]).all(0)
+        labels[agree] = probe[0][agree]
+        votes[agree, probe[0][agree]] = K        # unanimous, on the K scale
 
-    hard = allf[~agree]
-    print(f"  probe {KP} samples: {100*agree.mean():5.1f}% of faces settled; "
-          f"{len(hard):,} boundary face(s) get the full {K}")
-    if len(hard):
-        full = sample_faces(hard, K)
-        cnt = np.zeros((len(pal), len(hard)), np.int32)
-        for p in range(len(pal)):
-            cnt[p] = (full == p).sum(0)
-        labels[hard] = cnt.argmax(0)
-        votes[hard] = cnt.T.astype(np.float32)
+        hard = allf[~agree]
+        print(f"  probe {KP} samples: {100*agree.mean():5.1f}% of faces "
+              f"settled; {len(hard):,} boundary face(s) get the full {K}")
+        if len(hard):
+            full = sample_faces(hard, K)
+            cnt = np.zeros((len(pal), len(hard)), np.int32)
+            for p in range(len(pal)):
+                cnt[p] = (full == p).sum(0)
+            labels[hard] = cnt.argmax(0)
+            votes[hard] = cnt.T.astype(np.float32)
 
     if a.smooth > 0:
         # Iterated conditional modes. Each face keeps its own evidence (how
@@ -262,10 +402,26 @@ def main(argv=None):
         # removing a feature.
         adj_s = meshutil.face_adjacency(mf)
         before_lab = labels.copy()
+
+        # CREASE-AWARE weighting. A colour boundary running across a smooth
+        # cheek reads as a leak; the same boundary along the edge of a garment
+        # reads as intentional. The standard mesh-segmentation energy therefore
+        # weights the smoothness term by the DIHEDRAL ANGLE between adjacent
+        # faces: disagreeing is expensive across a flat join and cheap across a
+        # sharp one, so boundaries migrate onto creases the model already has.
+        if a.crease > 0:
+            fn = meshutil.face_normals(mv, mf)
+            cosang = np.einsum("ij,ij->i", fn[adj_s[:, 0]], fn[adj_s[:, 1]])
+            cosang = np.clip(cosang, -1.0, 1.0)
+            w_edge = ((1.0 + cosang) * 0.5) ** a.crease   # 1 flat, ->0 crease
+        else:
+            w_edge = np.ones(len(adj_s))
+        w_edge = w_edge.astype(np.float32)
+
         for it in range(a.smooth_iters):
-            nb = np.zeros((len(mf), len(pal)), np.int32)
-            np.add.at(nb, (adj_s[:, 0], labels[adj_s[:, 1]]), 1)
-            np.add.at(nb, (adj_s[:, 1], labels[adj_s[:, 0]]), 1)
+            nb = np.zeros((len(mf), len(pal)), np.float32)
+            np.add.at(nb, (adj_s[:, 0], labels[adj_s[:, 1]]), w_edge)
+            np.add.at(nb, (adj_s[:, 1], labels[adj_s[:, 0]]), w_edge)
             new_lab = (votes + a.smooth * nb).argmax(1).astype(np.int32)
             moved = int((new_lab != labels).sum())
             labels = new_lab

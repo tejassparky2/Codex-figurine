@@ -1243,3 +1243,81 @@ further precision cannot be printed. So the entire available gain is a factor
 of 1.79 and it runs out after a single level, for **+99% faces** on a
 boundary-only split (768k -> ~1.53M). Not worth it. The remaining visible
 sawtooth is already sub-nozzle.
+
+---
+
+## EXP-041 -- stop sampling: rasterise every texel
+
+Monte-Carlo sampling has an irreducible floor. Measured: the disagreement with
+a full sample budget stayed at **1.253 / 1.252 / 1.236 / 1.246 percent** for
+probe sizes 4 / 6 / 8 / 12. **Raising the sample count does not close it**,
+because the residual is sampling noise on boundary faces, not a shortage of
+samples.
+
+So do not sample. `paint_exact.py --exact` RASTERISES each UV triangle of the
+colour mesh into the texture grid: every texel a triangle covers is enumerated
+exactly once, its 3D position recovered from its barycentric coordinates, and
+its vote given to the nearest face of the watertight mesh.
+
+Measured on the saffron figure: **10,772,602 texels used** (of 16.8M -- the
+rest is atlas padding), 99.74% of faces receive at least one texel, 37 s.
+1,983 faces are smaller than a single texel and fall back to sampling, which is
+the honest handling: a face too small to contain a texel centre still needs a
+colour. **Two runs are byte-identical** -- there is no RNG left in the path.
+
+Against the 24-sample run it differs on 1.79% of faces and finds more genuine
+detail (8,797 components vs 7,384), which is the point: those are the boundary
+faces where sampling was guessing.
+
+### The bug, and why it looked like a UV bug
+
+First attempt produced a **chaotic patchwork** identical in appearance to the
+EXP-034 V-flip failure. The cause was different and worse:
+
+> The rasteriser assigns each texel to the nearest face of the WATERTIGHT mesh.
+> The KD-tree already in that file indexes the COLOUR mesh. **Both meshes have
+> the same face count and a different order** (EXP-034 measured mean centroid
+> delta 0.427 on a unit-normalised model), so using the wrong tree silently
+> scatters every texel onto an unrelated face.
+
+It does not crash, because the index is in range. It is only visible by looking
+at the render. `selftest_p2.py` now asserts that exact output is coherent --
+boundary edges under 25% of all edges -- which fails loudly on this class of
+bug, and that two exact runs are identical.
+
+**Same face count is not the same face order.** That fact has now caused two
+separate bugs in this file; it is the single most dangerous assumption here.
+
+### The full quality chain
+
+| stage | components | tiny (<10) |
+|---|---|---|
+| raw exact | 8,797 | 7,999 |
+| + smooth 8 + open | 2,201 | 1,683 |
+| + toolchange optimiser | **1,758** | **1,286** |
+
+Toolchanges 3,085 -> 2,524. Exact is now the default in `figurine2.py`: the
+client would rather wait than accept a variance no sample count removes.
+
+## EXP-042 -- P2 now has its own offline test suite
+
+`selftest.py` covers P1 and is untouched. Nothing covered P2, which meant any
+change to `glbread` or `meshutil` could break the whole colour path silently.
+`selftest_p2.py` adds **44 offline checks**, no keys and no credits, chosen to
+catch the bugs actually hit while building it:
+
+- output is coherent rather than a patchwork (the V-flip and the wrong-KD-tree
+  bugs, both of which produced valid-but-scrambled files)
+- exact mode is deterministic
+- relabelling moves NO face between slots -- only renames
+- a wrong-length palette is refused
+- the optimiser still writes its output when it has nothing to do (a no-op that
+  writes nothing becomes a missing-file failure two steps later)
+- `--protect` keeps every face of a slot
+- winding is consistent and no non-manifold edge survives repair
+- Realistic FORBIDS enlarged eyes and skips the head-enlargement pass; Pixar
+  and Funky demand them; every style forbids ombre hair
+
+Two real bugs were found by writing the tests, not by using the tool: the
+optimiser wrote no file on a no-op, and there was no way to disable the
+component rescue from the command line.

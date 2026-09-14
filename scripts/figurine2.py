@@ -38,6 +38,8 @@ DEFAULT_K = 24
 # Boundary smoothing. Measured: components 7,382 -> 3,149 and tiny specks
 # 6,605 -> 2,493 at lambda 8, without eroding the tilak or the eyes.
 SMOOTH = 8
+# Rasterise every texel rather than sampling. Slower, deterministic, exact.
+EXACT = True
 
 
 # ---------------------------------------------------------------- console
@@ -262,9 +264,14 @@ def write_notes(d):
 def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
     ensure_dir(d["work"])
     out = d["work"] / f"{stem}_p2_{tag}{n}.3mf"
+    # EXACT by default: every texel votes once, deterministically. Sampling
+    # has an irreducible ~1.25% variance no sample count removes, and the
+    # client would rather wait than accept it.
     args = [PY, S / "paint_exact.py", glb, "--geometry", geo, "-o", out,
             "--palette", assign, "--height", height, "-k", K, "--obj",
             "--smooth", SMOOTH]
+    if EXACT:
+        args.append("--exact")
     for o in opens:
         args += ["--open-mm", o]
     if not run(args, f"{n}-slot copy, {K} texture samples per face"):

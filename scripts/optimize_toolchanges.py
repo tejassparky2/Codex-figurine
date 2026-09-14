@@ -136,7 +136,11 @@ def main(argv=None):
     if a.min_faces <= 0:
         a.min_faces = max(1, int(round(a.min_area / mean_face)))
     if a.keep_component <= 0:
-        a.keep_component = max(1, int(round(a.keep_area / mean_face)))
+        # --keep-area 0 disables the rescue entirely. Without this there is no
+        # way to turn it off: any positive face count rescues every component
+        # at or above it, and 1 rescues everything.
+        a.keep_component = (0 if a.keep_area <= 0
+                            else max(1, int(round(a.keep_area / mean_face))))
     print(f"  mean face {mean_face:.4f} mm2  ->  min-faces {a.min_faces}, "
           f"keep-component {a.keep_component}")
 
@@ -190,7 +194,11 @@ def main(argv=None):
           f"{100*areas[wasteful].sum()/areas.sum():.3f}% of area)")
 
     if not wasteful.any():
-        print("  nothing to do.")
+        # Still WRITE the file. A pipeline step that silently produces no
+        # output turns "nothing to do" into a missing-file failure two steps
+        # later, which is a far worse outcome than copying a few megabytes.
+        write_colorgroup_3mf(Path(a.out), v, f, ci, pal)
+        print(f"  nothing to do -- copied unchanged to {a.out}")
         return 0
 
     # Reassign each wasteful face to the commonest colour among its neighbours,
