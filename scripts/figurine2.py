@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""P2 menu driver -- art-driven, per-face exact painting.
+
+    python scripts/figurine2.py                  # menu
+    python scripts/figurine2.py --job rayaru     # job preselected
+    python scripts/figurine2.py --job rayaru --step 1
+
+P2 differs from P1 (`figurine.py`) in ONE place -- how a face gets its colour --
+but that changes what the palette should be, so the whole colour half differs:
+
+    P1  texture -> per VERTEX -> quantise -> face = majority of its 3 corners
+        palette clustered from the MODEL surface, area-weighted
+
+    P2  texture -> K samples INSIDE each face -> quantise -> face = area mode
+        palette clustered from the ART, saliency-damped, with a coverage check,
+        then relabelled so the ART's clean colours are what print
+
+P1 is untouched by this script. Both read the same GLB + geometry pair, so you
+can run either on any job and compare (step 4).
+
+Self-contained on purpose: P1 may change, and P2 should not break when it does.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _common import ROOT, IMAGE_EXTS, ensure_dir  # noqa: E402
+
+PY = sys.executable
+S = Path(__file__).resolve().parent
+PROJECTS = ROOT / "projects"
+DEFAULT_HEIGHT = 120.0
+DEFAULT_K = 24
+
+
+# ---------------------------------------------------------------- console
+def say(m=""):
+    print(m, flush=True)
+
+
+def rule(t=""):
+    say("\n" + "=" * 72)
+    if t:
+        say(t)
+        say("=" * 72)
+
+
+def ask(prompt, default=None):
+    sfx = f" [{default}]" if default not in (None, "") else ""
+    try:
+        got = input(f"{prompt}{sfx}: ").strip()
+    except EOFError:
+        got = ""
+    return got or (default if default is not None else "")
+
+
+def ask_yes(prompt, default=True):
+    got = ask(f"{prompt} ({'Y/n' if default else 'y/N'})", "").lower()
+    return default if not got else got.startswith("y")
+
+
+def run(args, why=""):
+    rule("$ " + " ".join(str(a) for a in args))
+    if why:
+        say(why + "\n")
+    if subprocess.run([str(a) for a in args]).returncode != 0:
+        say("\n!! step FAILED. Nothing after this ran.")
+        return False
+    return True
+
+
+def capture(args):
+    return subprocess.run([str(a) for a in args], capture_output=True, text=True)
+
+
+def images_in(d: Path):
+    return ([] if not d.is_dir()
+            else sorted(p for p in d.iterdir()
+                        if p.suffix.lower() in IMAGE_EXTS))
+
+
+def pick(paths, what, allow_none=False):
+    paths = list(paths)
+    if not paths:
+        return None
+    if len(paths) == 1 and not allow_none:
+        say(f"  using {what}: {paths[0].name}")
+        return paths[0]
+    say(f"\n  which {what}?")
+    for i, p in enumerate(paths, 1):
+        say(f"   {i}) {p.name}")
+    got = ask("  number", "1")
+    try:
+        return paths[int(got) - 1]
+    except Exception:
+        return paths[0]
+
+
+# ---------------------------------------------------------------- job
+def dirs(job):
+    b = PROJECTS / job
+    return {"base": b, "input": b / "input", "approved": b / "approved",
+            "models": b / "models"}
+
+
+def pick_job(preset):
+    if preset:
+        ensure_dir(PROJECTS / preset / "input")
+        return preset
+    ensure_dir(PROJECTS)
+    have = sorted(p.name for p in PROJECTS.iterdir() if p.is_dir())
+    if have:
+        say("\njobs:")
+        for i, n in enumerate(have, 1):
+            say(f"   {i}) {n}")
+        say("   n) new")
+        g = ask("pick a job, or n", "n")
+        if g.isdigit() and 1 <= int(g) <= len(have):
+            return have[int(g) - 1]
+    name = ""
+    while not name:
+        name = "".join(c for c in ask("new job slug").strip()
+                       if c.isalnum() or c in "-_")
+    ensure_dir(PROJECTS / name / "input")
+    ensure_dir(PROJECTS / name / "models")
+    say(f"  -> projects/{name}/ created. Put the art in input/ and the")
+    say(f"     <name>_textured.glb + <name>_geometry.3mf in models/.")
+    return name
+
+
+def find_parts(job):
+    """The three things P2 needs: art, textured GLB, watertight geometry."""
+    d = dirs(job)
+    glbs = sorted(d["models"].glob("*_textured.glb"))
+    if not glbs:
+        say(f"\n  !! no *_textured.glb in {d['models']}")
+        say("     Drop a Tripo textured GLB and its matching *_geometry.3mf")
+        say("     there. BOTH HALVES MUST COME FROM THE SAME TRIPO TASK, or")
+        say("     they do not share a coordinate frame and the fusion is")
+        say("     meaningless -- nothing downstream can detect that for you.")
+        return None
+    glb = pick(glbs, "textured GLB")
+    stem = glb.name[: -len("_textured.glb")]
+    geo = d["models"] / f"{stem}_geometry.3mf"
+    if not geo.exists():
+        geo = pick(sorted(d["models"].glob("*_geometry.3mf")), "geometry 3MF")
+        if not geo:
+            say("  !! no geometry 3MF -- P2 paints the watertight mesh.")
+            return None
+    cands = images_in(d["approved"]) + images_in(d["input"])
+    art = next((q for q in cands if q.stem == stem), None) or \
+        (cands[0] if cands else None)
+    if art is None:
+        say(f"\n  !! no art found in {d['input']} or {d['approved']}")
+        say("     P2 takes its palette FROM THE ART. Without it, use step 2")
+        say("     and supply a palette yourself.")
+    return stem, glb, geo, art, d
+
+
+# ---------------------------------------------------------------- palette
+def art_palette(art, glb, n, extra=()):
+    r = capture([PY, S / "palette_from_input.py", art, "--glb", glb,
+                 "-n", n, *extra])
+    lines = (r.stdout or "").splitlines()
+    assign = printed = None
+    for i, l in enumerate(lines):
+        if l.startswith("--- ASSIGN"):
+            assign = lines[i + 1].strip()
+        if l.startswith("--- PRINT"):
+            printed = lines[i + 1].strip()
+    for l in lines:
+        if any(k in l for k in ("reserved a", "NOT REPRESENTED", "!!",
+                                "every art colour", "mean dE")):
+            say("  " + l.strip())
+    if not assign:
+        say((r.stdout or "")[-400:])
+        say((r.stderr or "")[-400:])
+    return assign, printed
+
+
+def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
+    out = d["models"] / f"{stem}_p2_{tag}{n}.3mf"
+    args = [PY, S / "paint_exact.py", glb, "--geometry", geo, "-o", out,
+            "--palette", assign, "--height", height, "-k", K, "--obj"]
+    for o in opens:
+        args += ["--open", o]
+    if not run(args, f"{n}-slot copy, {K} texture samples per face"):
+        return None
+    if printed:
+        rel = out.with_name(out.stem + "_art.3mf")
+        if run([PY, S / "recolor_slots.py", out, "-o", rel,
+                "--palette", printed],
+               "relabel slots to the ART's clean colours"):
+            out = rel
+    fixed = out.with_name(out.stem + "_final.3mf")
+    if run([PY, S / "repair_3mf.py", out, "-o", fixed],
+           "winding + non-manifold + hole repair"):
+        out = fixed
+    views = out.with_name(out.stem + "_views.png")
+    run([PY, S / "render_3mf.py", out, "-o", views],
+        "MANDATORY. This is what the slicer shows. Never --preview.")
+    run([PY, S / "verify_3mf.py", out], "MANDATORY structural check")
+    return out, views
+
+
+def default_opens(assign):
+    """Open the lightest and darkest slots a little.
+
+    Per-face sampling resolves genuine fabric grain as well as genuine
+    features, and at 5 filaments the grain reads as speckle. Opening BOTH ends
+    of the tonal range removes it; radii stay small because brows, lashes and
+    trim lines are legitimately thin (EXP-023, EXP-032c).
+    """
+    p = [h.strip() for h in assign.split(",") if h.strip()]
+    return [f"{p[-1]}=3", f"{p[0]}=2"] if len(p) >= 2 else []
+
+
+# ---------------------------------------------------------------- steps
+def step_paint(job, custom=False):
+    got = find_parts(job)
+    if not got:
+        return
+    stem, glb, geo, art, d = got
+    if art is None and not custom:
+        return
+
+    n_print = int(ask("  slots the printer can do", "5"))
+    n_hi = int(ask("  slots for the high-fidelity copy", "9"))
+    height = float(ask("  height mm", str(DEFAULT_HEIGHT)))
+    K = int(ask("  texture samples per face (12-24 is the useful range)",
+                str(DEFAULT_K)))
+
+    made = []
+    for tag, n in (("print", n_print), ("hifi", n_hi)):
+        rule(f"P2 {tag.upper()} -- {n} slot(s)")
+        if custom:
+            assign = ask("  palette (used for BOTH gathering and printing)")
+            printed = None
+            if not assign:
+                say("  nothing given, skipping.")
+                continue
+        else:
+            say(f"  palette from the art: {art.name}")
+            assign, printed = art_palette(art, glb, n)
+            if not assign:
+                continue
+        opens = default_opens(assign)
+        if not ask_yes(f"  clean speckle with --open {' '.join(opens)}?", True):
+            opens = []
+        r = paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens)
+        if r:
+            made.append((tag, n, *r))
+
+    rule("P2 DONE")
+    for tag, n, out, views in made:
+        say(f"  {n:2d} slots  {out.name}")
+        say(f"            {'prints as-is' if tag == 'print' else 'map slots to spools yourself'}")
+        say(f"            views: {views.name}")
+    say("\n  Open the views PNGs and compare against the art.")
+    say("  Re-run freely -- painting costs nothing and spends no credits.")
+
+
+def step_analyse(job):
+    got = find_parts(job)
+    if not got:
+        return
+    stem, glb, geo, art, d = got
+    if art is None:
+        return
+    n = int(ask("  slots to analyse", "5"))
+    rule("ANALYSIS ONLY -- nothing is written")
+    run([PY, S / "palette_from_input.py", art, "--glb", glb, "-n", n],
+        "art palette, tone alignment, and per-colour coverage on the model")
+    say("\n  A colour flagged NOT REPRESENTED is in your art but has almost no")
+    say("  surface on the model. That is usually the TEXTURE missing it, not")
+    say("  the palette -- check the GLB before changing slots.")
+
+
+def step_compare(job):
+    """Render a P1 file and a P2 file of the same model side by side."""
+    d = dirs(job)
+    files = sorted(p for p in d["models"].glob("*.3mf")
+                   if not p.name.endswith(("_geometry.3mf", "_painted.3mf")))
+    if len(files) < 2:
+        say("\n  !! need at least two coloured 3MFs in models/ to compare.")
+        return
+    a = pick(files, "FIRST file (e.g. the P1 output)", allow_none=True)
+    b = pick(files, "SECOND file (e.g. the P2 output)", allow_none=True)
+    if not a or not b or a == b:
+        say("  need two different files.")
+        return
+    ang = ask("  angle to compare", "180")
+    outs = []
+    for i, f in enumerate((a, b)):
+        o = d["models"] / f"_cmp{i}.png"
+        if not run([PY, S / "render_3mf.py", f, "-o", o,
+                    "--angles", ang, "--width", 900, "--height", 1100]):
+            return
+        outs.append(o)
+    dest = d["models"] / f"compare_{a.stem}_vs_{b.stem}.png"
+    code = (
+        "from PIL import Image, ImageDraw;"
+        f"ims=[Image.open(r'{outs[0]}'),Image.open(r'{outs[1]}')];"
+        "w,h=ims[0].size;box=(int(0.28*w),int(0.08*h),int(0.80*w),int(0.52*h));"
+        "cs=[i.crop(box) for i in ims];W,H=cs[0].size;"
+        "o=Image.new('RGB',(W*2+16,H+28),(245,245,245));"
+        "o.paste(cs[0],(0,28));o.paste(cs[1],(W+16,28));"
+        "d=ImageDraw.Draw(o);"
+        f"d.text((6,8),r'{a.name}',fill=(0,0,0));"
+        f"d.text((W+22,8),r'{b.name}',fill=(0,0,0));"
+        f"o.save(r'{dest}')")
+    subprocess.run([str(PY), "-c", code])
+    for o in outs:
+        o.unlink(missing_ok=True)
+    say(f"\n  -> {dest}")
+    say("  Look at boundaries and small features -- that is where the two")
+    say("  methods differ. Flat areas will look identical.")
+
+
+def step_verify(job):
+    d = dirs(job)
+    files = sorted(p for p in d["models"].glob("*.3mf")
+                   if not p.name.endswith("_geometry.3mf"))
+    f = pick(files, "3MF to check", allow_none=True)
+    if not f:
+        say("  !! nothing to check.")
+        return
+    run([PY, S / "render_3mf.py", f, "-o", f.with_name(f.stem + "_views.png")])
+    run([PY, S / "verify_3mf.py", f])
+
+
+def step_bambu(job):
+    d = dirs(job)
+    files = [p for p in sorted(d["models"].glob("*.3mf"))
+             if not p.name.endswith(("_geometry.3mf", "_painted.3mf"))]
+    f = pick(files, "coloured 3MF", allow_none=True)
+    if not f:
+        say("  !! nothing to convert.")
+        return
+    out = f.with_name(f.stem + "_painted.3mf")
+    if run([PY, S / "colorgroup_to_painted.py", f, "-o", out],
+           "bare colorgroup 3MF -> Bambu project with paint_color"):
+        run([PY, S / "verify_3mf.py", out])
+        say("\n  Load filaments in SLOT ORDER as printed above, or every")
+        say("  region shows the wrong colour.")
+
+
+MENU = [
+    ("1", "Paint from the ART      -> print + hifi copies (free)", step_paint),
+    ("2", "Paint with MY palette   -> same, palette you type",
+     lambda j: step_paint(j, custom=True)),
+    ("3", "Analyse only            -> palette + coverage, writes nothing",
+     step_analyse),
+    ("4", "Compare two files       -> side-by-side render (P1 vs P2)",
+     step_compare),
+    ("5", "Verify + render a 3MF", step_verify),
+    ("6", "Convert for the slicer  -> Bambu project", step_bambu),
+]
+
+
+def menu(job):
+    while True:
+        d = dirs(job)
+        rule(f"P2  job: {job}")
+        say(f"  art     : {len(images_in(d['input']) + images_in(d['approved']))}")
+        say(f"  models  : {len(list(d['models'].glob('*_textured.glb')))} GLB, "
+            f"{len(list(d['models'].glob('*_geometry.3mf')))} geometry")
+        say(f"  P2 files: {len(list(d['models'].glob('*_p2_*_final.3mf')))}")
+        say("\n  what do you want to do?")
+        for k, label, _ in MENU:
+            say(f"   {k}) {label}")
+        say("   j) switch job     q) quit")
+        g = ask("\n  choice", "q").lower()
+        if g in ("q", "quit", "exit"):
+            return
+        if g == "j":
+            job = pick_job(None)
+            continue
+        for k, _, fn in MENU:
+            if g == k:
+                try:
+                    fn(job)
+                except KeyboardInterrupt:
+                    say("\n  interrupted.")
+                break
+        else:
+            say("  ?")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="P2 driver: art-driven exact paint.")
+    ap.add_argument("--job")
+    ap.add_argument("--step")
+    a = ap.parse_args(argv)
+    say("figurines P2 -- art-driven, per-face exact painting")
+    say(f"root: {ROOT}")
+    job = pick_job(a.job)
+    if a.step:
+        for k, _, fn in MENU:
+            if a.step == k:
+                return fn(job)
+        say(f"no such step {a.step!r}")
+        return
+    menu(job)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        say("\nbye.")
