@@ -1,0 +1,121 @@
+# figurines — project context
+
+Photo → Pixar render → 3D model → coloured multi-filament 3MF for printing.
+
+Built from a pipeline specification (the "document"). `README.md` is the full
+spec. `docs/auto_coloring.md` is the experiment log — the measured "why" behind
+every tuning knob. `skills/` holds four procedure skills that carry the negative
+results; **move them to `.claude/skills/` so they load automatically** (see
+"First actions" below).
+
+## Two hard gates — do not cross either one silently
+
+1. **Approval gate, end of Stage 2.** Stages 1–2 are cheap fal.ai image
+   generation. Stage 3 spends real Tripo credits (~35/model). Never run a Tripo
+   command until a human has approved a specific render. The approved file goes
+   in `projects/<slug>/approved/`, and that folder is the sole input to Stage 3.
+   `live_test.py --stage 3456` refuses to start if it is empty — that refusal is
+   a feature, not an obstacle to route around.
+2. **Verification gate, Stage 5.** A coloured 3MF that passes every
+   programmatic check can still open blank or wrongly-coloured in the slicer.
+   `render_3mf.py` and `verify_3mf.py` both run, every time, on every file.
+
+## Cost model — where to spend effort
+
+Tripo generation is the only expensive step and is **run once per image**; its
+artefacts are cached on disk (`<n>_tasks.json`, `<n>_textured.glb`,
+`<n>_geometry.3mf`) and re-used. Colour tuning is free and local — iterate
+there endlessly. **Never delete `<n>_tasks.json`**: Tripo has no task-listing
+endpoint, so an id that never reached disk is a paid-for orphan.
+
+## State of the build
+
+**Verified offline, 25/25 passing** — run `python scripts/selftest.py` (no keys,
+no network, no credits). Covers the 3MF round trip in both encodings, GLB
+parsing and texture sampling, the whole Stage 4 colour path, `--black-chroma`
+taking black from 41.5% → 14.6% on a fixture built to reproduce the
+ambient-occlusion defect, `--open` removing thin bands while keeping thick ones,
+the part-space→mm global affine recovering a rotated up-axis at 0.0000 mm with
+100% verbatim paint transfer, the bare-3MF hard stop, and `verify_3mf.py`
+rejecting a file with an emptied `<build>`.
+
+**Never run against the live APIs.** Every fal.ai and Tripo call is unproven —
+the request shapes come from current published docs, but no response has been
+seen. The pipeline was built in a cloud sandbox whose network policy blocked
+`pypi.org`, `*.fal.run` and `*.tripo3d.ai`, which is why it moved to this
+machine. Two specifics to watch on the first live run:
+
+- **Tripo quick upload** — `scripts/tripo.py` posts to `POST /v2/openapi/upload`
+  (multipart field `file`) and accepts `image_token`, `file_token` or `token`
+  back. This is the one endpoint that could not be confirmed from live docs.
+- **Bambu `paint_color` codes** — `mesh3mf.PAINT_CODES` maps slot 1..N to
+  `4, 8, 0C, 1C, 2C, …`. If Bambu Studio shows the wrong filament per region,
+  check that table against a project Bambu itself saved. `split_painted_3mf.py`
+  never assumes it — it reads codes out of the file.
+
+If either is wrong the fix is a few lines; nothing else depends on them.
+
+## Architecture note
+
+Deliberately **no `trimesh` dependency** in the pipeline proper. The two
+encodings that matter — `<m:colorgroup>` per-triangle indices and Bambu's
+`paint_color` — are dropped by every general mesh loader, and the pipeline needs
+`process=False` semantics throughout (re-welding vertices invents
+non-watertightness, and can cause it). So 3MF and GLB handling is implemented
+directly on numpy/scipy/Pillow in `mesh3mf.py`, `glbread.py`, `glbwrite.py`,
+`meshutil.py`. `trimesh` is used in exactly one place — `verify_3mf.py`, as an
+*independent second opinion* on whether a file actually loads. Keep it that way.
+
+## Running it
+
+```powershell
+# one-time
+python -m pip install -r scripts\requirements.txt
+Set-Content .env "FAL_KEY=<key>"          # Claude cannot write .env for you
+Add-Content .env "TRIPO_API_KEY=<key>"
+
+python scripts\selftest.py                # 25 offline checks, free
+
+python scripts\live_test.py --stage 12    # Stages 1-2, cents, stops at the gate
+#   -> projects\livetest\review.pdf ; copy chosen PNG into approved\
+python scripts\live_test.py --stage 3456  # Stages 3-6, SPENDS CREDITS
+```
+
+`live_test.py` drives the real CLIs with the exact flags the document
+specifies — it is a driver, not a reimplementation. It uses whatever photos are
+already in `projects/<slug>/input/`, and generates a synthetic portrait of a
+fictional person only if that folder is empty.
+
+Individual scripts are documented in `README.md` § Script reference, and every
+one has a real `--help`.
+
+## Conventions
+
+- Heights: default 120 mm. Couples: man 120, woman 110, run separately.
+- Every script is idempotent — existing outputs are skipped; delete a file to
+  regenerate it.
+- `projects/` and `archive/` are gitignored. **Anything worth keeping
+  permanently goes into `docs/auto_coloring.md` or a skill file**, never only
+  into a project folder. Per job, write `projects/<slug>/README.md` with the
+  palette, the exact commands used, and any deviations.
+- Always pass `--obj` when colourising. Never ship `--encoding basematerials` —
+  it shows no colour in Bambu.
+- Never sign off on colour with `colorize_3mf.py --preview`; it fakes speckle
+  that is not in the model. Use `render_3mf.py`.
+
+## Handoff reporting
+
+Every delivered file gets `verify_3mf.py` run on it, and the report states:
+path, height and W×D×H, filament count **with the hex list**, watertight/open
+edges/body count, face distribution percentages, the `_views.png` render, **any
+deviation from the approved art**, and **which checks were actually run** —
+including saying plainly if the file has not been opened in a slicer.
+
+## First actions in a fresh session
+
+1. `Move-Item skills .claude\skills` (create `.claude` first) so the four
+   procedure skills load automatically. Remote tools were blocked from writing
+   into `.claude`, which is the only reason they are not already there.
+2. Read `HANDOFF.md` for the live-test state and what is still unproven.
+3. Before changing anything in the geometry or colour code, run
+   `python scripts\selftest.py`; re-run it after.

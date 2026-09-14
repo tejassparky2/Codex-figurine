@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Client work. Nothing here is recoverable from git, so anything worth keeping
+# permanently goes into docs/auto_coloring.md or .claude/skills/ instead.
+projects/
+archive/
+
+# Tripo / segmentation caches
+**/seg_cache/
+**/*_tasks.json
+
+# Test output
+test_fixture/
+/tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

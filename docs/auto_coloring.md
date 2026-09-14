@@ -1,0 +1,580 @@
+# auto_coloring.md -- the experiment log
+
+The "why" behind every knob in the colour pipeline. Entries are referenced as
+`EXP-0NN` from the skills and from `README.md`.
+
+> **Provenance note.** This log was reconstructed from the pipeline
+> specification that the tooling was rebuilt from. Entries **EXP-018** and
+> **EXP-020** through **EXP-023** carry the measurements that spec recorded, and
+> those numbers are quoted as given. **EXP-001 to EXP-017** and **EXP-019** are
+> referenced in the source material but their measurements were not preserved,
+> so they are listed as stubs rather than invented. Do not cite a stub as
+> evidence. Append new experiments from the bottom, with the numbers.
+
+---
+
+## Format
+
+Each entry: what was tried, what was measured, what was concluded. **Negative
+results are the point.** A clever idea that was tried, measured and rejected
+saves more time than a working one that is obvious in hindsight.
+
+---
+
+## EXP-001 .. EXP-017 -- not preserved
+
+Referenced by the original tooling; measurements lost. Known to have covered,
+in some order: initial texture-baking experiments, the `pbr=True` vs
+`pbr=False` comparison that settled on `pbr=False`, the discovery that
+`convert_model` with `format: glb` returns HTTP 400, the decision to carry
+geometry and colour as two separate artefacts off one model task, and the
+`--geometry` fusion approach that replaced re-welding.
+
+If you rediscover any of these, record the numbers here and delete the relevant
+line above.
+
+---
+
+## EXP-018 -- `ai_completion` does not close segmented parts
+
+**Tried:** Tripo v3 `/mesh/complete` with `completion_mode: ai_completion` to
+close the open surface patches that `mesh_segmentation` returns.
+
+**Measured:** it resamples the entire surface and *still* leaves the parts open.
+
+**Concluded:** **never use `ai_completion` here.** Use
+`completion_mode: quick_cap` -- "seal open boundaries without AI generation".
+
+See also EXP-021's PyMeshFix comparison.
+
+---
+
+## EXP-019 -- not preserved
+
+---
+
+## EXP-020 -- `--preview` fakes speckle that is not in the model
+
+**Tried:** signing off on colour using `colorize_3mf.py --preview`.
+
+**Measured:** the preview uses a point-splat renderer with a weak occlusion
+test. Occluded back geometry punches through onto **front-facing** surfaces,
+producing heavy salt-and-pepper speckle.
+
+The tell-tale: the front view is speckled while the side view is clean **in the
+same PNG**, and the speckle does not move no matter what tuning knob changes.
+
+**Concluded:** **never sign off on colour with `--preview`.** Several tuning
+runs were burned chasing speckle that was never in the file. Use
+`render_3mf.py`, which parses the shipped file's own per-triangle indices and
+rasterises every triangle at no less than one sample per pixel, so a front
+surface cannot have gaps for back geometry to show through.
+
+`--preview` is suppressed from `colorize_3mf.py --help` and prints a warning
+pointing at `render_3mf.py` if used.
+
+---
+
+## EXP-021 -- paint survives segmentation losslessly
+
+**Tried:** splitting an already-painted, hand-cleaned Bambu project into
+semantic parts, carrying the existing paint over rather than repainting.
+
+**Measured, three facts:**
+
+1. Bambu stores `paint_color` as a **per-triangle attribute on the unmodified
+   mesh**: attribute count == face count, vertex count unchanged. Colour is
+   just an array indexed by face.
+2. Tripo `mesh_segmentation` is a **lossless partition, not a resample**: face
+   count -0.03%, vertex count *rises* (boundary vertices are duplicated into
+   both parts), and 99.90% of part vertices land within 1e-6 of an original.
+3. Therefore a centroid KDTree from part faces back to source faces transfers
+   paint at **0.000 mm**. ~97% of faces inherit verbatim; the remaining ~3% is
+   new interior cap geometry, which takes its nearest neighbour's code and is
+   never visible.
+
+**Closing the parts, `quick_cap` vs local PyMeshFix**, same four parts:
+
+| part | `quick_cap` | PyMeshFix |
+|---|---|---|
+| head 900k | watertight, **0.0007 mm** drift | watertight, 0.0002 mm |
+| skirt 496k | watertight, **0.0037 mm** | watertight, 0.0117 mm |
+| torso 66k | watertight, **0.0016 mm** | **5.6 mm -- deleted 8,371 faces** |
+| hem 19k | watertight, **0.029 mm** | **7.5 mm** |
+
+**Concluded:** `quick_cap`. PyMeshFix competes only on big parts and mangles
+small ones; keep it as a fallback only.
+
+**Two mapping bugs found in the process**, both producing output that looks
+superficially fine:
+
+- `scene.geometry` returns parts in **local** frames; the node transforms must
+  be applied or every part sits at the origin and the colour match is nonsense.
+- The part-space -> mm affine must be computed **once, globally**. Per-part
+  centring re-scales each part to the full model; the tell is every part
+  reporting the whole z-range and a ~17 mm match error.
+
+**The health check is the match error: it must read 0.000 mm mean and max.**
+
+**Also found:** paint codes are **slot indices, not colours**. Rank-matching
+face-area percentages against the palette used at colorize time rendered a
+lehenga gold and a face pink on a model the client had repainted -- and it
+looked plausible enough to nearly ship. Read `filament_colour` out of
+`Metadata/project_settings.config` instead.
+
+**And:** a split only pays off if a **half** drops below the slot count. On a
+model whose red/gold/black/blue/skin were spread across robe, flag and staff,
+the head came down to 4 but the body stayed at 5, and no regrouping fixed it.
+No horizontal cut plane helps either -- on one model every plane left 5 colours
+on one side, because the hair hung to waist height. The split has to be
+semantic.
+
+---
+
+## EXP-022 -- shadows going black, and what actually fixes it
+
+**The defect:** dark creases -- chin, armpits, inner legs, fabric folds -- snap
+to the black filament slot. On one model **14.6% of faces** landed in black, of
+which **62% was shaded teal and skin**, not anything actually black.
+
+**The mechanism:** Tripo bakes ambient occlusion into the texture. Shading is
+**multiplicative**, so it drives lightness *and chroma* toward zero -- aiming
+every shaded pixel straight at the black centroid.
+
+**Tried: `--luma-weight`.** 14.5% -> **14.7%**. It makes it *marginally worse*.
+Black sits at chroma 0, so down-weighting lightness **helps** it capture
+desaturated shadow. `--luma-weight` is for the other bug -- grey hair snapping
+to a mid-tone garment colour, where in RGB grey hair is genuinely nearer teal
+than white.
+
+**Tried: `--black-chroma 8`.** Gates the darkest palette slot on chroma, the
+discriminator that separates the two cases: real black sits at chroma ~0-1
+while shaded garments retain chroma 8-30.
+
+**Measured: 14.6% -> 5.4% black.** Free.
+
+**Tried: 40-credit block colouring** (`segment_paint_3mf.py`, hybrid mode) on
+the same model:
+
+| | black | white |
+|---|---|---|
+| `colorize_3mf.py --black-chroma 8` (free) | **5.4%** | 10.4% |
+| block-colour hybrid (40 credits) | 5.3% | 10.1% |
+
+**Concluded:** **the free knob usually wins.** If the complaint is just "the
+shadows went black", do not pay for segmentation. Use `--black-chroma 8` on
+every human model.
+
+**Preflight predictor:** sort the palette by Lab L. A gap greater than ~30 L
+between black and the next-lowest colour predicts bleed. The failing model ran
+9.3 -> 52.6 -- a 43-point empty band -- and put 14.6% in black. A palette with
+no gap over 24 never bled. Saturated dresses and near-white/near-black subjects
+are naturally immune, which is why animal models always looked perfect and
+humans in muted clothing did not. `describe_palette()` prints this check on
+every run.
+
+**Block-colour comparison on a 150 mm, 4-filament, 19-part model:**
+
+| | black | white | teal | skin |
+|---|---|---|---|---|
+| per-vertex | **14.6%** | 8.5% | 50.1% | 26.8% |
+| strict block (`--mixed-frac 0`) | 3.9% | **2.5%** | 60.5% | 33.1% |
+| hybrid (`--mixed-frac 0.95`) | **5.3%** | **10.1%** | 57.5% | 27.1% |
+
+Strict block killed the black -- and took the hair with it. The segmentation
+gave separate parts for glasses, ears, nose, eyebrows and each shoe, but the
+whole cranium and face came back as **one part with the hair fused in**;
+flat-filling put the hair, moustache and brows at skin colour. White at 2.5%
+sat only at z/H 0.5-0.8, i.e. at collar height, which is how it was diagnosed.
+No per-part override rescues this -- the hair is not a part. Hybrid gets both.
+
+**Related observation:** face distribution percentages catch bleed numerically
+before you can see it. A necklace has no business being 12% of faces; one was,
+because a shadowed white belly was leaking into gold. Lab luma 0.35 brought it
+to 6.5%.
+
+---
+
+## EXP-023 -- the light rim on every boundary is spatial, not chromatic
+
+**The defect:** on glossy source art, a white/cream band traces every hairline,
+eyebrow, eye and ear. It looks alarming in Bambu.
+
+**It is not a quantisation mistake.** Two upstream causes:
+
+1. a ~2K texture on a 1.5M-face mesh is ~3 faces per texel, so filtering blends
+   across every seam;
+2. the pixar render output is glossy, so baked specular rims on dark hair read
+   as genuinely white albedo.
+
+Because those fringe pixels really *are* light and neutral, **no colour-space
+or weighting knob touches this.**
+
+**Tried: a majority filter** over the face adjacency graph. It assumes a
+one-face fringe. Measured on a 10-face-wide band: white stayed at **312,165**
+faces (from 312,312) and components got **worse**, 842 -> **1777**.
+
+**Tried: morphological opening** -- erode N, dilate N back inside the original
+region, so anything **thinner than 2N faces** disappears while thicker regions
+keep their exact boundary.
+
+**Measured** at radius 6 on one model: white components **518 -> 31**, tiny
+ones **424 -> 0**, with the onesie, teeth and all four eyes intact.
+
+**Concluded:** `--open "#<lightest>=6"`. It removes what is **thin**, not what
+is **small** -- that distinction is what makes it safe on eye whites, and why a
+minimum-component-size threshold is the wrong tool. Fringe wider than 12 faces
+survives; raising the radius starts eating real features. If boundary crispness
+matters more than fine detail, that is the case for block colouring.
+
+---
+
+## EXP-024 -- `--dark-below` in RGB paints manes red
+
+**The defect:** a light body with a dark detail (white horse, black mane)
+speckles along the boundary between the two.
+
+**Tried:** `--dark-below 15` in the default RGB space. The horse's entire mane
+came out **red**.
+
+**Why:** `--dark-below` snaps the *leftovers* in whatever `--color-space` was
+passed. In RGB a mid-grey is genuinely nearer `#C4201E` than white.
+
+**Concluded:** **always pair `--dark-below` with `--color-space lab`.** The
+script now warns when you don't.
+
+**Picking the threshold:** histogram the Lab L of low-chroma vertices
+(`colorize_3mf.py --histogram`) and put the threshold in the valley between the
+two modes. One cleanly bimodal model had black at 10-20 and white at 75-90 with
+only ~4% between -> threshold 20.
+
+---
+
+## EXP-025 -- a file can pass every triangle check and still open blank
+
+**The defect:** two split parts shipped and opened on a **blank plate** in
+Bambu with "no geometry data".
+
+**Why it got through review:** the mesh really is in the file. Face counts,
+watertightness, filament inventory, and even a render made by re-parsing the
+output all pass. What places a model on the plate is the `<build>` item, not
+the mesh.
+
+**Root cause:** the splitter clones the source project and swaps the new mesh
+into `obj_entry`. On a real Bambu project that is `3D/Objects/object_1.model`,
+with the `<build>` items safely separate in `3D/3dmodel.model`. On a **bare**
+3MF -- which is what Stage 4 emits -- `obj_entry` *is* the build-bearing file,
+so it got replaced by a mesh with an empty `<build/>`.
+
+**Fixes, both now in place:**
+
+- `colorgroup_to_painted.py` converts bare 3MF -> real Bambu project. Required
+  before splitting.
+- `split_painted_3mf.py` hard-stops on bare input and prints that command
+  rather than producing the broken file.
+- `verify_3mf.py` checks `<build>` items as a first-class hard failure, and
+  performs an independent `trimesh.load()`.
+
+**`trimesh.load()` raising `KeyError: 'world'` means the build graph is
+empty.** It walks the build graph and finds nothing placed. That error is the
+tell, not a quirk of trimesh, and must never be waved away.
+
+**Do not substitute your own parser.** A parser written to read the mesh will
+happily read a file with no build items and report it fine. That is precisely
+how the blank files shipped.
+
+---
+
+## EXP-026 -- don't chase sub-nozzle mesh defects
+
+**Measured:** across one three-model set, `convert_model` gave 2 strictly
+watertight meshes and 1 with a **0.17 x 0.008 x 0.003 mm** sliver hole -- orders
+of magnitude below a 0.4 mm nozzle. Bambu auto-repairs it on import.
+
+**Concluded:** chasing sub-nozzle mesh defects has never once improved a print.
+**Every real defect in this pipeline has been in the colour pass.**
+
+Corollary: load meshes with **`process=False`**. `process=True` re-welds
+vertices and will report false non-watertightness -- and can actually cause it.
+That is what the `--geometry` fusion approach was introduced to avoid.
+
+---
+
+## EXP-027 -- a palette with no brown sends warm dark hair to the *skin* slot
+
+**First live end-to-end run** (13 Sep 2026, `projects/livetest`, subject
+`input1_v2`, 1,476,348 faces). Approved art: lavender saree, warm dark-brown
+hair with an auburn ombré at the tips, medium skin.
+
+**Tried:** the `live_test.py` built-in default palette
+`#1B3C9E,#B81E1E,#D9A128,#E8B98F,#14100E` with the standard
+`--black-chroma 8 --color-space lab --luma-weight 0.35`.
+
+**Measured:** the long hair down the back came out **`#E8B98F` — the skin
+tone**. Face distribution `#E8B98F 51.18%`, `#14100E 28.29%`.
+
+**Root cause, and it is a two-part interaction:**
+
+1. `--black-chroma 8` bars every vertex with chroma >= 8 from the darkest slot.
+   Here that was **71.7% of vertices** — warm dark-brown hair is chromatic, so
+   the hair was locked out of `#14100E` by design.
+2. The palette then offered **no brown to fall back to**. Nearest-in-Lab from a
+   barred warm mid-dark is the *skin* tone, so that is where it went.
+
+Neither half is a bug. `--black-chroma` did exactly what EXP-022 wants it to.
+The defect is the palette.
+
+**Fix:** put a brown in the palette. Re-run with
+`#1A1210,#5C3A2A,#B594C4,#E8A878,#C9A24A` (sampled from the approved art):
+hair resolves to `#1A1210 28.24%` + `#5C3A2A 33.97%`, skin drops to
+**13.17%**, saree `#B594C4 24.44%`. Colour transfer 0.0000 mm both times.
+
+**Concluded:** `--black-chroma N` is only safe when the palette contains a
+mid-dark chromatic slot for the barred vertices to land on. Barring vertices
+from black without giving them somewhere to go does not make them dark — it
+makes them *light*. Check the printed "barred from the darkest slot" percentage
+against the palette before accepting a run: a high percentage with no brown or
+mid-dark in the list predicts this exact failure.
+
+**Two smaller findings from the same run:**
+
+- **Derive the palette from the approved art, never from the default.** The
+  default palette also painted a lavender saree royal blue. `live_test.py`'s
+  palette is a smoke-test value, not a starting point for a real job.
+- **A slot spent below ~0.5% of faces is a wasted filament.** `#D9A128` took
+  0.13% (saree trim) and `#B81E1E` 0.28% (lips) in run 1; `#C9A24A` took 0.17%
+  in run 2. At 120 mm those regions are near-invisible — the saree border read
+  as the brown next to it. Either accept the loss or spend the slot elsewhere.
+
+---
+
+## EXP-028 -- `verify_3mf.py` called a 0-face independent load a PASS
+
+**Found while running the gist spec end to end**, at §7.2's
+`colorgroup_to_painted.py` bridge on `projects/livetest`.
+
+**Measured:** `verify_3mf.py` on the painted Bambu project printed
+
+    ok   trimesh.load(process=False): 0 vertices, 0 faces
+
+and then `=> passed`. The bare 3MF the project was built from loaded fine
+(738,140 vertices). Only the project layout returned nothing.
+
+**Two separate problems, and the second is the dangerous one.**
+
+1. **`trimesh` does not resolve production-extension component references.** A
+   Bambu project keeps its mesh in `3D/Objects/object_1.model` and points at it
+   from `3D/3dmodel.model` with
+   `<component p:path="/3D/Objects/object_1.model" objectid="1"/>`. trimesh
+   walks the build graph, finds the item, and does not follow the `p:path` into
+   the external file — so it yields an empty scene without raising. The file is
+   fine; trimesh simply cannot read this layout.
+
+2. **The check only treated an *exception* as failure.** EXP-025 taught it to
+   catch `KeyError: 'world'`, and it does. But a *silent* zero-face load fell
+   straight through to the `ok` branch. So on **every Bambu project the pipeline
+   produces** — i.e. every Stage 6 input — the independent second opinion was
+   not merely unavailable, it was being **reported as a pass.** A genuinely
+   blank project would have read identically and passed too.
+
+That is the exact defect class EXP-025 created this tool for, reappearing one
+layer up: the tool that exists because triangle checks can't see a blank file
+was itself printing `ok` on no geometry at all.
+
+**Fix, now in place:** branch on the three cases instead of on exceptions.
+Faces returned -> `ok`. Zero faces but the internal parser found faces *and*
+the file is a project -> `warn`, stated as **INCONCLUSIVE**, naming the p:path
+limitation and telling you to open it in a slicer. Zero faces on a bare 3MF ->
+hard fail, because there trimesh *can* read the layout and nothing being placed
+is real. Selftest stays 25/25; the bare-file path is untouched.
+
+**Concluded:** an independent check that cannot read the format is not a second
+opinion, and must never print `ok`. When a verifier has no opinion, the honest
+output is "no opinion" -- silence dressed as a pass is worse than no check at
+all, because it consumes the reviewer's attention budget and returns nothing.
+Applies beyond trimesh: any "second opinion" whose failure mode is *empty* rather
+than *loud* needs its empty case classified explicitly.
+
+---
+
+## EXP-029 -- a defect that is NOT in the colour pass: the sclera was never in the model
+
+**EXP-026 concluded "every real defect in this pipeline has been in the colour
+pass." This is the exception, and it is worth knowing the shape of it.**
+
+**Symptom:** printed figurine's eyes came out skin-coloured. Natural first
+instinct: the palette has no white, add a white filament.
+
+**That instinct was wrong, and measuring stopped it.** On the round-1 model:
+
+- light-neutral vertices (L>=85, C<12): **301 of 764,645 = 0.039%**
+- all of them at height fraction **0.665-0.73** -- the pearl necklace
+- in the eye band (0.75-0.85): **max L = 76.5**, i.e. skin. Zero light vertices.
+
+So a white slot would have painted the necklace and lace and left the eyes
+untouched. **The white was not in the model to find.**
+
+**Where it went.** Tripo's texture is 4096x4096 and *did* contain white --
+3,253 texels at L>=85, max L 98.3. Mapping those texels back showed them on the
+**saree lace border and necklace**, not the eyes. Two compounding causes:
+
+1. The source render's sclera was small -- largest contiguous blob **269 px** in
+   a 1232 px image.
+2. 764k vertices sampling a 16.7M-texel atlas is a **~22x under-sample**. No
+   vertex UV in the eye region landed on sclera.
+
+**Fix: upstream, in Stage 2.** Re-render with the prompt forcing large flat
+cartoon eyes and pure white matte sclera (`-e`). Measured before/after:
+
+| | largest sclera blob | eye-zone white | model light-neutral verts |
+|---|---|---|---|
+| round 1 | 269 px | 1,059 px | 301 (0.039%) |
+| round 2 | **403 px** | **2,520 px** | **6,434 (0.848%)** |
+
+After the rebuild the eyes render white. Cost: cents of render + one new
+`image_to_model` (~35 credits), because **the mesh must be rebuilt** -- there is
+no way to inject the detail into an existing GLB.
+
+**Concluded:** when a feature is missing from the print, measure whether it
+exists **in the model** before reaching for a palette change. The diagnostic is
+cheap -- histogram L and C of the GLB's vertex colours, bucketed by height
+fraction, and see whether the feature's colour is present at the right height at
+all. If it is absent there, no Stage 4 knob can create it and the fix is in
+Stage 2. Colour tuning can only redistribute colour that is already present.
+
+**Corollary for the render prompt:** a feature must be **large and flat** in the
+source art to survive the texture bake plus vertex under-sampling. Realistic
+proportions lose small high-contrast details. This is why commercial figurines
+of this kind all use oversized cartoon eyes -- it is a manufacturing constraint,
+not only a style choice.
+
+**Second, smaller lesson from the same round:** the operator (me) wrote "golden
+border" into the render prompt when the client photo showed a **silver** one.
+Nothing downstream can catch that -- every check passed, and the model was a
+faithful reproduction of the wrong thing. **Re-read the source photo against the
+prompt before spending credits.**
+
+---
+
+## EXP-030 -- `--black-chroma` and a brown slot fight each other
+
+**Direct sequel to EXP-027, and it inverts its conclusion.** EXP-027 added a
+mid-brown to the palette because `--black-chroma 8` barred warm dark hair from
+the darkest slot and it fell to *skin*. Correct at the time. But on the next
+model the same pair produced the opposite complaint: **brown eyebrows and brown
+irises** on a subject whose reference art is solid black.
+
+**Mechanism -- both tools working exactly as designed:**
+
+1. `--black-chroma 8` bars every vertex with chroma >= 8 from the darkest slot.
+   Eyebrows, eyelashes and irises are **warm** dark brown, chroma >= 8, so they
+   are barred from black **by design**. (63.7% of vertices barred on this model.)
+2. The brown slot EXP-027 added is then the nearest thing to land on.
+
+So the brown slot, added to catch warm darks, catches **every** warm dark --
+including the features that must be black. The knob and the slot are in
+opposition: one pushes warm darks out of black, the other collects them.
+
+**Resolution: they are alternatives, not companions.**
+
+- Palette **with** a mid-brown -> warm darks have somewhere to go, so
+  `--black-chroma` is unnecessary and actively harmful. **Omit it.**
+- Palette **without** a brown -> nothing attracts warm darks, so
+  `--black-chroma` is needed to stop shadows reaching black.
+
+Measured with brown dropped and `--black-chroma` omitted: black went from two
+slots (21.66% + 33.47%) to **one at 51.06%**, brows/lashes/irises all black,
+no shadow bleed on a saturated lavender garment despite a 31.9 L gap -- the
+EXP-022 immunity for saturated subjects.
+
+**Follow-on defect, and the fix.** Dropping brown sent the reddish ombré hair
+tips to the **skin** slot -- tan strands through black hair. Nearest-in-Lab is
+genuinely skin once brown is gone (a warm L~40 tip is ~16 from skin under
+`--luma-weight 0.35`, but ~45 from red). Chromatic knobs cannot help; this is
+spatial, as in EXP-023:
+
+| `--open "#E8A878=N"` | components | tiny(<20) | skin % | tips |
+|---|---|---|---|---|
+| none | 208 | 164 | 16.42% | tan strands throughout |
+| 6 | 27 | 0 | 15.64% | reduced, still visible |
+| **12** | **20** | **0** | **14.38%** | essentially gone |
+
+Radius 12 removes bands thinner than 24 faces; hands, fingers and face survive,
+verified by looking at three views. **Raising `--open` past the documented 6 is
+legitimate when the unwanted region is a genuine mid-size feature rather than a
+filter fringe -- but check real features at every step, because the radius that
+kills hair strands is close to the one that eats fingers.**
+
+**Concluded:** a palette slot and a gating knob can each be individually correct
+and jointly wrong. When a feature lands on the wrong colour, ask which slot is
+*attracting* it before adding another slot -- adding colour to fix a colour bug
+is how EXP-027's fix became EXP-030's defect.
+
+---
+
+## EXP-031 -- derive the palette from the MODEL, area-weighted; and repair winding
+
+Two faults on the first second-client model (`projects/teja`, a saffron-robed
+seated figure, 850,678 faces), both visible in one slicer screenshot.
+
+### Fault 1 -- the previous client's palette was reused
+
+The model was coloured with the *lavender saree* palette from another job.
+Measured on the shipped file:
+
+    #B594C4    0.00% faces   (unused)
+    #F2F0EA    0.09% faces
+
+**Two of five filaments did nothing at all.** A palette is not a project
+setting, it is a property of the subject -- carrying one between clients wastes
+slots silently, because every check still passes.
+
+### The fix -- cluster the model surface, weighted by area
+
+Seed from the **GLB's own vertex colours**, weighting each sample by the surface
+area it covers, and cluster in Lab. The thing being quantised is the model's
+surface, so that is what should be clustered. Seeding from the source PNG
+instead weights by *pixel* count, which over-serves whatever faced the camera.
+
+Report the **area-weighted CIE76 error** so fidelity is a number, not an
+opinion: under ~10 is faithful, over ~20 means the slot count is genuinely too
+small for the subject.
+
+### The refinement -- area-optimal is not what you want
+
+Measured on this model at 5 slots:
+
+| | palette | dE |
+|---|---|---|
+| A, area-optimal | red 43.1%, brown 34.1%, two golds, skin | **4.2** |
+| B, black+white forced | red 43.2%, brown 31.8%, gold 20.9%, **black 2.3%, white 1.8%** | **5.4** |
+
+A scores better and **looks worse**. k-means will never spend a slot on 2% of
+surface, but that 2% is the eyes, the brows, the beads and the beard -- the
+features that carry the likeness (EXP-029). **B costs 1.2 dE and buys the face
+back.** Offer both with both numbers; default to B.
+
+### Fault 2 -- "reversed faces detected" in the slicer
+
+Bambu/Orca reported `3 non-manifold edges`, `reversed faces detected` and
+`4 open edges`. These are **not** equally important and EXP-026 should not be
+used to wave all three away:
+
+- **reversed faces** -- ERROR, real. 6 triangles wound against their neighbours,
+  plus **one entire shell inside-out**. Fixed by propagating orientation across
+  shared edges (if two triangles traverse their shared edge in the same
+  direction, one is backwards) and flipping any shell whose signed volume comes
+  out negative.
+- **non-manifold edges** -- ERROR, real. Edges shared by >2 faces; no winding
+  makes them consistent. Dropping the surplus faces (4 of 850,678) clears it.
+  Open edges went 4 -> 8 as a result: **ERROR traded for INFO**, which is the
+  right way round.
+- **open edges** -- INFO. Left alone, per EXP-026.
+
+`repair_3mf.py` does all three. **Colour survives exactly** because a triangle's
+colour is an index and flipping only swaps two vertex indices -- verified by
+comparing face distributions before and after, which matched to the digit.
+
+**Concluded:** EXP-026's "don't chase mesh defects" is about *sub-nozzle
+geometry*, not about winding. A reversed normal is not a small hole -- it costs
+nothing to fix and the slicer nags the client about it.

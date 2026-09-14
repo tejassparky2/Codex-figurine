@@ -1,0 +1,15 @@
+# Core -- everything except verify_3mf.py's second opinion runs on these.
+requests>=2.31
+numpy>=1.24
+scipy>=1.10
+Pillow>=10.0
+
+# fal.ai official client. Optional: fal_utils.py falls back to the queue REST
+# API over requests, inlining images as data: URIs. Install it anyway -- it
+# handles large uploads properly.
+fal-client>=0.4
+
+# Used ONLY by verify_3mf.py, as an INDEPENDENT second opinion on whether a 3MF
+# actually loads. trimesh.load() raising KeyError: 'world' is how an empty
+# build graph -- a file that opens on a blank plate -- gets caught. Install it.
+trimesh>=4.0
