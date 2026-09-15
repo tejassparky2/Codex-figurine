@@ -39,6 +39,15 @@ from __future__ import annotations
 #            It has to be a graphic shape: white, iris, lash line.
 #   brows    the same black as the hair, so they cannot half-land in the skin
 #            slot and break up.
+#   iris     BLACK, never brown. A brown iris sits a few shades from skin and
+#            quantises into the skin slot, so the eye loses its centre.
+#   jewels   one flat gold, the SAME gold as the border, so the two share a
+#            filament instead of spending two.
+#   border   a plain line, no motifs. A woven pattern is finer than the nozzle
+#            and prints as noise, so it must not be in the art at all.
+#   finish   a photographed painted PRINT, not a digital render. Baked shading
+#            is what drags a shaded region into the wrong filament (EXP-046),
+#            so the art should carry as little of it as it can.
 _HAIR = (
     " HAIR: FULL BLACK and completely solid -- one flat black, no ombre, no "
     "lighter tips, no brown or grey strands, no highlights. A gradient cannot "
@@ -50,8 +59,25 @@ _HAIR = (
     "EYEBROWS: solid, unbroken, clearly separated from the hairline, in the "
     "SAME FULL BLACK as the hair.\n"
     "EYES: crisp and readable -- a clean bright WHITE sclera either side of "
-    "the iris, a solid BLACK iris with a hard edge, and a distinct black upper "
-    "lash line. No soft shading and no blending between eye and eyelid.")
+    "the iris, and a SOLID BLACK iris and pupil with a hard edge. The iris "
+    "must be BLACK, never brown, hazel, amber or grey: a brown iris is only a "
+    "few shades from skin, so it is quantised into the skin slot and the eye "
+    "loses its centre. Add a distinct black upper lash line. No soft shading "
+    "and no blending between eye and eyelid.\n"
+    "JEWELLERY: every piece -- necklace, earrings, bangles, rings, chains -- "
+    "in ONE FLAT GOLD, the SAME gold as the garment border, so both print "
+    "from a single filament. No silver, no pearls, no gemstones, no two-tone "
+    "metal.\n"
+    "BORDER AND TRIM: a PLAIN SOLID LINE of that same gold, of even width. "
+    "NO woven motifs, NO embroidery, NO scalloping, NO paisley, NO repeated "
+    "pattern of any kind. Fine pattern is finer than a nozzle and prints as "
+    "noise, so it must not be in the art at all.\n"
+    "FINISH: this must look like a PHYSICAL 3D-PRINTED PAINTED STATUE "
+    "photographed in plain daylight -- flat matte paint on solid plastic. NOT "
+    "a digital render: no gloss, no specular highlights, no rim lighting, no "
+    "subsurface skin glow, no depth-of-field, no studio reflections. Baked "
+    "shading is what drags a shaded region into the wrong filament, so the "
+    "art must carry as little of it as possible.")
 
 _BIG_EYES = (
     "EYES ARE THE TOP PRIORITY AFTER LIKENESS: make the eyes large and "

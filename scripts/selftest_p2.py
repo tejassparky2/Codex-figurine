@@ -297,6 +297,18 @@ def main():
               "SAME FULL BLACK" in e)
         check(f"{k}: eyes are a crisp graphic shape",
               "crisp and readable" in e)
+        check(f"{k}: iris is BLACK, never brown",
+              "never brown" in e,
+              "a brown iris quantises into the skin slot")
+        check(f"{k}: all jewellery is ONE flat gold",
+              "ONE FLAT GOLD" in e and "SAME gold as the garment border" in e,
+              "so jewels and border share one filament")
+        check(f"{k}: the border is a plain line, no motifs",
+              "PLAIN SOLID LINE" in e and "NO woven motifs" in e,
+              "pattern finer than the nozzle prints as noise")
+        check(f"{k}: asks for a printed statue, not a digital render",
+              "PHYSICAL 3D-PRINTED PAINTED STATUE" in e
+              and "no specular highlights" in e)
         tpl = styles.paint_template(k)
         check(f"{k}: prints its darkest slot as true black",
               tpl.get("hair_black") is True)

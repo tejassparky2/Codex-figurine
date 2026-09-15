@@ -1460,3 +1460,41 @@ entirely -- until now the only way to build a model was to call
 operator's memory rather than in the tool. It now refuses on an empty
 `approved/`, states the cost before spending, and skips models whose halves are
 already on disk.
+
+---
+
+## EXP-048 -- four more house rules, all of them filament constraints
+
+Added to every look's prompt, for reasons that are about the printer rather
+than taste:
+
+**Iris BLACK, never brown.** A brown iris sits a few shades from skin, so it
+quantises into the skin slot and the eye loses its centre. This is the same
+failure as EXP-046's shadow-into-hair, at the other end: two things that look
+different to a human are neighbours in Lab.
+
+**All jewellery ONE flat gold, the same gold as the border.** Necklace,
+earrings, bangles and trim then share a single filament instead of spending two
+or three. On a 5-slot budget that is the difference between having a slot for
+the eyes and not.
+
+**Border a PLAIN LINE, no motifs.** A woven pattern is finer than the nozzle,
+so it cannot print; it survives only as noise, and every speck of it costs
+toolchanges (EXP-035). It must not be in the ART at all -- removing it
+downstream is strictly worse than never generating it.
+
+**Finish: a photographed painted PRINT, not a digital render.** No gloss, no
+specular, no rim light, no subsurface glow. Baked shading is what drags a
+region into the wrong filament (EXP-022, EXP-046), and a glossy CGI render
+bakes far more of it than a matte one. The cheapest place to remove shading is
+before it is ever baked.
+
+Measured on a bust re-rendered with these: jewellery came back as flat gold
+matching the border, the scalloped border became a plain line, the iris went
+visibly darker, and very-dark pixels fell 26.66% -> 20.79% of the subject as
+the glossy dark shading went away.
+
+**Honest limit:** the iris is much darker but GPT-image-2 still renders a very
+dark brown rather than true black. It is now dark enough to quantise into the
+black slot, which is what matters for the print, but the prompt does not fully
+force it.
