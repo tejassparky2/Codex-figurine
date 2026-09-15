@@ -73,6 +73,24 @@ STYLES = {
             " Simplify clothing into large clean areas of solid colour and "
             "keep every colour as it is in the photograph." + _HAIR),
     },
+    "statue": {
+        "label": "Statue",
+        "blurb": "Portrait bust, head and shoulders. Realistic, matte paint.",
+        "base": "pixar",
+        "proportion": None,          # a bust is never chibi
+        "extra": (
+            "Make a PORTRAIT BUST, not a full figure: head, neck and shoulders "
+            "only, ending in a clean horizontal cut across the upper chest, "
+            "the way a memorial or commemorative bust is made. Nothing below "
+            "the chest, no arms below the shoulder, no base or plinth.\n"
+            "REALISTIC HUMAN PROPORTIONS and a faithful likeness -- this is a "
+            "portrait, not a caricature. Do not enlarge the head. " +
+            _TRUE_EYES +
+            " Finish it as MATTE PAINTED sculpture: flat even paint over "
+            "smooth sculpted forms, no gloss, no specular highlights, no "
+            "reflections. Clothing simplified into large areas of solid colour "
+            "with crisp edges." + _HAIR),
+    },
     "funky": {
         "label": "Funky",
         "blurb": "Bold Funko-style vinyl. Oversized square head, flat colour.",
@@ -104,16 +122,99 @@ def keep_prompt(name: str) -> str:
     """Second-pass text: re-state the style's eye rule so the proportion pass
     cannot quietly undo it."""
     st = get(name)
-    eyes = _TRUE_EYES if name == "realistic" else (
+    # Any look built on natural proportions keeps natural eyes. Testing
+    # the NAME rather than the style itself is how Statue nearly
+    # inherited the big-eye rule it explicitly forbids.
+    natural = _TRUE_EYES[:40] in get(name)["extra"]
+    eyes = _TRUE_EYES if natural else (
         "Preserve the large oversized eyes with their broad areas of pure "
         "bright white matte sclera. Do not shrink them, do not shade the "
         "whites.")
     return KEEP + " " + eyes + _HAIR
 
 
+
+
+
+# --------------------------------------------------------------------------
+# Painting templates, one per look.
+#
+# The colour stage is NOT style-neutral, and treating it as one is how a
+# realistic figure lost its eyebrows: a 0.7 mm morphological open is harmless
+# on a chibi head, whose brows are ~3 mm thick, and erases the brows on a
+# realistic head, where they are ~1 mm. The same argument applies to every
+# threshold -- a bust is mostly one skin tone, a Funky figure is deliberately
+# flat, a Pixar figure has large features that tolerate aggressive cleanup.
+#
+#   slots       (print, hifi) suggested filament counts
+#   smooth      boundary smoothing strength
+#   despeckle   isolated islands under this many mm2 are absorbed
+#   min_area    a colour holding less than this in a layer is not worth a
+#               toolchange
+#   keep_area   never touch a coherent component at least this big
+#   opens       morphological opens, in MILLIMETRES, applied to
+#               ("light", "dark") slots; None means do not open that end
+# --------------------------------------------------------------------------
+PAINT = {
+    "pixar": {
+        "slots": (5, 9), "smooth": 8, "despeckle": 0.5,
+        "min_area": 1.5, "keep_area": 1.0,
+        "opens": {"light": 1.0, "dark": None},
+        "why": ("Chibi features are large, so a light-slot open safely removes "
+                "the filter fringe. The dark end is left alone -- it carries "
+                "brows, lashes and pupils."),
+    },
+    "realistic": {
+        "slots": (5, 9), "smooth": 8, "despeckle": 0.4,
+        "min_area": 1.0, "keep_area": 0.6,
+        "opens": {"light": None, "dark": None},
+        "why": ("Facial features are physically small on a true-proportioned "
+                "head: measured, a 0.7 mm open erased the eyebrows, and a "
+                "1.5 mm2 toolchange threshold erased the bindi. No opens, and "
+                "smaller area thresholds."),
+    },
+    "funky": {
+        "slots": (4, 8), "smooth": 12, "despeckle": 0.8,
+        "min_area": 2.0, "keep_area": 1.2,
+        "opens": {"light": 1.2, "dark": 0.8},
+        "why": ("The look is deliberately flat graphic blocks, so smooth hard "
+                "and clean aggressively. Fewer slots suit it: gradients are "
+                "not wanted."),
+    },
+    "statue": {
+        "slots": (4, 8), "smooth": 8, "despeckle": 0.4,
+        "min_area": 1.0, "keep_area": 0.6,
+        "opens": {"light": None, "dark": None},
+        "why": ("A bust is mostly one skin tone plus a garment, so few slots "
+                "go a long way and the budget should be spent on the face. "
+                "Same small-feature care as Realistic."),
+    },
+}
+
+
+def paint_template(name: str):
+    """Painting parameters for a look, falling back to the realistic (safe,
+    small-feature) template for an unknown name."""
+    return PAINT.get((name or "").strip().lower(), PAINT["realistic"])
+
+
+def detect_style(stem: str):
+    """Which look produced this model, from the approved render's name."""
+    low = (stem or "").lower()
+    for k in STYLES:
+        if k in low:
+            return k
+    return None
+
+
 if __name__ == "__main__":
     for k, v in STYLES.items():
+        p = PAINT[k]
         prop = v["proportion"] or "none (true proportions)"
-        print(f"{k:10s} {v['label']:10s} base={v['base']:6s} "
-              f"proportion={prop}")
+        print(f"{k:10s} {v['label']:10s} proportion={prop}")
         print(f"           {v['blurb']}")
+        print(f"           slots {p['slots']}  smooth {p['smooth']}  "
+              f"despeckle {p['despeckle']}  min_area {p['min_area']}  "
+              f"opens {p['opens']}")
+        print(f"           {p['why']}")
+        print()

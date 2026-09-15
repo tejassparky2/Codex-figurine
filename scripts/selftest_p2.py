@@ -247,8 +247,30 @@ def main():
 
     print("\nstyles")
     import styles
-    check("all three looks exist",
-          set(styles.STYLES) == {"pixar", "realistic", "funky"})
+    check("all four looks exist",
+          set(styles.STYLES) == {"pixar", "realistic", "statue", "funky"})
+    st = styles.get("statue")
+    check("statue is a BUST, not a full figure",
+          "PORTRAIT BUST" in st["extra"])
+    check("statue does not enlarge the head", st["proportion"] is None)
+    check("statue keeps natural eyes",
+          "NATURAL, REALISTIC size" in st["extra"])
+    check("statue keeps natural eyes in the SECOND pass too",
+          "NATURAL" in styles.keep_prompt("statue").upper(),
+          "testing the name rather than the style let this slip once")
+    for k in styles.STYLES:
+        tpl = styles.paint_template(k)
+        check(f"{k} has a painting template",
+              set(tpl) >= {"slots", "smooth", "despeckle", "min_area",
+                           "keep_area", "opens", "why"})
+    check("looks with natural proportions do NOT open the dark slot",
+          all(styles.paint_template(k)["opens"]["dark"] is None
+              for k in ("realistic", "statue")),
+          "a 0.7 mm open erases a 1 mm eyebrow")
+    check("detect_style reads the look out of a model name",
+          styles.detect_style("pushpa_realistic") == "realistic"
+          and styles.detect_style("x_statue_v2") == "statue"
+          and styles.detect_style("nothing") is None)
     rs = styles.get("realistic")
     check("realistic does NOT enlarge the head", rs["proportion"] is None,
           "that pass exists to make the head ~40% of frame")

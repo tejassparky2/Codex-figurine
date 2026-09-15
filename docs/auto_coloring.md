@@ -1321,3 +1321,75 @@ catch the bugs actually hit while building it:
 Two real bugs were found by writing the tests, not by using the tool: the
 optimiser wrote no file on a no-op, and there was no way to disable the
 component rescue from the command line.
+
+---
+
+## EXP-043 -- the colour stage is NOT style-neutral
+
+First live end-to-end run of the Realistic look (raw phone photo -> render ->
+Tripo -> P2). Two faults, and both come from one wrong assumption: that a
+painting setting tuned on one look transfers to another.
+
+### The eyebrows vanished
+
+`--open-mm 0.7` is portable across mesh DENSITY -- that was EXP-040's fix. It is
+NOT portable across figure STYLE:
+
+    realistic figure: 0.158 mm faces -> radius 4 -> erases anything under 1.26 mm
+    chibi figure:     0.358 mm faces -> radius 2 -> erases anything under 1.44 mm
+
+Both erase roughly the same MILLIMETRES, which is the point of the mm radius.
+But an eyebrow on a chibi head is ~3 mm thick and on a realistically
+proportioned head about 1 mm. **The same physical radius is harmless on one and
+erases the feature on the other**, because the FEATURE scaled with the style
+while the radius did not.
+
+### The bindi vanished
+
+`--min-area 5.5 mm2` was tuned on a chibi. On the realistic head it removed the
+bindi and the sindoor along with the speckle. At 1.0 mm2 the red slot resolves
+to exactly 3 components -- lips, bindi, sindoor -- with zero specks, and still
+24.9% fewer toolchanges.
+
+### Fix: a painting template per look
+
+`styles.PAINT` carries slots, smooth, despeckle, min_area, keep_area and opens
+for each of the four looks, and `figurine2` detects the look from the model name
+and applies it. Realistic and Statue do not open at all; Funky, which is
+deliberately flat, smooths harder and cleans more aggressively.
+
+## EXP-044 -- despeckle: islands are not fringes
+
+The toolchange optimiser correctly KEEPS a skin-coloured speck sitting on a
+saree: skin is already loaded in that layer for the arms, so the speck costs no
+toolchange. It is still a visible leak. Measured: 649 tiny skin islands and
+1,158 tiny light islands survived the toolchange pass and were plainly visible
+on the garment.
+
+EXP-023 rejected a minimum-component-size filter, and that still stands **for
+fringes** -- a fringe is a thin band along a real boundary, and deleting it by
+size also deletes narrow features. An ISLAND is different: a component
+completely surrounded by ONE other colour is unambiguous, and absorbing it
+cannot erode a boundary because there is no boundary to erode.
+
+`--despeckle MM2` absorbs only those. Measured: 4,130 islands removed, total
+components 2,927 -> 1,031, tiny(<10) 2,619 -> 789, for 0.489% of area.
+
+**The bug found by the test suite:** despeckle ran before the `--protect` logic,
+so a protected slot could still be despeckled. A caller asking for a slot to be
+left alone does not mean "except the small parts of it".
+
+## EXP-045 -- Statue, and testing a style by its NAME
+
+Added a fourth look: a portrait bust, head and shoulders, matte painted,
+realistic proportions.
+
+`keep_prompt()` chose the eye rule with `if name == "realistic"`, so **Statue --
+which explicitly forbids enlarged eyes -- would have had the big-eye rule
+restated in its second pass**, undoing its own instruction. The menu card had
+the same bug and displayed "oversized eyes" for Statue.
+
+Both now test the STYLE (does its prompt contain the natural-eye rule?) rather
+than its name. Adding a fifth look cannot reintroduce this. `selftest_p2.py`
+covers it: 55 checks, including that every look has a painting template and
+that no natural-proportion look opens its dark slot.

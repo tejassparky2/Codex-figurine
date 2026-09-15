@@ -99,14 +99,14 @@ def main(argv=None):
     ap.add_argument("src")
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--layer-height", type=float, default=0.1)
-    ap.add_argument("--min-area", type=float, default=5.5, metavar="MM2",
+    ap.add_argument("--min-area", type=float, default=1.5, metavar="MM2",
                     help="a colour holding less than this much surface in a "
-                         "layer is not worth a toolchange (default 5.5 mm2). "
+                         "layer is not worth a toolchange (default 1.5 mm2). "
                          "Area, not face count: face size varies almost 4x "
                          "between models, so a face threshold is not portable")
     ap.add_argument("--min-faces", type=int, default=0,
                     help="override --min-area with a raw face count")
-    ap.add_argument("--keep-area", type=float, default=8.0, metavar="MM2",
+    ap.add_argument("--keep-area", type=float, default=1.0, metavar="MM2",
                     help="never touch a connected component holding at least "
                          "this much surface -- protects thin vertical features "
                          "like a tilak line (default 8.0 mm2)")
@@ -114,6 +114,10 @@ def main(argv=None):
                     help="never touch a connected component with at least this "
                          "many faces -- protects thin vertical features like a "
                          "tilak line (default 150; 0 disables)")
+    ap.add_argument("--despeckle", type=float, default=0.5, metavar="MM2",
+                    help="reassign colour islands smaller than this that are "
+                         "completely surrounded by ONE other colour "
+                         "(default 0.5 mm2; 0 disables)")
     ap.add_argument("--protect", action="append", default=[], metavar="#HEX",
                     help="never reassign this slot, repeatable")
     ap.add_argument("--obj", action="store_true")
@@ -155,6 +159,69 @@ def main(argv=None):
     live = per[per > 0]
     print(f"  mean filaments per layer {live.mean():.2f}, max {live.max()}")
     print(f"  toolchange lower bound: {before:,}")
+
+    # ---- despeckle: isolated islands, regardless of layer economics -----
+    # The layer cost model below is about TOOLCHANGES, and it correctly keeps a
+    # skin-coloured speck sitting on a saree: skin is already loaded in that
+    # layer for the arms, so the speck costs nothing. It is still a visible
+    # leak. Measured on a realistic figure: 649 tiny skin islands and 1,158
+    # tiny light ones survived the toolchange pass and were plainly visible on
+    # the garment.
+    #
+    # EXP-023 rejected a minimum-component-size filter for FRINGE, and that
+    # still holds: a fringe is a thin band along a real boundary, and deleting
+    # it by size also deletes narrow features. An ISLAND is different -- a
+    # component completely surrounded by one other colour is unambiguous, and
+    # reassigning it to its surroundings cannot erode a boundary because there
+    # is no boundary to erode.
+    n_speck = 0
+    if a.despeckle > 0:
+        adj_d = meshutil.face_adjacency(f)
+        comp = component_ids(ci, adj_d, len(f))
+        csize = np.bincount(comp, minlength=comp.max() + 1)
+        carea = np.bincount(comp, weights=areas0, minlength=comp.max() + 1)
+        # --protect pins a slot for the whole tool, despeckle included:
+        # a caller asking for a slot to be left alone does not mean
+        # 'except for the small parts of it'.
+        small = np.nonzero(carea < a.despeckle)[0]
+        if keep_slots:
+            comp_lab = np.full(len(csize), -1, np.int64)
+            comp_lab[comp] = ci
+            small = np.array([c for c in small
+                              if comp_lab[c] not in keep_slots],
+                             dtype=np.int64)
+        if len(small):
+            smallset = np.zeros(len(csize), bool)
+            smallset[small] = True
+            cand = smallset[comp]
+            # who surrounds each candidate component?
+            src, dst = adj_d[:, 0], adj_d[:, 1]
+            newci = ci.copy()
+            for u, w_ in ((src, dst), (dst, src)):
+                pass
+            nb_lab = np.full(len(csize), -1, np.int64)
+            nb_mixed = np.zeros(len(csize), bool)
+            for u, w_ in ((src, dst), (dst, src)):
+                sel = cand[u] & (ci[w_] != ci[u])
+                cu, lw = comp[u[sel]], ci[w_[sel]]
+                for cc_, ll in zip(cu, lw):
+                    if nb_lab[cc_] == -1:
+                        nb_lab[cc_] = ll
+                    elif nb_lab[cc_] != ll:
+                        nb_mixed[cc_] = True
+            # an island is surrounded by exactly ONE other colour
+            island = smallset & (nb_lab >= 0) & (~nb_mixed)
+            hit = island[comp]
+            if hit.any():
+                newci[hit] = nb_lab[comp[hit]]
+                n_speck = int(hit.sum())
+                ci = newci
+                print(f"  despeckle: removed {int(island.sum()):,} isolated "
+                      f"island(s) under {a.despeckle} mm2 "
+                      f"({n_speck:,} faces, "
+                      f"{100*areas0[hit].sum()/areas0.sum():.3f}% of area)")
+        if n_speck == 0:
+            print(f"  despeckle: no isolated island under {a.despeckle} mm2")
 
     # A face is wasteful only if its colour is thin in EVERY layer it touches.
     thin = counts <= a.min_faces

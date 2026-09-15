@@ -5,6 +5,9 @@
     python scripts/figurine2.py --job rayaru     # job preselected
     python scripts/figurine2.py --job rayaru --step 1
 
+Four looks -- Pixar, Realistic, Statue, Funky -- each with its own
+PAINTING template, because the colour stage is not style-neutral.
+
 P2 differs from P1 (`figurine.py`) in ONE place -- how a face gets its colour --
 but that changes what the palette should be, so the whole colour half differs:
 
@@ -40,6 +43,11 @@ DEFAULT_K = 24
 SMOOTH = 8
 # Rasterise every texel rather than sampling. Slower, deterministic, exact.
 EXACT = True
+# Toolchange cleanup, in mm2 so it transfers between models. 1.5 keeps a
+# bindi (3 mm2) and a sindoor line while removing single-face specks; the
+# 5.5 that suited a chibi removed the bindi on a realistic head.
+MIN_AREA = 1.5
+KEEP_AREA = 1.0
 
 
 # ---------------------------------------------------------------- console
@@ -261,7 +269,8 @@ def write_notes(d):
                                            encoding="utf-8")
 
 
-def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
+def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens,
+          tpl):
     ensure_dir(d["work"])
     out = d["work"] / f"{stem}_p2_{tag}{n}.3mf"
     # EXACT by default: every texel votes once, deterministically. Sampling
@@ -269,7 +278,7 @@ def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
     # client would rather wait than accept it.
     args = [PY, S / "paint_exact.py", glb, "--geometry", geo, "-o", out,
             "--palette", assign, "--height", height, "-k", K, "--obj",
-            "--smooth", SMOOTH]
+            "--smooth", tpl["smooth"]]
     if EXACT:
         args.append("--exact")
     for o in opens:
@@ -282,6 +291,17 @@ def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
                 "--palette", printed],
                "relabel slots to the ART's clean colours"):
             out = rel
+    # Leak removal belongs in the main flow, not in a step you have to
+    # remember. Measured on a realistic figure: red speckle went from 146
+    # components (127 of them under 10 faces) to 3 -- lips, bindi and sindoor
+    # -- with no specks, and toolchanges fell 24.9%.
+    opted = out.with_name(out.stem + "_opt.3mf")
+    if run([PY, S / "optimize_toolchanges.py", out, "-o", opted,
+            "--min-area", tpl["min_area"], "--keep-area", tpl["keep_area"],
+            "--despeckle", tpl["despeckle"]],
+           "drop colour that costs a toolchange but contributes nothing"):
+        out = opted
+
     fixed = out.with_name(out.stem + "_final.3mf")
     if run([PY, S / "repair_3mf.py", out, "-o", fixed],
            "winding + non-manifold + hole repair"):
@@ -332,21 +352,28 @@ def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens):
     return snap, views
 
 
-def default_opens(assign):
-    """Open the lightest and darkest slots a little.
+def default_opens(assign, tpl):
+    """Morphological opens for this look, in millimetres.
 
-    Per-face sampling resolves genuine fabric grain as well as genuine
-    features, and at 5 filaments the grain reads as speckle. Opening BOTH ends
-    of the tonal range removes it; radii stay small because brows, lashes and
-    trim lines are legitimately thin (EXP-023, EXP-032c).
+    A radius in mm is portable across mesh DENSITY but NOT across figure
+    STYLE. Measured: 0.7 mm became radius 4 on a realistic figure (0.158 mm
+    faces) and erased everything narrower than 1.26 mm -- about the width of an
+    eyebrow on a true-proportioned head, so the brows vanished. On a chibi head
+    the same setting was harmless, because those brows are three times thicker.
+    So the radii live in the per-style template, and Realistic and Statue do
+    not open at all.
     """
     p = [h.strip() for h in assign.split(",") if h.strip()]
-    # In MILLIMETRES, not faces: face size varies almost 4x between models
-    # (0.0145 vs 0.0556 mm2 measured), so a face radius is not portable.
-    return [f"{p[-1]}=1.0", f"{p[0]}=0.7"] if len(p) >= 2 else []
+    if len(p) < 2:
+        return []
+    out = []
+    if tpl["opens"].get("light"):
+        out.append(f'{p[-1]}={tpl["opens"]["light"]}')
+    if tpl["opens"].get("dark"):
+        out.append(f'{p[0]}={tpl["opens"]["dark"]}')
+    return out
 
 
-# ---------------------------------------------------------------- steps
 def step_paint(job, custom=False):
     got = find_parts(job)
     if not got:
@@ -355,8 +382,28 @@ def step_paint(job, custom=False):
     if art is None and not custom:
         return
 
-    n_print = int(ask("  slots the printer can do", "5"))
-    n_hi = int(ask("  slots for the high-fidelity copy", "9"))
+    import styles as _st
+    key = _st.detect_style(stem)
+    if key:
+        say(f"  look detected from the model name: {_st.STYLES[key]['label']}")
+    else:
+        say("")
+        say("  which look was this model rendered in?")
+        ks = list(_st.STYLES)
+        for i, k in enumerate(ks, 1):
+            say(f"   {i}) {_st.STYLES[k]['label']}")
+        g = ask("  which", "2")
+        key = (ks[int(g) - 1] if g.isdigit() and 1 <= int(g) <= len(ks)
+               else "realistic")
+    tpl = _st.paint_template(key)
+    say(f"  painting template: smooth {tpl['smooth']}, despeckle "
+        f"{tpl['despeckle']} mm2, min-area {tpl['min_area']} mm2, "
+        f"opens {tpl['opens']}")
+    say(f"  {tpl['why']}")
+
+    dp, dh = tpl["slots"]
+    n_print = int(ask("  slots the printer can do", str(dp)))
+    n_hi = int(ask("  slots for the high-fidelity copy", str(dh)))
     height = float(ask("  height mm", str(DEFAULT_HEIGHT)))
     K = int(ask("  texture samples per face (12-24 is the useful range)",
                 str(DEFAULT_K)))
@@ -375,10 +422,11 @@ def step_paint(job, custom=False):
             assign, printed = art_palette(art, glb, n)
             if not assign:
                 continue
-        opens = default_opens(assign)
-        if not ask_yes(f"  clean speckle with --open-mm {' '.join(opens)}?", True):
+        opens = default_opens(assign, tpl)
+        if opens and not ask_yes(f"  also open {' '.join(opens)} (mm)?", True):
             opens = []
-        r = paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens)
+        r = paint(stem, glb, geo, d, assign, printed, n, tag, height, K,
+                  opens, tpl)
         if r:
             made.append((tag, n, *r))
 
@@ -528,7 +576,9 @@ def style_cards():
         say("")
         say(f"  {yellow(str(i) + ')')} {bold(v['label'])}")
         say(f"      {v['blurb']}")
-        say(dim(f"      eyes: {'oversized, big white sclera' if k != 'realistic' else 'NATURAL SIZE, true to the photo'}"))
+        nat = "NATURAL, REALISTIC size" in v["extra"]
+        say(dim("      eyes: " + ("NATURAL SIZE, true to the photo"
+                                  if nat else "oversized, big white sclera")))
         say(dim(f"      pass: {prop}"))
     say("")
     g = ask("  which look", "1")
