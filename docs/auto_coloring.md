@@ -1703,3 +1703,42 @@ not scale with it.
 cannot distinguish these causes. Export the G-code and measure. Print time is
 also not evidence about the model — two rounds of mesh work were spent on a
 symptom that lived entirely in a filament preset.
+
+## EXP-054 — five colours on four toolheads, and what it exposed
+
+Question: can the saree filament be swapped for white once the dress is done?
+That works only if the two never appear in the same layer. Measured on the
+statue, they did — and the reason was not the eyes:
+
+```
+#D9D4DA  "eye whites"   spanned 4.0 - 104.9 mm
+     below 56 mm (the saree)   59.6% of its area
+     neck / lower head         20.2%
+     face and eyes             20.2%
+```
+
+**Only a fifth of the eye-white filament was at the eyes.** Sixty percent was
+speckle scattered across the saree. The lips/bindi slot was no better: 19.1% at
+the face, 65.5% on the neck. These survived despeckling because they are diffuse
+fringe, not isolated islands — `optimize_toolchanges.py` removes components
+below an area threshold, and a thousand single faces spread over a torso is not
+a component.
+
+`confine_slot_z.py` gives every face of a named slot outside a height band back
+to its neighbours, by majority vote over shared edges, iterated until absorbed.
+Confining `#D9D4DA` to 60–121 mm removed 2,367 faces, 59.8% of the slot:
+
+```
+BLUE  (saree)         0.0 -  55.8 mm   layers   1 - 280
+WHITE (eye whites)   69.5 - 104.9 mm   layers 348 - 525
+-> 13.6 mm / 68 clear layers between them
+```
+
+So one toolhead prints the saree to layer 280 and the eye whites from layer 348,
+with the spool changed anywhere in between. Cost to the other slots: under
+0.1 percentage points each.
+
+Two things worth carrying forward. **A tiny slot is mostly leak until proven
+otherwise** — check its height distribution before believing it paints what its
+name says. And **height is a cheap segmentation**: a bust has its garment below
+and its face above, so a Z band separates regions that colour alone cannot.
