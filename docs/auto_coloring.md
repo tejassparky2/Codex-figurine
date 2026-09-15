@@ -1936,3 +1936,42 @@ The lesson is about diagnosis, not registration. A limit was measured, stated
 confidently, and written into the docs, when what had actually been measured was
 the quality of a shortcut. Before calling something a floor, check that the
 obvious work has been done.
+
+## EXP-061 — flatten the ART, then let Tripo bake it; do not flatten the BAKE
+
+EXP-058 concluded "feed Tripo the ORIGINAL art, never a posterised version,"
+because Tripo infers shape from shading. The client tested it and the conclusion
+was too broad. They drew their own flat five-colour Krishna — clean vector
+regions, black outlines, a stated legend — and regenerated geometry and texture
+from that. The result beat every shaded-input attempt.
+
+What actually matters is not shading in general, but whether the FIGURE still
+reads as three-dimensional. A hard posterisation of a photograph destroys the
+form (EXP-057's flatten_art output looked like clipart, and its regions merged
+where they touched). A purpose-drawn flat illustration keeps the form in its
+*line work and silhouette* and throws away only the tone, so Tripo reconstructs
+fine and bakes a texture that is already quantised.
+
+Measured on that texture: 453 quantised colour buckets against thousands for the
+shaded render, and the top buckets are the palette itself — `#000000` 42.3%,
+`#603018` 12.2%, `#006018` 6.1%, `#3078F0` 6.0%, `#F0C000` 4.6%.
+
+**And with geometry and texture from the same Tripo run there is no transfer and
+no alignment error at all.** `paint_exact.py` rasterises the texture straight
+onto the mesh it belongs to: 9,951,970 texels, 99.72% of faces hit directly.
+Everything EXP-059 and EXP-060 fought — the coin-flip boundaries, the 5 mm
+feature floor, the ICP refinement — simply does not arise.
+
+The remaining lesson is about palette size. At five slots the eyes printed solid
+black, because the art's white sclera, white tilak and white butter had nowhere
+to go. Adding white as a sixth:
+
+| | 5 filaments | 6 filaments |
+|---|---|---|
+| eyes | solid black | sclera, pupil and highlight |
+| tilak | absorbed into skin | visible |
+| toolchanges | 1,901 | 2,203 |
+
+White costs 1.69% of the surface and 302 toolchanges, and it is the difference
+between a face that reads and one that does not. **Spend a slot on the eyes
+before spending one on anything else.**
