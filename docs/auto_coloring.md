@@ -1784,3 +1784,37 @@ white. The dead-slot check flagged it, which is what it is for.
 colour is further than that, the slot prints its own tone carried into art space
 instead. On the four-slot statue two slots refused (dE 21 and dE 67), and the
 lips went from `#D9D4DA` to `#C35737`.
+
+## EXP-057 — when the art is already the figurine, do not regenerate it
+
+A client supplied a finished Baby Krishna figurine render and asked for it in
+five colours. Running it through Stage 2 was wrong twice over.
+
+`-s pixar` ends with *"Full body, standing upright, facing the camera, weight on
+both feet, arms relaxed at the sides"* — so it stood a seated Krishna up,
+deleted the butter pot and removed the base. The colour brief was followed
+exactly (five flat colours, brass pot, green feather) and the figure was still
+gone. A `flatten` style was added that changes colour only and forbids touching
+pose, props or composition; it is the right tool when art genuinely must be
+restyled, but it was still the wrong answer here, because **the client's art was
+already the deliverable**. Nothing needed generating.
+
+`flatten_art.py` does it arithmetically: over-cluster the subject in Lab, assign
+each cluster to a target slot, repaint every pixel with its slot's colour. Every
+pixel keeps its position, so pose, props, base and silhouette are preserved by
+construction rather than by asking a model nicely.
+
+The interesting part is `--force`. Nearest-in-Lab is not the right assignment
+when a filament budget is at stake:
+
+- Sending the brown pot and base to **gold** (making them brass) frees a whole
+  filament — but the dhoti is also gold and the pot rests against it, so the pot
+  disappeared into the legs.
+- Sending them to **black** instead reproduces the original's dark-pot-against-
+  yellow-dhoti contrast, and costs nothing, because black is already carrying
+  the hair.
+
+Neither is what a distance metric picks. The choice depends on *which regions
+touch each other*, which is a property of the composition, not of the colours.
+Hence `--force #SRC=SLOT`, and hence showing the cluster-to-slot table before
+committing.

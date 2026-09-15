@@ -85,6 +85,30 @@ STYLES = {
         "EXACTLY as they are. Same rendering style. " + NO_EXTRAS
     ),
     # ------------------------------------------------------------------
+    # For art that is ALREADY a figurine -- a client render, a model sheet,
+    # a photo of a painted statue. The job is to strip the shading so each
+    # region quantises onto one filament, and NOTHING else. The pixar style
+    # cannot do this: it ends with "standing upright, facing the camera,
+    # weight on both feet, arms relaxed at the sides", so it stood a seated
+    # Krishna up, dropped his butter pot and deleted the base.
+    "flatten": (
+        "Repaint this figurine for multi-filament 3D printing.\n"
+        "THIS IS A COLOUR CHANGE ONLY. Keep the POSE, the camera angle, the "
+        "composition, the proportions, the base or plinth, and EVERY object "
+        "in the image EXACTLY as they are. Do not stand the figure up, do "
+        "not change what it is holding or leaning on, do not remove or add "
+        "anything, do not restyle the character. If it is seated it stays "
+        "seated; if it holds something it keeps holding it.\n"
+        "Replace all shading with FLAT SOLID COLOUR: one even colour per "
+        "region, hard edges between regions, no gradients, no blending, no "
+        "gloss, no specular highlights, no rim light, no reflections, no "
+        "ambient shadow and no depth of field. Each region must be a single "
+        "uniform colour a printer could reproduce with one filament.\n"
+        "Keep every edge and silhouette crisp. Remove fine engraved pattern, "
+        "carving and surface texture -- detail finer than a print nozzle "
+        "becomes noise. " + NO_EXTRAS
+    ),
+    # ------------------------------------------------------------------
     "fix_spectacles": (
         "Make the spectacles black and slightly thick, with a clearly visible "
         "solid frame around both lenses and across the bridge. "
