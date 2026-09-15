@@ -70,6 +70,13 @@ def main():
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--palette", help="quantise to these colours (comma hex); "
                                       "omit to write the sampled colours raw")
+    ap.add_argument("--knn", type=int, default=8,
+                    help="donor points averaged per target face "
+                         "(default 8; 1 reproduces the old "
+                         "single-nearest behaviour)")
+    ap.add_argument("--smooth", type=float, default=10.0,
+                    help="ICM boundary regularisation strength "
+                         "(default 10; 0 disables)")
     ap.add_argument("--donor-up", default="y", choices=["y", "z"])
     ap.add_argument("--no-mirror", action="store_true")
     ap.add_argument("--coarse", type=int, default=72,
@@ -119,13 +126,25 @@ def main():
         dv[:, 0] = -dv[:, 0]
     dv = dv @ rot_z(ang).T
 
-    # sample: every target face centroid takes the colour of the nearest donor vertex
+    # Vote, do not sample. One nearest donor vertex per face was the first
+    # attempt and it is wrong wherever it matters: the two meshes differ by
+    # ~1.5% of height, so near a colour boundary the single nearest vertex is a
+    # coin flip and every edge comes out ragged. Measured on the first run, 787
+    # colour regions of which 622 were under 1 mm^2 -- speckle all along the
+    # hairline, the eyes and the jewellery. Averaging the k nearest donor
+    # points, weighted by 1/distance, makes a boundary face agree with its
+    # surroundings instead of with one arbitrary vertex.
     cen = tc[tf].mean(1)
     dtree = cKDTree(dv)
-    dist, idx = dtree.query(cen, workers=-1)
-    col = dcol[idx]
-    print(f"  transferred: median gap {np.median(dist):.2f} mm, "
-          f"95th pct {np.percentile(dist,95):.2f} mm")
+    dist, idx = dtree.query(cen, k=a.knn, workers=-1)
+    if a.knn == 1:
+        dist, idx = dist[:, None], idx[:, None]
+    w = 1.0 / np.maximum(dist, 1e-6)
+    w /= w.sum(1, keepdims=True)
+    col = (dcol[idx] * w[:, :, None]).sum(1)
+    print(f"  transferred: {a.knn} nearest donor points per face, "
+          f"median gap {np.median(dist[:,0]):.2f} mm, "
+          f"95th pct {np.percentile(dist[:,0],95):.2f} mm")
 
     if a.palette:
         pal = [h.strip() for h in a.palette.split(",") if h.strip()]
@@ -134,6 +153,41 @@ def main():
         from palette_from_input import to_lab
         d2 = np.linalg.norm(to_lab(col)[:, None, :] - to_lab(rgb)[None], axis=2)
         ci = d2.argmin(1)
+        if a.smooth > 0:
+            # Iterated Conditional Modes. Each face pays the Lab distance to
+            # the slot it takes, plus `smooth` for every neighbour it disagrees
+            # with. A face sitting on a real boundary keeps its colour because
+            # the data term dominates; a lone speck surrounded by one colour
+            # cannot pay for its neighbours and flips. This is boundary
+            # regularisation, not blurring -- no face moves geometrically.
+            from collections import defaultdict as _dd
+            eg = _dd(list)
+            for p_, q_ in ((0, 1), (1, 2), (2, 0)):
+                kk = np.sort(tf[:, [p_, q_]], axis=1)
+                for j, (pp, qq) in enumerate(kk):
+                    eg[(pp, qq)].append(j)
+            nbr = [[] for _ in range(len(tf))]
+            for val in eg.values():
+                if len(val) == 2:
+                    nbr[val[0]].append(val[1])
+                    nbr[val[1]].append(val[0])
+            nbr = [np.array(x, int) for x in nbr]
+            for it in range(12):
+                moved = 0
+                for j in range(len(tf)):
+                    n = nbr[j]
+                    if not len(n):
+                        continue
+                    cost = d2[j].copy()
+                    cnt = np.bincount(ci[n], minlength=len(rgb))
+                    cost += a.smooth * (len(n) - cnt)
+                    b = int(cost.argmin())
+                    if b != ci[j]:
+                        ci[j] = b
+                        moved += 1
+                if moved == 0:
+                    break
+            print(f"  --smooth {a.smooth}: settled after {it + 1} pass(es)")
         p0, p1, p2 = tv[tf[:,0]], tv[tf[:,1]], tv[tf[:,2]]
         ar = 0.5*np.linalg.norm(np.cross(p1-p0, p2-p0), axis=1)
         print("\n  per-slot coverage")

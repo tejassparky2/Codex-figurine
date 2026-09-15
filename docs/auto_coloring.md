@@ -1863,3 +1863,45 @@ model, where geometry carries the form — which is what P2 was built to do.
 showed a wide disc (r95 ≈ 35 mm) to 11 mm then a sharp drop: the base, 30.9% of
 the surface, assignable with certainty before any colour exists. Above that
 every height mixes materials, so geometry alone goes no further.
+
+## EXP-059 — cross-mesh transfer has a feature-size floor, and it is the alignment error
+
+The first `transfer_color.py` run looked clean in `render_3mf.py` and was a mess
+in the slicer: ragged hairline, speckled jewellery, eyes reduced to fragments of
+black, white and brown. Two separate mistakes.
+
+**Mistake 1 — sampling instead of voting.** Each target face took the colour of
+the single nearest donor vertex. With a 0.92 mm median gap between meshes, every
+face near a colour boundary is a coin flip. Measured: 787 colour regions, 622 of
+them under 1 mm², 16,484 disagreeing edges. Averaging the 12 nearest donor
+points weighted by 1/distance, then ICM boundary regularisation at λ=14, then
+despeckle with `--keep-area 0` (the previous 0.6 was *rescuing* exactly the
+fragments that needed killing):
+
+| | before | after |
+|---|---|---|
+| boundary edges | 16,484 | 11,913 (−27.7%) |
+| colour regions | 787 | 349 (−55.7%) |
+| fragments < 1 mm² | 622 | 224 (−64.0%) |
+
+**Mistake 2 — believing `render_3mf.py` about small features.** The render is
+low enough resolution that per-face speckle averages away. It is a check on
+*region placement*, not on boundary quality. Measure boundary edges and
+component counts; look at the slicer for the rest.
+
+**The floor.** Smoothing did not fix the eyes and never could:
+
+```
+alignment error between the meshes : RMS 1.46 mm, median gap 0.92 mm
+chibi iris on a 100 mm figure      : ~3 mm
+pupil                              : ~1.5 mm
+```
+
+The error is **30–50% of the feature size**. Tripo reconstructed the figure to
+within 1.5% of its height, which is excellent for a torso and useless for a
+1.5 mm pupil. Cross-mesh transfer therefore has a hard floor at roughly **5 mm**:
+above it, regions land correctly; below it, the result is noise, because the
+correspondence was never accurate enough to carry the information.
+
+Do not tune against this. State the floor, transfer what is above it, and leave
+what is below it to a brush.
