@@ -1742,3 +1742,45 @@ Two things worth carrying forward. **A tiny slot is mostly leak until proven
 otherwise** — check its height distribution before believing it paints what its
 name says. And **height is a cheap segmentation**: a bust has its garment below
 and its face above, so a Z band separates regions that colour alone cannot.
+
+## EXP-055 — the "eye whites" slot was never eye whites
+
+Following EXP-054, the white slot was confined to a height band so one toolhead
+could print saree then eyes. Finding the right band exposed that there was
+nothing to confine it to.
+
+The slot is **139 separate pieces averaging 0.30 mm²** — at or under a single
+0.4 mm bead — and the two largest together are only 23.9% of its area. Rendering
+the slot in isolation (recolour everything else to flat grey) showed it
+scattered along the hairline, temple, ear and brow ridge.
+
+Two height bands were tried before the eyes were located properly. 94–103 mm
+turned out to be the *hairline*. The eyes were found by looking for the irises
+instead of guessing: small black islands whose border is mostly skin. The
+largest is 16.39 mm², 303 faces, 77% skin-bordered, at **Z 92.0 mm**. Confining
+white to 89–95.5 mm put it on the brow ridge and around the eye — never in it.
+
+So the white filament prints specular-highlight speckle, not a sclera. This is
+the upstream defect from EXP-029 showing up again: the art is 1.3% white and the
+model texture only 0.03%. **Spending a filament and a spool change on it makes
+the print worse, not better.**
+
+Dropping to four slots instead: 2,268 toolchanges against 2,826, **19.7% fewer**,
+and 2.89 filaments per layer against 3.35.
+
+Generalisable: to find a feature's height, look for the feature, not the height.
+An iris is identifiable as a small island of one colour bounded by another; a
+band guessed from anatomy was wrong twice.
+
+## EXP-056 — a greedy one-to-one pairing must be allowed to refuse
+
+`--from-model` matches each model slot to the nearest clean art colour, greedily
+and one-to-one. One-to-one means everything gets paired, and the last pair left
+over can be arbitrarily bad. At four slots the model's red lips were handed the
+art's near-white `#D9D4DA`, **dE 23 away** — the mouth would have printed almost
+white. The dead-slot check flagged it, which is what it is for.
+
+`--pair-de` (default 15) lets the pairing refuse: when the nearest available art
+colour is further than that, the slot prints its own tone carried into art space
+instead. On the four-slot statue two slots refused (dE 21 and dE 67), and the
+lips went from `#D9D4DA` to `#C35737`.

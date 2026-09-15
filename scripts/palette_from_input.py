@@ -217,6 +217,10 @@ def main(argv=None):
                          "up in the art, instead of clustering the art and "
                          "pushing it onto the model. Guarantees every filament "
                          "owns real surface (EXP-050)")
+    ap.add_argument("--pair-de", type=float, default=15.0,
+                    help="with --from-model, if the nearest art "
+                         "colour is further than this the slot "
+                         "prints its own tone instead (default 15)")
     ap.add_argument("--refine-de", type=float, default=18.0,
                     help="how far --refine may move a slot from where the tone "
                          "alignment put it (default 18)")
@@ -410,7 +414,18 @@ def main(argv=None):
         pick = [None] * len(assign)
         for _ in range(len(assign)):
             i, j = np.unravel_index(np.argmin(dp), dp.shape)
-            pick[i] = cent[j]
+            # A greedy one-to-one match has to pair everything, and the last
+            # pair left over can be arbitrarily bad: at four slots the model's
+            # red lips were handed the art's near-WHITE, dE 23 away, which
+            # would have printed the mouth almost white. When nothing in the
+            # art is close, the honest print colour is the slot's own tone
+            # carried into art space -- print what is actually there.
+            if dp[i, j] > a.pair_de:
+                pick[i] = al[i]
+                print(f"    slot {i + 1}: nearest art colour is dE "
+                      f"{dp[i, j]:.0f} away, too far -- printing its own tone")
+            else:
+                pick[i] = cent[j]
             dp[i, :] = np.inf
             dp[:, j] = np.inf
         cent = np.array(pick)
