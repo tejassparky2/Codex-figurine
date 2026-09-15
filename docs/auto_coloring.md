@@ -1818,3 +1818,48 @@ Neither is what a distance metric picks. The choice depends on *which regions
 touch each other*, which is a property of the composition, not of the colours.
 Hence `--force #SRC=SLOT`, and hence showing the cluster-to-slot table before
 committing.
+
+## EXP-058 — colour a mesh you cannot texture, by transferring from one you can
+
+A client already sells a printed figurine: they print their own mesh in white
+and hand-paint it. Replacing the hand-painting must not mean replacing the mesh,
+which is already validated on the plate.
+
+Their file is **one fused shell with no texture** — 545,932 faces, no separate
+bodies, so there is nothing to colour per-part and nothing for a filament
+assignment to read. Tripo's `texture_model` chains off a previous Tripo task id
+and will not texture an uploaded mesh, so the obvious route is closed.
+
+What works: generate a textured donor from the reference art, then move only the
+**colour** across. Every vertex of the client's mesh keeps its position and
+gains the colour of the nearest point on the donor surface.
+
+It stands or falls on alignment, so `transfer_color.py` searches rather than
+assumes — the donor arrives Y-up and normalised while the target is Z-up in
+millimetres, and the reconstruction's facing direction is unknown. Up axis
+corrected, scale matched by height, yaw swept at 5° then refined, both
+handednesses tried (glTF and 3MF disagree), winner by nearest-point RMS:
+
+```
+best yaw 261.8 deg, no mirror, RMS 1.46 mm = 1.5% of height
+transfer gap: median 0.92 mm, 95th percentile 2.86 mm
+```
+
+The RMS is **reported and thresholded** — above 6% of height the tool says the
+meshes are not the same shape and the file is not to be trusted, rather than
+writing something that looks confident. Here 1.5% meant Tripo had reconstructed
+genuinely the same figure, and the transferred result carries blue skin, black
+hair, gold dhoti, brown pot and base, white butter, and eye whites that survive
+far better than on the statue job.
+
+Two things this settles for the pipeline:
+
+**Feed Tripo the ORIGINAL art, never a posterised version.** Tripo infers shape
+from shading; flattening the input to five colours first destroys the depth cues
+and costs mesh quality. Colour reduction belongs at the paint stage, on the
+model, where geometry carries the form — which is what P2 was built to do.
+
+**Geometry can settle some regions for free.** The silhouette radius by height
+showed a wide disc (r95 ≈ 35 mm) to 11 mm then a sharp drop: the base, 30.9% of
+the surface, assignable with certainty before any colour exists. Above that
+every height mixes materials, so geometry alone goes no further.

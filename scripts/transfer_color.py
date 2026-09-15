@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Carry colour from a textured mesh onto a DIFFERENT mesh of the same subject.
+
+A client who already sells a printed figurine has a mesh they trust -- proven
+on the plate, the right size, the right detail. What it does not have is a
+texture, so nothing can tell a filament where to go. Tripo can generate a
+textured model from the reference art, but that is a different mesh: generating
+one and printing it would throw away the geometry the client already validated.
+
+So generate the texture donor, then move only the COLOUR across. Every vertex
+of the client's mesh keeps its position; it just gains a colour sampled from the
+nearest point on the donor surface.
+
+The whole thing rests on alignment, and alignment is not assumed here, it is
+searched. The donor arrives Y-up and normalised to a unit box while the client
+mesh is Z-up in millimetres, so the up axis is corrected, the scale matched by
+height, and then the yaw swept -- the reconstruction's facing direction is
+unknown and a figure that is 180 degrees out would transfer a face onto the back
+of a head. Both handednesses are tried, because glTF and 3MF disagree. The
+winner is whichever gives the lowest nearest-point error, and that error is
+REPORTED: if it is a large fraction of the model's size the transfer is not
+trustworthy and the report says so rather than writing a confident-looking file.
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from glbread import load_colored  # noqa: E402
+from mesh3mf import read_3mf, write_colorgroup_3mf  # noqa: E402
+
+
+def as_z_up(v, up):
+    if up == "y":
+        return np.stack([v[:, 0], -v[:, 2], v[:, 1]], 1)
+    if up == "z":
+        return v.copy()
+    raise SystemExit("--donor-up must be y or z")
+
+
+def rot_z(a):
+    c, s = np.cos(a), np.sin(a)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+
+
+def fit(src, dst_tree, angles, mirror):
+    """Best yaw (and optional mirror) by nearest-point RMS on a subsample."""
+    best = None
+    for mir in ([False, True] if mirror else [False]):
+        s = src.copy()
+        if mir:
+            s[:, 0] = -s[:, 0]
+        for a in angles:
+            p = s @ rot_z(a).T
+            d, _ = dst_tree.query(p, workers=-1)
+            rms = float(np.sqrt((d ** 2).mean()))
+            if best is None or rms < best[0]:
+                best = (rms, a, mir)
+    return best
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("target", help="the mesh to colour (3MF)")
+    ap.add_argument("--donor", required=True, help="textured GLB to sample from")
+    ap.add_argument("-o", "--out", required=True)
+    ap.add_argument("--palette", help="quantise to these colours (comma hex); "
+                                      "omit to write the sampled colours raw")
+    ap.add_argument("--donor-up", default="y", choices=["y", "z"])
+    ap.add_argument("--no-mirror", action="store_true")
+    ap.add_argument("--coarse", type=int, default=72,
+                    help="yaw steps in the coarse sweep (default 72 = 5 deg)")
+    ap.add_argument("--sample", type=int, default=30000,
+                    help="points used while searching (default 30,000)")
+    a = ap.parse_args()
+
+    doc = read_3mf(a.target)
+    tv = np.asarray(doc.mesh.vertices, float)
+    tf = np.asarray(doc.mesh.triangles, int)
+    print(f"  target: {len(tv):,} verts, {len(tf):,} faces, "
+          f"{np.ptp(tv[:,0]):.1f} x {np.ptp(tv[:,1]):.1f} x {np.ptp(tv[:,2]):.1f} mm")
+
+    dv, df, dcol = load_colored(a.donor)[:3]
+    dv = np.asarray(dv, float)
+    dcol = np.asarray(dcol, float)
+    dcol = dcol * 255 if dcol.max() <= 1.0001 else dcol
+    dv = as_z_up(dv, a.donor_up)
+
+    # match height, then put both bases at z=0 and centre them in XY
+    scale = np.ptp(tv[:, 2]) / max(np.ptp(dv[:, 2]), 1e-9)
+    dv *= scale
+    dv[:, 0] -= dv[:, 0].mean(); dv[:, 1] -= dv[:, 1].mean()
+    dv[:, 2] -= dv[:, 2].min()
+    tc = tv.copy()
+    cx, cy = tc[:, 0].mean(), tc[:, 1].mean()
+    tc[:, 0] -= cx; tc[:, 1] -= cy; tc[:, 2] -= tc[:, 2].min()
+    print(f"  donor scaled by {scale:,.1f}x to match height")
+
+    tree = cKDTree(tc)
+    rng = np.random.default_rng(0)
+    sub = dv[rng.choice(len(dv), min(a.sample, len(dv)), replace=False)]
+    rms, ang, mir = fit(sub, tree, np.linspace(0, 2*np.pi, a.coarse, endpoint=False),
+                        not a.no_mirror)
+    fine = np.linspace(ang - np.pi/a.coarse, ang + np.pi/a.coarse, 21)
+    rms, ang, mir = fit(sub, tree, fine, False) if not mir else \
+                    fit(np.stack([-sub[:,0], sub[:,1], sub[:,2]], 1), tree, fine, False)
+    print(f"  best alignment: yaw {np.degrees(ang):6.1f} deg, "
+          f"mirror {'YES' if mir else 'no'}, RMS {rms:.2f} mm "
+          f"({100*rms/np.ptp(tv[:,2]):.1f}% of height)")
+    if rms > 0.06 * np.ptp(tv[:, 2]):
+        print("  !! POOR ALIGNMENT -- the two meshes are not the same shape.")
+        print("     Colour will smear across boundaries. Do not trust this file.")
+
+    if mir:
+        dv[:, 0] = -dv[:, 0]
+    dv = dv @ rot_z(ang).T
+
+    # sample: every target face centroid takes the colour of the nearest donor vertex
+    cen = tc[tf].mean(1)
+    dtree = cKDTree(dv)
+    dist, idx = dtree.query(cen, workers=-1)
+    col = dcol[idx]
+    print(f"  transferred: median gap {np.median(dist):.2f} mm, "
+          f"95th pct {np.percentile(dist,95):.2f} mm")
+
+    if a.palette:
+        pal = [h.strip() for h in a.palette.split(",") if h.strip()]
+        rgb = np.array([[int(h.lstrip('#')[i:i+2], 16) for i in (0,2,4)]
+                        for h in pal], float)
+        from palette_from_input import to_lab
+        d2 = np.linalg.norm(to_lab(col)[:, None, :] - to_lab(rgb)[None], axis=2)
+        ci = d2.argmin(1)
+        p0, p1, p2 = tv[tf[:,0]], tv[tf[:,1]], tv[tf[:,2]]
+        ar = 0.5*np.linalg.norm(np.cross(p1-p0, p2-p0), axis=1)
+        print("\n  per-slot coverage")
+        for i, h in enumerate(pal):
+            print(f"     {h}  {100*ar[ci==i].sum()/ar.sum():6.2f}% of area")
+        write_colorgroup_3mf(a.out, tv, tf, ci, pal)
+    else:
+        uniq, ci = np.unique((col // 8 * 8).astype(int), axis=0,
+                             return_inverse=True)
+        pal = ["#%02X%02X%02X" % tuple(c) for c in uniq]
+        print(f"  {len(pal):,} distinct colours (raw)")
+        write_colorgroup_3mf(a.out, tv, tf, ci, pal)
+    print(f"\n  -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()
