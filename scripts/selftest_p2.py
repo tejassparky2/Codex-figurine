@@ -287,6 +287,21 @@ def main():
     for k in styles.STYLES:
         check(f"{k} forbids ombre hair", "ombre" in styles.STYLES[k]["extra"])
 
+    print("")
+    print("house rules present in every look")
+    for k in styles.STYLES:
+        e = styles.STYLES[k]["extra"]
+        check(f"{k}: hair is FULL BLACK", "FULL BLACK" in e)
+        check(f"{k}: clothing is FLAT SOLID COLOUR", "FLAT SOLID COLOUR" in e)
+        check(f"{k}: brows are the same black as the hair",
+              "SAME FULL BLACK" in e)
+        check(f"{k}: eyes are a crisp graphic shape",
+              "crisp and readable" in e)
+        tpl = styles.paint_template(k)
+        check(f"{k}: prints its darkest slot as true black",
+              tpl.get("hair_black") is True)
+
+
     print("\nmillimetre thresholds convert per mesh")
     r = run([PY, HERE / "paint_exact.py", glb, "--geometry", geo,
              "-o", work / "mm.3mf", "--palette", PAL, "--height", 120,

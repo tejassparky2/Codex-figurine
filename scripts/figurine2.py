@@ -422,6 +422,23 @@ def step_paint(job, custom=False):
             assign, printed = art_palette(art, glb, n)
             if not assign:
                 continue
+        if printed and tpl.get("hair_black"):
+            # Print the darkest slot as true black. Hair, brows, lashes and
+            # pupils all live there, and a muddy #3C2B25 reads as faded. Only
+            # the PRINTED colour changes -- gathering still uses the model's
+            # own tone, so no face moves between slots (EXP-032).
+            pl = [h.strip() for h in printed.split(",") if h.strip()]
+            al = [h.strip() for h in assign.split(",") if h.strip()]
+            if pl and len(pl) == len(al):
+                import styles as _s2
+                lum = [_s2.to_lab_L(h) for h in al]
+                di = lum.index(min(lum))
+                if pl[di].upper() != "#111111":
+                    say(f"  hair_black: printing slot {pl[di]} as #111111 "
+                        f"(hair, brows, lashes, pupils)")
+                    pl[di] = "#111111"
+                    printed = ",".join(pl)
+
         opens = default_opens(assign, tpl)
         if opens and not ask_yes(f"  also open {' '.join(opens)} (mm)?", True):
             opens = []
@@ -683,6 +700,56 @@ def step_optimize(job):
     say("  raise --keep-component rather than lowering --min-faces.")
 
 
+def step_build(job):
+    """Stage 3 -- the approval gate. SPENDS TRIPO CREDITS."""
+    d = dirs(job)
+    ensure_dir(d["approved"])
+    approved = images_in(d["approved"])
+    if not approved:
+        banner("REFUSED -- APPROVAL GATE", "no credits will be spent")
+        say(f"  {d['approved']} is empty.")
+        say("")
+        say("  Building the 3D model spends real Tripo credits (~35 a model).")
+        say("  Copy the render the CLIENT chose into that folder first -- one")
+        say("  file per model. Step 8 writes the candidates and the review PDF.")
+        return
+    say("")
+    for p in approved:
+        say(f"  approved: {p.name}")
+    ensure_dir(d["models"])
+
+    todo = []
+    for img in approved:
+        stem = img.stem
+        glb = d["models"] / f"{stem}_textured.glb"
+        geo = d["models"] / f"{stem}_geometry.3mf"
+        if glb.exists() and geo.exists():
+            say(f"  {stem}: both halves already on disk -- skipping, free")
+        else:
+            todo.append(img)
+    if not todo:
+        say("")
+        say("  Nothing to build. Go to step 1 to paint.")
+        return
+
+    say("")
+    say(yellow(f"  This SPENDS TRIPO CREDITS: about 35 per model, "
+               f"{len(todo)} to build."))
+    say("  Tripo has no task-listing endpoint, so a task id that never")
+    say("  reaches disk is paid for and unrecoverable. The task ids are")
+    say("  written to <name>_tasks.json BEFORE polling starts, which is why a")
+    say("  killed run costs nothing -- re-run and it resumes the same task.")
+    if not ask_yes("  proceed?", False):
+        say("  cancelled. Nothing spent.")
+        return
+
+    for img in todo:
+        run([PY, S / "gen_textured_for_color.py", img, d["models"]],
+            "textured GLB (colour) + watertight 3MF (geometry), one task")
+    say("")
+    say(green("  Built. Step 1 paints it, and that is free -- iterate there."))
+
+
 MENU = [
     ("1", "Paint from the ART      -> print + hifi copies (free)", step_paint),
     ("2", "Paint with MY palette   -> same, palette you type",
@@ -695,8 +762,10 @@ MENU = [
     ("6", "Convert for the slicer  -> Bambu project", step_bambu),
     ("7", "Cut filament changes    -> fewer toolchanges, less purge bleed",
      step_optimize),
-    ("8", "Render from a PHOTO     -> Pixar / Realistic / Funky, then the gate",
+    ("8", "Render from a PHOTO     -> pick a look, then the approval gate",
      step_render),
+    ("9", "Build the 3D MODEL      -> Tripo, SPENDS ~35 CREDITS per model",
+     step_build),
 ]
 
 
@@ -709,7 +778,9 @@ def menu(job):
             f"{len(list(d['models'].glob('*_geometry.3mf')))} geometry")
         say(f"  p2/snapmaker_u1: {len(list(d['snap'].glob('*.3mf')))} file(s)")
         say(f"  p2/bambu       : {len(list(d['bambu'].glob('*.3mf')))} file(s)")
-        say("\n  what do you want to do?")
+        say("")
+        say(dim("  a new job runs 8 -> approve -> 9 -> 1"))
+        say("  what do you want to do?")
         for k, label, _ in MENU:
             say(f"   {k}) {label}")
         say("   j) switch job     q) quit")

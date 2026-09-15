@@ -135,8 +135,30 @@ def bary_uv(P, A, B, C, uvA, uvB, uvC):
     return (bc[:, :1] * uvA + bc[:, 1:2] * uvB + bc[:, 2:3] * uvC)
 
 
+def quantise(rgb, plab, dark_idx, black_chroma):
+    """Nearest palette entry in Lab, with the darkest slot GATED on chroma.
+
+    Tripo bakes ambient occlusion into the texture, so shading is
+    multiplicative and drives shaded skin toward the dark end. Measured on a
+    portrait bust: of everything darker than L=32, 28.35% of the model was
+    genuinely low-chroma dark (hair, brows, lashes) and 23.41% was CHROMATIC
+    dark -- shadowed skin. Both landed in the same slot, so the shadow printed
+    as hair and the brows and eye sockets smeared into it.
+
+    Real black sits at chroma ~0-5; shaded skin keeps chroma 8-30. Barring the
+    darkest slot above a chroma threshold separates them on the one
+    discriminator that actually distinguishes the two cases.
+    """
+    lab = srgb_to_lab(rgb)
+    d = np.linalg.norm(lab[:, None, :] - plab[None], axis=2)
+    if black_chroma > 0 and dark_idx is not None and len(plab) > 1:
+        chroma = np.hypot(lab[:, 1], lab[:, 2])
+        d[chroma >= black_chroma, dark_idx] = np.inf
+    return d.argmin(1)
+
+
 def rasterise_votes(mv, mf, gv, gf, guv, tex, factor, plab, tree_geo,
-                    verbose=True):
+                    dark_idx=None, black_chroma=0.0, verbose=True):
     """Every texel votes exactly once, weighted by what it covers.
 
     Monte-Carlo sampling has an irreducible variance: measured, raising the
@@ -229,9 +251,7 @@ def rasterise_votes(mv, mf, gv, gf, guv, tex, factor, plab, tree_geo,
             yi = gy[fi, ci_]
             rgb = tex[yi, xi, :3].astype(np.float64) * (
                 np.asarray(factor)[:3] / 255.0)
-            d = np.linalg.norm(srgb_to_lab(rgb)[:, None, :] - plab[None],
-                               axis=2)
-            lbl = d.argmin(1)
+            lbl = quantise(rgb, plab, dark_idx, black_chroma)
             # tree_geo indexes the GEOMETRY faces. The other KD-tree in this
             # file indexes the GLB faces; the two meshes have the SAME face
             # count but a DIFFERENT order, so using the wrong one silently
@@ -257,6 +277,10 @@ def main(argv=None):
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--palette", required=True)
     ap.add_argument("--height", type=float, default=120.0)
+    ap.add_argument("--black-chroma", type=float, default=0.0,
+                    help="bar the darkest slot above this chroma, so "
+                         "shaded skin cannot be painted as hair "
+                         "(8 is the measured value; 0 disables)")
     ap.add_argument("--exact", action="store_true",
                     help="rasterise EVERY texel instead of sampling: deterministic, uses the whole texture, slower")
     ap.add_argument("--probe", type=int, default=4,
@@ -287,6 +311,11 @@ def main(argv=None):
     plab = srgb_to_lab(pal)
     pal_hex = [hex_of(c) for c in pal]
 
+    dark_idx = int(np.argmin(plab[:, 0])) if len(plab) else None
+    if a.black_chroma > 0:
+        print(f"  --black-chroma {a.black_chroma}: slot "
+              f"{pal_hex[dark_idx]} is barred above that chroma, so "
+              f"shaded skin cannot print as hair")
     gv, gf, guv, tex, factor = glb_uv_texture(a.glb)
     if tex.ndim == 3 and tex.shape[2] > 3:
         tex = tex[:, :, :3]
@@ -335,9 +364,8 @@ def main(argv=None):
             uv = bary_uv(P, A[near], B[near], C[near],
                          uvA[near], uvB[near], uvC[near])
             rgb = sample_texture(tex, uv) * (np.asarray(factor)[:3] / 255.0)
-            d = np.linalg.norm(srgb_to_lab(rgb)[:, None, :] - plab[None],
-                               axis=2)
-            out[:, s0:e0] = d.argmin(1).reshape(k, n)
+            out[:, s0:e0] = quantise(rgb, plab, dark_idx,
+                                     a.black_chroma).reshape(k, n)
         return out
 
     # ADAPTIVE SAMPLING. Most faces sit inside a flat region: a cheap probe
@@ -351,7 +379,8 @@ def main(argv=None):
         print("  EXACT mode: rasterising every texel, no sampling")
         tree_geo = cKDTree(mv[mf].mean(1))
         vv, ntex = rasterise_votes(mv, mf, gv, gf, guv, tex, factor,
-                                   plab, tree_geo)
+                                   plab, tree_geo, dark_idx,
+                                   a.black_chroma)
         votes = vv.astype(np.float32)
         got = votes.sum(1) > 0
         labels = votes.argmax(1).astype(np.int32)

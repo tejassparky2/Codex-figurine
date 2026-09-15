@@ -1393,3 +1393,70 @@ Both now test the STYLE (does its prompt contain the natural-eye rule?) rather
 than its name. Adding a fifth look cannot reintroduce this. `selftest_p2.py`
 covers it: 55 checks, including that every look has a painting template and
 that no natural-proportion look opens its dark slot.
+
+---
+
+## EXP-046 -- a bust is nearly all face, and 4 slots cannot pay for one
+
+First Statue print came back with distorted eyes and broken eyebrows. The
+4-slot palette was:
+
+    #3C2B25  50.36%   dark BROWN -- hair AND brows AND lashes AND irises
+                      AND every facial shadow
+    #BF7B4E  13.82%   skin
+    #A889A2  33.60%   garment
+    #E5D9D4   2.23%   light
+
+**Measured on the model**: of everything darker than L=32, **28.35% was
+genuinely low-chroma dark (hair, brows, lashes) and 23.41% was CHROMATIC dark
+(shadowed skin)**. Both landed in the same slot, so shadow printed as hair and
+the eye sockets and brows smeared into it.
+
+### `--black-chroma` was the obvious fix and it was WRONG here
+
+Barring the darkest slot above chroma 8 took it from 51.35% to 29.31% -- almost
+exactly the 28.35% measured as real hair, so the gate worked as designed. **The
+render was much worse**: this hair is warm dark BROWN, so a large part of it is
+itself chromatic, and barring it pushed it to the next-nearest slot -- the mauve
+garment. The hair came out streaked with lavender and the brows disappeared.
+
+That is EXP-027's rule again, from a third direction: **`--black-chroma` is only
+safe when a mid-dark slot exists for the barred vertices to land on.** With
+four slots there is no such slot, and the next-nearest is a garment colour.
+Default stays 0; the flag exists for palettes that have somewhere to catch.
+
+### What actually fixed it
+
+1. **Five slots, not four.** A full figure can spare a slot; a bust cannot,
+   because it is nearly all face. The fifth slot gives black its own home and
+   brought back the lips and sindoor.
+2. **`hair_black`: print the darkest slot as true black.** The texture's dark
+   is `#3C2B25`, a muddy brown, and a client reads faded brows. This changes
+   only the PRINTED colour -- gathering still uses the model's real tone, so no
+   face moves between slots (EXP-032). It is now on for every look.
+
+**Still not fixed, and it cannot be here:** the eye whites. The art has 1.299%
+light-neutral in the face; the model has **0.003% -- 13 vertices**. EXP-029
+again. No palette recovers what the bake destroyed.
+
+## EXP-047 -- house rules belong in every prompt, not in each style
+
+Four constraints are not matters of taste, they are filament constraints, so
+they now appear in EVERY look rather than being remembered per style:
+
+| rule | why |
+|---|---|
+| hair FULL BLACK, no ombre | a gradient cannot be printed; lighter tips land in the skin slot and print as stray skin-coloured strands (EXP-030) |
+| clothing FLAT SOLID colour | shaded fabric drags every fold toward the dark end, which is what put facial shadow in the hair slot (EXP-046) |
+| eyes a crisp graphic shape | an eye that is merely shaded disappears at a handful of filaments (EXP-029) |
+| brows the SAME black as the hair | otherwise they half-land in the skin slot and break up |
+
+Pinned by 20 checks in `selftest_p2.py`, so a fifth look cannot be added
+without them.
+
+`figurine2` also grew **step 9, the Tripo build**, which P2 was missing
+entirely -- until now the only way to build a model was to call
+`gen_textured_for_color.py` by hand, which meant the approval gate lived in the
+operator's memory rather than in the tool. It now refuses on an empty
+`approved/`, states the cost before spending, and skips models whose halves are
+already on disk.

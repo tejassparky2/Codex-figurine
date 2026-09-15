@@ -27,9 +27,31 @@ filament and print as stray skin-coloured strands (EXP-030).
 """
 from __future__ import annotations
 
-_HAIR = (" HAIR: solid dark, no ombre and no lighter tips -- tips that fade "
-         "lighter cannot be reproduced in filament and print as stray "
-         "skin-coloured strands.")
+# House rules. These go into EVERY look, because each one is a filament
+# constraint rather than a matter of taste:
+#
+#   hair     a gradient cannot be printed. Ombre tips land in the skin slot and
+#            print as stray skin-coloured strands through the hair (EXP-030).
+#   clothing shaded fabric drags every fold toward the dark end, which is what
+#            put facial shadow in the hair slot on a bust (EXP-043). Flat
+#            colour quantises cleanly; a gradient never does.
+#   eyes     an eye that is merely shaded disappears at a handful of filaments.
+#            It has to be a graphic shape: white, iris, lash line.
+#   brows    the same black as the hair, so they cannot half-land in the skin
+#            slot and break up.
+_HAIR = (
+    " HAIR: FULL BLACK and completely solid -- one flat black, no ombre, no "
+    "lighter tips, no brown or grey strands, no highlights. A gradient cannot "
+    "be printed in filament: lighter tips land in the skin slot and come out "
+    "as stray skin-coloured hairs.\n"
+    "CLOTHING: every garment in FLAT SOLID COLOUR -- one even colour per "
+    "garment, no shading, no gradients, no sheen, no fabric texture. Borders "
+    "and trim may be a second flat colour with a hard edge.\n"
+    "EYEBROWS: solid, unbroken, clearly separated from the hairline, in the "
+    "SAME FULL BLACK as the hair.\n"
+    "EYES: crisp and readable -- a clean bright WHITE sclera either side of "
+    "the iris, a solid BLACK iris with a hard edge, and a distinct black upper "
+    "lash line. No soft shading and no blending between eye and eyelid.")
 
 _BIG_EYES = (
     "EYES ARE THE TOP PRIORITY AFTER LIKENESS: make the eyes large and "
@@ -86,6 +108,8 @@ STYLES = {
             "REALISTIC HUMAN PROPORTIONS and a faithful likeness -- this is a "
             "portrait, not a caricature. Do not enlarge the head. " +
             _TRUE_EYES +
+            " A bust is read entirely from the face, so the eyes and brows "
+            "must carry it." +
             " Finish it as MATTE PAINTED sculpture: flat even paint over "
             "smooth sculpted forms, no gloss, no specular highlights, no "
             "reflections. Clothing simplified into large areas of solid colour "
@@ -154,10 +178,16 @@ def keep_prompt(name: str) -> str:
 #   keep_area   never touch a coherent component at least this big
 #   opens       morphological opens, in MILLIMETRES, applied to
 #               ("light", "dark") slots; None means do not open that end
+#   hair_black  print the darkest slot as true black rather than the muddy
+#               dark brown the texture actually holds. Hair, eyebrows, lashes
+#               and pupils all live in that slot, and a client reads them as
+#               BLACK -- a bust whose dark slot printed #3C2B25 looked like
+#               the brows had faded. This changes only the PRINTED colour;
+#               the gathering still uses the model's real tone (EXP-032).
 # --------------------------------------------------------------------------
 PAINT = {
     "pixar": {
-        "slots": (5, 9), "smooth": 8, "despeckle": 0.5,
+        "slots": (5, 9), "smooth": 8, "despeckle": 0.5, "hair_black": True,
         "min_area": 1.5, "keep_area": 1.0,
         "opens": {"light": 1.0, "dark": None},
         "why": ("Chibi features are large, so a light-slot open safely removes "
@@ -165,7 +195,7 @@ PAINT = {
                 "brows, lashes and pupils."),
     },
     "realistic": {
-        "slots": (5, 9), "smooth": 8, "despeckle": 0.4,
+        "slots": (5, 9), "smooth": 8, "despeckle": 0.4, "hair_black": True,
         "min_area": 1.0, "keep_area": 0.6,
         "opens": {"light": None, "dark": None},
         "why": ("Facial features are physically small on a true-proportioned "
@@ -174,7 +204,7 @@ PAINT = {
                 "smaller area thresholds."),
     },
     "funky": {
-        "slots": (4, 8), "smooth": 12, "despeckle": 0.8,
+        "slots": (4, 8), "smooth": 12, "despeckle": 0.8, "hair_black": True,
         "min_area": 2.0, "keep_area": 1.2,
         "opens": {"light": 1.2, "dark": 0.8},
         "why": ("The look is deliberately flat graphic blocks, so smooth hard "
@@ -182,12 +212,14 @@ PAINT = {
                 "not wanted."),
     },
     "statue": {
-        "slots": (4, 8), "smooth": 8, "despeckle": 0.4,
+        "slots": (5, 9), "smooth": 8, "despeckle": 0.4, "hair_black": True,
         "min_area": 1.0, "keep_area": 0.6,
         "opens": {"light": None, "dark": None},
-        "why": ("A bust is mostly one skin tone plus a garment, so few slots "
-                "go a long way and the budget should be spent on the face. "
-                "Same small-feature care as Realistic."),
+        "why": ("A bust is nearly all face, so the slots must be spent there: "
+                "at 4 slots the hair, brows, lashes, irises AND facial shadow "
+                "all shared one brown, and the eyes printed as a dark blob. "
+                "Five gives black its own slot. Same small-feature care as "
+                "Realistic."),
     },
 }
 
@@ -218,3 +250,14 @@ if __name__ == "__main__":
               f"opens {p['opens']}")
         print(f"           {p['why']}")
         print()
+
+
+def to_lab_L(hexs: str) -> float:
+    """Lab lightness of a hex colour. Used to find the darkest palette slot."""
+    h = hexs.strip().lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+    def lin(u):
+        return u / 12.92 if u <= 0.04045 else ((u + 0.055) / 1.055) ** 2.4
+    y = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+    fy = y ** (1 / 3) if y > 0.008856 else 7.787 * y + 16 / 116
+    return 116 * fy - 16
