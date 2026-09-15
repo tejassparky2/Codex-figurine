@@ -2044,3 +2044,37 @@ Standing conclusions:
    where a face lacks colour variation.
 4. Eyes on a realistic bust are a brush job. A stylised character (EXP-061) is
    the opposite: its eyes are graphic in the art and survive to the model.
+
+## EXP-064 — a beard is a gradient, and it needs its own slot
+
+Following EXP-063, the bust still read badly: "no proper eyes beard or mustache".
+Zoomed in, the eyebrows, beard and moustache were **ragged patches** rather than
+shapes — the moustache had effectively disappeared.
+
+Smoothing was the obvious suspect and was wrong. Raising `--smooth` from 8 to 24
+and then 48 changed 766 and 788 faces respectively — nothing. The patches are
+far larger than boundary noise, so the data term dominates and ICM cannot touch
+them.
+
+The cause is that facial hair is not a region, it is a **transition**. Stubble
+is dark hair over skin, so the texture carries a continuous ramp from black to
+skin tone, and a four-colour palette splits that ramp arbitrarily: each face
+falls to whichever side it happens to land on, producing blotches.
+
+Testing it directly — insert one mid-tone between black and skin:
+
+```
+#272725 black      28.31% of area
+#6B5344 mid-tone    3.03%   <-- real surface, not noise
+#C08553 skin        7.89%
+#C1C6A4 shirt      60.43%
+#D4A139 gold        0.34%
+```
+
+3.03% is the beard. With a slot of its own the moustache reappears and the beard
+becomes a solid mass; without one it is scattered into the two slots either side.
+
+**Generalises to any soft-edged feature on skin**: stubble, a hairline, an
+eyebrow over a brow ridge. If a feature is a ramp rather than a region, either
+give it a slot or accept that it will break up — no amount of smoothing will
+assemble it, because there was never a boundary to regularise.
