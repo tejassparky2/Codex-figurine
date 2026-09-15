@@ -269,9 +269,40 @@ def write_notes(d):
                                            encoding="utf-8")
 
 
+def thin_geometry(geo, d):
+    """Decimate the geometry ONCE, before any colour exists.
+
+    Tripo returns ~1.5 M triangles. Bambu Studio pops "Simplify model" above
+    one million, and the mesh is finer than the printer anyway: measured, a
+    median edge of 0.183 mm against a 0.4 mm nozzle -- 2.2x finer than the bead
+    the machine can lay down. Cutting to where the median edge MEETS the bead
+    took the statue to 311,814 faces, and the painted result matched the full
+    mesh to within 0.08 percentage points on every one of five slots.
+
+    It happens BEFORE painting on purpose. Decimating a painted mesh drags
+    colour boundaries by up to one edge length, which is the very leak this
+    pipeline exists to remove (EXP-052).
+    """
+    thin = d["work"] / (Path(geo).stem + "_thin.3mf")
+    ok = d["work"] / (Path(geo).stem + "_thin_ok.3mf")
+    if ok.exists():
+        say(f"  geometry already thinned: {ok.name}")
+        return ok
+    ensure_dir(d["work"])
+    if not run([PY, S / "decimate_3mf.py", geo, "-o", thin],
+               "thin the mesh to the nozzle, so the slicer stops asking"):
+        say("  !! could not thin; painting the full mesh instead")
+        return geo
+    if not run([PY, S / "repair_3mf.py", thin, "-o", ok],
+               "re-close the thinned mesh"):
+        return geo
+    return ok
+
+
 def paint(stem, glb, geo, d, assign, printed, n, tag, height, K, opens,
           tpl):
     ensure_dir(d["work"])
+    geo = thin_geometry(geo, d)
     out = d["work"] / f"{stem}_p2_{tag}{n}.3mf"
     # EXACT by default: every texel votes once, deterministically. Sampling
     # has an irreducible ~1.25% variance no sample count removes, and the
@@ -419,7 +450,7 @@ def step_paint(job, custom=False):
                 continue
         else:
             say(f"  palette from the art: {art.name}")
-            assign, printed = art_palette(art, glb, n)
+            assign, printed = art_palette(art, glb, n, tpl.get("pal", ()))
             if not assign:
                 continue
         if printed and tpl.get("hair_black"):
@@ -467,8 +498,9 @@ def step_analyse(job):
         return
     n = int(ask("  slots to analyse", "5"))
     rule("ANALYSIS ONLY -- nothing is written")
-    run([PY, S / "palette_from_input.py", art, "--glb", glb, "-n", n],
-        "art palette, tone alignment, and per-colour coverage on the model")
+    run([PY, S / "palette_from_input.py", art, "--glb", glb, "-n", n,
+         "--from-model", "--no-mid-dark"],
+        "model palette, art print colours, and per-slot coverage")
     say("\n  A colour flagged NOT REPRESENTED is in your art but has almost no")
     say("  surface on the model. That is usually the TEXTURE missing it, not")
     say("  the palette -- check the GLB before changing slots.")

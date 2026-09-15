@@ -65,9 +65,15 @@ _HAIR = (
     "loses its centre. Add a distinct black upper lash line. No soft shading "
     "and no blending between eye and eyelid.\n"
     "JEWELLERY: every piece -- necklace, earrings, bangles, rings, chains -- "
-    "in ONE FLAT GOLD, the SAME gold as the garment border, so both print "
-    "from a single filament. No silver, no pearls, no gemstones, no two-tone "
-    "metal.\n"
+    "in ONE FLAT DEEP ANTIQUE GOLD, the SAME gold as the garment border, so "
+    "both print from a single filament. That gold must be CLEARLY DARKER AND "
+    "MUCH MORE SATURATED THAN THE SKIN -- a rich brassy amber, not a pale "
+    "champagne or beige. If the gold and the skin are the same tone they "
+    "are quantised into the SAME filament and the jewellery vanishes into "
+    "the face: measured on a bust, 80% of all warm pixels fell in one "
+    "10-wide chroma band, so the necklace, the earrings and the whole saree "
+    "border printed in skin colour. No silver, no pearls, no gemstones, no "
+    "two-tone metal.\n"
     "BORDER AND TRIM: a PLAIN SOLID LINE of that same gold, of even width. "
     "NO woven motifs, NO embroidery, NO scalloping, NO paisley, NO repeated "
     "pattern of any kind. Fine pattern is finer than a nozzle and prints as "
@@ -204,6 +210,13 @@ def keep_prompt(name: str) -> str:
 #   keep_area   never touch a coherent component at least this big
 #   opens       morphological opens, in MILLIMETRES, applied to
 #               ("light", "dark") slots; None means do not open that end
+#   pal         extra flags for palette_from_input.py. Every look uses
+#               --from-model: clustering the ART and pushing it onto the model
+#               left 2 of 5 slots owning under 0.3% of the surface and a third
+#               sitting dE 26 from everything it collected, so three filaments
+#               were idle or wrong and their regions were scavenged by
+#               neighbours -- which is what a colour leak IS. Clustering the
+#               MODEL makes that impossible (EXP-050).
 #   hair_black  print the darkest slot as true black rather than the muddy
 #               dark brown the texture actually holds. Hair, eyebrows, lashes
 #               and pupils all live in that slot, and a client reads them as
@@ -213,6 +226,7 @@ def keep_prompt(name: str) -> str:
 # --------------------------------------------------------------------------
 PAINT = {
     "pixar": {
+        "pal": ("--from-model", "--no-mid-dark"),
         "slots": (5, 9), "smooth": 8, "despeckle": 0.5, "hair_black": True,
         "min_area": 1.5, "keep_area": 1.0,
         "opens": {"light": 1.0, "dark": None},
@@ -221,6 +235,7 @@ PAINT = {
                 "brows, lashes and pupils."),
     },
     "realistic": {
+        "pal": ("--from-model", "--no-mid-dark"),
         "slots": (5, 9), "smooth": 8, "despeckle": 0.4, "hair_black": True,
         "min_area": 1.0, "keep_area": 0.6,
         "opens": {"light": None, "dark": None},
@@ -230,6 +245,7 @@ PAINT = {
                 "smaller area thresholds."),
     },
     "funky": {
+        "pal": ("--from-model", "--no-mid-dark"),
         "slots": (4, 8), "smooth": 12, "despeckle": 0.8, "hair_black": True,
         "min_area": 2.0, "keep_area": 1.2,
         "opens": {"light": 1.2, "dark": 0.8},
@@ -238,6 +254,7 @@ PAINT = {
                 "not wanted."),
     },
     "statue": {
+        "pal": ("--from-model", "--no-mid-dark"),
         "slots": (5, 9), "smooth": 8, "despeckle": 0.4, "hair_black": True,
         "min_area": 1.0, "keep_area": 0.6,
         "opens": {"light": None, "dark": None},

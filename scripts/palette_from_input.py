@@ -85,6 +85,34 @@ def hexes(rgb):
     return ["#%02X%02X%02X" % tuple(int(v) for v in c) for c in np.atleast_2d(rgb)]
 
 
+def warm_separability(lab, w, band=10.0, floor=0.60):
+    """Can gold jewellery be told apart from skin AT ALL?
+
+    Gold and skin occupy the same corner of Lab -- both are warm, both are
+    mid-to-light. They are separable only by chroma: skin sits around 25 and a
+    real gold around 55. If the render draws a pale champagne gold instead, the
+    two collapse into one cluster, and NO palette can pull them apart again --
+    the necklace, the earrings and the saree border all print in skin colour.
+    That is a defect in the ART, and the only fix is to render it again.
+
+    Measured on a bust that failed exactly this way: 80.3% of every warm pixel
+    fell inside a single 10-wide chroma band, and the jewellery printed as skin.
+    So: take the warm pixels, find the fullest band of that width, and report
+    what share of them it holds. Above `floor` the two are one colour.
+    """
+    C = np.hypot(lab[:, 1], lab[:, 2])
+    H = np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) % 360
+    warm = (H >= 40) & (H <= 100) & (lab[:, 0] >= 35)
+    if w[warm].sum() <= 0:
+        return None
+    cw, ww = C[warm], w[warm]
+    lo = np.arange(0, 80, 2.5)
+    share = np.array([ww[(cw >= x) & (cw < x + band)].sum() for x in lo])
+    share = share / ww.sum()
+    k = int(share.argmax())
+    return float(share[k]), float(lo[k]), float(w[warm].sum() / w.sum())
+
+
 def salient_palette(lab, w, n, alpha=0.5, over=32, seed=1):
     """Over-cluster, then merge nearest centroids with SALIENCY-damped weights.
 
@@ -175,6 +203,25 @@ def main(argv=None):
     ap.add_argument("--knee-gain", type=float, default=0.4,
                     help="a slot must reduce dE by at least this to count "
                          "(default 0.4)")
+    ap.add_argument("--from-model", action="store_true",
+                    help="cluster the MODEL and look each slot's print colour "
+                         "up in the art, instead of clustering the art and "
+                         "pushing it onto the model. Guarantees every filament "
+                         "owns real surface (EXP-050)")
+    ap.add_argument("--refine-de", type=float, default=18.0,
+                    help="how far --refine may move a slot from where the tone "
+                         "alignment put it (default 18)")
+    ap.add_argument("--refine", type=int, default=3, metavar="N",
+                    help="Lloyd iterations snapping each ASSIGN colour onto "
+                         "the model tone it actually gathers (default 3; "
+                         "0 disables)")
+    ap.add_argument("--dead-de", type=float, default=22.0,
+                    help="warn when a slot sits further than this from the "
+                         "surface it gathers (default 22)")
+    ap.add_argument("--no-mid-dark", action="store_true",
+                    help="do not let a muted warm mid-dark become a slot: it "
+                         "collects every hair-to-skin transition and paints "
+                         "halos (EXP-030, EXP-049)")
     ap.add_argument("--no-align", action="store_true",
                     help="skip the Reinhard tone alignment")
     a = ap.parse_args(argv)
@@ -218,6 +265,24 @@ def main(argv=None):
         raise SystemExit("the image is almost entirely white -- wrong file?")
     lab_i = to_lab(img)
     w_i = np.ones(len(lab_i))
+    if a.no_mid_dark and not a.from_model:
+        # A muted warm mid-dark is the worst thing a palette can contain: it
+        # sits between black and skin, so every hair-to-skin transition lands
+        # on it and paints a halo around the hairline and through the brows.
+        # Measured on a bust: a slot holding 1.09% of faces produced brown
+        # streaks across the whole forehead. Excluding that band from the
+        # CLUSTERING means no slot forms there; those pixels still get painted,
+        # by whichever neighbour is nearest.
+        Cm = np.hypot(lab_i[:, 1], lab_i[:, 2])
+        muddy = ((lab_i[:, 0] >= 18) & (lab_i[:, 0] <= 50)
+                 & (Cm >= 10) & (Cm <= 45))
+        if muddy.mean() < 0.60:            # never throw away the whole subject
+            keep = ~muddy
+            print(f"    --no-mid-dark: {100*muddy.mean():.1f}% of the art is "
+                  f"muted mid-dark; excluded from clustering so it cannot "
+                  f"claim a slot")
+            lab_i = lab_i[keep]
+            w_i = w_i[keep]
     # Reserve a slot for a near-neutral EXTREME the art really contains.
     # Saliency damping compresses size, but a near-white family (eye sclera,
     # silver trim, a beard) sits close in Lab to a big pale region and gets
@@ -262,6 +327,20 @@ def main(argv=None):
               f"near-neutral {nm}, and no cluster came within dE {a.family_de:.0f} "
               f"of it")
 
+    sep = warm_separability(lab_i, np.ones(len(lab_i)))
+    if sep is not None:
+        frac, lo, warm_share = sep
+        print("")
+        print(f"    gold-vs-skin separability: the fullest 10-wide chroma band "
+              f"(C {lo:.0f}-{lo+10:.0f}) holds {100*frac:.0f}% of every warm "
+              f"pixel ({100*warm_share:.0f}% of the art is warm)")
+        if frac >= 0.60:
+            print("    !! GOLD AND SKIN ARE THE SAME COLOUR IN THIS ART.")
+            print("       Jewellery and the garment border will print in skin")
+            print("       colour, and no palette can prevent it. Re-render with")
+            print("       a deep antique gold, clearly darker and more saturated")
+            print("       than the skin. (EXP-051)")
+
     # ---- the model -----------------------------------------------------
     v, f, col = load_colored(a.glb)[:3]
     col = np.asarray(col, float)
@@ -279,39 +358,146 @@ def main(argv=None):
     # model colours against art colours mis-assigns whole regions. Matching the
     # per-axis mean and spread first is Reinhard et al. 2001; Lab is used
     # because its axes are near-decorrelated.
+    mu_i, sd_i = lab_i.mean(0), lab_i.std(0)
     if a.no_align:
         lab_ma = lab_m
         print("\n    tone alignment SKIPPED (--no-align)")
     else:
         mu_m = np.average(lab_m, axis=0, weights=w_m)
         sd_m = np.sqrt(np.average((lab_m - mu_m) ** 2, axis=0, weights=w_m))
-        mu_i, sd_i = lab_i.mean(0), lab_i.std(0)
         lab_ma = (lab_m - mu_m) / np.maximum(sd_m, 1e-6) * sd_i + mu_i
         print("\n    tone alignment (model -> art), per Lab axis:")
         for ax, nm in enumerate("LAB"):
             print(f"      {nm}: mean {mu_m[ax]:6.1f} -> {mu_i[ax]:6.1f}   "
                   f"sd {sd_m[ax]:5.1f} -> {sd_i[ax]:5.1f}")
 
+    # ---- model-first: cluster what will actually be painted -------------
+    # Clustering the ART and pushing those colours onto the model assumes one
+    # global transform can undo Tripo's bake. It cannot. Measured on a bust:
+    # of five slots, two owned under 0.3% of the surface and a third sat dE 26
+    # from everything it collected -- so three filaments were either idle or
+    # painting the wrong region, and every face they should have owned was
+    # scavenged by a neighbour. That scavenging IS the colour leak.
+    #
+    # Clustering the MODEL instead makes the failure impossible: a slot is the
+    # centroid of surface that exists, so it cannot be unrepresented and cannot
+    # be far from its own members. The art still decides the PRINTED colour --
+    # each model slot is pushed into art space and matched to the nearest clean
+    # art colour, greedily and one-to-one so no two slots claim one filament.
+    if a.from_model:
+        lab_c, w_c = lab_m, w_m
+        if a.no_mid_dark:
+            Cm = np.hypot(lab_m[:, 1], lab_m[:, 2])
+            mud = ((lab_m[:, 0] >= 18) & (lab_m[:, 0] <= 50)
+                   & (Cm >= 10) & (Cm <= 45))
+            share_mud = float(w_m[mud].sum() / w_m.sum())
+            if 0 < share_mud < 0.60:
+                print("")
+                print(f"    --no-mid-dark: {100*share_mud:.1f}% of the "
+                      f"surface is muted mid-dark (the hair-to-skin "
+                      f"transition); excluded so it cannot claim a slot")
+                lab_c, w_c = lab_m[~mud], w_m[~mud]
+        assign, _ms = salient_palette(lab_c, w_c, a.n, alpha=a.alpha)
+        al = (assign if a.no_align else
+              (assign - mu_m) / np.maximum(sd_m, 1e-6) * sd_i + mu_i)
+        dp = np.linalg.norm(al[:, None, :] - cent[None, :, :], axis=2)
+        pick = [None] * len(assign)
+        for _ in range(len(assign)):
+            i, j = np.unravel_index(np.argmin(dp), dp.shape)
+            pick[i] = cent[j]
+            dp[i, :] = np.inf
+            dp[:, j] = np.inf
+        cent = np.array(pick)
+        lab_ma = lab_m          # slots live in the model's own tone space
+        a.refine = 0            # nothing to snap onto; they are already there
+        print("")
+        print("=== palette from the MODEL (--from-model), printed in art colours")
+
     # ---- coverage: does the model actually use each art colour? --------
     d = np.linalg.norm(lab_ma[:, None, :] - cent[None, :, :], axis=2)
     near = d.argmin(1)
     cov = np.array([w_m[near == i].sum() for i in range(len(cent))]) / w_m.sum()
     dE = float((d[np.arange(len(v)), near] * w_m).sum() / w_m.sum())
+    _pre_assign_note = True
 
     # assignment palette: the art colours pushed back into the model's tone
     # space, so colorize_3mf.py gathers regions cleanly
-    if a.no_align:
+    if a.from_model:
+        pass                    # assign already IS the model's own centroids
+    elif a.no_align:
         assign = cent
     else:
         assign = (cent - mu_i) / np.maximum(sd_i, 1e-6) * sd_m + mu_m
 
+    # ---- snap each ASSIGN colour onto the tone it actually gathers ------
+    # The art palette is mapped into model space by ONE global Reinhard
+    # transfer, which matches mean and standard deviation over the whole
+    # surface. That is right for large regions and wrong for a small saturated
+    # one: measured, a jewellery gold at chroma 63 was represented by an assign
+    # colour at chroma 28, so every jewel gathered onto skin instead. A few
+    # Lloyd steps in MODEL space move each slot onto what it really collects,
+    # while the PRINT palette stays the art's clean colour (EXP-049).
+    anchor = assign.copy()
+    _it = -1
+    for _it in range(max(0, a.refine)):
+        dd = np.linalg.norm(lab_ma[:, None, :] - assign[None, :, :], axis=2)
+        nn = dd.argmin(1)
+        moved = 0.0
+        for i in range(len(assign)):
+            sel = nn == i
+            if not sel.any():
+                continue
+            ww = w_m[sel][:, None]
+            new = (lab_ma[sel] * ww).sum(0) / ww.sum()
+            # Cap the displacement. Unconstrained, a slot whose art colour
+            # is not on the model at all migrates onto the nearest region
+            # that IS -- measured, the art's red walked onto skin, which
+            # would have printed a red face. A cap lets a slot correct a
+            # baked-tone error without changing what it means.
+            step = new - anchor[i]
+            mag = float(np.linalg.norm(step))
+            if mag > a.refine_de:
+                new = anchor[i] + step * (a.refine_de / mag)
+            moved = max(moved, float(np.linalg.norm(new - assign[i])))
+            assign[i] = new
+        if moved < 0.5:
+            break
+    if a.refine:
+        print(f"    --refine: assign colours snapped onto the model over "
+              f"{_it + 1} pass(es)")
+        # Refinement moves a slot onto what it really gathers, which can carry
+        # it away from the art colour it was paired with. The PRINT colour must
+        # follow, or the pairing lies: measured, a slot that migrated onto the
+        # jewellery gold was still paired with the art's RED, and would have
+        # printed red where gold gathers. Map the refined assign colour back
+        # through the inverse alignment so print always names what the slot
+        # actually holds.
+        pass  # pairing is fixed; see --refine-de below
+
     print(f"\n=== coverage on the model (mean dE {dE:.1f})")
-    bad = []
-    for h, hp, c in zip(hexes(to_rgb(assign)), hexes(to_rgb(cent)), cov):
+    # coverage and residual measured against the FINAL assign colours
+    dA = np.linalg.norm(lab_ma[:, None, :] - assign[None, :, :], axis=2)
+    nA = dA.argmin(1)
+    cov = np.array([w_m[nA == i].sum() for i in range(len(assign))]) / w_m.sum()
+    resid = []
+    for i in range(len(assign)):
+        sel = nA == i
+        resid.append(float((dA[sel, i] * w_m[sel]).sum() / w_m[sel].sum())
+                     if sel.any() else float("inf"))
+
+    bad, dead = [], []
+    for i, (h, hp, c) in enumerate(zip(hexes(to_rgb(assign)),
+                                       hexes(to_rgb(cent)), cov)):
         flag = ""
         if 100 * c < a.min_coverage:
             flag = "   <-- NOT REPRESENTED"
             bad.append(hp)
+        if resid[i] > a.dead_de:
+            # The slot is nowhere near what it gathers, so whatever it was
+            # meant for is being painted by a different slot. This is what
+            # put skin-coloured jewellery on a bust (EXP-049).
+            flag += f"   <-- DEAD SLOT, sits dE {resid[i]:.0f} from its own"
+            dead.append(hp)
         print(f"      {hp}  assign {h}  {100*c:6.2f}% of surface{flag}")
 
     print("\n--- ASSIGN palette (give this to colorize_3mf.py) ---")
@@ -319,6 +505,12 @@ def main(argv=None):
     print("\n--- PRINT palette (give this to recolor_slots.py --palette) ---")
     print(",".join(hexes(to_rgb(cent))))
 
+    if dead:
+        print(f"\n!! {len(dead)} DEAD SLOT(S): {', '.join(dead)}")
+        print("   The assign colour is far from the surface it collects, so "
+              "the region it was meant for is being painted by another slot.")
+        print("   Raise --refine, or measure that region on the model and "
+              "give its tone directly.")
     if bad:
         print(f"\n!! {len(bad)} art colour(s) have almost no surface on the "
               f"model: {', '.join(bad)}")

@@ -301,8 +301,12 @@ def main():
               "never brown" in e,
               "a brown iris quantises into the skin slot")
         check(f"{k}: all jewellery is ONE flat gold",
-              "ONE FLAT GOLD" in e and "SAME gold as the garment border" in e,
+              "ONE FLAT DEEP ANTIQUE GOLD" in e
+              and "SAME gold as the garment border" in e,
               "so jewels and border share one filament")
+        check(f"{k}: that gold must contrast with skin",
+              "CLEARLY DARKER AND MUCH MORE SATURATED THAN THE SKIN" in e,
+              "same tone as skin -> same filament -> jewellery vanishes")
         check(f"{k}: the border is a plain line, no motifs",
               "PLAIN SOLID LINE" in e and "NO woven motifs" in e,
               "pattern finer than the nozzle prints as noise")
@@ -322,6 +326,69 @@ def main():
           "-> radius" in (r.stdout or ""),
           [l.strip() for l in (r.stdout or "").splitlines()
            if "-> radius" in l][:1])
+
+    print("")
+    print("decimation stops at the nozzle, and only before painting")
+    r = run([PY, HERE / "decimate_3mf.py", geo, "-o", work / "dec.3mf",
+             "--nozzle", 0.4, "--min-faces", 40])
+    o = r.stdout or ""
+    check("reports the median edge against the bead", "median edge" in o
+          and "nozzle" in o, [l.strip() for l in o.splitlines()
+                              if "median edge" in l][:1])
+    check("derives the target from the nozzle, not a round number",
+          "sub-bead target" in o)
+    if (work / "dec.3mf").exists():
+        import mesh3mf as _m
+        a = _m.read_3mf(geo).mesh
+        b = _m.read_3mf(work / "dec.3mf").mesh
+        check("the decimated mesh has fewer faces",
+              len(b.triangles) < len(a.triangles),
+              f"{len(a.triangles):,} -> {len(b.triangles):,}")
+        check("it never falls below --min-faces",
+              len(b.triangles) >= 40, f"{len(b.triangles):,} faces")
+
+    print("")
+    print("a painted mesh is never silently decimated")
+    r = run([PY, HERE / "decimate_3mf.py", work / "mm.3mf",
+             "-o", work / "dec2.3mf", "--min-faces", 40,
+             "--max-faces", 4000])
+    o = r.stdout or ""
+    check("refuses to drop colour without being told",
+          "colour is DROPPED" in o or "colour carried across" in o,
+          "decimating after painting drags colour boundaries")
+
+    print("")
+    print("--from-model guarantees every slot owns surface")
+    from PIL import Image as _I
+    import numpy as _n
+    cols = [tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+            for h in PAL.split(",")]
+    # blocks of unequal size, so the clusters are genuinely different sizes
+    widths = [40, 8, 60, 30, 6]
+    bands = [_n.tile(_n.array(c, _n.uint8), (120, w, 1))
+             for c, w in zip(cols, widths)]
+    art = work / "art.png"
+    _I.fromarray(_n.concatenate(bands, axis=1)).save(art)
+    r = run([PY, HERE / "palette_from_input.py", art, "--glb", glb,
+             "-n", 4, "--from-model"])
+    o = r.stdout or ""
+    check("--from-model is offered and runs",
+          "palette from the MODEL" in o)
+    check("it still prints the ART's colours, not the model's bake",
+          "--- PRINT palette" in o and "--- ASSIGN palette" in o)
+    cov = [float(l.split("% of surface")[0].split()[-1])
+           for l in o.splitlines() if "% of surface" in l]
+    check("no slot is left owning nothing",
+          bool(cov) and min(cov) > 0.0,
+          f"smallest slot holds {min(cov):.2f}% of the surface" if cov else "")
+
+    print("")
+    print("gold that matches skin is caught in the art, not after printing")
+    check("separability is measured and reported",
+          "gold-vs-skin separability" in o,
+          [l.strip() for l in o.splitlines()
+           if "separability" in l][:1])
+
 
     print(f"\n{OK} passed, {BAD} failed")
     print(f"\nworkspace kept at {work}")

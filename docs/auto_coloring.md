@@ -1539,3 +1539,98 @@ global alignment is a good default and a poor guarantee.
 whether a slot's assign colour is near anything on the model. A check for
 "assign colour with no surface within dE X" would have caught this before the
 slice, and is the obvious next safeguard.
+
+## EXP-050 — derive the palette from the MODEL, not the art
+
+Clustering the art and pushing those colours onto the model with one global
+Reinhard transfer assumes a single affine map can undo Tripo's bake. It cannot.
+Measured on the statue, five slots:
+
+```
+#262324  assign #13191D   38.22% of surface
+#AA3930  assign #93252A    0.21%   <-- NOT REPRESENTED
+#A48AB6  assign #8875A2   46.30%
+#D19353  assign #B27D4C   15.18%   <-- DEAD SLOT, dE 26 from its own members
+#CEC9CE  assign #AAAFB8    0.10%   <-- NOT REPRESENTED
+```
+
+Three of five filaments were idle or painting the wrong region, and every face
+they should have owned was scavenged by a neighbour. **That scavenging is what
+a colour leak is.** It is not a smoothing parameter.
+
+`--from-model` inverts the derivation: cluster the model's own tones weighted by
+surface area, so a slot is by construction the centroid of surface that exists —
+it cannot be unrepresented and cannot sit far from its own members. The art
+still decides the *printed* colour: each model slot is pushed into art space and
+matched to the nearest clean art colour, greedily and one-to-one so no two slots
+claim the same filament. Same art, same model, same five slots:
+
+```
+#252324  assign #212120   38.94%
+#82442C  assign #AC4433    0.80%
+#9980AA  assign #977DAF   45.94%
+#D9D4DA  assign #AB9691    0.49%
+#D09353  assign #CB954B   13.83%
+```
+
+Mean ΔE over the whole surface **9.0 → 5.3**; no unrepresented slot; the gold
+now gathers 13.83% and prints gold instead of being the dead slot. Default for
+all four looks via `PAINT[*]["pal"]`.
+
+Two failed attempts are worth keeping. **Unconstrained Lloyd refinement** in
+model space fixes the dead slot but lets a slot whose art colour is absent from
+the model migrate onto the nearest region that exists — the art's red walked
+onto skin and would have printed a red face. Hence `--refine-de` (18) caps the
+displacement. **Inverting the alignment** to recover the print colour is worse
+still: it maps the model's baked tone back into art space, reintroducing exactly
+the distortion the print palette exists to avoid, and printed a face in bright
+gold. The print colour must stay the art's clean colour.
+
+## EXP-051 — gold and skin are the same colour, and that is a render defect
+
+Complaint: "the border and jewelry got skin colour not gold". The measurement
+says the painting was correct and the *art* was wrong.
+
+Gold and skin occupy the same corner of Lab — both warm, both mid-to-light —
+and are separable only by chroma: skin around 25, a real gold around 55. On the
+model, everything with C≥40 in hue 50–105° came to **12.66% of area, and 99.9%
+of it landed in one slot**, because Tripo had baked the skin at C=48, h=73. The
+art itself was worse: of every warm pixel, **80.3% fell inside a single 10-wide
+chroma band** (C 40–50). One peak, not two.
+
+No palette can separate two colours that are identical. The fix is upstream, in
+the prompt: the house rule now demands a deep antique gold "CLEARLY DARKER AND
+MUCH MORE SATURATED THAN THE SKIN", and `palette_from_input.py` measures the
+fullest warm chroma band on every run and refuses to be quiet above 60%.
+
+## EXP-052 — decimate to the nozzle, and only before painting
+
+Bambu Studio pops "Simplify model" above one million triangles; Tripo returns
+~1.5 M. The useful criterion is not a round number but the **bead**: a 0.4 mm
+nozzle averages away anything finer, so
+
+```
+target = faces * (median_edge / nozzle) ** 2
+```
+
+The statue measured a median edge of 0.183 mm — 2.2× finer than the bead —
+giving 311,818 faces, a 79% cut and far more conservative than Bambu's own
+suggestion of 124,938. Repainting on it:
+
+| slot | 1,488,656 faces | 311,814 faces |
+|---|---|---|
+| `#111111` | 38.95% area | 38.93% |
+| `#82442C` | 0.76% | 0.71% |
+| `#9980AA` | 46.02% | 46.10% |
+| `#D9D4DA` | 0.41% | 0.34% |
+| `#D09353` | 13.86% | 13.93% |
+
+Largest deviation 0.08 percentage points, and the rendered heads are
+indistinguishable at the eyes, brows, ear and earring. The decimated file is
+also *cleaner*: `verify_3mf.py` reported `non_manifold=138` on the full mesh and
+`ok watertight` on the thinned one.
+
+Decimation happens **before** painting. Decimating a painted mesh drags colour
+boundaries by up to one edge length, which is the leak the pipeline exists to
+remove; `decimate_3mf.py` says so and drops colour rather than move it unless
+`--remap-colour` is given explicitly.
