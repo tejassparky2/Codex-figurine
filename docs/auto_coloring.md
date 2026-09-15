@@ -1498,3 +1498,44 @@ the glossy dark shading went away.
 dark brown rather than true black. It is now dark enough to quantise into the
 black slot, which is what matters for the print, but the prompt does not fully
 force it.
+
+---
+
+## EXP-049 -- a global tone alignment mis-maps small saturated regions
+
+The statue printed with skin-coloured jewellery even though the palette had a
+gold slot holding 1.78% of faces. The slot existed; it was simply the wrong
+gold.
+
+**Measured on the model**, inside the warm hue band:
+
+| | chroma | share | mean | height on the bust |
+|---|---|---|---|---|
+| face skin | 34-54 | 13.64% | `#C3894B` L62 C44 | 0.40-0.76 (the face) |
+| jewellery | 56-72 | 2.83% | `#DCB33C` L75 C63 | 0.08-0.47 (necklace, border) |
+
+They separate cleanly on chroma AND on height. But the palette's gold slot was
+`#D0C08D` -- **L78 C28, a pale low-chroma cream**. The real gold at C63 is
+nearer the skin slot than that cream, so every jewel landed on skin.
+
+**Why the derivation produced a cream.** `palette_from_input` clusters the ART
+and then maps the result into model-tone space with a Reinhard transfer, which
+matches the mean and standard deviation per Lab axis over the WHOLE surface.
+That is right for large regions and wrong for a small saturated one: a global
+affine cannot preserve a 2.83% outlier that sits far from the distribution's
+centre. The art's border is a pale gold; the model's baked gold is far more
+saturated; the global shift moved it nowhere near enough.
+
+**Fix used:** measure the region on the MODEL and use that tone for the assign
+slot -- `#DCB33C` instead of `#D0C08D`. Jewellery and border then gather
+correctly and print as one gold, and toolchanges stayed flat (2,258).
+
+**The general rule:** when a small, highly saturated region prints as its
+neighbour, do not adjust the cleanup and do not add a slot. Check the ASSIGN
+colour for that slot against the tone the region actually has on the model. A
+global alignment is a good default and a poor guarantee.
+
+**Not yet automated.** The tool prints the coverage of each slot but not
+whether a slot's assign colour is near anything on the model. A check for
+"assign colour with no surface within dE X" would have caught this before the
+slice, and is the obvious next safeguard.
