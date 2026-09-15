@@ -2009,3 +2009,38 @@ not bake the sclera. A white filament would have painted 0.06% of the surface.
 Before spending a slot on eye whites, measure whether they survived into the
 GLB — on a stylised character (Krishna) they did and the slot was worth it; on a
 realistic bust they did not, twice now.
+
+## EXP-063 — a realistic face cannot get printable eyes from the render
+
+The bust printed with a blank-looking face. Tracing it back:
+
+- The **model texture has ZERO light vertices** anywhere in the face region
+  (Z 78–116 mm, front half, 93,995 vertices). Not a few — none.
+- The **approved render's eyes are narrow and mostly iris**, with only thin
+  slivers of white at the corners. Faithful to the photograph, and almost
+  nothing for Tripo to bake, so the sclera vanished completely.
+
+Re-rendering with an explicit instruction — large bright sclera at least as wide
+as the iris on each side, eyes opened wider than the photo, black disc iris —
+**made it worse**: near-white in the eye band fell from 13.99% to 4.26% and
+4.97%, and the model invented gold collar trim and gold buttons that are not in
+the client's shirt. An image model asked for a realistic likeness keeps drawing
+photographic eyes; it will not exaggerate them on a real face.
+
+**But the preview overstates the problem.** Rendering the mesh in a single flat
+grey shows the geometry is well sculpted: brow ridge, eye sockets, eyelids,
+nose, lips, beard and hair strands are all present as relief. The slicer paints
+flat colour with no lighting, so a face that looks blank on screen still catches
+light on a physical print.
+
+Standing conclusions:
+
+1. **Check the texture, not the render, before promising eyes.** Measure light
+   vertices in the face region of the GLB. Zero means no filament will help.
+2. **Do not re-render to fix eyes on a realistic bust.** It failed here and cost
+   a high-quality generation; it also drifts details that were correct.
+3. **Render the mesh in flat grey before judging a face.** Colour preview and
+   printed relief are different things, and the difference is largest exactly
+   where a face lacks colour variation.
+4. Eyes on a realistic bust are a brush job. A stylised character (EXP-061) is
+   the opposite: its eyes are graphic in the art and survive to the model.
