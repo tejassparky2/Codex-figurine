@@ -1905,3 +1905,34 @@ correspondence was never accurate enough to carry the information.
 
 Do not tune against this. State the floor, transfer what is above it, and leave
 what is below it to a brush.
+
+## EXP-060 — register the meshes properly; the "floor" was a fit I never did
+
+EXP-059 concluded that cross-mesh colour transfer has a hard floor near 5 mm,
+because the alignment error was 30–50% of an eye feature. The measurement was
+right and the conclusion was wrong: **the error was not inherent, it was a fit
+that had never been done.**
+
+The coarse pass searched yaw and matched height. That is two degrees of freedom
+out of seven. Adding trimmed ICP — point-to-point, Umeyama similarity so scale
+is solved too, discarding the worst 25% of correspondences each round so a
+feather the donor shaped differently cannot drag the fit:
+
+```
+coarse (yaw + height)   RMS 1.46 mm   median transfer gap 0.92 mm
++ 40 ICP iterations     RMS 0.87 mm   median transfer gap 0.38 mm
+```
+
+The median gap fell **2.4×**, and the eyes went from fragments of black, white
+and brown to a readable sclera, iris, pupil and lash line. The forehead tilak,
+the eyebrows and the earrings all resolved at the same time.
+
+Note the metric that looked like a regression: boundary edges rose from 11,913
+to 13,108 while sub-1 mm² fragments stayed flat at 222. **More boundary with no
+more speckle means detail recovered, not noise added.** Boundary length is only
+a defect measure when fragment count moves with it — judge the two together.
+
+The lesson is about diagnosis, not registration. A limit was measured, stated
+confidently, and written into the docs, when what had actually been measured was
+the quality of a shortcut. Before calling something a floor, check that the
+obvious work has been done.

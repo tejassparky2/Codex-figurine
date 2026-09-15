@@ -62,6 +62,52 @@ def fit(src, dst_tree, angles, mirror):
     return best
 
 
+def umeyama(X, Y, with_scale=True):
+    """Least-squares similarity transform taking X onto Y (Umeyama 1991)."""
+    mx, my = X.mean(0), Y.mean(0)
+    Xc, Yc = X - mx, Y - my
+    C = Yc.T @ Xc / len(X)
+    U, D, Vt = np.linalg.svd(C)
+    S = np.eye(3)
+    if np.linalg.det(U) * np.linalg.det(Vt) < 0:
+        S[2, 2] = -1
+    R = U @ S @ Vt
+    var = (Xc ** 2).sum() / len(X)
+    s = float((D * np.diag(S)).sum() / var) if with_scale else 1.0
+    t = my - s * R @ mx
+    return s, R, t
+
+
+def icp(src, dst_tree, iters=40, reject=0.25, verbose=True):
+    """Refine a coarse fit. Point-to-point, trimmed, with scale.
+
+    The coarse pass only finds yaw and a height scale, which left 1.46 mm RMS
+    between the two meshes -- 30-50% of the size of an eye feature, so the eyes
+    transferred as noise. Proper registration solves all six rigid degrees of
+    freedom plus scale, and trims the worst correspondences each round so that
+    genuinely different regions (a feather the donor shaped differently) cannot
+    drag the fit.
+    """
+    S, R, T = 1.0, np.eye(3), np.zeros(3)
+    cur = src.copy()
+    prev = None
+    for k in range(iters):
+        d, idx = dst_tree.query(cur, workers=-1)
+        keep = d <= np.quantile(d, 1.0 - reject)
+        s_, R_, t_ = umeyama(cur[keep], dst_tree.data[idx[keep]])
+        cur = (s_ * (R_ @ cur.T).T) + t_
+        S = s_ * S
+        R = R_ @ R
+        T = s_ * (R_ @ T) + t_
+        rms = float(np.sqrt((d[keep] ** 2).mean()))
+        if verbose and (k < 3 or k % 10 == 9):
+            print(f"      icp {k+1:3d}: trimmed RMS {rms:.3f} mm")
+        if prev is not None and abs(prev - rms) < 1e-4:
+            break
+        prev = rms
+    return S, R, T, rms
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -77,6 +123,12 @@ def main():
     ap.add_argument("--smooth", type=float, default=10.0,
                     help="ICM boundary regularisation strength "
                          "(default 10; 0 disables)")
+    ap.add_argument("--icp", type=int, default=40,
+                    help="ICP refinement iterations after the "
+                         "coarse fit (default 40; 0 disables)")
+    ap.add_argument("--reject", type=float, default=0.25,
+                    help="fraction of worst correspondences "
+                         "trimmed each ICP round (default 0.25)")
     ap.add_argument("--donor-up", default="y", choices=["y", "z"])
     ap.add_argument("--no-mirror", action="store_true")
     ap.add_argument("--coarse", type=int, default=72,
@@ -125,6 +177,23 @@ def main():
     if mir:
         dv[:, 0] = -dv[:, 0]
     dv = dv @ rot_z(ang).T
+
+    if a.icp > 0:
+        print(f"  refining with ICP ({a.icp} iterations, trimming the worst "
+              f"{100*a.reject:.0f}% of correspondences each round)")
+        sub2 = dv[rng.choice(len(dv), min(a.sample * 3, len(dv)),
+                             replace=False)]
+        S_, R_, T_, rms2 = icp(sub2, tree, a.icp, a.reject)
+        dv = (S_ * (R_ @ dv.T).T) + T_
+        d3, _ = tree.query(dv[rng.choice(len(dv), min(a.sample, len(dv)),
+                                         replace=False)], workers=-1)
+        full = float(np.sqrt((d3 ** 2).mean()))
+        print(f"  after ICP: RMS {full:.2f} mm "
+              f"({100*full/np.ptp(tv[:,2]):.1f}% of height), "
+              f"was {rms:.2f} mm")
+        rms = full
+        if rms > 0.06 * np.ptp(tv[:, 2]):
+            print("  !! still poor -- treat the result as unreliable")
 
     # Vote, do not sample. One nearest donor vertex per face was the first
     # attempt and it is wrong wherever it matters: the two meshes differ by
