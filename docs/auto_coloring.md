@@ -2078,3 +2078,37 @@ becomes a solid mass; without one it is scattered into the two slots either side
 eyebrow over a brow ridge. If a feature is a ramp rather than a region, either
 give it a slot or accept that it will break up — no amount of smoothing will
 assemble it, because there was never a boundary to regularise.
+
+## EXP-065 — same client, same pipeline: stylised succeeds where realistic could not
+
+The client whose realistic bust could not hold eyes (EXP-063) or a beard
+(EXP-064) was re-run in Pixar style, from the same photograph. Nothing about
+the pipeline changed. The results are not close:
+
+| | realistic bust | pixar figure |
+|---|---|---|
+| colour islands after cleaning | 787 → 349 (fought for) | **53** |
+| faces in islands < 1 mm² | 224 | **77** |
+| eye whites on the model | **zero** in the face region | sclera, pupil and highlight all present |
+| beard | needed a dedicated mid-tone slot | solid black, no extra slot |
+| filaments | 5 (one spent holding the beard together) | 4 |
+
+The cause is the one from EXP-061, now confirmed on a single subject rather than
+across two jobs: **graphic art survives Tripo and quantisation; tonal art does
+not.** A Pixar face draws the sclera as a large flat white shape and the beard
+as a hard-edged black mask, so both bake into the texture and land in a slot. A
+realistic face carries the same information as tone, which Tripo smooths away
+and quantisation then splits.
+
+Two practical consequences.
+
+**The style choice is a printability decision, not only an aesthetic one.** When
+a client wants eyes and facial hair to read at 120 mm in four filaments, a
+stylised look delivers it and a realistic one needs hand-painting. Say so before
+the render, not after the print.
+
+**Telling the model WHY a constraint exists works.** The EXP-064 beard
+instruction was written as an explanation — a soft beard is a gradient, the ramp
+splits, the moustache disappears — rather than as a rule, and it produced a
+solid hard-edged beard on the first attempt, in both Pixar and the earlier
+attempt. It is worth writing prompt constraints that way.
