@@ -1975,3 +1975,37 @@ to go. Adding white as a sixth:
 White costs 1.69% of the surface and 302 toolchanges, and it is the difference
 between a face that reads and one that does not. **Spend a slot on the eyes
 before spending one on anything else.**
+
+## EXP-062 — flat art does not generalise from a character to a face
+
+EXP-061 found that purpose-drawn flat art beats shaded art as Tripo input. The
+next job was a human portrait bust, and the client asked for flat colour on that
+basis. Both routes failed, in opposite ways:
+
+- **AI `flatten` pass** — genuinely flat (181 colour buckets against thousands)
+  but the **likeness drifted**: heavier beard, longer face, different eyes. Not
+  the client any more, which is the whole product.
+- **`flatten_art.py` arithmetic quantisation** — likeness exact by construction,
+  since it only recolours pixels, but the **face went blotchy**. Hard-quantising
+  a shaded face destroys the tonal modelling that makes it read as a face.
+
+**A stylised character reads from line and silhouette; a human portrait reads
+from tone.** Remove the tone and you lose either the person or the face. So the
+rule is conditional, not general: flatten the art when the subject is graphic,
+and keep the shading when it is a likeness — then reduce colour on the MODEL
+with `--from-model`, where geometry carries the form.
+
+Two palette findings from the same job.
+
+**`--from-model` will spend slots on shading if you let it.** At n=5 it gave a
+slot to shirt *shadow* (`#585945`, 2.32% of surface) and at n=6 it added a
+second (5.43%). Neither is a region; both are leak generators. The bust has four
+real regions — hair/beard, skin, shirt, chain — so it got four filaments, and
+`optimize_toolchanges` then cut toolchanges 19.9%.
+
+**EXP-029 again, and worth a standing check.** The art was 0.274% near-white but
+the model had **54 light vertices out of 725,000** in the face region. Tripo did
+not bake the sclera. A white filament would have painted 0.06% of the surface.
+Before spending a slot on eye whites, measure whether they survived into the
+GLB — on a stylised character (Krishna) they did and the slot was worth it; on a
+realistic bust they did not, twice now.
