@@ -2112,3 +2112,41 @@ instruction was written as an explanation — a soft beard is a gradient, the ra
 splits, the moustache disappears — rather than as a rule, and it produced a
 solid hard-edged beard on the first attempt, in both Pixar and the earlier
 attempt. It is worth writing prompt constraints that way.
+
+## EXP-066 — decimate to the nozzle for GEOMETRY, but not for COLOUR
+
+EXP-052 established decimating until the median triangle edge meets the bead,
+because detail finer than 0.4 mm cannot be extruded. That is right for shape and
+wrong for colour boundaries, and this job showed the difference.
+
+At the bead (208,298 faces, 0.429 mm edge) the client reported ragged eyes and
+hairline. The cause is that a colour boundary can only turn at a face edge, so
+at 0.43 mm faces it zigzags in whole ±1-bead steps — clearly visible on a
+hairline at 120 mm. Repainting the undecimated mesh:
+
+| | 208k @ 0.429 mm | 1.40M @ 0.184 mm |
+|---|---|---|
+| colour boundary length | 119.6 cm | **116.1 cm** |
+| colour islands | 31 | **25** |
+| islands < 1.5 mm² | 0 | 0 |
+| toolchanges | 1,190 | **1,074** |
+
+A *shorter* boundary at 6.7x the faces is the signature of a smoother path: the
+edge follows the true line instead of stair-stepping around it. Rendered at
+2000x2600 the hairline sawtooth is plainly reduced.
+
+An intermediate build at half the bead (833,190 faces, 0.217 mm) was **not**
+better — 122.8 cm of boundary, 32 islands — so this is not a smooth trade to
+tune along. Take the mesh as generated.
+
+Also note the smoothing has to be re-tuned with density: `--smooth` counts
+disagreeing neighbours, and a finer mesh has more of them per millimetre, so the
+same lambda smooths less physical distance. 8 on the thin mesh corresponded to
+about 24 on the full one, and `clean_regions --min-area` needed 1.5 → 3.0.
+
+**Cost of shipping undecimated**: Bambu shows its Simplify prompt above 1M
+triangles, and `verify_3mf.py` reports `non_manifold=90` where the decimated
+mesh reported none — the same dense-mesh discrepancy seen in EXP-052, with
+`open_edges=0` and one body by our own count. Print time is unaffected
+(EXP-053). So decimate when geometry is the constraint, and keep the full mesh
+when a colour boundary crosses a face people will look at.
