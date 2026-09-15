@@ -85,32 +85,41 @@ def hexes(rgb):
     return ["#%02X%02X%02X" % tuple(int(v) for v in c) for c in np.atleast_2d(rgb)]
 
 
-def warm_separability(lab, w, band=10.0, floor=0.60):
-    """Can gold jewellery be told apart from skin AT ALL?
+def warm_report(lab, w):
+    """Describe the warm region -- skin and gold both live here.
 
-    Gold and skin occupy the same corner of Lab -- both are warm, both are
-    mid-to-light. They are separable only by chroma: skin sits around 25 and a
-    real gold around 55. If the render draws a pale champagne gold instead, the
-    two collapse into one cluster, and NO palette can pull them apart again --
-    the necklace, the earrings and the saree border all print in skin colour.
-    That is a defect in the ART, and the only fix is to render it again.
+    This REPORTS. It deliberately returns no verdict, because three attempts at
+    an automatic one were all wrong, and a check that tells you to re-render
+    good art is worse than no check:
 
-    Measured on a bust that failed exactly this way: 80.3% of every warm pixel
-    fell inside a single 10-wide chroma band, and the jewellery printed as skin.
-    So: take the warm pixels, find the fullest band of that width, and report
-    what share of them it holds. Above `floor` the two are one colour.
+      1. "How concentrated are the warm pixels in chroma?" Flat skin is exactly
+         what the house rules demand, and flat skin CONCENTRATES the warm
+         pixels, so a good render scores like a bad one -- the failing art held
+         80% of warm pixels in one 10-wide band, the fixed art still held 74%.
+      2. "How much warm surface sits well above the modal chroma?" Backwards.
+         The fixed render's gold differs from skin mainly in LIGHTNESS, not
+         chroma, so this passed the failing art (1.32%) and flagged the good
+         one (0.13%).
+      3. "Split the warm pixels into two Lab modes." Finds lit skin versus
+         shaded skin, not skin versus gold: failing art dE 22.6 with the
+         smaller mode at 30.6%, fixed art dE 21.3 at 41.0% -- indistinguishable.
+
+    Telling gold from skin needs to know which pixels ARE jewellery, and that is
+    segmentation, not colour statistics. So print the numbers and let a human
+    look at the render, which takes a second and is never wrong (EXP-051).
     """
     C = np.hypot(lab[:, 1], lab[:, 2])
     H = np.degrees(np.arctan2(lab[:, 2], lab[:, 1])) % 360
-    warm = (H >= 40) & (H <= 100) & (lab[:, 0] >= 35)
-    if w[warm].sum() <= 0:
+    warm = (H >= 40) & (H <= 100) & (lab[:, 0] >= 35) & (C >= 15)
+    ww = w[warm]
+    if ww.sum() <= 0:
         return None
-    cw, ww = C[warm], w[warm]
-    lo = np.arange(0, 80, 2.5)
-    share = np.array([ww[(cw >= x) & (cw < x + band)].sum() for x in lo])
-    share = share / ww.sum()
-    k = int(share.argmax())
-    return float(share[k]), float(lo[k]), float(w[warm].sum() / w.sum())
+    lw = lab[warm]
+    mu = np.average(lw, axis=0, weights=ww)
+    return (float(ww.sum() / w.sum()), float(mu[0]),
+            float(np.hypot(mu[1], mu[2])),
+            float(np.average(lw[:, 0], weights=ww)),
+            float(np.sqrt(np.average((lw[:, 0] - mu[0]) ** 2, weights=ww))))
 
 
 def salient_palette(lab, w, n, alpha=0.5, over=32, seed=1):
@@ -327,19 +336,16 @@ def main(argv=None):
               f"near-neutral {nm}, and no cluster came within dE {a.family_de:.0f} "
               f"of it")
 
-    sep = warm_separability(lab_i, np.ones(len(lab_i)))
+    sep = warm_report(lab_i, np.ones(len(lab_i)))
     if sep is not None:
-        frac, lo, warm_share = sep
+        share, L, C, _lm, Lsd = sep
         print("")
-        print(f"    gold-vs-skin separability: the fullest 10-wide chroma band "
-              f"(C {lo:.0f}-{lo+10:.0f}) holds {100*frac:.0f}% of every warm "
-              f"pixel ({100*warm_share:.0f}% of the art is warm)")
-        if frac >= 0.60:
-            print("    !! GOLD AND SKIN ARE THE SAME COLOUR IN THIS ART.")
-            print("       Jewellery and the garment border will print in skin")
-            print("       colour, and no palette can prevent it. Re-render with")
-            print("       a deep antique gold, clearly darker and more saturated")
-            print("       than the skin. (EXP-051)")
+        print(f"    warm region (skin AND gold live here): {100*share:.0f}% of "
+              f"the art, mean L {L:.0f} chroma {C:.0f}, lightness spread "
+              f"{Lsd:.0f}")
+        print("    Look at the render: if the jewellery and the garment border")
+        print("    are not obviously darker and richer than the face, they will")
+        print("    print in skin colour and no palette can stop it (EXP-051).")
 
     # ---- the model -----------------------------------------------------
     v, f, col = load_colored(a.glb)[:3]

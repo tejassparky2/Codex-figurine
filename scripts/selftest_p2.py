@@ -383,11 +383,14 @@ def main():
           f"smallest slot holds {min(cov):.2f}% of the surface" if cov else "")
 
     print("")
-    print("gold that matches skin is caught in the art, not after printing")
-    check("separability is measured and reported",
-          "gold-vs-skin separability" in o,
+    print("the warm region is reported, with no false verdict")
+    check("warm region is measured and reported",
+          "warm region (skin AND gold live here)" in o,
           [l.strip() for l in o.splitlines()
-           if "separability" in l][:1])
+           if "warm region" in l][:1])
+    check("it does not pretend to judge the art automatically",
+          "GOLD AND SKIN ARE THE SAME COLOUR" not in o,
+          "three automatic verdicts were tried and all were wrong")
 
 
     print(f"\n{OK} passed, {BAD} failed")

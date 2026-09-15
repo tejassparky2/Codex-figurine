@@ -42,7 +42,12 @@ from __future__ import annotations
 #   iris     BLACK, never brown. A brown iris sits a few shades from skin and
 #            quantises into the skin slot, so the eye loses its centre.
 #   jewels   one flat gold, the SAME gold as the border, so the two share a
-#            filament instead of spending two.
+#            filament instead of spending two -- and that gold must contrast
+#            with SKIN. Gold and skin sit in the same corner of Lab and are
+#            separable only by chroma. Measured on a bust that failed: 80.3% of
+#            every warm pixel fell inside one 10-wide chroma band, so the
+#            necklace, earrings and whole saree border printed in skin colour.
+#            No palette can undo that; only the render can (EXP-051).
 #   border   a plain line, no motifs. A woven pattern is finer than the nozzle
 #            and prints as noise, so it must not be in the art at all.
 #   finish   a photographed painted PRINT, not a digital render. Baked shading
@@ -70,10 +75,7 @@ _HAIR = (
     "MUCH MORE SATURATED THAN THE SKIN -- a rich brassy amber, not a pale "
     "champagne or beige. If the gold and the skin are the same tone they "
     "are quantised into the SAME filament and the jewellery vanishes into "
-    "the face: measured on a bust, 80% of all warm pixels fell in one "
-    "10-wide chroma band, so the necklace, the earrings and the whole saree "
-    "border printed in skin colour. No silver, no pearls, no gemstones, no "
-    "two-tone metal.\n"
+    "the face. No silver, no pearls, no gemstones, no two-tone metal.\n"
     "BORDER AND TRIM: a PLAIN SOLID LINE of that same gold, of even width. "
     "NO woven motifs, NO embroidery, NO scalloping, NO paisley, NO repeated "
     "pattern of any kind. Fine pattern is finer than a nozzle and prints as "

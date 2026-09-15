@@ -1600,8 +1600,27 @@ chroma band** (C 40–50). One peak, not two.
 
 No palette can separate two colours that are identical. The fix is upstream, in
 the prompt: the house rule now demands a deep antique gold "CLEARLY DARKER AND
-MUCH MORE SATURATED THAN THE SKIN", and `palette_from_input.py` measures the
-fullest warm chroma band on every run and refuses to be quiet above 60%.
+MUCH MORE SATURATED THAN THE SKIN". Re-rendering with that rule produced visibly
+gold jewellery and a gold saree border on the first attempt.
+
+**Three attempts at an automatic check all failed, and the check was removed.**
+Worth recording, because each looks reasonable:
+
+1. *How concentrated are the warm pixels in chroma?* Flat skin is exactly what
+   the house rules demand, and flat skin CONCENTRATES the warm pixels — so a
+   good render scores like a bad one. Failing art 80%, fixed art 74%.
+2. *How much warm surface sits well above the modal chroma?* Backwards. The
+   fixed render's gold differs from skin mainly in LIGHTNESS, not chroma, so
+   this passed the failing art (1.32%) and flagged the good one (0.13%).
+3. *Split the warm pixels into two Lab modes.* Finds lit skin versus shaded
+   skin, not skin versus gold. Failing art ΔE 22.6 with the smaller mode at
+   30.6%; fixed art ΔE 21.3 at 41.0% — indistinguishable.
+
+Telling gold from skin requires knowing which pixels *are* jewellery, which is
+segmentation, not colour statistics. `palette_from_input.py` now reports the
+warm region's size, lightness and chroma and renders **no verdict**: a check
+that tells you to re-render good art is worse than no check. A human glancing at
+the render settles it in a second and is never wrong.
 
 ## EXP-052 — decimate to the nozzle, and only before painting
 
