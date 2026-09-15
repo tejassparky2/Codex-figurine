@@ -1653,3 +1653,53 @@ Decimation happens **before** painting. Decimating a painted mesh drags colour
 boundaries by up to one edge length, which is the leak the pipeline exists to
 remove; `decimate_3mf.py` says so and drops colour rather than move it unless
 `--remap-colour` is given explicitly.
+
+## EXP-053 — a 24-hour print was one filament setting, not the model
+
+A single 120 mm bust estimated 1d0h42m. Two figures on one plate — more
+material (209 g vs 145 g) and 44% more filament changes (1,580 vs 1,096) —
+estimated 11h02m. Same printer, same PLA, same 600 layers at 0.2 mm.
+
+**Two explanations were argued from the slicer panel and both were wrong.**
+
+*Mesh density.* The 1.49M-triangle file has 2,625 toolpath segments per layer at
+a mean length of 0.086 mm, 85% of them under 0.15 mm. The decimated file halves
+that (1,246 segments, 0.181 mm mean). Re-slicing it changed the estimate from
+1d0h10m to **1d0h15m — five minutes slower.** Segment count was not the driver.
+Dihedral angles also disproved the cornering variant: the dense mesh is smooth
+(mean 3.41° between neighbouring faces, 2.9% of joints over 20°).
+
+*Cooling slowdown.* Rejected on arithmetic — the layers run 137 s each and
+`slow_down_layer_time` is 8 s. A limiter that low cannot stretch a layer that
+long. (`slow_down_for_layer_cooling` is on and `slow_down_min_speed` is 20 in
+*both* files, so it was never the difference anyway.)
+
+**What the G-code said.** `gcode_time.py` broke both files down by feature:
+
+| | statue | couple |
+|---|---|---|
+| inner wall | 382 m @ **17.8 mm/s** | 549 m @ **166.7 mm/s** |
+| outer wall | 220 m @ **21.5 mm/s** | 322 m @ **139.5 mm/s** |
+| support | 153 m @ **17.7 mm/s** | 393 m @ **139.4 mm/s** |
+| prime tower | 92 m @ **17.4 mm/s** | 116 m @ **187.0 mm/s** |
+| time at 15–30 mm/s | **91.8%** | 1.1% |
+| time over 120 mm/s | 1.3% | **58.1%** |
+
+Every feature clamped at the same speed is a global cap, not geometry. Diffing
+the two embedded configs (93 settings differ) found it:
+
+```
+filament_max_volumetric_speed
+    statue: 1.6 (all ten slots)
+    couple: 12,12,12,12,21,21,21,21
+```
+
+1.6 mm³/s ÷ (0.5 mm line × 0.2 mm layer) = **16.0 mm/s**, against a measured
+17.8. The cap *is* the print speed. Raising it to 12 takes the extruding portion
+from 18.3 h to 2.4 h, roughly 24 h → 7 h; the 4.6 h of toolchange and travel do
+not scale with it.
+
+**The lesson for this pipeline:** slicer panel totals are four numbers and
+cannot distinguish these causes. Export the G-code and measure. Print time is
+also not evidence about the model — two rounds of mesh work were spent on a
+symptom that lived entirely in a filament preset.
