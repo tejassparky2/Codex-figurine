@@ -16,6 +16,17 @@ Height is unambiguous.
 The change is placed immediately after the layer-change block for the first
 layer at or above --z, which is before that layer lays any plastic down.
 
+On a TOOLCHANGER (Snapmaker U1, 4 independent toolheads) M600 acts on whichever
+tool is currently mounted, so the change must be made while the tool you want to
+reload is the active one.  A layer boundary is the WRONG place: the slicer picks
+whichever tool starts that layer, which is rarely the one you mean -- and the
+slicer's own "add pause" button can only insert at a layer boundary, which is
+why it cannot be used here.  --tool N places the change at the end of tool N's
+block inside that layer: after its last extrusion and wipe, but BEFORE the
+toolchange cools that nozzle to standby (it cannot eject at 70 C).  Everything
+tool N printed at that layer and below comes out in the old filament; everything
+from the next layer up comes out in the new one.
+
 Dark-to-light is the worst direction for contamination, so --purge adds extra
 extrusion after the automatic prime. Note that it extrudes wherever the head is
 parked; on a machine with a prime tower, leave --purge at 0 and instead purge by
@@ -37,13 +48,22 @@ def main():
     ap.add_argument("--purge", type=float, default=0.0,
                     help="extra filament in mm to extrude after the change "
                          "(default 0; prefer purging by hand at the prompt)")
+    ap.add_argument("--tool", type=int, default=None,
+                    help="toolchanger: index of the tool whose filament is "
+                         "being swapped. The change is placed at the end of "
+                         "that tool's block in the target layer, while it is "
+                         "still mounted and hot. Omit on a single nozzle.")
     ap.add_argument("--note", default="",
                     help="text to put in the G-code as a comment")
     a = ap.parse_args()
 
     zre = re.compile(r"^;Z:\s*([0-9.]+)")
     lines = []
-    with open(a.gcode, errors="ignore") as fh:
+    # utf-8 + surrogateescape, never errors="ignore": Snapmaker G-code
+    # carries UTF-8 Chinese comments, and decoding those in the Windows
+    # default codepage while ignoring errors DROPS bytes -- it silently
+    # corrupted the file on the way through.
+    with open(a.gcode, encoding="utf-8", errors="surrogateescape") as fh:
         for line in fh:
             lines.append(line.rstrip("\n"))
     print(f"  {len(lines):,} lines")
@@ -68,6 +88,7 @@ def main():
     block += [
         "; M600 parks the head, ejects the filament, waits for the new one,",
         "; then loads and primes. Purge by hand at the prompt until clean.",
+        "M400",
         "M600",
     ]
     if a.purge > 0:
@@ -83,10 +104,37 @@ def main():
     # and past the Z move -- so the machine is at the new height and position
     # before the head parks. Inserting inside the BEFORE_LAYER_CHANGE block
     # leaves the change straddling a Z move.
-    ins = idx + 1
+    ins = None
+    if a.tool is not None:
+        nxt_layer = next((i for i, _ in heights if i > idx), len(lines))
+        tsel = re.compile(r"^T%d\s*$" % a.tool)
+        tline = next((i for i in range(idx, nxt_layer)
+                      if tsel.match(lines[i].strip())), None)
+        if tline is None:
+            raise SystemExit("tool T%d does not print at Z %.2f -- pick a "
+                             "height where it does" % (a.tool, z))
+        chg = re.compile(r"^;\s*Change Tool%d\s*->" % a.tool)
+        away = next((i for i in range(tline + 1, len(lines))
+                     if chg.match(lines[i].strip())), None)
+        if away is None:
+            raise SystemExit("no toolchange away from T%d after line %d"
+                             % (a.tool, tline))
+        # back up over the standby cooldown -- M600 cannot eject a cold nozzle
+        cool = re.compile(r"^M10[49] S\d+ T%d(\s|;|$)" % a.tool)
+        ins = away
+        for k in range(away - 1, max(away - 8, tline), -1):
+            if cool.match(lines[k].strip()):
+                ins = k
+                break
+        print("  T%d prints at line %s, changes away at line %s"
+              % (a.tool, format(tline, ","), format(away, ",")))
+        print("  inserting at line %s -- T%d still mounted and hot"
+              % (format(ins, ","), a.tool))
+    if ins is None:
+        ins = idx + 1
     seen_after = False
     zmove = re.compile(r"^G[01].*Z[-+]?[0-9.]+")
-    while ins < len(lines):
+    while a.tool is None and ins < len(lines):
         t = lines[ins].strip()
         if t.startswith(";AFTER_LAYER_CHANGE"):
             seen_after = True
@@ -109,8 +157,13 @@ def main():
         print(f"  that is CURRENT_LAYER={lay} (matches the slicer preview)")
 
     out = lines[:ins] + block + lines[ins:]
-    with open(a.out, "w") as fh:
-        fh.write("\n".join(out) + "\n")
+    # Preserve the source file line endings byte for byte. Text mode on
+    # Windows silently rewrites LF to CRLF, which grew a 59 MB G-code by
+    # 2.3 MB and changed every line of the file for no reason.
+    with open(a.gcode, "rb") as fh:
+        eol = "\r\n" if b"\r\n" in fh.read(65536) else "\n"
+    with open(a.out, "w", encoding="utf-8", errors="surrogateescape", newline="") as fh:
+        fh.write(eol.join(out) + eol)
     print(f"  added {len(block)} line(s)")
     print(f"\n  -> {a.out}")
     print("\n  context around the insertion:")

@@ -2188,3 +2188,54 @@ repair had 4,346 reversed faces while the source geometry had 9.
 A colour-only edit cannot change winding, so re-running repair after
 `recolor_slots.py`, `clean_regions.py` or any relabelling is unnecessary and
 risks exactly this.
+
+## EXP-068
+
+**Inserting a filament change into a toolchanger's G-code: the layer boundary is
+the wrong place, and text mode corrupts the file.**
+
+Job: `blessing rayaru`, 5 colours on a 4-toolhead Snapmaker U1. Four filaments
+are loaded; a fifth is obtained by swapping one mid-print. Three separate
+findings, each of which produced a wrong file before it was caught.
+
+**1. The swap direction decides where the change can go.** The client's first
+instinct was right and mine was wrong. Two candidate swaps on the dark slot:
+
+| swap | brown left above the change | how it reads |
+|---|---|---|
+| brown -> white at Z 70 | 398 mm2 | glaring; dark parts print white |
+| brown -> black at Z 76.45 | 244 mm2 | invisible; #4A2410 vs #151515 |
+
+Only the *second* colour matters, not the area. Swapping a dark slot to another
+dark colour makes the leftover geometry almost free, so pick the swap whose two
+colours are closest in Lab, then choose the height for the *feature* deadline —
+here the pupils, which start at Z 84.0 and are painted onto the swapped slot.
+
+**2. M600 acts on the mounted tool, so it must not go at a layer boundary.**
+`machine_pause_gcode = M600` on this profile, so the slicer's own "add pause"
+emits the right command — at the wrong moment. Each layer here runs four tools
+(`T3 -> T2 -> T1 -> T0`), and a pause at the layer boundary fires while
+**T3** is mounted: it would eject the skin filament. Worse, the toolchange
+block cools the outgoing nozzle before the change:
+
+```
+;WIPE_END
+M104 S70 T1 ; set nozzle temperature ;cooldown   <- too late, cannot eject
+; Change Tool1 -> Tool0 (layer 381)
+```
+
+The only correct window is after that tool's last extrusion and wipe but before
+its cooldown. `insert_m600.py --tool N` finds it. Verify by re-deriving the
+active tool independently from the output file rather than trusting the insert.
+
+**3. Never read G-code with `errors="ignore"`.** Snapmaker G-code carries UTF-8
+Chinese comments (`;===== 床面异物检测 ========`). Decoding that in the Windows
+default codepage while ignoring errors *drops bytes* -- `\xe5\xba\x8a\xe9\x9d\xa2`
+came back as `\xe5\xba\x8a\xe9\xa2`. The file still looked fine and still had a
+correct M600. Use `encoding="utf-8", errors="surrogateescape"` on both ends, and
+preserve line endings explicitly: Windows text mode rewrote LF to CRLF and grew
+a 59 MB file by 2.3 MB, changing every line.
+
+The acceptance test for any G-code edit is byte equality, not eyeballing:
+identical before the insertion point, identical after it, and the delta exactly
+equal to the inserted block.
