@@ -2150,3 +2150,41 @@ mesh reported none — the same dense-mesh discrepancy seen in EXP-052, with
 `open_edges=0` and one body by our own count. Print time is unaffected
 (EXP-053). So decimate when geometry is the constraint, and keep the full mesh
 when a colour boundary crosses a face people will look at.
+
+## EXP-067 — repair_3mf.py is not idempotent; verify, never repeat blindly
+
+Running `repair_3mf.py` twice can destroy a mesh. Measured on one file, same
+input, successive passes:
+
+| | inconsistent edges | signed volume |
+|---|---|---|
+| no repair | 14 | 314,068 mm³ |
+| + 1 repair | **5** | 314,069 mm³ |
+| + 2 repairs | **5,708** | **22,655 mm³** |
+
+A volume collapse of 14x means large regions ended up inverted, cancelling each
+other. And the direction is not consistent: on a different file the *first* pass
+left 4,346 inconsistent edges and the *second* fixed it to 14. So a second pass
+is sometimes the fix and sometimes the fault.
+
+The winding propagation flips faces to agree with neighbours and then applies a
+global volume check; on a mesh where the flood fill can start from either
+orientation, successive runs oscillate.
+
+**Until this is fixed, treat repair as a step that must be checked, not trusted.**
+After every repair, measure two things:
+
+```python
+# inconsistent shared edges: both faces traverse the edge the same way
+# signed volume: sum over faces of dot(a, cross(b, c)) / 6, must be POSITIVE
+```
+
+`verify_3mf.py` does not catch this — all three files above reported
+`ok watertight, bodies=1` and passed, including the one with 5,708 inconsistent
+edges and a collapsed volume. Bambu Studio *does* catch it, reporting "reversed
+faces detected", which is how it surfaced: a file shipped to the client after one
+repair had 4,346 reversed faces while the source geometry had 9.
+
+A colour-only edit cannot change winding, so re-running repair after
+`recolor_slots.py`, `clean_regions.py` or any relabelling is unnecessary and
+risks exactly this.
