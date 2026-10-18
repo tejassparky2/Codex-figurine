@@ -2239,3 +2239,68 @@ a 59 MB file by 2.3 MB, changing every line.
 The acceptance test for any G-code edit is byte equality, not eyeballing:
 identical before the insertion point, identical after it, and the delta exactly
 equal to the inserted block.
+
+## EXP-069 — flat relief art is built from the art, not from Tripo
+
+**Job:** MANYA name keychain (`projects/manya keychain`), moulded-rubber style:
+a baby reclining over raised lettering on a flat-backed plate.
+
+**Tripo on the figure crop failed outright.** ~35 credits, output unusable — a
+lump with no readable pose and a slab of leftover plaque on its back
+(`work/m3_views.png`). Bounding box gave it away before the render did: the
+crop was 980 x 545, wider than tall, but the model came back **tallest in Y**
+(57 x 100 x 58.5). Tripo had not reproduced the pose at all.
+
+**Cause: the artwork truncates the subject.** The baby's body disappears behind
+the lettering, so there is no lower half to reconstruct and Tripo invents one.
+
+> **Rule.** Do not send Tripo a figure crop that the artwork itself cuts off.
+> Image-to-3D needs a subject whose silhouette closes. Check the crop for a
+> truncating edge *before* spending credits, and sanity-check the returned
+> bounding box aspect against the crop's aspect as a cheap first alarm.
+
+**The right build for this class of object is a relief.** A rubber keychain is
+2.5D: one flat back, artwork raised on the front. Taking the silhouette, the
+lettering and the figure straight from the art gives a part that matches the
+reference *exactly* rather than approximately, keeps the lettering crisp (on a
+name keychain the letters are the product, and image-to-3D makes text mushy),
+costs nothing, and needs no supports — a single-valued height field has no
+overhangs by construction.
+
+Rounded, moulded look without a smooth heightmap: distance transform inside each
+region through a **circular-cap profile**, `h = H * sqrt(1 - (1 - t)^2)` with
+`t = min(d/R, 1)`. Rises steeply off the region's own edge then flattens, and
+narrow features never reach full height — a 2 mm finger correctly sits lower
+than the head. Stack caps per region (plate, letters, figure, hair, bag).
+
+### Three segmentation traps, all of which produced a *valid* mesh
+
+1. **Skin classifies as red.** Letter red and cartoon skin both satisfy
+   `r-g > 55`. They separate on the **green channel**: letter red `g~26`, skin
+   `g~153`. Nothing about the mesh was wrong — the face just printed red.
+2. **`binary_fill_holes` caps the keyring hole.** The part verifies watertight
+   and cannot be threaded. Find the background by **connectivity to the image
+   border**, then re-open enclosed regions above a size floor (300 px here).
+3. **Near-white regions get punched out.** The handbag is (245,240,236) against
+   253 paper; a plain "not white" silhouette test cut a 7 mm hole clean through
+   it. Same connectivity fix — do not threshold whiteness, flood the border.
+
+None of these three is caught by `verify_3mf.py`: every one produced a
+watertight, single-body, correctly-coloured file. **A relief needs a face-on
+render looked at by a human**, which is the gate that caught all three.
+
+### render_3mf.py is blind to flat parts
+
+It orbits the Z axis horizontally, so on a part lying flat it shows only
+edge-on profiles — and from the far side the art reads **mirrored**, which
+looks like a modelling fault and is not. `projects/manya keychain/relief/topdown.py`
+renders the build-plate view (camera +Z, screen X = world X) and is the check
+that matters. Confirm a suspected mirror against an explicit camera before
+"fixing" geometry that is already correct.
+
+### Decimation makes non-manifold edges
+
+Downsampling a mask leaves cells touching only at a corner. That node is shared
+by four wall quads instead of two: `non_manifold=3`. `depinch()` fills one of
+the two empty diagonal partners. Unlike Tripo's sub-nozzle slivers these are
+self-inflicted and worth fixing rather than leaving to the slicer.
