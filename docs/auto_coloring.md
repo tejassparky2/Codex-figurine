@@ -2304,3 +2304,66 @@ Downsampling a mask leaves cells touching only at a corner. That node is shared
 by four wall quads instead of two: `non_manifold=3`. `depinch()` fills one of
 the two empty diagonal partners. Unlike Tripo's sub-nozzle slivers these are
 self-inflicted and worth fixing rather than leaving to the slicer.
+
+## EXP-070 — the textured GLB is printable; convert_model is not always needed
+
+**Job:** navy shirt man (`projects/navy shirt man`), 120 mm standing figurine.
+Stage 3 ran out of Tripo credit *between* its two calls: `image_to_model`
+succeeded and the GLB downloaded, `convert_model` was refused with HTTP 403
+code 2010. That forced the question of whether the second call is load-bearing.
+
+**It is not, on this model.** `gen_textured_for_color.py` documents the GLB as
+Tripo's "raw pre-repair mesh -- many shells, thousands of open edges -- and is
+unprintable". Welding it by vertex position and counting edge use:
+
+```
+726,075 verts -> 709,442 welded     1,419,000 faces
+edges used once  (OPEN):          0
+edges used twice (good):  2,128,238
+edges used 3+ (non-manifold):   131
+connected bodies: 1   (100% of vertices)
+```
+
+131 non-manifold edges is the same sliver count Tripo's *repaired* 3MF carries
+(chanel baby 94, manya 12-155). `verify_3mf.py` agrees through trimesh:
+watertight, bodies=1, passed.
+
+> **Before buying `convert_model`, weld the GLB and count open edges.** It is
+> free, takes seconds, and on this model saved the entire second call. The
+> "many shells" warning is real for *some* outputs, so measure rather than
+> assume either way -- but measure, do not pay by default.
+
+**It also removes the colour fusion step.** Nearest-vertex fusion exists to
+carry colour from the GLB onto a SEPARATE mesh. Taking geometry from the GLB
+makes colour and geometry the same mesh, so every face already knows its own
+colour and nothing is matched across two frames. Quantising face colours
+straight to the palette in Lab reproduced `palette_from_input --from-model`'s
+predicted coverage to within **0.06%** on every slot.
+
+### Colours that are too close to cluster must be split on a DIFFERENT axis
+
+Hair `#40403E` and navy shirt `#2C3956` are **dE 21.0** apart, inside the
+bleed range, so they quantise into one slot (40.26% of the surface) and the
+hair prints navy. Two fixes failed before the third worked:
+
+1. **A different print palette** cannot help. The hex that decides *what prints*
+   is not the hex that decides *what gathers* (that is the whole point of the
+   assign/print split) -- and they fail to gather.
+2. **Connected components** cannot help: hair touches the collar at the nape,
+   so the dark slot is one island spanning z 45.9..120.0 mm.
+3. **Blue chroma does.** Measured on the model, shirt sits at `b* ~ -22` and
+   hair at `b* ~ +0.5`, with the transition across z 97..105.
+
+So when two regions are too close in dE, look for an axis in Lab on which they
+are NOT close, rather than reaching for a cut plane. A plane at the neck would
+have sheared off the sideburns and the hair at the nape; `b* > -11` keeps them,
+with `z > 95` as a guard only, so a dark shadow low on the garment cannot be
+relabelled as hair.
+
+### Axis permutations: check the determinant
+
+Re-framing a mesh with `v[:, [2,1,0]]` is a **transposition: determinant -1, a
+reflection**. It inverts every face normal (so "find the back-facing plane"
+finds the front) and mirrors the art -- lettering comes out backwards. A cyclic
+permutation like `[1,2,0]` is det +1 and safe. `flatten_back.py` now computes
+the determinant and refuses a reflection, naming the negation that fixes it.
