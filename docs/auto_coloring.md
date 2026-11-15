@@ -2367,3 +2367,46 @@ reflection**. It inverts every face normal (so "find the back-facing plane"
 finds the front) and mirrors the art -- lettering comes out backwards. A cyclic
 permutation like `[1,2,0]` is det +1 and safe. `flatten_back.py` now computes
 the determinant and refuses a reflection, naming the negation that fixes it.
+
+## EXP-071 — area-based despeckling destroys eyelashes; lightness saves them
+
+**Job:** wedding couple (`projects/wedding couple`), 140 mm, six filaments.
+
+`clean_regions.py --min-area 4.0` cleared **6,902 speckle islands (25,761
+faces, 559 mm2)** off a model whose skin slot had shattered into 3,081 pieces.
+It also silently removed **the eyelashes on both closed eyes**, which the client
+spotted immediately.
+
+**An eyelash on a closed eye is a thin dark LINE of a few mm2.** By area it is
+indistinguishable from a speck, so any `--min-area` large enough to clean a
+noisy warm palette is large enough to eat it. Raising or lowering the threshold
+does not solve this — the two things genuinely overlap in area.
+
+**They separate on lightness instead.** Of the 30.90 mm2 of dark features that
+despeckling absorbed into skin across the two heads, the texture underneath
+split cleanly:
+
+```
+L*  0-40    17.78 mm2   #2D1C0E .. #724B2D   lash / brow / beard   RESTORE
+L* 40-50    13.08 mm2   #915B39              face shadow           keep as skin
+```
+
+Restoring only `L* < 40`, as **hair** rather than as each face's original slot
+(some had quantised to maroon off a neighbouring turban's bleed), brought the
+lashes back at a cost of 17.78 mm2.
+
+> **Rule.** After any despeckle pass on a model with faces, diff the labels
+> against the pre-clean version, take the faces that went dark-to-skin, and
+> check their texture lightness before accepting the result. Area is the wrong
+> discriminator for anything linear: lashes, brows, lip lines, eyeliner, thin
+> trim.
+
+The same job also shows the matching positive case. Tripo's texture bled the
+groom's maroon turban onto the bride's hair as a genuine **#6B2F17** band — not
+a quantisation slip, so no palette change could fix it. The fix keys on the
+island's **boundary**: if one foreign colour owns more than 75% of an island's
+border and the island is under 120 mm2, it is bleed and is given to that
+neighbour. The real turban is never enclosed by hair, while a cut plane or a
+bounding box would have caught it, since the turban drapes over her head.
+
+**Boundary for bleed, lightness for thin features, area only for true speckle.**
