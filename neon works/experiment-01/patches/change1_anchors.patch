@@ -1,0 +1,90 @@
+﻿diff --git a/wedding-u1-skill/coloring/approved_match.py b/wedding-u1-skill/coloring/approved_match.py
+index c1a4f2f..235c0b3 100644
+--- a/wedding-u1-skill/coloring/approved_match.py
++++ b/wedding-u1-skill/coloring/approved_match.py
+@@ -203,9 +203,14 @@ def mode_filter(lab, n_slots, size=3):
+ def classify(img, fg, palette, extra, margin, seg_k, log):
+     lab = cv2.cvtColor(img.astype('f4') / 255, cv2.COLOR_RGB2Lab)
+     weight = np.array([.45, 1., 1.], 'f4')         # chroma decides; lightness is mostly shading
+-    protos, owner, suspects = [], [], []
++    base = [cv2.cvtColor(np.array([[hex_rgb(q)]], 'f4') / 255, cv2.COLOR_RGB2Lab)[0, 0] for q in palette]
++    protos, owner, suspects, anchor_meta = [], [], [], []
+     for k, h in enumerate(palette):
+-        for hx in [h] + extra.get(str(k + 1), []):
++        slot_extra = extra.get(str(k + 1), [])
++        # When explicit art-space anchors/prototypes are given for a slot, do not mix the raw stock
++        # filament swatch hex into its prototype set; fall back to the palette hex only if un-anchored.
++        sources = slot_extra if slot_extra else [h]
++        for hx in sources:
+             if hx.startswith('@'):
+                 # "@x,y,r": median colour of a small disk the agent picked ON this material in this image.
+                 x, y, r = (int(float(t)) for t in hx[1:].split(','))
+@@ -214,19 +219,51 @@ def classify(img, fg, palette, extra, margin, seg_k, log):
+                 if disk.sum() < 5:
+                     raise SystemExit(f'Prototype {hx} for slot {k + 1} is off the figure')
+                 sample = np.median(lab[disk], axis=0)
+-                protos.append(sample)
+-                # Anchor sanity check: an anchor nearer another slot's palette colour than its own may be on
+-                # the wrong material (e.g. a maroon anchor that landed on gold trim). Confirm it by eye.
+-                base = [cv2.cvtColor(np.array([[hex_rgb(q)]], 'f4') / 255, cv2.COLOR_RGB2Lab)[0, 0] for q in palette]
+-                near = int(np.argmin([np.linalg.norm((sample - q) * weight) for q in base]))
++                mad = float(np.median(np.linalg.norm((lab[disk] - sample) * weight, axis=1)))
+                 rgb = cv2.cvtColor(sample.reshape(1, 1, 3).astype('f4'), cv2.COLOR_Lab2RGB)[0, 0]
+                 hexs = '#%02X%02X%02X' % tuple(np.clip(np.round(rgb * 255), 0, 255).astype(int))
+-                if near != k:
+-                    suspects.append(dict(anchor=hx, slot=k + 1, sampled=hexs, nearest_palette_slot=near + 1))
+-                    log(f'  CHECK ANCHOR {hx} for slot {k + 1}: sampled {hexs} is nearer slot {near + 1} ({palette[near]})')
++                anchor_meta.append((len(protos), k, hx, sample, hexs, mad))
++                protos.append(sample)
+             else:
+                 protos.append(cv2.cvtColor(np.array([[hex_rgb(hx)]], 'f4') / 255, cv2.COLOR_RGB2Lab)[0, 0])
+             owner.append(k)
++    # Art-space anchor sanity check: compare each sampled anchor against other slots' art-space
++    # prototypes (and leave-one-out siblings in its own slot), plus disk colour spread for boundary clips.
++    for pidx, k, hx, sample, hexs, mad in anchor_meta:
++        siblings = [pr for m_i, (pr, o) in enumerate(zip(protos, owner)) if o == k and m_i != pidx]
++        d_self = min(float(np.linalg.norm((sample - q) * weight)) for q in siblings) if siblings else None
++        best_other_d, near_other = np.inf, -1
++        for j in range(len(palette)):
++            if j == k:
++                continue
++            others = [pr for pr, o in zip(protos, owner) if o == j]
++            if not others:
++                continue
++            dj = min(float(np.linalg.norm((sample - q) * weight)) for q in others)
++            if dj < best_other_d:
++                best_other_d, near_other = dj, j
++        near_base = int(np.argmin([np.linalg.norm((sample - q) * weight) for q in base]))
++        reasons = []
++        if best_other_d < 1.5 * margin:
++            reasons.append('collision_with_other_slot')
++        elif d_self is not None and best_other_d < 0.75 * d_self and near_base != k:
++            reasons.append('nearer_other_slot_than_siblings')
++        elif d_self is None and best_other_d < 2.0 * margin and near_base != k:
++            reasons.append('single_anchor_near_other_slot')
++        if mad > 10.0:
++            reasons.append('high_disk_spread')
++        if reasons:
++            suspects.append(dict(
++                anchor=hx, slot=k + 1, sampled=hexs,
++                nearest_slot=near_other + 1, nearest_palette_slot=near_base + 1,
++                d_other=round(best_other_d, 2),
++                d_self=round(d_self, 2) if d_self is not None else None,
++                disk_mad=round(mad, 2), reasons=reasons,
++            ))
++            log(f'  CHECK ANCHOR {hx} for slot {k + 1}: sampled {hexs} ({", ".join(reasons)}; '
++                f'nearest slot {near_other + 1} d={best_other_d:.1f}'
++                + (f', sibling d={d_self:.1f}' if d_self is not None else '')
++                + f', spread={mad:.1f})')
+     px = lab[fg]
+ 
+     def assign(protos, owner):
+@@ -245,7 +282,7 @@ def classify(img, fg, palette, extra, margin, seg_k, log):
+     for k in range(len(palette)):
+         if k in anchored:
+             # The agent's vision-picked anchors are trusted over self-calibration; record their mean as the look.
+-            mean = np.mean([pr for pr, o in zip(protos, owner) if o == k][1:], axis=0)
++            mean = np.mean([pr for pr, o in zip(protos, owner) if o == k], axis=0)
+             rgb = cv2.cvtColor(mean.reshape(1, 1, 3).astype('f4'), cv2.COLOR_Lab2RGB)[0, 0]
+             calibrated[str(k + 1)] = '#%02X%02X%02X' % tuple(np.clip(np.round(rgb * 255), 0, 255).astype(int))
+             continue

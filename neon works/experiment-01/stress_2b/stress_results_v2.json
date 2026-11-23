@@ -1,0 +1,3019 @@
+{
+  "clean_controls": {
+    "wed_front_d0": {
+      "fixed": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.976,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.976,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9776,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.327,
+          "b_p95": 0.156
+        }
+      },
+      "solved": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9727,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.843,
+          "b_p95": 0.219
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9727,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.843,
+          "b_p95": 0.219
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9766,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.507,
+          "b_p95": 0.156
+        }
+      }
+    },
+    "wed_front_d12": {
+      "fixed": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.971,
+          "hard_pct": 0.0087,
+          "clear_fps": 3,
+          "max_clear_mm2": 0.464,
+          "drift_rej": false,
+          "drift_p95": 1.364,
+          "b_p95": 0.312
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.971,
+          "hard_pct": 0.0087,
+          "clear_fps": 3,
+          "max_clear_mm2": 0.464,
+          "drift_rej": false,
+          "drift_p95": 1.364,
+          "b_p95": 0.312
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.976,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.311,
+          "b_p95": 0.156
+        }
+      },
+      "solved": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.97,
+          "hard_pct": 0.0003,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.167,
+          "b_p95": 0.314
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.97,
+          "hard_pct": 0.0003,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.167,
+          "b_p95": 0.314
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.974,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.07,
+          "b_p95": 0.22
+        }
+      }
+    },
+    "wed_3q_d0": {
+      "fixed": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9568,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9568,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9568,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        }
+      }
+    },
+    "wed_3q_d12": {
+      "fixed": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9514,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.263,
+          "b_p95": 0.219
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9514,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.263,
+          "b_p95": 0.219
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9565,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.305,
+          "b_p95": 0.156
+        }
+      },
+      "solved": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9507,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.223,
+          "b_p95": 0.312
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9507,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.223,
+          "b_p95": 0.312
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9545,
+          "hard_pct": 0.0003,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.176,
+          "b_p95": 0.219
+        }
+      }
+    },
+    "wed_back_d0": {
+      "fixed": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9895,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9895,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9897,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.095,
+          "b_p95": 0.156
+        }
+      },
+      "solved": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9893,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9893,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.156
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9897,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.303,
+          "b_p95": 0.156
+        }
+      }
+    },
+    "mwd_front_d0": {
+      "fixed": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9935,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.229
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9935,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.229
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9939,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.209,
+          "b_p95": 0.229
+        }
+      },
+      "solved": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9946,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.32
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9946,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": true,
+          "drift_p95": 0.0,
+          "b_p95": 0.32
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9949,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.269,
+          "b_p95": 0.229
+        }
+      }
+    },
+    "mwd_front_d12": {
+      "fixed": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.986,
+          "hard_pct": 0.0005,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.514,
+          "b_p95": 0.321
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.986,
+          "hard_pct": 0.0005,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.514,
+          "b_p95": 0.321
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9924,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.532,
+          "b_p95": 0.229
+        }
+      },
+      "solved": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9854,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.511,
+          "b_p95": 0.456
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9854,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.511,
+          "b_p95": 0.456
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9915,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.874,
+          "b_p95": 0.228
+        }
+      }
+    },
+    "mwd_3q_d12": {
+      "fixed": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9838,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.695,
+          "b_p95": 0.458
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9838,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.695,
+          "b_p95": 0.458
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9907,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.427,
+          "b_p95": 0.229
+        }
+      },
+      "solved": {
+        "baseline": {
+          "verdict": "PASS",
+          "iou": 0.9839,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.104,
+          "b_p95": 0.457
+        },
+        "c1_3": {
+          "verdict": "PASS",
+          "iou": 0.9839,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 1.104,
+          "b_p95": 0.457
+        },
+        "c1_2b_3": {
+          "verdict": "PASS",
+          "iou": 0.9896,
+          "hard_pct": 0.0,
+          "clear_fps": 0,
+          "max_clear_mm2": 0.0,
+          "drift_rej": false,
+          "drift_p95": 0.848,
+          "b_p95": 0.228
+        }
+      }
+    }
+  },
+  "defects": {
+    "c1_wed_border_sub04_d0": {
+      "category": "garment_border_sub06",
+      "view": "wed_front_d0",
+      "drift_mm": 0.0,
+      "meta": {
+        "from_slot": 2,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "compact",
+        "target_detectable_mm2": 0.38,
+        "gt_detectable_mm2": 0.391,
+        "actual_proj_mm2": 2.417,
+        "surface_mm2": 3.436,
+        "face_count": 73,
+        "centroid_mm": [
+          -8.69,
+          -18.64,
+          45.36
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.976,
+            "drift_rejected": true,
+            "drift_median": 0.0,
+            "drift_p95": 0.0,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.976,
+            "drift_rejected": true,
+            "drift_median": 0.0,
+            "drift_p95": 0.0,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9776,
+            "drift_rejected": false,
+            "drift_median": 0.019,
+            "drift_p95": 0.328,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c1_wed_border_sub04_d12": {
+      "category": "garment_border_sub06",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 2,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "compact",
+        "target_detectable_mm2": 0.38,
+        "gt_detectable_mm2": 0.391,
+        "actual_proj_mm2": 2.417,
+        "surface_mm2": 3.436,
+        "face_count": 73,
+        "centroid_mm": [
+          -8.69,
+          -18.64,
+          45.36
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.821,
+            "drift_p95": 1.369,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.821,
+            "drift_p95": 1.369,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.976,
+            "drift_rejected": false,
+            "drift_median": 0.843,
+            "drift_p95": 1.312,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.616,
+            "drift_p95": 1.18,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.616,
+            "drift_p95": 1.18,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.974,
+            "drift_rejected": false,
+            "drift_median": 0.626,
+            "drift_p95": 1.068,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c1_wed_border_near09_d0": {
+      "category": "garment_border_near06",
+      "view": "wed_front_d0",
+      "drift_mm": 0.0,
+      "meta": {
+        "from_slot": 2,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "border",
+        "target_detectable_mm2": 0.9,
+        "gt_detectable_mm2": 0.928,
+        "actual_proj_mm2": 3.882,
+        "surface_mm2": 4.911,
+        "face_count": 112,
+        "centroid_mm": [
+          -8.61,
+          -18.93,
+          45.62
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.976,
+            "drift_rejected": true,
+            "drift_median": 0.0,
+            "drift_p95": 0.0,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.976,
+            "drift_rejected": true,
+            "drift_median": 0.0,
+            "drift_p95": 0.0,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9776,
+            "drift_rejected": false,
+            "drift_median": 0.019,
+            "drift_p95": 0.327,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c1_wed_border_near09_d12": {
+      "category": "garment_border_near06",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 2,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "border",
+        "target_detectable_mm2": 0.9,
+        "gt_detectable_mm2": 0.928,
+        "actual_proj_mm2": 3.882,
+        "surface_mm2": 4.911,
+        "face_count": 112,
+        "centroid_mm": [
+          -8.61,
+          -18.93,
+          45.62
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.817,
+            "drift_p95": 1.366,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.817,
+            "drift_p95": 1.366,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9759,
+            "drift_rejected": false,
+            "drift_median": 0.843,
+            "drift_p95": 1.312,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.603,
+            "drift_p95": 1.178,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.603,
+            "drift_p95": 1.178,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.974,
+            "drift_rejected": false,
+            "drift_median": 0.626,
+            "drift_p95": 1.069,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c1_wed_border_near11_d12": {
+      "category": "garment_border_near06",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 2,
+        "to_slot": 3,
+        "neighbor_slot": 3,
+        "grow_mode": "border",
+        "target_detectable_mm2": 1.1,
+        "gt_detectable_mm2": 1.123,
+        "actual_proj_mm2": 4.98,
+        "surface_mm2": 5.514,
+        "face_count": 156,
+        "centroid_mm": [
+          -4.18,
+          -16.55,
+          60.15
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9711,
+            "drift_rejected": false,
+            "drift_median": 0.815,
+            "drift_p95": 1.381,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9711,
+            "drift_rejected": false,
+            "drift_median": 0.815,
+            "drift_p95": 1.381,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.976,
+            "drift_rejected": false,
+            "drift_median": 0.843,
+            "drift_p95": 1.323,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.605,
+            "drift_p95": 1.214,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.605,
+            "drift_p95": 1.214,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.974,
+            "drift_rejected": false,
+            "drift_median": 0.625,
+            "drift_p95": 1.07,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c1_wed_coat_above25_d12": {
+      "category": "garment_border_above",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 4,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "border",
+        "target_detectable_mm2": 2.5,
+        "gt_detectable_mm2": 2.637,
+        "actual_proj_mm2": 6.665,
+        "surface_mm2": 7.225,
+        "face_count": 40,
+        "centroid_mm": [
+          18.43,
+          -14.71,
+          46.55
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.817,
+            "drift_p95": 1.36,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 1.416,
+            "area_ratio": 0.537,
+            "area_ratio_raw": 0.212,
+            "dist_mm": 0.7,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.817,
+            "drift_p95": 1.36,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 1.416,
+            "area_ratio": 0.537,
+            "area_ratio_raw": 0.212,
+            "dist_mm": 0.7,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.9759,
+            "drift_rejected": false,
+            "drift_median": 0.84,
+            "drift_p95": 1.311,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 1.538,
+            "area_ratio": 0.583,
+            "area_ratio_raw": 0.231,
+            "dist_mm": 0.7,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.599,
+            "drift_p95": 1.168,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 1.475,
+            "area_ratio": 0.559,
+            "area_ratio_raw": 0.221,
+            "dist_mm": 0.75,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.599,
+            "drift_p95": 1.168,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 1.475,
+            "area_ratio": 0.559,
+            "area_ratio_raw": 0.221,
+            "dist_mm": 0.75,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.9739,
+            "drift_rejected": false,
+            "drift_median": 0.624,
+            "drift_p95": 1.066,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 2.311,
+            "area_ratio": 0.876,
+            "area_ratio_raw": 0.347,
+            "dist_mm": 0.79,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c1_mwd_collar_near10_d12": {
+      "category": "garment_border_near06",
+      "view": "mwd_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 2,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "border",
+        "target_detectable_mm2": 1.0,
+        "gt_detectable_mm2": 1.05,
+        "actual_proj_mm2": 7.405,
+        "surface_mm2": 7.337,
+        "face_count": 139,
+        "centroid_mm": [
+          -10.81,
+          3.64,
+          135.29
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9861,
+            "drift_rejected": false,
+            "drift_median": 1.079,
+            "drift_p95": 1.506,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9861,
+            "drift_rejected": false,
+            "drift_median": 1.079,
+            "drift_p95": 1.506,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9924,
+            "drift_rejected": false,
+            "drift_median": 1.1,
+            "drift_p95": 1.532,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9858,
+            "drift_rejected": false,
+            "drift_median": 0.614,
+            "drift_p95": 1.363,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9858,
+            "drift_rejected": false,
+            "drift_median": 0.614,
+            "drift_p95": 1.363,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9914,
+            "drift_rejected": false,
+            "drift_median": 0.562,
+            "drift_p95": 0.874,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c2_wed_eye_near09_d12": {
+      "category": "eye_brow",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 3,
+        "to_slot": 5,
+        "neighbor_slot": null,
+        "grow_mode": "compact",
+        "target_detectable_mm2": 0.9,
+        "gt_detectable_mm2": 0.903,
+        "actual_proj_mm2": 4.028,
+        "surface_mm2": 4.41,
+        "face_count": 101,
+        "centroid_mm": [
+          10.71,
+          -10.36,
+          102.84
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9709,
+            "drift_rejected": false,
+            "drift_median": 0.827,
+            "drift_p95": 1.364,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.195,
+            "area_ratio": 0.216,
+            "area_ratio_raw": 0.048,
+            "dist_mm": 0.52,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9709,
+            "drift_rejected": false,
+            "drift_median": 0.827,
+            "drift_p95": 1.364,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.195,
+            "area_ratio": 0.216,
+            "area_ratio_raw": 0.048,
+            "dist_mm": 0.52,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9759,
+            "drift_rejected": false,
+            "drift_median": 0.842,
+            "drift_p95": 1.311,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.195,
+            "area_ratio": 0.216,
+            "area_ratio_raw": 0.048,
+            "dist_mm": 0.52,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.605,
+            "drift_p95": 1.167,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.221,
+            "area_ratio": 0.245,
+            "area_ratio_raw": 0.055,
+            "dist_mm": 0.41,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.605,
+            "drift_p95": 1.167,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.221,
+            "area_ratio": 0.245,
+            "area_ratio_raw": 0.055,
+            "dist_mm": 0.41,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.974,
+            "drift_rejected": false,
+            "drift_median": 0.626,
+            "drift_p95": 1.07,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.221,
+            "area_ratio": 0.245,
+            "area_ratio_raw": 0.055,
+            "dist_mm": 0.41,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c2_mwd_brow_near10_d12": {
+      "category": "eye_brow",
+      "view": "mwd_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 2,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "compact",
+        "target_detectable_mm2": 1.0,
+        "gt_detectable_mm2": 1.05,
+        "actual_proj_mm2": 5.304,
+        "surface_mm2": 2.615,
+        "face_count": 99,
+        "centroid_mm": [
+          0.26,
+          -29.84,
+          179.67
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9862,
+            "drift_rejected": false,
+            "drift_median": 1.085,
+            "drift_p95": 1.505,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9862,
+            "drift_rejected": false,
+            "drift_median": 1.085,
+            "drift_p95": 1.505,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9924,
+            "drift_rejected": false,
+            "drift_median": 1.099,
+            "drift_p95": 1.532,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9855,
+            "drift_rejected": false,
+            "drift_median": 0.616,
+            "drift_p95": 1.462,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9855,
+            "drift_rejected": false,
+            "drift_median": 0.616,
+            "drift_p95": 1.462,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9914,
+            "drift_rejected": false,
+            "drift_median": 0.556,
+            "drift_p95": 0.865,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c2_mwd_eye_above18_d12": {
+      "category": "eye_brow",
+      "view": "mwd_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 5,
+        "to_slot": 1,
+        "neighbor_slot": null,
+        "grow_mode": "compact",
+        "target_detectable_mm2": 1.8,
+        "gt_detectable_mm2": 0.735,
+        "actual_proj_mm2": 12.184,
+        "surface_mm2": 6.975,
+        "face_count": 206,
+        "centroid_mm": [
+          -6.58,
+          -23.44,
+          171.48
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.986,
+            "drift_rejected": false,
+            "drift_median": 1.09,
+            "drift_p95": 1.514,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.986,
+            "drift_rejected": false,
+            "drift_median": 1.09,
+            "drift_p95": 1.514,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9924,
+            "drift_rejected": false,
+            "drift_median": 1.098,
+            "drift_p95": 1.532,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c3_wed_beard_near10_d12": {
+      "category": "hair_beard",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 6,
+        "to_slot": 5,
+        "neighbor_slot": 5,
+        "grow_mode": "border",
+        "target_detectable_mm2": 1.0,
+        "gt_detectable_mm2": 1.099,
+        "actual_proj_mm2": 3.955,
+        "surface_mm2": 4.287,
+        "face_count": 110,
+        "centroid_mm": [
+          14.2,
+          -16.32,
+          97.04
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9709,
+            "drift_rejected": false,
+            "drift_median": 0.819,
+            "drift_p95": 1.364,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9709,
+            "drift_rejected": false,
+            "drift_median": 0.819,
+            "drift_p95": 1.364,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9759,
+            "drift_rejected": false,
+            "drift_median": 0.842,
+            "drift_p95": 1.311,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9701,
+            "drift_rejected": false,
+            "drift_median": 0.606,
+            "drift_p95": 1.167,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.148,
+            "area_ratio": 0.135,
+            "area_ratio_raw": 0.037,
+            "dist_mm": 0.73,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9701,
+            "drift_rejected": false,
+            "drift_median": 0.606,
+            "drift_p95": 1.167,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.148,
+            "area_ratio": 0.135,
+            "area_ratio_raw": 0.037,
+            "dist_mm": 0.73,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.974,
+            "drift_rejected": false,
+            "drift_median": 0.626,
+            "drift_p95": 1.07,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.148,
+            "area_ratio": 0.135,
+            "area_ratio_raw": 0.037,
+            "dist_mm": 0.73,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c3_mwd_hair_near11_d12": {
+      "category": "hair_beard",
+      "view": "mwd_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 3,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "border",
+        "target_detectable_mm2": 1.1,
+        "gt_detectable_mm2": 1.103,
+        "actual_proj_mm2": 9.453,
+        "surface_mm2": 4.023,
+        "face_count": 177,
+        "centroid_mm": [
+          -4.98,
+          -23.06,
+          199.45
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9863,
+            "drift_rejected": false,
+            "drift_median": 1.083,
+            "drift_p95": 1.503,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9863,
+            "drift_rejected": false,
+            "drift_median": 1.083,
+            "drift_p95": 1.503,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9924,
+            "drift_rejected": false,
+            "drift_median": 1.089,
+            "drift_p95": 1.532,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9855,
+            "drift_rejected": false,
+            "drift_median": 0.611,
+            "drift_p95": 1.388,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9855,
+            "drift_rejected": false,
+            "drift_median": 0.611,
+            "drift_p95": 1.388,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9914,
+            "drift_rejected": false,
+            "drift_median": 0.553,
+            "drift_p95": 0.872,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c4_wed_hand_near10_d12": {
+      "category": "hand_cloth",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 5,
+        "to_slot": 3,
+        "neighbor_slot": 3,
+        "grow_mode": "border",
+        "target_detectable_mm2": 1.0,
+        "gt_detectable_mm2": 1.025,
+        "actual_proj_mm2": 7.251,
+        "surface_mm2": 11.656,
+        "face_count": 163,
+        "centroid_mm": [
+          4.07,
+          -15.45,
+          48.93
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.82,
+            "drift_p95": 1.376,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.82,
+            "drift_p95": 1.376,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.976,
+            "drift_rejected": false,
+            "drift_median": 0.843,
+            "drift_p95": 1.316,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.606,
+            "drift_p95": 1.175,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.606,
+            "drift_p95": 1.175,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.974,
+            "drift_rejected": false,
+            "drift_median": 0.626,
+            "drift_p95": 1.071,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c4_mwd_hand_above16_d12": {
+      "category": "hand_cloth",
+      "view": "mwd_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 1,
+        "to_slot": 2,
+        "neighbor_slot": 2,
+        "grow_mode": "border",
+        "target_detectable_mm2": 1.6,
+        "gt_detectable_mm2": 1.628,
+        "actual_proj_mm2": 6.407,
+        "surface_mm2": 5.339,
+        "face_count": 102,
+        "centroid_mm": [
+          -32.42,
+          -4.43,
+          103.07
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9862,
+            "drift_rejected": false,
+            "drift_median": 1.081,
+            "drift_p95": 1.505,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9862,
+            "drift_rejected": false,
+            "drift_median": 1.081,
+            "drift_p95": 1.505,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9926,
+            "drift_rejected": false,
+            "drift_median": 1.099,
+            "drift_p95": 1.533,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9854,
+            "drift_rejected": false,
+            "drift_median": 0.629,
+            "drift_p95": 1.484,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9854,
+            "drift_rejected": false,
+            "drift_median": 0.629,
+            "drift_p95": 1.484,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9914,
+            "drift_rejected": false,
+            "drift_median": 0.563,
+            "drift_p95": 0.874,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c5_wed_goldborder_near09_d12": {
+      "category": "thin_gold_jewelry",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 1,
+        "to_slot": 2,
+        "neighbor_slot": 2,
+        "grow_mode": "border",
+        "target_detectable_mm2": 0.95,
+        "gt_detectable_mm2": 0.952,
+        "actual_proj_mm2": 8.032,
+        "surface_mm2": 9.117,
+        "face_count": 257,
+        "centroid_mm": [
+          -10.52,
+          -19.43,
+          46.58
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.818,
+            "drift_p95": 1.351,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.818,
+            "drift_p95": 1.351,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9759,
+            "drift_rejected": false,
+            "drift_median": 0.846,
+            "drift_p95": 1.303,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.605,
+            "drift_p95": 1.166,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.605,
+            "drift_p95": 1.166,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.974,
+            "drift_rejected": false,
+            "drift_median": 0.626,
+            "drift_p95": 1.034,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c5_wed_jewelry_near08_d12": {
+      "category": "thin_gold_jewelry",
+      "view": "wed_front_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 1,
+        "to_slot": 5,
+        "neighbor_slot": 5,
+        "grow_mode": "compact",
+        "target_detectable_mm2": 0.85,
+        "gt_detectable_mm2": 0.854,
+        "actual_proj_mm2": 3.687,
+        "surface_mm2": 4.0,
+        "face_count": 96,
+        "centroid_mm": [
+          -15.64,
+          -18.7,
+          111.35
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.818,
+            "drift_p95": 1.366,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.971,
+            "drift_rejected": false,
+            "drift_median": 0.818,
+            "drift_p95": 1.366,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 3,
+            "extra_clear_max_mm2": 0.464,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 3
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9759,
+            "drift_rejected": false,
+            "drift_median": 0.843,
+            "drift_p95": 1.311,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.606,
+            "drift_p95": 1.167,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.97,
+            "drift_rejected": false,
+            "drift_median": 0.606,
+            "drift_p95": 1.167,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.974,
+            "drift_rejected": false,
+            "drift_median": 0.626,
+            "drift_p95": 1.07,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c7_wed_3q_border_near11_d12": {
+      "category": "multi_angle",
+      "view": "wed_3q_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 2,
+        "to_slot": 1,
+        "neighbor_slot": 1,
+        "grow_mode": "border",
+        "target_detectable_mm2": 1.1,
+        "gt_detectable_mm2": 1.123,
+        "actual_proj_mm2": 6.006,
+        "surface_mm2": 7.73,
+        "face_count": 187,
+        "centroid_mm": [
+          -9.09,
+          -19.82,
+          46.67
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9514,
+            "drift_rejected": false,
+            "drift_median": 0.765,
+            "drift_p95": 1.263,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.171,
+            "area_ratio": 0.152,
+            "area_ratio_raw": 0.028,
+            "dist_mm": 1.44,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9514,
+            "drift_rejected": false,
+            "drift_median": 0.765,
+            "drift_p95": 1.263,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.171,
+            "area_ratio": 0.152,
+            "area_ratio_raw": 0.028,
+            "dist_mm": 1.44,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9565,
+            "drift_rejected": false,
+            "drift_median": 0.836,
+            "drift_p95": 1.305,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.171,
+            "area_ratio": 0.152,
+            "area_ratio_raw": 0.028,
+            "dist_mm": 1.44,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9506,
+            "drift_rejected": false,
+            "drift_median": 0.758,
+            "drift_p95": 1.223,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.171,
+            "area_ratio": 0.152,
+            "area_ratio_raw": 0.028,
+            "dist_mm": 1.41,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9506,
+            "drift_rejected": false,
+            "drift_median": 0.758,
+            "drift_p95": 1.223,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.171,
+            "area_ratio": 0.152,
+            "area_ratio_raw": 0.028,
+            "dist_mm": 1.41,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9546,
+            "drift_rejected": false,
+            "drift_median": 0.706,
+            "drift_p95": 1.174,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.171,
+            "area_ratio": 0.152,
+            "area_ratio_raw": 0.028,
+            "dist_mm": 1.41,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c7_wed_back_coat_above22_d0": {
+      "category": "multi_angle",
+      "view": "wed_back_d0",
+      "drift_mm": 0.0,
+      "meta": {
+        "from_slot": 4,
+        "to_slot": 3,
+        "neighbor_slot": null,
+        "grow_mode": "compact",
+        "target_detectable_mm2": 2.2,
+        "gt_detectable_mm2": 2.49,
+        "actual_proj_mm2": 9.473,
+        "surface_mm2": 20.193,
+        "face_count": 143,
+        "centroid_mm": [
+          18.7,
+          12.84,
+          57.05
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.9895,
+            "drift_rejected": true,
+            "drift_median": 0.0,
+            "drift_p95": 0.0,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 0.928,
+            "area_ratio": 0.373,
+            "area_ratio_raw": 0.098,
+            "dist_mm": 1.14,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.9895,
+            "drift_rejected": true,
+            "drift_median": 0.0,
+            "drift_p95": 0.0,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 0.928,
+            "area_ratio": 0.373,
+            "area_ratio_raw": 0.098,
+            "dist_mm": 1.14,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.9897,
+            "drift_rejected": false,
+            "drift_median": 0.021,
+            "drift_p95": 0.095,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 0.928,
+            "area_ratio": 0.373,
+            "area_ratio_raw": 0.098,
+            "dist_mm": 1.14,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.9893,
+            "drift_rejected": true,
+            "drift_median": 0.0,
+            "drift_p95": 0.0,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 0.853,
+            "area_ratio": 0.343,
+            "area_ratio_raw": 0.09,
+            "dist_mm": 1.18,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.9893,
+            "drift_rejected": true,
+            "drift_median": 0.0,
+            "drift_p95": 0.0,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 0.853,
+            "area_ratio": 0.343,
+            "area_ratio_raw": 0.09,
+            "dist_mm": 1.18,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "FAIL",
+            "silhouette_iou": 0.9897,
+            "drift_rejected": false,
+            "drift_median": 0.098,
+            "drift_p95": 0.305,
+            "detected_any": true,
+            "detected_clear": true,
+            "defect_caused_fail": true,
+            "matched_mm2": 0.853,
+            "area_ratio": 0.343,
+            "area_ratio_raw": 0.09,
+            "dist_mm": 1.18,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    },
+    "c7_mwd_3q_hand_above16_d12": {
+      "category": "multi_angle",
+      "view": "mwd_3q_d12",
+      "drift_mm": 1.2,
+      "meta": {
+        "from_slot": 1,
+        "to_slot": 2,
+        "neighbor_slot": 2,
+        "grow_mode": "border",
+        "target_detectable_mm2": 1.6,
+        "gt_detectable_mm2": 1.681,
+        "actual_proj_mm2": 7.405,
+        "surface_mm2": 6.615,
+        "face_count": 114,
+        "centroid_mm": [
+          -34.16,
+          -2.4,
+          103.35
+        ]
+      },
+      "runs": {
+        "fixed": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9837,
+            "drift_rejected": false,
+            "drift_median": 1.071,
+            "drift_p95": 1.696,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9837,
+            "drift_rejected": false,
+            "drift_median": 1.071,
+            "drift_p95": 1.696,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9907,
+            "drift_rejected": false,
+            "drift_median": 1.093,
+            "drift_p95": 1.424,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        },
+        "solved": {
+          "baseline": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9836,
+            "drift_rejected": false,
+            "drift_median": 0.487,
+            "drift_p95": 1.103,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9836,
+            "drift_rejected": false,
+            "drift_median": 0.487,
+            "drift_p95": 1.103,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "silhouette_iou": 0.9897,
+            "drift_rejected": false,
+            "drift_median": 0.464,
+            "drift_p95": 0.856,
+            "detected_any": false,
+            "detected_clear": false,
+            "defect_caused_fail": false,
+            "matched_mm2": 0.0,
+            "area_ratio": 0.0,
+            "area_ratio_raw": 0.0,
+            "dist_mm": null,
+            "extra_clear_fps": 0,
+            "extra_clear_max_mm2": 0.0,
+            "clean_verdict": "PASS",
+            "clean_clear_patches": 0
+          }
+        }
+      }
+    }
+  },
+  "bad_anchors": {
+    "wed_bad_anchor": {
+      "bad_slot": 4,
+      "donor_slot": 1,
+      "bad_anchor": "@617,220,3",
+      "runs": {
+        "good_anchors": {
+          "baseline": {
+            "verdict": "PASS",
+            "suspect_count": 0,
+            "flagged_bad_anchor": false,
+            "amb_pct": 0.308,
+            "hard_pct": 0.0112,
+            "clear_fps": 4
+          },
+          "c1_3": {
+            "verdict": "PASS",
+            "suspect_count": 0,
+            "flagged_bad_anchor": false,
+            "amb_pct": 0.311,
+            "hard_pct": 0.0112,
+            "clear_fps": 4
+          },
+          "c1_2b_3": {
+            "verdict": "PASS",
+            "suspect_count": 0,
+            "flagged_bad_anchor": false,
+            "amb_pct": 0.311,
+            "hard_pct": 0.0,
+            "clear_fps": 0
+          }
+        },
+        "bad_anchor": {
+          "baseline": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 1,
+            "flagged_bad_anchor": true,
+            "amb_pct": 15.922,
+            "hard_pct": 0.0536,
+            "clear_fps": 5
+          },
+          "c1_3": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 4,
+            "flagged_bad_anchor": true,
+            "amb_pct": 15.925,
+            "hard_pct": 0.0536,
+            "clear_fps": 5
+          },
+          "c1_2b_3": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 4,
+            "flagged_bad_anchor": true,
+            "amb_pct": 15.925,
+            "hard_pct": 0.0309,
+            "clear_fps": 1
+          }
+        }
+      }
+    },
+    "mwd_bad_anchor": {
+      "bad_slot": 2,
+      "donor_slot": 1,
+      "bad_anchor": "@465,188,3",
+      "runs": {
+        "good_anchors": {
+          "baseline": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 1,
+            "flagged_bad_anchor": false,
+            "amb_pct": 31.761,
+            "hard_pct": 0.3125,
+            "clear_fps": 7
+          },
+          "c1_3": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 4,
+            "flagged_bad_anchor": false,
+            "amb_pct": 35.787,
+            "hard_pct": 0.3326,
+            "clear_fps": 7
+          },
+          "c1_2b_3": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 4,
+            "flagged_bad_anchor": false,
+            "amb_pct": 35.787,
+            "hard_pct": 0.3181,
+            "clear_fps": 8
+          }
+        },
+        "bad_anchor": {
+          "baseline": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 2,
+            "flagged_bad_anchor": true,
+            "amb_pct": 35.786,
+            "hard_pct": 0.3178,
+            "clear_fps": 6
+          },
+          "c1_3": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 5,
+            "flagged_bad_anchor": true,
+            "amb_pct": 35.787,
+            "hard_pct": 0.3178,
+            "clear_fps": 6
+          },
+          "c1_2b_3": {
+            "verdict": "CANNOT_JUDGE",
+            "suspect_count": 5,
+            "flagged_bad_anchor": true,
+            "amb_pct": 35.787,
+            "hard_pct": 0.313,
+            "clear_fps": 7
+          }
+        }
+      }
+    }
+  }
+}

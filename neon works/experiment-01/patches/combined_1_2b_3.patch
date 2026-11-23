@@ -1,0 +1,280 @@
+﻿diff --git a/wedding-u1-skill/coloring/approved_match.py b/wedding-u1-skill/coloring/approved_match.py
+index c1a4f2f..a791470 100644
+--- a/wedding-u1-skill/coloring/approved_match.py
++++ b/wedding-u1-skill/coloring/approved_match.py
+@@ -203,9 +203,14 @@ def mode_filter(lab, n_slots, size=3):
+ def classify(img, fg, palette, extra, margin, seg_k, log):
+     lab = cv2.cvtColor(img.astype('f4') / 255, cv2.COLOR_RGB2Lab)
+     weight = np.array([.45, 1., 1.], 'f4')         # chroma decides; lightness is mostly shading
+-    protos, owner, suspects = [], [], []
++    base = [cv2.cvtColor(np.array([[hex_rgb(q)]], 'f4') / 255, cv2.COLOR_RGB2Lab)[0, 0] for q in palette]
++    protos, owner, suspects, anchor_meta = [], [], [], []
+     for k, h in enumerate(palette):
+-        for hx in [h] + extra.get(str(k + 1), []):
++        slot_extra = extra.get(str(k + 1), [])
++        # When explicit art-space anchors/prototypes are given for a slot, do not mix the raw stock
++        # filament swatch hex into its prototype set; fall back to the palette hex only if un-anchored.
++        sources = slot_extra if slot_extra else [h]
++        for hx in sources:
+             if hx.startswith('@'):
+                 # "@x,y,r": median colour of a small disk the agent picked ON this material in this image.
+                 x, y, r = (int(float(t)) for t in hx[1:].split(','))
+@@ -214,19 +219,51 @@ def classify(img, fg, palette, extra, margin, seg_k, log):
+                 if disk.sum() < 5:
+                     raise SystemExit(f'Prototype {hx} for slot {k + 1} is off the figure')
+                 sample = np.median(lab[disk], axis=0)
+-                protos.append(sample)
+-                # Anchor sanity check: an anchor nearer another slot's palette colour than its own may be on
+-                # the wrong material (e.g. a maroon anchor that landed on gold trim). Confirm it by eye.
+-                base = [cv2.cvtColor(np.array([[hex_rgb(q)]], 'f4') / 255, cv2.COLOR_RGB2Lab)[0, 0] for q in palette]
+-                near = int(np.argmin([np.linalg.norm((sample - q) * weight) for q in base]))
++                mad = float(np.median(np.linalg.norm((lab[disk] - sample) * weight, axis=1)))
+                 rgb = cv2.cvtColor(sample.reshape(1, 1, 3).astype('f4'), cv2.COLOR_Lab2RGB)[0, 0]
+                 hexs = '#%02X%02X%02X' % tuple(np.clip(np.round(rgb * 255), 0, 255).astype(int))
+-                if near != k:
+-                    suspects.append(dict(anchor=hx, slot=k + 1, sampled=hexs, nearest_palette_slot=near + 1))
+-                    log(f'  CHECK ANCHOR {hx} for slot {k + 1}: sampled {hexs} is nearer slot {near + 1} ({palette[near]})')
++                anchor_meta.append((len(protos), k, hx, sample, hexs, mad))
++                protos.append(sample)
+             else:
+                 protos.append(cv2.cvtColor(np.array([[hex_rgb(hx)]], 'f4') / 255, cv2.COLOR_RGB2Lab)[0, 0])
+             owner.append(k)
++    # Art-space anchor sanity check: compare each sampled anchor against other slots' art-space
++    # prototypes (and leave-one-out siblings in its own slot), plus disk colour spread for boundary clips.
++    for pidx, k, hx, sample, hexs, mad in anchor_meta:
++        siblings = [pr for m_i, (pr, o) in enumerate(zip(protos, owner)) if o == k and m_i != pidx]
++        d_self = min(float(np.linalg.norm((sample - q) * weight)) for q in siblings) if siblings else None
++        best_other_d, near_other = np.inf, -1
++        for j in range(len(palette)):
++            if j == k:
++                continue
++            others = [pr for pr, o in zip(protos, owner) if o == j]
++            if not others:
++                continue
++            dj = min(float(np.linalg.norm((sample - q) * weight)) for q in others)
++            if dj < best_other_d:
++                best_other_d, near_other = dj, j
++        near_base = int(np.argmin([np.linalg.norm((sample - q) * weight) for q in base]))
++        reasons = []
++        if best_other_d < 1.5 * margin:
++            reasons.append('collision_with_other_slot')
++        elif d_self is not None and best_other_d < 0.75 * d_self and near_base != k:
++            reasons.append('nearer_other_slot_than_siblings')
++        elif d_self is None and best_other_d < 2.0 * margin and near_base != k:
++            reasons.append('single_anchor_near_other_slot')
++        if mad > 10.0:
++            reasons.append('high_disk_spread')
++        if reasons:
++            suspects.append(dict(
++                anchor=hx, slot=k + 1, sampled=hexs,
++                nearest_slot=near_other + 1, nearest_palette_slot=near_base + 1,
++                d_other=round(best_other_d, 2),
++                d_self=round(d_self, 2) if d_self is not None else None,
++                disk_mad=round(mad, 2), reasons=reasons,
++            ))
++            log(f'  CHECK ANCHOR {hx} for slot {k + 1}: sampled {hexs} ({", ".join(reasons)}; '
++                f'nearest slot {near_other + 1} d={best_other_d:.1f}'
++                + (f', sibling d={d_self:.1f}' if d_self is not None else '')
++                + f', spread={mad:.1f})')
+     px = lab[fg]
+ 
+     def assign(protos, owner):
+@@ -245,7 +282,7 @@ def classify(img, fg, palette, extra, margin, seg_k, log):
+     for k in range(len(palette)):
+         if k in anchored:
+             # The agent's vision-picked anchors are trusted over self-calibration; record their mean as the look.
+-            mean = np.mean([pr for pr, o in zip(protos, owner) if o == k][1:], axis=0)
++            mean = np.mean([pr for pr, o in zip(protos, owner) if o == k], axis=0)
+             rgb = cv2.cvtColor(mean.reshape(1, 1, 3).astype('f4'), cv2.COLOR_Lab2RGB)[0, 0]
+             calibrated[str(k + 1)] = '#%02X%02X%02X' % tuple(np.clip(np.round(rgb * 255), 0, 255).astype(int))
+             continue
+@@ -265,10 +302,13 @@ def classify(img, fg, palette, extra, margin, seg_k, log):
+     out = np.where(out == -2, -2, np.where(fg, sm, -1))
+     gapmap = np.zeros(fg.shape, 'f4')
+     gapmap[fg] = gap
++    best_raw = np.full(fg.shape, -1, 'i4')
++    best_raw[fg] = second
+     runner_up = np.full(fg.shape, -1, 'i4')
+     runner_up[fg] = runner
+     unsure = fg & ((out == -2) | (gapmap < 2.5 * margin))
+     confident_region = np.zeros(fg.shape, bool)
++    vote_settled = np.zeros(fg.shape, bool)
+     if seg_k > 0:
+         # Region vote: split the approved art along its own colour edges, then let each region take its
+         # majority label. Shading inside one garment (shadowed cream vs lit cream) stays one region, so a
+@@ -288,6 +328,7 @@ def classify(img, fg, palette, extra, margin, seg_k, log):
+         # Only unsure pixels are settled by their region; a confident pixel is never overruled, so small
+         # details (lips, bindis, catchlights) are not absorbed into the surrounding region.
+         take = unsure & strong[np.maximum(seg, 0)]
++        vote_settled = take
+         out[take] = top[seg[take]]
+         confident_region = fg & ((share >= .75) & (decided >= .5 * size))[np.maximum(seg, 0)]
+         log(f'  region vote: {nseg} regions; {100 * take.sum() / max(1, fg.sum()):.1f}% of figure pixels (unsure ones) settled by region majority')
+@@ -295,7 +336,8 @@ def classify(img, fg, palette, extra, margin, seg_k, log):
+     # Close calls: approved pixels whose best and second-best slot are nearly equally likely and that no
+     # confident region vouches for. Disagreements made of these need a vision check, not an automatic verdict.
+     close = fg & (gapmap < 2.5 * margin) & ~confident_region
+-    return out, calibrated, ambiguous, close, suspects, runner_up
++    conf_maps = dict(best_raw=best_raw, gap=gapmap, vote_settled=vote_settled)
++    return out, calibrated, ambiguous, close, suspects, runner_up, conf_maps
+ 
+ 
+ def edges(lab):
+@@ -316,7 +358,8 @@ def run_view(raster, faces_xyz, labels, palette, img_path, yaw_hint, mask_path,
+     model_fg = ids >= 0
+     iou = float((model_fg & fg).sum() / max(1, (model_fg | fg).sum()))
+     log(f'  camera {json.dumps({k: round(float(v), 4) for k, v in cam.items()})}  silhouette IoU {iou:.4f}')
+-    target, calibrated, ambiguous, close, suspects, runner_up = classify(img, fg, palette, args.extra, args.margin, args.segment_k, log)
++    target, calibrated, ambiguous, close, suspects, runner_up, conf_maps = classify(img, fg, palette, args.extra, args.margin, args.segment_k, log)
++    best_raw, gapmap, vote_settled = conf_maps['best_raw'], conf_maps['gap'], conf_maps['vote_settled']
+     model = np.where(model_fg, np.r_[labels, -1][ids], -1)
+     drift = dict(median=0., p95=0., max=0.)
+     if args.local_align_mm > 0:
+@@ -326,12 +369,25 @@ def run_view(raster, faces_xyz, labels, palette, img_path, yaw_hint, mask_path,
+         look = np.array([hex_rgb(calibrated.get(str(k + 1), h)) for k, h in enumerate(palette)], 'u1')
+         model_look = np.full(img.shape, 255, 'u1')
+         model_look[model_fg] = look[model[model_fg]]
++        # Lighting-invariant alignment: render the classified approved target in the exact same flat
++        # unlit palette as model_look so 3D shading/highlights never masquerade as geometric drift.
++        target_look = np.full(img.shape, 255, 'u1')
++        t_ok = fg & (target >= 0)
++        target_look[t_ok] = look[target[t_ok]]
++        t_unk = fg & (target == -2)
++        target_look[t_unk] = img[t_unk]
+         g1 = cv2.cvtColor(model_look, cv2.COLOR_RGB2GRAY)
+-        g2 = cv2.cvtColor(np.where(fg[..., None], img, 255).astype('u1'), cv2.COLOR_RGB2GRAY)
++        g2 = cv2.cvtColor(target_look, cv2.COLOR_RGB2GRAY)
+         flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM).calc(g1, g2, None)
+         sigma = args.align_smooth_mm * cam['s']
+-        wgt = cv2.GaussianBlur(model_fg.astype('f4'), (0, 0), sigma) + 1e-6
+-        flow = np.dstack([cv2.GaussianBlur(flow[..., i] * model_fg, (0, 0), sigma) / wgt for i in range(2)])
++        # Down-weight interior disagreeing patches (away from silhouettes) when smoothing flow so
++        # genuine paint leaks cannot pull the drift field over themselves.
++        sil_r = max(2, int(round(2.0 * cam['s'])))
++        near_sil = cv2.dilate((fg ^ model_fg).astype('u1'), np.ones((2 * sil_r + 1, 2 * sil_r + 1), 'u1')) > 0
++        interior_disagree = model_fg & fg & (target >= 0) & (target != model) & ~near_sil
++        flow_w = np.where(model_fg, np.where(interior_disagree, 0.05, 1.0), 0.0).astype('f4')
++        wgt = cv2.GaussianBlur(flow_w, (0, 0), sigma) + 1e-6
++        flow = np.dstack([cv2.GaussianBlur(flow[..., i] * flow_w, (0, 0), sigma) / wgt for i in range(2)])
+         mag = np.linalg.norm(flow, axis=2)
+         cap = args.local_align_mm * cam['s']
+         flow *= np.minimum(1, cap / np.maximum(mag, 1e-6))[..., None]
+@@ -350,10 +406,13 @@ def run_view(raster, faces_xyz, labels, palette, img_path, yaw_hint, mask_path,
+         iou_aligned = float((model_fg & fg2).sum() / max(1, (model_fg | fg2).sum()))
+         log(f'  local alignment: drift median {drift["median"]} mm, p95 {drift["p95"]} mm, max {drift["max"]} mm; '
+             f'label agreement {before:.4f} -> {after:.4f}; silhouette IoU {iou:.4f} -> {iou_aligned:.4f}')
+-        if after > before:
++        if after > before and iou_aligned >= iou - 0.002:
+             target, fg, iou = t2, fg2, iou_aligned
+             close = cv2.remap(close.astype('u1'), mx, my, cv2.INTER_NEAREST, borderValue=0) > 0
+             runner_up = cv2.remap(runner_up.astype('f4'), mx, my, cv2.INTER_NEAREST, borderValue=-1).astype('i4')
++            best_raw = cv2.remap(best_raw.astype('f4'), mx, my, cv2.INTER_NEAREST, borderValue=-1).astype('i4')
++            gapmap = cv2.remap(gapmap.astype('f4'), mx, my, cv2.INTER_NEAREST, borderValue=0.0)
++            vote_settled = cv2.remap(vote_settled.astype('u1'), mx, my, cv2.INTER_NEAREST, borderValue=0) > 0
+             img = cv2.remap(img, mx, my, cv2.INTER_LINEAR, borderValue=(255, 255, 255))
+         else:
+             drift = dict(median=0., p95=0., max=0., rejected=True)
+@@ -440,6 +499,95 @@ def run_view(raster, faces_xyz, labels, palette, img_path, yaw_hint, mask_path,
+     diff[fg ^ model_fg] = (0, 120, 255)
+     sheet = np.concatenate([img, paint(model), paint(target), diff], 1)
+     Image.fromarray(sheet).save(outdir / 'side_by_side.png')
++    # Confidence map & structured ambiguity breakdown: exposes which slot pairs collide on unresolved
++    # (-2) pixels and which disagreements were forgiven via consistent close-calls.
++    fg_n = max(1, int(fg.sum()))
++    amb_mask = fg & (target == -2)
++    amb_pairs = []
++    if amb_mask.any():
++        b0, r0, g0 = best_raw[amb_mask], runner_up[amb_mask], gapmap[amb_mask]
++        ok_p = (b0 >= 0) & (r0 >= 0)
++        lo_p = np.minimum(b0[ok_p], r0[ok_p])
++        hi_p = np.maximum(b0[ok_p], r0[ok_p])
++        gp = g0[ok_p]
++        for pair_code in np.unique(lo_p * len(palette) + hi_p):
++            s1, s2 = int(pair_code // len(palette)), int(pair_code % len(palette))
++            sel_p = (lo_p == s1) & (hi_p == s2)
++            cnt_p = int(sel_p.sum())
++            amb_pairs.append(dict(
++                slots=[s1 + 1, s2 + 1], colors=[palette[s1], palette[s2]],
++                area_mm2=round(float(cnt_p * px_mm2), 2),
++                pct_of_figure=round(100.0 * cnt_p / fg_n, 3),
++                mean_gap=round(float(gp[sel_p].mean()), 2),
++            ))
++        amb_pairs.sort(key=lambda x: -x['area_mm2'])
++    forgiven_pairs = []
++    if consistent.any():
++        t_c, m_c, g_c = target[consistent], model[consistent], gapmap[consistent]
++        for pair_code in np.unique(t_c * len(palette) + m_c):
++            s1, s2 = int(pair_code // len(palette)), int(pair_code % len(palette))
++            sel_p = (t_c == s1) & (m_c == s2)
++            cnt_p = int(sel_p.sum())
++            forgiven_pairs.append(dict(
++                approved_slot=s1 + 1, model_slot=s2 + 1, colors=[palette[s1], palette[s2]],
++                area_mm2=round(float(cnt_p * px_mm2), 2),
++                pct_of_figure=round(100.0 * cnt_p / max(1, int(valid.sum())), 3),
++                mean_gap=round(float(g_c[sel_p].mean()), 2),
++            ))
++        forgiven_pairs.sort(key=lambda x: -x['area_mm2'])
++    amb_regions = []
++    amb_both = both & (target == -2)
++    if amb_both.any():
++        na, cca, sta, _ = cv2.connectedComponentsWithStats(amb_both.astype('u1'), 8)
++        for i in range(1, na):
++            ar_px = int(sta[i, cv2.CC_STAT_AREA])
++            ar_mm2 = float(ar_px * px_mm2)
++            if ar_mm2 < 0.5:
++                continue
++            sel = cca == i
++            fids = np.unique(ids[sel])
++            fids = fids[fids >= 0]
++            b_r = best_raw[sel]
++            r_r = runner_up[sel]
++            ok_r = (b_r >= 0) & (r_r >= 0)
++            pair = None
++            if ok_r.any():
++                codes_r = np.minimum(b_r[ok_r], r_r[ok_r]) * len(palette) + np.maximum(b_r[ok_r], r_r[ok_r])
++                top_c = int(np.bincount(codes_r).argmax())
++                pair = [int(top_c // len(palette)) + 1, int(top_c % len(palette)) + 1]
++            amb_regions.append(dict(
++                area_mm2=round(ar_mm2, 2), pixels=ar_px, colliding_slots=pair,
++                mean_gap=round(float(gapmap[sel].mean()), 2),
++                bbox_px=[int(sta[i, 0]), int(sta[i, 1]), int(sta[i, 2]), int(sta[i, 3])],
++                centroid_mm=[round(float(c), 2) for c in faces_xyz[fids].mean(0)] if len(fids) else None,
++            ))
++        amb_regions.sort(key=lambda x: -x['area_mm2'])
++    ambiguous_summary = dict(
++        confident_pct=round(100.0 * float((fg & (target >= 0) & ~close).sum()) / fg_n, 3),
++        region_voted_pct=round(100.0 * float((fg & vote_settled).sum()) / fg_n, 3),
++        close_call_pct=round(100.0 * float((fg & close).sum()) / fg_n, 3),
++        unresolved_ambiguous_pct=round(100.0 * float(amb_mask.sum()) / fg_n, 3),
++        forgiven_close_call_pct=round(100.0 * float(consistent.sum()) / max(1, int(valid.sum())), 3),
++        top_ambiguous_pairs=amb_pairs[:5],
++        top_forgiven_close_call_pairs=forgiven_pairs[:5],
++        top_ambiguous_regions=amb_regions[:10],
++    )
++    if amb_pairs:
++        p0 = amb_pairs[0]
++        log(f'  confidence: top ambiguous pair slots {p0["slots"][0]}<->{p0["slots"][1]} '
++            f'({p0["area_mm2"]} mm2, {p0["pct_of_figure"]}%, mean gap {p0["mean_gap"]})')
++    if forgiven_pairs:
++        f0 = forgiven_pairs[0]
++        log(f'  confidence: top forgiven close-call approved {f0["approved_slot"]} vs model {f0["model_slot"]} '
++            f'({f0["area_mm2"]} mm2, {f0["pct_of_figure"]}%, mean gap {f0["mean_gap"]})')
++    conf_vis = (img * .30 + 175).astype('u1')
++    conf_vis[valid & ~close & (target == model)] = (170, 225, 175)
++    conf_vis[valid & vote_settled & (target == model)] = (150, 215, 235)
++    conf_vis[consistent] = (255, 175, 0)
++    conf_vis[amb_mask] = (255, 0, 255)
++    conf_vis[hard] = (230, 0, 0)
++    conf_vis[fg ^ model_fg] = (0, 120, 255)
++    Image.fromarray(conf_vis).save(outdir / 'confidence.png')
+     # Zoomed crops of each wrong patch: approved | model paint | difference.
+     zdir = outdir / 'patches'
+     zdir.mkdir(exist_ok=True)
+@@ -495,6 +643,7 @@ def run_view(raster, faces_xyz, labels, palette, img_path, yaw_hint, mask_path,
+         boundary_offset_mm=dict(median=round(float(np.median(dist)), 3), p95=round(float(np.percentile(dist, 95)), 3)),
+         suspect_anchors=suspects, patches=len(blobs), review_patches=len(review), largest_patch_mm2=largest, largest_clear_error_mm2=largest_firm, calibrated_prototypes=calibrated,
+         per_slot=per_slot, confusion_rows_approved_cols_model=conf.tolist(),
++        ambiguous_summary=ambiguous_summary,
+         tiles=dict(total=len(tiles), wrong=sum(t['hard_px'] > 0 for t in tiles), sheets=-(-len(tiles) // per_page)),
+         top_patches=[{k: v for k, v in b.items() if k != 'faces'} | dict(face_count=len(b['faces'])) for b in blobs[:40]])
+     (outdir / 'report.json').write_text(json.dumps(report, indent=1))
