@@ -5,7 +5,7 @@ Round 3 (MESH=cs_r3.npz from tools/recolor_r3.py): white + navy beads, white bab
 Finish: 0 skin, 1 black, 2 white, 3 navy, 4 light blue, 5 red, 6 royal blue, 7 gold.
 Heads: T1 Apricot (skin), T2 Black, T3 Pure White, T4 Navy (-> Red at the pause, for the bindi).
 Bracelet (owner): black, white, navy, black across the front.
-Round 4 (2026-11-28, MESH=cs_r13.npz): bracelet cut out of the shape, mother's collar faired away on both sides,
+Round 4 (2026-11-28, MESH=cs_r18.npz): bracelet cut out of the shape, mother's collar faired away on both sides, round neck,
 dad's left arm white (was navy from behind), white wedge on the mother's sleeve -> navy."""
 import json, re, zipfile, os, numpy as np, trimesh
 MESH = os.environ.get('MESH', 'cs.npz'); NAVY = os.environ.get('NAVY', '#17254F')

@@ -12,7 +12,8 @@ for it in range(3):
     d = ~same; nbr = {}
     other = np.zeros((comp.max() + 1, 8)); np.add.at(other, (comp[a[d]], L[b[d]]), 1); np.add.at(other, (comp[b[d]], L[a[d]]), 1)
     tot = other.sum(1); dom = other.argmax(1)
-    fix = (ca < MAXA) & (((lab == 3) & (dom == 2)) | ((lab == 2) & (dom == 3))) & (other.max(1) == tot) & (tot > 0)
+    PA, PB = [int(t) for t in os.environ.get('PAIR', '2,3').split(',')]
+    fix = (ca < MAXA) & (((lab == PB) & (dom == PA)) | ((lab == PA) & (dom == PB))) & (other.max(1) == tot) & (tot > 0)
     f = fix[comp]; print('pass %d: %d islands, %d faces, %.2f mm2' % (it, fix.sum(), f.sum(), A[f].sum()))
     if not f.any(): break
     L[f] = dom[comp][f]
