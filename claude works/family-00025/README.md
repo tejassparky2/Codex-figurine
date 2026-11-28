@@ -24,3 +24,8 @@ Customer images, the Tripo model and renders stay local (public repo). Delivery:
 - **Printed white, hand-paint after:** the baby's light-blue sleeves (1676 mm²), red beads (307 mm²).
 - **Optional:** gold on the mother's ring finger (printed skin).
 - **Checks:** verify_3mf passed on both files (watertight, 1 body, 174.24 × 123.59 × 150.00 mm); render_3mf done. Not sliced.
+
+## Round 4 (2026-11-28): bracelet removed from the shape, collar faired on both sides, dad arm white, sleeve wedge navy
+`no_bracelet.py` (cs_r4 -> r5), `collar2.py` (r5 -> r6 -> r6b; r9 -> r10 -> r10b), `backgrow.py` + `arm_side.py` (r6b -> r7 -> r8 -> r9),
+`fold_grow.py` (r10b -> r11), `specks.py` (-> r12), `sleeve_rim.py` + `specks.py` (-> r13), then `MESH=cs_r13.npz export_family.py`.
+Env settings are in figurines projects/family_portrait_compare/README.md.
