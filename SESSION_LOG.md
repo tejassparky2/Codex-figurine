@@ -20,6 +20,32 @@ the shared board.
 
 ---
 
+## Research
+
+### Pipeline improvement research (2026-11-30)
+- Report: `reports/Figurine colouring pipeline improvements.md`. Notes from 6 research tracks:
+  `research_notes/Figurine colouring pipeline improvements/`.
+- Ranked plan (unmeasured; ordered by review rounds saved per day):
+  1. signed per-job style/palette spec;
+  2. 2D art checklist before any Tripo run;
+  3. consolidate the November tools into `scripts/` and commit them;
+  4. command-line slicing with Snapmaker Orca 2.4.2 / OrcaSlicer 2.5.1 plus `--inspect-paint`;
+  5. delivery gate v2 with defect fixtures;
+  6. label transfer from the approved art;
+  7. face placement from the art;
+  8. tilt-aware pause planner plus `verify_gcode.py`;
+  9. fal.ai second-opinion generators;
+  10. Tripo API delight re-texture;
+  11. baseline against Bambu/Meshy colouring;
+  12. one A/B per job.
+- Facts checked:
+  - `mesh3mf.PAINT_CODES` matches OrcaSlicer's `TriangleSelector.cpp`.
+  - Machine: RTX 3050 Laptop, 4 GB VRAM. Open 3D generators cannot run locally.
+  - Tripo segmentation v1 stops 2026-12-01 (Tripo docs), which affects `figurine-blockcolor`/`figurine-split`.
+- Known stale guidance: `figurine-colorize/SKILL.md` line 110 still calls colorgroup the default.
+  Not fixed yet.
+- Gap: Reddit could not be read (reddit.com is blocked for the research tools).
+
 ## Active jobs (state as of the last update)
 
 ### Family #00025 (`projects/family_portrait_compare/`)
