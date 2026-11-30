@@ -60,6 +60,12 @@ the shared board.
   - Bug fixed in `mesh3mf` (`%.6g` → `%.6f`). Full details in EXP-094.
   - Next: consolidate the r5 chain into `scripts/`; prototype label transfer from the approved art.
   - Paid items (fal.ai, Tripo re-texture) are waiting for owner approval.
+- **2026-11-30 23:40: moves 3 and 6 done.**
+  - The colour chain tail is shared and proven identical to v10 (`docs/COLOUR_CHAIN.md`).
+  - `art_transfer.py` (approved art → labels via optical flow): 92.1 % agreement with v10 on the front (EXP-095).
+    Sheet: `projects/family_portrait_compare/art_transfer/art_vs_v10.png`.
+  - Not started: face placement from the art (move 7), baseline vs Bambu/Meshy colouring (move 11, GUI or paid).
+  - Waiting for owner OK: fal.ai second-opinion models (~$3/render) and a Tripo delight re-texture (10–30 credits).
 
 ## Active jobs (state as of the last update)
 

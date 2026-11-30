@@ -46,7 +46,7 @@ Run one per job when there is time. Record the result as a new EXP and update th
    Today its masks and thresholds are wedding-specific.
 3. **Automatic face placement (row 8):** MediaPipe face landmarks (`tools/models/face_landmarker.task`)
    on the approved art, to place eye and mouth curves without hand tracing.
-4. **Likeness gate (row 2):** compare landmark distances between a neutral render of the model's face and
+4. **Likeness gate (row 2):** (art_transfer.py's registration, EXP-095, is the first half of this) compare landmark distances between a neutral render of the model's face and
    the approved art. Refuse to colour above a threshold. It would have caught the family job.
 5. **DONE 2026-11-30 (EXP-094): `verify_gcode.py`.** G-code verifier script (row 15): promote today's ad-hoc checks into `scripts/gcode_colour_check.py`:
    build-transform mapping, head mounted at each pause layer, first and last layer per colour.
@@ -151,3 +151,11 @@ Append to `projects/<slug>/README.md` and, if anything is new, to `docs/auto_col
   - a 0.2 mm lash line on the upper rim;
   - round dots are drawn on the same decal map.
 - **Hero render = straight front.** The family `render_outputs.py` had a 24° turn, and the owner asked for the earlier view.
+
+### 2026-11-30: research report applied (owner: "apply all, keep improving")
+- **Row 15 is now a tool chain:** `print_gate.py --slice` → `slice_cli.py` (OrcaSlicer 2.4.2 CLI) → `verify_gcode.py`. Every deliverable gets a real slice before it goes out (EXP-094).
+- **Row 13:** `pause_plan.py` plans heads and pauses at the tilt; it reproduced the family hand plan exactly.
+- **Rows 9–11:** the generic tail (`mode_filter.py`, Codex `contour_split.py`, `decal_refine.py`, `export_paint.py`) is shared and proven identical to v10 (`docs/COLOUR_CHAIN.md`).
+- **Row 5, next A/B:** `art_transfer.py` labels front-visible faces from the approved art via optical flow: 92.1 % agreement with the hand-tuned v10 after two cluster confirmations (EXP-095). Try it as a unary prior in the graph cut on the next job.
+- **Before Tripo:** `docs/ART_CHECKLIST.md`. **Before colouring:** a signed `SPEC.md` (`docs/JOB_SPEC_TEMPLATE.md`).
+- **Fixed:** `mesh3mf` wrote `%.6g` (0.001 mm above 100 mm), which made micro edges degenerate. It now writes `%.6f`.
