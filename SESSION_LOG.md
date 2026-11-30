@@ -23,6 +23,9 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family #00025 (`projects/family_portrait_compare/`)
+- **2026-11-30 18:25: v10 delivered to Downloads (`Family-00025-U1-150mm-v10-clean-edges.3mf`), after "fix colour leaks, smooth edges".**
+  - Added to the r5 chain: frames.py and modefilter.py. Details are in `output_r2/README.md` and `docs/COLORING_PLAYBOOK.md` (2026-11-30).
+  - verify passed. Pause plan unchanged. NOT sliced.
 - **2026-11-30 18:00: v9 PAINTED and DELIVERED to Downloads (`Family-00025-U1-150mm-v9-tripo-h35.3mf`). Waiting for owner review.**
   - Built from the H3.5 model. Tools in Codex-figurine `claude works/family-00025-r5/tools/`.
     The full chain is in `output_r2/README.md` § v9.
