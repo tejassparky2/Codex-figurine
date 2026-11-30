@@ -23,6 +23,18 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family #00025 (`projects/family_portrait_compare/`)
+- **2026-11-30 18:00: v9 PAINTED and DELIVERED to Downloads (`Family-00025-U1-150mm-v9-tripo-h35.3mf`). Waiting for owner review.**
+  - Built from the H3.5 model. Tools in Codex-figurine `claude works/family-00025-r5/tools/`.
+    The full chain is in `output_r2/README.md` § v9.
+  - Checks: verify_3mf passed on both 3MFs (186.03 × 106.62 × 150 mm, watertight, 1 body).
+    Audit sheets were rendered from the exported file.
+  - Pause plan:
+    - upright: pause at 100 mm;
+    - tilted −34.5°: pause at about 120 mm;
+    - in both, swap T4 Navy → Red for mom's bindi.
+  - The baby's forehead dot prints white and gets painted red.
+  - NOT sliced yet.
+  - Known small leftovers: a few skin flecks along the edges of mom's fingertips on the black overall.
 - **2026-11-30 17:20: Tripo H3.5 model is DONE and checked. Waiting for owner approval before colouring.**
   - GLB: `regen_h35/h35_0525f468.glb`, 146 MB, 4.89 M faces, Y up, 1.0 × 0.81 × 0.57 units.
   - Welded: 0 open edges, 0 non-manifold edges, 1 body, watertight. convert_model was NOT needed.
