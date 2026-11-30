@@ -226,7 +226,16 @@ white at 75-90 with only ~4% between -> threshold 20.
 python3 scripts/render_3mf.py projects/$NAME/models/<n>_colored.3mf \
   -o projects/$NAME/models/<n>_views.png
 python3 scripts/verify_3mf.py projects/$NAME/models/<n>_colored.3mf
+# delivery gate v2 on the paint_color file the owner gets (EXP-094):
+python3 scripts/print_gate.py <deliverable>.3mf --slice [--tilt-x -34.5] [--base]
+python3 scripts/pause_plan.py <deliverable>.3mf --tilt-x -34.5      # pause heights for the notes
 ```
+
+`print_gate.py` FAILs on: no paint_color, empty build, non-manifold or micro
+edges after slicer welding, smooth-border enclosed islands >= 15 mm2 (leaks),
+>4 colours at one height at the tilt, curved soles (`--base`), and a
+command-line slice whose outer walls print on the wrong tool. Never deliver a
+file it failed; say in the handoff which warnings were accepted and why.
 
 `render_3mf.py` parses the **shipped file's** own per-triangle `p1` indices
 against its own `<m:colorgroup>` and renders 5 angles with a real depth test.

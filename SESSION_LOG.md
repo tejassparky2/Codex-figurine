@@ -46,6 +46,20 @@ the shared board.
 - Known stale guidance: `figurine-colorize/SKILL.md` line 110 still calls colorgroup the default.
   Not fixed yet.
 - Gap: Reddit could not be read (reddit.com is blocked for the research tools).
+- **2026-11-30 22:45: moves 1–5 and 8 applied (owner: "apply all, keep improving"):**
+  - Guidance fixed. `docs/JOB_SPEC_TEMPLATE.md` and `docs/ART_CHECKLIST.md` added and linked from the skills.
+  - November docs and scripts committed.
+  - **Command-line slicing works.** Upstream OrcaSlicer 2.4.2 with flattened presets (`scripts/slice_cli.py`).
+    Snapmaker Orca 2.4.1 still crashes.
+  - New: `verify_gcode.py`, `pause_plan.py`, `print_gate.py`, and `selftest_gate.py` (17/17 pass). Selftest 25/25.
+  - Family v10, checked with the new tools:
+    - gate PASS;
+    - tilted slice: 778 layers, 16 h, 1,484 tool changes;
+    - paint on the right tool for 98.9 % of the outer wall;
+    - pause plan matches the hand plan (~120.8 mm tilted).
+  - Bug fixed in `mesh3mf` (`%.6g` → `%.6f`). Full details in EXP-094.
+  - Next: consolidate the r5 chain into `scripts/`; prototype label transfer from the approved art.
+  - Paid items (fal.ai, Tripo re-texture) are waiting for owner approval.
 
 ## Active jobs (state as of the last update)
 
