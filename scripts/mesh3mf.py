@@ -279,7 +279,11 @@ def _mesh_xml(vertices: np.ndarray, triangles: np.ndarray,
               face_attr: list[str] | None = None) -> str:
     """Serialise <mesh>.  face_attr[i] is extra attribute text for triangle i."""
     out = ["<mesh><vertices>"]
-    vfmt = '<vertex x="%.6g" y="%.6g" z="%.6g"/>'
+    # Fixed 6 decimals (1 nm), NOT "%.6g": six SIGNIFICANT digits keep only
+    # 0.001 mm above 100 mm, which collapsed contour-split micro edges into
+    # 14,090 degenerate triangles and 277 non-manifold edges when the family
+    # v10 mesh was re-written in plate coordinates (2026-11-30, print_gate.py).
+    vfmt = '<vertex x="%.6f" y="%.6f" z="%.6f"/>'
     out.append("".join(vfmt % (x, y, z) for x, y, z in vertices))
     out.append("</vertices><triangles>")
     if face_attr is None:

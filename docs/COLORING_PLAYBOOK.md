@@ -32,9 +32,9 @@ Source codes: **C** = Codex repo · **EXP-n** = our experiment log · **M** = ag
 | 10 | **Final cleanup** | Merge islands under 0.75 mm²; smooth only a narrow boundary band; protect the face. Directional speckle rules on faces. | C (flatjob), EXP-081 | Global smoothing over faces. |
 | 11 | **Encode** | Orca/U1: `paint_color` codes via `mesh3mf.write_bambu_project`. Orca ignores colorgroup. Never `--encoding basematerials`. Read user-saved projects with **`scripts/orca_paint_decode.py`** (brush trees). | M, EXP-074, this playbook | Trust verify_3mf on a project Orca re-saved. |
 | 12 | **Two outputs** | A **finish guide** (all intended colours) + a **printer file** (physical heads + swap plan). Render "as printed" vs "after hand-paint" with the same cameras. | C step 9–11 | One file trying to be both. |
-| 13 | **Layer and swap plan** | `Codex-figurine/wedding-u1-skill/scripts/layer_colors.py` for conflicts. Then check heights in the **actual tilt/placement**: tilting changes every swap (−34.5° made red/black overlap 7.7 mm). Move a swap so the cheap paint job wins (black over red is easy; red over black needs primer). | C, M (tilt), garland job | Reuse 36/76 mm on another model or tilt. |
+| 13 | **Layer and swap plan** | **`scripts/pause_plan.py`** at the print tilt (default −34.5°): colour Z ranges per triangle, specks that stretch a range, gaps where a head can swap, >4 colours at one height refused with the owner's three options, heads assigned with as few pauses as possible (EXP-094). Move a swap so the cheap paint job wins (black over red is easy; red over black needs primer). | EXP-094, C, M (tilt) | Reuse 36/76 mm on another model or tilt; plan upright and print tilted. |
 | 14 | **Slicer settings** | U1: any head can be swapped at a pause (screen), and auto-purges on its turn. Supports, raft and wipe tower on white (silk gold sticks badly). Walls and solid infill = default (paint decides). | M | Set walls/solid infill to one filament. |
-| 15 | **Verify** | `verify_3mf.py` + `render_3mf.py` on every file. 10-view unlit check (C). Leak audit (`reviewed/leak_audit.py`). After slicing, **check the G-code paths themselves**: rotate the 3MF to the build transform, map each head's extrusions to faces, find the first and last layer each colour is needed. | CLAUDE.md, C, garland job | Sign off from a slicer screenshot. |
+| 15 | **Verify** | **`scripts/print_gate.py --slice`** on every deliverable: encoding, welded non-manifold/micro edges, smooth-border leaks, specks, thin colour lines, soles (`--base`), pause feasibility, then a real command-line slice (`slice_cli.py`, OrcaSlicer 2.4.2) checked by `verify_gcode.py` (per-tool Z vs mesh, pauses, outer-wall paint on the right tool). Plus `verify_3mf.py`, `render_3mf.py`, and the 10-view close-up audit. Owner G-code: `verify_gcode.py --detect` finds his tilt and scale. | EXP-094, CLAUDE.md, C | Sign off from a slicer screenshot; ship a file the gate failed. |
 
 ## Backlog: experiments that would move a row
 
@@ -48,7 +48,7 @@ Run one per job when there is time. Record the result as a new EXP and update th
    on the approved art, to place eye and mouth curves without hand tracing.
 4. **Likeness gate (row 2):** compare landmark distances between a neutral render of the model's face and
    the approved art. Refuse to colour above a threshold. It would have caught the family job.
-5. **G-code verifier script (row 15):** promote today's ad-hoc checks into `scripts/gcode_colour_check.py`:
+5. **DONE 2026-11-30 (EXP-094): `verify_gcode.py`.** G-code verifier script (row 15): promote today's ad-hoc checks into `scripts/gcode_colour_check.py`:
    build-transform mapping, head mounted at each pause layer, first and last layer per colour.
 6. **Leak audit on our pipeline (row 15):** run Codex `leak_audit.py` on one of OUR outputs. A tool
    built for one pipeline may not fit the other.

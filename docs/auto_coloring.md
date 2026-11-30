@@ -2886,3 +2886,37 @@ Ours classified triangles from texture colour, so baked shadows leaked into pain
   - Code: `projects/family_portrait_compare/remake/remove_bumps.py` (per-dot x, z, R).
   - Same idea as `remove_lower_teeth.py` in Codex-figurine `claude works/man-with-drink-r2`, which used plain Laplacian smoothing (fine there, because the region was concave).
 - **Rule:** the cheapest fix is still in the art before Tripo (`bindi-always-flat-paint`). Use this when the customer has already approved a model's face.
+
+## EXP-094 · Slicing from the command line, checking the G-code, and a delivery gate (2026-11-30)
+- **Problem:** every delivery said "NOT sliced". The Snapmaker Orca CLI "segfaulted on our 3MFs", so pauses came
+  from the GUI and the escapes only a slicer shows (blank plate, colorgroup imported uncoloured, micro edges,
+  colour on the wrong head) reached the owner. Research: `reports/Figurine colouring pipeline improvements.md`.
+- **Found:** the crash was the PRESETS, not our files. Upstream OrcaSlicer **2.4.2** (already installed,
+  ships U1 profiles) slices our paint_color 3MFs from the command line once:
+  - every preset key is flattened (an inherit-only user preset loads with empty G-code and stops with
+    "Relative extruder addressing requires G92 E0");
+  - `inherits` is kept = the system name, and the process/filament carry `compatible_printers =
+    ["Snapmaker U1 (0.4 nozzle)"]` (the CLI compares that list with the printer's *system* name; otherwise
+    exit -17 "process not compatible with printer");
+  - `--export-3mf` takes a bare file name (it is joined to `--outputdir`).
+  - Snapmaker Orca **2.4.1** still crashes (0xC0000005) even with these presets. Its preset files have a UTF-8 BOM.
+- **Result (family #00025 v10, 2.52 M faces, tilted -34.5°):** sliced in 77 s: 778 layers, 16 h 3 m,
+  1,484 tool changes, 354 g. The slicer turned the part 15.3° about Z when placing it.
+  - `verify_gcode.py`: every colour's Z range in the G-code matches the mesh within 0.25 mm; tilt detected
+    from the G-code alone as -35.0° (0.5° grid), scale 1.001. Paint check (outer + overhang walls mapped to the
+    nearest painted triangle): 229,654 samples, **1.09 % on the wrong tool** with the slicer's own placement,
+    1.92 % with the rotation + shift fit used for owner G-code. Both are border effects.
+    Overhang walls must be sampled: Orca tags them separately and they are much of a tilted figure.
+  - `pause_plan.py` reproduced the hand plan from the session log exactly: navy body ends 98.6 mm, bindi
+    starts 143.0 mm at -34.5° (pause ~120.8); upright 96.8 / 126.6.
+  - `print_gate.py`: PASS. A planted 38.9 mm² navy patch on smooth white FAILS; the real arms/hands do not.
+- **Leak rule needs the fold, not the edge angle:** contour_split borders run through flat triangles, so the
+  dihedral across a colour edge is ~0 everywhere. Measure the normal spread of the surface within 0.6 mm of
+  the border instead: real parts (arm on dress) had 66–100 % of the border on a fold; the planted leak 0 %.
+- **Writer bug fixed:** `mesh3mf._mesh_xml` wrote `%.6g` (six significant digits = 0.001 mm above 100 mm).
+  Re-writing v10 in plate coordinates collapsed micro edges into 14,090 degenerate triangles and 277
+  non-manifold edges. Now `%.6f`; selftest 25/25 and `selftest_gate.py` 17/17 pass.
+- **Tools:** `scripts/slice_cli.py`, `verify_gcode.py`, `pause_plan.py`, `print_gate.py`, `paintcodes.py`,
+  `selftest_gate.py` (fixtures: smooth leak, speck, colorgroup-only, empty build, curved sole, duplicate face,
+  5-colour bands/stripes, tilt collision, swapped tools, missing pause, writer precision).
+- **Rule:** run `print_gate.py --slice` on every deliverable. The owner still slices his own project; ours is a check.
