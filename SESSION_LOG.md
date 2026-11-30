@@ -35,6 +35,7 @@ the shared board.
   - The baby's forehead dot prints white and gets painted red.
   - NOT sliced yet.
   - Known small leftovers: a few skin flecks along the edges of mom's fingertips on the black overall.
+  - 2026-11-30 18:10: the owner asked for the "previous render view". The hero is now STRAIGHT FRONT: `render_outputs.py` used a 24° turn. The 3MF is unchanged.
 - **2026-11-30 17:20: Tripo H3.5 model is DONE and checked. Waiting for owner approval before colouring.**
   - GLB: `regen_h35/h35_0525f468.glb`, 146 MB, 4.89 M faces, Y up, 1.0 × 0.81 × 0.57 units.
   - Welded: 0 open edges, 0 non-manifold edges, 1 body, watertight. convert_model was NOT needed.
