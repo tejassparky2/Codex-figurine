@@ -23,6 +23,19 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family #00025 (`projects/family_portrait_compare/`)
+- **2026-11-30 17:20: Tripo H3.5 model is DONE and checked. Waiting for owner approval before colouring.**
+  - GLB: `regen_h35/h35_0525f468.glb`, 146 MB, 4.89 M faces, Y up, 1.0 × 0.81 × 0.57 units.
+  - Welded: 0 open edges, 0 non-manifold edges, 1 body, watertight. convert_model was NOT needed.
+  - In mm (Z up, 150 mm tall): `regen_h35/h35_mm.npz`, 185.4 × 106.2 × 150 mm.
+    Per-face texture RGB is in `regen_h35/face_rgb.npy`.
+  - Checked:
+    - both baby hands have 5 digits; the raised hand is palm-up, and the other
+      rests on mom's hand with its thumb touching her finger;
+    - mom has a round neck;
+    - no bindi bumps and no baby dimples.
+  - Known texture fault: the back of dad's T-shirt is textured navy (Tripo back
+    bleed). Paint it white when colouring.
+  - Previews sent: `preview-front.png`, `preview-4-sides.png`, `hands-check.png`.
 - **2026-11-30 17:00, IN PROGRESS: Tripo H3.5 regeneration.**
   - Task `0525f468-9115-4eb6-aef6-a25f863fc85d`, 60 credits; balance 1170 → 1110.
   - Recorded in `tasks.json`.
