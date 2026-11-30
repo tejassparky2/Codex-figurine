@@ -2920,3 +2920,30 @@ Ours classified triangles from texture colour, so baked shadows leaked into pain
   `selftest_gate.py` (fixtures: smooth leak, speck, colorgroup-only, empty build, curved sole, duplicate face,
   5-colour bands/stripes, tilt collision, swapped tools, missing pause, writer precision).
 - **Rule:** run `print_gate.py --slice` on every deliverable. The owner still slices his own project; ours is a check.
+
+## EXP-095 · Labels from the approved art, registered by optical flow (2026-11-30)
+- **Question (research report item 6):** can the customer-approved art, instead of Tripo's texture and
+  hand-measured mm boxes, decide the colour of every face the front camera sees?
+- **Method (`scripts/art_transfer.py`):** depth-tested orthographic front triangle-ID map (moderngl) →
+  figure mask in the art → x/y scale + shift fitted by silhouette IoU → **DIS optical flow from a render of
+  the mesh's own texture to the aligned art** (Tripo baked that texture from the art, so they look alike;
+  the flow absorbs the shape drift) → art k-means clusters → palette slots → per-face majority vote.
+- **Test:** family #00025, H3.5 printable mesh (1.5 M faces), approved art `family_roundneck_5finger_v7.png`,
+  reference = the delivered v10 labels before contour split (`final_m.npy`). Front-visible: 509,694 faces,
+  28,671 mm².
+
+  | Variant | Agreement with v10 (area) |
+  |---|---|
+  | affine only (IoU 0.977) | 74.7 % |
+  | + optical flow, capped 1 / 2 / 4 / 8 mm | 78.5 / 81.8 / 85.5 / 86.4 % |
+  | + two cluster→slot overrides (shaded cream → white, blue-black → navy) | **92.1 %** |
+
+  Of the remaining 7.9 %, 475 mm² is an intended change (art teal baby top, printed white in round 3).
+- **What it means:** with one glance at the printed cluster table per job, the art reproduces ~94 % of a
+  colouring that took many owner rounds, with no mm boxes. The art also has shading: folds in a white
+  T-shirt and the dark side of a navy top fall into skin/black clusters until mapped. Median flow 3.3 mm,
+  roughly uniform, so part of it is a global offset the IoU fit missed (the art is cropped at the bottom).
+- **Next:** use the art votes (weighted by confidence) as a unary term in the graph cut rather than as
+  final labels; keep the texture for hidden faces; save the disagreement sheet into every review
+  (`projects/family_portrait_compare/art_transfer/art_vs_v10.png`) — it points straight at intended
+  changes and at leaks.
