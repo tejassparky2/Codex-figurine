@@ -1,0 +1,91 @@
+# Shared session log: read first, update after every step
+
+Two or more Claude sessions work in this folder at the same time. This file is
+the shared board.
+
+**Rules for every session:**
+- Read this whole file before starting work.
+- After every meaningful step, add or replace your lines and commit it:
+  `git add SESSION_LOG.md` then `git commit`. Stage only this file and the
+  files you changed. Never use `git add -A`.
+- Newest entries go at the top of each section. Date every line.
+- `projects/` is gitignored. Customer files live there, and so do their
+  per-job README.md files.
+- No customer names, photos or personal details go in this file. Use job IDs only.
+- The repo has **no git remote** (checked 2026-11-30). "Push" means commit
+  locally. Every session on this PC reads the same folder.
+- Long-lived lessons also go to the auto-memory folder
+  (`~/.claude/projects/C--Users-tejas-Documents-figurines/memory/`), which both
+  sessions load. Experiments go to `docs/auto_coloring.md`.
+
+---
+
+## Active jobs (state as of the last update)
+
+### Family #00025 (`projects/family_portrait_compare/`)
+- **2026-11-30 17:00, IN PROGRESS: Tripo H3.5 regeneration.**
+  - Task `0525f468-9115-4eb6-aef6-a25f863fc85d`, 60 credits; balance 1170 → 1110.
+  - Recorded in `tasks.json`.
+  - Source: `approved/family_roundneck_5finger_v7.png`.
+  - The source is a ChatGPT edit of the owner's art: round neck, both baby hands
+    with 5 digits, bindis removed (they get painted flat later), no baby dimples,
+    hair loop removed. Earlier ChatGPT tries are in `reference/`.
+  - Next steps:
+    - export the GLB into `regen_h35/`;
+    - weld it and count open edges (skip convert_model if it is watertight);
+    - count the fingers on both baby hands;
+    - check the round neck, and that there are no bumps or dimples;
+    - send renders to the owner, and only then start colouring.
+- **2026-11-30, superseded:** the hand-patched mesh v6 → v8.
+  - The owner rejected the added little finger and the wrist lump, then chose
+    a full Tripo regeneration.
+  - v8 is in `output_r2/`; v6 and v7 are in `output_r2/versions/`.
+  - Hand tools are in Codex-figurine `claude works/family-00025/tools/`:
+    `add_finger.py`, `replace_hand.py`, `look.py`, `sections.py`.
+- Customer complaints still to satisfy on the new model:
+  - no bracelet;
+  - smooth round neck with no collar or crease;
+  - dad's arm white;
+  - no white leaking onto mom's navy;
+  - 5-finger baby hands in the position the owner wants;
+  - lips must look good;
+  - verify every part and every side on the EXPORTED file before delivery.
+    This job has already been printed twice at a loss.
+
+### Army officer & doctor couple (`projects/couple_army_doctor/`)
+- 2026-11-28: printed UPRIGHT. Pauses at layers 49, 188 and 535.
+- 2026-11-30: the figure would not glue to the base. The soles are curved:
+  306 mm² within 0.6 mm of the floor, 546 mm² within 1.5 mm.
+  - New base with a flat top and no socket:
+    `base/out_flat/Couple-army-doctor-base-10th-Anniversary-flat-top-U1.3mf`.
+    It is also in Downloads; build it with `FLAT_TOP=1 OUT=out_flat`.
+  - Owner told to sand the feet flat and glue with Araldite.
+- Doctor name plate (gift): `nameplate/`, 3MF in Downloads. Studio renders
+  sent; the owner said no wood.
+
+### Puzzle enquiry (quote only)
+- 2026-11-30: number board and shape set, 22 × 22 cm, 100 sets.
+- Quoted ₹1,000 per number set and ₹1,750 per shape set.
+- Not modelled yet. Waiting for the customer to say which product.
+
+---
+
+## Rules learned (newest first)
+- **2026-11-30:**
+  - Figurines that get glued to a base need flat soles. Plane-cut the bottom
+    1–1.5 mm before export; curved soles print on supports and will not glue.
+  - Before patching a hand, try adding the missing finger to the original
+    Tripo hand. SDF replacement hands looked "twisted", and Taubin smoothing
+    over a boolean wrist crumples it.
+  - Every human hand must show 5 digits. Check finger counts in the art
+    BEFORE Tripo, and on the mesh right after Tripo.
+  - ChatGPT art fixes run through Chrome on the owner's account. Upload by
+    un-hiding the `input[type=file]`, then use `file_upload`. Download by
+    fetching the blob into an `<a download>` link.
+- **2026-11-30:** Tripo Studio "HD Model" now costs 60 credits with a 5 M
+  polycount default, which is H3.5. There is no separate version dropdown.
+- **2026-11-28:**
+  - Renders show only what gets printed: a plain studio sweep, no wood, no props.
+  - Quote the painting area upright vs tilted side by side; the owner avoids
+    hand-painting.
+- See `CLAUDE.md` for the tilt rule, and `memory/MEMORY.md` for everything else.

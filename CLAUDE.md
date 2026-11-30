@@ -1,5 +1,10 @@
 # figurines — project context
 
+> **Several Claude sessions share this folder.** Read `SESSION_LOG.md` first.
+> After every meaningful step, update it with what you did, what you learnt and
+> what comes next, then commit it. Stage only specific paths. The repo has no
+> remote, so a local commit is what both sessions see.
+
 Photo → Pixar render → 3D model → coloured multi-filament 3MF for printing.
 
 Built from a pipeline specification (the "document"). `README.md` is the full
@@ -119,3 +124,18 @@ including saying plainly if the file has not been opened in a slicer.
 2. Read `HANDOFF.md` for the live-test state and what is still unproven.
 3. Before changing anything in the geometry or colour code, run
    `python scripts\selftest.py`; re-run it after.
+
+## Print orientation: TILTED face-up (owner rule, 2026-11-22 / 2026-11-27)
+- **The owner prints every figurine tilted back about the X axis, face to the sky,** so tree supports never touch the face (support marks on a face cannot be cleaned). His usual angle is **−34.5°**; the hiker was sliced at **−53°**. Never plan for upright unless he says so. Ask for the angle, or detect it from his G-code.
+- **Every pause and head-swap plan is computed at the tilted Z.** Rotate the mesh by the tilt, recompute each colour's Z range, then assign heads and pause heights. Upright pause heights are wrong once the model is tilted: leaning back raises the front and lowers the back.
+- **Feasibility check before promising a plan:**
+  - Count the colours present at every height, with a 0.3 mm margin. With 4 heads, more than 4 colours at one height means **no pause plan exists at that tilt**.
+  - Example: the hiker at −34.5° has skin (hands), grey (mat), navy, blue and black all between 58 and 74 mm.
+  - Then tell the owner which colours collide, and offer:
+    - (a) merge the smallest colliding colour into one already loaded at that height (hiker: mat and scarf print blue, or straps and shoes print navy; either works with one pause);
+    - (b) a smaller tilt;
+    - (c) upright, with support blockers painted on the face or supports set to "on build plate only".
+- **When the owner sends a G-code:**
+  - Detect the tilt and the scale by matching each head's model-extrusion Z range against the 3MF (within about 0.3 mm). The hiker G-code matched 0.86 scale at −53°.
+  - Grep for the pauses (Orca "Add pause" writes `machine_pause_gcode`, M600 on the U1). Report any missing pause.
+- **Print notes always state the tilt angle and the pause heights for that tilt.** Design the colour → head plan for the tilt from the start of colouring, not after slicing.
