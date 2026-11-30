@@ -5,6 +5,11 @@ description: Stages 3-5 of the figurine pipeline - turn an APPROVED figurine ren
 
 # Approved render -> coloured 3MF (Stages 3-5)
 
+**Read `docs/COLORING_PLAYBOOK.md` first.** It is the current best method per step, merged from our
+experiments and the Codex workflow. After the job, run its retrospective and update the table.
+Colour to the job's `projects/<slug>/SPEC.md` (template `docs/JOB_SPEC_TEMPLATE.md`): it fixes eyes,
+mouth, lips, hair, palette and tilt before colouring starts. Log every review request in its job log.
+
 ## The gate you are on the far side of
 
 **Do not start unless a human has approved a specific render.** Stages 1-2 are
@@ -104,7 +109,14 @@ python3 scripts/colorize_3mf.py projects/$NAME/models/<n>_textured.glb \
 **Always pass `--obj`.** OBJ+MTL gives the crispest face-colour import in Bambu
 Studio.
 
-**`--encoding colorgroup` is the default and is what Bambu actually reads.**
+**`--encoding colorgroup` is the script's default, but colorgroup is NOT a
+deliverable.** Snapmaker Orca (our U1 slicer) and current OrcaSlicer import a
+colorgroup 3MF **with no colour** (barista round 3, 2026-11-21; EXP-074). Every
+file the owner receives must be a `paint_color` project: convert with
+`python scripts/colorgroup_to_painted.py <colored>.3mf -o <colored>_painted.3mf`
+(or write it directly with `mesh3mf.write_bambu_project`). `PAINT_CODES`
+(`4, 8, 0C, 1C, 2C …`) was checked against OrcaSlicer's
+`TriangleSelector.cpp` on 2026-11-30 and is correct.
 `basematerials` **shows no colour in Bambu Studio** -- never use it for a colour
 deliverable. (The one exception, from a different product line: `basematerials`
 plus a lazy union is what produces separate objects per colour for

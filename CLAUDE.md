@@ -44,21 +44,26 @@ the part-space→mm global affine recovering a rotated up-axis at 0.0000 mm with
 100% verbatim paint transfer, the bare-3MF hard stop, and `verify_3mf.py`
 rejecting a file with an emptied `<build>`.
 
-**Never run against the live APIs.** Every fal.ai and Tripo call is unproven —
-the request shapes come from current published docs, but no response has been
-seen. The pipeline was built in a cloud sandbox whose network policy blocked
-`pypi.org`, `*.fal.run` and `*.tripo3d.ai`, which is why it moved to this
-machine. Two specifics to watch on the first live run:
+**Live API status (updated 2026-11-30).** The pipeline was built in a cloud
+sandbox that could not reach `*.fal.run` or `*.tripo3d.ai`. On this machine:
 
-- **Tripo quick upload** — `scripts/tripo.py` posts to `POST /v2/openapi/upload`
-  (multipart field `file`) and accepts `image_token`, `file_token` or `token`
-  back. This is the one endpoint that could not be confirmed from live docs.
-- **Bambu `paint_color` codes** — `mesh3mf.PAINT_CODES` maps slot 1..N to
-  `4, 8, 0C, 1C, 2C, …`. If Bambu Studio shows the wrong filament per region,
-  check that table against a project Bambu itself saved. `split_painted_3mf.py`
-  never assumes it — it reads codes out of the file.
+- **Tripo API key returns 403**, so `scripts/tripo.py` / `image_to_3d.py` are
+  still unproven live. Generation runs through the Tripo Studio web account
+  (memory: figurines-live-api-status). The quick-upload endpoint
+  (`POST /v2/openapi/upload`) is still unconfirmed.
+- **Tripo segmentation model choice.** `/v3/mesh/segment` takes `"model"`:
+  `v1.0-20250506` (geometric, the API default) or `v2.0-20260430` (beta,
+  semantic, takes `segmentation_granularity` and an optional `ref_image`). A
+  Codex research note quoted the docs saying v1 "stops working on December 1,
+  2026"; the docs page fetched on 2026-11-30 no longer shows any date.
+  `segment_paint_3mf.py --seg-model` pins it explicitly; if v1 starts failing,
+  switch to v2.
+- **`paint_color` codes are confirmed.** `mesh3mf.PAINT_CODES`
+  (`4, 8, 0C, 1C, 2C, …`) matches OrcaSlicer `TriangleSelector.cpp`
+  (checked 2026-11-30). Never deliver colorgroup: Snapmaker Orca imports it
+  uncoloured.
 
-If either is wrong the fix is a few lines; nothing else depends on them.
+Research behind the improvement plan: `reports/Figurine colouring pipeline improvements.md`.
 
 ## Architecture note
 

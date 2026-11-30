@@ -141,6 +141,12 @@ render is approved, stop and ask.
 Move the chosen file(s) into `projects/$NAME/approved/`. That folder is the sole
 input to Stage 3.
 
+**Before the first Tripo run, pass `docs/ART_CHECKLIST.md`** (fingers counted,
+no dots/bindis, solid hair, same pose in every view, nothing cropped) and fill
+in `docs/JOB_SPEC_TEMPLATE.md` as `projects/$NAME/SPEC.md`. Send the spec with
+the render so the owner approves both. Most paid regenerations in past jobs
+came from art defects that this checklist catches.
+
 Then hand off to `figurine-colorize` (coloured print) or run
 `scripts/image_to_3d.py` (plain single-colour print).
 

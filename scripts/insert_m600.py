@@ -111,6 +111,17 @@ def main():
         tline = next((i for i in range(idx, nxt_layer)
                       if tsel.match(lines[i].strip())), None)
         if tline is None:
+            # the tool may already be mounted when the layer starts (carried over
+            # from the layer below, so no T line inside this layer) -- 2026-11-18,
+            # the U1 garland couple's T0 at 37.85 mm
+            anyt = re.compile(r"^T\d\s*$")
+            prev = next((i for i in range(idx, -1, -1)
+                         if anyt.match(lines[i].strip())), None)
+            if prev is not None and tsel.match(lines[prev].strip()) and any(
+                    re.match(r"^;\s*Change Tool%d\s*->" % a.tool, lines[i].strip())
+                    for i in range(idx, nxt_layer)):
+                tline = idx
+        if tline is None:
             raise SystemExit("tool T%d does not print at Z %.2f -- pick a "
                              "height where it does" % (a.tool, z))
         chg = re.compile(r"^;\s*Change Tool%d\s*->" % a.tool)

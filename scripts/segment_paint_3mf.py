@@ -62,10 +62,21 @@ DISTINCT = [
 ]
 
 
-def segment_mesh(verts, faces, cache_dir: Path, granularity: str):
-    """One Tripo mesh_segmentation call, cached on disk."""
+SEG_MODELS = ("v1.0-20250506", "v2.0-20260430")
+
+
+def segment_mesh(verts, faces, cache_dir: Path, granularity: str,
+                 seg_model: str = SEG_MODELS[0]):
+    """One Tripo mesh_segmentation call, cached on disk.
+
+    `seg_model` is pinned explicitly (Tripo `/v3/mesh/segment` field "model"):
+    v1.0-20250506 is geometric and the API default; v2.0-20260430 is the beta
+    semantic model.  The v1 cache file keeps its old name so earlier paid
+    results are still found.
+    """
     cache_dir.mkdir(parents=True, exist_ok=True)
-    seg_glb = cache_dir / f"segmented_{granularity}.glb"
+    suffix = "" if seg_model == SEG_MODELS[0] else "_v2"
+    seg_glb = cache_dir / f"segmented_{granularity}{suffix}.glb"
     if seg_glb.exists() and seg_glb.stat().st_size > 0:
         print(f"  = cached segmentation: {seg_glb.name} (free)")
         return seg_glb
@@ -79,9 +90,10 @@ def segment_mesh(verts, faces, cache_dir: Path, granularity: str):
     token = t.upload(src_glb)
     data = t.run_v3("mesh/segment", {
         "input": token,
+        "model": seg_model,
         "segmentation_granularity": granularity,
         "split_by_connectivity": True,
-    }, key=f"segment_{granularity}")
+    }, key=f"segment_{granularity}{suffix}")
     t.download(model_url(data), seg_glb)
     return seg_glb
 
@@ -96,6 +108,9 @@ def main(argv=None):
     ap.add_argument("--height", type=float, required=True)
     ap.add_argument("--granularity", default="detailed",
                     choices=["simple", "balanced", "detailed"])
+    ap.add_argument("--seg-model", default=SEG_MODELS[0], choices=SEG_MODELS,
+                    help="Tripo segmentation model, pinned explicitly "
+                         "(v1 geometric = API default; v2 semantic beta)")
     ap.add_argument("--mixed-frac", type=float, default=0.70,
                     help="flatten a part only if it is at least this "
                          "homogeneous; 0 = strict block, 0.95 = hybrid "
@@ -162,7 +177,7 @@ def main(argv=None):
     baseline = meshutil.majority_vote(vlabels[gfaces])
 
     # -- segmentation -------------------------------------------------------
-    seg_glb = segment_mesh(gverts, gfaces, cache, a.granularity)
+    seg_glb = segment_mesh(gverts, gfaces, cache, a.granularity, a.seg_model)
     parts = glbread.load_parts(seg_glb)
     print(f"  {len(parts)} part(s)")
 

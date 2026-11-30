@@ -41,7 +41,8 @@ the shared board.
 - Facts checked:
   - `mesh3mf.PAINT_CODES` matches OrcaSlicer's `TriangleSelector.cpp`.
   - Machine: RTX 3050 Laptop, 4 GB VRAM. Open 3D generators cannot run locally.
-  - Tripo segmentation v1 stops 2026-12-01 (Tripo docs), which affects `figurine-blockcolor`/`figurine-split`.
+  - Tripo segmentation v1 shutdown on 2026-12-01 is UNCONFIRMED. A Codex note quoted it, but the docs
+    page fetched on 2026-11-30 shows no date. `segment_paint_3mf.py --seg-model` now pins the model (v1 or v2).
 - Known stale guidance: `figurine-colorize/SKILL.md` line 110 still calls colorgroup the default.
   Not fixed yet.
 - Gap: Reddit could not be read (reddit.com is blocked for the research tools).

@@ -2410,3 +2410,479 @@ neighbour. The real turban is never enclosed by hair, while a cut plane or a
 bounding box would have caught it, since the turban drapes over her head.
 
 **Boundary for bleed, lightness for thin features, area only for true speckle.**
+
+## EXP-072 — six colors on four tools require layer-use analysis
+
+For the supplied wedding-couple GLB (SHA256
+`4A299789E84C865D18DF7F87B30C2C7CAA5864F94FE07AD935D867B12821B733`),
+the requested 150 mm white/red variant lives in
+`projects/traditional_couple_150mm/`. Geometry was uniformly scaled from the
+existing six-color model, keeping original files intact. Blender 5.3 Cycles
+renders exposed remaining red beard islands and an over-gold blouse. Local
+anatomical/texture-chroma corrections restored dark beard and white blouse
+fabric; actual output was re-rendered and independently loaded.
+
+Sampling surface triangles at 0.2 mm intervals found five simultaneous colors
+on 321 layers; conflicts occur between 36.3 and 124.7 mm. This is conservative
+surface evidence, not sliced toolpath evidence. Six colors total does **not**
+establish that two pauses suffice on a four-toolhead U1. A practical swap
+schedule must be derived from the actual sliced layer/tool ordering; repeated
+in-layer swaps or a revised part/color arrangement may be necessary.
+
+Model dimensions 69.96 × 48.21 × 150 mm; inherited topology warnings remain:
+one open edge, seven non-manifold edges, one body. No Snapmaker Orca repair,
+slicing or print validation was performed. Blender scene and per-face 3MF
+materials are review artifacts, not a verified printer project.
+
+## EXP-073 — closed eyes need a lid line, not an iris-shaped dark patch
+
+On the traditional-couple 150 mm model, coarse dark face assignments made
+closed eyes appear partly open. In a separate version, three visible eye
+regions were locally subdivided twice and their dark blobs replaced with
+skin plus curved dark lid lines (0.29 mm groom, 0.34 mm bride). Two short
+lashes were added to the bride's visible eye; her mostly occluded far eye was
+preserved. Geometry surface positions and six palette entries were retained.
+Multi-angle Blender closeups show a cleaner closed-eye reading. This is a
+color-boundary correction, not a reconstruction of the photo's eyelid volume.
+Independent 3MF validation and all 25 offline tests pass; inherited topology
+warnings remain one open edge and seven non-manifold edges. Fine lash marks
+need actual sliced-toolpath inspection at the user's nozzle size.
+
+## EXP-074 — verify colors in the actual target slicer
+
+The traditional-couple 150 mm reference detail pass restored gold earrings,
+necklace, forehead detail and red lips, tapered coarse brows, and softened
+paint boundaries through local subdivision and normal-compatible label
+interpolation. Anatomical bounds matter: raw yellow/red texture thresholds
+initially painted a cheek patch and a nose shadow. Restricting the earrings
+and tracing the lip profile removed those false positives. All originals
+remain unchanged; no volume/pose reconstruction was claimed.
+
+Snapmaker Orca loaded the standard per-face colorgroup 3MF as one turquoise
+object despite independent verification passing. The existing
+`colorgroup_to_painted.py` bridge preserved all six colors in the actual Orca
+viewport. Its minimal project shell did not supply a usable U1 printer/process
+profile and the model was out of the default plate volume. Color import is
+therefore verified, but printer settings, plate placement, mesh repair and
+manual-swap sequencing remain prerequisites for printing. No G-code or print
+command was issued. The user took control of the slicer for visual inspection.
+
+Final review artifacts and reproduction steps:
+`projects/traditional_couple_150mm/models/final_refined/README.md`.
+
+## EXP-075 — painted closed-eye contours versus eyelid-volume reconstruction
+
+A new explicit face closeup called for curved lash fans on both people and
+fuller arched brows. A separate `models/reference_eyes/` version implements
+those details. Local eyelid filling initially caused 516 fine triangles to
+invert even though the render looked plausible. Smoothing the displacement
+field and reducing its strength to 6.25% passed serialized orientation checks:
+zero new inverted triangles, min normal dot 0.882, max motion 0.0141 mm.
+The principal visible improvement is therefore the painted contour, not a
+substantial anatomical reconstruction. Preserve coordinate precision when
+packaging subdivided features: the six-digit legacy writer is insufficient
+for this geometric comparison, so the job uses a local precise-vertex helper.
+
+The user then supplied a Meshy screenshot and asked whether its model would
+help. Request its textured GLB for actual geometry/texture comparison; a
+cleaner screenshot alone does not establish better printable facial geometry.
+
+## EXP-076 — inspect supplied face-only busts in neutral material
+
+The user supplied Meshy `Meshy_AI_Royal_Blessing_20261115_texture.3mf`
+and Tripo `wedding couple 3d model.glb`. Both are head-and-shoulder busts.
+Blender neutral-material closeups favor Meshy for thinner closed eyelids,
+beard strands and sculpted jewelry. Tripo has more projecting lid/eyelash
+ledges; its texture makes them appear more convincing than gray geometry alone.
+
+The Meshy filename is misleading: the 3MF package has no texture images,
+paint_color assignments or material color groups, only one white filament
+entry. It has 1,729,636 triangles, zero open edges, six non-manifold edges,
+one body; Tripo has 818,262 triangles, zero open/non-manifold edges and one
+body after positional welding. Tripo includes a JPEG base-color texture.
+Request the original Meshy textured GLB for matching color boundaries.
+
+The Meshy bust's 150 mm height is not the full-body target height. The two
+busts are not registered to the existing full model and are not ready-made
+head inserts. See `projects/face_model_comparison/README.md` and neutral
+side-by-side renders before planning joins or transferring colors.
+
+## EXP-077 — weld a GLB before any CSG, not just before the edge count
+
+EXP-070 established welding Tripo's GLB before counting open edges. The same
+weld is required before the mesh reaches Blender, and for a different reason.
+
+The wedding-couple bust stores 429,390 vertices for 818,262 faces because Tripo
+splits vertices at every UV seam. Welded by position it is 409,100 vertices,
+0 open edges, 0 non-manifold, 1 body. Loaded into Blender straight from the GLB
+index arrays it is a shattered surface: **39,958 boundary edges before any
+operation**. A bisect then produced 36,711 boundary edges and `holes_fill` left
+7,018 of them, against 0 and 0 for the welded mesh. Nothing in the failure
+pointed at the GLB — it looked like a bad cut plane.
+
+The free pre-check welds first, so it reports watertight while the join built
+from the same file does not. That discrepancy is the tell.
+
+**Weld immediately after `load_colored`, before the mesh is handed to anything
+else.** Rounding to 5 decimal places in mm closed this one exactly; average
+colour over the merged vertices. See `projects/tripo_body_join/weld_aligned.py`.
+
+## EXP-078 — joining two independent sculpts needs a crossing, not a cut height
+
+Replacing the couple's heads with a separately generated bust is not a cutting
+problem. Both are sculpts of the same two people, and their torsos weave in and
+out of each other by +-2 mm everywhere. Measured over p = 98..108, the bust's
+cut rim stood proud of the body at **every** height tried — 28-83% of it
+exposed, up to 2.8 mm. That exposed rim is a flat shelf in the union, which is
+what the user saw on the bride's shoulder.
+
+Three further facts, each of which cost a full rebuild:
+
+- **One plane cannot cut both necks.** Groom z ~124, bride z ~109.5. A plane
+  tilted enough to reach both runs diagonally through the bride's face. Render
+  the band on the mesh and look before trusting any cut field.
+- **Unioning without cutting is worse, not safer.** Two closed solids
+  overlapping across the whole torso and head gave 766 bodies and 68,575 open
+  edges: near-coincident surfaces are the worst case for an exact boolean.
+- **Carving one body by containment in the other** gave 1,311 bodies — the
+  boundary follows an isosurface and will not refill.
+
+What works: bend the incoming mesh onto the host across a band verified to touch
+nothing that shows, with the offset ramping from ~0.9 mm *inside* the host at
+the incoming cut, through zero, to ~0.9 mm *outside* at the host's cut. The two
+surfaces then cross exactly once — host outside below the crossing, incoming
+outside above it, coincident at it — so neither cap is ever exposed and there is
+no step to see. Smooth the displacement field over the vertex graph first or the
+conform tangles. Result here: base 100% buried, 1.05% of the conformed region
+more than 0.3 mm proud, 551 open edges / 10 bodies from the boolean, repaired to
+0 / 3 / 1 with the head preserved to 1.3e-6 mm.
+
+Carry-over trap: a head-preservation guard copied between jobs carries the old
+job's seam geometry with it. The Meshy guard samples `z + 0.35x > 119`; this
+seam follows each neck and reaches z = 115 on the bride, so the guard fired on
+legitimate seam repair. Redefine the region on the new cut field and keep the
+thresholds.
+
+Full method and failure list in `projects/tripo_body_join/README.md`.
+
+## EXP-079 — choose between generations on the BACK, per job
+
+Barista (`projects/barista/`): one Tripo and one Meshy generation of the same
+art, rendered textured from front, side and back at the same scale.
+
+| | Tripo | Meshy |
+|---|---|---|
+| welded | 13 open / 7 non-manifold | 0 / 0 |
+| back of the apron | crossed straps, buckle, tied bow | one flat dark slab |
+| face | eyes open, irises read | squintier, heavier wrinkles |
+
+Tripo won on the back, which no front render shows. On the wedding couple the
+same comparison went the other way. So "Meshy is cleaner" or "Tripo is better"
+is not a rule: render both from behind before choosing. Thirteen sub-0.35 mm
+pinholes are a five-minute repair; a missing apron back is a regeneration.
+
+## EXP-080 — a head needs its own tone list, at full lightness weight
+
+Barista, first pass: eyebrows printed pure **white** and half the moustache
+with them. The brow band measures Lab 43/6/21 and the moustache 61/5/18 —
+warm *greys* — and the body list, built to separate cream shirt from its own
+shadows, read them as cream in shade.
+
+The fix is a second tone list applied above a neck height, with **full L
+weight**. The 0.5 lightness discount that stops fabric shading from splitting
+a garment is exactly wrong on a head, where grey hair and white teeth differ in
+L and almost nothing else. Then, because dark brown offered across the whole
+head went into crown crevices and under one brow as a second brow, the dark
+slot is only allowed inside an eye box and a mouth box.
+
+## EXP-081 — speckle rules must be directional on faces
+
+Two failures, one cause.
+
+Barista: a skin-coloured streak torn through the moustache, 8.25 mm², 1,543
+faces, boundary 100% hair (lip highlight bleeding onto hair). The symmetric
+"island under 3 mm² takes its neighbour" rule cannot reach it, and **raising
+the limit to 12 mm² erases both eyebrows** — the only other components that
+size with that purity.
+
+Couple: the bride's brows (measured #6C4E34, correctly routed dark), her bindi
+and fragments of lash line all disappeared — graph-cut smoothing swallowed the
+thin strokes and the 3 mm² pass flipped what was left to skin.
+
+What separates feature from noise on a face is **direction, not size**: skin is
+never an island inside hair; hair is an island inside skin at every brow,
+moustache and lash line. So:
+
+- heal skin-inside-hair (≥95% hair boundary, ≤12 mm²), never the reverse;
+- inside a face box, **skip the symmetric speckle pass** and run smoothing at
+  a third of its weight. Facial features *are* small islands.
+
+Her closed lids also carried a pale sheen (#F4E7D5) matching her blouse white;
+barring white inside her face box sent them to skin. Seeding that tone as skin
+body-wide would have turned the blouse skin — tried, caught before it ran.
+
+## EXP-082 — edge counts cannot see a flipped face
+
+`topology_report` counts faces per undirected edge. Both separately generated
+couple figures passed it at 0 open / 0 non-manifold, and `manifold3d` still
+rejected both as `NotManifold`. A boolean needs an **oriented** manifold: every
+edge used once in each direction.
+
+Two sources: Tripo itself (2 groom faces, 1 bride face wound backwards), and a
+bug in the hole-fill used for the barista and the couple — the fan followed
+the boundary in the same direction as the existing face on that edge, so every
+patch triangle was inverted. A filling face must run opposite to the boundary
+(`[L0, L[i+1], L[i]]`). Fixed in both repair scripts; the barista files were
+re-emitted (40 inverted faces → 6, the 6 all on its one known non-manifold
+edge).
+
+Check `np.unique(half_edges, counts)`: any directed half-edge used twice is a
+flip. Orient by BFS over face adjacency, then make the signed volume positive.
+
+## EXP-083 — a rendered three-quarter view cannot tell touching from 2 mm apart
+
+Couple v3 "nose on her forehead". Measured: the two faces were **1.84 mm
+interpenetrated** at the nose, his lips at the same height as her forehead
+target but 0.8 mm short. The overlap region was 5.2 mm across along his facing
+— easy to misreport as depth.
+
+Easing his head back made it worse: depth falls slower than the move on a
+sloped forehead, and the lips left contact before the nose did. The real error
+was **relative height** — in the art the matha-patti chain sits *between* his
+nose (in her hair) and his lips (on her forehead). Measured on the art, bride ÷
+groom height ≈ 0.896; scaling the bride ×0.980 about her own footprint gives
+0.894 and puts his nose above the chain and his lips below it. Head contact
+went from 57 mm³ to one 12 mm³ patch; hands still fused.
+
+Method that worked: front-on depth-buffered views of each face *alone* (no
+partner to occlude), pick landmarks by colour (bindi, lips, pendant) in 2D,
+read their 3D points from the depth map; then side renders of candidate poses
+against the art. Cross-section slabs were ambiguous — her hair and his skin
+are both brown.
+
+## EXP-084 — fusing two figures with manifold3d
+
+`projects/separate_couple_generation/join/union.py`.
+
+- Carry texture colour and a figure tag (0 groom, 1 bride) through the union
+  as **vertex properties**; the boolean interpolates them on new vertices, so
+  no nearest-neighbour re-match is needed and per-figure tone lists still know
+  which face is whose.
+- Weld the result with manifold's own `merge_from_vert → merge_to_vert`, **not
+  by position**. A position weld fused points where the surfaces merely touch
+  and manufactured 6 non-manifold edges.
+- Expect a sliver: 74 faces, 0.25 mm, left between the clasped hands. Drop
+  minor components.
+- Pinch points where the surfaces touch along an edge: opened by moving each
+  copy 3 µm toward its own one-ring. Writing the 3MF at `%.6g` (0.001 mm at
+  this size) re-collapses some sub-micron neighbours, so `verify_3mf.py` warns
+  12 non-manifold edges on the delivered file. Zero volume; triangle indices
+  intact; to be confirmed in the slicer.
+
+Result: 3,761,610 faces, one body, 56.94 × 63.47 × 150.00 mm.
+
+## EXP-085 — the couple needs six toolheads; no swap schedule exists
+
+Re-measured on the fused couple (0.2 mm layers): six filaments live together
+on **110 layers** (z 37–109), five on 287 more, and **no pair of filaments
+never shares a layer**. EXP-072 said this was likely; this says it is certain
+for this geometry. A four-toolhead U1 cannot print the six-colour file with
+M600 pauses alone. Options are a printer with six slots, painting the smallest
+slots by hand (dark brown is 2.3% of surface), or re-dividing the design.
+
+Contrast the barista: once its straps went black, black (9–114 mm) and silver
+hair (117–150 mm) became disjoint, and four toolheads plus one M600 sufficed.
+Whether a design fits a four-head machine is a property of where each colour
+LIVES, not how many there are.
+
+## EXP-086 — a straight seam behind the feet was the camera's clip plane
+
+Hero and turnaround renders (`projects/barista/hero.py`, `sheet.py`) showed a
+hard horizontal seam just behind the figure's feet. Diagnosed wrongly three
+times — floor-plane edge, cyclorama too tight, shadow-catcher veil — and each
+"fix" moved the seam or made it worse. The scene is authored at 1 unit = 1 mm
+with the camera ~900 mm out; Blender's default `clip_end` is 1000 units, so
+everything ~100 mm behind the figure was clipped. The cyclorama was never
+rendered at all. `cd.clip_end = 200000` fixed every variant at once.
+
+Before redesigning a set to hide a straight line, check the clip planes.
+
+## EXP-087 — likeness is lost at the art step, and no later step can bring it back
+
+A wedding-couple bust went through approved ChatGPT key art, Tripo (several H3.0/H3.1 runs), joining,
+six-filament colouring, hero renders and a 4-side turnaround. Then the customer rejected it outright:
+"totally different people ... I will not use this as an anniversary gift". Against their real photo:
+
+- **Groom.** Real: lean, narrow face, long straight nose, short trimmed beard. The art and the model gave
+  him a heavy, wide face with a thick full beard.
+- **Bride.** Real: round cheeks and a broad open smile showing teeth. The model had a generic
+  closed-mouth smile.
+- **Signature details.** The Marathi mundavalya (pearl strings by the face), the velvet turban with gold
+  leaf motifs, the pearl mala and the teal/blue paithani were all dropped.
+
+The drift happened in the FIRST image step: the key art was a beautified, generic couple. Tripo then
+sculpted that art, more generic still. Everything after (registration, colour, face strokes projected
+from the art) was faithful to the wrong faces.
+
+A likeness-first prompt fixes most of it. Feed the real photo plus 4x face crops, describe each face's
+distinguishing features, and tell the model not to beautify. The result was recognisably the same people
+(`projects/couple_likeness/art/compare_real_new_old.png`), even from a 930 px phone screenshot where each
+face was only ~170 px.
+
+**Rule.** Before any Tripo spend, put the art next to the client's REAL photo, face by face, and get the
+client (not only the operator) to confirm likeness. Ask for full-resolution originals and clear face
+close-ups at intake: likeness is limited by face pixels. A stylised render that the operator likes is not
+an approval of likeness.
+
+## EXP-088 — Semi-realistic faces: warm skin shading routes to red, cream shading to skin; third-party skill compared (2026-11-17)
+
+Job `couple_standing_v2`: Tripo H3.1 multi-view of a semi-realistic standing couple, plus a bust.
+Palette: Pure White, Black, Nuclear Red, Grass Green, Apricot, Bahama Yellow. No maroon is on the shelf.
+
+**Routing defects on semi-realistic textures**, and their fixes in `couple_standing_v2/filament_color.py`:
+
+1. **Red-blotched faces.**
+   - Cause: cheek and jaw shading (L 50-67, a 30-40, b 43-56, hue 47-58°, C 42-66) went to Nuclear Red by nearest colour.
+   - Fix: RED only when hue < 45° and C ≥ 55, or when C ≥ 40 and L < 45. Hue 45-72°, C < 70 is SKIN.
+2. **Skin patches on the white sherwani.**
+   - Cause: cream shading (a* 2-9, C 16-26, hue ~74°) went to Apricot.
+   - Fix: skin requires a* ≥ 12 (real skin is a* 16-31). Low-a* creams with C < 30 and L ≥ 55 go to WHITE.
+3. **Red-rimmed eyes.**
+   - Cause: pink eye make-up went to red.
+   - Fix: `face_red_islands.py` sends small red islands bordering lash black to skin. Keep the tilak, bindi and lips: bindi and tilak border skin only; lips sit below the eyes.
+
+**Third-party skill `everything3d/figurine-colorize`**, installed at `~/.claude/skills/e3d-figurine-colorize`, venv `~/.venvs/e3d`:
+
+- `clean_colorize.py`: graph cut with AO deshading. Given our repaired `bust_r` as `--geometry`, the transfer distance was 0.000 mm, so alignment by bounding box works.
+- Untuned, with the same palette, it was worse than ours on this model: red faces, skin on the sherwani, black 17.4% vs 13.0%. See `couple_standing_v2/e3d_test/compare_bust.png`.
+- `paint_features.py --auto-face` found **0 eyes**. Its `eye3d` needs sculpted eyeballs, which stylised (Pixar/chibi) sculpts have and semi-realistic Tripo faces do not.
+- Worth trying on stylised jobs (e.g. the belly dancer topper). Its `--only` / `--forbid` / `--prefer` mm boxes are a good idea to port.
+
+**Faces at full-figure scale:** at 120 mm full height the heads are about 15 mm. Brows and eyes mostly vanish, and green leaves fall below the speckle threshold. This agrees with the bust-scale guidance in memory.
+
+## EXP-089 — Face pass for semi-realistic busts: brows, eye whites, lips per person (2026-11-17)
+- The user's complaint on the first bust was "eyes and eyebrows not colored properly". The bride's brows had gone to skin and the eyes were solid black ovals. Cause: global routing plus speckle clean-up.
+- `couple_standing_v2/face_features.py` finds each face as the largest FORWARD-facing (normal −Y) skin patch on each side of the couple.
+  - "Largest skin component" picked the groom's neck, because the beard splits the face skin.
+  - Strokes are L < skin_median − 26, or − 15 in the upper half of the face (brows). C must be < 30.
+  - Only small red islands (< 80 mm²) may change, so the turban is never touched.
+  - Lips are red only for the bride; the groom gets skin (user rule).
+- `eye_whites.py`: Tripo's texture has no bright sclera (eye islands peak at L~48 against skin at ~70). Splitting each eye island at its 60th lightness percentile gives believable whites and irises.
+
+## EXP-090 — Pixar couples: paint 1:1 from the approved 4-view art, not from Tripo's texture routing (2026-11-18)
+
+**Job:** couple_standing_v2 and couple_garland_bust3, Pixar style, 150 mm, 5 shelf filaments: Pure White `#F1ECE1`, Black `#0E0E10`, Nuclear Red `#BB1E10`, Apricot `#DEA485`, Bahama Yellow `#FFCC33`. The user asked for colours "1:1 pixel to pixel" with the art.
+
+**What failed:**
+- **k-means routing of Tripo's texture** (filament_color.py) leaked:
+  - shaded cream went to gold (texture chroma 47–52, against real gold at 68–77);
+  - forehead shine went to white;
+  - brown irises went to skin;
+  - shaded red on hem undersides went to black.
+- **Projecting the ChatGPT side views:** they are not views of the 3D shape. Even after a ±8 mm / ±8 % search, only 48–61 % of squarely-seen area matched.
+- **Projection without smoothing** left pixel-level brush-stroke edges wherever the image and the mesh were a fraction of a millimetre apart.
+- **Height cutoffs for skin:** a 58 mm cutoff whitened hands that hang that low. Use connected skin areas, and let the art veto inside 45–58 mm.
+
+**What works** (`projects/pixar_paint.py`, then `pixar_face_pass.py`, then `pixar_export.sh`):
+1. **Classify the texture with the art's own per-pixel rules**, not k-means. Tripo built the texture from these views, so it is already registered to the shape.
+2. **Front and back art decide every surface turned ≥ ~70° toward them** (cos > 0.3). Each image is registered to the mesh silhouette by a scale and shift search against step 1's labels.
+3. **Anatomy rules:**
+   - no skin below 45 mm;
+   - skin areas lying entirely below 50 mm become cloth, unless the art shows skin there;
+   - no black below 60 mm;
+   - small patches the art can see take the art's colour.
+4. **Graph-cut smoothing:** λ 0.35 on bodies removes streaks under 0.7 mm and keeps 1–2 mm borders; λ 0.08 on heads.
+5. **Printed-eye face pass:** solid black iris, a white shine dot, black lashes and brows (user reference `projects/style_reference/printed_eyes_example*.jpg`).
+
+**Measured** (`pixar_compare.py`; area the view sees squarely that agrees):
+
+| Model | Front | Back | Sides |
+|---|---|---|---|
+| Standing | 92.4 % | 93.3 % | 50–61 % |
+| Garland | 93.7 % | 94.2 % | 59–61 % |
+
+The sides are limited by the side art, not the paint.
+
+**Leftovers seen in Blender 3/4 views:**
+- some skin on sherwani flanks;
+- red notches along the saree's gold hem;
+- gold spill on shoe tops.
+
+**U1:** all 5 filaments are live together from 63–122 mm (standing) and 78–125 mm (garland), so these designs cannot print on 4 toolheads in one piece. Gold is the smallest colour inside that band (about 1,000–1,200 mm²).
+
+## EXP-091 — garland couple on the U1: tilt, re-saved Orca paint, and Codex vs ours (2026-11-18)
+
+**Tilt moves every swap.**
+- The user tilted the 150 mm model −34.5° about X in Snapmaker Orca, giving a 133.65 mm print.
+- Rotating the 3MF by that angle reproduced every head's Z range in the G-code to within 0.2 mm. That is how to detect a tilt.
+- Upright, red and black had a +2.7 mm gap. Tilted, the sari top and front flowers rise to Z 77.2 while the bride's hair drops to 69.5: a −7.7 mm overlap. The gap is clean only at ≤10° tilt.
+- The fix the user chose: move the black swap UP (after Z 76.45), so the flowers and sleeve stay red, and hand-paint about 7 cm² of rear hair black. Black covers red; red over black needs primer.
+
+**Re-saved Orca projects hide paint from our reader.**
+- Brush strokes are stored as TriangleSelector trees ("88880C81A8…"). verify_3mf only lists them as unknown codes.
+- `scripts/orca_paint_decode.py` decodes them to per-face slot weights.
+- The user's re-save changed 50,276 faces' dominant slot, not just the two patches they meant to fix. Always diff a re-saved project against the previous one before trusting it.
+
+**G-code is the final truth.** Mapping sliced paths back to faces (through the build transform) caught two things the model view hid:
+- the actual first and last layer each colour is needed;
+- which head is mounted at each pause layer.
+
+On the U1 the mounted head turned out not to matter: any head can be swapped at a pause, and it auto-purges on its turn.
+
+**Codex vs ours.** Codex's better colouring came from deciding MATERIALS before colours:
+- crease-aware graph cut;
+- hand-traced Bézier faces from the art;
+- depth-buffered masks;
+- random forest + GrabCut at contacts;
+- island merge and narrow-band smoothing;
+- a two-scale leak audit;
+- 10-view unlit inspection.
+
+Ours classified triangles from texture colour, so baked shadows leaked into paint. The merged current-best method is now `docs/COLORING_PLAYBOOK.md`. Update that page after every job.
+
+## EXP-092 — leak cures on the family remake (Tripo f6cc9170, 1.93M faces): crease snap and patch majority (2026-11-18)
+
+**Setup.** One model, three variants, same palette. Script: `scripts/crease_snap.py`.
+- Palette: white, black, skin, navy, teal, red, royal blue.
+- Each face's colour is the mean of 4 texture samples inside the triangle.
+
+**Variants.**
+- **A (baseline):** soft Lab unary plus uniform smoothing.
+- **B (crease snap):** cutting is ~free on concave folds (θc 14°) and costly on smooth surface; convex θv 40°; contrast term.
+- **C:** B, then patch majority.
+
+**Results.**
+- **Hand on overalls:** clean in both A and B; B is a little cleaner at the finger webbing.
+- **Glasses:** both good. B cleans the frame base at the nose, but adds a tiny black wedge at a brow end.
+- **Beads half red, half blue:** NOT fixed by B. It's texture noise on a smooth sphere with no fold to snap to.
+- **Patch majority (C):**
+  - **Gotcha:** fold edges never form closed loops, so "components between fold edges" is one giant patch.
+  - **Fix:** make the fold FACES a barrier (concave >15°), dilate 1 ring, take components, then hand barrier faces back to the small patch next to them.
+  - That gives each bead its own ~50 mm² patch; patches under 80 mm² take their area-majority colour (0.35% of faces changed). The front beads became solid.
+  - Bead-to-bead contact caps stay mixed, because touching beads merge into one barrier region.
+- **Still open:**
+  - The father's white cheek patch is baked in the texture; neither method touches it.
+  - The fuzzy hairline needs contour split.
+  - Buttons go teal for lack of a grey slot.
+  - Irises read teal and need the traced eye pass.
+- **Cost:** about 1 minute per variant at 1.9M faces.
+
+**Peer (Codex session) equivalents.**
+- `thin_network_lock` (cone-ray thickness, glasses frame < 1.25 mm).
+- `part_lock` (hand vs clothes: thin < 7 mm, thick > 10 mm).
+- Crease snap restricted to a 6-ring band around boundaries.
+- Next A/B: their thickness locks vs this patch majority on beads and the frame.
+
+**Customer rule from this job:** no raised bindis, moles or dots. Remove them from the art BEFORE Tripo (ChatGPT edit "plain smooth skin"), then paint them flat on the model. Tripo turns any dark dot into a bump.
+
+## EXP-093 · Remove a sculpted dot (bindi, mole) from a Tripo mesh without changing topology (2026-11-19)
+- **Problem:** the customer accepted a Tripo model (family #00025, Tripo A) but not its raised bindi and moles.
+  Regenerating would change the faces they liked.
+- **Tried:**
+  1. **Laplacian smoothing, boundary fixed.** Leaves a dent on convex skin: the membrane spans the chord.
+  2. **Bi-Laplacian fairing.** Leaves pinch creases. Tripo's dots are fused blobs with undercuts.
+  3. **Kept:** fit a quadratic height field to the skin ring around the dot. Take a cylinder patch around the dot's axis, so its sides and undercut are included. Re-place the vertices with a Tutte embedding (fold-free), then project them onto the fitted skin.
+- **Result:** four dots, 0.54–0.84 mm high, removed with no visible trace. Fit residual ≤ 0.03 mm, 0 folds, watertight, no new self-intersections.
+  - Code: `projects/family_portrait_compare/remake/remove_bumps.py` (per-dot x, z, R).
+  - Same idea as `remove_lower_teeth.py` in Codex-figurine `claude works/man-with-drink-r2`, which used plain Laplacian smoothing (fine there, because the region was concave).
+- **Rule:** the cheapest fix is still in the art before Tripo (`bindi-always-flat-paint`). Use this when the customer has already approved a model's face.
