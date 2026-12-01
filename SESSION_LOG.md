@@ -420,6 +420,11 @@ the shared board.
   "if Fable can't make a good reusable tool it's ok, let it make tools for the specific model, but let the output be
   perfect". Phase-3 and semantic-parts agents were stopped by the interrupt. Fable now works on this model in
   projects/family_70th_birthday/color_r14/ (round-14 fixtures r14-* in circles.json); Opus verifies, exports, gates.
+- 05:10 usage limit reset; Fable round 14 resumed. Opus all-angle review tool: color/tools_ac/turnaround.py (each
+  person alone, 8 yaws + high/low, body + head, from the whole model or the parts). On round 13 it found what front
+  renders never showed: a black patch under dad's chin, the sculpted sideburns painted skin by the round-13 z cut,
+  white lash spikes at every eye's outer corner (side views), white flecks in the girl's back hair, silver on
+  grandma's neck. Sent to Fable. Rule: every delivery gets the turnaround review of whole model AND parts.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
