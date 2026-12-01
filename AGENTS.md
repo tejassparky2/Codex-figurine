@@ -2,7 +2,7 @@
 
 This repo turns customer-approved images and generated 3D models (Tripo, Meshy) into multicolour figurine print files for the owner's Snapmaker U1.
 
-**Read and follow [FIGURINE-AGENT-PROMPT.md](FIGURINE-AGENT-PROMPT.md) for every colouring job.** In short:
+**Read and follow [FIGURINE-AGENT-PROMPT.md](FIGURINE-AGENT-PROMPT.md) for every colouring job.** To improve the *system itself*, toward one-shot automatic colouring from a Tripo GLB plus the approved art, use [AUTOCOLOR-SYSTEM-PROMPT.md](AUTOCOLOR-SYSTEM-PROMPT.md): benchmark first, the S1–S10 architecture, and milestones with measured exit criteria. In short:
 
 1. The approved image is the colour truth. Match it 1:1 with no leaks or patches.
 2. Nothing is delivered until `wedding-u1-skill/coloring/approved_match.py` reports PASS on the exported finish guide for every approved view, and you have reviewed every tile and patch crop yourself.

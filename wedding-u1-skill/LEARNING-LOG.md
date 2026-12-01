@@ -207,6 +207,30 @@ The [PLAYBOOK](PLAYBOOK.md) holds the current best practice distilled from this 
   Recorded as trials on both Codex entries.
 - **When:** every job, at the start and at the end.
 
+## 2026-12-01 · Why agents kept needing many rounds, and the system brief that answers it
+
+- **What:** the owner reported that an agent on cloud produced the worst result yet. The goal is a system that takes a Tripo GLB plus the approved art (up to 4 views) and gives a leak-free, art-faithful, printable 3MF in 1–2 tries.
+- **Why earlier runs needed many rounds:**
+  - The shared mission prompt defines process (gate, scoreboard, improvements), but no system architecture and no objective benchmark.
+  - So every agent hand-tuned one model with pixel or mm coordinates, used the texture as evidence where the art should decide, and found its leaks through the owner.
+- **How (the fix):** `AUTOCOLOR-SYSTEM-PROMPT.md` sets out:
+  - (1) a benchmark built first from the owner-accepted finals of finished jobs, with fixed metrics (visible accuracy, boundary mm, leak count, rule checks, printability, gate) and a no-regression rule;
+  - (2) the S1–S10 architecture:
+    - camera registration of the art to the mesh;
+    - 2-D understanding of the art (palette, SAM 2 parts, MediaPipe landmarks);
+    - depth-tested lifting;
+    - hidden-side continuity;
+    - one global graph cut with geometry locks as hard constraints;
+    - face templates driven by landmarks;
+    - contour split and printability;
+    - the swap planner;
+    - automatic QA;
+    - a report of uncertain regions only;
+  - (3) milestones M0–M6 with exit criteria, with `family-70th` as a held-out test;
+  - (4) the known failures from all logs.
+- **When:** give it to any agent working on the workflow itself. `FIGURINE-AGENT-PROMPT.md` stays the per-job prompt.
+- **Result:** pending. The first measurable output is the M0 benchmark table (`wedding-u1-skill/autocolor/bench/RESULTS.md`).
+
 ---
 
 ### How to add an entry
