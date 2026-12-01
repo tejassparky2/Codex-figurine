@@ -184,3 +184,18 @@ Append to `projects/<slug>/README.md` and, if anything is new, to `docs/auto_col
 - **Crease snap** (Codex `crease_snap.py`) after smoothing pulls sleeve and cuff edges onto the sculpt. Revert
   protected faces and other people's colours afterwards.
 - **Customer renders:** filament colours plus the designed Pixar eyes, never the Tripo texture (owner rule).
+- **Faces drawn as a 2-D design, not texture labels** (`face_design.py`; owner: "teeth, hair, specs, eyebrows, eyes
+  jagged"). One front map per head at 40 px/mm, cut in with decal_refine level 2:
+  - base labels one-hot Gaussian 0.2 mm inside the person;
+  - specs = frame-colour components containing pixels > 0.8 mm proud of the local skin, kept only where
+    > 0.3 mm proud;
+  - brows = dark islands apart from the hair mass, smoothed 0.3 mm;
+  - teeth from the ORIGINAL labels (the speck clean-up had eaten mom's), holes filled;
+  - eyes = convex-hull almond + iris + dot + solid upper lash.
+  - Then every front-facing face in an eye window takes the design colour, including sub-faces under the lid
+    overhang that the camera does not see. Eyeball sides at the corners print skin.
+- **Thickness frame lock failed here.** Lower eyelids are thin flaps over the eyeball, so the ray test painted them
+  frame black inside the lenses. Use depth-proud design frames instead, or exclude eye windows from the thin test.
+- Renders: 64 Cycles samples + OptiX denoise is plenty for flat PLA colours. The 11 M-face turnaround took about
+  6 min at 160 samples on the RTX 3050 laptop. Leave RAM free: a 2.3 GB numpy allocation failed while Blender was
+  open (16 GB box).
