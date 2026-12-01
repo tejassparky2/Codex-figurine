@@ -73,7 +73,7 @@ the shared board.
 - 2026-12-01: base removed in ChatGPT; owner asked for the 3D model.
 - Tripo H3.5 task `b81115a5-2d98-4544-accd-39a1d97ae53f` started, 60 credits (1110 → 1050). Recorded in `tasks.json`.
 - Next: export GLB, weld, count open edges, check fingers/faces/back, send a 4-side texture strip.
-  Then propose split points and a colour plan per part (~10 colours on 4 heads). Height not decided (150 vs ~200 mm).
+  Then propose split points and a colour plan per part (~10 colours on 4 heads). **Height 150 mm** (owner, 2026-12-01).
 
 ### Family #00025 (`projects/family_portrait_compare/`)
 - **2026-11-30 18:25: v10 delivered to Downloads (`Family-00025-U1-150mm-v10-clean-edges.3mf`), after "fix colour leaks, smooth edges".**
