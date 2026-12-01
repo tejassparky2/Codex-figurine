@@ -130,7 +130,11 @@ the shared board.
     8. `islands`
     9. `render_front.sh`
 
-    `run_chain.sh` runs it: about 6 min, plus 2 min for `face_geo`.
+    `run_chain.sh` runs it: about 4 min, plus 2 min for `face_geo`.
+  - **Fast colour checks** (owner: "speed up the render, we just check colours"): `color/quick_view.py`.
+    - moderngl, flat filament colours via `gl_PrimitiveID`, front + head close-ups + sides in about 7 s
+      (Cycles: about 2.5 min for 3 views), output `renders/qv_*.png`.
+    - Cycles (`render_front.sh`) is only for customer images: `CUSTOMER=1 sh run_chain.sh`.
 - 2026-12-01 late: **owner: "read the complete Codex-figurine repo, all branches" (the clone was main-only).**
   - Fetched 9 branches (refspec fixed). The repo methods are now applied:
     - **Specs:** `thin_lock.py`, the cone thickness of `thin_network_lock.py` (9 rays). Applied LAST, and only on the

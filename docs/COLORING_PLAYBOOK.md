@@ -229,3 +229,6 @@ Append to `projects/<slug>/README.md` and, if anything is new, to `docs/auto_col
   - `thin_lock` extras: chunky frame parts inside the drawn frame (cone < 3 mm) become frame; frame colour on thick
     faces behind the frame becomes skin;
   - `islands.py`: islands under 1.5 mm² merge into their surroundings.
+- **Colour checks don't need Cycles.** `quick_view.py` (moderngl; per-face label texture read with
+  `gl_PrimitiveID`, flat normals from `dFdx`/`dFdy`, 2x2 supersampling) renders 6 views of a 6 M-face model in
+  about 7 s. Keep Blender for the customer images only.
