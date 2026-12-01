@@ -276,11 +276,16 @@ key 403, and the call costs 40 credits). The first approved use confirms it.
 
 ---
 
-## 10. Owner decisions still open
-1. Semi-realistic lash width if the G-code check shows 0.22 mm does not print (9.2).
-2. Confirm skin hexes: `#E6BAA8` in the 3MF, `#DEA485` in previews (9.10).
-3. Retire "man 120 / woman 110, run separately" (9.12).
-4. Pixar head size wording: 40 % (9.6).
-5. One agent per job (8.5): which agent colours which job.
-6. Paid checks waiting since 2026-12-01: de-lit re-texture 20 cr, Tripo v2 segmentation 40 cr, Meshy multicolour
-   10 cr (SESSION_LOG.md round 7).
+## 10. Owner decisions still open (the conservative default is in force until he answers)
+Phase 2 started on 2026-12-02 before these were answered. Nothing built so far depends on any of them.
+
+| # | Decision | Default in force (owner to confirm) |
+|---|---|---|
+| 1 | Semi-realistic lash width if the G-code check shows 0.22 mm does not print (9.2) | 0.22 mm, as on the approved cap bust; no change until the print check exists |
+| 2 | Skin hexes (9.10) | `#E6BAA8` in the 3MF, `#DEA485` in previews, as every delivered file already uses |
+| 3 | "Man 120 / woman 110, run separately" (9.12) | Not retired: a couple is still one mesh at the ordered height only when the job says so; ask per job |
+| 4 | Pixar head size wording (9.6) | The live Studio prompt is left untouched (about 40 %) |
+| 5 | One agent per job (8.5) | No change to who colours what; the shared tools work for any agent |
+| 6 | Review 0 plan sheet before colouring | Not introduced yet |
+| 7 | Move legacy tools and old skills to `legacy/` | Nothing moved or deleted |
+| 8 | Paid checks: de-lit re-texture 20 cr, Tripo v2 segmentation 40 cr, Meshy multicolour 10 cr | Not run |
