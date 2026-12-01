@@ -150,7 +150,7 @@ def check_one(model, fx, names):
             a_, b_ = idx[cols[i]], idx[cols[j]]
             if a_ is None or b_ is None:
                 continue
-            r = B.raggedness(topo, L, a_, b_)
+            r = B.raggedness(topo, L, a_, b_, max_wiggle=e.get("max_wiggle"), max_rms=e.get("max_rms"))
             if r["length_mm"] <= 0:
                 continue
             any_boundary = True

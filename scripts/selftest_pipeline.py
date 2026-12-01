@@ -224,7 +224,90 @@ def test_circles(tmp):
     check("from-screenshot: stubs are todo (fail until written)", ok and d5["fixtures"][0]["expect"]["kind"] == "todo")
 
 
-GROUPS = {"circles": test_circles}
+# ------------------------------------------------------------------ step 2 ---
+def head(n=160):
+    """A sphere 'head' with designed, mesh-aligned objects: skin, a black hair cap, two black brows, a white patch
+    ('hand') on a lblue band ('shirt').  Returns V, F, labels and the polar / azimuth angle of every face."""
+    V, F = sphere(n=n)
+    m = 2 * n
+    # ring and column of every face, from the way sphere() builds them, so both triangles of a quad get the SAME
+    # angles and every boundary below runs along mesh edges (a designed edge, no sawtooth)
+    ring = np.r_[np.zeros(m), np.repeat(np.arange(1, n - 1), 2 * m), np.full(m, n - 1)]
+    colj = np.r_[np.arange(m), np.tile(np.repeat(np.arange(m), 2), n - 2), np.arange(m)]
+    th = (ring + 0.5) * 180.0 / n                                                        # 0 = top
+    az = (colj + 0.5) * 2 * np.pi / m
+    ph = np.degrees(np.arctan2(np.cos(az), -np.sin(az)))                                 # 0 = front, + = +x
+    L = np.zeros(len(F), np.int16)
+    L[th < 40] = 1                                                                       # hair cap
+    L[(th > 62) & (th < 68) & (ph > 8) & (ph < 30)] = 1                                  # brow (+x)
+    L[(th > 62) & (th < 68) & (ph < -8) & (ph > -30)] = 1                                # brow (-x)
+    L[th > 120] = 3                                                                      # shirt
+    L[(th > 126) & (th < 140) & (np.abs(ph) < 14)] = 2                                   # hand on the shirt
+    return V, F, L, th, ph
+
+
+def test_objects(tmp):
+    print("objects: pieces, area, neighbours and edge raggedness per object")
+    V, F, L, th, ph = head()
+    good = tmp / "good.npz"
+    np.savez(good, v=V, f=F, l=L.astype(np.uint8))
+    pal = ",".join(HEX)
+    names = tmp / "names.json"
+    names.write_text(json.dumps({"palette": NAMES}))
+    obj = tmp / "objects.json"
+    rc, out = run(HERE / "object_score.py", "init", good, "--palette", pal, "--names", names, "-o", obj)
+    d = json.loads(obj.read_text()) if obj.is_file() else {"objects": []}
+    check("init drafts one object per designed piece", rc == 0 and len(d["objects"]) == 6, f"{len(d['objects'])} objects")
+    brows = sorted([o for o in d["objects"] if o["colour"] == "black" and o["area_mm2"][1] < 100],
+                   key=lambda o: o["seeds"][0][0])
+    hand = [o for o in d["objects"] if o["colour"] == "white"]
+    ok = len(brows) == 2 and len(hand) == 1
+    if ok:
+        brows[0]["id"], brows[1]["id"], hand[0]["id"] = "brow_l", "brow_r", "hand"
+        d["pairs"] = [{"a": "brow_l", "b": "brow_r", "area_ratio": [0.8, 1.25], "height_ratio": [0.8, 1.25]}]
+        obj.write_text(json.dumps(d))
+    check("draft: brows and hand found with skin / shirt as neighbours",
+          ok and brows[0]["must_touch"] == ["skin"] and hand[0]["must_touch"] == ["lblue"])
+    rc, out = run(HERE / "object_score.py", "check", good, "--palette", pal, "--objects", obj, "--undeclared")
+    check("check PASS on the build the manifest came from", rc == 0, out.strip().splitlines()[-1][:60])
+    write_3mf(tmp / "good.3mf", V, F, L)
+    rc, out = run(HERE / "object_score.py", "check", tmp / "good.3mf", "--objects", obj, "--undeclared")
+    check("check PASS on the exported 3MF", rc == 0)
+
+    def variant(name, Lv, *want, flags=("--undeclared",)):
+        p = tmp / (name.replace(" ", "_").replace("|", "_") + ".npz")
+        np.savez(p, v=V, f=F, l=Lv.astype(np.uint8))
+        rc, out = run(HERE / "object_score.py", "check", p, "--palette", pal, "--objects", obj, *flags)
+        hit = all(w in out for w in want)
+        check(f"FAIL: {name}", rc == 1 and hit,
+              next((ln.strip()[:86] for ln in out.splitlines() if ln.startswith("FAIL")), out[-70:]))
+
+    Lv = L.copy(); Lv[(th > 62) & (th < 68) & (ph > 8) & (ph < 30)] = 0
+    variant("missing brow", Lv, "brow_r", "missing")
+    Lv = L.copy(); Lv[(th > 39) & (th < 63) & (ph > 16) & (ph < 20)] = 1
+    variant("brow fused to a hair lock", Lv, "brow_r", "fused with another piece")
+    Lv = L.copy(); Lv[(th > 62) & (th < 68) & (ph > 17) & (ph < 20)] = 0
+    variant("brow broken in two", Lv, "brow_r")
+    Lv = L.copy(); Lv[(th > 62) & (th < 65) & (ph > 8) & (ph < 30)] = 0
+    variant("one brow half as tall (pair check)", Lv, "brow_l ~ brow_r")
+    Lv = L.copy(); Lv[(th > 85) & (th < 97) & (ph > 150)] = 2
+    variant("a white patch on the back of the head", Lv, "undeclared white")
+    Lv = L.copy(); Lv[(th > 126) & (th < 140) & (np.abs(ph) < 14)] = 0
+    variant("hand in the wrong colour", Lv, "hand", "missing")
+    wav = 126 + 2.2 * np.sin(np.radians(ph) * 20 * 2.2)                                   # a texture-guessed, wavy cuff
+    Lv = L.copy(); Lv[(th > 120) & (th < 140) & (np.abs(ph) < 14)] = 3
+    Lv[(th > wav) & (th < 140) & (np.abs(ph) < 14)] = 2
+    variant("ragged hand|shirt edge", Lv, "hand", "ragged", flags=())
+    rc, out = run(HERE / "object_score.py", "add-boundary", obj, "--id", "hand|shirt", "--zone", -8, 8, -25, -5, 2, 12,
+                  "--colours", "white,lblue")
+    rc1, out1 = run(HERE / "object_score.py", "check", good, "--palette", pal, "--objects", obj)
+    np.savez(tmp / "rag.npz", v=V, f=F, l=Lv.astype(np.uint8))
+    rc2, out2 = run(HERE / "object_score.py", "check", tmp / "rag.npz", "--palette", pal, "--objects", obj)
+    check("boundary entry: clean PASS, ragged FAIL", rc == 0 and rc1 == 0 and rc2 == 1 and "hand|shirt" in out2,
+          next((ln.strip()[:70] for ln in out2.splitlines() if "hand|shirt" in ln), out1[-70:]))
+
+
+GROUPS = {"circles": test_circles, "objects": test_objects}
 
 
 def main():

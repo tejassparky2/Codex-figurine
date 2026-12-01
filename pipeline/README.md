@@ -69,3 +69,48 @@ How `from-screenshot` works, and its limits:
   the real expectation: the tool cannot know which of the colours is the leak.
 - A full-model 3MF of 6 M faces is slow and memory-hungry to parse; run `check` on the per-part files, or on the
   working `.npz`.
+
+## Step 2 — object-level leak check (`scripts/object_score.py`, `pipeline/objects.py`)
+
+`leak_score.py` counts specks. This check knows which objects must exist. `objects.json` holds, per object: a
+zone box, a seed point on each piece, expected pieces, an area range, `must_touch` / `must_not_touch` colours,
+and the neighbours against which its edge must be `smooth`. It also holds `pairs` (left/right area and height
+ratios) and `boundaries` (one contact to watch: hand|trousers, fringe|forehead, buckle|belt).
+
+| Reported problem | Defect it stands for |
+|---|---|
+| `missing at seed` | the object is gone or in another colour (a lost rim, a hand painted as shirt) |
+| `N piece(s), expected M` / `extra piece(s)` | a split object, a broken-off brow end |
+| `runs out of its zone: fused` | a brow merged with a hair lock |
+| `area ... outside [lo, hi]` | a flooded or shrunken object |
+| `does not touch X` / `touches X` | wrong neighbours (frame colour meeting hair, teeth meeting black) |
+| `edge to X ragged` / boundary `ragged` | a texture-guessed edge (wiggle above 0.12 rad/mm, or broken into bits) |
+| `N island(s)` on a boundary | specks along a contact |
+| `undeclared <colour> piece` (`--undeclared`) | a NEW region no object claims: texture colour left on a back or an underside |
+
+Commands:
+```sh
+PY=~/.venvs/e3d/Scripts/python.exe
+# draft from a GOOD build, then edit: rename ids, add pairs, review smooth / must_not_touch
+$PY scripts/object_score.py init whole/final_cut.npz --palette palette.json --names circles.json -o objects.json \
+    [--zone X0 X1 Y0 Y1 Z0 Z1] [--min-area 3]
+# one contact boundary to watch
+$PY scripts/object_score.py add-boundary objects.json --id "boy.fringe|forehead" --zone 33 53 -25 -12 83 90 \
+    --colours skin,black
+# the check (exit 1 when object_fail > 0); --all lists passes; --undeclared also hunts unclaimed pieces
+$PY scripts/object_score.py check whole/final_cut.npz --palette palette.json --objects objects.json
+$PY scripts/object_score.py check models/parts/*.3mf --objects objects.json --report objects_report.json
+```
+
+Notes from the first run on real data (family 70th `final_cut.npz`, 2026-12-02):
+- Five contacts the owner circled in round 10 all fail as boundaries: fringe|forehead wiggle 0.44, mom's hand on
+  the boy's shirt 0.43, the girl's fist on her dress 0.95, the buckle 0.29 with 20 islands, grandpa's hand in the
+  pocket 0.13 plus an island. A plane-cut hem passes (0.02). The check takes about 3 s on 6.3 M faces.
+- Whole outlines of small sculpt-following objects (brows, lash + iris, eye whites) score 0.18-0.47 in that build,
+  above the limit. `init` therefore records `max_wiggle` = 1.25 x the drafted value on such objects, so the check
+  is a regression guard there, and prints which objects they are. Delete `max_wiggle` to demand a designed edge.
+- A designed eye has legitimate small pieces (the catchlight is under 1.5 mm2). `init` records them as
+  `specks_ok`; a boundary entry over an eye needs `max_islands` set by hand.
+- `init` without `--zone` and `check --undeclared` build the whole face adjacency: about 1.5 GB of RAM at 6 M
+  faces. Zone-limited drafts and the plain check stay small.
+- The area tolerance is +-20 %; tighten `area_mm2` by hand for objects that matter (irises, teeth).

@@ -185,9 +185,9 @@ def chain_stats(P, normal, closed):
         float(abs(ang.sum()))
 
 
-def raggedness(topo, L, a, b, mask=None):
+def raggedness(topo, L, a, b, mask=None, max_wiggle=None, max_rms=None):
     """Raggedness of the a|b boundary (inside `mask` when given).  -> dict (length_mm, rms_mm, wiggle, chains,
-    fragments, ragged)."""
+    fragments, ragged).  max_wiggle / max_rms override RAGGED for one boundary (a sculpted zigzag that is wanted)."""
     eid = pair_edges(topo, L, a, b, mask)
     out = {"length_mm": 0.0, "rms_mm": 0.0, "wiggle": 0.0, "chains": 0, "fragments": 0, "ragged": False}
     if not len(eid):
@@ -197,7 +197,7 @@ def raggedness(topo, L, a, b, mask=None):
     vn = np.zeros((len(topo.V), 3))
     np.add.at(vn, ev[:, 0], nrm_e)
     np.add.at(vn, ev[:, 1], nrm_e)
-    tot_len = sq = turn = net = 0.0
+    tot_len = sq = turn = net = frag_len = 0.0
     for ch in _chains(ev, topo.V):
         closed = len(ch) > 3 and ch[0] == ch[-1]
         P = topo.V[ch[:-1] if closed else ch]
@@ -207,6 +207,7 @@ def raggedness(topo, L, a, b, mask=None):
         if ln < MIN_CHAIN:
             out["fragments"] += 1
             tot_len += ln
+            frag_len += ln
             continue
         n = vn[ch].sum(0)
         n /= max(np.linalg.norm(n), 1e-12)
@@ -216,14 +217,18 @@ def raggedness(topo, L, a, b, mask=None):
         sq += rms * rms * length
         turn += t_abs
         net += t_net
-    measured = tot_len if out["chains"] else 0.0
+    measured = (tot_len - frag_len) if out["chains"] else 0.0
     out["length_mm"] = round(tot_len, 2)
     if out["chains"]:
         out["rms_mm"] = round(float(np.sqrt(sq / measured)), 4)
         out["wiggle"] = round(max(turn - net, 0.0) / measured, 3)
-    # many short fragments = a boundary broken into specks: ragged by definition
-    frag_heavy = out["fragments"] >= 3 and out["fragments"] > out["chains"] * 2
-    out["ragged"] = bool(out["rms_mm"] > RAGGED["rms_mm"] or out["wiggle"] > RAGGED["wiggle"] or frag_heavy)
+    # a boundary of which a quarter or more is loose bits under MIN_CHAIN is broken into specks: ragged by
+    # definition (sub-triangle dust along a decal edge is far below that share and does not count)
+    out["fragment_mm"] = round(frag_len, 2)
+    frag_heavy = out["fragments"] >= 3 and frag_len > 0.25 * tot_len
+    lim_w = RAGGED["wiggle"] if max_wiggle is None else max_wiggle
+    lim_r = RAGGED["rms_mm"] if max_rms is None else max_rms
+    out["ragged"] = bool(out["rms_mm"] > lim_r or out["wiggle"] > lim_w or frag_heavy)
     return out
 
 
