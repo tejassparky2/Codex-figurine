@@ -232,3 +232,17 @@ Append to `projects/<slug>/README.md` and, if anything is new, to `docs/auto_col
 - **Colour checks don't need Cycles.** `quick_view.py` (moderngl; per-face label texture read with
   `gl_PrimitiveID`, flat normals from `dFdx`/`dFdy`, 2x2 supersampling) renders 6 views of a 6 M-face model in
   about 7 s. Keep Blender for the customer images only.
+
+### 2026-12-01 late: family 70th round 7. The method change (report "Leak free figurine colouring methods")
+- **Measure before sending.** `leak_score.py` (islands < 1.5 mm², disallowed colours, raggedness) plus renders of the
+  owner's circled spots (`spots.sh`, 5 s). A round is not sent until the circled spots are visibly fixed.
+- **One 3D regulariser instead of more patch passes:** `crease_cut.py` (alpha-expansion on PyMaxflow; Potts weight =
+  edge length x exp(-dihedral/12 deg) on concave edges, /30 deg on convex). Run it after `thin_lock`, with eyes, frames,
+  teeth and smile lines locked. It removes specks and pulls edges onto creases, but cannot fix a whole object that has
+  the wrong colour.
+- **Whole-object errors** (a skin curl-lock tip, the boy's fringe tips): raised ribbons attached to the hair, above
+  the brows, are hair (face_geo, front-view top-hat > 0.3 mm). Neither 3D relief height nor dihedral patches separate
+  objects on a smooth AI sculpt.
+- **Owner circles map to `corrections.json`:** `pick.py` turns the pixel into a face; then a bucket fill / brush /
+  art-mode line is replayed every rebuild. Faster and safer than a new heuristic.
+- **Check the art before "fixing" a hem:** mom's top ends in a RED stripe; the earlier white-band rule was half wrong.

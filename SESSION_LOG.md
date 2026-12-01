@@ -70,6 +70,43 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 night, round 7: **method change after deep research** (owner: "anything wrong with our workflow?";
+  report `reports/Leak free figurine colouring methods.md`).
+  - **Diagnosis (internal audit):** one 40 px/mm front design seeded from texture, then four patch passes with ~523
+    constants. Hidden faces (undersides, curls, walls) kept texture colours. There was no leak metric, and the locks
+    ran in the wrong order.
+  - **New loop:**
+    - `leak_score.py`: an objective score (islands, disallowed colours, raggedness).
+    - `spots.sh` + `quick_view.py --view`: renders the owner's circled spots in 5 s.
+    - `pick.py`: pixel to face.
+    - `corrections.json` / `corrections.py`: bucket fill, brush or art mode, last in the chain.
+    - Experiments are logged in `color/experiments/LOG.md`.
+  - **Kept:**
+    - `crease_cut.py`: a 3D alpha-expansion graph cut, Potts weighted by edge length and dihedral angle, run after
+      `thin_lock` with frames, eyes, teeth and lines locked. Face islands 258 -> 45, raggedness 63 -> 45.
+    - `face_geo` "sculpted lock tips": raised ribbons hanging from the hair become hair. This fixed grandpa's curl and
+      the boy's fringe.
+    - `mouth_geo`: smooth teeth bands and 0.6 mm unbroken smile lines.
+    - Every mouth now has a decal window.
+    - No white on the grandparents above the trousers.
+    - Mom's last stripe is red, cut by planes at [52.9, 54.7] (the art).
+  - **Rejected:**
+    - E2: crease patches by dihedral (soft creases leak).
+    - E3: 3-D relief objects (brows fuse with forehead wrinkles).
+    - Height-limited curl fill (heights do not separate a lock from wrinkles).
+  - **Result:** face islands 52 (9.0 mm²), raggedness 40.5. Renders `renders/*_v7.png` sent.
+  - **Research facts:**
+    - Tripo segmentation v1 was retired on 2026-12-01; use v2.
+    - Bambu Studio 2.7+ and OrcaSlicer 2.5 import textures as filament colours, but have speckle bugs.
+    - No ML part segmenter separates eyes, brows or lips.
+    - Paid tests waiting for the owner: de-lit re-texture (20 cr), Tripo v2 segment (40 cr), Meshy multicolour (10 cr).
+  - **Disk:** C: 454 GB. The largest folders:
+    - `~/.cache` 35 GB
+    - figurines 38.7 GB
+    - Downloads 18.3 GB
+    - Codex-figurine 15 GB
+    - Documents/voice 7.6 GB
+    - Arduino15 8.2 GB
 - 2026-12-01 late night, round 6 (owner circled: mouths, brows, lash clumps, specs hinge and nose, boy's fringe
   and hem, red in the girl's hair).
   - **`mouth_geo.py`:** mouths from the sculpt. The crease measure is the black top-hat (how far the surface lies below
