@@ -338,7 +338,7 @@ def test_face(tmp):
         d["people"][0]["objects"]["brows"] = None
         d["people"][0]["objects"]["details"] = [{"name": "bindi", "kind": "dot", "colour": "black", "r_mm": 0.6}]
         (jd / "JOB.yaml").write_text(yaml.safe_dump(d))
-        rc1, o1 = run(HERE / "face_design.py", jd / "JOB.yaml", tmp / "fin" / "measure.json", "-o", jd / "face.json")
+        rc1, o1 = run(HERE / "face_primitives.py", jd / "JOB.yaml", tmp / "fin" / "measure.json", "-o", jd / "face.json")
         rc2, o2 = run(HERE / "contacts.py", "apply", jd / "face.json", tmp / "fwork.npz", jd / "out.npz", "--palette",
                       ",".join(HEX), "--stage", "post")
         if rc1 or rc2:

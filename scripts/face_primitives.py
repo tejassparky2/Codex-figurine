@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Face primitives per style from measured landmarks: JOB.yaml + measure.json -> a contacts file.
 
-    python scripts/face_design.py projects/<job>/JOB.yaml intake/measure.json -o face_contacts.json
+    python scripts/face_primitives.py projects/<job>/JOB.yaml intake/measure.json -o face_contacts.json
     python scripts/contacts.py apply face_contacts.json after_crease_cut.npz designed.npz --palette palette.json \
         --stage post
     python scripts/contacts.py specks designed.npz final.npz
@@ -37,7 +37,7 @@ def main(argv=None):
     if a.only:
         meas["heads"] = {k: v for k, v in meas.get("heads", {}).items() if k in a.only}
     d, notes, sizes = FC.design(meas, job)
-    d["note"] = f"written by scripts/face_design.py from {a.measure}; style {job.get('style')}; apply with --stage post"
+    d["note"] = f"written by scripts/face_primitives.py from {a.measure}; style {job.get('style')}; apply with --stage post"
     Path(a.out).write_text(json.dumps(d, indent=1), encoding="utf-8")
     for pid, s in sizes.items():
         if s:

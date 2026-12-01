@@ -233,7 +233,7 @@ PY=~/.venvs/e3d/Scripts/python.exe
 # 1 labels + plane cuts (job chain)
 $PY scripts/contacts.py apply contacts.json a.npz b.npz --palette palette.json --names <names> --stage pre   # grow / proud / cut
 # 3 the job's crease cut, ONCE
-$PY scripts/face_design.py projects/<job>/JOB.yaml intake/measure.json -o face_contacts.json               # eyes, lash, teeth, brows, dots
+$PY scripts/face_primitives.py projects/<job>/JOB.yaml intake/measure.json -o face_contacts.json               # eyes, lash, teeth, brows, dots
 $PY scripts/contacts.py apply face_contacts.json c.npz d.npz --palette palette.json --stage post           # designed shapes
 $PY scripts/contacts.py apply contacts.json d.npz e.npz --palette palette.json --names <names> --stage post  # the job's own primitives / refits
 $PY scripts/contacts.py specks e.npz final.npz        # the ONLY step after designs: merges undesigned pieces < 1.5 mm2
@@ -243,7 +243,7 @@ $PY scripts/object_score.py holes final.npz --palette palette.json --names <name
 
 | New | What | Measured |
 |---|---|---|
-| `face_design.py` + `pipeline/face.py` | measure.json + JOB.yaml + rules -> contacts: eye white = the traced opening as a smooth almond, iris r = ratio x opening (0.52 pixar / 0.80 semi-real) clipped by the lids and equal in both eyes, catchlight (pixar only), lash at the rule width, teeth crescent filling the traced opening to the lip crease, brow / moustache refits, flat dots | Cap bust GLB, nothing typed: iris r 1.487 mm (approved file: 1.49 / 1.39), lash 0.22, no catchlight. Hiker GLB: iris r 2.58 from a 4.97 mm opening, catchlight r 0.78, lash 0.45, teeth 20.4 mm2. Both looked right in a face-frame render (not shown to the owner) |
+| `face_primitives.py` + `pipeline/face.py` | measure.json + JOB.yaml + rules -> contacts: eye white = the traced opening as a smooth almond, iris r = ratio x opening (0.52 pixar / 0.80 semi-real) clipped by the lids and equal in both eyes, catchlight (pixar only), lash at the rule width, teeth crescent filling the traced opening to the lip crease, brow / moustache refits, flat dots | Cap bust GLB, nothing typed: iris r 1.487 mm (approved file: 1.49 / 1.39), lash 0.22, no catchlight. Hiker GLB: iris r 2.58 from a 4.97 mm opening, catchlight r 0.78, lash 0.45, teeth 20.4 mm2. Both looked right in a face-frame render (not shown to the owner) |
 | contact method `refit` | grow, then replace the piece by a designed band (brow / stroke) or a pinned crescent (teeth), cut exactly on the front shell; other pieces of the colour are untouched | selftest: brow wiggle 0.85 -> 0.01 rad/mm, teeth 1.19 -> 0.0, area kept within 10 %. Round 12 on the live job (executor's own version): regressions 11 -> 6 |
 | shapes `polygon`, `clip` | a traced outline as a shape; any shape clipped by another | iris clipped by an almond: 9.83 of 12.57 mm2 |
 | `contacts.py specks` | merge undesigned pieces under 1.5 mm2 into the longest-border neighbour | selftest |
