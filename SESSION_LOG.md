@@ -403,7 +403,10 @@ the shared board.
   35.4 -> 38.5. Not fixed: grandma's hairline bump (follows the sculpted hair edge), mom's temple edge, boy's fringe.
 - whole/final_cut.npz = round 13 (round 12 kept as whole/final_cut_r12.npz). Parts rebuilt (grandma's 976-face
   sliver body dropped again), fix_parts_topology (girl MICRO 0.002), export_parts: pauses grandpa 1, grandma 5,
-  boy 2, dad/girl/mom 0. Gate with slicing: see models/parts/*_gate.txt.
+  boy 2, dad/girl/mom 0. Gate with slicing: grandpa, dad, girl (1.99 % wrong tool), boy PASS; grandma FAIL only on
+  her hand inside the now-closed gold cuff ring (designed); mom FAIL on designed stripes + soles 79.9 %. verify_3mf:
+  all 6 watertight, 1 body. PRINT_NOTES.md regenerated. Renders sent (Cycles front + head close-ups,
+  renders/r13_circles_before_after.jpg). Not opened in the Snapmaker Orca GUI, not printed.
 - Fable phase 3 launched (background): precise checker (3D objects, art + sculpt), clean boundaries by construction,
   colour_cut.py + thin-object locks, open-source research (RoMa/LoFTR, PartField, P3-SAM, face parsing), benchmarks.
 
