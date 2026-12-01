@@ -489,3 +489,17 @@ the shared board.
   the shared version cuts the walk into simple loops. Git records a move as a rename only when the stub at the old
   path is added in a LATER commit.
 - All six selftests pass: 25, 105, 17, 98, 49, 25. Next: before/after benchmarks on four past jobs.
+
+### Pipeline improvement (Fable), benchmarks (2026-12-02)
+- Commits a48b6ab (print notes: no "Black -> Black"), 922d502 (Measured sections). Tables and limits:
+  `pipeline/README.md` "Measured"; summary: `docs/WORKFLOW_V2.md` section 10.
+- Tail replay (soles -> specks -> export -> gate -> preview) on the delivered cap bust, hiker, family #00025 and
+  garland files: islands 9 -> 5, 19 -> 7, 72 -> 10; soles 71 -> 84 %, 73 -> 82 %, 15 -> 88 %; plans match the records
+  (hiker upright with 3 pauses, garland no plan = exit 2). Edges are NOT smoother; the hiker's gate leak stays.
+- `autocheck.py`: 252 findings on the first-time-approved cap bust, 896 on the hiker; recall on family 70th round 13
+  circles 14 of 17 with 1370 findings. `--fix` made the hiker worse (islands 19 -> 518): measure only.
+  `regularize_labels.py` at one global radius: little gain, harmed unprotected small objects on 2 of 4 files.
+- Learnt: run `specks` and `regularize` only with a `designed` / protect array (garland lost eye details without
+  one); `fig.py soles` and `print_gate` measure sole contact differently (82 % vs 72.8 % on one file).
+- Not done: `colour_cut.py` (the one colour cut), thin-object locks, a full rebuild of a past job from JOB.yaml,
+  any slice or print of a re-made file, a calibrated automatic leak checker (next target; spec in the README).
