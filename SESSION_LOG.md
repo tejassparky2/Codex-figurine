@@ -387,6 +387,26 @@ the shared board.
 
 ---
 
+### Family 70th, round 13 (2026-12-02 night)
+- Owner: 4 more circled screenshots ("still many leaks ... auto check all and fix it, want no leaks") and the goal for the
+  whole system: GLB + 2D art in, leak-free colours out, print in 1-2 tries; then "use my complete pc, download any
+  open-source models/tools, run Fable plans build" (memory: auto-check-before-sending, downloads-under-100mb-ok).
+- New shared tools: scripts/autocheck.py (render-based leak finder, six views, recall vs owner circles; `--fix` does
+  NOT converge - measure only), scripts/regularize_labels.py (smooth_mm: Gaussian majority in a 3D ball, isotropic in
+  mm; despeck with protect/zone/labels; the graph-diffusion regularize() made contour-split edges wavy - avoid).
+- Job chain: color/r13_chain.sh = cuff_ring.py (grandma's cuff is a full gold ring) -> regularize_job.py (hair/skin
+  0.9 + 0.3 mm in head windows, brow bands excluded; teeth 0.5 mm) -> r13_targeted.py (dad's sideburns end where the
+  art ends them; brows 0.35 mm; lashes 0.2 mm; girl's thumb) -> r13_finish.py (3D specks < 0.6 mm2, face < 1.5 mm2).
+  Tried and dropped: snapping hairlines to the art design (grey streaks where art and sculpt disagree).
+- Measured (round 12 -> 13): owner fixtures 52 -> 55 of 114; autocheck findings 1281 -> 1128; leak score body
+  islands 600 -> 479, face islands 3 -> 7 (3.3 mm2, mostly slivers inside the protected eye drawings), raggedness
+  35.4 -> 38.5. Not fixed: grandma's hairline bump (follows the sculpted hair edge), mom's temple edge, boy's fringe.
+- whole/final_cut.npz = round 13 (round 12 kept as whole/final_cut_r12.npz). Parts rebuilt (grandma's 976-face
+  sliver body dropped again), fix_parts_topology (girl MICRO 0.002), export_parts: pauses grandpa 1, grandma 5,
+  boy 2, dad/girl/mom 0. Gate with slicing: see models/parts/*_gate.txt.
+- Fable phase 3 launched (background): precise checker (3D objects, art + sculpt), clean boundaries by construction,
+  colour_cut.py + thin-object locks, open-source research (RoMa/LoFTR, PartField, P3-SAM, face parsing), benchmarks.
+
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
   (second body, coincident with the girl's part) - dropped. fix_parts_topology.py (new): micro-edge collapse + nudge of
