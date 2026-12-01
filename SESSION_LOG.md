@@ -387,6 +387,20 @@ the shared board.
 
 ---
 
+### Family 70th, round 10 (2026-12-01 night)
+- Colours: cap-bust brows, crescent teeth, no smile lines, lens lines removed, grandma's cuffs cleaned.
+  Leak score 12 face islands (2.0 mm2), raggedness 36.6 (round 9: 19 / 2.8 / 44.1; first R10 run 1274).
+- Root cause of the lens lines: the front design's frame is ~0.5 mm wider than the rim, so cheek seen past the rim was
+  painted frame and locked; the +-5.5 mm eye boxes hid it from every cleanup. Fixed in lens_clear.py
+  (frame_depth_check, frame_object min-cut, eye protection = the drawn eyes) and crease_cut.py (visibility-limited locks).
+- run_chain.sh now runs lens_clear.py after apply_sam.py; planecut.py has cuff_fix (straight_cuts.json grandma_cuffs).
+- Customer Cycles renders sent (family70_front, close_heads_left/right). Waiting for the owner.
+- Fable (improvement agent) Phase 1 written: docs/WORKFLOW_V2.md, docs/RULES.md, docs/LIVE_JOB_METHODS.md;
+  waiting for the owner's decisions before Phase 2. Opus runs jobs, Fable improves the pipeline.
+- Next: owner verdict -> build_parts (fix_pinches) -> export_parts (upright) -> verify_3mf + print_gate --slice per part.
+
+---
+
 ## Rules learned (newest first)
 - **2026-12-01:** NO hand-painting. Split parts, add pause swaps and re-plan the tilt first.
   Paint only the leftovers, with their area stated (CLAUDE.md § Hand-painting; memory minimize-hand-painting).

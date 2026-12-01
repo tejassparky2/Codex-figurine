@@ -1,0 +1,286 @@
+# RULES — one source of truth for owner rules
+
+Status: Phase 1 draft, 2026-12-01. Not yet approved by the owner. When approved, this file wins over
+`CLAUDE.md`, the memory folder, `docs/COLORING_PLAYBOOK.md`, `docs/auto_coloring.md`, the skills and every
+job README. Those files should then link here instead of restating rules.
+
+How to read it:
+- Every rule has a source. `MEM/x` = `~/.claude/projects/C--Users-tejas-Documents-figurines/memory/x.md`.
+  `CF` = `C:\Users\tejas\Documents\Codex-figurine`. `P` = `projects\`.
+- The newest owner rule wins. Where sources disagree, section 9 settles it, with the evidence. Approved and
+  printed jobs outrank unprinted ones.
+- "OWNER CONFIRM" marks a settlement the owner still has to say yes to (listed again in section 10).
+
+---
+
+## 1. Money and approval
+
+| # | Rule | Source |
+|---|---|---|
+| 1.1 | No Tripo, Meshy or fal spend without the owner's approval of that specific spend. | CLAUDE.md "Two hard gates"; MEM/downloads-under-100mb-ok |
+| 1.2 | `projects/<job>/approved/` is the only input to 3D. An empty folder stops the job. | CLAUDE.md |
+| 1.3 | Save every Tripo task id to `tasks.json` at once. Never delete one (Tripo has no task list). | CLAUDE.md "Cost model" |
+| 1.4 | Costs: H3.1 multi-view 55, H3.5 60 (20-75 min; can fail silently and refund), re-texture with Remove Lighting 20, segmentation 40. | SESSION_LOG.md 2026-11-30; MEM/tripo-h35-preview; MEM/retexture-delight-paintcolor |
+| 1.5 | Do not change the Studio art prompts (`website/yourideas3d/lib/ai/render.ts`) without asking. | task brief; render.ts is the live prompt |
+| 1.6 | Downloads under 100 MB need no approval; Tripo exports at any size are fine. | MEM/downloads-under-100mb-ok |
+| 1.7 | Never put customer models, photos or names on GitHub or any outside service. `Codex-figurine` is public. | SESSION_LOG.md rules |
+| 1.8 | Weld the GLB and count open edges before paying for `convert_model`; it is often already watertight. | MEM/glb-often-printable-skip-convert; EXP-070 |
+
+## 2. Style words
+
+| Word | Meaning | Source |
+|---|---|---|
+| Pixar | Chibi caricature: big head, big round eyes, small smooth toy body. Still the person (hair, beard, smile, face shape). | MEM/pixar-style-means-chibi |
+| Semi-realistic / realistic | Natural proportions. The face must match the approved render exactly. | MEM/printed-eye-construction |
+| Ask | When a job does not say which style, ask before any art. | task brief |
+| Statue / funky / funko | Older style names still in `scripts/styles.py`. Map to a `style:` value in JOB.yaml; do not invent a third eye rule. | scripts/styles.py |
+
+## 3. Art before Tripo
+
+| # | Rule | Source |
+|---|---|---|
+| 3.1 | Pixar: attach a `projects/style_reference/` example to every prompt. | MEM/pixar-style-means-chibi |
+| 3.2 | Plain solid clothes, borders only. Simplify the front first, then derive sides. | MEM/plain-dress-with-borders |
+| 3.3 | Solid hair and beard: no wisps, no speckle. | MEM/solid-hair-no-stray-strands |
+| 3.4 | 5 fingers per hand, checked in the art and again on the mesh. | SESSION_LOG.md "Rules learned" 2026-11-30 |
+| 3.5 | Nothing cropped (Tripo cannot rebuild a cut-off figure). | MEM/tripo-fails-truncated-crops |
+| 3.6 | Remove bindi, tilak, kaala tika and moles from the art; paint them flat after. Never a bump. | MEM/bindi-always-flat-paint; EXP-093 |
+| 3.7 | Bride: hair pulled back, long thick jasmine veni down her back. No bun, no plait in front. | MEM/bride-hair-jasmine-veni |
+| 3.8 | Couples facing each other: front + back views only. Groups: front only. ChatGPT side views re-pose people. | MEM/chatgpt-side-views-lose-pose; P/family_70th_birthday/README.md |
+| 3.9 | Bad hands: add the missing finger to the original Tripo hand, or regenerate. No SDF hands, no procedural re-poses. | MEM/fix-hands-add-finger; P/family_70th_birthday/README.md "DECISION, keep Tripo's original arms" |
+| 3.10 | Crumpled cheek bands on a Tripo face cannot be smoothed out; regenerate. | MEM/tripo-crumpled-cheek-bands |
+| 3.11 | A face that has to read needs size: a 150 mm couple gives ~20 mm heads; say so before colouring, or print the bust. | MEM/figurine-faces-need-scale |
+
+## 4. Colour
+
+| # | Rule | Source |
+|---|---|---|
+| 4.1 | Zero hand-painting. Fix order: (1) split into parts that each fit 4 heads, glued on the base; (2) pause swaps at the print tilt; (3) re-plan tilt or a part's orientation; (4) merge a colour, only with the owner's OK. State leftover paint in mm2. | CLAUDE.md "Hand-painting"; MEM/minimize-hand-painting |
+| 4.2 | Palette only from spools on the shelf (list in MEM/filament-stock). | MEM/filament-stock |
+| 4.3 | Never black inside a mouth. No smile lines or creases (2026-12-01). Teeth = one smooth white crescent pinned at the mouth corners. Lips stay skin (lipstick rejected). No pink or grey in the mouth. | task brief sec. 2; JOB_SPEC_TEMPLATE.md "Why this exists"; P/couple_garland_bust3 leaks |
+| 4.4 | Hair, brows, moustache: solid smooth shapes. Two-tone hair prints one grey and is dry-brushed. | MEM/two-tone-hair-dry-brush |
+| 4.5 | Glasses: complete solid rims and hinges. Nothing frame-coloured on lenses, cheeks or nose. | SESSION_LOG.md family 70th rounds 6-9 |
+| 4.6 | Colour edges are smooth like the art: cut triangles along the boundary, never ship triangle sawtooth. | MEM/clean-edges-contour-split |
+| 4.7 | Colour from geometry and the approved art; the Tripo texture is evidence only. Hidden walls and undersides take the colour of the object they belong to. | reports/Leak free figurine colouring methods.md; CF neon works/g_hiker/METHOD.md L10-18 |
+| 4.8 | Measure every round before sending (leak score, circled spots re-rendered). Circles become `corrections.json` lines and regression fixtures. | MEM/measure-colour-rounds |
+
+### 4.9 Eyes, Pixar (every Pixar job)
+- White almond = the sculpted opening. Never a fitted ellipse, never a texture blob.
+- Big round BLACK iris, radius 0.52 x opening height, clipped by both lids, so it touches both lids.
+- One white catchlight dot, upper right of the iris, same side on both eyes, radius 0.3 x iris radius.
+- Thick black upper lash, 0.45-0.5 mm at 150 mm. No lower line.
+- Never brown irises. Never Tripo texture eyes.
+- Source: MEM/printed-eye-construction "PIXAR printed eyes, owner's reference prints (2026-12-01)";
+  reference photos `projects/style_reference/pixar_printed_owner_*`.
+
+### 4.10 Eyes, semi-realistic
+- Never enlarged. Keep the sculpted opening and the approved render's eye size.
+- Big black iris, radius 0.8 x VISIBLE opening height, clipped by the lids.
+- Same radius, same opening height at the iris, same gaze in both eyes.
+- Thin upper lash (0.22 mm as approved; see 9.2). NO catchlight.
+- Trace openings on the grey sculpt, never only on the texture.
+- Turned heads: design in the FACE frame, one mirrored almond.
+- Brows = the full sculpted shape.
+- Source: MEM/printed-eye-construction (2026-11-21, 11-22, 11-28 entries); P/cap_bust/README.md (approved).
+
+## 5. Print
+
+| # | Rule | Source |
+|---|---|---|
+| 5.1 | Default tilt -34.5 deg about X, face to the sky, so supports never touch a face. | MEM/print-tilt-face-up |
+| 5.2 | If no 4-head pause plan exists at the tilt, print upright and say so in the print notes. | CLAUDE.md (2026-12-01) |
+| 5.3 | Every pause and head plan is computed at the print tilt. | CLAUDE.md "Print orientation" |
+| 5.4 | Count colours at every height with a 0.3 mm margin. More than 4 at one height = no plan at that tilt; name the colliding colours and offer merge / smaller tilt / upright. | CLAUDE.md |
+| 5.5 | Quote hand-paint area upright vs tilted side by side when both leave paint. | MEM/print-tilt-face-up (2026-11-28) |
+| 5.6 | Several people: split per person, glue on the base. Local split first; Tripo segmentation allowed if ours is poor (40 credits, needs approval). | CLAUDE.md (2026-12-01) |
+| 5.7 | Plane-cut soles flat: at least 80 % of the footprint in contact. | MEM/flat-soles-for-gluing; JOB_SPEC_TEMPLATE.md sec. 5 |
+| 5.8 | Base: text only. No heart or ornament unless asked. | MEM/base-no-heart-unless-asked |
+| 5.9 | Deliver `paint_color` only. Never colorgroup, never basematerials (Snapmaker Orca imports them blank). | CLAUDE.md; P/barista/README.md |
+| 5.10 | During a pause any head can be unloaded and loaded; which head is mounted does not matter. | MEM/tilt-breaks-height-swaps (owner 2026-11-18) |
+| 5.11 | After a U1 firmware update, gaps in prints are a per-toolhead z-offset problem, not the model. | MEM/u1-per-toolhead-zoffset |
+
+## 6. Delivery
+
+| # | Rule | Source |
+|---|---|---|
+| 6.1 | Every file gets `verify_3mf.py` and `print_gate.py --slice`. | CLAUDE.md "Handoff reporting" |
+| 6.2 | The report states: path, W x D x H, filament count with hex list, watertight / open edges / bodies, face % per colour, deviations from the approved art, and which checks were actually run. Say plainly if it was never opened in a slicer. | CLAUDE.md |
+| 6.3 | Print notes state the tilt and the pause heights at that tilt. | CLAUDE.md |
+| 6.4 | Before calling anything done: render the EXPORTED file from every side and show large face close-ups. | MEM/verify-before-declaring-done |
+| 6.5 | Never sign off from `colorize_3mf.py --preview` or from slicer screenshots. | EXP-020; CLAUDE.md |
+
+## 7. Previews for the customer
+
+| # | Rule | Source |
+|---|---|---|
+| 7.1 | Filament colours + designed eyes. Never the Tripo texture. | MEM/previews-in-slicer-colours |
+| 7.2 | Flat-lit, no ambient-occlusion shadow look. | MEM/previews-normal-not-shadow |
+| 7.3 | Hero render = straight FRONT full figure, never 3/4. | MEM/hero-render-recipe |
+| 7.4 | Always a turnaround: front / right / back / left, one locked lens. | MEM/always-four-side-turnaround |
+| 7.5 | Plain light studio sweep. No props, no wood. | MEM/renders-no-props |
+
+## 8. Working rules for agents
+
+| # | Rule | Source |
+|---|---|---|
+| 8.1 | Read `SESSION_LOG.md` first; update and commit it after each step; stage specific paths only, never `git add -A`. | SESSION_LOG.md; MEM/figurines-stage-specific-paths |
+| 8.2 | Never write `.env`. | CLAUDE.md |
+| 8.3 | On Windows a stopped run can leave python children alive; kill them before rerunning. | MEM/taskstop-leaves-children-windows |
+| 8.4 | Re-fit geometry numbers on every new mesh; never reuse another model's millimetres. | MEM/fit-geometry-per-model |
+| 8.5 | One agent owns a job's colouring at a time (new in V2; see WORKFLOW_V2.md section 8). | CF neon works/AUDIT.md; reports internal audit |
+
+### Never retry (measured failures)
+
+| Method | Evidence |
+|---|---|
+| Majority filter as the leak cure by itself; ICM as the main method | EXP-038, EXP-092 (kept only as the tail step `mode_filter.py` before contour split) |
+| `--black-chroma` without a mid-dark slot | EXP-022, EXP-030 |
+| k-means texture routing as the colour decision | EXP-033, EXP-088 |
+| Dihedral crease patches (E2), relief-object absorption (E3), height-limited curl fill (E6) | P/family_70th_birthday/color/experiments/LOG.md |
+| Enlarged eyes, ellipse eyes, texture-blob eyes, brown irises | MEM/printed-eye-construction |
+| Re-rendering a realistic face to get printable eyes | EXP-063 |
+| Mouth sculpting, smile-line painting, lipstick | CF man-with-drink-r4 (21 mouth variants); JOB_SPEC_TEMPLATE.md |
+| Two-tone hair in print | MEM/two-tone-hair-dry-brush |
+| PyMeshFix on small parts; repeated repair passes | EXP-067 |
+| ChatGPT side views of couples or groups | MEM/chatgpt-side-views-lose-pose |
+| `ai_completion` to close segmented parts | EXP-018 |
+| colorgroup / basematerials delivery | EXP-036; P/barista/README.md |
+| Single-ray frame lock; raised-ring frame test; "chunky parts within 0.5 mm of the frame" | SESSION_LOG.md family 70th |
+| Joining two separately generated people | P/tripo_body_join, P/separate_couple_generation (about 730 credits, nothing accepted); EXP-078, EXP-084 |
+| Procedural arm re-poses (cut + swing, bend + twist) | P/family_70th_birthday/README.md |
+| contour_split `--iter 2` or more | P/couple_garland_bust3 README ("ITER 2 ate thin eye-white crescents"); CF PLAYBOOK L152, L224 |
+| Z clamp on faces after contour split | CF neon works/g_hiker/METHOD.md step 7 |
+
+---
+
+## 9. Contradictions settled
+
+### 9.1 Iris radius (0.52 / 0.55 / 0.56 / 0.62 / 0.7 / 0.8 / ~1.05 x opening)
+The numbers measure different things in different styles.
+- **Pixar: 0.52 x opening height.** This is the owner's newest rule, written from his own printed
+  reference figures (MEM/printed-eye-construction, 2026-12-01). The garland rule "radius = opening
+  half-height" (0.50) and Gemini's hiker (r 3.22 in a 5.73 mm opening = 0.56; CF `neon works/g_hiker`) agree
+  within drawing error.
+- **Semi-realistic: 0.8 x VISIBLE opening height, clipped by the lids.**
+  - 0.55 and 0.62 were tried on the barista and "read as a dot" (P/barista/tools/fix_r3.py L85-89; MEM).
+  - 0.7 is only a floor in the cap bust code (`R = max(texture r, 0.7*h)`, CF `claude works/cap-bust/tools/design.py`);
+    the approved cap bust used r 1.49 / 1.39 mm (P/cap_bust/README.md).
+  - 1.05 is man-with-drink measured against the traced lid points; against the visible height the same eye is
+    2.3 / 2.8 = 0.82 (MEM/printed-eye-construction).
+  - 0.38 (family #00025 `roundify.py`) is a pupil, not an iris, and its automatic printed-eye attempt "made
+    black blobs" (CF `claude works/family-00025` README).
+  - Exception: when the visible opening is under about 0.7 mm the iris is capped so white shows on both sides
+    (army couple v7: almond 2.72 x 0.61 mm, r 0.50; P/couple_army_doctor/README.md). That is a face-scale warning
+    (rule 3.11), raised at the feasibility stage, not a new ratio.
+
+### 9.2 Lash width (0.20-0.40 mm vs a 0.4-0.8 mm printable minimum)
+- **Pixar: 0.45-0.5 mm** (owner rule 2026-12-01). At or above one 0.4 mm nozzle line.
+- **Semi-realistic: 0.22 mm, as drawn on the approved cap bust** (P/cap_bust/README.md) and on the printed army
+  couple (P/couple_army_doctor/README.md).
+- The printability evidence is missing: no job README records whether a 0.22 mm (or 0.12 mm) lash came out in
+  plastic, and no G-code was checked for it. Slicer documentation says features under about 0.1 mm are dropped and
+  thin ones are widened toward 0.34 mm (Bambu wall-generator wiki); community reports say lines under 0.5 mm "get
+  lost or blob". So 0.22 mm is an approved LOOK in the preview, not a proven print.
+- Settlement: keep 0.22 mm for semi-realistic because the approved job wins. Phase 2 adds a G-code check that
+  reports, per designed feature, whether its filament is actually extruded there. **OWNER CONFIRM:** if the check
+  shows semi-realistic lashes drop out, raise them to 0.40 mm (the Codex PLAYBOOK L16 / L67 "lines >= 0.4 mm").
+
+### 9.3 Pause margin (0.25 / 0.3 / 0.5 / 1.0 mm)
+These are three different checks, and each keeps its own number:
+- **0.3 mm = colour-counting margin** when testing whether a plan exists at a tilt (CLAUDE.md;
+  `scripts/pause_plan.py --margin`, default 0.3).
+- **0.5 mm = minimum gap between the last old-colour face and the first new-colour face around a pause.** The only
+  sliced and printed plan used ">= 0.5 mm, asserted" (army couple v6/v7, P/couple_army_doctor/README.md). The
+  0.25 mm in `scripts/export_paint.py` L69 and in the v1-v5 exporters was never printed; Phase 2 raises it to 0.5.
+- **1.0 mm = design target** when the gap can be made by a plane cut before contour split (Gemini's method, gaps
+  0.90-2.01 mm; CF `neon works/g_hiker/out/print-notes.txt`). `pause_plan.py assign_heads_segments(min_gap=1.0)`
+  already uses it.
+- Rule: plan at 0.3, design for 1.0, refuse to export under 0.5.
+
+### 9.4 contour_split iterations
+- **`--iter 0 --t-iter 4`** is the default (tool defaults; CF PLAYBOOK L152-153).
+- `--iter >= 2` is banned (ate eye-white crescents).
+- `--t-iter 10` is allowed on garments: it is what produced the delivered family v10 (docs/COLOUR_CHAIN.md).
+- `--iter 1 --t-iter 6 --protect-folds 20` only on strap and garment edges with a keep mask over faces
+  (CF g_hiker METHOD step 7).
+- Always after plane cuts and locks, exactly once per build.
+
+### 9.5 `--black-chroma` default
+Off. It only helps when the palette has a mid-dark slot (EXP-022, EXP-030). In Workflow V2 the texture no longer
+decides colours, so the flag matters only in the legacy `colorize_3mf.py`.
+
+### 9.6 Pixar head size (1/3 vs 40-50 %)
+**About 40 % of the figure's height.** The live Studio prompt asks for 45-50 % and then always runs a
+proportion fix to "about 40 %" (`website/yourideas3d/lib/ai/render.ts` L61, L65, L87). "About a third"
+(MEM/pixar-style-means-chibi, 2026-11-17) is older wording. Rule 1.5 forbids changing the prompt, so the prompt wins.
+
+### 9.7 Slicer version and the CLI crash
+- Check slices use **upstream OrcaSlicer 2.4.2** at `C:\Program Files\OrcaSlicer\orca-slicer.exe` (file version
+  read on 2026-12-01: 2.4.2; `scripts/slice_cli.py` L43; EXP-094).
+- The Snapmaker Orca CLI crashes on these files (SESSION_LOG.md 2026-11-30: "Snapmaker Orca 2.4.1 still
+  crashes"; P/cap_bust/README.md). The owner slices in the Snapmaker Orca GUI.
+- So a CLI slice is a CHECK, not the print file. The report must say "sliced with upstream OrcaSlicer 2.4.2 CLI;
+  not opened in Snapmaker Orca" unless the owner's own G-code was verified.
+
+### 9.8 Orca "Add pause" vs `insert_m600.py`
+- The owner adds pauses in the GUI: Preview, layer slider, right-click, "Add pause". It writes
+  `machine_pause_gcode`, which is M600 on the U1 (CLAUDE.md "When the owner sends a G-code").
+- `scripts/insert_m600.py` edits G-code we do not deliver. Keep it only to add pauses to our own check slice.
+- Print notes give the pause as a height at the print tilt AND a layer number for his layer height.
+- When he sends a G-code: `verify_gcode.py --model ... --detect --expect-pause ...` and report any missing pause.
+
+### 9.9 Tilt vs upright
+Try -34.5 deg first. If no 4-head plan exists there, plan upright and say so (rule 5.2, newest). The hiker
+"I want it tilted" (2026-11-27) is superseded by the 2026-12-01 rule. Upright prints need support blockers on
+faces or "on build plate only" supports (CLAUDE.md option c).
+
+### 9.10 Skin hex (#DEA485 vs #E2C4A6)
+Two hexes, two jobs:
+- **3MF `filament_colour` (slicer swatch): `#E6BAA8`**, the Numakers Apricot swatch (#E5BAA9 on the product
+  page). It is in the approved cap bust and the printed family file (P/cap_bust/README.md;
+  P/family_portrait_compare/output_r2/README.md; `scripts/export_paint.py` example).
+- **Previews and renders: `#DEA485`**, measured from the owner's own prints after he rejected #E2C4A6 as "too
+  bright" (MEM/filament-stock "CORRECTION, later on 2026-11-17"; `projects/pixar_filament_color.py` L15).
+- `#E2C4A6` and `#E8A87C` are retired. `#E2C4A6` appears in no job file; only the memory index line still
+  carries it. **OWNER CONFIRM**, because the Phase 1 brief quoted #E2C4A6.
+
+### 9.11 trimesh in job tools vs "no trimesh in the pipeline"
+Five scripts import trimesh today: `meshops.py`, `crease_snap.py`, `colorgroup_to_painted.py`, `figurine2.py`,
+`verify_3mf.py`. The reason for the rule (CLAUDE.md "Architecture note") is that general loaders re-weld vertices
+and drop paint. Restated rule: **no general mesh loader on the read/write path of a deliverable; 3MF and GLB go
+through `mesh3mf.py` / `glbread.py` only.** trimesh and embreex may be used for ray casting and for the
+independent second opinion in `verify_3mf.py`, always with `process=False`.
+
+### 9.12 Couple heights
+CLAUDE.md says "man 120, woman 110, run separately". No job in `projects\` or in Codex-figurine did that; every
+couple is one 150 mm mesh (the one size-keyed pair measured 149.9 / 129.1 mm, P/separate_couple_generation/regen_v2),
+and separate generation plus joining cost about 730 credits with nothing accepted. Settlement: **a couple or
+group is generated as ONE mesh at the ordered height (150 mm unless the job says otherwise) and split per person
+afterwards (rule 5.6). Single figures and busts default to 120 mm.** OWNER CONFIRM (retires the 120/110 line).
+
+### 9.13 Tripo segmentation v1
+Treat v1 as retired and pin `--seg-model v2.0-20260430`. SESSION_LOG.md (round 7 research facts) says v1 was
+retired on 2026-12-01; CLAUDE.md says the date was unconfirmed on 2026-11-30. It could not be tested here (API
+key 403, and the call costs 40 credits). The first approved use confirms it.
+
+### 9.14 Smaller disagreements
+| Topic | Settlement | Evidence |
+|---|---|---|
+| U1 colour budget "5" (MEM/printer-snapmaker-u1, September) | 4 heads; more colours only by pauses or parts | CLAUDE.md; every 2026-11 job |
+| "Ship OBJ+MTL fallback", "always pass --obj" | Not needed for paint_color delivery; keep only in the legacy tool | No owner request for an OBJ in any November job README |
+| "Colour from Tripo's texture, not the projected art" (MEM/clean-edges, 2026-11-18) | Superseded: art + geometry decide, texture is evidence | EXP-090, EXP-095; SESSION_LOG.md round 7 |
+| Mode filter radius | 0.5 mm, 60 %, 3 passes, with protect masks | docs/COLOUR_CHAIN.md (identical to delivered v10) |
+| `figurine-colorize/SKILL.md` L110 "colorgroup is the default" | Wrong; skills are rewritten in Phase 2 | SESSION_LOG.md "Known stale guidance" |
+| `scripts/styles.py` L96 allows "dark brown or black" irises | Black only | rule 4.9 |
+| Speck size limit | 0.3 mm2 in `print_gate.py`, 1.5 mm2 in `leak_score.py`, 0.20 mm2 in neon | Keep 0.3 as the gate (FAIL) and 1.5 as the score (report) |
+
+---
+
+## 10. Owner decisions still open
+1. Semi-realistic lash width if the G-code check shows 0.22 mm does not print (9.2).
+2. Confirm skin hexes: `#E6BAA8` in the 3MF, `#DEA485` in previews (9.10).
+3. Retire "man 120 / woman 110, run separately" (9.12).
+4. Pixar head size wording: 40 % (9.6).
+5. One agent per job (8.5): which agent colours which job.
+6. Paid checks waiting since 2026-12-01: de-lit re-texture 20 cr, Tripo v2 segmentation 40 cr, Meshy multicolour
+   10 cr (SESSION_LOG.md round 7).
