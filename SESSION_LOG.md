@@ -80,6 +80,10 @@ the shared board.
   Then propose split points and a colour plan per part (~10 colours on 4 heads). **Height 150 mm** (owner, 2026-12-01).
 
 ### Family #00025 (`projects/family_portrait_compare/`)
+- **2026-12-01: v11-neon (Gemini) strength check.** Solid overall: 0.52 % of the surface is under 1 mm.
+  - Weakest part: both adults' glasses frames, ~0.8 mm deep rings standing off the face.
+  - Supports are build-plate only and the print is tilted face-up, so supports should not touch the glasses.
+  - Shipping risk: the glasses. Tool: `scripts/strength_check.py` (2 m 45 s on 1.96 M faces). Details in output_r2/README.
 - **2026-11-30 18:25: v10 delivered to Downloads (`Family-00025-U1-150mm-v10-clean-edges.3mf`), after "fix colour leaks, smooth edges".**
   - Added to the r5 chain: frames.py and modefilter.py. Details are in `output_r2/README.md` and `docs/COLORING_PLAYBOOK.md` (2026-11-30).
   - verify passed. Pause plan unchanged. NOT sliced.
