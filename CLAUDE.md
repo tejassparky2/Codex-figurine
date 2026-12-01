@@ -35,8 +35,22 @@ endpoint, so an id that never reached disk is a paid-for orphan.
 
 ## State of the build
 
-**Verified offline, 25/25 passing** — run `python scripts/selftest.py` (no keys,
-no network, no credits). Covers the 3MF round trip in both encodings, GLB
+**Default workflow = Workflow V2 (2026-12-02).** Rules: `docs/RULES.md`. Design:
+`docs/WORKFLOW_V2.md`. Tools, measurements and limits: `pipeline/README.md`.
+Order of every job: JOB.yaml → intake → plan → colour → contacts pre → crease cut →
+contacts post → specks → soles → parts → export → gate → preview → base.
+Shared and tested: `fig.py` (JOB.yaml, measure, plan, soles, parts, export, gate,
+base), `intake.py`, `mesh_fix.py`, `contacts.py`, `face_primitives.py`,
+`circles.py`, `object_score.py`, `kit.py`, `export_paint.py`, `preview_sheets.py`.
+Still job code: the colour labels and the crease cut (the one shared colour cut is
+not built). Retired P1/P2 tools are in `scripts/legacy/`; a stub at each old path
+keeps old commands and imports working. `scripts/` is the one source: do not copy
+`prep_glb.py`, `repair.py`, `orient.py` or `decal_refine.py` from an old job folder.
+
+**Verified offline** — six selftests, no keys, no network, no credits (counts on
+2026-12-02): `selftest.py` 25, `selftest_p2.py` 105, `selftest_gate.py` 17,
+`selftest_pipeline.py` 98 (GPU cases skip without a GL context),
+`selftest_build.py` 49, `selftest_consolidate.py` 25. `selftest.py` covers the 3MF round trip in both encodings, GLB
 parsing and texture sampling, the whole Stage 4 colour path, `--black-chroma`
 taking black from 41.5% → 14.6% on a fixture built to reproduce the
 ambient-occlusion defect, `--open` removing thin bands while keeping thick ones,
@@ -84,8 +98,24 @@ python -m pip install -r scripts\requirements.txt
 Set-Content .env "FAL_KEY=<key>"          # Claude cannot write .env for you
 Add-Content .env "TRIPO_API_KEY=<key>"
 
-python scripts\selftest.py                # 25 offline checks, free
+$py = "C:\Users\tejas\.venvs\e3d\Scripts\python.exe"     # the venv every V2 tool runs in
+foreach ($t in "selftest","selftest_p2","selftest_gate","selftest_pipeline","selftest_build","selftest_consolidate") { & $py scripts\$t.py }
 
+# a job (default workflow; the full command list is README.md § Script reference)
+$J = "projects\<job>"
+& $py scripts\fig.py init $J --product figure_group --style pixar --height 150   # JOB.yaml
+& $py scripts\fig.py validate $J\JOB.yaml
+#   -> art, owner approves the render AND the Tripo spend; GLB saved to $J\models\
+& $py scripts\fig.py measure $J\JOB.yaml $J\models\x.glb $J\intake              # intake
+& $py scripts\fig.py plan $J\JOB.yaml rough_or_final.3mf                         # plan before colouring
+#   colour -> contacts.py --stage pre -> crease cut -> face_primitives.py + contacts.py --stage post -> contacts.py specks
+& $py scripts\fig.py parts $J\JOB.yaml final.npz parts\ --person person.npy --soles   # or: fig.py soles
+& $py scripts\fig.py export $J\JOB.yaml $J\models\parts\ (gci parts\*.npz).FullName --slice
+& $py scripts\fig.py gate $J\JOB.yaml (gci $J\models\parts\*.3mf).FullName --npz (gci parts\*.npz).FullName --slice
+& $py scripts\preview_sheets.py (gci $J\models\parts\*.3mf).FullName -o $J\renders --measure $J\intake\measure.json
+& $py scripts\fig.py base $J\JOB.yaml $J\base --figure (gci parts\*.npz).FullName --render
+
+# old path (P1/P2 texture router), still runnable
 python scripts\live_test.py --stage 12    # Stages 1-2, cents, stops at the gate
 #   -> projects\livetest\review.pdf ; copy chosen PNG into approved\
 python scripts\live_test.py --stage 3456  # Stages 3-6, SPENDS CREDITS
@@ -96,8 +126,9 @@ specifies — it is a driver, not a reimplementation. It uses whatever photos ar
 already in `projects/<slug>/input/`, and generates a synthetic portrait of a
 fictional person only if that folder is empty.
 
-Individual scripts are documented in `README.md` § Script reference, and every
-one has a real `--help`.
+Individual scripts are documented in `README.md` § Script reference and
+`pipeline/README.md`, and every one has a real `--help`. The four skills in
+`.claude/skills/` describe the same default workflow.
 
 ## Conventions
 

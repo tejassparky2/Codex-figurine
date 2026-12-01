@@ -1,158 +1,99 @@
 ---
 name: pixar-figurine-render
-description: Stages 1-2 of the figurine pipeline - turn a client photo into a stylised, printable-looking figurine render and a review PDF. Use when asked to pixarify a photo, make a figurine render, prep photos for a figurine job, or build a client review PDF. STOPS at the human approval gate; never spends 3D credits.
+description: The start of a figurine job - JOB.yaml, the art (Pixar/chibi or semi-realistic render from a client photo), the art checklist and the review for the owner. Use when asked to pixarify a photo, make a figurine render, prep photos for a figurine job, or build a client review PDF. STOPS at the human approval gate; never spends 3D credits.
 ---
 
-# Photo -> figurine render (Stages 1-2)
+# Photo -> approved art (the start of a job)
 
-Cheap, iterable image generation. Everything here costs cents. **This skill
-stops at the approval gate and never runs a Tripo command.**
+Rules: **`docs/RULES.md`** sections 1 (money and approval), 2 (style words), 3 (art before Tripo) and
+7 (previews). `docs/ART_CHECKLIST.md` is the checklist to pass before any 3D spend.
+Place in the default order:
+**`JOB.yaml`** `-> intake -> plan -> colour -> contacts pre -> crease cut -> contacts post -> specks -> soles ->
+parts -> export -> gate -> preview -> base`. This skill covers JOB.yaml and the art that comes before intake.
+**It stops at the approval gate and never runs a Tripo command.**
 
-## Before anything
+`PY=C:\Users\tejas\.venvs\e3d\Scripts\python.exe`.
 
-```bash
-cd figurines
-set -a; source .env; set +a          # PowerShell users: scripts read .env directly
+## 0. JOB.yaml first
+
+```sh
+$PY scripts/fig.py init projects/<job> --product figure_group --style pixar --height 150   # writes JOB.yaml
+$PY scripts/fig.py validate projects/<job>/JOB.yaml
 ```
+`style` is `pixar` or `semi_real`. **When the job does not say which style, ask before any art** (RULES 2).
+The palette names spools on the shelf only (RULES 4.2). `validate` refuses brown irises, lipstick, smile lines,
+two-tone hair and unknown spools, and warns when one person needs more colours than the 4 heads or the faces
+are too small to carry a face (RULES 3.11: a 150 mm couple gives about 20 mm heads; say so now, or print the bust).
+`JOB.yaml` replaces `docs/JOB_SPEC_TEMPLATE.md` / `SPEC.md`. Send its summary with the render so the owner
+approves both.
 
-`FAL_KEY` is the only key these stages need.
+## What the two style words mean (RULES 2)
 
-## 1. Scaffold
+- **Pixar** = chibi caricature: big head, big round eyes, small smooth toy body, and still the person (hair,
+  beard, smile, face shape). Attach a `projects/style_reference/` example to every prompt (RULES 3.1).
+- **Semi-realistic** = natural proportions; the face must match the approved render exactly.
 
-```bash
-NAME=client-jun17                    # short slug: client-jun17, devanshi, couple-realistic
-mkdir -p projects/$NAME/input
-cp ~/Downloads/<photo>.jpeg projects/$NAME/input/
+## Art rules to apply BEFORE the owner sees it (RULES 3)
+
+- Plain solid clothes, borders only. Simplify the front first, then derive the sides (3.2).
+- Solid hair and beard: no wisps, no speckle (3.3).
+- 5 fingers on every hand, counted in the art (3.4).
+- Nothing cropped: Tripo cannot rebuild a figure the art cuts off (3.5).
+- Remove bindi, tilak, kaala tika and moles from the art; they are painted flat later, never a bump (3.6).
+- Bride: hair pulled back, long thick jasmine veni down her back; never a bun, never a plait in front (3.7).
+- Couples facing each other: front + back views only. Groups: front only. ChatGPT side views re-pose people (3.8).
+- Do not change the Studio art prompts (`website/yourideas3d/lib/ai/render.ts`) without asking (1.5). The
+  prompts in `generate_render.py` differ from them (memory: studio-pixar-prompts).
+- Never put customer photos, models or names on GitHub or any outside service (1.7).
+
+## The scripted route (fal.ai, cents per image; `FAL_KEY` in `.env`, which Claude cannot write)
+
+```sh
+NAME=<job>
+$PY scripts/extract_people.py projects/$NAME/input -o projects/$NAME/extracted     # group photos only
+$PY scripts/remove_bg.py projects/$NAME/input -o projects/$NAME/nobg               # white, cropped, square
+$PY scripts/generate_render.py projects/$NAME/nobg -o projects/$NAME/renders -s pixar -q medium -v 2
+$PY scripts/generate_render.py projects/$NAME/renders -o projects/$NAME/renders_fixed -s proportion_fix -q medium
+$PY scripts/detect_spectacles.py projects/$NAME/renders_fixed                      # is a fix_spectacles pass needed?
+$PY scripts/make_review_pdf.py projects/$NAME/nobg projects/$NAME/renders_fixed -o projects/$NAME/review.pdf \
+    --source-dir projects/$NAME/input --title "Pixar-Style Figurine Render - Review"
 ```
+Facts worth not rediscovering:
+- `generate_render.py` defaults to `-s funko`; pass `-s pixar`. Other styles: `proportion_fix` (second pass, on
+  renders, never on photos; required for pixar), `proportion_fix_pet`, `fix_spectacles`.
+- `-q medium` is the default and the right choice; `high` costs about 3-4x and every pixar job is two passes.
+- Every script is idempotent: an existing PNG is skipped. Delete one to regenerate it.
+- `renders_fixed/` is what ships; the PDF is built from it, not from `renders/`.
+- Targeted edit of an approved render: `edit_render.py approved/x.png -o approved/x_fixed.png -p "Remove the tikka."`
+  **Always branch a new edit off the pristine approved image.** Chained edits degrade fast; the script refuses
+  its own output unless `--chain` is passed.
+- When the client's art is already the figurine they want, do not regenerate it: `flatten_art.py` reduces it to N
+  printable colours without redrawing.
 
-One photo per person. A group photo needs the extraction step.
+Art fixes through ChatGPT run in Chrome on the owner's account (SESSION_LOG.md "Rules learned" 2026-11-30).
 
-## 2. Extract individuals (group photos only)
+## Look before you send
 
-```bash
-python3 scripts/extract_people.py projects/$NAME/input -o projects/$NAME/extracted
-```
-
-`--padding F` (default 0.05), `--object NAME` (person, dog, ...), `--name BASE`,
-`-n N`, `-w N`.
-
-## 3. Remove background
-
-```bash
-python3 scripts/remove_bg.py projects/$NAME/input -o projects/$NAME/nobg
-#   ...or projects/$NAME/extracted for group jobs
-```
-
-Output is composited on **white**, cropped to the subject, padded to **square**.
-Square matters: the image model and the review PDF both assume it.
-
-## 4. Pass 1 -- the style render
-
-```bash
-python3 scripts/generate_render.py projects/$NAME/nobg -o projects/$NAME/renders \
-  -s pixar -q medium -v 2
-```
-
-Styles are literally the prompt keys in `generate_render.py`:
-
-| Style | What it does |
-|---|---|
-| `pixar` | DreamWorks/Pixar-style 3D figurine. The prompt's stated priority is that it be **immediately recognisable as the person**. Single-colour clothing with golden/silver borders. |
-| `funko` | Funko Pop style, arms folded, simple smile. **This is the script default** -- pass `-s pixar` explicitly for pixar work. |
-| `proportion_fix` | Second-pass fixer: head to ~40% of the image, body shrunk. Run on renders, never on photos. |
-| `proportion_fix_pet` | Pet variant -- *keeps* natural head size, sturdy standing pose. |
-| `fix_spectacles` | Makes glasses black and slightly thick. |
-
-**`-q medium` is the default and the correct choice.** `high` costs roughly
-3-4x, and every pixar job is **two** passes, so `high` everywhere means four
-top-tier generations per person. Reserve it for the single final approved pose.
-
-Other flags: `-v/--variants` (default 1; use 2 when the client wants a choice),
-`-e/--extra` (appended to the prompt, e.g. `-e "red saree with gold border"`),
-`-o`, `-n`, `-w`.
-
-Every script is **idempotent** -- an existing output PNG is skipped. To
-regenerate one variant, delete that PNG first.
-
-## 5. Pass 2 -- the proportion fix (required, not optional)
-
-```bash
-python3 scripts/generate_render.py projects/$NAME/renders -o projects/$NAME/renders_fixed \
-  -s proportion_fix -q medium
-```
-
-The base `pixar` render comes out too realistically proportioned to read as a
-figurine. **For pixar this is required.** Pets use `-s proportion_fix_pet`
-instead.
-
-`renders_fixed/` is what ships. `renders/` is an intermediate.
-
-## 6. Look at the output before building the PDF
-
-Actually open each PNG in `renders_fixed/` and check:
-
-- head clearly oversized (~40% of the frame)
-- likeness to the source photo preserved
-- clothing colours correct
-- no stray text, logos, watermarks, or an invented base/plinth
-
-`python3 scripts/detect_spectacles.py projects/$NAME/renders_fixed` flags which
-renders have glasses, if a `fix_spectacles` pass is needed.
-
-## 7. Review PDF
-
-```bash
-python3 scripts/make_review_pdf.py projects/$NAME/nobg projects/$NAME/renders_fixed \
-  -o projects/$NAME/review.pdf \
-  --source-dir projects/$NAME/input \
-  --title "Pixar-Style Figurine Render - Review"
-```
-
-Before/after layout; `_vN` variants become Option 1, Option 2, ...; originals go
-on the title page. Built from `renders_fixed`, **not** `renders`.
-
-## 8. Editing an approved render
-
-Two routes. Choosing the wrong one is a common and visible mistake.
-
-**Targeted, local edit** (remove a tikka, blacken glasses):
-
-```bash
-python3 scripts/edit_render.py approved/me.png -o approved/me_fixed.png \
-  -p "Remove the tikka from the forehead."
-```
-
-It appends "DO NOT CHANGE ANYTHING ELSE." and runs at `-q low`.
-
-**Whole-image transformation** (restyling, converting to a printable look): use
-`generate_render.py` with a style.
-
-> **Always branch a new edit off the pristine approved image, never off a
-> previous edit.** Chained edits degrade fast -- the image goes visibly "deep
-> fried" after two or three passes. `edit_render.py` refuses its own output
-> unless you pass `--chain`.
+Open every image and check: the head size for the style, likeness to the photo, clothing colours, no stray text or
+logos, no invented base or plinth, and every line of `docs/ART_CHECKLIST.md`.
 
 ## THE APPROVAL GATE
 
-**Do not run any Tripo command until a human has approved a specific render.**
-Tripo spends credits; image generation does not. If you are not certain which
-render is approved, stop and ask.
+**Do not run any Tripo command until a human has approved a specific render and that specific spend** (RULES 1.1).
+If you are not certain which render is approved, stop and ask. The approved file goes in
+`projects/<job>/approved/`; that folder is the only input to 3D (1.2).
 
-Move the chosen file(s) into `projects/$NAME/approved/`. That folder is the sole
-input to Stage 3.
+Then hand off to `figurine-colorize` (the default workflow from intake to the base). A plain single-colour print
+uses `scripts/image_to_3d.py`.
 
-**Before the first Tripo run, pass `docs/ART_CHECKLIST.md`** (fingers counted,
-no dots/bindis, solid hair, same pose in every view, nothing cropped) and fill
-in `docs/JOB_SPEC_TEMPLATE.md` as `projects/$NAME/SPEC.md`. Send the spec with
-the render so the owner approves both. Most paid regenerations in past jobs
-came from art defects that this checklist catches.
+## Previews for the customer after colouring (RULES 7)
 
-Then hand off to `figurine-colorize` (coloured print) or run
-`scripts/image_to_3d.py` (plain single-colour print).
+Filament colours and designed eyes, never the Tripo texture; flat-lit, no shadow look; hero = the straight FRONT
+full figure, never 3/4; always the front / right / back / left turnaround with one locked lens; a plain light
+studio sweep, no props, no wood. `scripts/preview_sheets.py` makes the check sheets from the exported file.
 
 ## Record keeping
 
-`projects/` is gitignored. Anything worth keeping permanently goes into
-`docs/auto_coloring.md` or these skill files, never only into a project folder.
-Write `projects/$NAME/README.md` with the palette, the exact commands used and
-any deviations -- it is the only record.
+`projects/` is gitignored. Anything worth keeping goes into `docs/RULES.md`, `docs/auto_coloring.md` or a skill
+file, never only into a project folder. Write `projects/<job>/README.md` with the palette, the exact commands
+and any deviation.

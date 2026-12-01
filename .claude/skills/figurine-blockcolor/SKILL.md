@@ -1,132 +1,92 @@
 ---
 name: figurine-blockcolor
-description: Stage 4 alternative for the figurine pipeline - colour a model with one flat colour per geometric part (Tripo mesh segmentation) instead of per vertex. Use when asked for flat colour blocks, clean geometric seams, or when per-vertex colouring leaves shading bleed you cannot tune out. Costs 40 credits; try figurine-colorize --black-chroma 8 first.
+description: Flat colour blocks with designed edges on a figurine - contacts and face primitives (free, the default), and Tripo mesh segmentation as the paid fallback (40 credits, owner approval). Use when asked for flat colour blocks, clean geometric seams, smooth designed edges on small objects (buckles, brows, teeth, eyes), or when a texture-guessed edge leaks and cannot be tuned out.
 ---
 
-# Block colouring -- one flat colour per geometric part
+# Flat blocks and designed edges
 
-Makes the colour decision **once per Tripo segment** instead of once per vertex.
-Major forms (cap, shirt, legs, glasses, shoes) come out as clean flat blocks
-with boundaries on real geometric seams. Texture-scale detail is deliberately
-discarded.
+Rules: **`docs/RULES.md`** (4.3-4.10 for what a face and an edge must look like). Tools and their measured
+record: `pipeline/README.md` Steps 3 and 7.
+Place in the default order:
+`JOB.yaml -> intake -> plan -> colour ->` **`contacts pre -> crease cut -> contacts post -> specks`**
+`-> soles -> parts -> export -> gate -> preview -> base`.
 
-Requires the Stage 3 coloured-path output (`_textured.glb` + `_geometry.3mf`).
+The owner's request (round 10, family 70th): "do how you do in Blender". A small object is a DESIGNED shape with
+its own outline. It is not whatever the texture gave. The default is free and local.
 
-## Try the free knob first
+`PY=C:\Users\tejas\.venvs\e3d\Scripts\python.exe`.
 
-Costs one `mesh_segmentation` call: **40 credits, ~50 s**, cached in
-`seg_cache/` so re-runs with different palettes are free.
+## Default (free): contacts and face primitives
 
-Measured on the same model:
+```sh
+$PY scripts/contacts.py methods                         # the format, and where each method worked or failed
+# before the crease cut: grow / proud / cut
+$PY scripts/contacts.py apply contacts.json a.npz b.npz --palette palette.json --names JOB.yaml --stage pre
+# ... the job's crease cut, ONCE ...
+# after it: eyes, lash, teeth, brows, dots from the measured landmarks and the style's ratios (nothing typed)
+$PY scripts/face_primitives.py projects/<job>/JOB.yaml intake/measure.json -o face_contacts.json
+$PY scripts/contacts.py apply face_contacts.json c.npz d.npz --palette palette.json --stage post
+$PY scripts/contacts.py apply contacts.json d.npz e.npz --palette palette.json --names JOB.yaml --stage post
+$PY scripts/contacts.py specks e.npz final.npz          # merges undesigned pieces under 1.5 mm2; never touches designs
+# measure
+$PY scripts/object_score.py check final.npz --palette palette.json --objects objects.json
+$PY scripts/circles.py check final.npz --palette palette.json --circles circles.json
+```
 
-| | black | white |
+Each contact names ONE method; there is no default method.
+
+| Method | Use it for | Record |
 |---|---|---|
-| `colorize_3mf.py --black-chroma 8` (free) | 5.4% | 10.4% |
-| block-colour hybrid (40 credits) | 5.3% | 10.1% |
+| `primitive` | buckle frame, buttons, teeth crescent, hairline join | worked; triangles are cut exactly on the outline, painted through the front shell |
+| `refit` | brow, moustache, teeth: the rough piece replaced by a designed band or pinned crescent | brow wiggle 0.85 -> 0.01 rad/mm in the selftest |
+| `grow` | raised features only partly coloured | worked for brows (0.35 mm, 12 deg) |
+| `proud` | a thumb or fist resting on a garment | worked; read its base-fit warning on hair |
+| `cut` | one clear crease (hand into a pocket) | FAILED on teeth, buckle, thumb; the tool reverts a cut that makes the edge more ragged |
 
-**If the complaint is just "the shadows went black", do not pay for
-segmentation** (EXP-022). Come here when you specifically want flat, geometric
-colour blocks for their own sake, or when boundary crispness matters more than
-fine detail.
+Sub-triangle designs from a 2-D class map (irises, lash lines) go through `scripts/decal_refine.py`. It is the
+one copy: the five copies in Codex-figurine job folders are its trimesh original and must not be copied again.
 
-## Hybrid mode -- usually what you want
+Limits, said plainly: a primitive is flat-projected, so a long shape on a strongly curved surface stretches at its
+ends (split it, or use a `stroke` through `points3d`). Brows still need a rough brow colour in the labels.
+Glasses, hairline and moustache are not designed from the sculpt yet.
 
-```bash
-python3 scripts/segment_paint_3mf.py projects/$NAME/models/<n>_textured.glb \
-  --geometry projects/$NAME/models/<n>_geometry.3mf \
-  -o projects/$NAME/models/seg/<n>_blockcolor.3mf \
-  --palette "#2C8B85,#DDA070,#1A1A1A,#F0EFEA" --height 150 \
-  --granularity detailed --mixed-frac 0.95 --black-chroma 8 \
-  --color-space lab --luma-weight 0.35 --obj
+## Owner rules for designed features (RULES.md has the full text)
+
+- Eyes per style: 4.9 (Pixar) and 4.10 (semi-realistic). Never brown, never enlarged, never texture eyes.
+- Teeth = one smooth white crescent pinned at the mouth corners; never black, pink or grey in a mouth; no smile
+  lines; lips stay skin (4.3).
+- Hair, brows, moustache solid and smooth; two-tone hair prints one grey (4.4).
+- Glasses: complete solid rims and hinges, nothing frame-coloured on lenses, cheeks or nose (4.5).
+- Bindi, tilak, kaala tika, mole: flat paint, never a bump (3.6).
+- Smooth edges like the art, cut along the boundary, never triangle sawtooth (4.6).
+- Re-fit every number on every new mesh; never reuse another model's millimetres (8.4).
+
+## Paid fallback: Tripo mesh segmentation (40 credits, owner approval first)
+
+Allowed for the people split when ours is poor (RULES 5.6), or when the owner wants one flat colour per
+geometric part. The tool is the retired `segment_paint_3mf.py` (code in `scripts/legacy/`, stub at the old path):
+
+```sh
+$PY scripts/segment_paint_3mf.py <n>_textured.glb --geometry <n>_geometry.3mf -o seg/<n>_blockcolor.3mf \
+   --palette "#2C8B85,#DDA070,#1A1A1A,#F0EFEA" --height 150 --granularity detailed --mixed-frac 0.95 \
+   --black-chroma 8 --color-space lab --luma-weight 0.35 --obj --seg-model <v1.0-20250506 | v2.0-20260430>
 ```
+Its output is colorgroup: it is NOT a deliverable. Bring the labels into a working `.npz` and finish with the
+default order above (export, gate, preview).
 
-Flattens only parts that are >= 95% homogeneous; inside the rest it snaps
-per-vertex with black chroma-gated. Keeps hair and brows *and* kills the bleed.
-
-**Strict block** is `--mixed-frac 0`: every part one flat colour, maximum
-flatness, no per-vertex anywhere.
-
-Measured on one 150 mm, 4-filament, 19-part model:
-
-| | black | white | teal | skin |
-|---|---|---|---|---|
-| per-vertex `colorize_3mf` | **14.6%** | 8.5% | 50.1% | 26.8% |
-| strict block | 3.9% | **2.5%** | 60.5% | 33.1% |
-| **hybrid** | **5.3%** | **10.1%** | 57.5% | 27.1% |
-
-Black at 14.6% was mostly shading bleed, not glasses. Strict block killed it --
-and took the hair with it. Hybrid gets both.
-
-## The limit you must state up front
-
-**Strict block drops any feature that has no geometry of its own.**
-
-On one model the segmentation gave separate parts for glasses, ears, nose,
-eyebrows and each shoe -- but the whole cranium and face came back as **one part
-with the hair fused in**. Flat-filling put white at 2.5%, all of it at collar
-height; the hair, moustache and brows went skin-coloured. (Measured, not
-guessed: white faces sat only at z/H 0.5-0.8.)
-
-No per-part override rescues this -- the hair is not a part. Only the per-vertex
-fallback (hybrid) gets it back. The same applies to logos, flag text and printed
-graphics: those are texture, not geometry. **Say so in the handoff rather than
-shipping a bald figurine.**
-
-## Hand-painting from a parts map
-
-```bash
-  --parts-map projects/$NAME/models/seg/<n>_parts_map.3mf
-```
-
-Writes a 3MF with one distinct colour per part, and prints an index /
-face-count / homogeneity / z-range table. Render it with `render_3mf.py`, read
-the indices, then force any part:
-
-```bash
-  --part 10=#F0EFEA --part 6=#1A1A1A
-```
-
-Overrides run last and beat everything. A colour not already in the palette is
-**appended as a new slot** -- watch the filament count; the script warns when it
-does this.
-
-## Traps
-
-- **Tripo returns parts renormalised into a unit box**, while your mesh is in
-  mm, usually with a different up axis. Map back with **one global affine**;
-  per-part transforms would inflate each part. Skip the mapping and every part
-  collapses near the origin, the label map degenerates, and the tool **silently
-  emits exactly the per-vertex result.** Tell-tale: `100.00% unclaimed ->
-  nearest neighbour` and `0.0% of faces differ`. A healthy run reports well
-  under 0.1% unclaimed and a match error of ~0.000 mm. The script searches all
-  24 axis-aligned orientations and prints the error, so a wrong guess cannot
-  pass silently -- but **read that line**.
-- **Still pass `--color-space lab --luma-weight 0.35`.** This tool defaults to
-  RGB, where grey hair is nearer teal than white; without it, brows and
-  moustache go teal even in hybrid mode. The script warns if you forget.
-- **`--granularity detailed`.** (An older finding that the API exposes no
-  granularity control is **obsolete** -- that was the v2 API; v3
-  `/mesh/segment` takes `segmentation_granularity`.)
-- **Never call `mesh_completion` / `quick_cap` here.** Nothing is ever split:
-  the segmentation is used only as a *face label map* onto the original mesh,
-  which is never modified. There is nothing to close and nothing to recombine.
-  That call belongs to Stage 6 and would waste 30 credits.
-
-## Flags
-
-`--geometry` (required), `-o` (required), `--palette` (required), `--height`
-(required), `--granularity {simple,balanced,detailed}` (default `detailed`),
-`--mixed-frac` (default 0.70), `--black-chroma`, `--color-space`,
-`--luma-weight`, `--dark-below`, `--part IDX=#HEX` (repeatable), `--parts-map`,
-`--cache`, `--obj`, `--encoding`, `--up-axis` / `--geometry-up-axis`.
+Measured facts that still hold:
+- **Try the free route first.** On one model `--black-chroma 8` reached 5.4 % black / 10.4 % white; the 40-credit
+  hybrid reached 5.3 % / 10.1 % (EXP-022).
+- **Strict block drops any feature with no geometry of its own.** On one model the whole cranium and face came
+  back as one part with the hair fused in; hair, moustache and brows went skin-coloured. Logos and printed text
+  are texture, not geometry. Say so in the handoff.
+- Tripo returns parts in a unit box: map back with ONE global affine and read the match error (`scripts/align.py`).
+  `100.00% unclaimed` / `0.0% of faces differ` means the mapping failed and you got the per-vertex result.
+- Never call `mesh_completion` / `quick_cap` for colouring: nothing is split, the segmentation is only a label map.
+- Segmentation model: `v1.0-20250506` (geometric, API default) or `v2.0-20260430` (semantic, beta). If v1 starts
+  failing, switch to v2 (CLAUDE.md "Live API status").
 
 ## Then verify, always
 
-```bash
-python3 scripts/render_3mf.py <out>.3mf -o <out>_views.png
-python3 scripts/verify_3mf.py <out>.3mf
-```
-
-See the `figurine-colorize` skill for the full Stage 5 discipline and the
-handoff checklist -- including the rule that any feature this pass dropped must
-be disclosed explicitly.
+`fig.py gate` on the exported files, `verify_3mf.py` on every file, `preview_sheets.py` for the renders. Any
+feature this pass dropped is stated in the handoff (see `figurine-colorize`).

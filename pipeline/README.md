@@ -370,4 +370,36 @@ Measured (2026-12-02; inputs read from job folders, outputs in a scratch folder,
 Limits: the split supports loops and "three people along one line" only. Membranes are not checked for crossing each
 other. `--own-colours` is untested on real data. The Indic route needs OpenSCAD and a font NAME installed in Windows.
 The finish-colour preview needs the sidecar; a 3MF alone still shows the first spool of each swapped head.
-Not done: tool consolidation, skill / README / CLAUDE.md rewrites, before/after benchmarks (WORKFLOW_V2 steps 9-11).
+Tool consolidation and the skill / README / CLAUDE.md rewrites: Step 10 below. Benchmarks: "Measured" at the end.
+
+## Step 10 — one implementation per task, legacy moved (2026-12-02)
+
+Tests: `python scripts/selftest_consolidate.py` (25 cases: each shared function against a reference copy of the
+code it replaced, `decal_refine.py`, the stubs). All six selftests pass after the change (25, 105, 17, 98, 49, 25).
+
+| Duplicate | The one implementation | Who delegates |
+|---|---|---|
+| weld, edge topology, body count, face pairs, normals, areas (`meshutil` vs `meshops`, plus copies in `glb_check`, `pipeline/intake`, `print_gate`) | `scripts/meshops.py` | `meshutil.py` keeps its old signatures and its label-map filters and calls `meshops`; `glb_check.weld`, `pipeline.intake.weld`, `print_gate.face_adjacency` call it |
+| `paint_color` tree decoder (`orca_paint_decode` vs `paintcodes`) | `scripts/paintcodes.py` | `orca_paint_decode.py` is now a command line over `paintcodes.decode` (same `.npz` output; 408 codes compared) |
+| `decal_refine.py` (5 trimesh copies in Codex-figurine job folders + 1 in `projects/couple_army_doctor/fix_neon`, all one hash) | `scripts/decal_refine.py` (numpy port, now with a selftest) | job folders are not edited; do not copy the old file again |
+| `prep_glb.py` (18 copies under `projects/`, 2 variants) | `scripts/intake.py` -> `mesh.npz` | - |
+| `repair.py` (22 copies, 6 variants), `orient.py` (19 copies, 2 variants) | `meshops.close_pinholes`, `meshops.orient_outward`, command `scripts/mesh_fix.py in.npz out.npz` | - |
+
+- `close_pinholes` is the job copies' method (cut non-manifold faces, fan-fill boundary loops, widen and retry) with
+  one fix: a vertex shared by two holes. The job copy kept only one outgoing boundary edge per vertex; on the
+  selftest box with three touching triangle holes that closed the mesh with a 5.9 mm3 dent (994.1 of 1000 mm3).
+  The shared version cuts the walk into simple loops (1000.0 mm3).
+- `orient_outward` is vectorised (the job copy built a Python dict per face pair) and turns each body outward by its
+  own signed volume. A nested inner shell would be turned outward too: drop inner shells first (`pipeline/parts.py`).
+- Retired to `scripts/legacy/` with `git mv` (commit f4b40fe, pure renames): `figurine2`, `quantize`,
+  `smooth_labels`, `clean_regions`, `transfer_color`, `segment_paint_3mf`, `split_painted_3mf`,
+  `colorgroup_to_painted`, `recolor_slots`, `rescue_feature`, `paint_exact`, `confine_slot_z`, `repair_3mf`,
+  `insert_m600`. A stub at each old path executes the legacy file in its own namespace, so `python scripts/x.py`,
+  `import x` and `Path(__file__)` lookups behave as before. `scripts/legacy/README.md` maps each to its replacement.
+- NOT moved, and why: `figurine.py`, `colorize_3mf.py`, `live_test.py` (must not be edited; `selftest.py` drives
+  them); `render_3mf.py` (CLAUDE.md's verification gate names it).
+- Not measured: `mesh_fix.py` on a customer GLB (selftest fixtures only), and the trimesh `decal_refine.py` against
+  the numpy port on a new mesh (COLOUR_CHAIN.md records them byte-identical on family #00025 v10).
+- The four skills, README "Script reference" and CLAUDE.md ("State of the build", "Running it") now describe this
+  order: JOB.yaml -> intake -> plan -> colour -> contacts pre -> crease cut -> contacts post -> specks -> soles ->
+  parts -> export -> gate -> preview -> base.

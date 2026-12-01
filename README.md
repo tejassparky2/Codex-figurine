@@ -114,29 +114,15 @@ projects/<slug>/
 
 ## The skills
 
-The procedures live as four agent skills under `.claude/skills/`. They carry the
-*negative* results — the clever ideas that were tried, measured and rejected.
+The procedures live as four agent skills under `.claude/skills/`. Since 2026-12-02 they describe the default
+workflow (see "Script reference") and point at `docs/RULES.md` for every owner rule.
 
 | Skill | Covers |
 |---|---|
-| `pixar-figurine-render` | Stages 1–2: photo → renders → review PDF. Stops at the approval gate. |
-| `figurine-colorize` | Stages 3–5, per-vertex colouring. The default colour path. |
-| `figurine-blockcolor` | Stage 4 alternative: one flat colour per geometric part. |
-| `figurine-split` | Stage 6: split a painted model to fit a slot budget. |
-
-> **One-time setup step.** This build ships them at `figurines/skills/` because
-> the file bridge that delivered it refuses to write into a `.claude` directory.
-> Move them once and Claude picks them up automatically:
->
-> ```powershell
-> # PowerShell, from inside figurines/
-> New-Item -ItemType Directory -Force .claude | Out-Null
-> Move-Item skills .claude\skills
-> ```
-> ```bash
-> # bash / WSL
-> mkdir -p .claude && mv skills .claude/skills
-> ```
+| `pixar-figurine-render` | JOB.yaml and the art: photo -> render -> art checklist -> review. Stops at the approval gate. |
+| `figurine-colorize` | The default job after approval: intake -> plan -> colour -> contacts -> ... -> gate -> preview -> base. |
+| `figurine-blockcolor` | Designed edges and flat blocks: contacts and face primitives (free); Tripo segmentation as the paid fallback. |
+| `figurine-split` | The end of a job: soles -> parts -> export -> gate -> preview -> base, with the pause plan. |
 
 ## The whole pipeline in one block
 
@@ -251,35 +237,78 @@ step 4 as often as you like; it costs nothing and the Tripo artefacts are cached
 
 ## Script reference
 
-| Script | Service | What it does |
+**Default workflow (Workflow V2, 2026-12-02).** Rules: `docs/RULES.md`. Design: `docs/WORKFLOW_V2.md`. Tools,
+measurements and limits: `pipeline/README.md`. The order of every job:
+
+`JOB.yaml -> intake -> plan -> colour -> contacts pre -> crease cut -> contacts post -> specks -> soles -> parts
+-> export -> gate -> preview -> base`
+
+```powershell
+$py = "C:\Users\tejas\.venvs\e3d\Scripts\python.exe"; $J = "projects\<job>"
+& $py scripts\fig.py init $J --product figure_group --style pixar --height 150      # 1  JOB.yaml
+& $py scripts\fig.py validate $J\JOB.yaml
+& $py scripts\fig.py measure $J\JOB.yaml $J\models\x.glb $J\intake                 # 2  intake (+ JOB.lock.yaml)
+& $py scripts\fig.py plan $J\JOB.yaml rough_or_final.3mf                            # 3  plan, BEFORE colouring
+#                                                                                   4  colour: the job's label chain -> a.npz
+& $py scripts\contacts.py apply contacts.json a.npz b.npz --palette palette.json --names $J\JOB.yaml --stage pre    # 5
+#                                                                                   6  the job's crease cut, ONCE -> c.npz
+& $py scripts\face_primitives.py $J\JOB.yaml $J\intake\measure.json -o face_contacts.json                          # 7
+& $py scripts\contacts.py apply face_contacts.json c.npz d.npz --palette palette.json --stage post
+& $py scripts\contacts.py apply contacts.json d.npz e.npz --palette palette.json --names $J\JOB.yaml --stage post
+& $py scripts\contacts.py specks e.npz final.npz                                    # 8  specks
+& $py scripts\fig.py soles $J\JOB.yaml final.npz final_flat.npz                     # 9  soles (one figure)
+& $py scripts\fig.py parts $J\JOB.yaml final.npz parts\ --person person.npy --soles # 10 parts (several people)
+& $py scripts\fig.py export $J\JOB.yaml $J\models\parts\ (gci parts\*.npz).FullName --slice  # 11 export + print notes
+& $py scripts\fig.py gate $J\JOB.yaml (gci $J\models\parts\*.3mf).FullName --npz (gci parts\*.npz).FullName --slice   # 12 gate
+& $py scripts\preview_sheets.py (gci $J\models\parts\*.3mf).FullName -o $J\renders --measure $J\intake\measure.json  # 13
+& $py scripts\fig.py base $J\JOB.yaml $J\base --figure (gci parts\*.npz).FullName --render   # 14 base
+```
+Steps 4 and 6 are still job code (the one shared colour cut is not built yet; `pipeline/README.md` says what is
+missing). Every script has a real `--help`.
+
+| Script | Step | What it does |
 |---|---|---|
-| `figurine.py` | local | **Interactive menu driver for the whole pipeline.** Enter at any stage; enforces the approval gate, the eye fix and the colour recipe |
-| `extract_people.py` | fal.ai Moondream2 | Detects people in group photos, crops each individually |
-| `remove_bg.py` | fal.ai BiRefNet v2 | Removes background, composites on white, crops, pads to square |
-| `generate_render.py` | fal.ai GPT-image-2 | Styled figurine renders, variants, proportion fix, touch-ups |
-| `edit_render.py` | fal.ai GPT-image-2 | Targeted local edits to an approved render; refuses chained edits |
-| `make_review_pdf.py` | local (Pillow) | Before/after PDF with variant columns, source photo on title page |
-| `detect_spectacles.py` | fal.ai | Detects glasses for render touch-ups |
-| `image_to_3d.py` | Tripo3D v2 | **Single-colour path**: render → 3MF, scaled to target height |
-| `gen_textured_for_color.py` | Tripo3D v2 | **Coloured path**: textured GLB (colour) + watertight 3MF (geometry) |
-| `colorize_3mf.py` | local | Fuses those two into an N-filament 3MF (per-vertex decision) |
-| `segment_paint_3mf.py` | Tripo3D v3 | Block colouring: one flat colour per geometric part |
-| `colorgroup_to_painted.py` | local | Bridge: bare colorgroup 3MF → real Bambu project with `paint_color`. **Required before splitting** |
-| `split_painted_3mf.py` | Tripo3D v3 | Splits a painted 3MF into parts, carrying paint over |
-| `repair_3mf.py` | local | Fixes reversed-face winding and non-manifold edges so the slicer stops offering to Repair. Colour-preserving; leaves sub-nozzle open edges alone (EXP-026) |
-| `render_3mf.py` | local | Renders a coloured 3MF as the slicer shows it — **the** colour verification tool |
-| `verify_3mf.py` | local | Structural check: zip order, `<build>` items, independent load, geometry, filaments |
-| `selftest.py` | local | 25 offline checks; no keys, no network, no credits |
-| `make_test_fixture.py` | local | Synthetic Stage-3 output pair for offline testing |
+| `fig.py` | all | One driver for a job spec: `init`, `validate`, `measure`, `plan`, `soles`, `parts`, `export`, `gate`, `base` |
+| `intake.py` | intake | Any Tripo GLB -> `mesh.npz` (welded, Z up, mm), `measure.json` (topology, soles, heads, face frames, eye and mouth openings), measure sheets. Replaces the per-job `prep_glb.py` copies |
+| `glb_check.py` | intake | Quick free check of a fresh GLB before any spend: weld, open edges, bodies, 4-side strip |
+| `mesh_fix.py` | intake | Close pinholes and fix winding on the working `.npz`. Replaces the per-job `repair.py` / `orient.py` copies |
+| `contacts.py` | contacts, specks | Contact boundaries and small objects as designed shapes (`primitive`, `refit`, `grow`, `proud`, `cut`); `--stage pre / post`; `specks` |
+| `face_primitives.py` | contacts post | Eyes, lash, teeth, brows, dots per style from the measured landmarks -> a contacts file |
+| `decal_refine.py` | contacts post | Sub-triangle paint from a 2-D class map (irises, lash lines). The one copy |
+| `mode_filter.py`, `crease_snap.py`, `art_transfer.py` | colour | Shared pieces a job's label chain can call (majority filter tail, crease-following boundaries, labels from the approved art) |
+| `circles.py` | measure | Owner circles -> 3-D regression fixtures, checked on the exported 3MF; `render`, `add`, `from-screenshot`, `check`, `readback` |
+| `object_score.py` | measure | Object-level leak check against `objects.json`; `summary` scoreboard; `holes` |
+| `kit.py` | soles, parts, export, base | The builders behind `fig.py soles / parts / export / base` |
+| `export_paint.py` | export | Labels -> the owner's `paint_color` 3MF with slots, pause swaps and the placement sidecar; runs the gate |
+| `pause_plan.py` | plan, export | Heads and pause heights at the print tilt |
+| `print_gate.py` | gate | Delivery gate on the exported file; `--slice` slices with OrcaSlicer and checks the G-code; `--declared` for designed bands |
+| `verify_3mf.py` | gate | Structural check: zip order, `<build>` items, independent `trimesh` load, geometry, filaments |
+| `slice_cli.py`, `verify_gcode.py`, `strength_check.py` | gate | Headless slice, G-code vs model check, thin-part and support-contact check |
+| `preview_sheets.py` | preview | Fixed sheets from the exported file(s): hero front, turnaround, unlit paint, face cards, eye strip |
+| `render_3mf.py` | preview | Older renderer (first mesh only); still named by CLAUDE.md's verification gate |
+| `orca_paint_decode.py` | check | Per-face slot weights of a project re-saved from Orca (brush-split triangles) |
+| `gcode_time.py`, `resume_from_layer.py`, `make_test_plate.py`, `optimize_toolchanges.py`, `decimate_3mf.py` | printer | Print-time breakdown, resume an interrupted print, a short diagnostic plate, toolchange and triangle-count reduction |
+| `extract_people.py`, `remove_bg.py`, `generate_render.py`, `edit_render.py`, `detect_spectacles.py`, `make_review_pdf.py`, `flatten_art.py`, `palette_from_input.py` | art | fal.ai photo prep, styled renders, targeted edits, review PDF, N-colour flattening of client art |
+| `image_to_3d.py`, `gen_textured_for_color.py`, `tripo.py` | 3D (paid) | Tripo API calls. The API key returns 403 on this machine; generation runs through the Tripo Studio web account |
+| `selftest.py`, `selftest_p2.py`, `selftest_gate.py`, `selftest_pipeline.py`, `selftest_build.py`, `selftest_consolidate.py` | tests | 25 + 105 + 17 + 98 + 49 + 25 offline checks; no keys, no network, no credits |
 
-Support modules: `_common.py` (env/CLI/parallelism), `fal_utils.py`,
-`tripo.py` (task-id persistence), `mesh3mf.py` (3MF read/write),
-`glbread.py` / `glbwrite.py`, `meshutil.py` (topology and label-map ops),
-`colorspace.py`, `quantize.py`, `align.py` (the global affine).
+**One implementation per task (2026-12-02).** Shared modules: `mesh3mf.py` (3MF read/write), `glbread.py` /
+`glbwrite.py`, `meshops.py` (weld, edge topology, bodies, adjacency, normals, areas, `close_pinholes`,
+`orient_outward`), `paintcodes.py` (the one `paint_color` decoder), `pipeline/` (camera, model loader, render,
+boundary, fixtures, objects, contact, face, intake, job, rules, solecut, parts, basekit). `meshutil.py` keeps the
+old P1/P2 signatures and label-map filters and calls `meshops`. Do not copy `prep_glb.py`, `repair.py`,
+`orient.py` or `decal_refine.py` from an old job folder into a new one: `scripts/` is the one source.
 
-**Common flags across scripts:** `-n/--limit N`, `-w/--workers N` (default 5),
-`-o/--output-dir`. All are **idempotent** — existing outputs are skipped, so
-delete a file to regenerate it.
+**Retired, in `scripts/legacy/`** (moved with `git mv`; a stub at each old path keeps old commands and imports
+working; see `scripts/legacy/README.md`): `figurine2.py`, `quantize.py`, `smooth_labels.py`, `clean_regions.py`,
+`transfer_color.py`, `segment_paint_3mf.py`, `split_painted_3mf.py`, `colorgroup_to_painted.py`,
+`recolor_slots.py`, `rescue_feature.py`, `paint_exact.py`, `confine_slot_z.py`, `repair_3mf.py`,
+`insert_m600.py`. Old path, not moved because they must not be edited: `figurine.py` (menu driver),
+`colorize_3mf.py`, `live_test.py`. The sections above this one ("The whole pipeline in one block", "Running a
+job - the menu driver") describe that old path.
+
+**Common flags across the art scripts:** `-n/--limit N`, `-w/--workers N` (default 5), `-o/--output-dir`. All are
+**idempotent**: existing outputs are skipped, so delete a file to regenerate it.
 
 ## Consolidated trap catalogue
 

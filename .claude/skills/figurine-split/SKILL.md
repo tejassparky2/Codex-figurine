@@ -1,214 +1,88 @@
 ---
 name: figurine-split
-description: Stage 6 of the figurine pipeline - split an already-painted 3MF into semantic parts so no single part needs more filaments than the printer has slots, carrying the existing paint over face-by-face. Use when a coloured model needs more colours than the printer supports, or when asked to split a figurine into head and body for printing. Not a colouring tool.
+description: Flat soles, per-person parts, the paint_color export with its pause plan, and the base - the end of a figurine job (soles -> parts -> export -> gate -> preview -> base). Use when a coloured model has several people, needs more colours than the printer's 4 heads, must be glued on a base, or when asked to split a figurine into parts for printing. Not a colouring tool.
 ---
 
-# Splitting a painted model to fit a slot budget
+# Soles, parts, export, base (the end of a job)
 
-For a model that is **already coloured and hand-cleaned** but needs, say, 5
-filaments on a 4-slot printer. Splitting into semantic parts means no single
-part needs the whole palette -- and the paint carries over face-by-face, so
-**nothing is repainted**.
+Rules: **`docs/RULES.md`** sections 4.1, 5 and 6. Measurements and limits: `pipeline/README.md` Step 9.
+Place in the default order:
+`JOB.yaml -> intake -> plan -> colour -> contacts pre -> crease cut -> contacts post -> specks ->`
+**`soles -> parts -> export -> gate -> preview -> base`**.
+The model is fully coloured before this starts (see `figurine-colorize`). Nothing here repaints: every face
+keeps its label through every cut (`parent`, `l` and all per-face arrays are carried).
 
-**This is not a colouring tool.** If the model isn't coloured yet, go to the
-`figurine-colorize` skill. If you want fewer colours by merging similar ones,
-that's a palette change -- re-run `colorize_3mf.py` with a smaller `--palette`
-instead of splitting.
+`PY=C:\Users\tejas\.venvs\e3d\Scripts\python.exe`. Tests: `$PY scripts/selftest_build.py` (49 cases).
 
-## Why it works at all
-
-Three measured facts (EXP-021):
-
-1. Bambu stores `paint_color` as a **per-triangle attribute on the unmodified
-   mesh** -- attribute count == face count, vertex count unchanged. Colour is
-   just an array indexed by face.
-2. Tripo `mesh_segmentation` is a **lossless partition, not a resample** --
-   face count -0.03%, vertex count *rises* (boundary vertices duplicated into
-   both parts), and 99.90% of part vertices land within 1e-6 of an original.
-3. Therefore a centroid KDTree from part faces back to source faces transfers
-   paint at **0.000 mm**.
-
-~97% of faces inherit verbatim. The remaining ~3% is new interior cap geometry,
-which takes its nearest neighbour's code and is never visible.
-
-## Convert bare output to a real Bambu project FIRST
-
-**The input must be a real Bambu project, not a bare 3MF.**
-
-Stage 4 output is bare: its mesh and its `<build>` items live in the same
-`3D/3dmodel.model`. The splitter clones the source project and swaps the new
-mesh into `obj_entry` -- on a real project that's `3D/Objects/object_1.model`,
-with the `<build>` items safely separate in `3D/3dmodel.model`. On a bare 3MF,
-`obj_entry` **is** the build-bearing file; it gets replaced by a mesh with an
-empty `<build/>`, and Bambu opens the result on a blank plate with "no geometry
-data".
-
-```bash
-python3 scripts/colorgroup_to_painted.py <colored>.3mf -o <colored>_painted.3mf
+```sh
+J=projects/<job>
+# one figure: plane-cut the bottom (at most 1.5 mm) until 80 % of the footprint touches
+$PY scripts/fig.py soles  $J/JOB.yaml whole/final.npz whole/final_flat.npz
+# several people: cut soles, one closed part per JOB.yaml `people` entry, glue membranes, clean, check
+$PY scripts/fig.py parts  $J/JOB.yaml whole/final.npz parts/ --person person.npy --soles
+# per part: 4-head plan at the print tilt, else upright, else exit 2 with the colliding colours and the options
+$PY scripts/fig.py export $J/JOB.yaml $J/models/parts/ parts/*.npz [--names skin,black,...] [--slice] [--gate-args=--base]
+# the gate on the exported files, one exit code
+$PY scripts/fig.py gate   $J/JOB.yaml $J/models/parts/*.3mf --npz parts/*.npz --slice
+$PY scripts/verify_3mf.py <each delivered .3mf>
+# previews of the EXPORTED files (keep the .placement.json / .finish.npy sidecars next to them while checking)
+$PY scripts/preview_sheets.py $J/models/parts/*.3mf -o $J/renders/ --measure $J/intake/measure.json
+# wedge base + plaque from the parts' own footprint; JOB.yaml `base:` holds text lines, sizes, flat_top, heart
+$PY scripts/fig.py base   $J/JOB.yaml $J/base/ --figure parts/*.npz --render
 ```
+`person.npy` (one person index per face of the whole model) is still made by the job's own people segmentation;
+`intake.py` gives a head box and a seed per person as the starting point. Tripo mesh segmentation is allowed when
+ours is poor (40 credits, needs the owner's approval; RULES 5.6).
 
-The mesh is copied verbatim; only the colour encoding and the project shell
-change. Flags: `-o` (required), `--template`, `--name`.
+## What each step refuses (exit 1)
 
-The splitter hard-stops on bare input and prints this command rather than
-producing the broken file. **Two parts shipped blank before it did.** What let
-them through review: the mesh really is in the file, so every triangle-level
-check passes -- face counts, watertightness, filament inventory, even a render
-made by re-parsing the output. Only a slicer notices. `trimesh.load()` also
-notices (`KeyError: 'world'`, because it walks the build graph and finds nothing
-placed) -- **that error is the tell, not a quirk of trimesh, and must never be
-waved away.**
+| Step | Fails on |
+|---|---|
+| soles | under 80 % contact at the deepest allowed cut (RULES 5.7) |
+| parts | open edges, extra bodies, duplicate faces, non-manifold or degenerate triangles after a slicer weld, glue vertices outside the solid, more than three people meeting at one seam |
+| export | a pause gap under 0.5 mm, a swap clash, `print_gate` |
+| base | open or multi-body mesh, a glyph the font lacks, a letter stroke under 0.45 mm, an unknown setting |
 
-## Two passes
+`export` exit 2 means **no 4-head plan in either orientation**. It prints the colliding colours, their areas and
+the owner's options. Do not work around it: take it to the owner.
 
-```bash
-# pass 1 -- segment, close, and report what came back
-python3 scripts/split_painted_3mf.py projects/$NAME/models/<painted>.3mf \
-    -o projects/$NAME/models/split
+## Owner rules for this stage
 
-# pass 2 -- group the parts and write them out
-python3 scripts/split_painted_3mf.py projects/$NAME/models/<painted>.3mf \
-    -o projects/$NAME/models/split \
-    --group HEAD=0 --group BODY=1,2,3 --sweep HEAD=1C --sweep BODY=4
-```
+- **Zero hand-painting** (RULES 4.1). Order of remedies: (1) split into parts that each fit the 4 heads, printed
+  separately and glued on the base; (2) pause swaps at the print tilt; (3) re-plan the tilt or one part's
+  orientation; (4) merge into a shelf colour, only with the owner's OK. Paint only what is left and state its
+  area in mm2 in the print notes.
+- **Print tilted face-up**, default -34.5 deg about X (ask for the angle or detect it from his G-code). Every pause
+  and head plan is computed at the tilted Z. Count colours at every height with a 0.3 mm margin: more than 4 at
+  one height means no plan at that tilt; name the colliding colours and offer merge / smaller tilt / upright
+  (CLAUDE.md "Print orientation"; RULES 5.1-5.5).
+- **If the tilt makes the pause plan impossible, print upright** and say so in the print notes (5.2).
+- **Several people in one model: split per person and glue on the base** (5.6).
+- **Flat soles**: curved soles print on supports and will not glue (5.7).
+- **Base: text only**; a heart or ornament only when asked (5.8).
+- **paint_color only** (5.9). During a pause any head can be unloaded and loaded (5.10).
+- Print notes always state the tilt angle and the pause heights for that tilt (6.3).
 
-Pass 1 prints each part's face count, **z-range**, cap faces invented, and
-filament inventory so **you** choose the grouping. Every Tripo step is cached in
-the output dir, so **pass 2 is free**.
+## Choosing a split (still true, measured on earlier jobs)
 
-### Identify the parts before grouping
+- A split only pays if a PART drops to the head count. Build the parts and read `fig.py plan` / the export plan
+  before promising it. When a colour is spread over the whole figure, the answer is a pause swap or a merge.
+- Do not reach for a horizontal cut plane to save a colour: on one model every plane left 5 colours on one side,
+  because the hair hung to waist height. Split by person or by object.
+- Paint codes are slot indices, not colours. Never guess a colour from face-area ranks; read `filament_colour`
+  from the file's `Metadata/project_settings.config`. `pipeline/model.py` does this for every check tool.
+- Never write to the owner's or client's painted file. Work on a copy.
 
-Parts are indexed largest-first, so `part_0` is *usually* the head-and-hair mass
--- **but check rather than assume**. On one model `part_0` was the body and
-`part_1` the head, with a flag and staff coming back as their own parts. The
-z-ranges pass 1 prints tell you immediately which blob is the head. Guessing
-from face count alone will get it wrong.
+## Handoff additions
 
-### `--sweep` is effectively mandatory
+Per part: W x D x H, bodies (must be 1), open edges (0), soles contact %, head -> spool list with hexes, pauses
+(height at the print orientation and layer), hand-paint mm2 (target 0), which gate checks ran and which warnings
+were accepted, and whether the file was opened in Snapmaker Orca. State where glue faces are.
 
-`--sweep NAME=code` reassigns stray paint codes inside a group to their nearest
-neighbour. **You almost always need it**: segmentation boundaries drag a little
-of the neighbour's colour across (5,810 black hair faces once landed on a body).
-Without sweeping, the part still demands that filament for 1% of its faces and
-**the whole exercise fails**. Sweep anything the pass-1 inventory shows at a
-fraction of a percent.
+## Old path (retired 2026-12-02, kept runnable)
 
-### Output shape
-
-`--single-file` writes **one** 3MF holding every group as its own object, laid
-out side by side on the plate and each sitting on z=0, instead of one file per
-group. Bambu project settings (filament palette included) carry over either way.
-Use it when the client wants one file to pass around; use separate files when
-they'll print parts on different days with different spools loaded.
-
-Separate files keep the source coordinate frame, so loading all of them
-reassembles the model exactly.
-
-### Flags
-
-`-o/--out` (required), `--granularity {simple,balanced,detailed}` (default
-`simple`), `--group NAME=idx,idx` (repeatable), `--sweep NAME=code`
-(repeatable), `--remap OLD=NEW` (repeatable), `--drop-detached MM`,
-`--single-file`.
-
-## Choosing the split
-
-Find a grouping where **every group is within the slot budget**. A union of 5
-colours across two parts is fine -- what matters is that no *single* part
-exceeds the slot count. For a figurine the natural line is **head/hair vs
-everything else**: hair is one huge single-colour blob and the garments are
-another cluster.
-
-**The split does not always reduce the count -- say so when it doesn't.** It
-works when a colour is concentrated in one mass. On a model whose
-red/gold/black/blue/skin were spread across robe, flag and staff, the head came
-down to 4 but the body stayed at 5, and no regrouping fixed it (flag and staff
-each needed 5 on their own). When that happens, the honest answer is that the
-model needs a **palette change** instead: merge two near-identical filaments and
-re-colorize.
-
-Corollary, learned the hard way: **a split only pays off if a HALF drops below
-the slot count.** Build the groups and measure before declaring a split either
-necessary or unusable.
-
-**Do not reach for a horizontal cut plane.** On one model every plane left 5
-colours on one side, because the hair hung to waist height. The split has to be
-**semantic**.
-
-## Closing the parts -- `quick_cap`, not PyMeshFix
-
-Segmented parts come back as **open surface patches**. The script closes them
-with Tripo v3 `/mesh/complete` in `completion_mode: quick_cap` ("seal open
-boundaries without AI generation").
-
-Measured against local PyMeshFix on the same four parts:
-
-| part | `quick_cap` | PyMeshFix |
-|---|---|---|
-| head 900k | watertight, **0.0007 mm** drift | watertight, 0.0002 mm |
-| skirt 496k | watertight, **0.0037 mm** | watertight, 0.0117 mm |
-| torso 66k | watertight, **0.0016 mm** | **5.6 mm -- deleted 8,371 faces** |
-| hem 19k | watertight, **0.029 mm** | **7.5 mm** |
-
-PyMeshFix competes only on big parts and **mangles small ones**. Keep it as a
-fallback only.
-
-**Never use `ai_completion`** (EXP-018): it resamples the entire surface and
-still doesn't close the parts.
-
-## The rank-matching trap
-
-Paint codes are **slot indices, not colours**. Do **not** guess which code is
-which colour by matching face-area percentages against whatever palette you used
-at colorize time -- **the client will have repainted.** On one model they had
-swapped gold for cream and moved regions around; rank-matching rendered the
-lehenga gold and the face pink, and it looked plausible enough to nearly ship.
-
-The script reads the truth out of the file:
-
-```python
-cfg = json.loads(z.read("Metadata/project_settings.config"))
-cfg["filament_colour"]   # ['#1A1611', '#BE2F4E', '#EDA468', '#F792A5', '#FDFEF2']
-```
-
-Codes map monotonically to slots: `4`, `8`, `0C`, `1C`, `2C` -> slots 1..5.
-
-**Keep the codes and the palette exactly as they are** when writing the parts.
-Remapping to "compact" a part down to slots 1-4 risks silently swapping colours
-for zero benefit -- the slicer only consumes the filaments actually referenced.
-Each part simply leaves one slot unused. `--remap` exists but is rarely wanted.
-
-## Two mapping bugs that will bite you
-
-Both produce output that looks superficially fine:
-
-- **`scene.geometry` returns parts in *local* frames.** The node transforms must
-  be applied, or every part sits at the origin and the colour match is nonsense.
-- **Compute the part-space -> mm affine once, globally.** Per-part centring
-  re-scales each part to the full model; the tell is every part reporting the
-  whole z-range and a ~17 mm match error.
-
-**The health check is the match error. It must read 0.000 mm mean and max.**
-Anything else means the alignment is wrong -- stop and fix it rather than
-accepting a fuzzy colour transfer. The script prints it; read it.
-
-## Never write to the client's painted file
-
-Work on a copy. The script hashes the source before and after and prints both,
-because that file contains hand-cleanup that cannot be regenerated. **Say so in
-the handoff.**
-
-## Handoff additions for splits
-
-On top of the standard checklist in `figurine-colorize`:
-
-- [ ] cap faces invented, and that they're interior
-- [ ] stray faces swept, and from which colour
-- [ ] source md5 unchanged
-- [ ] any part with `bodies > 1`
-
-On `bodies > 1`: merged groups have one shell per member. They abut on their
-shared cut curve and slice as one mass, but Bambu will display them as separate
-parts. **This is expected -- say it rather than treating it as a defect.**
-
-Then run `python3 scripts/verify_3mf.py <split>/*.3mf` on every output.
+`split_painted_3mf.py` (Tripo segmentation + `quick_cap`, 40 + 30 credits) and `colorgroup_to_painted.py` are in
+`scripts/legacy/` with stubs at their old paths. Facts worth keeping if that route is ever paid for again:
+close segmented parts with `quick_cap`, never `ai_completion` (EXP-018) and never PyMeshFix on small parts
+(it deleted 8,371 faces of a 66k torso); Tripo returns parts in a unit box, so map back with ONE global affine and
+read the match error, which must be 0.000 mm (`scripts/align.py`).
