@@ -70,6 +70,19 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 late night, round 9 (owner: "worst teeth, mouth, frame"; asked what Gemini does with SAM 2.1).
+  - **SAM 2.1 is now in our chain.** It runs on the Python 3.13 install, which has torch 2.6 cu124, transformers
+    5.5.4 and cached sam2.1-hiera-tiny weights.
+    - `color/sam_lift.py` renders each frame and teeth target from 15 angles (clay + face-ID buffer). Prompts are
+      points from the current colouring, plus negatives on skin and irises. It votes per face, about 5 s per target.
+    - `color/apply_sam.py` applies the votes:
+      - adds frame colour only within 0.6 mm of the drawn frame (SAM's front masks include the lenses);
+      - releases frame or teeth colour SAM rejects;
+      - turns SAM's teeth into one smooth band.
+    - Chain: `thin_lock` -> SAM -> `crease_cut` (locks only frame pieces >= 1 mm²) -> corrections.
+  - **Gemini's parallel pipeline** (`Codex-figurine/neon works/pipeline/`: `sam2_lift.py`, `graph_ops.py`) does the
+    same lifting plus alpha-expansion. Not touched.
+  - **Result:** 19 face islands (2.8 mm²), was 258 (11.1) in round 6. Renders `renders/*_v9.png` sent.
 - 2026-12-01 night, round 7: **method change after deep research** (owner: "anything wrong with our workflow?";
   report `reports/Leak free figurine colouring methods.md`).
   - **Diagnosis (internal audit):** one 40 px/mm front design seeded from texture, then four patch passes with ~523
