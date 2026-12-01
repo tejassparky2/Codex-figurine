@@ -146,3 +146,12 @@ including saying plainly if the file has not been opened in a slicer.
   - Detect the tilt and the scale by matching each head's model-extrusion Z range against the 3MF (within about 0.3 mm). The hiker G-code matched 0.86 scale at −53°.
   - Grep for the pauses (Orca "Add pause" writes `machine_pause_gcode`, M600 on the U1). Report any missing pause.
 - **Print notes always state the tilt angle and the pause heights for that tilt.** Design the colour → head plan for the tilt from the start of colouring, not after slicing.
+
+## Hand-painting: avoid it (owner rule, 2026-12-01)
+- Design every colour plan for **zero hand-painting**.
+- Before leaving any colour to paint, in this order:
+  1. split into parts that each fit the 4 heads, printed separately and glued on the base;
+  2. add pause swaps at the print tilt (`pause_plan.py`);
+  3. re-plan the tilt or a part's orientation;
+  4. merge into a shelf colour, only with the owner's OK.
+- Paint only what is still left, and state its area in mm² in the print notes.

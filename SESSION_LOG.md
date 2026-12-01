@@ -172,6 +172,8 @@ the shared board.
 ---
 
 ## Rules learned (newest first)
+- **2026-12-01:** NO hand-painting. Split parts, add pause swaps and re-plan the tilt first.
+  Paint only the leftovers, with their area stated (CLAUDE.md § Hand-painting; memory minimize-hand-painting).
 - **2026-11-30:**
   - Figurines that get glued to a base need flat soles. Plane-cut the bottom
     1–1.5 mm before export; curved soles print on supports and will not glue.
