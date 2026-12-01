@@ -476,3 +476,16 @@ the shared board.
 - Learnt: a sole cap has few large triangles, so contact must be rasterised per triangle (centroid counting read
   55 % on a flat cap), and a membrane across a long cap edge needs its grid kept inside the chord.
 - Next: consolidate duplicate tools, rewrite the four skills + README + CLAUDE.md pointers, before/after benchmarks.
+
+### Pipeline improvement (Fable), consolidation + docs (2026-12-02)
+- Commits f4b40fe (git mv of 14 retired tools to `scripts/legacy/`), 2f89bd0 (one implementation per duplicate +
+  stubs + `selftest_consolidate.py`), 1dc9620 (skills, README, CLAUDE.md pointers). Details: `pipeline/README.md` Step 10.
+- One source now: `meshops.py` (weld, topology, adjacency, `close_pinholes`, `orient_outward`), `paintcodes.py`
+  (paint_color decoder), `decal_refine.py`, `intake.py` (was prep_glb), `mesh_fix.py` (was repair + orient).
+  Old paths of retired tools are stubs, so old commands and imports still run.
+- Default order in every doc: JOB.yaml -> intake -> plan -> colour -> contacts pre -> crease cut -> contacts post ->
+  specks -> soles -> parts -> export -> gate -> preview -> base. Colour labels and the crease cut are still job code.
+- Learnt: the per-job repair.py loop tracer mis-fills two holes that share a vertex (5.9 mm3 dent on a test box);
+  the shared version cuts the walk into simple loops. Git records a move as a rename only when the stub at the old
+  path is added in a LATER commit.
+- All six selftests pass: 25, 105, 17, 98, 49, 25. Next: before/after benchmarks on four past jobs.
