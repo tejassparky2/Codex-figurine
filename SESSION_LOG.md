@@ -70,6 +70,10 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 14:50: owner chose to keep Tripo's ORIGINAL arms. Both arm edits are superseded.
+  - Master mesh: `models/check/mesh.npz`.
+  - Rule learned: re-posing a finished sculpt looks broken at figurine scale. Use a real sculpted donor part with
+    the join hidden at a garment edge, or regenerate.
 - 2026-12-01 14:30: mom's arm v2. v1 was rejected as "twisted".
   - The arm is now bent and turned in one piece, with no cut, so the palm faces her thigh (Gemini's lesson: never show a joint).
   - Output: `edit/mesh_mom_v2.npz`. 3 bodies, no overlap. Waiting for owner approval.
