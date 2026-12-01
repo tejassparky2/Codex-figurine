@@ -72,7 +72,11 @@ the shared board.
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
 - 2026-12-01: base removed in ChatGPT; owner asked for the 3D model.
 - Tripo H3.5 task `b81115a5-2d98-4544-accd-39a1d97ae53f` started, 60 credits (1110 → 1050). Recorded in `tasks.json`.
-- Next: export GLB, weld, count open edges, check fingers/faces/back, send a 4-side texture strip.
+- 2026-12-01 11:55: H3.5 done, 4.72 M faces, 175.3 x 55.6 x 150 mm, watertight (0 open edges).
+  - Three separate bodies with zero overlap: grandpa | grandma+dad+girl+boy | mom.
+  - Faults: brown hair on the back of grandpa's head (paint grey); soles only 27 % flat (plane-cut).
+  - Previews sent; waiting for owner approval before colouring.
+- Earlier next step (done): export GLB, weld, count open edges, check fingers/faces/back, send a 4-side texture strip.
   Then propose split points and a colour plan per part (~10 colours on 4 heads). **Height 150 mm** (owner, 2026-12-01).
 
 ### Family #00025 (`projects/family_portrait_compare/`)
