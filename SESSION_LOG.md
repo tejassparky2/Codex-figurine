@@ -84,6 +84,7 @@ the shared board.
   - Weakest part: both adults' glasses frames, ~0.8 mm deep rings standing off the face.
   - Supports are build-plate only and the print is tilted face-up, so supports should not touch the glasses.
   - Shipping risk: the glasses. Tool: `scripts/strength_check.py` (2 m 45 s on 1.96 M faces). Details in output_r2/README.
+  - Same as the PRINTED r3 file (glasses identical, thin area 0.52 % vs 0.48 %), which survived. Verdict: OK to print.
 - **2026-11-30 18:25: v10 delivered to Downloads (`Family-00025-U1-150mm-v10-clean-edges.3mf`), after "fix colour leaks, smooth edges".**
   - Added to the r5 chain: frames.py and modefilter.py. Details are in `output_r2/README.md` and `docs/COLORING_PLAYBOOK.md` (2026-11-30).
   - verify passed. Pause plan unchanged. NOT sliced.
