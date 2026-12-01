@@ -70,6 +70,23 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 late: **owner: "read the complete Codex-figurine repo, all branches" (the clone was main-only).**
+  - Fetched 9 branches (refspec fixed). The repo methods are now applied:
+    - **Specs:** `thin_lock.py`, the cone thickness of `thin_network_lock.py` (9 rays). Applied LAST, and only on the
+      drawn frame and within its depth, because nostrils, ear rims and hair tips are < 1.25 mm at this scale.
+    - **Speed:** the face design is voted onto the base faces before contour split; decal only in tight feature
+      windows. Rebuild 12 min -> 3 min, 11 M -> 6 M faces.
+  - **Owner rulings:** mom's and the girl's hair black (only the elders grey); straight print; no colour leaks.
+  - Failed and dropped: single-ray frame lock (painted the eyelids); the family-00025 halo rule (split the fused
+    rims); the raised-ring frame test (caught brows and lid creases).
+  - Chain:
+    1. `finalize_labels`
+    2. `face_design`
+    3. `whole_model`
+    4. `touchup`
+    5. `planecut`
+    6. `thin_lock` (last)
+    7. renders
 - 2026-12-01 21:00: **colour leaks fixed** (owner: "so many color leaks... zoom into every corner... use 2d art for front").
   - Chain in `color/`:
     1. `label.py`
