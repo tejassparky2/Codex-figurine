@@ -115,6 +115,64 @@ Notes from the first run on real data (family 70th `final_cut.npz`, 2026-12-02):
   faces. Zone-limited drafts and the plain check stay small.
 - The area tolerance is +-20 %; tighten `area_mm2` by hand for objects that matter (irises, teeth).
 
+### Scoreboard without a manifest (`object_score.py summary`)
+
+One line per file: islands (pieces under 1.5 mm2), boundary length, length-weighted wiggle and rms over every
+colour pair, share of the boundary that is in loose bits. Baseline on delivered files, 2026-12-02:
+
+| File | Faces | Islands (mm2) | Wiggle | In bits |
+|---|---|---|---|---|
+| Cap bust (semi-real, approved first time) | 3.54 M | 9 (4.8) | 0.21 | 0.09 % |
+| Barista (semi-real) | 2.43 M | 15 (9.7) | 0.20 | 0.51 % |
+| Family #00025 v9 -> v10 ("fix colour leaks, smooth edges") | 2.5 M | 140 (38.0) -> 72 (25.1) | 0.25 -> 0.24 | 1.66 -> 0.93 % |
+| Army couple v6 -> v7 (semi-real) | 1.6-1.8 M | 38 (21.2) -> 21 (15.3) | 0.25 -> 0.17 | 1.79 -> 1.54 % |
+| Hiker, Claude (Pixar) | 2.12 M | 19 (7.4) | 0.22 | 0.35 % |
+| Hiker, Gemini (Pixar) | 1.86 M | 143 (27.2) | 0.22 | 7.31 % |
+| Garland couple (Pixar) | 2.03 M | 172 (22.8) | 0.19 | 2.94 % |
+| Family 70th, round 10 working model (Pixar) | 6.34 M | 161 (27.6) | 0.18 | 2.93 % |
+
+What this table does and does not show:
+- Between versions of the SAME job it moves the way the owner's requests did (v9 -> v10, v6 -> v7), and the one
+  first-time approval has the fewest islands and the least boundary in bits.
+- It does not rank jobs or agents. Gemini's hiker, which the owner preferred, has 143 "islands": designed small
+  details (laces, buckles) are under 1.5 mm2 and look like specks without a manifest that names them.
+- Whole-model wiggle is 0.17-0.25 on every delivered file, the approved one included, so the 0.12 limit is a
+  LOCAL limit for circled contacts and listed objects. It is not a whole-model gate, and "ragged pairs %" in the
+  summary is not a pass/fail number.
+
+## Step 4 — JOB.yaml, rules as numbers, plan before colouring, one gate (`scripts/fig.py`)
+
+| Piece | What it does |
+|---|---|
+| `pipeline/rules.py` | `docs/RULES.md` as constants (eye ratios per style, lash widths, margins, shelf spools, contour-split settings), each citing its section; `eye_design(style, opening_mm)` |
+| `pipeline/job.py` | `JOB.yaml` template, loader, `validate` (errors and owner warnings), `derive` (sizes that follow from measured openings), `palette_hexes` (names for circles / objects / contacts files) |
+| `fig.py init` | writes `JOB.yaml` in a job folder |
+| `fig.py validate` | unknown style, spool not on the shelf, colour not in the palette, brown irises, lipstick, smile lines, two-tone hair = errors; more colours than heads on one person, faces too small = warnings |
+| `fig.py plan` | feasibility BEFORE colouring on a rough or finished painted 3MF: `pause_plan.py` at the tilt and upright per file, the verdict in the owner's rule order, designed eye sizes against the nozzle; writes `PLAN.md` |
+| `fig.py gate` | one exit code: spec, circle fixtures, objects, read-back (`--npz`), `print_gate.py` (`--slice`). A missing circles.json / objects.json or a skipped read-back is a FAIL, never a silent skip |
+
+```sh
+PY=~/.venvs/e3d/Scripts/python.exe
+$PY scripts/fig.py init projects/<job> --product couple --style semi_real
+$PY scripts/fig.py validate projects/<job>/JOB.yaml
+$PY scripts/fig.py plan projects/<job>/JOB.yaml rough_or_final.3mf [part2.3mf ...]
+$PY scripts/fig.py gate projects/<job>/JOB.yaml Part-A.3mf Part-B.3mf --npz a_final.npz b_final.npz --slice
+```
+
+`fig.py plan` replayed on delivered files (2026-12-02) against what each job's record says:
+
+| File | Tilted -34.5 | Upright | Record |
+|---|---|---|---|
+| Hiker finish guide (6 colours) | no plan, 5 colours at one height | plan exists | matches: "no 4-head plan above about 5 deg", printed upright |
+| Cap bust (4) | plan | plan | matches: 4 heads, no pauses, tilted |
+| Army couple v7 finish guide (5) | no plan | no plan | matches: hand-paint was needed at every orientation (297 mm2 upright) |
+| Garland couple, 6-colour (6) | no plan | no plan | matches: gold and red were hand-painted |
+| Family #00025 finish guide (5) | plan | no plan | differs from the README (pause at 100 mm upright). The finish guide carries the red dot as a fifth colour; the U1 file prints it white. Not checked further |
+
+Not built yet (WORKFLOW_V2.md section 6 steps 2, 6-11): the intake/measure script, face primitives per style
+applied from JOB.yaml, the single preview renderer, shared part and base builders, the one colour cut, the
+consolidation of duplicate tools, rewritten skills. `JOB.yaml` fields for those stages are placeholders until then.
+
 ## Step 3 — contact boundaries as designed objects (`scripts/contacts.py`, `pipeline/contact.py`)
 
 Owner, round 10: "do how you do in Blender". Each contact in `contacts.json` names ONE method; there is no

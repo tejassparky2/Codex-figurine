@@ -11,6 +11,8 @@
     python scripts/object_score.py check whole/final_cut.npz --palette palette.json --objects objects.json
     python scripts/object_score.py check Part-A.3mf Part-B.3mf --objects objects.json [--report out.json]
     #   --undeclared  also fail on any piece of colour (>= min_area) that no object claims: a NEW wrong region
+    # no manifest needed: one line per file, to compare versions and jobs (islands, raggedness of every colour pair)
+    python scripts/object_score.py summary v9.3mf v10.3mf [--pairs] [--report out.json]
 
 Why (docs/LIVE_JOB_METHODS.md Problem 2): leak_score.py counts specks; a missing rim, a brow fused to a hair lock, a
 sleeve in the wrong colour or a ragged hand-on-trousers edge score clean there.  Here every object the customer
@@ -99,6 +101,24 @@ def cmd_check(a):
     return 1 if fail else 0
 
 
+def cmd_summary(a):
+    rows = []
+    for m in a.models:
+        r = OB.summary(MD.load(m, a.palette))
+        rows.append(r)
+        t = r["total"]
+        print(f"{Path(m).name}: {r['faces']:,} faces | islands {t['islands']} ({t['islands_mm2']} mm2) | boundary "
+              f"{t['boundary_mm']} mm, wiggle {t['wiggle']} rad/mm, rms {t['rms_mm']} mm, in bits {t['fragment_pct']} %, "
+              f"ragged pairs {t['ragged_pair_pct']} % of length")
+        if a.pairs:
+            for k, v in sorted(r["pairs"].items(), key=lambda kv: -kv[1]["length_mm"]):
+                print(f"    {k}: {v['length_mm']} mm, wiggle {v['wiggle']}, rms {v['rms_mm']}, bits {v['fragments']}"
+                      + ("  RAGGED" if v["ragged"] else ""))
+    if a.report:
+        Path(a.report).write_text(json.dumps(rows, indent=1, default=float), encoding="utf-8")
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -122,6 +142,11 @@ def main(argv=None):
     p.add_argument("--undeclared", action="store_true",
                    help="also fail on pieces of colour no object claims (whole-model adjacency: ~1.5 GB RAM at 6 M faces)")
     p.set_defaults(fn=cmd_check)
+
+    p = sub.add_parser("summary", help="manifest-free scoreboard of a model (islands, raggedness per colour pair)")
+    p.add_argument("models", nargs="+"); p.add_argument("--palette"); p.add_argument("--report")
+    p.add_argument("--pairs", action="store_true")
+    p.set_defaults(fn=cmd_summary)
 
     a = ap.parse_args(argv)
     return a.fn(a)

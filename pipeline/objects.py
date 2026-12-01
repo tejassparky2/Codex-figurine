@@ -293,6 +293,47 @@ def undeclared(model, manifest, min_area=None, limit=40):
     return rows
 
 
+def summary(model):
+    """Manifest-free scoreboard of one coloured model, for before/after comparisons across jobs and versions:
+    islands (pieces under MIN_PIECE) per colour, and length-weighted raggedness over every colour pair.
+    Needs the whole face adjacency (about 0.25 GB of RAM per million faces)."""
+    topo = B.Topo(model.V, model.F)
+    L = model.L.astype(np.int64)
+    cc, ca, col = B.components(topo, L)
+    hexes = model.hexes or [f"#{k}" for k in range(int(L.max()) + 1)]
+    out = {"file": model.source, "faces": int(model.nf), "area_mm2": round(float(topo.area.sum()), 1), "colours": {},
+           "pairs": {}}
+    isl_n = isl_a = 0
+    for k in np.unique(L):
+        small = (col == k) & (ca < MIN_PIECE) & (ca > SPECK_FLOOR)
+        out["colours"][hexes[k] if k < len(hexes) else str(k)] = {
+            "share_pct": round(100 * float(topo.area[L == k].sum() / topo.area.sum()), 2),
+            "pieces": int(((col == k) & (ca >= MIN_PIECE)).sum()),
+            "islands": int(small.sum()), "islands_mm2": round(float(ca[small].sum()), 2)}
+        isl_n += int(small.sum())
+        isl_a += float(ca[small].sum())
+    ks = [int(k) for k in np.unique(L)]
+    tot = wsum = rsum = frag = 0.0
+    rag_len = 0.0
+    for i in range(len(ks)):
+        for j in range(i + 1, len(ks)):
+            r = B.raggedness(topo, L, ks[i], ks[j])
+            if r["length_mm"] < 5:
+                continue
+            out["pairs"][f"{hexes[ks[i]]}|{hexes[ks[j]]}"] = r
+            m = r["length_mm"] - r["fragment_mm"] if "fragment_mm" in r else r["length_mm"]
+            tot += r["length_mm"]
+            wsum += r["wiggle"] * m
+            rsum += r["rms_mm"] * m
+            frag += r.get("fragment_mm", 0.0)
+            rag_len += r["length_mm"] if r["ragged"] else 0.0
+    out["total"] = {"islands": isl_n, "islands_mm2": round(isl_a, 2), "boundary_mm": round(tot, 1),
+                    "wiggle": round(wsum / max(tot - frag, 1e-9), 3), "rms_mm": round(rsum / max(tot - frag, 1e-9), 4),
+                    "fragment_pct": round(100 * frag / max(tot, 1e-9), 2),
+                    "ragged_pair_pct": round(100 * rag_len / max(tot, 1e-9), 1)}
+    return out
+
+
 def draft(model, names, min_area=3.0, pad=1.5, zone=None, tol=0.2):
     """A first objects.json from a GOOD build: one object per connected piece of colour of at least `min_area` mm2.
 

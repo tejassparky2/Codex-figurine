@@ -437,7 +437,70 @@ def test_contact(tmp):
     _ = names
 
 
-GROUPS = {"circles": test_circles, "objects": test_objects, "contact": test_contact}
+# ------------------------------------------------------------------ step 4 ---
+def test_job(tmp):
+    import yaml
+    from pipeline import job as JB
+    from pipeline import rules as R
+    print("job: JOB.yaml spec, rules as numbers, plan before colouring")
+    jd = tmp / "job-x"
+    rc, out = run(HERE / "fig.py", "init", jd, "--product", "figure", "--style", "pixar")
+    rc2, out2 = run(HERE / "fig.py", "validate", jd / "JOB.yaml")
+    check("init writes a JOB.yaml that validates", rc == 0 and rc2 == 0, out2.splitlines()[-1])
+    d = yaml.safe_load((jd / "JOB.yaml").read_text())
+
+    def errs(mut):
+        import copy
+        e = copy.deepcopy(d)
+        mut(e)
+        return " | ".join(JB.validate(e)[0])
+
+    check("unknown style -> ask the owner", "ask the owner" in errs(lambda e: e.update(style="funko")))
+    check("a spool that is not on the shelf is an error", "not on the shelf" in errs(lambda e: e["palette"].update(maroon="Maroon")))
+    check("a colour outside the palette is an error", "not in the palette" in errs(lambda e: e["people"][0]["objects"].update(hair="gold")))
+    check("brown irises are an error", "irises are black" in errs(lambda e: e["people"][0]["objects"]["eyes"].update(iris="brown")))
+    check("lipstick is an error", "lipstick" in errs(lambda e: e["people"][0]["objects"]["mouth"].update(lipstick=True)))
+    check("two-tone hair is an error", "two-tone" in errs(lambda e: e["people"][0]["objects"].update(hair=["black", "white"])))
+    e5 = dict(d)
+    e5["palette"] = {"skin": "Apricot", "black": "Black", "white": "Pure White", "red": "Red", "pink": "Pink"}
+    e5["people"] = [{"id": "girl", "objects": {"skin": "skin", "hair": "black", "eyes": {"style": "pixar"},
+                                                "band": {"colour": "pink"}, "garments": [{"name": "top", "colour": "red"},
+                                                                                         {"name": "socks", "colour": "white"}]}}]
+    w = " | ".join(JB.validate(e5)[1])
+    check("five colours on one person is flagged before colouring", "5 colours on 4 heads" in w)
+    px, wp = R.eye_design("pixar", 4.0)
+    check("Pixar eye from a 4.0 mm opening: iris 2.08, catchlight 0.62, lash 0.45",
+          abs(px["iris_radius_mm"] - 2.08) < 1e-6 and abs(px["catchlight_radius_mm"] - 0.624) < 1e-6 and px["lash_mm"] == 0.45 and not wp)
+    sr, ws = R.eye_design("semi_real", 0.61)
+    check("semi-real 0.61 mm opening: face-too-small and thin-lash warnings", abs(sr["iris_radius_mm"] - 0.488) < 1e-6
+          and any("too small" in x for x in ws) and any("lash" in x for x in ws) and sr["catchlight_radius_mm"] is None)
+    d2 = dict(d)
+    d2["style"] = "semi_real"
+    d2["measured"] = {"eyes": {"person1": {"left_opening_mm": 0.85, "right_opening_mm": 0.77}}}
+    der, wd = JB.derive(d2)
+    check("semi-real: both eyes use the smaller opening and one radius", der["eyes"]["person1"]["left_opening_mm"] == 0.77
+          and abs(der["eyes"]["person1"]["iris_radius_mm"] - 0.616) < 1e-6)
+    check("palette names carry slicer and preview hex for skin", set(JB.palette_hexes(d)["skin"]) == {"#E6BAA8", "#DEA485"})
+
+    # plan: five colours stacked in height (a plan exists) vs side by side (no plan in any orientation)
+    V, F = sphere(n=64)
+    c = V[F].mean(1)
+    hx5 = HEX + ["#C8202C"]
+    stacked = np.clip((c[:, 2] / 40.0 * 5).astype(int), 0, 4)
+    az = np.degrees(np.arctan2(c[:, 1], c[:, 0])) % 360
+    side = np.clip((az / 72).astype(int), 0, 4)
+    write_3mf(tmp / "stacked.3mf", V, F, stacked, hx5)
+    write_3mf(tmp / "side.3mf", V, F, side, hx5)
+    job = jd / "JOB.yaml"
+    rc, out = run(HERE / "fig.py", "plan", job, tmp / "stacked.3mf", "-o", tmp / "PLAN_a.md")
+    check("plan: 5 colours stacked in height -> a 4-head plan exists", rc == 0 and "plan exists" in out, out.splitlines()[-2][:70] if out else "")
+    rc, out = run(HERE / "fig.py", "plan", job, tmp / "side.3mf", "-o", tmp / "PLAN_b.md")
+    check("plan: 5 colours side by side -> split or merge, exit 1", rc == 1 and "SPLIT or MERGE" in out)
+    rc, out = run(HERE / "fig.py", "gate", job, tmp / "stacked.3mf")
+    check("gate: missing circles / objects / read-back are failures, not skips", rc == 1 and "not found" in out and "GATE FAIL" in out)
+
+
+GROUPS = {"circles": test_circles, "objects": test_objects, "contact": test_contact, "job": test_job}
 
 
 def main():

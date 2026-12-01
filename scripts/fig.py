@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""One driver for a job spec (JOB.yaml): write it, validate it, plan before colouring, gate before sending.
+
+    python scripts/fig.py init projects/<job> --product figure_group --style pixar [--height 150]
+    python scripts/fig.py validate projects/<job>/JOB.yaml
+    python scripts/fig.py plan projects/<job>/JOB.yaml model.3mf [more part files] [-o PLAN.md]
+    python scripts/fig.py gate projects/<job>/JOB.yaml Part-A.3mf Part-B.3mf [--npz a.npz b.npz] [--slice]
+
+validate  spec errors (unknown style, a spool not on the shelf, a colour not in the palette, brown irises, lipstick,
+          two-tone hair) and warnings for the owner (more colours than heads on one person, faces too small).
+plan      FEASIBILITY BEFORE COLOURING, on a rough or finished painted 3MF: colours per file against the heads,
+          the pause plan at the print tilt and upright (scripts/pause_plan.py), and every designed feature size
+          that follows from the measured eye openings against the nozzle.  Writes PLAN.md for the owner (Review 0).
+gate      everything that must pass before a file goes to the owner, in one exit code: circle fixtures
+          (circles.py check), objects (object_score.py check), read-back against the working .npz, and
+          print_gate.py (--slice adds the G-code check).  A missing circles.json / objects.json is reported, not
+          skipped silently.
+Design: docs/WORKFLOW_V2.md.  Rules as numbers: pipeline/rules.py.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from pipeline import job as JB  # noqa: E402
+from pipeline import rules as R  # noqa: E402
+
+PY = sys.executable
+
+
+def run(*args):
+    r = subprocess.run([PY, *map(str, args)], capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def cmd_init(a):
+    d = Path(a.job_dir)
+    p = d / "JOB.yaml"
+    if p.exists():
+        raise SystemExit(f"{p} exists; edit it instead")
+    d.mkdir(parents=True, exist_ok=True)
+    p.write_text(JB.template(d.name, a.product, a.style, a.height), encoding="utf-8")
+    print(f"wrote {p}: fill in the palette, the people and their objects, then `fig.py validate`")
+    return 0
+
+
+def cmd_validate(a):
+    d = JB.load(a.job)
+    err, warn = JB.validate(d)
+    der, w2 = JB.derive(d)
+    for e in err:
+        print("ERROR  ", e)
+    for w in warn + w2:
+        print("WARNING", w)
+    for pid, e in der["eyes"].items():
+        print(f"eyes {pid}: opening {e['opening_mm']} mm -> iris r {e['iris_radius_mm']} mm, lash {e['lash_mm']} mm"
+              + (f", catchlight r {e['catchlight_radius_mm']} mm" if e.get("catchlight_radius_mm") else ", no catchlight"))
+    print(f"{len(err)} error(s), {len(warn) + len(w2)} warning(s)")
+    return 1 if err else 0
+
+
+def cmd_plan(a):
+    d = JB.load(a.job)
+    err, warn = JB.validate(d)
+    der, w2 = JB.derive(d)
+    pr = d.get("printer") or {}
+    heads = int(pr.get("heads", R.HEADS))
+    tilt = float(pr.get("tilt_deg", R.TILT_DEG))
+    lines = [f"# Plan before colouring: {d.get('job')}", "",
+             f"Style {d.get('style')}, {d.get('height_mm')} mm, {heads} heads, default tilt {tilt} deg.", ""]
+    if err:
+        lines += ["## Spec errors (fix first)"] + [f"- {e}" for e in err] + [""]
+    lines += ["## Things the owner should know before colouring"] + [f"- {w}" for w in warn + w2] + [""]
+    if der["eyes"]:
+        lines += ["## Designed eye sizes (from the measured openings and docs/RULES.md 4.9 / 4.10)",
+                  "| Person | Opening mm | Iris r mm | Catchlight r mm | Lash mm |", "|---|---|---|---|---|"]
+        lines += [f"| {p} | {e['opening_mm']} | {e['iris_radius_mm']} | {e.get('catchlight_radius_mm') or '-'} | "
+                  f"{e['lash_mm']} |" for p, e in der["eyes"].items()] + [""]
+    worst = 0
+    lines += ["## Heads and pauses per file", "| File | Colours | Tilted | Upright | Verdict |", "|---|---|---|---|---|"]
+    detail = []
+    with tempfile.TemporaryDirectory() as t:
+        for m in a.models:
+            res = {}
+            for label, ang in (("tilt", tilt), ("upright", 0.0)):
+                out = Path(t) / f"{Path(m).stem}_{label}.json"
+                rc, txt = run(HERE / "pause_plan.py", m, "--tilt-x", ang, "--heads", heads, "--margin",
+                              R.COUNT_MARGIN_MM, "--min-gap", R.PAUSE_GAP_TARGET_MM, "-o", out)
+                res[label] = (json.loads(out.read_text()) if out.is_file() else {"feasible": None}, txt)
+            jt, ju = res["tilt"][0], res["upright"][0]
+            ncol = len(jt.get("slots", {})) or len(ju.get("slots", {}))
+
+            def word(j):
+                if j.get("feasible") is None:
+                    return "could not plan"
+                return "plan exists" if j["feasible"] else f"NO plan ({j.get('max_colours_at_one_height')} colours at one height)"
+            if jt.get("feasible"):
+                verdict = f"print tilted {tilt} deg"
+            elif ju.get("feasible"):
+                verdict = "print UPRIGHT (no plan at the tilt; RULES 5.2), supports blocked on faces"
+            else:
+                verdict = "SPLIT or MERGE needed: no plan in either orientation (RULES 4.1 order)"
+                worst = 1
+            lines.append(f"| {Path(m).name} | {ncol} | {word(jt)} | {word(ju)} | {verdict} |")
+            pick = "tilt" if jt.get("feasible") or not ju.get("feasible") else "upright"
+            detail += [f"### {Path(m).name} ({pick})", "```", res[pick][1][-3000:], "```", ""]
+    lines += [""] + detail
+    out = Path(a.out) if a.out else Path(d["_path"]).with_name("PLAN.md")
+    out.write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines[:len(lines) - len(detail)]))
+    print(f"wrote {out}")
+    return 1 if (err or worst) else 0
+
+
+def cmd_gate(a):
+    d = JB.load(a.job)
+    root = Path(d["_path"]).parent
+    files = d.get("files") or {}
+    results = []
+    err, _ = JB.validate(d)
+    results.append(("spec", not err, f"{len(err)} error(s)"))
+    for key, tool in (("circles", "circles.py"), ("objects", "object_score.py")):
+        f = root / files.get(key, f"{key}.json")
+        if not f.is_file():
+            results.append((key, False, f"{f.name} not found: no {key} were checked"))
+            continue
+        flag = "--circles" if key == "circles" else "--objects"
+        rc, txt = run(HERE / tool, "check", *a.models, flag, f)
+        results.append((key, rc == 0, txt.splitlines()[-1] if txt else ""))
+        if rc and not a.quiet:
+            print("\n".join(ln for ln in txt.splitlines() if ln.startswith("FAIL"))[:4000])
+    if a.npz:
+        if len(a.npz) != len(a.models):
+            raise SystemExit("--npz needs one working file per model, in the same order")
+        for m, z in zip(a.models, a.npz):
+            rc, txt = run(HERE / "circles.py", "readback", m, "--npz", z)
+            results.append((f"readback {Path(m).name}", rc == 0, "paint == labels" if rc == 0 else txt[-200:]))
+    else:
+        results.append(("readback", False, "not run: pass --npz with the working files"))
+    tilt = float((d.get("printer") or {}).get("tilt_deg", R.TILT_DEG))
+    for m in a.models:
+        args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else tilt]
+        if a.slice:
+            args.append("--slice")
+        rc, txt = run(*args)
+        results.append((f"print_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
+                        txt.splitlines()[-1][:120] if txt else ""))
+    ok = all(r[1] for r in results)
+    for name, good, note in results:
+        print(f"{'PASS' if good else 'FAIL'}  {name:<40s} {note}")
+    print("\nGATE " + ("PASS" if ok else "FAIL: do not send"))
+    if a.report:
+        Path(a.report).write_text(json.dumps([{"check": n, "pass": g, "note": t} for n, g, t in results], indent=1),
+                                  encoding="utf-8")
+    return 0 if ok else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("init"); p.add_argument("job_dir"); p.add_argument("--product", default="figure", choices=R.PRODUCTS)
+    p.add_argument("--style", default="pixar", choices=R.STYLES); p.add_argument("--height", type=float)
+    p.set_defaults(fn=cmd_init)
+    p = sub.add_parser("validate"); p.add_argument("job"); p.set_defaults(fn=cmd_validate)
+    p = sub.add_parser("plan"); p.add_argument("job"); p.add_argument("models", nargs="+"); p.add_argument("-o", "--out")
+    p.set_defaults(fn=cmd_plan)
+    p = sub.add_parser("gate"); p.add_argument("job"); p.add_argument("models", nargs="+")
+    p.add_argument("--npz", nargs="*"); p.add_argument("--slice", action="store_true"); p.add_argument("--tilt", type=float)
+    p.add_argument("--report"); p.add_argument("--quiet", action="store_true")
+    p.set_defaults(fn=cmd_gate)
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
