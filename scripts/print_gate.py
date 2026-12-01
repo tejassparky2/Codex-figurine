@@ -221,6 +221,11 @@ def main(argv=None) -> int:
                     help="slots whose small enclosed islands are intended "
                          "(e.g. dots, bindis, buttons), comma separated")
     ap.add_argument("--base", action="store_true", help="figure is glued to a base")
+    ap.add_argument("--declared", type=Path,
+                    help='JSON {"designed": [{"id": ..., "at": [x, y, z], "radius": r} | {"id": ..., "zone": '
+                         '[x0, x1, y0, y1, z0, z1]}]} in MODEL mm: designed bands (plane-cut stripes) and contact '
+                         "surfaces. An enclosed island centred there is listed as declared, not failed as a leak. "
+                         "Glue faces of a split part are declared automatically from <model>.placement.json")
     ap.add_argument("--slice", action="store_true",
                     help="also slice with slice_cli.py and run verify_gcode.py")
     ap.add_argument("-o", "--output", type=Path)
@@ -307,8 +312,29 @@ def main(argv=None) -> int:
     # FAIL only where the island is big enough to be more than a designed decal
     # (eyes, dots, teeth: < --decal mm2) AND its border mostly crosses smooth
     # surface.  Everything else is listed for review in the audit renders.
+    import json as _json
+    side_p = Path(str(a.model) + ".placement.json")
+    side = _json.loads(side_p.read_text()) if side_p.is_file() else {}
+    off = np.asarray(side.get("offset", [0.0, 0.0, 0.0]))
+    regions = list((_json.loads(a.declared.read_text()).get("designed", [])) if a.declared else [])
+    glue = np.asarray(side.get("glue_points", [])).reshape(-1, 3)
+    for l in leaks:
+        pm = np.asarray(l["at_xyz"]) - off                          # model mm
+        for rg in regions:
+            if "zone" in rg:
+                z6 = rg["zone"]
+                hit = z6[0] <= pm[0] <= z6[1] and z6[2] <= pm[1] <= z6[3] and z6[4] <= pm[2] <= z6[5]
+            else:
+                hit = float(np.linalg.norm(pm - np.asarray(rg["at"]))) <= float(rg.get("radius", 2.0))
+            if hit:
+                l["declared"] = str(rg.get("id", "designed"))
+                break
+        if "declared" not in l and len(glue) and \
+                float(np.linalg.norm(glue - pm, axis=1).min()) <= float(side.get("glue_radius", 1.5)):
+            l["declared"] = "glue face"
+    info["declared_islands"] = [l for l in leaks if "declared" in l]
     big = [l for l in leaks if l["area_mm2"] >= a.decal
-           and l["border_on_crease"] < a.crease_frac]
+           and l["border_on_crease"] < a.crease_frac and "declared" not in l]
     if big:
         fails.append(f"{len(big)} enclosed islands >= {a.decal} mm2 whose border is mostly "
                      f"NOT on a sculpted crease: likely paint leaks (list in json)")

@@ -327,3 +327,47 @@ Limits:
 - A primitive is flat-projected along the frame normal. On strongly curved surfaces the far ends of a long shape
   stretch; split it into two contacts or use a `stroke` through `points3d` picked on the surface.
 - `proud` warns when its base ring does not fit a smooth quadric (folds in the ring): read the warning.
+
+## Step 9 — shared builders for the end of a job (`scripts/kit.py`, also `fig.py soles | parts | base | export`)
+
+Tests: `python scripts/selftest_build.py` (48 cases: soles, split, base, export, swaps, gaps).
+Order: colour the whole model -> soles -> parts -> export -> base.
+
+```sh
+PY=~/.venvs/e3d/Scripts/python.exe
+$PY scripts/fig.py parts  JOB.yaml whole/final.npz parts/ --person person.npy --soles   # cut soles, split, clean, check
+$PY scripts/fig.py export JOB.yaml models/parts/ parts/*.npz [--names skin,black,...] [--slice] [--gate-args=--base]
+$PY scripts/fig.py base   JOB.yaml base/ --figure parts/*.npz [--render]
+$PY scripts/fig.py soles  JOB.yaml whole/final.npz whole/final_flat.npz                 # one figure, no split
+```
+| Tool | What | Fails (exit 1) on |
+|---|---|---|
+| `kit.py soles` / `pipeline/solecut.py` | exact plane cut of the bottom (at most 1.5 mm), stepping 0.2 mm deeper until 80 % of the footprint touches; cap triangulated on the section's own vertices; `parent`, `l` and every per-face array carried | soles still under 80 % at the deepest cut |
+| `kit.py split` / `pipeline/parts.py` | one closed part per `people` entry: islands and pinches fixed, shared glue membranes (harmonic, relaxed inside the solid with embree parity), shells lying on a neighbour dropped, micro edges collapsed (0.002 mm) + weld-coincident vertices nudged (0.003 mm) | open edges, extra bodies, duplicate faces, non-manifold / degenerate after a 0.1 um weld, soles under 80 %, over 0.5 % of glue vertices outside the solid, more than three people meeting at one seam |
+| `kit.py export` | per part: 4-head plan at the print tilt, else upright (owner 2026-12-01), else exit 2 with the colliding colours, their areas and the owner's options; 3MF via `export_paint.py`, `<name>.plan.json`, `<name>.print-notes.txt` (tilt, pause heights + layers, 0 mm2 hand-paint) | a pause gap under 0.5 mm, a swap clash, `print_gate` |
+| `kit.py base` / `pipeline/basekit.py` | wedge base + plaque from the parts' own footprint; JOB.yaml `base:` (text lines, `heart`, `flat_top`, sizes); Latin through a font file, Indic through OpenSCAD + Nirmala UI; paint_color 3MF read back triangle for triangle | open or multi-body mesh, a glyph the font lacks, a letter stroke under 0.45 mm, an unknown setting |
+
+`export_paint.py` now writes `<out>.3mf.placement.json` (+ `.finish.npy` when `--finish-palette` is given; `kit.py export`
+always gives it): the offset on the plate, `to_slot`, the swaps, glue-face points. `pipeline/model.load` reads it, so
+`circles.py check`, `object_score.py` and `preview_sheets.py` see an exported part in MODEL mm and, for a file with
+pause swaps, in its FINISH colours (accepted only when they reproduce the painted slots; `as_printed=True` gives the
+raw slots). Keep the sidecars next to the 3MF while checking; the owner's copy does not need them.
+`print_gate.py --declared declared.json` (model mm zones / spheres) lists designed bands and contact surfaces as
+declared instead of failing them as leaks; glue faces are declared automatically from the sidecar. `kit.py export`
+passes `declared.json` from the job folder when it exists.
+`export_paint.py --swap`: a label may be swapped more than once (each swap owns the faces up to the next one).
+
+Measured (2026-12-02; inputs read from job folders, outputs in a scratch folder, nothing in a job folder changed):
+- Family 70th `printable.npz` + `person.npy` + `labels.npy` (2.63 M faces, 3 bodies, 6 people): 48 s, 1.4 GB peak.
+  Six parts, each 1 body, 0 open edges, manifold; volumes add to the whole (431,829 mm3). 292 island faces moved;
+  glue vertices outside the solid 6,252 -> 0 (the job's own log: 95 left after 60 rounds); weld check on mom 2 and
+  boy 4 degenerate triangles -> 0. Soles after the cut 86-98 % per part. These are the pre-final labels, so the
+  pause plans printed for them are a tool test, not the job's plan.
+- Army couple v6 file (1.56 M faces): floor contact 322 of 573 mm2 (56 %; the record says 306 of 546) -> 85 % after
+  a 0.5 mm cut, closed, 1 body, 5 s.
+- Base: synthetic figures only, plus the family footprint (190 x 88.5 x 22 mm, flat top). No past base was rebuilt
+  and compared number for number.
+Limits: the split supports loops and "three people along one line" only. Membranes are not checked for crossing each
+other. `--own-colours` is untested on real data. The Indic route needs OpenSCAD and a font NAME installed in Windows.
+The finish-colour preview needs the sidecar; a 3MF alone still shows the first spool of each swapped head.
+Not done: tool consolidation, skill / README / CLAUDE.md rewrites, before/after benchmarks (WORKFLOW_V2 steps 9-11).

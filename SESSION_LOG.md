@@ -466,3 +466,13 @@ the shared board.
   - Quote the painting area upright vs tilted side by side; the owner avoids
     hand-painting.
 - See `CLAUDE.md` for the tilt rule, and `memory/MEMORY.md` for everything else.
+
+### Pipeline improvement (Fable), shared builders (2026-12-02)
+- New: `scripts/kit.py` (`fig.py soles | parts | base | export`), `pipeline/solecut.py`, `parts.py`, `basekit.py`,
+  `scripts/selftest_build.py` (48 cases). Details and measurements: `pipeline/README.md` Step 9.
+- `export_paint.py`: placement sidecar (model mm + finish colours for checks and previews), a label can be swapped
+  twice, `slots_for()` shared with `pipeline/model.py`. `print_gate.py --declared` for designed bands; glue faces
+  declared automatically.
+- Learnt: a sole cap has few large triangles, so contact must be rasterised per triangle (centroid counting read
+  55 % on a flat cap), and a membrane across a long cap edge needs its grid kept inside the chord.
+- Next: consolidate duplicate tools, rewrite the four skills + README + CLAUDE.md pointers, before/after benchmarks.

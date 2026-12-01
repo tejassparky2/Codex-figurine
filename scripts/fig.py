@@ -15,6 +15,9 @@ gate      everything that must pass before a file goes to the owner, in one exit
           (circles.py check), objects (object_score.py check), read-back against the working .npz, and
           print_gate.py (--slice adds the G-code check).  A missing circles.json / objects.json is reported, not
           skipped silently.
+soles / parts / base / export   the shared builders in scripts/kit.py with the same arguments: flat-sole plane
+          cut, per-person parts with glue membranes (fails on extra bodies / slivers), base + plaque, and the per-part
+          U1 files with the pause plan at the tilt or upright.
 Design: docs/WORKFLOW_V2.md.  Rules as numbers: pipeline/rules.py.
 """
 from __future__ import annotations
@@ -32,6 +35,7 @@ from pipeline import job as JB  # noqa: E402
 from pipeline import rules as R  # noqa: E402
 
 PY = sys.executable
+KIT = {"soles": "soles", "parts": "split", "base": "base", "export": "export"}
 
 
 def run(*args):
@@ -183,6 +187,13 @@ def main(argv=None):
     p.add_argument("--npz", nargs="*"); p.add_argument("--slice", action="store_true"); p.add_argument("--tilt", type=float)
     p.add_argument("--report"); p.add_argument("--quiet", action="store_true")
     p.set_defaults(fn=cmd_gate)
+    for name, kit in KIT.items():                    # the shared builders (scripts/kit.py), same arguments
+        sub.add_parser(name, help=f"kit.py {kit}: see `python scripts/kit.py {kit} -h`", add_help=False)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in KIT:
+        sys.path.insert(0, str(HERE))
+        import kit
+        return kit.main([KIT[argv[0]], *argv[1:]])
     a, extra = ap.parse_known_args(argv)
     if extra and a.cmd != "measure":
         ap.error("unrecognized arguments: " + " ".join(extra))

@@ -107,7 +107,7 @@ def merge_names(file_names, cli_names):
     return out
 
 
-def load(path, palette=None):
+def load(path, palette=None, as_printed=False):
     """.npz (v, f, l[, parent]) + palette, or a paint_color .3mf (palette = its filament_colour)."""
     path = Path(path)
     if path.suffix.lower() == ".npz":
@@ -138,8 +138,45 @@ def load(path, palette=None):
         Ls.append((slot - 1).astype(np.int16))
         Ss.append(share)
         off += len(m.vertices)
-    return Model(np.concatenate(Vs), np.concatenate(Fs), np.concatenate(Ls), [_hex(h) for h in tm.filament_colour],
-                 np.concatenate(Ss), None, str(path))
+    m = Model(np.concatenate(Vs), np.concatenate(Fs), np.concatenate(Ls), [_hex(h) for h in tm.filament_colour],
+              np.concatenate(Ss), None, str(path))
+    return apply_placement(m, path, as_printed)
+
+
+def placement(path):
+    """The sidecar export_paint.py writes next to a 3MF (offset on the plate, slot plan), or None."""
+    side = Path(str(path) + ".placement.json")
+    if not side.is_file():
+        return None
+    import json
+    return json.loads(side.read_text())
+
+
+def apply_placement(m, path, as_printed=False):
+    """Put an exported part back into MODEL mm (fixtures and zones are model-space), and, for a file with pause
+    swaps, show the FINISH colours: the 3MF holds only the first spool of each head.  The finish labels are accepted
+    only if they reproduce the file's own slots through the recorded plan, triangle for triangle."""
+    side = placement(path)
+    if side is None or side.get("faces") != m.nf:
+        return m
+    m.V = (m.V.astype(np.float64) - np.asarray(side["offset"])).astype(np.float32)
+    m.source += " (model mm via placement sidecar)"
+    fin = Path(path).with_name(side["finish_labels"]) if side.get("finish_labels") else None
+    if as_printed or not fin or not fin.is_file() or not side.get("finish_hexes"):
+        return m
+    lab = np.load(fin).astype(np.int64)
+    import export_paint
+    if len(lab) != m.nf:
+        raise ValueError(f"{path}: the finish labels in its sidecar have another face count; re-export")
+    slot = export_paint.slots_for(m.V.astype(np.float64), m.F.astype(np.int64), lab, side.get("to_slot"),
+                                  side.get("swaps") or (), side.get("tilt_x", 0.0), quiet=True)
+    if not np.array_equal(slot, m.L):
+        raise ValueError(f"{path}: the finish labels in its sidecar do not reproduce the slots painted in the file "
+                         f"({int((slot != m.L).sum())} faces differ); re-export")
+    m.printed_L, m.printed_hexes = m.L, m.hexes
+    m.L, m.hexes = lab.astype(np.int16), [_hex(h) for h in side["finish_hexes"]]
+    m.source += " (finish colours via the plan sidecar; slots verified)"
+    return m
 
 
 def hex_rgb(h):

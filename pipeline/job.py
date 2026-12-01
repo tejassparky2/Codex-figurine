@@ -31,7 +31,9 @@ people:
       mouth: {{teeth: false}}
       garments:
         - {{name: top, colour: white}}
-base: {{text: [], heart: false}}
+base: {{text: [], heart: false, flat_top: false}}   # kit.py base; more keys: pipeline/basekit.py DEFAULTS
+soles: {{max_cut_mm: 1.5}}     # kit.py soles: plane cut when under 80 % of the footprint touches (RULES 5.7)
+parts: {{island_share: 0.05}}  # kit.py split: one part per entry of `people`, in that order
 measured: {{}}                # filled by tools: eyes: {{person1: {{left_opening_mm: 0.0, right_opening_mm: 0.0}}}}
 files: {{circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}}
 decisions: []               # dated owner rulings for this job
