@@ -250,6 +250,16 @@ def plan_part(V, F, L, tilt, heads=R.HEADS, margin=R.COUNT_MARGIN_MM, min_gap=R.
     return out
 
 
+def _runs(seq):
+    """A colour that returns on the same head in a later height band is one spool, not "Black -> Black"
+    (benchmark on the cap bust, 2026-12-02: the print notes listed a swap that is not one)."""
+    out = []
+    for x in seq:
+        if not out or out[-1] != x:
+            out.append(x)
+    return out
+
+
 def _slots_and_swaps(plan, n_labels, margin):
     to_slot, swaps, cur = [0] * n_labels, [], {}
     for s_lo, h, k in sorted((s_lo, h, k) for h, segs in enumerate(plan) for (s_lo, _, k) in segs):
@@ -333,8 +343,8 @@ def cmd_export(a):
                     f"no {heads}-head plan at {order[0]} deg ({', '.join(info['tried'][0]['collide']) or 'interleaved'}"
                     f"), so upright (owner rule 2026-12-01)"),
             "height_at_tilt_mm": good["height_mm"],
-            "heads": [{"tool": f"T{h + 1}", "hex": hexes[h], "spools": [pal[k][1] for _, _, k in segs],
-                       "colours": [pal[k][0] for _, _, k in segs]} for h, segs in enumerate(plan)],
+            "heads": [{"tool": f"T{h + 1}", "hex": hexes[h], "spools": _runs([pal[k][1] for _, _, k in segs]),
+                       "colours": _runs([pal[k][0] for _, _, k in segs])} for h, segs in enumerate(plan)],
             "pauses": [{"tool": f"T{p['head'] + 1}", "from": pal[p["from"]][1], "to": pal[p["to"]][1],
                         "pause_at_mm": p["pause_at_mm"], "layer": int(math.ceil(p["pause_at_mm"] / layer)),
                         "window_mm": p["window_mm"], "gap_mm": p["gap_mm"]} for p in pauses],
