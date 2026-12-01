@@ -1,6 +1,7 @@
 # Workflow V2 — design (Phase 1, for owner approval)
 
-Written 2026-12-01. Nothing here is built yet. Commands in section 5 are the PROPOSED interface; scripts that
+Written 2026-12-01 as a design. **Status 2026-12-02: most of Phase 2 is built; see section 10 "Measured" and
+`pipeline/README.md`. The one colour cut (step 9) is not.** The text below is the original design: Commands in section 5 are the PROPOSED interface; scripts that
 already exist are named with their real paths. Rules are in `docs/RULES.md`; methods for the open family 70th
 problems are in `docs/LIVE_JOB_METHODS.md`.
 
@@ -385,3 +386,48 @@ Per job, recorded automatically in `projects/<job>/LOG.md` and summarised in `SE
   is the proof, and it may show that one or two object rules are still missing.
 - OrcaSlicer CLI is upstream 2.4.2, not the owner's Snapmaker Orca; a CLI pass is strong evidence, not proof.
 - No published method was found for a rim fused to a cheek; LIVE_JOB_METHODS Problem 1 is our own recipe.
+
+---
+
+## 10. Measured (2026-12-02; Phase 2 status)
+
+Status of section 6: circles, object score, JOB.yaml + plan + gate, intake / measure, face primitives, preview
+sheets, part / base / export builders, consolidation and the rewritten skills are built (what exists exactly, with
+commands and per-step measurements: `pipeline/README.md`). Step 8 (thin-object locks, object lift) and step 9, the
+one colour cut (`colour_cut.py`), are NOT built: the colour labels and the
+crease cut are still job code. Step 12 (live proof on a new job, counted) has not happened.
+Default order now in every doc: JOB.yaml -> intake -> plan -> colour -> contacts pre -> crease cut -> contacts post
+-> specks -> soles -> parts -> export -> gate -> preview -> base.
+
+Before / after on four delivered jobs. "After" = the delivered finish labels through the new shared tail only
+(soles -> specks -> export -> gate -> preview). Full tables, method and limits: `pipeline/README.md` "Measured".
+
+| | Cap bust (semi-real) | Hiker (Pixar) | Family #00025 (semi-real) | Garland (Pixar) |
+|---|---|---|---|---|
+| Islands under 1.5 mm2 | 9 -> 5 | 19 -> 7 | 72 -> 10 | not valid (no head found, nothing protected) |
+| Soles contact | 71 -> 84 % | 73 -> 82 % | 98 % | 15 -> 88 % |
+| 4-head plan from the finish colours | tilted, no pause | upright, 3 pauses | tilted, 3 pauses | none: exit 2 with the owner's options |
+| Hand-paint in the plan | 0 mm2 | 0 mm2 | 0 mm2 | no plan |
+| `print_gate` (not sliced) | PASS -> PASS | FAIL -> FAIL (a leak in the delivered colours) | PASS -> PASS | PASS -> no file |
+| Named objects intact after the tail | 13 of 13 | 53 of 57 | 43 of 44 | not measured |
+| Whole-model edge wiggle | 0.206 -> 0.199 | 0.224 -> 0.228 | 0.243 -> 0.246 | 0.191 -> 0.195 |
+
+What this does and does not show, against section 7:
+- Shown: the tail (specks, soles, plan, export, read-back, gate, previews) runs on both styles in 4-7 minutes with
+  no job-specific script and no typed model number, reproduces the recorded print plans, and stops with the owner's
+  options when no 4-head plan exists.
+- Not shown: fewer owner rounds. Edges are not smoother after the tail, the hiker's leak is still there, and no
+  past job could be rebuilt from JOB.yaml. That needs step 9, then step 12 on a live job.
+- Could not be measured: circle fixtures on past jobs (only family 70th has any), a slice or a print of any "after"
+  file, an owner's opinion of any "after" file.
+
+Automatic leak finding (the executor's `autocheck.py`, round 13), measured:
+- It reports 252 findings on the cap bust, which the owner approved first time, and 896 on the delivered hiker.
+- On the family 70th model the owner circled in round 13 it lands a finding in 14 of 17 circles, with 1370 findings
+  that put 15.6 % of the surface within 3 mm of one.
+- Its `--fix` made the delivered hiker worse (islands 19 -> 518). `regularize_labels.py` at one global radius
+  changed little and harmed unprotected small objects on two of four files.
+- So the owner's goal of 2026-12-02 ("auto check all and fix it, no leaks", without circling) is not met yet.
+  The next step is a checker that counts findings as 3-D objects and compares each boundary with the approved art
+  and the sculpt, calibrated on two numbers: findings on approved files (target about 0) and recall on saved
+  circles (target at least 90 %). Proposal and place in the order: `pipeline/README.md` "Measured".

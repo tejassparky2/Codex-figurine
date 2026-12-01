@@ -403,3 +403,118 @@ code it replaced, `decal_refine.py`, the stubs). All six selftests pass after th
 - The four skills, README "Script reference" and CLAUDE.md ("State of the build", "Running it") now describe this
   order: JOB.yaml -> intake -> plan -> colour -> contacts pre -> crease cut -> contacts post -> specks -> soles ->
   parts -> export -> gate -> preview -> base.
+
+## Measured — before / after on past jobs (2026-12-02)
+
+Method. "Before" is the file the owner received. "After" is that file's own finish labels sent through the new
+shared tail only: `fig.py soles` -> `contacts.py specks` -> `fig.py export` (plan, print notes, `print_gate`) ->
+`fig.py gate` -> `preview_sheets.py`. Nothing was re-coloured: the one shared colour cut is not built, so a full
+rebuild from JOB.yaml could not be measured. Inputs were read from job folders; every output went to a scratch
+folder and was deleted. JOB.yaml files were written in scratch (palette = the file's own hexes). Faces within one
+interocular distance of each detected head were marked `designed`, so `specks` could not touch eyes.
+Each replay took 4 to 7 minutes per job on this PC. Nothing was sliced (C: had 1.4-2.7 GB free).
+
+| | Cap bust (semi-real, approved first time) | Hiker (Pixar) | Family #00025 (semi-real group) | Garland couple (Pixar) |
+|---|---|---|---|---|
+| Faces | 3.54 M | 2.12 M | 2.52 M | 2.03 M |
+| Islands under 1.5 mm2 (mm2), before -> after | 9 (4.8) -> 5 (3.4) | 19 (7.4) -> 7 (2.9) | 72 (25.1) -> 10 (4.2) | 172 (22.8) -> 0, NOT VALID (see below) |
+| Boundary in loose bits | 0.09 -> 0.07 % | 0.35 -> 0.11 % | 0.93 -> 0.14 % | 2.94 -> 0.06 %, not valid |
+| Whole-model wiggle (rad/mm) | 0.206 -> 0.199 | 0.224 -> 0.228 | 0.243 -> 0.246 | 0.191 -> 0.195 |
+| Soles contact (upright) | 71 -> 84 % (0.1 mm cut) | 73 -> 82 % (0.3 mm cut) | 98 %, no cut | 15 -> 88 % (0.6 mm cut) |
+| Plan the delivered U1 file carries | 4 heads, no pause, tilted | 4 slots, no pause (colours merged in the U1 file) | 4 heads, no pause (red dot printed white) | 4 slots; gold and red were hand-painted |
+| Plan from `fig.py export` on the finish colours | tilted, no pause, 0 mm2 paint | no plan at -34.5 (5 colours at one height), so upright with 3 pauses, 0 mm2 paint; narrowest window 0.32 mm (100.65-100.97) | tilted, 3 pauses on one head (white / red at 115.7, 124.2, 141.2 mm), 0 mm2 paint | exit 2, NO PLAN in either orientation (6 colours between 40.8 and 113.6 mm upright): the tool stops and prints the owner's options |
+| `print_gate` (not sliced), before -> after | PASS -> PASS | FAIL -> FAIL, same check both times (1 enclosed island of 15 mm2 or more off a crease) | PASS -> PASS | PASS -> no file |
+| Paint read back from the new 3MF == labels | yes | yes | yes | no file |
+| `verify_3mf.py` on the new file | pass | pass | pass | no file |
+| Objects of the delivered file still intact after the tail (`object_score init` on before, `check` on after) | 13 of 13 | 53 of 57 | 43 of 44 | not measured |
+| `fig.py gate` failing lines, before -> after | 3 -> 1 | 4 -> 3 | 3 -> 2 | 3 -> no file |
+| `preview_sheets.py` heads found without a measure file | 1 of 1 | 1 of 1 | 3 of 3 | 0 of 2 |
+
+What the table shows:
+- The tail removes specks without touching anything a customer would name on the two semi-realistic jobs
+  (13 of 13, 43 of 44 objects), and it makes soles gluable (RULES 5.7) where the delivered files were not.
+- It does NOT make edges smoother: whole-model wiggle is unchanged (within 0.007). Edge quality comes from the
+  colour step and the designed contacts, which this replay could not exercise.
+- Hiker: the 4 failing objects are 2 new black pieces of 2.7 mm2 at the feet (the sole cut's cap faces), one ragged
+  edge and one 0.87 mm2 speck. The gate failure is in the delivered colours and needs the colour step.
+- `fig.py export` reproduces the recorded answers: cap bust 4 heads tilted, hiker upright, garland no plan.
+  Family #00025 differs from what was shipped: it keeps the red dot with 3 pauses where the shipped file printed it
+  white with none. That is a choice for the owner (pauses against a white dot), not an error.
+- `fig.py gate`: the lines that fail on the delivered files are "no circles.json", "no objects.json", "no read-back".
+  After the tail the read-back passes and the objects check runs. The circles line still fails on every past job,
+  because no past job has saved circles.
+
+Not valid, or not measured, said plainly:
+- Garland: head detection on the coloured render found 0 of 2 heads (they are turned 26 and -19 deg), so nothing was
+  protected and `specks` merged 288 pieces, small eye details among them. Treat "0 islands" as a tool-limit finding:
+  run `specks` only on a model that carries the `designed` array, or pass `--measure`. No file was exported, so no
+  after-gate or after-preview exists for this job.
+- Family #00025: 2 of 3 heads were protected (the detector found 3 on the U1 file, 2 on the finish file).
+- Circles: no job except family 70th has a `circles.json`, so `circles.py check` could not be run on any of the four.
+- No slice, no print, nothing opened in Snapmaker Orca. No owner has looked at any "after" file.
+- Two sole measures disagree: `fig.py soles` reads 82 % on the cut hiker (triangles rasterised), `print_gate` reads
+  72.8 % on the same file (its own count). `print_gate --base` could fail a part that `fig.py soles` passed. Open.
+- The spool names in the scratch JOB.yaml files were the nearest shelf colour to each hex (navy came out as
+  "Dark Brown"); only the hexes are from the delivered files.
+- A full rebuild (labels, crease cut, contacts, face primitives from JOB.yaml) on these four jobs: not done.
+  It needs `colour_cut.py`. So "leak-free in 1-2 rounds" is NOT shown by this benchmark.
+- Found and fixed during the replay: print notes listed "Black -> Black" as a swap (commit a48b6ab).
+
+### autocheck.py and regularize_labels.py (the executor's round-13 tools), measured on the same delivered files
+
+`autocheck.py` (no `--fix`, default 6 views, face region protected) and `regularize_labels.py --radius 0.45`:
+
+| | Cap bust | Hiker | Family #00025 | Garland (nothing protected) |
+|---|---|---|---|---|
+| autocheck findings on the delivered file | 252 (170 island, 82 strand) | 896 (467, 429) | 1795 (1225, 570) | 1424 (882, 542) |
+| autocheck time | 46 s | 54 s | 112 s | 73 s |
+| regularize: faces changed (mm2) | 1,329 (3.2) | 8,721 (90.4) | 527 (14.5) | 687 (9.4) |
+| findings after regularize | 236 | 857 | 1807 | 1262 |
+| islands under 1.5 mm2 after regularize | 9 (was 9) | 21 (was 19) | 70 (was 72) | 101 (was 172) |
+| objects of the delivered file failing after regularize | 0 of 13 | 4 of 57 | 0 of 44 | 7 of 91 |
+
+- **Precision is the problem.** The cap bust was approved on its first colour pass and autocheck reports 252
+  findings on it. Of its 170 island findings, 35 lie on a 3-D piece under 0.6 mm2, and the whole model has only 8
+  such pieces. Hiker: 467 island findings, 28 on a real 3-D piece (16 pieces). Most "islands" are parts of a larger
+  3-D region that one view sees as separate.
+- **Recall on the owner's circles** (family 70th `whole/final_cut.npz`, the model circled in round 13; read only):
+  1370 findings (576 island, 793 strand, 1 jaggy); a finding within radius + 1 mm of the circle counts.
+  Round 13: 14 of 17. Round 12: 37 of 66. Round 10: 24 of 31. Two cautions: 15.6 % of the model's surface lies within
+  3 mm of some finding, so part of this is chance; and rounds 10 and 12 were circled on earlier models that are no
+  longer on disk, so a hit there may be another defect at the same place.
+- **A 3-D confirmation alone is not the fix.** Keeping only island findings that sit on a real 3-D piece under
+  0.6 mm2, and strand findings seen from two or more angles, leaves 337 findings (2.7 % of the surface within 3 mm)
+  and recall drops to 9 of 17, 17 of 66, 7 of 31. The owner's circles are mostly shape errors of 1-2 mm (hairline
+  bumps, a strip, a wedge), not specks.
+- **`autocheck.py --fix` harms a model.** Delivered hiker, 3 rounds: findings 1508 -> 2576, 43,332 faces changed,
+  islands 19 (7.4 mm2) -> 518 (51.3 mm2), wiggle 0.224 -> 0.369, boundary in bits 0.35 -> 9.62 %, a navy object grew
+  from about 617 to 899 mm2. Same direction as the executor's family run (2494 -> 4297). Do not use `--fix`.
+- **`regularize_labels.py` at one global radius does little on a finished file** (findings down 0 to 11 %) and it
+  damaged named objects where nothing protected them (hiker 4 of 57, garland 7 of 91: edges of small objects moved
+  past the object-score limits, two black pieces of 21.7 mm2 appeared at the hiker's feet). With the face protected
+  and few small objects it was harmless (cap bust 0 of 13, family 0 of 44).
+- Not measured: `--design` (no front design map exists for the past jobs), `contact` findings (none were reported
+  on any file; not checked why), the per-zone radii used on family 70th, and the cap bust under `--fix` (stopped).
+
+Where they fit the default order (proposal, not yet a default):
+`... contacts post -> regularize (zones, protect = designed) -> specks -> autocheck (measure only) -> soles ...`
+- `regularize_labels.py` goes after the designed contacts and before `specks`, with `--protect` = the `designed`
+  array that `contacts.py apply` writes plus the job's frame / button / buckle faces, and with `--zone` /
+  `--only-labels` per pair (skin against hair, teeth), as on family 70th. Run `object_score.py check` right after
+  it: any object that fails goes into the protect set or the zone is narrowed. No global radius by default.
+- `specks` stays the only 3-D merge after designs.
+- `autocheck.py` runs after `specks` as a REPORT (`--sheet` for the tiles). It is not a gate line yet and `--fix`
+  stays off. It becomes a gate only when both numbers hold on the benchmark set: at most about 10 findings on the
+  cap bust and the delivered hiker, and at least 90 % of the family 70th circles of the round being checked.
+
+Next improvement target (owner, 2026-12-02: "auto check all and fix it, I want no leaks"):
+1. Findings as 3-D objects, not pixels: group pixels of all views by the 3-D piece or boundary segment they lie on,
+   count each once, and report its area, its width on the surface and the views that saw it.
+2. Shape errors need a reference, because they are not specks: compare each boundary with (a) the designed front map
+   from the approved art (`--design`; the owner's stated goal is to follow the art's colours and the geometry) and
+   (b) the sculpt, as `object_score` does for listed objects (wiggle, rms, expected neighbours). A hairline bump is a
+   boundary that leaves both.
+3. Calibrate on the benchmark set above and keep the two numbers (findings on approved files, recall on circles)
+   in this file for every change to the checker.
+4. Fix in 3-D only (designed contacts, zone-limited regularize, speck merge), then re-measure. Image-space fixes
+   carried to faces did not converge.
