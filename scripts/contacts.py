@@ -2,7 +2,9 @@
 """Contact boundaries and small objects as DESIGNED shapes: apply contacts.json to a working model.
 
     python scripts/contacts.py apply contacts.json in.npz out.npz --palette palette.json [--only ID ...]
-        [--report rep.json] [--dry-run]
+        [--names skin,black,white,...] [--report rep.json] [--dry-run]
+        --names: colour names in the label order of the job's bare hex list (palette.json), so contacts.json needs
+                 no palette block; also accepts a=#hex pairs, circles.json / objects.json, or JOB.yaml
     python scripts/contacts.py methods          # what each method is for, and where it failed
 
 in.npz / out.npz: v, f, l[, parent].  Primitives cut triangles along their outline, so out.npz can have more faces;
@@ -35,7 +37,10 @@ from pipeline import model as MD  # noqa: E402
 def cmd_apply(a):
     d = CT.load(a.contacts)
     model = MD.load(a.src, a.palette)
-    V, F, L, parent, reps = CT.apply(model, d, set(a.only) if a.only else None)
+    try:
+        V, F, L, parent, reps = CT.apply(model, d, set(a.only) if a.only else None, MD.read_names(a.names, a.palette))
+    except ValueError as e:
+        raise SystemExit(f"contacts: {e}")
     for r in reps:
         if "skipped" in r:
             print(f"SKIP  {r['id']}: {r['skipped']}")
@@ -49,6 +54,8 @@ def cmd_apply(a):
             extra = ""
             if "after" in r:
                 extra = f"; wiggle {r['before']['wiggle']} -> {r['after']['wiggle']} rad/mm"
+            if r.get("snapped_mm") and max(r["snapped_mm"]) > 0.3:
+                extra += f"; `at` snapped {max(r['snapped_mm'])} mm to the feature"
             if "warning" in r:
                 extra += f"; WARNING {r['warning']}"
             print(f"ok    {r['id']}: {r['method']} changed {r['changed_faces']} faces, {r['changed_mm2']} mm2{extra}")
@@ -67,6 +74,8 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("apply")
     p.add_argument("contacts"); p.add_argument("src"); p.add_argument("dst"); p.add_argument("--palette")
+    p.add_argument("--names", help="colour names when contacts.json has no palette block: 'skin,black,white' in the "
+                                   "label order of --palette, 'a=#hex,b=#hex', a JSON with a palette block, or JOB.yaml")
     p.add_argument("--only", nargs="*"); p.add_argument("--report"); p.add_argument("--dry-run", action="store_true")
     p.set_defaults(fn=cmd_apply)
     p = sub.add_parser("methods")

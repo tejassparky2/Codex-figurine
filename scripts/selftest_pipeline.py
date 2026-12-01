@@ -37,6 +37,14 @@ def check(name, cond, detail=""):
     print(f"  {'ok  ' if cond else 'FAIL'}  {name:<58} {detail}")
 
 
+def _raises(fn):
+    try:
+        fn()
+    except ValueError:
+        return True
+    return False
+
+
 def run(*args):
     r = subprocess.run([PY, *map(str, args)], capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
@@ -403,6 +411,22 @@ def test_contact(tmp):
     check("grow: covers its own relief", (Lg[inside] == 1).mean() > 0.97, f"{(Lg[inside] == 1).mean() * 100:.0f} %")
     check("grow: stops at the base crease", not (Lg[~near] == 1).any(), f"{rep['changed_mm2']} mm2 added")
 
+    # 4b. grow: an `at` picked from a screenshot circle misses the feature by 1.3 mm -> it snaps; 3 mm -> skipped
+    blk = np.flatnonzero(L == 1)
+    cb = Vr[F[blk]].mean(1).astype(float)
+    radial = cb[0] - [0, 0, 20.0]
+    radial /= np.linalg.norm(radial)
+    off = cb[0] + 1.3 * radial
+    Ls, rep_s = CT.grow_contact(Vr, F, L, {**c, "at": off.tolist()}, idx)
+    check("grow: `at` 1.3 mm off the feature snaps to it", "skipped" not in rep_s and rep_s["changed_faces"] == rep["changed_faces"]
+          and 1.0 < rep_s["snapped_mm"][0] <= 1.5, f"snapped {rep_s.get('snapped_mm')} mm")
+    far = cb[0] + 3.0 * radial
+    Lf, rep_f = CT.grow_contact(Vr, F, L, {**c, "at": far.tolist()}, idx)
+    check("grow: `at` 3 mm off is skipped and says how far", "nearest is" in rep_f.get("skipped", "") and (Lf == L).all(),
+          rep_f.get("skipped", "")[:60])
+    Lf2, rep_f2 = CT.grow_contact(Vr, F, L, {**c, "at": far.tolist(), "snap_mm": 3.5}, idx)
+    check("grow: snap_mm can be raised per contact", "skipped" not in rep_f2 and rep_f2["changed_faces"] == rep["changed_faces"])
+
     # 5. proud: a thumb standing on a garment, both in the garment colour
     Vt = raise_patch(V, 160, 86, 94, -6, 6, 0.9)
     thumb = (th > 86.5) & (th < 93.5) & (np.abs(ph) < 5.5)
@@ -431,6 +455,29 @@ def test_contact(tmp):
     rc, out = run(HERE / "contacts.py", "apply", tmp / "contacts.json", tmp / "c_in.npz", tmp / "c_out.npz", "--palette", pal)
     z = np.load(tmp / "c_out.npz") if (tmp / "c_out.npz").is_file() else {}
     check("CLI apply writes v, f, l, parent", rc == 0 and all(k in z for k in ("v", "f", "l", "parent")), out.strip()[-60:])
+    # the job palette is a bare hex list: names come from --names (label order), palette.json "names", or JOB.yaml
+    (tmp / "nopal.json").write_text(json.dumps({"contacts": [c]}))
+    rc, out = run(HERE / "contacts.py", "apply", tmp / "nopal.json", tmp / "c_in.npz", tmp / "n0.npz", "--palette", pal)
+    check("no palette block and no --names: refused with the fix named", rc != 0 and "--names" in out and "lblue" in out)
+    rc, out = run(HERE / "contacts.py", "apply", tmp / "nopal.json", tmp / "c_in.npz", tmp / "n1.npz", "--palette", pal,
+                  "--names", "skin,black,white,lblue")
+    same = (tmp / "n1.npz").is_file() and (np.load(tmp / "n1.npz")["l"] == np.load(tmp / "c_out.npz")["l"]).all()
+    check("--names in label order of the bare hex list", rc == 0 and same, out.strip()[-50:])
+    (tmp / "palette.json").write_text(json.dumps({"palette": HEX, "names": ["skin", "black", "-", "lblue"]}))
+    rc, out = run(HERE / "contacts.py", "apply", tmp / "nopal.json", tmp / "c_in.npz", tmp / "n2.npz", "--palette",
+                  tmp / "palette.json")
+    check("palette.json carrying its own names list", rc == 0 and (tmp / "n2.npz").is_file(), out.strip()[-50:])
+    nm = MD.read_names("skin,black,white", pal)
+    check("read_names: list form, a=#hex form, too many names refused", nm == {"skin": ["#DEA485"], "black": ["#141414"],
+          "white": ["#F4F4F2"]} and MD.read_names("a=#112233,a=#445566") == {"a": ["#112233", "#445566"]}
+          and _raises(lambda: MD.read_names("a,b,c,d,e", pal)))
+    ok_fx = fixture("f", [0.0, -20.0, 20.0], 1.5, {"kind": "colour", "colour": "skin"})
+    (tmp / "circ_nopal.json").write_text(json.dumps({"fixtures": [ok_fx]}))
+    np.savez(tmp / "plain.npz", v=V, f=F, l=np.zeros(len(F), np.uint8))
+    rc, out = run(HERE / "circles.py", "check", tmp / "plain.npz", "--palette", pal, "--circles", tmp / "circ_nopal.json",
+                  "--names", "skin,black,white,lblue")
+    rc0, out0 = run(HERE / "circles.py", "check", tmp / "plain.npz", "--palette", pal, "--circles", tmp / "circ_nopal.json")
+    check("circles.py check takes --names too (and refuses without)", rc == 0 and rc0 != 0, out.strip().splitlines()[-1][:60])
     (tmp / "bad.json").write_text(json.dumps({"palette": NAMES, "contacts": [{"id": "x", "zone": zone}]}))
     rc, out = run(HERE / "contacts.py", "apply", tmp / "bad.json", tmp / "c_in.npz", tmp / "x.npz", "--palette", pal)
     check("a contact without a method is refused (no default)", rc != 0 and "no default" in out)

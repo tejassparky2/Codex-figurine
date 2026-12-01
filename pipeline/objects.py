@@ -55,11 +55,13 @@ TOUCH_MM = 1.0        # a "touch" is at least this much shared boundary
 NOTOUCH_MM = 0.3
 
 
-def load(path):
+def load(path, names=None):
+    """names: colour names from the command line (model.read_names); they fill what the file's palette lacks."""
+    from .model import merge_names
     d = json.loads(Path(path).read_text(encoding="utf-8"))
     for k in ("objects", "pairs", "boundaries"):
         d.setdefault(k, [])
-    d.setdefault("palette", {})
+    d["palette"] = merge_names(d.get("palette"), names)
     ids = [o["id"] for o in d["objects"]]
     if len(set(ids)) != len(ids):
         raise ValueError("objects.json: duplicate object ids")

@@ -32,20 +32,16 @@ from pipeline import model as MD  # noqa: E402
 from pipeline import objects as OB  # noqa: E402
 
 
-def read_names(s):
-    if s and Path(s).is_file():
-        return json.loads(Path(s).read_text(encoding="utf-8"))["palette"]
-    out = {}
-    for part in (s or "").split(","):
-        if "=" in part:
-            k, v = part.split("=", 1)
-            out.setdefault(k.strip(), []).append(v.strip())
-    return out
+def read_names(s, palette=None):
+    try:
+        return MD.read_names(s, palette)
+    except ValueError as e:
+        raise SystemExit(f"--names: {e}")
 
 
 def cmd_init(a):
     model = MD.load(a.model, a.palette)
-    names = read_names(a.names)
+    names = read_names(a.names, a.palette)
     if not names:
         raise SystemExit("--names is required (colour names -> hex)")
     objs = OB.draft(model, names, a.min_area, a.pad, a.zone, a.tol)
@@ -76,7 +72,7 @@ def cmd_add_boundary(a):
 
 
 def cmd_check(a):
-    d = OB.load(a.objects)
+    d = OB.load(a.objects, read_names(a.names, a.palette))
     models = [(MD.load(m, a.palette), {}) for m in a.models]
     rows, fail = OB.check(models, d)
     if a.undeclared:
@@ -138,6 +134,7 @@ def main(argv=None):
 
     p = sub.add_parser("check", help="judge every object, pair and boundary")
     p.add_argument("models", nargs="+"); p.add_argument("--objects", required=True); p.add_argument("--palette")
+    p.add_argument("--names", help="colour names when the JSON has no palette block: 'skin,black,white' in the label order of --palette, 'a=#hex,b=#hex', a JSON with a palette block, or JOB.yaml")
     p.add_argument("--report"); p.add_argument("--all", action="store_true")
     p.add_argument("--undeclared", action="store_true",
                    help="also fail on pieces of colour no object claims (whole-model adjacency: ~1.5 GB RAM at 6 M faces)")

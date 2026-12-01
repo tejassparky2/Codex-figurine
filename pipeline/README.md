@@ -198,8 +198,24 @@ Place in a chain: after the labels and plane cuts, BEFORE the crease cut; run th
 split triangles); its `parent` array maps each face back to the input's parent, so per-base-face arrays such as
 `person.npy` still index correctly. Then `object_score.py check` and `circles.py check`.
 
+Colour names (all three tools: `contacts.py`, `circles.py`, `object_score.py`): the JSON's own `palette` block
+is optional. When the job's `palette.json` is a bare hex list, pass the names in label order, or JOB.yaml:
+```sh
+$PY scripts/contacts.py apply contacts.json in.npz out.npz --palette palette.json     --names skin,black,white,lblue,silver,brown,red,gold,tan,pink        # "-" skips a slot
+#   also: --names a=#hex,b=#hex | --names circles.json | --names JOB.yaml | a "names": [...] list inside palette.json
+```
+A colour name without a hex stops the run with the list of known names (it is never skipped silently).
+
+After the first run on a customer mesh (family 70th round 12, 2026-12-02):
+- `grow`: `at` snaps to the nearest face of the feature's colour within `snap_mm` (default 1.5; circle positions
+  from screenshots are good to 1-2 mm). The report gives `snapped_mm`; a miss says how far the nearest face is.
+- `proud`: the base surface is now a robust (Huber) fit and the report gives `base_fit_mad_mm` and
+  `ring_outlier_share`. On that run the two warned contacts had a typical misfit of 1.11 mm (arm on hair) and
+  0.65 mm (hair tip on a top) against `min_height` 0.3 / 0.5: the base really is not smooth there (hair strands),
+  so the warning now says to use a primitive or to raise `min_height` above 2 x the misfit.
+
 Limits:
-- Tested on synthetic shapes only (16 selftest cases); not yet run on a customer mesh. The executor's own
+- Synthetic tests: 26 selftest cases. First customer run: family 70th round 12 (grow worked for brows and teeth). The executor's own
   `projects/family_70th_birthday/color/contact_cut.py` is the job-specific version these methods generalise.
 - `fit` takes the outer extent of the rough pieces (1st-99th percentile), so a blob with long spikes fits too
   large: on the selftest's noisy 9 x 7 mm ring it returned 9.7 x 8.1 mm. Keep the zone tight, check `fitted` in

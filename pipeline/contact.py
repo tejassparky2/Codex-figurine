@@ -25,7 +25,8 @@ After these, run the job's crease cut once: 2-D designs leave specks on faces th
 
 contacts.json
 {
-  "palette": {"skin": [...], "black": "...", ...},
+  "palette": {"skin": [...], "black": "...", ...},   # optional when the tool gets --names (names in label order
+                                                     #   of the job's bare hex list, or JOB.yaml)
   "contacts": [
     {"id": "grandpa.buckle", "method": "primitive", "zone": [x0, x1, y0, y1, z0, z1],
      "at": [x, y, z],                       # a point on the object (the shape's centre unless "fit" moves it)
@@ -40,7 +41,8 @@ contacts.json
      "only": ["black", "silver"],           # optional: only faces now in these colours are touched
      "shell_mm": 1.0},                      # faces this far behind the visible surface are painted too
     {"id": "mom.brow_r", "method": "grow", "zone": [...], "colour": "black", "at": [x, y, z],
-     "dist_mm": 0.35, "crease_deg": 12, "over": ["skin"]},
+     "dist_mm": 0.35, "crease_deg": 12, "over": ["skin"],
+     "snap_mm": 1.5},                       # `at` snaps to the nearest face of the colour within this (default 1.5)
     {"id": "girl.thumb", "method": "proud", "zone": [...], "colour": "skin", "at": [x, y, z],
      "radius": 3.0, "base_ring": [4.0, 7.0], "base": ["pink"], "min_height": 0.4, "from": ["pink"]},
     {"id": "grandpa.hand|pocket", "method": "cut", "zone": [...], "a": "skin", "b": "black", "band_mm": 1.5,
@@ -69,6 +71,7 @@ from .model import colour_index
 T_CONCAVE, T_CONVEX = np.deg2rad(12.0), np.deg2rad(30.0)      # as crease_cut.py (family 70th E1)
 BIG = 1e9
 METHODS = ("primitive", "grow", "proud", "cut")
+SNAP_MM = 1.5              # `at` of a grow snaps to the nearest face of its colour within this distance
 
 
 def load(path):
@@ -165,19 +168,33 @@ def grow_contact(V, F, L, c, names_idx):
     topo = B.Topo(V, F, ids)
     Ls = L[ids].astype(np.int64)
     feat = Ls == k
+    if not feat.any():
+        rep["skipped"] = f"no {c['colour']} face in the zone: nothing to grow from (paint a primitive first)"
+        return L, rep
     if "at" in c:                                             # only the piece(s) at the given point(s)
+        # `at` comes from a circle on a screenshot (good to 1-2 mm) or a landmark: snap it to the nearest face of
+        # the feature's colour within snap_mm instead of skipping (family 70th round 12: a moustache was skipped).
         cc, _, _ = B.components(topo, Ls)
         pts = np.asarray(c["at"], float).reshape(-1, 3)
-        keep = set()
+        snap = float(c.get("snap_mm", SNAP_MM))
+        fi = np.flatnonzero(feat)
+        keep, snapped, missed = set(), [], []
         for p in pts:
-            d = np.linalg.norm(topo.cen - p[None], axis=1)
-            near = np.flatnonzero((d < 1.0) & feat)
-            if len(near):
-                keep.add(int(cc[near[d[near].argmin()]]))
+            d = np.linalg.norm(topo.cen[fi] - p[None], axis=1)
+            j = int(d.argmin())
+            if d[j] <= snap:
+                keep.add(int(cc[fi[j]]))
+                snapped.append(round(float(d[j]), 3))
+            else:
+                missed.append(round(float(d[j]), 2))
+        rep["snapped_mm"] = snapped
+        if missed:
+            rep["at_missed_mm"] = missed
         feat &= np.isin(cc, list(keep))
-    if not feat.any():
-        rep["skipped"] = "no face of the feature's colour at the given point"
-        return L, rep
+        if not feat.any():
+            rep["skipped"] = (f"no {c['colour']} face within snap_mm = {snap} mm of `at`; the nearest is "
+                              f"{min(missed)} mm away (move `at`, or raise snap_mm if that piece is the feature)")
+            return L, rep
     th, concave = topo.dihedral()
     ok = ~(concave & (th > np.deg2rad(float(c.get("crease_deg", 12.0)))))
     w = np.linalg.norm(topo.cen[topo.fa] - topo.cen[topo.fb], axis=1)[ok] + 1e-9
@@ -221,18 +238,30 @@ def proud_contact(V, F, L, c, names_idx):
         return L, rep
     A = np.stack([np.ones(ring.sum()), u[ring], v[ring], u[ring] ** 2, u[ring] * v[ring], v[ring] ** 2], 1)
     sw = np.sqrt(area[ring])
-    coef, *_ = np.linalg.lstsq(A * sw[:, None], h[ring] * sw, rcond=None)
+    hr = h[ring]
+    coef, *_ = np.linalg.lstsq(A * sw[:, None], hr * sw, rcond=None)
+    for _ in range(4):                                        # robust refit (Huber): folds, strands and a neighbouring
+        res = hr - A @ coef                                   #   object inside the ring must not tilt the base surface
+        sig = 1.4826 * np.median(np.abs(res - np.median(res))) + 1e-6
+        wr = sw * np.sqrt(np.minimum(1.0, 1.5 * sig / (np.abs(res) + 1e-9)))
+        coef, *_ = np.linalg.lstsq(A * wr[:, None], hr * wr, rcond=None)
     base_h = coef[0] + coef[1] * u + coef[2] * v + coef[3] * u * u + coef[4] * u * v + coef[5] * v * v
     take = (r < r_in) & ((h - base_h) >= float(c.get("min_height", 0.4))) & (Ls != k)
     if c.get("from"):
         take &= np.isin(Ls, _idx(names_idx, c["from"]))
     out = L.copy()
     out[ids[take]] = k
-    resid = float(np.sqrt(np.average((h[ring] - base_h[ring]) ** 2, weights=area[ring])))
+    res = h[ring] - base_h[ring]
+    resid = float(np.sqrt(np.average(res ** 2, weights=area[ring])))
+    mad = float(1.4826 * np.median(np.abs(res - np.median(res))))        # the typical misfit, outliers ignored
+    mh = float(c.get("min_height", 0.4))
     rep.update(changed_faces=int(take.sum()), changed_mm2=round(float(area[take].sum()), 3),
-               base_fit_rms_mm=round(resid, 3))
-    if resid > 0.5 * float(c.get("min_height", 0.4)):
-        rep["warning"] = "the base ring does not fit a smooth surface well: check the result (folds in the ring?)"
+               base_fit_rms_mm=round(resid, 3), base_fit_mad_mm=round(mad, 3),
+               ring_outlier_share=round(float(area[ring][np.abs(res) > mh].sum() / area[ring].sum()), 3))
+    if mad > 0.5 * mh:
+        rep["warning"] = (f"the base is not a smooth surface here (typical misfit {mad:.2f} mm vs min_height {mh}): "
+                          f"'proud' is the wrong method for this contact; draw it as a primitive (stroke / ellipse "
+                          f"with points3d) or raise min_height above {2 * mad:.1f} mm")
     return out, rep
 
 
@@ -491,9 +520,23 @@ def primitive_contact(V, F, L, c, names_idx, parent=None):
     return V2, F2, L2, par, rep
 
 
-def apply(model, contacts, only=None):
-    """Run every contact in order on a Model.  -> (V, F, L, parent, reports)."""
-    names = contacts["palette"]
+def colours_used(contacts):
+    used = {c[k] for c in contacts for k in ("a", "b", "colour", "outside") if isinstance(c.get(k), str)}
+    used |= {x for c in contacts for k in ("over", "only", "base", "from") for x in (c.get(k) or [])}
+    used |= {c["fit"]["colour"] for c in contacts if isinstance(c.get("fit"), dict) and "colour" in c["fit"]}
+    return used
+
+
+def apply(model, contacts, only=None, names=None):
+    """Run every contact in order on a Model.  -> (V, F, L, parent, reports).
+    names: colour names -> hex(es) from the command line (model.read_names); the file's own palette wins."""
+    from .model import merge_names
+    names = merge_names(contacts.get("palette"), names)
+    unknown = sorted(colours_used(contacts["contacts"]) - set(names))
+    if unknown:
+        raise ValueError(f"colour name(s) {unknown} have no hex: add a 'palette' block to the contacts file, or pass "
+                         f"--names (names in the label order of --palette, e.g. --names skin,black,white); known: "
+                         f"{sorted(names)}")
     idx = {nm: colour_index(model, names, nm) for nm in names}
     V, F, L = model.V, model.F, model.L.copy()
     parent = model.parent if model.parent is not None else np.arange(len(F))

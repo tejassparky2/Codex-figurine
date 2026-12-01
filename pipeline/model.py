@@ -49,6 +49,64 @@ def read_palette(palette):
     return [_hex(h) for h in palette]
 
 
+def read_names(names=None, palette=None):
+    """Colour names for a job -> {"skin": ["#DEA485"], ...}.  One reader for circles / objects / contacts tools.
+
+    names:   "skin,black,white"  or a JSON list file            names in LABEL ORDER of `palette` (the job's bare hex
+                                                                 list, e.g. palette.json = {"palette": ["#..", ...]})
+             "skin=#DEA485,black=#141414"                        explicit
+             a JSON file with a "palette" mapping (circles.json, objects.json, contacts.json) or a "names" list
+             JOB.yaml                                            names -> slicer + preview hex of each spool
+    palette: the same value given to --palette; a palette.json may carry its own "names" list.
+    A name that is "-" or empty is skipped (an unused slot)."""
+    def from_list(lst):
+        hx = read_palette(palette)
+        if not hx:
+            raise ValueError("a names list needs --palette (hex list in label order) to pair with")
+        if len(lst) > len(hx):
+            raise ValueError(f"{len(lst)} names for a palette of {len(hx)} colours")
+        return {str(n).strip(): [hx[i]] for i, n in enumerate(lst) if str(n).strip() not in ("", "-")}
+
+    if names is None or names == "":
+        if isinstance(palette, (str, Path)) and Path(str(palette)).is_file():
+            d = json.loads(Path(palette).read_text(encoding="utf-8"))
+            if isinstance(d, dict) and isinstance(d.get("names"), list):
+                return from_list(d["names"])
+        return {}
+    if isinstance(names, dict):
+        return {k: ([v] if isinstance(v, str) else list(v)) for k, v in names.items()}
+    if isinstance(names, (list, tuple)):
+        return from_list(list(names))
+    s = str(names)
+    if Path(s).is_file():
+        if Path(s).suffix.lower() in (".yaml", ".yml"):
+            from . import job as JB
+            return JB.palette_hexes(JB.load(s))
+        d = json.loads(Path(s).read_text(encoding="utf-8"))
+        if isinstance(d, list):
+            return from_list(d)
+        if isinstance(d.get("palette"), dict):
+            return read_names(d["palette"])
+        if isinstance(d.get("names"), list):
+            return from_list(d["names"])
+        raise ValueError(f"{s}: no 'palette' mapping and no 'names' list")
+    if "=" in s:
+        out = {}
+        for part in s.split(","):
+            if "=" in part:
+                k, v = part.split("=", 1)
+                out.setdefault(k.strip(), []).append(_hex(v))
+        return out
+    return from_list([x for x in s.split(",")])
+
+
+def merge_names(file_names, cli_names):
+    """Names from a manifest win; names given on the command line fill what the manifest lacks."""
+    out = dict(cli_names or {})
+    out.update(file_names or {})
+    return out
+
+
 def load(path, palette=None):
     """.npz (v, f, l[, parent]) + palette, or a paint_color .3mf (palette = its filament_colour)."""
     path = Path(path)

@@ -57,11 +57,12 @@ def parse_expect(s):
     raise SystemExit(f"--expect: unknown form '{s}'")
 
 
-def open_circles(path, job=""):
+def open_circles(path, job="", names=None):
+    """names (from --names) fill what the file's palette block lacks, and are saved with it."""
     p = Path(path)
-    if p.is_file():
-        return json.loads(p.read_text(encoding="utf-8"))
-    return {"job": job, "palette": {}, "fixtures": []}
+    d = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {"job": job, "palette": {}, "fixtures": []}
+    d["palette"] = MD.merge_names(d.get("palette"), names)
+    return d
 
 
 def pixel_to_fixture(model, cam, px, r_px):
@@ -238,7 +239,7 @@ def cmd_render(a):
 def cmd_add(a):
     model = MD.load(a.model, a.palette)
     cam = Camera.load(a.cam)
-    d = open_circles(a.circles, a.job)
+    d = open_circles(a.circles, a.job, MD.read_names(a.names, a.palette))
     got = pixel_to_fixture(model, cam, a.px, a.r_px)
     if got is None:
         raise SystemExit("the pixel does not hit the model")
@@ -295,7 +296,7 @@ def cmd_shot(a):
                              f"use `circles.py add` with a pixel from `circles.py render`")
         notes.append(f"image -> our render: {n2} inliers (homography; positions good to ~1-2 mm)")
         M = M2 @ M
-    d = open_circles(a.circles, a.job)
+    d = open_circles(a.circles, a.job, MD.read_names(a.names, a.palette))
     have = {f["id"] for f in d["fixtures"]}
     over = cv2.cvtColor(Renderer(model).colour(cam, lit=True), cv2.COLOR_RGB2BGR)
     added = 0
@@ -335,7 +336,10 @@ def cmd_shot(a):
 
 
 def cmd_check(a):
-    d = FX.load(a.circles)
+    try:
+        d = FX.load(a.circles, MD.read_names(a.names, a.palette))
+    except ValueError as e:
+        raise SystemExit(f"circles: {e}")
     models = [MD.load(m, a.palette) for m in a.models]
     rows, fail = FX.check(models, d)
     w = max([len(r["id"]) for r in rows] + [4])
@@ -375,6 +379,7 @@ def main(argv=None):
     p.add_argument("--radius", type=float, help="mm; overrides --r-px")
     p.add_argument("--circles", required=True); p.add_argument("--id", required=True)
     p.add_argument("--note", default=""); p.add_argument("--round", type=int, default=0)
+    p.add_argument("--names", help="colour names when circles.json has no palette block: 'skin,black,white' in the label order of --palette, 'a=#hex,b=#hex', a JSON with a palette block, or JOB.yaml")
     p.add_argument("--expect", required=True); p.add_argument("--job", default="")
     p.set_defaults(fn=cmd_add)
 
@@ -383,12 +388,14 @@ def main(argv=None):
     p.add_argument("--ref", help="the image that was sent (the screenshot is a crop of it)")
     p.add_argument("--ref-cam"); p.add_argument("--view", **vw)
     p.add_argument("--circles", required=True); p.add_argument("--round", type=int, default=0)
+    p.add_argument("--names", help="colour names when circles.json has no palette block: 'skin,black,white' in the label order of --palette, 'a=#hex,b=#hex', a JSON with a palette block, or JOB.yaml")
     p.add_argument("--prefix", default="c"); p.add_argument("--job", default="")
     p.set_defaults(fn=cmd_shot)
 
     p = sub.add_parser("check", help="every fixture on the exported file(s)")
     p.add_argument("models", nargs="+"); p.add_argument("--circles", required=True)
     p.add_argument("--palette", help="for .npz models: hex list in label order, or palette.json")
+    p.add_argument("--names", help="colour names when circles.json has no palette block: 'skin,black,white' in the label order of --palette, 'a=#hex,b=#hex', a JSON with a palette block, or JOB.yaml")
     p.add_argument("--report")
     p.set_defaults(fn=cmd_check)
 

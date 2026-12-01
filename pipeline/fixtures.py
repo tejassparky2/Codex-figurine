@@ -44,10 +44,12 @@ FACING = 0.2          # a face is judged when normal . view_dir < FACING (turned
 KINDS = ("colour", "not", "clean_boundary", "todo")
 
 
-def load(path):
+def load(path, names=None):
+    """names: colour names from the command line (model.read_names); they fill what the file's palette lacks."""
+    from .model import merge_names
     d = json.loads(Path(path).read_text(encoding="utf-8"))
     d.setdefault("fixtures", [])
-    d.setdefault("palette", {})
+    d["palette"] = merge_names(d.get("palette"), names)
     for fx in d["fixtures"]:
         validate(fx, d["palette"])
     return d
