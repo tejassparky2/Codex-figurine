@@ -12,13 +12,14 @@ Brief for agents improving the colouring workflow. This folder is data only (no 
 ## Files
 - `art/approved_family70.png`: the approved 2-D art (the only input to 3D).
 - `art/render_with_base.png`: the original render with the base.
+- `model/h35_b81115a5.glb`: the Tripo textured model (mesh + UVs + the textures below), Git LFS.
 - `tripo-texture/`: the textures of the Tripo model, extracted unchanged from the GLB:
   `basecolor.jpg` (colour), `metallic_roughness.jpg`, `normal.png`. The UVs live in the GLB.
 
-## Tripo model (not in this folder)
+## Tripo model (`model/h35_b81115a5.glb`, stored with Git LFS: run `git lfs pull` after cloning)
 - Task `b81115a5-2d98-4544-accd-39a1d97ae53f`, Tripo Studio "HD Model" (H3.5 Preview), Ultra mesh, 4K texture,
   Remove Lighting on, PBR on, 5,000,000 polycount, 60 credits, 2026-12-01.
-- GLB `h35_b81115a5.glb`, 143.6 MB (over GitHub's 100 MB file limit; can be added with Git LFS on request),
+- GLB `model/h35_b81115a5.glb`, 143.6 MB, Git LFS (over GitHub's 100 MB plain-file limit),
   sha256 `87ca2f6315025d308fe94d49c3ea8e833f1d1995fa82b97fcfd30ad12590f5cd`.
 
 ## Hashes (sha256)
