@@ -70,6 +70,9 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 13:45: mom's right arm re-posed to hang at her side (her own forearm, cut at the elbow and swung 27.5 deg).
+  - Dad's arm unchanged (owner).
+  - Output: `edit/mesh_mom.npz`. Still 3 separate parts with no overlap; watertight. Waiting for owner approval, then colouring.
 - 2026-12-01: base removed in ChatGPT; owner asked for the 3D model.
 - Tripo H3.5 task `b81115a5-2d98-4544-accd-39a1d97ae53f` started, 60 credits (1110 → 1050). Recorded in `tasks.json`.
 - 2026-12-01 11:55: H3.5 done, 4.72 M faces, 175.3 x 55.6 x 150 mm, watertight (0 open edges).
