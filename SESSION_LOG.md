@@ -387,6 +387,17 @@ the shared board.
 
 ---
 
+### Family 70th, round 11 (2026-12-02)
+- Owner circles (5 screenshots) fixed with projects/family_70th_birthday/color/contact_cut.py (now in run_chain.sh after
+  lens_clear): buckle as a designed frame, thumb and girl's brow/hairline designed, mom's brows grown over their sculpt,
+  moustache solid, boy fringe/neckline outlines, grandpa temple strand / eye corner / pocket patch via corrections.json.
+- Measured: face islands 15 (2.2 mm2), body 615, raggedness 36.8; circle fixtures 15/31 (round 10: 12/31).
+  Remaining fixture fails: sculpted edges the wiggle limit flags (fist knuckles, fringe tips), 5 circles whose position
+  (+-1-2 mm from Cycles screenshots) misses the colour expected.
+- Fable (improvement agent) Phase 2: step 1 circles.py (owner circles -> fixtures on the exported 3MF), step 2
+  object_score.py (contact boundaries / objects); step 3 (contact tool) in progress with the round-11 lessons.
+- Customer renders sent (Cycles). Next: owner verdict -> parts -> export -> verify + slice gate.
+
 ### Family 70th, round 10 (2026-12-01 night)
 - Colours: cap-bust brows, crescent teeth, no smile lines, lens lines removed, grandma's cuffs cleaned.
   Leak score 12 face islands (2.0 mm2), raggedness 36.6 (round 9: 19 / 2.8 / 44.1; first R10 run 1274).
