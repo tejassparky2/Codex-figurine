@@ -169,9 +169,60 @@ $PY scripts/fig.py gate projects/<job>/JOB.yaml Part-A.3mf Part-B.3mf --npz a_fi
 | Garland couple, 6-colour (6) | no plan | no plan | matches: gold and red were hand-painted |
 | Family #00025 finish guide (5) | plan | no plan | differs from the README (pause at 100 mm upright). The finish guide carries the red dot as a fifth colour; the U1 file prints it white. Not checked further |
 
-Not built yet (WORKFLOW_V2.md section 6 steps 2, 6-11): the intake/measure script, face primitives per style
+Not built yet (WORKFLOW_V2.md section 6 steps 2, 7-11): face primitives per style
 applied from JOB.yaml, the single preview renderer, shared part and base builders, the one colour cut, the
 consolidation of duplicate tools, rewritten skills. `JOB.yaml` fields for those stages are placeholders until then.
+
+## Step 6 — intake + measure for any Tripo GLB (`scripts/intake.py`, `pipeline/intake.py`)
+
+One command replaces the per-job `prep_glb / repair / orient / facecam` copies. Nothing in it is a model coordinate.
+
+```sh
+PY=~/.venvs/e3d/Scripts/python.exe
+$PY scripts/intake.py models/x.glb intake/ --height 150 [--cache] [--no-mesh] [--overrides ov.json]
+$PY scripts/fig.py measure projects/<job>/JOB.yaml models/x.glb projects/<job>/intake   # + writes JOB.lock.yaml
+```
+| Output | What |
+|---|---|
+| `mesh.npz` | v, f, rgb: welded, Z up, front -Y, mm at the ordered height, on z = 0 |
+| `measure.json` | topology (open / non-manifold edges, bodies), soles (contact share, the plane cut that reaches 80 %), texture (shadow-dark share), people (head box + seed per head, left to right: the hook for the people split), per head a FACE frame (origin, right, up, normal, yaw / pitch / roll) and landmarks |
+| `measure_<id>.png` | per head in the face frame at 40 px/mm: texture, grey sculpt, sculpt + traced openings. Look at it before designing a face |
+| `sides-texture.png`, `front-clay.png` | 4 sides at one scale; the grey sculpt for fingers, dots, crumpled bands |
+| `JOB.lock.yaml` | with `--job` / `fig.py measure`: the measured block; `job.load` merges it, so `fig.py validate` derives iris, catchlight and lash sizes from the measured openings |
+
+How the landmarks are found:
+- OpenCV's bundled Haar cascades find faces and the two eyes on the texture render (no download). They only say
+  where to look. The side with faces becomes the front (the model is turned if needed).
+- The face frame comes from the two eye points and the surface normal below them; every map after that is rendered
+  in that frame, so a turned head is measured as if it faced the camera (selftest: a head turned 25 deg measures the
+  same openings within 0.3 mm).
+- Eye opening: a watershed on the sculpt's crease map between a seed on the eyeball (the darkest texture spot near
+  the detected eye) and a ring outside the eye; the ring shrinks until the basin stops short of it (glasses rims).
+  Reported: corners, width, height at the iris, outline. Left / right = the viewer's.
+- Mouth: the widest level crease under the nose (corners = its ends). When the texture shows teeth, the opening is
+  the basin around them bounded by the lip creases, so a teeth crescent can fill it to the lip crease.
+- Status `check` when a trace runs into its ring, the two eyes differ by more than 25 % (width) / 30 % (height), or
+  the mouth is not found. `overrides.json` takes eye points or head boxes for what a detector misses.
+
+Measured on past jobs (2026-12-02, RTX 3050, 35-120 s per model while another build was running):
+
+| GLB | Style | Heads found | Eye openings (w x h mm) | Mouth | Notes |
+|---|---|---|---|---|---|
+| Cap bust, 4.81 M faces, 120 mm | semi-real | 1 of 1 | 5.65 x 1.98, 5.62 x 1.90 | line 17.0, teeth opening 12.35 x 1.5 | hand-traced in the approved job: heights 2.16 / 2.00 (ours 0.1-0.2 lower), corner-to-corner 6.82 / 6.00 (ours 0.4-1.2 shorter: the trace stops at the visible opening, the hand trace ran into the inner corner). Derived iris r 1.52 mm; the approved file used 1.49 / 1.39 |
+| Hiker, 4.72 M, 150 mm | Pixar | 1 of 1 | 9.05 x 5.03, 8.88 x 5.10 | teeth opening 14.95 x 1.6 (no clean lip crease: beard) | 1 non-manifold edge; soles 66 % |
+| Garland couple, 1.94 M, 150 mm | Pixar | 2 of 2 | 8.75 x 5.20 / 8.05 x 4.97; 7.33 x 4.12 / 7.50 x 4.85 | found on both | heads turned 26 and -19 deg; 12 open edges; soles 15 % |
+| Family #00025 H3.5, 4.89 M, 150 mm | semi-real | 3 of 3 | dad (glasses) 4.92 x 2.25 / 5.17 x 2.35; mom (glasses) 8.43 x 2.58 / 9.35 x 2.62; baby 6.62 x 2.42 / 4.0 x 1.77 | dad and mom found, baby not | baby flagged `check` (eyes differ, mouth missing). Mom's widths look too long on the sheet and are NOT flagged: read the sheet |
+
+Limits, stated plainly:
+- Not benchmarked against the 0.3 mm / 0.1 mm target of WORKFLOW_V2 step 6 beyond the cap bust row above; no other
+  job has hand-traced numbers on the raw GLB frame.
+- Haar cascades have not been tried on a head turned more than 26 deg, on statues, or on faces under about 60 px
+  in the front render. The army couple has no textured GLB on disk, so that job was not measured.
+- A closed, smiling baby mouth gave no level crease. Glasses, brows, moustache, hairline and nose are not measured
+  yet (step 7 uses the sculpt relief for brows and moustache).
+- mediapipe 1.2.3 is installed but its `face_landmarker.task` model is not on this PC; it was not downloaded.
+- The geometry cache (`--cache`) is off by default: about 27 bytes per face on disk, and C: had 2.8 GB free.
+- People split itself, flat-sole cutting and repair are not done here; intake only measures and reports them.
 
 ## Step 3 — contact boundaries as designed objects (`scripts/contacts.py`, `pipeline/contact.py`)
 

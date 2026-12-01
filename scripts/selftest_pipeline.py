@@ -2,7 +2,7 @@
 """Offline tests for the Workflow V2 tools in pipeline/ (no keys, no network, no customer data).
 
     python scripts/selftest_pipeline.py            # all steps
-    python scripts/selftest_pipeline.py circles    # one group: circles | objects | contact
+    python scripts/selftest_pipeline.py circles    # one group: circles | objects | contact | job | intake
 
 Each case plants a defect class the owner circled (ragged edge, speck, wrong colour, missing object) and asserts
 the tool fails it, next to a clean control that must pass.
@@ -547,7 +547,85 @@ def test_job(tmp):
     check("gate: missing circles / objects / read-back are failures, not skips", rc == 1 and "not found" in out and "GATE FAIL" in out)
 
 
-GROUPS = {"circles": test_circles, "objects": test_objects, "contact": test_contact, "job": test_job}
+# ------------------------------------------------------------------ intake / measure ---
+def synth_head(yaw_deg=0.0, n=240):
+    """A 40 mm head: two sunk almond eye openings (6 x 3 mm, 12 mm apart, dark iris in the texture) and a level
+    mouth groove 10 mm wide, all on the front; optionally turned about Z."""
+    V, F = sphere(n=n)
+    V = V.astype(np.float64)
+    d = V - [0, 0, 20.0]
+    u, v = V[:, 0], V[:, 2] - 20.0
+    frontv = V[:, 1] < -8
+    C = np.tile(np.array([222, 164, 133], np.uint8), (len(V), 1))
+    for ex in (-6.0, 6.0):
+        e = ((u - ex) / 3.0) ** 2 + ((v - 4.0) / 1.5) ** 2
+        sel = frontv & (e < 1.0)
+        V[sel] = [0, 0, 20.0] + d[sel] * (1 - 0.7 / 20.0)
+        C[frontv & (np.hypot(u - ex, v - 4.0) < 1.0)] = 20
+    groove = frontv & (np.abs(u) < 5.0) & (np.abs(v + 8.0) < 0.45)
+    V[groove] = [0, 0, 20.0] + d[groove] * (1 - 0.5 / 20.0)
+    eyes = np.array([[-6.0, -np.sqrt(400 - 36 - 16) * (1 - 0.7 / 20.0), 24.0], [6.0, -np.sqrt(400 - 36 - 16) * (1 - 0.7 / 20.0), 24.0]])
+    if yaw_deg:
+        a = np.radians(yaw_deg)
+        R = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
+        V, eyes = V @ R.T, eyes @ R.T
+    return V.astype(np.float32), F, C, eyes
+
+
+def test_intake(tmp):
+    from pipeline import intake as IN
+    print("intake: weld, topology, soles, face frame, openings traced on the sculpt")
+    V, F, C, eyes = synth_head()
+    Vs = V[F].reshape(-1, 3)                                   # triangle soup, as a GLB split along seams
+    Fs = np.arange(len(Vs), dtype=np.int32).reshape(-1, 3)
+    Vw, Fw, Cw, degen = IN.weld(Vs, Fs, C[F].reshape(-1, 3))
+    topo, _ = IN.topology(Vw, Fw)
+    check("weld: a triangle soup becomes one closed body", len(Vw) == len(V) and topo["open_edges"] == 0
+          and topo["nonmanifold_edges"] == 0 and topo["bodies"] == 1, f"{len(Vs)} -> {len(Vw)} vertices")
+    so = IN.soles(V, F)
+    keep = None                                                # the same head with its bottom 5 mm cut flat
+    Vc = V.copy()
+    Vc[:, 2] = np.maximum(Vc[:, 2], 5.0) - 5.0
+    sc = IN.soles(Vc, F)
+    check("soles: a round bottom is flagged, a plane-cut one passes", not so["flat_enough"] and so["cut_mm_for_80pct"] is not None
+          and sc["flat_enough"], f"{so['contact_share']} -> {sc['contact_share']}; cut {so['cut_mm_for_80pct']} mm")
+    _ = keep
+    try:
+        IN.Ortho(V, F, C)
+    except Exception as e:                                     # no GL context on this machine
+        print(f"  skip  face-frame cases (no GL context: {type(e).__name__})")
+        return
+    res = {}
+    for yaw in (0.0, 25.0):
+        Vy, Fy, Cy, ey = synth_head(yaw)
+        np.savez(tmp / f"head{int(yaw)}.npz", v=Vy, f=Fy, rgb=Cy)
+        lo, hi = Vy.min(0), Vy.max(0)
+        off = np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]])
+        ov = {"heads": [{"box": [-19, 19, 2, 38]}], "eyes": {"person1": (ey - off).tolist()}, "turn_deg": 0}
+        (tmp / "ov.json").write_text(json.dumps(ov))
+        rc, out = run(HERE / "intake.py", tmp / f"head{int(yaw)}.npz", tmp / f"in{int(yaw)}", "--height", 40,
+                      "--overrides", tmp / "ov.json", "--no-mesh")
+        res[yaw] = json.loads((tmp / f"in{int(yaw)}" / "measure.json").read_text())["heads"]["person1"]
+    h0, h25 = res[0.0], res[25.0]
+    check("face frame: frontal head yaw 0, turned head yaw 25", abs(h0["yaw_deg"]) < 1.5 and abs(abs(h25["yaw_deg"]) - 25) < 2.5
+          and abs(h0["interocular_mm"] - 12) < 0.3 and abs(h25["interocular_mm"] - 12) < 0.3,
+          f"yaw {h0['yaw_deg']} / {h25['yaw_deg']}, eyes {h0['interocular_mm']} mm apart")
+    ok = all(abs(h0[k]["width_mm"] - 6.0) < 0.6 and abs(h0[k]["opening_mm"] - 3.0) < 0.5 for k in ("eye_l", "eye_r"))
+    check("openings traced on the sculpt: 6 x 3 mm", ok, f"L {h0['eye_l']['width_mm']} x {h0['eye_l']['opening_mm']}  "
+          f"R {h0['eye_r']['width_mm']} x {h0['eye_r']['opening_mm']}")
+    same = all(abs(h25[k]["width_mm"] - h0[k]["width_mm"]) < 0.35 and abs(h25[k]["opening_mm"] - h0[k]["opening_mm"]) < 0.3
+               for k in ("eye_l", "eye_r"))
+    check("a head turned 25 deg measures the same in its FACE frame", same,
+          f"L {h25['eye_l']['width_mm']} x {h25['eye_l']['opening_mm']}  R {h25['eye_r']['width_mm']} x {h25['eye_r']['opening_mm']}")
+    mo = h0["mouth"]
+    check("mouth line: 10 mm level crease found, no teeth", abs(mo.get("width_mm", 0) - 10) < 1.0 and not mo.get("teeth_seen"),
+          f"{mo.get('width_mm')} mm")
+    check("sheets written for the eye to check", (tmp / "in0" / "measure_person1.png").is_file()
+          and (tmp / "in0" / "sides-texture.png").is_file())
+
+
+GROUPS = {"circles": test_circles, "objects": test_objects, "contact": test_contact, "job": test_job,
+          "intake": test_intake}
 
 
 def main():

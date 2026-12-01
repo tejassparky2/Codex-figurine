@@ -50,6 +50,12 @@ def cmd_init(a):
     return 0
 
 
+def cmd_measure(a):
+    sys.path.insert(0, str(HERE))
+    import intake
+    return intake.main([a.glb, a.out_dir, "--job", a.job, *a.rest])
+
+
 def cmd_validate(a):
     d = JB.load(a.job)
     err, warn = JB.validate(d)
@@ -168,13 +174,19 @@ def main(argv=None):
     p.add_argument("--style", default="pixar", choices=R.STYLES); p.add_argument("--height", type=float)
     p.set_defaults(fn=cmd_init)
     p = sub.add_parser("validate"); p.add_argument("job"); p.set_defaults(fn=cmd_validate)
+    p = sub.add_parser("measure", help="intake + measure a Tripo GLB (scripts/intake.py); writes JOB.lock.yaml")
+    p.add_argument("job"); p.add_argument("glb"); p.add_argument("out_dir")
+    p.set_defaults(fn=cmd_measure)
     p = sub.add_parser("plan"); p.add_argument("job"); p.add_argument("models", nargs="+"); p.add_argument("-o", "--out")
     p.set_defaults(fn=cmd_plan)
     p = sub.add_parser("gate"); p.add_argument("job"); p.add_argument("models", nargs="+")
     p.add_argument("--npz", nargs="*"); p.add_argument("--slice", action="store_true"); p.add_argument("--tilt", type=float)
     p.add_argument("--report"); p.add_argument("--quiet", action="store_true")
     p.set_defaults(fn=cmd_gate)
-    a = ap.parse_args(argv)
+    a, extra = ap.parse_known_args(argv)
+    if extra and a.cmd != "measure":
+        ap.error("unrecognized arguments: " + " ".join(extra))
+    a.rest = extra
     return a.fn(a)
 
 

@@ -50,6 +50,13 @@ def load(path):
     if not isinstance(d, dict):
         raise ValueError(f"{path}: not a mapping")
     d["_path"] = str(path)
+    lock = Path(path).with_name("JOB.lock.yaml")              # written by scripts/intake.py, never typed
+    if lock.is_file():
+        lk = yaml.safe_load(lock.read_text(encoding="utf-8")) or {}
+        d["lock"] = lk
+        meas = dict(lk.get("measured") or {})
+        meas.update(d.get("measured") or {})                   # a hand-typed value in JOB.yaml is an override
+        d["measured"] = meas
     return d
 
 
