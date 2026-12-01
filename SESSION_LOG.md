@@ -70,6 +70,67 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 night: **faces locked to the SCULPT** (owner circled leaks on every head: hairlines, brows, eyes,
+  moustache, specs, teeth, collars; "why his frame missing" on the boy).
+  - **Cause:** `face_design.py` traced every feature from the texture labels, so the design carried the texture's ragged
+    edges. It also lost a rim the texture painted skin (the boy's top rim) and drew grandpa's moustache narrower
+    than the sculpt.
+  - **Key fact:** the sculpt itself is clean. A front embree depth map at 40 px/mm (`geom_view.py`) shows complete
+    frame rings, raised brows, moustache, lash spikes and lid ridges, and hairline steps.
+  - **New step `face_geo.py`** runs after `face_design` (whose output is now kept as `views/face_cls_tex.npy`).
+    - **Measure:** a round top-hat (the height above what a 2.5 mm brush reaches from behind), computed at
+      10 px/mm on block minima. Square windows left seams that cut the rims.
+    - **Frame:** hysteresis 0.45 / 0.8 mm, growing only along the drawn frame. Keep the pieces that enclose a lens
+      opening. Trim above and below each lens, and below the bridge everything further than 1.8 mm from a lens (the
+      nose). Releasing pixels within 0.8 mm of the rim was too little; all stray frame colour in the glasses box is
+      now released.
+    - **Brows:** the relief next to the drawn brow, more than 0.6 mm from the frame. If the relief brow comes out
+      under half the drawn one, the drawn brow is kept, smoothed.
+    - **Moustache:** the drawn moustache united with the sculpt; the sculpt only adds. A column-wise top limit keeps
+      it off the nose. Replacing the drawn moustache with the sculpt alone split it under the nose.
+    - **Lashes:** the sculpted spikes plus the upper-lid ridge, closed into one solid lash. They paint only over skin,
+      never over the drawn white. Loose spikes become skin.
+    - **Snapping:** a watershed into sculpted CREASES (Laplacian valley) within 1 mm, falling back to a SMOOTHED
+      prior boundary. The band drops to 0.25 mm next to features; a 1 mm band there flooded the skin strip between
+      brow and rim.
+    - **Released texture becomes SKIN, not unknown.** Unknown pixels in narrow strips were taken by the black on
+      both sides.
+    - **Windows reach the collars.** Grandpa: no black above the belt except his buttons.
+  - **New step `project_design.py`** after `touchup`: faces seen (or nearly seen) from the front take the design
+    colour where the design is uniform for 0.2 mm. It fixes texture left on steep faces without moving the cut
+    boundaries; 17.7 k faces (35 mm²).
+  - **`build_parts.py`:** `fix_pinches` (8 hidden contact faces) for seam vertices of degree > 3, which the
+    finalize sliver rule created. Faces that change part take their new part's colours.
+  - **`thin_lock` extras:**
+    - chunky frame parts inside the drawn frame (cone < 3 mm) become frame colour;
+    - frame colour on thick faces behind the frame becomes skin;
+    - rim walls with cone < 1.5 mm become frame colour.
+    - Tried and dropped: "chunky parts within 0.5 mm of the drawn frame" painted brow edges and the boy's cheek.
+  - **`islands.py`** (after `thin_lock`):
+    - islands < 1.5 mm² in the face/collar windows merge into their surroundings;
+    - grandpa's collar black merges at any size;
+    - protected: eyes, mouths, frames > 1 mm², grandpa's placket buttons.
+  - **`fix_gm_hairtips.py`:** grandma's hair tips at her neck were split onto dad (whose arm runs behind her), so
+    they took his shirt white. Texture-dark dad faces next to her neck that touch her moved to grandma (72 mm²).
+    Backup: `person_before_hairtips.npy`.
+  - **Disk:** C: hit 0 MB free mid-render; 17-byte PNGs were the symptom. `run_chain.sh` now deletes each
+    intermediate once it is consumed (peak about 0.5 GB). `SKIP_GEO=1` skips `face_geo`.
+  - **Customer (via owner): "the original looked better, facial features muted".** That was said about the earlier
+    render. The art is a shaded illustration; filament is flat. Options put to the owner: sculpted smile lines in
+    black (no extra filament), and lip colour where the palette allows (mom red, girl pink; grandma would need a
+    5th colour at mouth height).
+  - **Chain now:**
+    1. `face_design`
+    2. `face_geo`
+    3. `whole_model`
+    4. `touchup`
+    5. `project_design`
+    6. `planecut`
+    7. `thin_lock`
+    8. `islands`
+    9. `render_front.sh`
+
+    `run_chain.sh` runs it: about 6 min, plus 2 min for `face_geo`.
 - 2026-12-01 late: **owner: "read the complete Codex-figurine repo, all branches" (the clone was main-only).**
   - Fetched 9 branches (refspec fixed). The repo methods are now applied:
     - **Specs:** `thin_lock.py`, the cone thickness of `thin_network_lock.py` (9 rays). Applied LAST, and only on the

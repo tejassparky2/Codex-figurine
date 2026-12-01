@@ -199,3 +199,33 @@ Append to `projects/<slug>/README.md` and, if anything is new, to `docs/auto_col
 - Renders: 64 Cycles samples + OptiX denoise is plenty for flat PLA colours. The 11 M-face turnaround took about
   6 min at 160 samples on the RTX 3050 laptop. Leave RAM free: a 2.3 GB numpy allocation failed while Blender was
   open (16 GB box).
+
+### 2026-12-01 night: family 70th, faces LOCKED TO THE SCULPT (owner: "lock colors to its object")
+- **A 2-D design traced from texture labels inherits the texture's raggedness.** It also loses parts the texture
+  coloured wrong: the boy's top spec rim was texture skin, so the design dropped it.
+- **The Tripo sculpt is the clean source.** Use a front embree depth map at 40 px/mm (`geom_view.py`). A round
+  top-hat (the height above what a 2.5 mm brush reaches from behind) shows complete frame rings, brows, moustache,
+  lash spikes and lid ridges. Hairlines are depth steps.
+  - Compute the top-hat at 10 px/mm on block minima, then resample. A square window leaves seams that cut rims.
+  - Avoid `binary_*` with big disks (MemoryError at 200 px); use distance transforms.
+- **`face_geo.py` recipe:**
+  - **Frame:**
+    - Hysteresis 0.45 / 0.8 mm, growing only along the drawn frame.
+    - Keep the pieces that enclose a lens opening (hole ≥ 8 mm²). "Largest piece" dropped a lens.
+    - Trim above and below each lens. Between the lenses, below the bridge, trim anything more than 1.8 mm from an
+      opening: that is the nose. Trimming the whole gap took the inner rims.
+  - **Brows:**
+    - The relief next to the drawn brow, more than 0.6 mm from the frame.
+    - If the relief brow is under half the drawn one, keep the drawn brow, smoothed.
+    - Release the texture brow to SKIN, never to unknown: unknown strips between two black features flood black.
+  - **Moustache:** the drawn moustache united with the sculpt (the sculpt only adds), with a column-wise top limit
+    to stay off the nose.
+  - **Lashes:** sculpted spikes plus the upper-lid ridge, closed into one solid lash; loose spikes become skin.
+  - **Snapping:** a watershed into sculpted CREASES (Laplacian valleys) within 1 mm.
+    - It falls back to a smoothed prior boundary, so texture jaggies never return.
+    - The band shrinks to 0.25 mm next to sculpt features.
+- **Faces the camera cannot see keep texture.** Fix them after the cut:
+  - `project_design.py`: the design colour where the design is uniform for 0.2 mm;
+  - `thin_lock` extras: chunky frame parts inside the drawn frame (cone < 3 mm) become frame; frame colour on thick
+    faces behind the frame becomes skin;
+  - `islands.py`: islands under 1.5 mm² merge into their surroundings.
