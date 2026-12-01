@@ -394,3 +394,54 @@ def draft(model, names, min_area=3.0, pad=1.5, zone=None, tol=0.2):
                 o["ragged_in_draft"] = round(worst, 3)
         objs.append(o)
     return objs
+
+
+# ------------------------------------------------------------------ holes seen through another object ---
+def view_holes(model, names, hole=("skin",), surround=("black",), views=(0, 90, 180, 270), ppm=12.0,
+               min_mm2=0.15, max_mm2=8.0, depth_mm=0.5):
+    """A patch of one colour seen THROUGH a gap in another object (skin through a gap in the hair mesh).
+
+    In 3D the patch belongs to a big piece behind (the neck, the scalp), so island rules never see it (family 70th
+    round 12).  Here it is found the way the owner sees it: in a view, a small region of a `hole` colour, ringed by a
+    `surround` colour, lying at least depth_mm BEHIND that ring.  -> list of {colour, through, at, mm2, depth_mm, view}."""
+    from scipy import ndimage as ndi
+    from . import intake as IN
+    hk = {colour_index(model, names, n): n for n in hole}
+    sk = {colour_index(model, names, n): n for n in surround}
+    hk.pop(None, None); sk.pop(None, None)
+    if not hk or not sk:
+        return []
+    o = IN.Ortho(model.V, model.F, np.zeros((len(model.V), 3), np.uint8))
+    lo, hi = model.V.min(0).astype(float), model.V.max(0).astype(float)
+    out = []
+    for az in views:
+        m, fr = IN.world_view(o, lo, hi, az, ppm, ("height",))
+        ids, h = m["ids"], m["height"]
+        lab = np.where(ids >= 0, model.L[np.maximum(ids, 0)], -1)
+        for k, nm in hk.items():
+            comp, n = ndi.label(lab == k)
+            if not n:
+                continue
+            area = ndi.sum(np.ones_like(comp), comp, range(1, n + 1)) / ppm ** 2
+            objs = ndi.find_objects(comp)
+            for i in np.flatnonzero((area >= min_mm2) & (area <= max_mm2)) + 1:
+                sl = objs[i - 1]
+                sl = tuple(slice(max(a.start - 4, 0), a.stop + 4) for a in sl)
+                cm = comp[sl] == i
+                ring = ndi.binary_dilation(cm, iterations=2) & ~cm
+                rl = lab[sl][ring]
+                if not len(rl):
+                    continue
+                vals, cnt = np.unique(rl, return_counts=True)
+                top = int(vals[cnt.argmax()])
+                if top not in sk or cnt.max() < 0.8 * len(rl):
+                    continue
+                step = float(np.nanmedian(h[sl][ring & (lab[sl] == top)]) - np.nanmedian(h[sl][cm]))
+                if step < depth_mm:
+                    continue
+                ys, xs = np.nonzero(cm)
+                py, px = ys.mean() + sl[0].start, xs.mean() + sl[1].start
+                at = IN.px_to_world([px], [py], [float(np.nanmedian(h[sl][cm]))], fr, ppm)[0]
+                out.append({"colour": nm, "through": sk[top], "at": [round(float(x), 2) for x in at],
+                            "mm2": round(float(area[i - 1]), 2), "depth_mm": round(step, 2), "view": int(az)})
+    return out

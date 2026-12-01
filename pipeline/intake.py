@@ -462,6 +462,50 @@ def trace_mouth(h, tex, d_px, ppm, org_px):
     return out if "left_px" in out else None
 
 
+def trace_brow(h, eye, d_px, ppm, tex=None):
+    """A brow on the sculpt: the raised ridge above one traced eye opening (white top-hat of the height map, the
+    family 70th face_geo method), as a mask.  eye = the dict from trace_opening."""
+    H, W = h.shape
+    cx = (eye["cols"].min() + eye["cols"].max()) / 2
+    top = float(eye["top"].min())
+    x0, x1 = int(max(cx - 0.50 * d_px, 0)), int(min(cx + 0.50 * d_px, W))
+    y1 = int(max(top - 0.03 * d_px, 1))
+    y0 = int(max(top - 0.55 * d_px, 0))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        return None
+    f = 4                                                     # the top-hat at quarter resolution is plenty
+    hf = _fill(h)[::f, ::f].astype(np.float32)
+    k = max(3, int(0.24 * d_px / f) | 1)
+    yy, xx = np.mgrid[-(k // 2):k // 2 + 1, -(k // 2):k // 2 + 1]
+    th = hf - ndi.grey_opening(hf, footprint=(yy ** 2 + xx ** 2) <= (k // 2) ** 2)
+    th = np.kron(th, np.ones((f, f), np.float32))[:H, :W]
+    win = np.zeros((H, W), bool)
+    win[y0:y1, x0:x1] = True
+    m = win & (th > max(0.12, 0.008 * d_px / ppm))
+    if tex is not None:                                       # and the texture's darker-than-skin band (the approved
+        lum = ndi.gaussian_filter(tex.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32), 0.25 * ppm)
+        bot = int(min(eye["bot"].max() + 0.12 * d_px, H - 2))  # cap-bust recipe); skin = the cheek under the eye
+        ref = lum[bot:int(min(bot + 0.12 * d_px, H)), x0:x1]
+        if ref.size:
+            m |= win & (lum < float(np.median(ref)) - 28.0)
+    m = ndi.binary_opening(m, iterations=max(1, int(0.04 * ppm)))
+    lb, n = ndi.label(m)
+    if not n:
+        return None
+    best, bs = 0, 0.0
+    for i, sl in enumerate(ndi.find_objects(lb), 1):
+        wd, ht = sl[1].stop - sl[1].start, sl[0].stop - sl[0].start
+        sc = wd - 0.5 * ht
+        if wd > 0.2 * d_px and sc > bs:
+            best, bs = i, sc
+    if not best:
+        return None
+    m = ndi.binary_fill_holes(lb == best)
+    ys, xs = np.nonzero(m)
+    return {"mask": m, "width_mm": float((xs.max() - xs.min() + 1) / ppm), "area_mm2": float(m.sum() / ppm ** 2),
+            "touches": bool(xs.min() <= x0 + 1 or xs.max() >= x1 - 2 or ys.min() <= y0 + 1)}
+
+
 # ------------------------------------------------------------------ heads ---
 def face_frame(pl, pr, n_hint):
     """Frame from the two eye centres (viewer's left, right) and a rough outward normal."""
@@ -531,6 +575,17 @@ def measure_head(o, V, F, face_box_world, eyes_world, ppm=FACE_PPM):
                      "opening_max_mm": round(tr["height_max_mm"], 2), "area_mm2": round(tr["area_mm2"], 2),
                      "outline_uv": outline}
         draw[side] = tr
+        br = trace_brow(m["height"], tr, d_px, ppm, m["tex"])
+        bk = "brow_l" if side == "eye_l" else "brow_r"
+        if br is None:
+            out[bk] = {"status": "not traced"}
+        else:
+            from .contact import fit_band
+            by, bx = np.nonzero(br["mask"])
+            band = fit_band((bx - opx[0]) / ppm, (opx[1] - by) / ppm, 0.5 / ppm)
+            out[bk] = {"status": "check" if (br["touches"] or band is None) else "ok",
+                       "width_mm": round(br["width_mm"], 2), "area_mm2": round(br["area_mm2"], 2), "band": band}
+            draw[bk] = br
     el, er = out.get("eye_l", {}), out.get("eye_r", {})
     if "width_mm" in el and "width_mm" in er:                # in the FACE frame the two eyes of a person are alike
         dw = abs(el["width_mm"] - er["width_mm"]) / max(el["width_mm"], er["width_mm"])
@@ -566,10 +621,10 @@ def head_sheet(m, draw, opx, ppm, title):
     """texture | grey sculpt | grey sculpt with what was measured, so a wrong landmark is seen in seconds."""
     from PIL import Image, ImageDraw
     over = m["clay"].copy()
-    for side in ("eye_l", "eye_r"):
+    for side in ("eye_l", "eye_r", "brow_l", "brow_r"):
         if side in draw:
             edge = draw[side]["mask"] & ~ndi.binary_erosion(draw[side]["mask"], iterations=2)
-            over[edge] = (255, 40, 40)
+            over[edge] = (255, 40, 40) if side.startswith("eye") else (30, 170, 60)
     if "mouth" in draw:
         if "line" in draw["mouth"]:
             xs, ys = draw["mouth"]["line"]

@@ -77,6 +77,8 @@ def validate(fx, names):
 def _judged(model, fx):
     """Faces inside the circle that face the camera it was drawn from."""
     wide = B.faces_near(model.V, model.F, fx["at"], float(fx["radius"]))
+    for q in fx.get("more_at", []):                           # one hand-drawn loop tiled by several circles
+        wide = np.union1d(wide, B.faces_near(model.V, model.F, q, float(fx["radius"])))
     if len(wide) and fx.get("view_dir") is not None:
         P = model.V[model.F[wide]].astype(np.float64)
         n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])

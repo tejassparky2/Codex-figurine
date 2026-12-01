@@ -131,6 +131,12 @@ def red_circles(img_bgr, pen=None):
         stroke = np.isin(lbl, 1 + np.flatnonzero(sz >= 60 * scale * scale))
     out = []
     closed = cv2.dilate(stroke.astype(np.uint8), np.ones((k * 2 + 1, k * 2 + 1), np.uint8)) > 0
+    drawn, _ = ndi.label(ndi.binary_fill_holes(closed))        # one pen drawing (loop + its inside) = one id
+
+    def loop_of(m):
+        ids = drawn[m]
+        ids = ids[ids > 0]
+        return int(np.bincount(ids).argmax()) if len(ids) else 0
     holes = ndi.binary_fill_holes(closed) & ~closed
     hl, hn = ndi.label(holes)
     claimed = np.zeros_like(stroke)
@@ -139,7 +145,7 @@ def red_circles(img_bgr, pen=None):
         a = int(m.sum())
         if a < 150 * scale * scale:
             continue
-        out += _tile(m, k)
+        out += [(*t, loop_of(m)) for t in _tile(m, k)]
         claimed |= cv2.dilate(m.astype(np.uint8), np.ones((k * 4 + 1, k * 4 + 1), np.uint8)) > 0
     lbl, n = ndi.label(stroke)                      # open loops (not closed by the pen): enclosing circle
     for i in range(1, n + 1):
@@ -152,7 +158,7 @@ def red_circles(img_bgr, pen=None):
         (cx, cy), rad = cv2.minEnclosingCircle(np.stack([xs, ys], 1).astype(np.float32))
         if rad < 4 * k:                              # a blob, not a loop
             continue
-        out.append((float(cx), float(cy), float(rad)))
+        out.append((float(cx), float(cy), float(rad), loop_of(m)))
     return out, stroke
 
 
@@ -300,21 +306,34 @@ def cmd_shot(a):
     have = {f["id"] for f in d["fixtures"]}
     over = cv2.cvtColor(Renderer(model).colour(cam, lit=True), cv2.COLOR_RGB2BGR)
     added = 0
-    for i, (cx, cy, r) in enumerate(sorted(circ, key=lambda c: (c[1], c[0]))):
-        px = warp_pt(M, cx, cy)
-        r_px = r * local_scale(M, cx, cy)
-        got = pixel_to_fixture(model, cam, px, r_px)
-        cv2.circle(over, (int(px[0]), int(px[1])), int(max(r_px, 3)), (0, 0, 255), 3)
-        if got is None:
-            print(f"circle {i + 1}: off the model, skipped")
+    loops = {}
+    for c in circ:                                            # every circle of one hand-drawn loop -> ONE fixture
+        loops.setdefault(c[3] if not a.split_loops else len(loops) + 1000000, []).append(c)
+    for i, grp in enumerate(sorted(loops.values(), key=lambda g: (min(c[1] for c in g), min(c[0] for c in g)))):
+        hits, r_all = [], []
+        for (cx, cy, r, _) in grp:
+            px = warp_pt(M, cx, cy)
+            r_px = r * local_scale(M, cx, cy)
+            got = pixel_to_fixture(model, cam, px, r_px)
+            cv2.circle(over, (int(px[0]), int(px[1])), int(max(r_px, 3)), (0, 0, 255), 3)
+            if got is not None:
+                hits.append((got, px, r_px))
+                r_all.append(got[1])
+        if not hits:
+            print(f"loop {i + 1}: off the model, skipped")
             continue
-        at, r_mm, vd = got
+        mid = np.mean([h[0][0] for h in hits], axis=0)
+        hits.sort(key=lambda h: float(np.linalg.norm(np.asarray(h[0][0]) - mid)))
+        (at, _, vd), px, r_px = hits[0]
+        r_mm = round(float(max(r_all)), 2)
         fid = f"r{a.round}-{a.prefix}-{i + 1}"
         while fid in have:
             fid += "b"
         have.add(fid)
         fx = {"id": fid, "round": a.round, "note": "", "at": at, "radius": r_mm, "view_dir": vd,
               "expect": {"kind": "todo"}, "source": {"image": a.shot, "pixel": [round(px[0], 1), round(px[1], 1)]}}
+        if len(hits) > 1:
+            fx["more_at"] = [h[0][0] for h in hits[1:]]
         if d["palette"]:
             seen = seen_colours(model, fx, d["palette"])
             fx["seen_mm2"] = seen
@@ -324,7 +343,7 @@ def cmd_shot(a):
         d["fixtures"].append(fx)
         added += 1
         cv2.putText(over, fid, (int(px[0] + r_px), int(px[1])), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
-        print(f"{fid}: at {at}, radius {r_mm} mm, colours there {fx.get('seen_mm2', '?')}")
+        print(f"{fid}: at {at}, radius {r_mm} mm, {len(hits)} circle(s) of one loop, colours there {fx.get('seen_mm2', '?')}")
     FX.save(d, a.circles)
     ov = Path(a.circles).with_suffix("").as_posix() + f"_r{a.round}_{a.prefix}_overlay.png"
     cv2.imwrite(ov, over)
@@ -390,6 +409,7 @@ def main(argv=None):
     p.add_argument("--circles", required=True); p.add_argument("--round", type=int, default=0)
     p.add_argument("--names", help="colour names when circles.json has no palette block: 'skin,black,white' in the label order of --palette, 'a=#hex,b=#hex', a JSON with a palette block, or JOB.yaml")
     p.add_argument("--prefix", default="c"); p.add_argument("--job", default="")
+    p.add_argument("--split-loops", action="store_true", help="old behaviour: one fixture per tiled circle")
     p.set_defaults(fn=cmd_shot)
 
     p = sub.add_parser("check", help="every fixture on the exported file(s)")

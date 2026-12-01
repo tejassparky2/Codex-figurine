@@ -21,7 +21,20 @@ There is NO default method: each contact in contacts.json names one.  What is kn
 
 Also measured to fail, and not offered here: a front top-hat relief threshold for small parts on a curved base (the
 buckle stands 0.3 mm proud of a belt that drops 4.4 mm across it).
-After these, run the job's crease cut once: 2-D designs leave specks on faces they do not cover (~1500 there).
+  "refit"      GROW then REFIT: the grown piece is measured and replaced by a designed shape (brow / stroke: a
+               tapered band; teeth: one crescent pinned at the mouth corners), cut exactly on the front shell.
+               WORKED in round 12: growing alone copied every brow hair and tooth bump (11 fixtures regressed, wiggle
+               0.2-0.8); refit brought it to 6.
+
+ORDER (round 12, measured): a designed stroke on a SMOOTH surface is erased by a crease cut that runs after it.
+    1. labels, plane cuts
+    2. contacts.py apply --stage pre      grow / proud / cut: they only move labels along the sculpt
+    3. the job's crease cut, ONCE
+    4. contacts.py apply --stage post     primitive / refit: designed shapes, cut exactly; out.npz gets `designed`
+    5. contacts.py specks                 the only step after the designs: merges pieces under 1.5 mm2 that are not
+                                          designed into their longest-border neighbour
+"proud" is for a smooth base only (a thumb on a shirt).  On hair it failed (base misfit 0.65-1.1 mm) and on a
+cuff|pocket it painted trousers; for hair|skin edges use a primitive stroke or a refit.
 
 contacts.json
 {
@@ -49,7 +62,13 @@ contacts.json
      "seeds_a": [[x, y, z]], "seeds_b": [[x, y, z]], "island_mm2": 1.5}
   ]
 }
+    {"id": "dad.brow_r", "method": "refit", "kind": "brow", "zone": [...], "at": [x, y, z], "colour": "black",
+     "outside": "skin", "grow": {"dist_mm": 0.35, "crease_deg": 12, "over": ["skin"]},   # optional grow first
+     "reach_mm": 1.5, "join_mm": 3.0,       # join_mm: also take pieces of the colour this near `at` (a broken brow)
+     "right": [1, 0, 0]}                    # teeth: `right` must run along the mouth
 Shapes (mm, local u/v frame; `rot` in degrees):
+  polygon  {points: [[u, v], ...]}  a closed outline (a traced eye opening)
+  any shape may carry "clip": {another shape}: only the part inside both is painted (an iris clipped by the lids)
   ellipse  {ru, rv, rot}            rect {w, h, corner, rot}        frame {w, h, t, corner, rot}  (a rect ring)
   crescent {half_w, top, bottom}    teeth: the band between two parabolas pinned at (+-half_w, 0); at u = 0 the
                                     upper edge is at v = top, the lower at v = -bottom
@@ -70,7 +89,7 @@ from .model import colour_index
 
 T_CONCAVE, T_CONVEX = np.deg2rad(12.0), np.deg2rad(30.0)      # as crease_cut.py (family 70th E1)
 BIG = 1e9
-METHODS = ("primitive", "grow", "proud", "cut")
+METHODS = ("primitive", "grow", "proud", "cut", "refit")
 SNAP_MM = 1.5              # `at` of a grow snaps to the nearest face of its colour within this distance
 
 
@@ -277,16 +296,54 @@ def _sd_round_rect(u, v, w, h, r):
     return np.hypot(np.maximum(qx, 0), np.maximum(qy, 0)) + np.minimum(np.maximum(qx, qy), 0) - r
 
 
+def _sd_polygon(P, u, v):
+    """Signed distance to a closed polygon (negative inside)."""
+    u, v = np.asarray(u, float), np.asarray(v, float)
+    d2 = np.full(u.shape, np.inf)
+    inside = np.zeros(u.shape, bool)
+    n = len(P)
+    for i in range(n):
+        a, b = P[i], P[(i + 1) % n]
+        e = b - a
+        t = np.clip(((u - a[0]) * e[0] + (v - a[1]) * e[1]) / max(float(e @ e), 1e-12), 0, 1)
+        d2 = np.minimum(d2, (u - a[0] - t * e[0]) ** 2 + (v - a[1] - t * e[1]) ** 2)
+        cond = (a[1] > v) != (b[1] > v)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            xi = a[0] + (v - a[1]) * e[0] / (e[1] if e[1] else 1e-12)
+        inside ^= cond & (u < xi)
+    return np.where(inside, -1.0, 1.0) * np.sqrt(d2)
+
+
 def shape_field(shape, u, v):
-    """Signed field of a shape at local (u, v): negative inside, positive outside, zero on the outline."""
+    """Signed field of a shape at local (u, v): negative inside, positive outside, zero on the outline.
+    "clip": another shape; the result is the part inside BOTH (an iris clipped by the lids)."""
+    if shape.get("clip"):
+        own = {k_: v_ for k_, v_ in shape.items() if k_ != "clip"}
+        return np.maximum(_shape_field(own, u, v), shape_field(shape["clip"], u, v))
+    return _shape_field(shape, u, v)
+
+
+def _shape_field(shape, u, v):
     k = shape["kind"]
-    if k != "stroke":
+    if k not in ("stroke", "polygon", "band", "lens"):
         u, v = u - shape.get("cu", 0.0), v - shape.get("cv", 0.0)
         if shape.get("rot"):
             u, v = _rot(u, v, shape["rot"])
     if k == "ellipse":
         ru, rv = float(shape["ru"]), float(shape["rv"])
         return (np.hypot(u / ru, v / rv) - 1.0) * min(ru, rv)
+    if k == "polygon":                                    # a closed outline (eye opening, teeth opening), mm
+        return _sd_polygon(np.asarray(shape["points"], float), u, v)
+    if k == "band":                                       # a refitted brow / moustache / hairline stroke
+        a_, c_ = np.asarray(shape["axis"], float), np.asarray(shape["centre"], float)
+        U = (u - c_[0]) * a_[0] + (v - c_[1]) * a_[1]
+        W = -(u - c_[0]) * a_[1] + (v - c_[1]) * a_[0]
+        end = np.sqrt(np.clip(np.minimum(U - shape["u0"], shape["u1"] - U) / float(shape.get("taper", 0.35)), 0, 1))
+        th = np.clip(np.polyval(shape["tt"], U), shape.get("min_half", 0.12), shape.get("max_half", 1.4)) * end
+        return np.abs(W - np.polyval(shape["cc"], U)) - th
+    if k == "lens":                                       # a refitted teeth crescent: two curves pinned at the ends
+        f = np.maximum(v - np.polyval(shape["top"], u), np.polyval(shape["bottom"], u) - v)
+        return np.maximum(f, np.maximum(shape["u0"] - u, u - shape["u1"]))
     if k == "rect":
         return _sd_round_rect(u, v, shape["w"], shape["h"], shape.get("corner", 0.0))
     if k == "frame":
@@ -527,7 +584,185 @@ def colours_used(contacts):
     return used
 
 
-def apply(model, contacts, only=None, names=None):
+def fit_band(u, v, pad=0.0, bin_mm=0.1):
+    """A brow / moustache / hairline piece -> one smooth designed band (the approved cap-bust recipe, promoted from
+    family 70th face_geo.refit_brow): main axis by PCA, cubic centre line, quadratic half-thickness, tapered ends."""
+    m = np.array([u.mean(), v.mean()])
+    ev, evec = np.linalg.eigh(np.cov(np.stack([u - m[0], v - m[1]])))
+    a = evec[:, 1] * (1 if evec[0, 1] > 0 else -1)
+    U = (u - m[0]) * a[0] + (v - m[1]) * a[1]
+    W = -(u - m[0]) * a[1] + (v - m[1]) * a[0]
+    bin_mm = max(bin_mm, 8.0 * float(np.ptp(U)) / max(len(U), 1))   # coarse meshes: at least ~8 faces per bin
+    bins = np.round(U / bin_mm).astype(int)
+    ub, top, bot = [], [], []
+    for k in np.unique(bins):
+        sb = bins == k
+        if sb.sum() >= 4:
+            ub.append(k * bin_mm); top.append(np.percentile(W[sb], 96)); bot.append(np.percentile(W[sb], 4))
+    if len(ub) < 6:
+        return None
+    ub, top, bot = map(np.array, (ub, top, bot))
+    top, bot = top + pad, bot - pad                           # face centres -> face extents (pad = half a face)
+    return {"kind": "band", "axis": a.tolist(), "centre": m.tolist(), "u0": float(U.min() - pad),
+            "u1": float(U.max() + pad), "cc": np.polyfit(ub, (top + bot) / 2, 3).tolist(),
+            "tt": np.polyfit(ub, np.clip((top - bot) / 2, 0.1, None), 2).tolist()}
+
+
+def fit_lens(u, v, pad=0.0, bin_mm=0.1):
+    """Teeth -> ONE crescent pinned at the mouth corners: quartic top and bottom through the piece's outline."""
+    bin_mm = max(bin_mm, 8.0 * float(np.ptp(u)) / max(len(u), 1))
+    bins = np.round(u / bin_mm).astype(int)
+    ub, top, bot = [], [], []
+    for k in np.unique(bins):
+        sb = bins == k
+        if sb.sum() >= 3:
+            ub.append(k * bin_mm); top.append(v[sb].max()); bot.append(v[sb].min())
+    if len(ub) < 8:
+        return None
+    ub, top, bot = map(np.array, (ub, top, bot))
+    top, bot = top + pad, bot - pad
+    ml, mr = (top[0] + bot[0]) / 2, (top[-1] + bot[-1]) / 2
+    e0, e1 = float(u.min() - pad), float(u.max() + pad)
+    x = np.r_[e0, ub, e1]
+    w = np.r_[50.0, np.ones(len(ub)), 50.0]
+    return {"kind": "lens", "u0": e0, "u1": e1,
+            "top": np.polyfit(x, np.r_[ml, top, mr], 4, w=w).tolist(),
+            "bottom": np.polyfit(x, np.r_[ml, bot, mr], 4, w=w).tolist()}
+
+
+def refit_contact(V, F, L, c, names_idx, parent=None):
+    """GROW then REFIT (family 70th round 12: a grown edge copies every brow hair and tooth bump; 11 fixtures
+    regressed, a light smoothing did not help; refitting the grown piece as a designed shape did: 11 -> 6).
+
+    The piece of `colour` at `at` (optionally grown first: "grow": {dist_mm, crease_deg, over}) is measured in the
+    local frame and replaced by a designed shape cut exactly along its outline on the front shell: inside = colour,
+    outside (within reach_mm) = `outside`.  kind: "brow" / "stroke" -> a tapered band; "teeth" -> a pinned crescent.
+    Other pieces of the same colour (hair) are not touched."""
+    rep = {"id": c["id"], "method": "refit", "kind": c.get("kind")}
+    if c.get("kind") not in ("brow", "stroke", "teeth"):
+        raise ValueError(f"contact {c['id']}: refit 'kind' must be brow, stroke or teeth")
+    if "outside" not in c:
+        raise ValueError(f"contact {c['id']}: refit needs 'outside' (the colour around the feature)")
+    if c.get("grow"):
+        g = {**c["grow"], "id": c["id"], "zone": c["zone"], "colour": c["colour"], "at": c["at"],
+             "snap_mm": c.get("snap_mm", SNAP_MM)}
+        L, grep_ = grow_contact(V, F, L, g, names_idx)
+        rep["grown_mm2"] = grep_.get("changed_mm2", 0.0)
+        if "skipped" in grep_:
+            rep["skipped"] = grep_["skipped"]
+            return V, F, L, parent, rep
+    ids = _zone_ids(V, F, c["zone"])
+    if not len(ids):
+        rep["skipped"] = "no faces in the zone"
+        return V, F, L, parent, rep
+    k_in, k_out = names_idx[c["colour"]], names_idx[c["outside"]]
+    at, n, eu, ev = local_frame(V, F, ids, c["at"] if np.ndim(c["at"]) == 1 else np.mean(c["at"], 0), c.get("normal"),
+                                c.get("right"))
+    P = V[F[ids]].astype(np.float64)
+    cen = P.mean(1) - at[None]
+    fu, fv, fd = cen @ eu, cen @ ev, cen @ n
+    shell = front_shell(fu, fv, fd, float(c.get("shell_mm", 1.0)))
+    Lz = L[ids].astype(np.int64)
+    topo = B.Topo(V, F, ids[shell])
+    cc, ca, col = B.components(topo, Lz[shell])
+    feat = np.flatnonzero(Lz[shell] == k_in)
+    if not len(feat):
+        rep["skipped"] = f"no {c['colour']} face on the front shell of the zone"
+        return V, F, L, parent, rep
+    pts = np.asarray(c["at"], float).reshape(-1, 3)
+    keep = set()
+    for q in pts:
+        dq = np.linalg.norm(topo.cen[feat] - q[None], axis=1)
+        if dq.min() <= float(c.get("snap_mm", SNAP_MM)):
+            keep.add(int(cc[feat[dq.argmin()]]))
+    if not keep:
+        rep["skipped"] = f"no {c['colour']} face within snap_mm of `at`"
+        return V, F, L, parent, rep
+    if c.get("join_mm"):                                      # a rough feature is often in several pieces
+        near = np.linalg.norm(topo.cen[feat] - pts.mean(0)[None], axis=1) < float(c["join_mm"])
+        big = ca[cc[feat]] > float(c.get("exclude_big_mm2", 25.0))
+        keep |= set(map(int, cc[feat[near & ~big]]))
+    piece_s = np.isin(cc, list(keep))
+    piece = np.zeros(len(ids), bool)
+    piece[np.flatnonzero(shell)[piece_s]] = True
+    pa = 0.5 * np.linalg.norm(np.cross(P[piece][:, 1] - P[piece][:, 0], P[piece][:, 2] - P[piece][:, 0]), axis=1)
+    shape = (fit_lens if c["kind"] == "teeth" else fit_band)(fu[piece], fv[piece], 0.5 * float(np.sqrt(np.median(pa))))
+    if shape is None:
+        rep["skipped"] = "the piece is too small to fit a shape"
+        return V, F, L, parent, rep
+    for k_ in ("taper", "min_half", "max_half"):
+        if k_ in c:
+            shape[k_] = c[k_]
+    vid = np.unique(F[ids])
+    rel = V[vid].astype(np.float64) - at[None]
+    f_v = np.full(len(V), 1e3)
+    f_v[vid] = shape_field(shape, rel @ eu, rel @ ev)
+    ok = shell & (piece | (Lz == k_out))                      # other pieces of the colour (hair) stay as they are
+    mask = np.zeros(len(F), bool)
+    mask[ids[ok]] = True
+    far = np.flatnonzero(mask)[(f_v[F[mask]].min(1) > float(c.get("reach_mm", 1.5)))]
+    far = far[L[far] != k_in]                                 # the old piece is always re-decided, also far out
+    mask[far] = False
+    a0 = float(0.5 * np.linalg.norm(np.cross(P[piece][:, 1] - P[piece][:, 0], P[piece][:, 2] - P[piece][:, 0]), axis=1).sum())
+    nf0 = len(F)
+    V2, F2, L2, par = split_by_field(V, F, L, f_v, mask, k_in, k_out, parent)
+    inz = _zone_ids(V2, F2, c["zone"])
+    P2 = V2[F2[inz]].astype(np.float64)
+    a2 = 0.5 * np.linalg.norm(np.cross(P2[:, 1] - P2[:, 0], P2[:, 2] - P2[:, 0]), axis=1)
+    inside = f_v_new_inside(V2, F2, inz, at, eu, ev, shape) & (L2[inz] == k_in)
+    rep.update(shape=shape["kind"], piece_mm2=round(a0, 2), designed_mm2=round(float(a2[inside].sum()), 2),
+               faces_before=nf0, faces_after=int(len(F2)))
+    return V2, F2, L2, par, rep
+
+
+def f_v_new_inside(V, F, ids, at, eu, ev, shape):
+    c = V[F[ids]].astype(np.float64).mean(1) - at[None]
+    return shape_field(shape, c @ eu, c @ ev) < 0
+
+
+STAGE = {"grow": "pre", "proud": "pre", "cut": "pre", "primitive": "post", "refit": "post"}
+
+
+def merge_specks(V, F, L, designed=None, min_mm2=1.5, zone=None, passes=2):
+    """The only step allowed after the designs: pieces under min_mm2 that are NOT designed take the colour of the
+    neighbour they share the longest border with.  Designed faces (primitive / refit) are never changed and a
+    designed catchlight or button is never a speck.  -> (L, merged pieces, merged mm2)."""
+    ids = None if zone is None else _zone_ids(V, F, zone)
+    topo = B.Topo(V, F, ids)
+    sel = np.arange(len(F)) if ids is None else ids
+    Ls = L[sel].astype(np.int64)
+    des = np.zeros(len(sel), bool) if designed is None else np.asarray(designed, bool)[sel]
+    n_m, a_m = 0, 0.0
+    for _ in range(passes):
+        cc, ca, col = B.components(topo, Ls)
+        has_des = np.bincount(cc, weights=des, minlength=len(ca)) > 0
+        small = (ca < min_mm2) & ~has_des
+        if not small.any():
+            break
+        e = np.flatnonzero(cc[topo.fa] != cc[topo.fb])
+        a_, b_ = cc[topo.fa[e]], cc[topo.fb[e]]
+        w = topo.elen[e]
+        best = {}
+        for x, y, ww in ((a_, b_, w), (b_, a_, w)):
+            m = small[x]
+            key = x[m].astype(np.int64) * 64 + col[y[m]]
+            uq, inv = np.unique(key, return_inverse=True)
+            tot = np.bincount(inv, weights=ww[m])
+            for kk, t in zip(uq, tot):
+                best.setdefault(int(kk // 64), {}).setdefault(int(kk % 64), 0.0)
+                best[int(kk // 64)][int(kk % 64)] += float(t)
+        newcol = col.copy()
+        for comp, d_ in best.items():
+            newcol[comp] = max(d_, key=d_.get)
+            n_m += 1
+            a_m += float(ca[comp])
+        Ls = newcol[cc]
+    out = L.copy()
+    out[sel] = Ls
+    return out, n_m, round(a_m, 2)
+
+
+def apply(model, contacts, only=None, names=None, stage=None):
     """Run every contact in order on a Model.  -> (V, F, L, parent, reports).
     names: colour names -> hex(es) from the command line (model.read_names); the file's own palette wins."""
     from .model import merge_names
@@ -540,9 +775,13 @@ def apply(model, contacts, only=None, names=None):
     idx = {nm: colour_index(model, names, nm) for nm in names}
     V, F, L = model.V, model.F, model.L.copy()
     parent = model.parent if model.parent is not None else np.arange(len(F))
+    designed = getattr(model, "designed", None)
+    designed = np.zeros(len(F), bool) if designed is None else np.asarray(designed, bool).copy()
     reps = []
     for c in contacts["contacts"]:
         if only and c["id"] not in only:
+            continue
+        if stage and STAGE[c["method"]] != stage:
             continue
         need = [c[k] for k in ("a", "b", "colour") if k in c]
         if any(idx.get(x) is None for x in need):
@@ -555,6 +794,24 @@ def apply(model, contacts, only=None, names=None):
         elif c["method"] == "proud":
             L, rep = proud_contact(V, F, L, c, idx)
         else:
-            V, F, L, parent, rep = primitive_contact(V, F, L, c, idx, parent)
+            L0, n0 = L, len(F)
+            p0 = np.arange(n0)
+            fn = refit_contact if c["method"] == "refit" else primitive_contact
+            V, F, L, pidx, rep = fn(V, F, L, c, idx, p0)
+            if pidx is None:
+                pidx = p0
+            if "skipped" not in rep:
+                designed = designed[pidx] | (L != L0[pidx]) | _in_shape_zone(V, F, c, L, idx)
+            parent = parent[pidx]
         reps.append(rep)
+    apply.last_designed = designed          # faces a design painted: the speck merge must not touch them
     return V, F, L, parent, reps
+
+
+def _in_shape_zone(V, F, c, L, idx):
+    """Faces of the contact's own colour inside its zone: what a design just painted (also when the colour was
+    already right, so a redrawn feature is protected from the speck merge)."""
+    out = np.zeros(len(F), bool)
+    ids = _zone_ids(V, F, c["zone"])
+    out[ids[L[ids] == idx[c["colour"]]]] = True
+    return out

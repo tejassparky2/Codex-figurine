@@ -315,6 +315,77 @@ def test_objects(tmp):
           next((ln.strip()[:70] for ln in out2.splitlines() if "hand|shirt" in ln), out1[-70:]))
 
 
+def test_face(tmp):
+    import yaml
+    import meshops
+    from pipeline import face as FC
+    print("face: primitives per style from measured landmarks")
+    V, F, C, eyes = synth_head()
+    np.savez(tmp / "fh.npz", v=V, f=F, rgb=C)
+    ov = {"heads": [{"box": [-19, 19, 2, 38]}], "eyes": {"person1": eyes.tolist()}, "turn_deg": 0}
+    (tmp / "fov.json").write_text(json.dumps(ov))
+    rc, out = run(HERE / "intake.py", tmp / "fh.npz", tmp / "fin", "--height", 40, "--overrides", tmp / "fov.json")
+    if not (tmp / "fin" / "measure.json").is_file():
+        print("  skip  (intake did not run: no GL context?)", out[-80:])
+        return
+    z = np.load(tmp / "fin" / "mesh.npz")
+    np.savez(tmp / "fwork.npz", v=z["v"], f=z["f"], l=np.zeros(len(z["f"]), np.uint8))
+    res = {}
+    for style in ("pixar", "semi_real"):
+        jd = tmp / f"fj-{style}"
+        run(HERE / "fig.py", "init", jd, "--product", "bust", "--style", style)
+        d = yaml.safe_load((jd / "JOB.yaml").read_text())
+        d["people"][0]["objects"]["brows"] = None
+        d["people"][0]["objects"]["details"] = [{"name": "bindi", "kind": "dot", "colour": "black", "r_mm": 0.6}]
+        (jd / "JOB.yaml").write_text(yaml.safe_dump(d))
+        rc1, o1 = run(HERE / "face_design.py", jd / "JOB.yaml", tmp / "fin" / "measure.json", "-o", jd / "face.json")
+        rc2, o2 = run(HERE / "contacts.py", "apply", jd / "face.json", tmp / "fwork.npz", jd / "out.npz", "--palette",
+                      ",".join(HEX), "--stage", "post")
+        if rc1 or rc2:
+            check(f"{style}: face designed and applied", False, (o1 + o2).strip()[-90:])
+            return
+        zz = np.load(jd / "out.npz")
+        a = meshops.face_normals_areas(zz["v"].astype(float), zz["f"])[1]
+        cen = zz["v"][zz["f"]].mean(1)
+        L = zz["l"]
+        eye = lambda sx, k: float(a[(L == k) & (np.sign(cen[:, 0]) == sx) & (cen[:, 2] > 21) & (cen[:, 2] < 27)].sum())  # noqa: E731
+        res[style] = {"iris": (eye(-1, 1), eye(1, 1)), "white": (eye(-1, 2), eye(1, 2)), "sizes": o1,
+                      "dot": float(a[(L == 1) & (cen[:, 2] > 28)].sum()), "designed": int(zz["designed"].sum())}
+    px, sr = res["pixar"], res["semi_real"]
+    check("both styles: the same iris in both eyes", all(abs(r["iris"][0] - r["iris"][1]) < 0.08 * r["iris"][0] and r["iris"][0] > 1
+                                                           for r in (px, sr)), f"pixar {px['iris']}, semi {sr['iris']}")
+    check("pixar: iris 0.52 x opening touches both lids; semi-real 0.8 x is bigger and clipped",
+          sr["iris"][0] > px["iris"][0] and "iris r 1.2" in px["sizes"] and "iris r 1.9" in sr["sizes"],
+          px["sizes"].splitlines()[0][:70])
+    check("pixar has a catchlight, semi-real has none", "catchlight r" in px["sizes"] and "no catchlight" in sr["sizes"])
+    check("white shows beside the iris; flat dot painted; faces marked designed",
+          min(px["white"]) > 1.0 and px["dot"] > 0.6 and px["designed"] > 100, f"white {px['white']}, dot {px['dot']:.2f} mm2")
+
+
+def test_holes(tmp):
+    print("holes: a colour seen through a gap in another object")
+    V, F = sphere(n=120)
+    Vo = ((V - [0, 0, 20.0]) * 1.06 + [0, 0, 20.0]).astype(np.float32)      # a hair shell 1.2 mm outside the head
+    c = Vo[F].mean(1)
+    gap = (c[:, 1] < 0) & (np.hypot(c[:, 0] - 5.0, c[:, 2] - 28.0) < 0.9)   # a small gap in the shell, front
+    keep = ~gap
+    Vall = np.concatenate([V, Vo])
+    Fall = np.concatenate([F, F[keep] + len(V)])
+    L = np.concatenate([np.zeros(len(F), np.uint8), np.ones(int(keep.sum()), np.uint8)])   # head skin, shell black
+    np.savez(tmp / "hole.npz", v=Vall, f=Fall, l=L)
+    Fno = np.concatenate([F, F + len(V)])
+    np.savez(tmp / "nohole.npz", v=Vall, f=Fno, l=np.concatenate([np.zeros(len(F), np.uint8), np.ones(len(F), np.uint8)]))
+    pal = ",".join(HEX)
+    args = ("--palette", pal, "--names", "skin,black,white,lblue", "--surround", "black")
+    rc, out = run(HERE / "object_score.py", "holes", tmp / "hole.npz", *args)
+    rc0, out0 = run(HERE / "object_score.py", "holes", tmp / "nohole.npz", *args)
+    if "context" in (out + out0).lower() and "Error" in (out + out0):
+        print("  skip  (no GL context)")
+        return
+    check("holes: skin through a gap in the hair is found; a closed shell passes", rc == 1 and "seen through black" in out
+          and rc0 == 0, next((ln[:90] for ln in out.splitlines() if "FAIL" in ln), out[-80:]))
+
+
 # ------------------------------------------------------------------ step 3 ---
 def raise_patch(V, n, th0, th1, ph0, ph1, height):
     """Push the vertices of an angular patch outwards: a raised object with steep walls and a concave base crease."""
@@ -426,6 +497,63 @@ def test_contact(tmp):
           rep_f.get("skipped", "")[:60])
     Lf2, rep_f2 = CT.grow_contact(Vr, F, L, {**c, "at": far.tolist(), "snap_mm": 3.5}, idx)
     check("grow: snap_mm can be raised per contact", "skipped" not in rep_f2 and rep_f2["changed_faces"] == rep["changed_faces"])
+
+    # 4c. grow + refit: a grown brow copies a hairy outline -> refit gives one designed band
+    rng2 = np.random.default_rng(3)
+    hairy = (th > 62.6 + 0.6 * np.sin(ph * 7)) & (th < 67.4 - 0.6 * np.cos(ph * 5)) & (np.abs(ph) < 12)
+    mid_b = Vr[F[np.flatnonzero((np.abs(th - 65) < 1.0) & (np.abs(ph) < 1.5))]].mean((0, 1))
+    Lh = np.zeros(len(F), np.int16)
+    Lh[hairy] = 1
+    zb = [-10, 10, -22, -8, 22, 34]
+    r0 = boundary(Vr, F, Lh, 0, 1, zb)
+    cr = {"id": "brow", "method": "refit", "kind": "brow", "zone": zb, "at": mid_b.tolist(), "colour": "black",
+          "outside": "skin", "right": [1, 0, 0], "join_mm": 6.0}
+    V3, F3, L3, par3, rep3 = CT.refit_contact(Vr, F, Lh, cr, idx, np.arange(len(F)))
+    r1 = boundary(V3, F3, L3, 0, 1, zb)
+    _ = rng2
+    check("refit brow: ragged grown edge -> a designed band", "skipped" not in rep3 and r0["ragged"] and not r1["ragged"]
+          and 0.6 < rep3["designed_mm2"] / max(rep3["piece_mm2"], 1e-6) < 1.6,
+          f"wiggle {r0['wiggle']} -> {r1['wiggle']}; {rep3.get('piece_mm2')} -> {rep3.get('designed_mm2')} mm2")
+    # teeth: bumpy white band -> one crescent pinned at the corners
+    cenf = V[F].mean(1)
+    uu, vv = cenf[:, 0], cenf[:, 2] - 20.0
+    bump = 0.25 * np.sin(uu * 5.0)
+    Lt = np.zeros(len(F), np.int16)
+    Lt[(cenf[:, 1] < -10) & (np.abs(uu) < 5) & (vv < 0.6 * (1 - (uu / 5) ** 2) + bump) & (vv > -1.5 * (1 - (uu / 5) ** 2) + bump * 0.7)] = 2
+    zt = [-8, 8, -21, -8, 16, 23]
+    t0 = boundary(V, F, Lt, 0, 2, zt)
+    ct = {"id": "teeth", "method": "refit", "kind": "teeth", "zone": zt, "at": [0.0, -20.0, 19.6], "colour": "white",
+          "outside": "skin", "right": [1, 0, 0], "normal": [0, -1, 0]}
+    V4, F4, L4, par4, rep4 = CT.refit_contact(V, F, Lt, ct, idx, np.arange(len(F)))
+    t1 = boundary(V4, F4, L4, 0, 2, zt)
+    check("refit teeth: tooth bumps -> one smooth crescent", "skipped" not in rep4 and t0["wiggle"] > 2 * max(t1["wiggle"], 1e-3)
+          and not t1["ragged"], f"wiggle {t0['wiggle']} -> {t1['wiggle']}; {rep4.get('piece_mm2')} -> {rep4.get('designed_mm2')} mm2")
+    # polygon + clip: an iris clipped by an almond opening
+    alm = [[-3, 0], [-1.5, 1.2], [0, 1.5], [1.5, 1.2], [3, 0], [1.5, -1.2], [0, -1.5], [-1.5, -1.2]]
+    L0s = np.zeros(len(F), np.int16)
+    cw = {"id": "white", "method": "primitive", "zone": [-10, 10, -21, 21, 10, 30], "at": front, "normal": [0, -1, 0],
+          "shape": {"kind": "polygon", "points": alm}, "colour": "white"}
+    ci = {"id": "iris", "method": "primitive", "zone": [-10, 10, -21, 21, 10, 30], "at": front, "normal": [0, -1, 0],
+          "shape": {"kind": "ellipse", "ru": 2.0, "rv": 2.0, "clip": {"kind": "polygon", "points": alm}}, "colour": "black"}
+
+    class M_:                                                   # the two stages through apply(), as the CLI does
+        pass
+    m_ = M_(); m_.V, m_.F, m_.L, m_.parent, m_.hexes = V, F, L0s, None, HEX
+    V5, F5, L5, par5, reps5 = CT.apply(m_, {"palette": NAMES, "contacts": [cw, ci]}, stage="post")
+    des5 = CT.apply.last_designed
+    a5 = meshops.face_normals_areas(V5.astype(float), F5)[1]
+    cz = V5[F5].mean(1)
+    iris_a = a5[(L5 == 1)].sum()
+    check("polygon + clip: the iris is cut by the lids, white only at the sides", 9.0 < iris_a < 11.5
+          and (np.abs(cz[L5 == 1][:, 2] - 20.0) < 1.55).all() and a5[L5 == 2].sum() > 1.0, f"iris {iris_a:.2f} mm2 (full circle 12.57)")
+    check("stage filter: pre runs no primitive", len(CT.apply(m_, {"palette": NAMES, "contacts": [cw, ci]}, stage="pre")[4]) == 0)
+    # speck merge after the designs: an undesigned speck goes, the designed pieces stay
+    L6 = L5.copy()
+    spk = np.flatnonzero((np.linalg.norm(cz - np.array([8.0, -18.0, 22.0])[None], axis=1) < 0.5))
+    L6[spk] = 3
+    L7, nmer, amm = CT.merge_specks(V5, F5, L6.astype(np.int64), des5, 1.5, [-12, 12, -22, -8, 10, 30])
+    check("specks: an undesigned speck is merged, the designed iris and white stay", nmer >= 1 and not (L7[spk] == 3).any()
+          and (L7[L5 == 1] == 1).all() and (L7[L5 == 2] == 2).all(), f"{nmer} merged, {amm} mm2")
 
     # 5. proud: a thumb standing on a garment, both in the garment colour
     Vt = raise_patch(V, 160, 86, 94, -6, 6, 0.9)
@@ -625,7 +753,7 @@ def test_intake(tmp):
 
 
 GROUPS = {"circles": test_circles, "objects": test_objects, "contact": test_contact, "job": test_job,
-          "intake": test_intake}
+          "intake": test_intake, "holes": test_holes, "face": test_face}
 
 
 def main():

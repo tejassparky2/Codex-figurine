@@ -224,6 +224,42 @@ Limits, stated plainly:
 - The geometry cache (`--cache`) is off by default: about 27 bytes per face on disk, and C: had 2.8 GB free.
 - People split itself, flat-sole cutting and repair are not done here; intake only measures and reports them.
 
+## Step 7 — face primitives per style, grow + refit, the order, holes, loop fixtures
+
+**Default order of a colour chain (family 70th round 12: a stroke on a smooth surface was erased by a crease cut
+that ran after it):**
+```sh
+PY=~/.venvs/e3d/Scripts/python.exe
+# 1 labels + plane cuts (job chain)
+$PY scripts/contacts.py apply contacts.json a.npz b.npz --palette palette.json --names <names> --stage pre   # grow / proud / cut
+# 3 the job's crease cut, ONCE
+$PY scripts/face_design.py projects/<job>/JOB.yaml intake/measure.json -o face_contacts.json               # eyes, lash, teeth, brows, dots
+$PY scripts/contacts.py apply face_contacts.json c.npz d.npz --palette palette.json --stage post           # designed shapes
+$PY scripts/contacts.py apply contacts.json d.npz e.npz --palette palette.json --names <names> --stage post  # the job's own primitives / refits
+$PY scripts/contacts.py specks e.npz final.npz        # the ONLY step after designs: merges undesigned pieces < 1.5 mm2
+$PY scripts/object_score.py holes final.npz --palette palette.json --names <names> --surround black,silver   # skin seen through hair
+```
+`apply` writes a `designed` array (faces a primitive or refit painted); `specks` never changes those.
+
+| New | What | Measured |
+|---|---|---|
+| `face_design.py` + `pipeline/face.py` | measure.json + JOB.yaml + rules -> contacts: eye white = the traced opening as a smooth almond, iris r = ratio x opening (0.52 pixar / 0.80 semi-real) clipped by the lids and equal in both eyes, catchlight (pixar only), lash at the rule width, teeth crescent filling the traced opening to the lip crease, brow / moustache refits, flat dots | Cap bust GLB, nothing typed: iris r 1.487 mm (approved file: 1.49 / 1.39), lash 0.22, no catchlight. Hiker GLB: iris r 2.58 from a 4.97 mm opening, catchlight r 0.78, lash 0.45, teeth 20.4 mm2. Both looked right in a face-frame render (not shown to the owner) |
+| contact method `refit` | grow, then replace the piece by a designed band (brow / stroke) or a pinned crescent (teeth), cut exactly on the front shell; other pieces of the colour are untouched | selftest: brow wiggle 0.85 -> 0.01 rad/mm, teeth 1.19 -> 0.0, area kept within 10 %. Round 12 on the live job (executor's own version): regressions 11 -> 6 |
+| shapes `polygon`, `clip` | a traced outline as a shape; any shape clipped by another | iris clipped by an almond: 9.83 of 12.57 mm2 |
+| `contacts.py specks` | merge undesigned pieces under 1.5 mm2 into the longest-border neighbour | selftest |
+| `object_score.py holes` | a colour seen THROUGH a gap in another object, found in 4 views by a depth step (default 0.5 mm) | selftest: a 2.7 mm2 gap found, closed shell passes. Not yet run on a customer file |
+| `circles.py from-screenshot` | every circle of one hand-drawn loop becomes ONE fixture (`at` + `more_at`); `--split-loops` gives the old behaviour | not re-run on the round-12 screenshots (they are in the live job folder) |
+
+Limits:
+- Brows: the sculpt trace in intake (top-hat + darker-than-skin texture) is rough: on the cap bust one brow was a
+  thin strip, on the hiker the mask ran under the brow. It is used only as the `at` of a brow refit, so brows still
+  need a rough brow colour in the labels; with none the refit is skipped and says so.
+- Refits run before the eye primitives so a brow refit cannot pick up a lash or an iris (it did in the first run).
+- A semi-real pair that differs by more than 10 % gets the smaller eye's almond mirrored (RULES 4.10); under 10 %
+  each eye keeps its own traced opening. Not yet shown to the owner on a turned head.
+- Glasses, hairline and moustache are not designed from the sculpt; moustache is a refit of the rough piece.
+- Teeth polygon on the hiker left a slightly uneven lower-left edge where the opening meets the lip wall.
+
 ## Step 3 — contact boundaries as designed objects (`scripts/contacts.py`, `pipeline/contact.py`)
 
 Owner, round 10: "do how you do in Blender". Each contact in `contacts.json` names ONE method; there is no

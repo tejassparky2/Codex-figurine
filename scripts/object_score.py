@@ -97,6 +97,26 @@ def cmd_check(a):
     return 1 if fail else 0
 
 
+def cmd_holes(a):
+    names = read_names(a.names, a.palette)
+    if not names:
+        raise SystemExit("--names is required (colour names -> hex, or names in the label order of --palette)")
+    total = 0
+    rep = {}
+    for m in a.models:
+        rows = OB.view_holes(MD.load(m, a.palette), names, a.hole.split(","), a.surround.split(","),
+                             max_mm2=a.max_mm2, depth_mm=a.depth)
+        rep[str(m)] = rows
+        for r in rows:
+            print(f"FAIL  {Path(m).name}: {r['mm2']} mm2 of {r['colour']} seen through {r['through']} at {r['at']} "
+                  f"({r['depth_mm']} mm behind it, view {r['view']} deg)")
+        total += len(rows)
+    print(f"holes = {total}  (a front-surface brush or a primitive over the gap fixes one; island rules cannot)")
+    if a.report:
+        Path(a.report).write_text(json.dumps(rep, indent=1), encoding="utf-8")
+    return 1 if total else 0
+
+
 def cmd_summary(a):
     rows = []
     for m in a.models:
@@ -145,6 +165,13 @@ def main(argv=None):
     p.add_argument("--pairs", action="store_true")
     p.set_defaults(fn=cmd_summary)
 
+    p = sub.add_parser("holes", help="a colour seen THROUGH a gap in another object (skin through hair)")
+    p.add_argument("models", nargs="+"); p.add_argument("--palette"); p.add_argument("--names")
+    p.add_argument("--hole", default="skin", help="colour(s) that show through, comma separated")
+    p.add_argument("--surround", required=True, help="colour(s) of the object with the gap (hair): black,silver")
+    p.add_argument("--max-mm2", type=float, default=8.0); p.add_argument("--depth", type=float, default=0.5)
+    p.add_argument("--report")
+    p.set_defaults(fn=cmd_holes)
     a = ap.parse_args(argv)
     return a.fn(a)
 
