@@ -70,6 +70,9 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 14:30: mom's arm v2. v1 was rejected as "twisted".
+  - The arm is now bent and turned in one piece, with no cut, so the palm faces her thigh (Gemini's lesson: never show a joint).
+  - Output: `edit/mesh_mom_v2.npz`. 3 bodies, no overlap. Waiting for owner approval.
 - 2026-12-01 13:45: mom's right arm re-posed to hang at her side (her own forearm, cut at the elbow and swung 27.5 deg).
   - Dad's arm unchanged (owner).
   - Output: `edit/mesh_mom.npz`. Still 3 separate parts with no overlap; watertight. Waiting for owner approval, then colouring.
