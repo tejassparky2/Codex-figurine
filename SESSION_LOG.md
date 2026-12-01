@@ -387,6 +387,15 @@ the shared board.
 
 ---
 
+### Family 70th, round 12 (2026-12-02)
+- Owner circles (5 screenshots) -> 66 fixtures via Fable's scripts/circles.py from-screenshot; fixed with Fable's
+  scripts/contacts.py (contacts_r12.json, contacts_r12_girlbrow.json) + contact_cut.py do_refit/do_smooth + despeck.py.
+- Measured: face islands 3 (3.2 mm2), body 600, raggedness 35.4. Fixtures 50/97 (same set on round 11: 54/97;
+  the regressions are dad's teeth edge after filling the mouth, wiggle 0.14-0.20 vs limit 0.12).
+- Fable (improvement agent) Phase 2: steps 1-4 committed by the first agent (circles, object_score, contacts, fig.py spec/gate);
+  a second Fable agent continues (palette names + grow snap done f0a01e9; intake next). Lessons sent to it.
+- Customer Cycles renders sent. Next: owner verdict -> parts -> export -> verify + slice gate.
+
 ### Family 70th, round 11 (2026-12-02)
 - Owner circles (5 screenshots) fixed with projects/family_70th_birthday/color/contact_cut.py (now in run_chain.sh after
   lens_clear): buckle as a designed frame, thumb and girl's brow/hairline designed, mom's brows grown over their sculpt,
