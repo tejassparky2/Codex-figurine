@@ -175,6 +175,46 @@ def assign_heads(ranges, heads, margin, pin=()):
     return plan
 
 
+def segments_of(ranges, min_gap):
+    """Split each colour's height range at its empty gaps (>= min_gap): one colour can then
+    share a head with others between its own segments (white trousers -> gold -> white eyes)."""
+    segs = []
+    for k, r in ranges.items():
+        lo, hi = r["z"]
+        cuts = [g for g in r.get("gaps", []) if g[1] - g[0] >= min_gap]
+        start = lo
+        for g0, g1 in cuts:
+            segs.append((start, g0, k))
+            start = g1
+        segs.append((start, hi, k))
+    return sorted(segs)
+
+
+def assign_heads_segments(ranges, heads, margin, min_gap=1.0, pin=()):
+    """Interval scheduling over colour SEGMENTS.  A head keeps a colour across its gaps when it
+    can (no pause), takes an empty head next, else the head that freed up last.  Returns, per
+    head, the list of (lo, hi, slot) segments it prints in order, or None if no plan exists."""
+    plan = [[] for _ in range(heads)]
+    ends = [-math.inf] * heads
+    pinned = {}
+    for i, k in enumerate(pin):
+        pinned[k] = i
+        ends[i] = math.inf
+        for s in segments_of({k: ranges[k]}, min_gap):
+            plan[i].append(s)
+    for lo, hi, k in segments_of({k: r for k, r in ranges.items() if k not in pin}, min_gap):
+        lo_m, hi_m = lo - margin, hi + margin
+        free = [h for h in range(len(pin), heads) if ends[h] <= lo_m]
+        if not free:
+            return None
+        same = [h for h in free if plan[h] and plan[h][-1][2] == k]
+        empty = [h for h in free if not plan[h]]
+        h = same[0] if same else (empty[0] if empty else max(free, key=lambda h: ends[h]))
+        plan[h].append((lo, hi, k))
+        ends[h] = hi_m
+    return plan
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -246,32 +286,31 @@ def main(argv=None) -> int:
               "loaded at that height; (b) a smaller tilt; (c) upright with face "
               "supports blocked.  Re-run with --tilt-x to compare.")
     else:
-        plan = assign_heads(ranges, a.heads, a.margin, tuple(a.pin))
+        plan = assign_heads_segments(ranges, a.heads, a.margin, a.min_gap, tuple(a.pin))
         if plan is None:
             result["feasible"] = False
-            print("\n  no assignment found with these pins")
+            print("  no assignment found with these pins")
         else:
             result["feasible"] = True
             heads, pauses = [], []
-            for h, ks in enumerate(plan):
-                heads.append({"tool": f"T{h}", "slots": ks})
-                for k1, k2 in zip(ks[:-1], ks[1:]):
-                    end, start = ranges[k1]["z"][1], ranges[k2]["z"][0]
-                    gap = start - end
-                    z = round((end + start) / 2, 2)
+            for h, segs in enumerate(plan):
+                heads.append({"tool": f"T{h}", "slots": [k for _, _, k in segs],
+                              "segments": [[round(lo, 2), round(hi, 2), k] for lo, hi, k in segs]})
+                for (lo1, hi1, k1), (lo2, hi2, k2) in zip(segs[:-1], segs[1:]):
+                    if k1 == k2:
+                        continue                         # same filament across its own gap: no pause
+                    gap = lo2 - hi1
+                    z = round((hi1 + lo2) / 2, 2)
                     warn = []
                     if gap < a.min_gap:
                         warn.append(f"gap {gap:.2f} mm < {a.min_gap} mm")
-                    if end > z - 0.5:
-                        warn.append("previous colour ends < 0.5 mm below the pause")
                     pauses.append({"tool": f"T{h}", "from_slot": k1, "to_slot": k2,
-                                   "pause_z_mm": z, "gap_mm": round(gap, 2),
-                                   "warnings": warn})
+                                   "pause_z_mm": z, "gap_mm": round(gap, 2), "warnings": warn})
             result["heads_plan"] = heads
             result["pauses"] = pauses
             print("\n  Head plan:")
             for hd in heads:
-                print(f"    {hd['tool']}: " + " -> ".join(name(k) for k in hd["slots"]))
+                print(f"    {hd['tool']}: " + " -> ".join(f"{name(k)} [{lo:.1f}-{hi:.1f}]" for lo, hi, k in hd["segments"]))
             if pauses:
                 print("  Pauses (swap the filament on that head, at this tilt):")
                 for p in sorted(pauses, key=lambda p: p["pause_z_mm"]):

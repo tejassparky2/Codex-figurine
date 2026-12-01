@@ -70,6 +70,44 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 16:30: colouring, all work in `color/` (scripts are numbered by their order in the docstrings).
+  - **Owner decisions today:**
+    - print this job STRAIGHT (upright), not tilted;
+    - split multi-person models per person and glue them on the base (Tripo segment allowed if ours fails);
+    - the customer wants a 3D render to approve first.
+  - **Renders:** the Tripo-texture 4-side preview was sent. Blender filament-colour turnaround: `renders/family70_*.png`
+    (`color/render_sheet.py` + `compose_sheet.py`).
+  - **People split:** `segment_people.py`, a geometric graph cut. Mom/boy anchors are a sphere fit to the boy's head,
+    and islands are merged. Output `person.npy`.
+  - **Labels:** `label.py` now uses `person.npy`. The old box masks had put a false black/brown edge at x = 58,
+    and mom's black is now eyes only.
+  - **Parts:** `build_parts.py` closes each person with SHARED membranes over the seam loops. Where girl, grandma
+    and dad meet there is a spine plus 3 sheets. The membranes are relaxed inside the solid with an embree parity test.
+    - All 6 parts are closed and manifold, 1 body each, and their volumes sum exactly to the bodies.
+    - Glue faces sit ≤ 0.33 mm proud. Self-intersections are all within 0.6 mm of a seam, except the girl's (≤ 3 mm,
+      at the three-way junction).
+    - Dropped: close_holes (cannot close the girl's 3-way loop), and nearest-surface carving (it cut dad's hand off).
+  - **Upright pause plans (4 heads):** grandpa 1 pause, dad 0, mom 1, boy 1, grandma 6.
+    - The girl has NO plan in any orientation, even as a head alone: skin, black, white, brown and the pink headband
+      are all at eye height.
+    - Zero-paint fixes for the girl, waiting for the owner: (A) irises dark brown (60 mm²), 0 pauses; (B) eyes all
+      black with no white, 1 pause; (C) headband recoloured, 1 pause.
+  - `finish_parts.py` (mode filter → specks → contour split → plan → export_paint) ran for the boy only, at −34.5°.
+    It must be re-run with `--tilt 0`.
+- 2026-12-01 18:00, **owner rules:**
+  - customer review renders are NEVER Tripo texture; always filament colours with the designed eyes;
+  - Pixar jobs get the owner's printed Pixar eye (white socket, big black iris, white dot at the upper right, thick
+    upper lash). Reference photos: `projects/style_reference/pixar_printed_owner_*`.
+  - NO brown irises.
+  - Owner: "read full folder deeply" — the playbook already had designed eyes (family #00025 `eye_maps.py`).
+  - **Eyes:** `color/eyes_pixar.py` builds the design map for all 12 eyes (opening from low-chroma + dark texture;
+    glasses locked only for grandpa, grandma and the boy: frames sit 2–5 mm in front of the whites).
+    - `whole_model.py`: mode filter → contour split → decal_refine L3 → `whole/cs_e.npz`.
+    - `touchup.py`: grandparents' brows black; mom's and girl's brows brown.
+    - Result: `whole/final.npz`, 7.5 M faces, for the renders.
+  - **Upright plans with Pixar eyes:** grandpa 1, dad 0, boy 1, mom 2, grandma 7 pauses.
+    - The girl has no plan as designed. Options for the owner: headband white or brown (1 pause), or her hair
+      black (0 pauses).
 - 2026-12-01 14:50: owner chose to keep Tripo's ORIGINAL arms. Both arm edits are superseded.
   - Master mesh: `models/check/mesh.npz`.
   - Rule learned: re-posing a finished sculpt looks broken at figurine scale. Use a real sculpted donor part with
