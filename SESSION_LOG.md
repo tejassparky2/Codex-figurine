@@ -396,6 +396,18 @@ the shared board.
   a second Fable agent continues (palette names + grow snap done f0a01e9; intake next). Lessons sent to it.
 - Customer Cycles renders sent. Next: owner verdict -> parts -> export -> verify + slice gate.
 
+### Pipeline improvement (Fable), Phase 2 steps 5-8 (2026-12-02)
+- Commits f0a01e9, 7b2dcb8, 0548dc8, fed3cd1 and the preview commit. Details and measured results: `pipeline/README.md`.
+- New shared tools: `scripts/intake.py` (measure any Tripo GLB: frame, weld, soles, heads, face frames, eye openings
+  and mouth traced on the sculpt), `scripts/face_primitives.py` (eyes, lash, teeth, brows, dots per style from the
+  measured landmarks), `scripts/preview_sheets.py` (fixed sheets from the exported 3MF), contacts.py `refit` method,
+  `--stage pre|post`, `specks`; `object_score.py holes`; `--names` on contacts / circles / object_score.
+- Default order: labels + plane cuts -> contacts `--stage pre` -> crease cut once -> face_primitives + contacts
+  `--stage post` -> `contacts.py specks`. Designed strokes after the crease cut, never before.
+- Rule learned: a shared script name in `scripts/` must not match any job module name (face_design.py broke the live
+  job's imports until it was renamed).
+- Not done: shared part / base builders, tool consolidation and skill rewrites, full-rebuild benchmarks.
+
 ### Family 70th, round 11 (2026-12-02)
 - Owner circles (5 screenshots) fixed with projects/family_70th_birthday/color/contact_cut.py (now in run_chain.sh after
   lens_clear): buckle as a designed frame, thumb and girl's brow/hairline designed, mom's brows grown over their sculpt,

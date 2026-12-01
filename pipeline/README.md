@@ -169,9 +169,8 @@ $PY scripts/fig.py gate projects/<job>/JOB.yaml Part-A.3mf Part-B.3mf --npz a_fi
 | Garland couple, 6-colour (6) | no plan | no plan | matches: gold and red were hand-painted |
 | Family #00025 finish guide (5) | plan | no plan | differs from the README (pause at 100 mm upright). The finish guide carries the red dot as a fifth colour; the U1 file prints it white. Not checked further |
 
-Not built yet (WORKFLOW_V2.md section 6 steps 2, 7-11): face primitives per style
-applied from JOB.yaml, the single preview renderer, shared part and base builders, the one colour cut, the
-consolidation of duplicate tools, rewritten skills. `JOB.yaml` fields for those stages are placeholders until then.
+Not built yet (WORKFLOW_V2.md section 6 steps 8-11): shared part and base builders, the one colour cut, thin-object
+locks, the consolidation of duplicate tools, rewritten skills, and the before/after rebuild benchmarks.
 
 ## Step 6 — intake + measure for any Tripo GLB (`scripts/intake.py`, `pipeline/intake.py`)
 
@@ -259,6 +258,24 @@ Limits:
   each eye keeps its own traced opening. Not yet shown to the owner on a turned head.
 - Glasses, hairline and moustache are not designed from the sculpt; moustache is a refit of the rough piece.
 - Teeth polygon on the hiker left a slightly uneven lower-left edge where the opening meets the lip wall.
+
+## Step 8 — one preview renderer on the exported file (`scripts/preview_sheets.py`)
+
+```sh
+$PY scripts/preview_sheets.py Part-A.3mf [Part-B.3mf ...] -o renders/ [--measure intake/measure.json] [--nozzle 0.4]
+```
+Reads the paint_color 3MF back (all meshes, several files together) and writes fixed sheets: `hero_front.png`
+(straight front), `turnaround.png` (4 sides, one scale), `labels_front.png` (unlit paint), `face_<id>.png` (face
+frame: finished | as printed) and `eyes.png` (every eye at ONE scale, finished over as-printed). Flat-lit, filament
+colours, white background; skin in the preview hex unless `--slicer-hex`.
+
+Run on delivered files (2026-12-02): cap bust 3.54 M faces and hiker 2.12 M faces, heads and eyes found on the
+coloured render without a measure file. What the sheets showed:
+- cap bust: the 0.22 mm lash disappears in "as printed" (RULES 9.2 is still an open owner decision);
+- hiker U1 file: the two delivered eyes differ (catchlight and white shapes), visible only side by side.
+Limits: "as printed" is a per-view estimate (features under one nozzle line are removed), not a slice. A U1 file
+with remapped slots shows the remapped colours (hiker: navy face); render the finish-guide file for looks. Head
+detection on the coloured render is untested on groups; pass `--measure` there. Cycles stays for customer images.
 
 ## Step 3 — contact boundaries as designed objects (`scripts/contacts.py`, `pipeline/contact.py`)
 

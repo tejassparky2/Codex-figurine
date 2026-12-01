@@ -362,6 +362,29 @@ def test_face(tmp):
           min(px["white"]) > 1.0 and px["dot"] > 0.6 and px["designed"] > 100, f"white {px['white']}, dot {px['dot']:.2f} mm2")
 
 
+def test_preview(tmp):
+    import preview_sheets as PV
+    print("preview: fixed sheets from the exported file")
+    ids = np.zeros((200, 200), np.int64)
+    ids[100:104, 20:180] = 1                                   # a 0.2 mm line at 20 px/mm
+    ids[40:70, 60:140] = 2                                     # a 1.5 x 4 mm block
+    C = np.array([[222, 164, 133], [14, 14, 16], [255, 255, 255]], np.uint8)
+    maps = {"ids": ids, "clay": np.full((200, 200, 3), 237, np.uint8)}
+    img, lost = PV.as_printed(maps, C, 20.0, 0.4)
+    check("as printed: a 0.2 mm line vanishes, a 1.5 mm block stays", (img[101, 100] > 100).all() and (img[55, 100] > 200).all()
+          and 1.0 < lost < 2.5, f"{lost:.2f} mm2 too thin")
+    V, F, C0, eyes = synth_head()
+    L = np.zeros(len(F), np.uint8)
+    L[V[F].mean(1)[:, 2] > 30] = 1
+    write_3mf(tmp / "pv.3mf", V, F, L)
+    rc, out = run(HERE / "preview_sheets.py", tmp / "pv.3mf", "-o", tmp / "pv")
+    if rc and "context" in out.lower():
+        print("  skip  sheets (no GL context)")
+        return
+    check("sheets from an exported 3MF: hero, turnaround, labels", rc == 0 and all((tmp / "pv" / n).is_file() for n in
+          ("hero_front.png", "turnaround.png", "labels_front.png")), out.strip()[-70:])
+
+
 def test_holes(tmp):
     print("holes: a colour seen through a gap in another object")
     V, F = sphere(n=120)
@@ -753,7 +776,8 @@ def test_intake(tmp):
 
 
 GROUPS = {"circles": test_circles, "objects": test_objects, "contact": test_contact, "job": test_job,
-          "intake": test_intake, "holes": test_holes, "face": test_face}
+          "intake": test_intake, "holes": test_holes, "face": test_face,
+          "preview": test_preview}
 
 
 def main():
