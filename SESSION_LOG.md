@@ -70,6 +70,35 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 late night, round 6 (owner circled: mouths, brows, lash clumps, specs hinge and nose, boy's fringe
+  and hem, red in the girl's hair).
+  - **`mouth_geo.py`:** mouths from the sculpt. The crease measure is the black top-hat (how far the surface lies below
+    a 1.5 mm brush pressed from the front).
+    - Open smiles (dad, mom): grow the drawn teeth down to the next crease. The top is capped at the drawn teeth's top,
+      which hugs the lip line. A 0.25 mm opening removes drips.
+    - Closed smiles (grandma, girl, boy): a black line on the longest horizontal crease below the nose, thinned to its
+      deepest path, with dimple hooks dropped. Grandpa gets no line (the moustache covers his mouth).
+  - **Brows** grow to their sculpted base (top-hat > 0.10 mm within 0.5 mm).
+  - **Lash spikes** go to skin; only the drawn Pixar lash stays black (owner: "clumps").
+  - **Hairline:** narrow skin notches between locks filled (0.6 mm; 1.6 mm for the boy).
+  - **Window overlap bug:** the boy's window repainted mom's mouth with the old texture teeth. A window now never
+    repaints another person inside that person's own window.
+  - **`thin_lock`:**
+    - The nose between the lenses never takes frame colour unless drawn.
+    - Rim walls: depth limit 3 mm, cone < 1.8, but only within 0.15 mm of the drawn frame. At 0.4 mm it painted face
+      skin beside the rims.
+    - Black frames also get hinge blocks.
+    - Detached frame bits under 1 mm² are dropped (the boy's nose pad).
+  - **Tool `QV_MAGENTA_BLACK=1 quick_view.py --view ...`:** tells black paint from shading. The "double lines" inside
+    the grandparents' lenses were shadow in the rim/cheek gap, not paint.
+  - **`fix_person_islands.py`:** stray person islands under 8 mm² go to the surrounding person (the 2.9 mm² of
+    grandma's kurta in the girl's hair). `islands.py` also recolours any colour a person does not own.
+  - **Boy's T-shirt hem:** straight plane at z = 40.9 (`straight_cuts.json` key `boy_hem`, `planecut.py`).
+  - **Renders:** `renders/family70_*_v6.png` (Cycles, sent).
+  - **Still open:**
+    - the boy's fringe gaps (sculpted bays wider than 3 mm);
+    - mom's lowest stripe edge;
+    - part cut and export (`build_parts` now has `fix_pinches`).
 - 2026-12-01 night: **faces locked to the SCULPT** (owner circled leaks on every head: hairlines, brows, eyes,
   moustache, specs, teeth, collars; "why his frame missing" on the boy).
   - **Cause:** `face_design.py` traced every feature from the texture labels, so the design carried the texture's ragged
