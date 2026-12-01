@@ -57,18 +57,28 @@ def main(argv=None):
         Vt = pause_plan.tilt(V, a.tilt_x)
         zf = Vt[F][:, :, 2]
         lo, hi = zf.min(1), zf.max(1)
+        # apply EVERY swap first, then check: a head may carry several swapped segments in a row (family 70th grandma:
+        # T0 silver shoes -> gold trim -> white eyes, while the silver hair moves to T2).  Checking each swap before the
+        # later ones were applied rejected valid plans (2026-12-02).  Rule: on one slot, the faces a swap moves must
+        # not overlap in height (0.25 mm margin) with any other face that slot prints.
+        groups = []
         for sw in a.swap:
             ls, rest = sw.split(":")
             s, zs = rest.split("@")
             L, S, Z = int(ls), int(s), float(zs)
             moved = (lab == L) & (lo >= Z)
             slot[moved] = S
+            groups.append((sw, L, S, Z, moved))
+        for sw, L, S, Z, moved in groups:
+            seg_hi = hi[moved].max() if moved.any() else Z
             others = (slot == S) & ~moved
-            print(f"  swap: label {L} above {Z} mm -> slot {S + 1} ({moved.sum()} faces); "
-                  f"slot {S + 1} otherwise ends {hi[others].max():.2f} mm")
-            if hi[others].max() > Z - 0.25:
-                raise SystemExit(f"swap {sw}: slot {S + 1} still prints at "
-                                 f"{hi[others].max():.2f} mm, above {Z} - 0.25 mm")
+            clash = others & (hi > Z - 0.25) & (lo < seg_hi + 0.25)
+            below = hi[others & (lo < Z)].max() if (others & (lo < Z)).any() else float("nan")
+            print(f"  swap: label {L} above {Z} mm -> slot {S + 1} ({moved.sum()} faces, up to {seg_hi:.2f} mm); "
+                  f"slot {S + 1} below it ends {below:.2f} mm")
+            if clash.any():
+                raise SystemExit(f"swap {sw}: slot {S + 1} prints {clash.sum()} other faces between "
+                                 f"{Z - 0.25:.2f} and {seg_hi + 0.25:.2f} mm")
             left = (lab == L) & ~moved & (slot == L)
             if left.any():
                 print(f"  note: {left.sum()} faces of label {L} lie below {Z} mm and keep slot {L + 1}")
