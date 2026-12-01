@@ -114,3 +114,38 @@ Notes from the first run on real data (family 70th `final_cut.npz`, 2026-12-02):
 - `init` without `--zone` and `check --undeclared` build the whole face adjacency: about 1.5 GB of RAM at 6 M
   faces. Zone-limited drafts and the plain check stay small.
 - The area tolerance is +-20 %; tighten `area_mm2` by hand for objects that matter (irises, teeth).
+
+## Step 3 — contact boundaries as designed objects (`scripts/contacts.py`, `pipeline/contact.py`)
+
+Owner, round 10: "do how you do in Blender". Each contact in `contacts.json` names ONE method; there is no
+default. The record behind the choice is the executor's round 11 on family 70th (fixtures 12 -> 14 of 31):
+
+| Method | Use it for | Record |
+|---|---|---|
+| `primitive` | buckle frame, teeth crescent, brow curve, hairline join, buttons | Worked. A 2-D shape (ellipse, rect, frame, crescent, stroke) in a local frame; triangles are cut exactly along the outline (watertight, surface unchanged); painted on the whole front shell (`shell_mm`, default 1.0), because visible-only painting left hidden walls in the old colour. `fit` measures the shape from the rough pieces already there |
+| `grow` | brows and other raised features that are only partly coloured | Worked (0.35 mm, 12 deg). Geodesic growth over the feature's own relief, never across a concave crease sharper than `crease_deg` |
+| `proud` | a thumb or fist resting on a garment | Worked. Faces near a seed standing `min_height` above a quadric fitted to the surrounding base ring |
+| `cut` | ONLY one clear crease: a hand going into a pocket | Failed on teeth (more ragged), buckle (frame turned black), thumb (painted garment colour). The tool reverts a cut that makes the edge more ragged; `"force": true` overrides |
+
+Not offered, measured to fail: front top-hat relief thresholds for small parts on a curved base.
+
+```sh
+PY=~/.venvs/e3d/Scripts/python.exe
+$PY scripts/contacts.py methods                                   # the format and the record, in full
+$PY scripts/contacts.py apply contacts.json whole/in.npz whole/out.npz --palette palette.json \
+    [--only ID ...] [--report contacts_report.json] [--dry-run]
+```
+Place in a chain: after the labels and plane cuts, BEFORE the crease cut; run the crease cut once afterwards
+(2-D designs leave specks on faces they do not cover). `out.npz` can have more faces than `in.npz` (primitives
+split triangles); its `parent` array maps each face back to the input's parent, so per-base-face arrays such as
+`person.npy` still index correctly. Then `object_score.py check` and `circles.py check`.
+
+Limits:
+- Tested on synthetic shapes only (16 selftest cases); not yet run on a customer mesh. The executor's own
+  `projects/family_70th_birthday/color/contact_cut.py` is the job-specific version these methods generalise.
+- `fit` takes the outer extent of the rough pieces (1st-99th percentile), so a blob with long spikes fits too
+  large: on the selftest's noisy 9 x 7 mm ring it returned 9.7 x 8.1 mm. Keep the zone tight, check `fitted` in
+  the report, or give `w` / `h` by hand without `fit`.
+- A primitive is flat-projected along the frame normal. On strongly curved surfaces the far ends of a long shape
+  stretch; split it into two contacts or use a `stroke` through `points3d` picked on the surface.
+- `proud` warns when its base ring does not fit a smooth quadric (folds in the ring): read the warning.

@@ -307,7 +307,137 @@ def test_objects(tmp):
           next((ln.strip()[:70] for ln in out2.splitlines() if "hand|shirt" in ln), out1[-70:]))
 
 
-GROUPS = {"circles": test_circles, "objects": test_objects}
+# ------------------------------------------------------------------ step 3 ---
+def raise_patch(V, n, th0, th1, ph0, ph1, height):
+    """Push the vertices of an angular patch outwards: a raised object with steep walls and a concave base crease."""
+    m = 2 * n
+    V = V.copy()
+    ring = np.repeat(np.arange(1, n), m)                       # vertex rings 1..n-1 (vertex 0 = top pole)
+    colj = np.tile(np.arange(m), n - 1)
+    th = ring * 180.0 / n
+    az = colj * 2 * np.pi / m
+    ph = np.degrees(np.arctan2(np.cos(az), -np.sin(az)))
+    sel = np.flatnonzero((th >= th0) & (th <= th1) & (ph >= ph0) & (ph <= ph1)) + 1
+    d = V[sel] - [0, 0, 20.0]
+    V[sel] = [0, 0, 20.0] + d * (1 + height / 20.0)
+    return V
+
+
+def test_contact(tmp):
+    import meshops
+    from pipeline import contact as CT
+    print("contact: designed primitives, shell, grow, proud, guarded cut")
+    V, F, L0, th, ph = head()
+    names = {"palette": NAMES}
+    pal = ",".join(HEX)
+    idx = {"skin": 0, "black": 1, "white": 2, "lblue": 3}
+    front = [0.0, -20.0, 20.0]
+    area0 = meshops.face_normals_areas(V.astype(float), F)[1].sum()
+
+    def boundary(Vx, Fx, Lx, a, b, zone):
+        ids = CT._zone_ids(Vx, Fx, zone)
+        return B.raggedness(B.Topo(Vx, Fx, ids), Lx[ids].astype(np.int64), a, b)
+
+    # 1. an ellipse drawn on plain skin: exact outline, watertight, right area, front shell only
+    L = np.zeros(len(F), np.int16)
+    c = {"id": "e", "method": "primitive", "zone": [-10, 10, -21, 21, 10, 30], "at": front,
+         "shape": {"kind": "ellipse", "ru": 4.0, "rv": 2.5}, "colour": "black"}
+    V2, F2, L2, par, rep = CT.primitive_contact(V, F, L, c, idx)
+    a2 = meshops.face_normals_areas(V2.astype(float), F2)[1]
+    check("primitive: ellipse area = pi*ru*rv", abs(rep["painted_mm2"] - np.pi * 10) < 0.8, f"{rep['painted_mm2']} mm2")
+    check("primitive: mesh stays watertight, surface unchanged",
+          meshops.open_edge_count(F2.astype(np.int64), len(V2)) == 0 and abs(a2.sum() - area0) < 1e-3 * area0,
+          f"{len(F)} -> {len(F2)} faces")
+    r = boundary(V2, F2, L2, 0, 1, [-10, 10, -21, -10, 10, 30])
+    check("primitive: outline is a designed edge", not r["ragged"] and r["rms_mm"] < 0.01,
+          f"wiggle {r['wiggle']} rms {r['rms_mm']}")
+    check("primitive: only the front shell is painted (not the back of the head)",
+          (V2[F2[L2 == 1]].mean(1)[:, 1] < -10).all())
+    check("primitive: parent maps new faces to the input faces", len(par) == len(F2) and par.max() < len(F))
+
+    # 2. a buckle: ragged texture-guessed silver ring -> a frame fitted to it, opening kept
+    cen = V[F].mean(1)
+    u, v = cen[:, 0], cen[:, 2] - 20.0
+    rng = np.random.default_rng(1)
+    wob = 0.5 * np.sin(u * 4.1) + 0.5 * np.cos(v * 3.3) + rng.normal(0, 0.25, len(F))
+    fr = (cen[:, 1] < -10)
+    L = np.full(len(F), 3, np.int16)                             # belt
+    L[fr & (np.abs(u) < 4.5 + wob) & (np.abs(v) < 3.5 + wob)] = 2    # rough silver blob (white stands in)
+    L[fr & (np.abs(u) < 3.0 + wob * 0.6) & (np.abs(v) < 2.0 + wob * 0.6)] = 1   # rough opening
+    zone = [-9, 9, -21, -8, 13, 27]
+    before = boundary(V, F, L, 2, 3, zone)
+    c = {"id": "buckle", "method": "primitive", "zone": zone, "at": front, "normal": [0, -1, 0],
+         "shape": {"kind": "frame", "w": 1, "h": 1, "t": 1, "corner": 0.8}, "fit": {"colour": "white"},
+         "colour": "white", "outside": "lblue", "reach_mm": 2.0, "only": ["white", "lblue", "black"]}
+    V2, F2, L2, par, rep = CT.primitive_contact(V, F, L, c, idx)
+    ft = rep.get("fitted", {})
+    check("fit: frame size taken from the rough piece", abs(ft.get("w", 0) - 9.0) < 1.2 and abs(ft.get("h", 0) - 7.0) < 1.2
+          and 0.8 < ft.get("t", 0) < 2.4, f"w {ft.get('w')} h {ft.get('h')} t {ft.get('t')}")
+    after = boundary(V2, F2, L2, 2, 3, zone)
+    check("fit: ragged blob -> designed frame edge", before["ragged"] and not after["ragged"],
+          f"wiggle {before['wiggle']} -> {after['wiggle']}")
+    inner = np.linalg.norm(V2[F2].mean(1) - np.array(front)[None], axis=1) < 0.8
+    check("fit: the opening is not painted frame colour", not (L2[inner] == 2).any())
+
+    # 3. teeth crescent and a brow stroke
+    f0 = CT.shape_field({"kind": "crescent", "half_w": 4, "top": 0.3, "bottom": 1.4}, np.array([-4.0, 4.0, 0.0, 0.0]),
+                        np.array([0.0, 0.0, 0.3, -1.4]))
+    check("crescent: pinned at the mouth corners, edges at top / bottom", np.abs(f0).max() < 1e-9)
+    L = np.zeros(len(F), np.int16)
+    c = {"id": "brow", "method": "primitive", "zone": [-10, 10, -21, 21, 10, 30], "at": front, "colour": "black",
+         "shape": {"kind": "stroke", "points": [[-4, 0], [-1, 1.0], [2, 1.2], [4, 0.6]], "w0": 0.8, "w1": 1.6, "w2": 0.5}}
+    V2, F2, L2, par, rep = CT.primitive_contact(V, F, L, c, idx)
+    r = boundary(V2, F2, L2, 0, 1, [-10, 10, -21, -10, 10, 30])
+    check("stroke: a brow curve with a smooth outline", rep["painted_mm2"] > 6 and r["rms_mm"] < 0.01 and r["wiggle"] < 0.12,
+          f"{rep['painted_mm2']} mm2, wiggle {r['wiggle']}")
+
+    # 4. grow: a raised brow, half painted -> the whole relief, stopped by the crease at its base
+    Vr = raise_patch(V, 160, 62, 68, -12, 12, 0.6)
+    inside = (th > 62) & (th < 68) & (np.abs(ph) < 12)
+    L = np.zeros(len(F), np.int16)
+    L[inside & (np.abs(ph) < 5)] = 1
+    c = {"id": "g", "method": "grow", "zone": [-10, 10, -22, -8, 22, 34], "colour": "black", "dist_mm": 6.0,
+         "crease_deg": 12, "over": ["skin"]}
+    Lg, rep = CT.grow_contact(Vr, F, L, c, idx)
+    near = (th > 60.5) & (th < 69.5) & (np.abs(ph) < 13.5)
+    check("grow: covers its own relief", (Lg[inside] == 1).mean() > 0.97, f"{(Lg[inside] == 1).mean() * 100:.0f} %")
+    check("grow: stops at the base crease", not (Lg[~near] == 1).any(), f"{rep['changed_mm2']} mm2 added")
+
+    # 5. proud: a thumb standing on a garment, both in the garment colour
+    Vt = raise_patch(V, 160, 86, 94, -6, 6, 0.9)
+    thumb = (th > 86.5) & (th < 93.5) & (np.abs(ph) < 5.5)
+    L = np.full(len(F), 3, np.int16)
+    at = [0.0, -20.9, 20.0]
+    c = {"id": "t", "method": "proud", "zone": [-12, 12, -23, -8, 8, 32], "colour": "skin", "at": at, "normal": [0, -1, 0],
+         "radius": 3.5, "base_ring": [4.5, 8.0], "base": ["lblue"], "min_height": 0.4, "from": ["lblue"]}
+    Lp, rep = CT.proud_contact(Vt, F, L, c, idx)
+    outside = ~((th > 85) & (th < 95) & (np.abs(ph) < 7))
+    check("proud: the thumb takes skin, the garment does not", (Lp[thumb] == 0).mean() > 0.95 and not (Lp[outside] == 0).any(),
+          f"{rep['changed_mm2']} mm2, base fit rms {rep['base_fit_rms_mm']}")
+
+    # 6. cut: one clear crease -> the boundary lands on it; a creaseless noisy zone -> it reverts itself
+    Vc = raise_patch(V, 160, 0, 100, -180, 180, 1.0)                   # everything above th = 100 stands 1 mm proud
+    wav = 100 + 3.0 * np.sin(np.radians(ph) * 9)
+    L = np.where(th < wav, 0, 3).astype(np.int16)
+    zone = [-12, 12, -23, -8, 8, 24]
+    c = {"id": "c", "method": "cut", "zone": zone, "a": "skin", "b": "lblue", "band_mm": 2.5}
+    Lc, rep = CT.cut_contact(Vc, F, L, c, idx)
+    ids = CT._zone_ids(Vc, F, zone)
+    edge_th = th[ids][(Lc[ids] == 0)].max()
+    check("cut: one clear crease -> a clean edge on the crease", "reverted" not in rep and not rep["after"]["ragged"]
+          and abs(edge_th - 100) < 1.5, f"wiggle {rep['before']['wiggle']} -> {rep['after']['wiggle']}, edge at {edge_th:.1f} deg")
+    np.savez(tmp / "c_in.npz", v=Vc, f=F, l=L.astype(np.uint8))
+    (tmp / "contacts.json").write_text(json.dumps({"palette": NAMES, "contacts": [c]}))
+    rc, out = run(HERE / "contacts.py", "apply", tmp / "contacts.json", tmp / "c_in.npz", tmp / "c_out.npz", "--palette", pal)
+    z = np.load(tmp / "c_out.npz") if (tmp / "c_out.npz").is_file() else {}
+    check("CLI apply writes v, f, l, parent", rc == 0 and all(k in z for k in ("v", "f", "l", "parent")), out.strip()[-60:])
+    (tmp / "bad.json").write_text(json.dumps({"palette": NAMES, "contacts": [{"id": "x", "zone": zone}]}))
+    rc, out = run(HERE / "contacts.py", "apply", tmp / "bad.json", tmp / "c_in.npz", tmp / "x.npz", "--palette", pal)
+    check("a contact without a method is refused (no default)", rc != 0 and "no default" in out)
+    _ = names
+
+
+GROUPS = {"circles": test_circles, "objects": test_objects, "contact": test_contact}
 
 
 def main():
