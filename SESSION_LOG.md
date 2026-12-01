@@ -415,6 +415,11 @@ the shared board.
   human/face parsing + open-vocabulary + SAM 2 on multi-view renders lifted to faces). Phase 3 keeps the checker,
   clean boundaries, colour_cut and art<->render correspondence; its checker will read intake/semantic.npz.
   One-shot resume scheduled for 05:15 (owner: "if limit, restart at 5:15 am").
+- 04:50 owner round 14 (5 circled screenshots: teeth onto upper lips, eyes and brows must be the same size both sides,
+  lash lines unstable, hair/brow edges not on the sculpt - "trace to geometry, use graph, use AI vision"), then:
+  "if Fable can't make a good reusable tool it's ok, let it make tools for the specific model, but let the output be
+  perfect". Phase-3 and semantic-parts agents were stopped by the interrupt. Fable now works on this model in
+  projects/family_70th_birthday/color_r14/ (round-14 fixtures r14-* in circles.json); Opus verifies, exports, gates.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
