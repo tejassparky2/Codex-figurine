@@ -387,6 +387,18 @@ the shared board.
 
 ---
 
+### Family 70th, parts + U1 export (2026-12-02)
+- Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
+  (second body, coincident with the girl's part) - dropped. fix_parts_topology.py (new): micro-edge collapse + nudge of
+  weld-coincident vertices (girl at 0.002 mm, mom/boy 0.005 mm) -> 0 non-manifold / 0 degenerate after a slicer weld.
+- export_parts.py (upright): pauses grandpa 1, grandma 5 (one tight window 90.34-90.81 mm), boy 2, dad/girl/mom 0.
+  scripts/export_paint.py fixed: all --swap applied first, then per-slot overlap check (commit 0c47f50).
+- Gate (print_gate --base --tilt-x 0 --slice, OrcaSlicer 2.4.2 CLI): grandpa PASS, boy PASS; grandma/dad FAIL only on a
+  neighbour's hair patch (person split), mom on her designed stripes + soles 79.9 %, girl on 2.05 % wrong-tool walls.
+  Notes: projects/family_70th_birthday/models/parts/PRINT_NOTES.md. Not opened in Snapmaker Orca GUI, not printed.
+- Fable agents 2-3: steps 1-4 of brief 2 committed (names/snap, intake, face primitives + refit + stage order,
+  preview_sheets); agent 3 running steps 5-7 (part/base builders, consolidation, benchmarks).
+
 ### Family 70th, round 12 (2026-12-02)
 - Owner circles (5 screenshots) -> 66 fixtures via Fable's scripts/circles.py from-screenshot; fixed with Fable's
   scripts/contacts.py (contacts_r12.json, contacts_r12_girlbrow.json) + contact_cut.py do_refit/do_smooth + despeck.py.
