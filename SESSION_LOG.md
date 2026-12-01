@@ -409,6 +409,12 @@ the shared board.
   renders/r13_circles_before_after.jpg). Not opened in the Snapmaker Orca GUI, not printed.
 - Fable phase 3 launched (background): precise checker (3D objects, art + sculpt), clean boundaries by construction,
   colour_cut.py + thin-object locks, open-source research (RoMa/LoFTR, PartField, P3-SAM, face parsing), benchmarks.
+- 04:25 owner: "very smart and sharp system ... identify every colour leak, uncoloured edge, wrong-coloured part,
+  every part of the human body and every dress part ... check all A-Z ... leave 3D colouring to you completely".
+  Second Fable agent launched: semantic parts (scripts/semantic_parts.py, pipeline/parts_semantic.py, part_rules.py;
+  human/face parsing + open-vocabulary + SAM 2 on multi-view renders lifted to faces). Phase 3 keeps the checker,
+  clean boundaries, colour_cut and art<->render correspondence; its checker will read intake/semantic.npz.
+  One-shot resume scheduled for 05:15 (owner: "if limit, restart at 5:15 am").
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
