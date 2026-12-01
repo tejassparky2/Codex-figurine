@@ -67,9 +67,9 @@ def edge_faces(F, nv):
 
 
 def face_adjacency(F, nv):
-    _, start, count, fid = edge_faces(F, nv)
-    two = count == 2
-    a, b = fid[start[two]], fid[start[two] + 1]
+    """Manifold face pairs.  One implementation: meshops.face_adjacency."""
+    import meshops
+    a, b, _ = meshops.face_adjacency(np.asarray(F, np.int64), nv)
     return a, b
 
 

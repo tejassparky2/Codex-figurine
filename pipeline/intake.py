@@ -75,18 +75,11 @@ def to_print_frame(V, height, y_up=True, turn_deg=0.0):
 
 
 def weld(V, F, C, tol=1e-5):
-    """Weld by position (as glb_check.py: 1e-5 mm) with a lexsort on integers, which stays small in memory."""
-    q = np.rint(V.astype(np.float64) / tol).astype(np.int64)
-    order = np.lexsort((q[:, 2], q[:, 1], q[:, 0]))
-    qs = q[order]
-    new = np.r_[True, (np.diff(qs, axis=0) != 0).any(1)]
-    gid = np.cumsum(new) - 1
-    inv = np.empty(len(V), np.int64)
-    inv[order] = gid
-    first = order[new]
-    Fw = inv[F]
-    keep = (Fw[:, 0] != Fw[:, 1]) & (Fw[:, 1] != Fw[:, 2]) & (Fw[:, 0] != Fw[:, 2])
-    return V[first], Fw[keep].astype(np.int32), C[first], int((~keep).sum())
+    """Weld by position (1e-5 mm).  The implementation is meshops.weld (shared with glb_check.py and meshutil)."""
+    import meshops
+    Vw, Fw, _, (Cw,) = meshops.weld(V, F, int(round(-np.log10(tol))), attrs=(C,))
+    Fw, degen = meshops.drop_degenerate(Fw)
+    return Vw, Fw.astype(np.int32), Cw, degen
 
 
 def topology(V, F):

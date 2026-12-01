@@ -4,6 +4,10 @@ Deliberately free of any mesh library.  Two reasons: the pipeline needs
 `process=False` semantics everywhere (re-welding vertices invents
 non-watertightness, and can cause it), and the label-map operations below have
 no equivalent in a general library anyway.
+
+Since the 2026-12-02 consolidation the mesh primitives (weld, edge topology, body count,
+face pairs, normals, areas) have ONE implementation, in meshops.py; the functions here keep
+their old signatures and call it.  The label-map operations below live only here.
 """
 
 from __future__ import annotations
@@ -16,6 +20,12 @@ try:
     _HAVE_SCIPY = True
 except Exception:  # noqa: BLE001
     _HAVE_SCIPY = False
+
+if _HAVE_SCIPY:
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parent))
+    import meshops as _ops          # noqa: E402  (meshops needs scipy)
 
 
 # --------------------------------------------------------------------------
@@ -69,6 +79,9 @@ def normalize(vertices: np.ndarray, height_mm: float, up_axis: int):
 def weld(vertices: np.ndarray, faces: np.ndarray, decimals: int = 5):
     """Merge coincident vertices. Used ONLY for topology reporting, never for
     the geometry we write out."""
+    if _HAVE_SCIPY:
+        wv, wf, inv, _ = _ops.weld(vertices, faces, decimals)
+        return wv, wf, inv
     key = np.round(vertices, decimals)
     # np.unique returns (unique, index, inverse) in that order
     _uniq, idx, inv = np.unique(key, axis=0, return_index=True,
@@ -93,6 +106,15 @@ def topology_report(vertices: np.ndarray, faces: np.ndarray, decimals: int = 5):
     that are geometrically identical.
     """
     wv, wf, _ = weld(vertices, faces, decimals)
+    if _HAVE_SCIPY:
+        t = _ops.topology(wf, wv.shape[0])
+        return {
+            "open_edges": t["open_edges"],
+            "non_manifold_edges": t["non_manifold_edges"],
+            "body_count": t["bodies"],
+            "is_watertight": t["open_edges"] == 0 and t["non_manifold_edges"] == 0,
+            "welded_vertices": int(wv.shape[0]),
+        }
     es = np.sort(edge_array(wf), axis=1)
     _uniq, counts = np.unique(es, axis=0, return_counts=True)
     open_edges = int((counts == 1).sum())
@@ -110,17 +132,10 @@ def topology_report(vertices: np.ndarray, faces: np.ndarray, decimals: int = 5):
 def body_count(n_vertices: int, faces: np.ndarray) -> int:
     if faces.shape[0] == 0:
         return 0
-    e = edge_array(faces)
     if _HAVE_SCIPY:
-        data = np.ones(e.shape[0], dtype=np.int8)
-        g = coo_matrix((data, (e[:, 0], e[:, 1])), shape=(n_vertices, n_vertices))
-        n, _labels = _cc(g, directed=False)
-        # isolated vertices inflate the count; only count components with faces
-        used = np.zeros(n_vertices, dtype=bool)
-        used[faces.ravel()] = True
-        _n2, labels = _cc(g, directed=False)
-        return int(len(np.unique(labels[used])))
-    return _union_find_components(n_vertices, e, faces)
+        # isolated vertices do not count: only components that carry faces
+        return _ops.body_count(faces, n_vertices)
+    return _union_find_components(n_vertices, edge_array(faces), faces)
 
 
 def _union_find_components(n, edges, faces):
@@ -142,6 +157,8 @@ def _union_find_components(n, edges, faces):
 
 def face_adjacency(faces: np.ndarray) -> np.ndarray:
     """(K,2) pairs of face indices sharing an edge."""
+    if _HAVE_SCIPY:
+        return _ops.face_pairs(faces)
     m = faces.shape[0]
     if m == 0:
         return np.zeros((0, 2), dtype=np.int64)
@@ -159,6 +176,8 @@ def face_centroids(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
 
 
 def face_normals(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
+    if _HAVE_SCIPY:
+        return _ops.face_normals(vertices, faces)
     tri = vertices[faces]
     n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
     ln = np.linalg.norm(n, axis=1, keepdims=True)
@@ -167,6 +186,8 @@ def face_normals(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
 
 
 def face_areas(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
+    if _HAVE_SCIPY:
+        return _ops.face_areas(vertices, faces)
     tri = vertices[faces]
     return 0.5 * np.linalg.norm(
         np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)

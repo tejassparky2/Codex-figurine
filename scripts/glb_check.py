@@ -40,12 +40,9 @@ def to_print_frame(V, height):
 
 
 def weld(V, F, C, dec=5):
-    q = np.round(V, dec)
-    _, first, inv = np.unique(q, axis=0, return_index=True, return_inverse=True)
-    inv = inv.ravel()
-    Fw = inv[F]
-    keep = (Fw[:, 0] != Fw[:, 1]) & (Fw[:, 1] != Fw[:, 2]) & (Fw[:, 0] != Fw[:, 2])
-    return V[first], Fw[keep], C[first], int((~keep).sum())
+    Vw, Fw, _, (Cw,) = meshops.weld(V, F, dec, attrs=(C,))      # the one weld (meshops)
+    Fw, degen = meshops.drop_degenerate(Fw)
+    return Vw, Fw, Cw, degen
 
 
 def render(V, F, C, views, size=900, clay=False, box=None):
