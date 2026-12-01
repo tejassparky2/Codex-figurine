@@ -70,6 +70,23 @@ the shared board.
 ## Active jobs (state as of the last update)
 
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
+- 2026-12-01 21:00: **colour leaks fixed** (owner: "so many color leaks... zoom into every corner... use 2d art for front").
+  - Chain in `color/`:
+    1. `label.py`
+    2. `art_front.py` (art transfer, calibrated per person)
+    3. `cleanup.py` (own colours, border smoothing, rules, specks; brows, glasses and buttons protected)
+    4. Codex `crease_snap.py`
+    5. `finalize_labels.py` (mom's stripes from her front, grandma's hem)
+    6. `whole_model.py` (mode filter, contour split and Pixar eyes, each followed by a reset to the person's own colours)
+    7. `touchup.py`
+    8. `planecut.py` (exact straight stripes and hem)
+    9. `zoom_audit.py`
+  - Fixed: the red strand in the girl's hair (segmentation), grandma's ragged hem and gold on her trousers, mom's
+    torn stripes, the girl's shoe, dad's sleeve skin strips, grandpa's collar black, white flecks by the eyes and
+    jaw, lost brows.
+  - Lessons are in `docs/COLORING_PLAYBOOK.md` (2026-12-01).
+  - Next: send the studio turnaround; owner decides the girl's colour option and grandma's 7 pauses; then export
+    the upright parts.
 - 2026-12-01 16:30: colouring, all work in `color/` (scripts are numbered by their order in the docstrings).
   - **Owner decisions today:**
     - print this job STRAIGHT (upright), not tilted;

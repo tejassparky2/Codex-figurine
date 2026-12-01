@@ -159,3 +159,28 @@ Append to `projects/<slug>/README.md` and, if anything is new, to `docs/auto_col
 - **Row 5, next A/B:** `art_transfer.py` labels front-visible faces from the approved art via optical flow: 92.1 % agreement with the hand-tuned v10 after two cluster confirmations (EXP-095). Try it as a unary prior in the graph cut on the next job.
 - **Before Tripo:** `docs/ART_CHECKLIST.md`. **Before colouring:** a signed `SPEC.md` (`docs/JOB_SPEC_TEMPLATE.md`).
 - **Fixed:** `mesh3mf` wrote `%.6g` (0.001 mm above 100 mm), which made micro edges degenerate. It now writes `%.6f`.
+
+### 2026-12-01: family 70th (6 people, Pixar). Owner: "so many color leaks, zoom into every corner"; "use 2d art for front colour"
+- **Audit what prints, zoomed.** Use the assembled model in flat filament colours, front, back and both sides, each
+  cut into tiles (`zoom_audit.py`). Per-person sheets show the insides at the glue cuts, and the owner reads those
+  as leaks.
+- **Art transfer works for groups only after a fix.** `art_mask` kept the largest blob only, so grandpa (not
+  touching the others) was dropped and the fit slid the art by one person (24 % agreement).
+  - Fixed: keep every blob ≥ 2 % of the largest (IoU 0.945, plus DIS flow).
+  - `art_transfer.py` now also writes `art_face_lab.npy`.
+- **Calibrate art → spool per person** (`art_front.py`). Generic nearest-spool sent art skin to gold or tan.
+  - Learn each person's prototypes from interior, camera-facing faces.
+  - Change a face only when the art is clearly nearer (ratio 0.75).
+  - The art may only choose among colours within about 2.5 mm, otherwise highlights read white and hair shadow black.
+- **Filters on a group must stay inside each person.** Mode filter and contour split vote across contacts (red in the
+  girl's hair from grandma's kurta). Reset any face to its own person's colours after each step.
+- **Protect brows**, as dark faces in a box above each eye. Border smoothing and crease snap erased the girl's and
+  mom's thin brows.
+- **Straight things get exact plane cuts** (`planecut.py`): stripes and hems.
+  - It cuts conforming triangles at z = const and snaps vertices within 0.012 mm onto the plane; 0 non-manifold.
+  - Mom's stripes were measured from her FRONT (all-round averaging merged them) and applied all round.
+- **Hem rims:** gold faces pointing down are the hem's underside and stay gold. Sideways gold below the rim is
+  trouser bleed. A ray-up test wrongly took the whole rim.
+- **Crease snap** (Codex `crease_snap.py`) after smoothing pulls sleeve and cuff edges onto the sculpt. Revert
+  protected faces and other people's colours afterwards.
+- **Customer renders:** filament colours plus the designed Pixar eyes, never the Tripo texture (owner rule).

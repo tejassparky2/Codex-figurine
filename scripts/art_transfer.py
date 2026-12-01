@@ -100,8 +100,11 @@ def art_mask(img):
     m = ndimage.binary_opening(m, iterations=2)
     lab, n = ndimage.label(m)
     if n > 1:
+        # keep every figure (a group's people need not touch: family 70th lost grandpa and slid the art by
+        # one person), drop only specks under 2 % of the largest piece
         sizes = ndimage.sum(m, lab, range(1, n + 1))
-        m = lab == (1 + int(np.argmax(sizes)))
+        keep = 1 + np.flatnonzero(sizes >= 0.02 * sizes.max())
+        m = np.isin(lab, keep)
     return ndimage.binary_fill_holes(m)
 
 
@@ -238,6 +241,12 @@ def main(argv=None):
     tot = votes.sum(1)
     lab = np.where(tot > 0, votes.argmax(1), -1)
     conf = np.where(tot > 0, votes.max(1) / np.maximum(tot, 1), 0)
+    # mean art colour (Lab) per visible face: lets a job calibrate its own art -> spool mapping per person
+    lab_px = srgb_to_lab(img[v[ok], u[ok]].astype(float))
+    acc = np.zeros((len(F), 3)); cnt = np.zeros(len(F))
+    np.add.at(acc, ids[ok], lab_px); np.add.at(cnt, ids[ok], 1)
+    face_lab = np.where(cnt[:, None] > 0, acc / np.maximum(cnt, 1)[:, None], np.nan)
+    np.save(a.outdir / "art_face_lab.npy", face_lab.astype(np.float32))
     np.save(a.outdir / "art_labels.npy", lab.astype(np.int16))
     np.save(a.outdir / "art_conf.npy", conf.astype(np.float32))
     (a.outdir / "art_cam.json").write_text(json.dumps({**cam, "align": p.tolist(), "iou": iou}))
