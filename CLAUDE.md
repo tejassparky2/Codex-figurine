@@ -133,7 +133,9 @@ including saying plainly if the file has not been opened in a slicer.
    `python scripts\selftest.py`; re-run it after.
 
 ## Print orientation: TILTED face-up (owner rule, 2026-11-22 / 2026-11-27)
-- **The owner prints every figurine tilted back about the X axis, face to the sky,** so tree supports never touch the face (support marks on a face cannot be cleaned). His usual angle is **−34.5°**; the hiker was sliced at **−53°**. Never plan for upright unless he says so. Ask for the angle, or detect it from his G-code.
+- **The owner prints every figurine tilted back about the X axis, face to the sky,** so tree supports never touch the face (support marks on a face cannot be cleaned). His usual angle is **−34.5°**; the hiker was sliced at **−53°**. Ask for the angle, or detect it from his G-code.
+- **If the tilt makes the pause/swap plan impossible, print straight (upright)** (owner rule, 2026-12-01). Check the tilt first; when no 4-head pause plan exists at the tilt, plan upright, and say so in the print notes.
+- **Several people in one model: split per person and glue on the base** (owner rule, 2026-12-01). Use whichever split is better: our local per-person segmentation, or Tripo mesh segmentation (the owner allows it when ours does not work well).
 - **Every pause and head-swap plan is computed at the tilted Z.** Rotate the mesh by the tilt, recompute each colour's Z range, then assign heads and pause heights. Upright pause heights are wrong once the model is tilted: leaning back raises the front and lowers the back.
 - **Feasibility check before promising a plan:**
   - Count the colours present at every height, with a 0.3 mm margin. With 4 heads, more than 4 colours at one height means **no pause plan exists at that tilt**.
