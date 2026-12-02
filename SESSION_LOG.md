@@ -763,3 +763,8 @@ the shared board.
     - a local forward bump with a narrow blend leaves a visible crease; spread corrections over at least 5 mm or
       apply them evenly;
     - when a shape looks broken, dump the solid after each stage instead of guessing.
+- Family #00025 one-piece, third update:
+  - The step under dad's corner was the edge of the smooth-cut zone. Now one smooth face cut covers the whole front
+    (not the outer ends, where the old arm is behind), and the back map is smoothed (gaussian 0.5 mm, at least front +
+    2 mm).
+  - Checked from four angles, including straight below.
