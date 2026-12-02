@@ -425,6 +425,18 @@ the shared board.
   renders never showed: a black patch under dad's chin, the sculpted sideburns painted skin by the round-13 z cut,
   white lash spikes at every eye's outer corner (side views), white flecks in the girl's back hair, silver on
   grandma's neck. Sent to Fable. Rule: every delivery gets the turnaround review of whole model AND parts.
+- Round 14 (Fable, color_r14/final_r14.npz): features traced from the sculpt - eyeball spheres (both eyes the same
+  size), iris/catchlight, sculpted lash teeth + even lash band, brows on the sculpted plateau, teeth end at the lip step,
+  hair/skin/clothes edges re-cut on creases. leak_score 7->1 face islands, 479->2 body islands, raggedness 38.5->23.0;
+  autocheck 1128->686. Old fixtures 59->51 of 127 (Fable checked all 26 new fails visually: leaked colour now absent
+  or crease-following edges at rms <= 0.03 mm).
+- Opus review: the "black under dad's chin" was a turnaround-tool artefact (head crop let the camera see inside);
+  fixed (head sheets now render the whole person framed on the head). Person map: 302 printable faces of the girl's
+  forearm/hair moved from grandma to the girl (color/person.npy; old map person_r13.npy). Boy's back hairline traced
+  further down the sculpted locks (color_r14/boy_back_hair.py v3: roughness, closed, back-facing only, add-only;
+  v1 striped the hair, v2 painted the ears) -> final_r14b.npz.
+- fix_parts_topology with MICRO 0.005 collapsed Fable's cut slivers into 20-135 non-manifold edges per part (grandpa
+  gate FAIL); MICRO=0 (nudge weld-coincident vertices only) used for round 14.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
