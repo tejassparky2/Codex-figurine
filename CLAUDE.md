@@ -10,7 +10,10 @@
 > `git push origin master:figurines`. `origin` is
 > https://github.com/tejassparky2/Codex-figurine, which is **public**, so never
 > push keys, `.env`, customer photos or client inputs.
-> - Push: scripts, job notes and READMEs, SESSION_LOG, docs, gate and check reports.
+> Owner, 2026-12-03: "if this account hit limit i will continue with other account": after EVERY step the branch
+> must be enough for a new account to continue (code, what worked, findings, fixes, open work, chat decisions).
+> - Push: scripts, job notes and READMEs, SESSION_LOG, docs, gate and check reports, and the owner's requests and
+>   decisions in `docs/OWNER_REQUESTS.md` (their words; raw transcripts stay local: email and customer names).
 >   Job code and notes under `projects/` are tracked (`*.py`, `*.md`, `*.sh`, `*.txt`).
 > - Never push: GLB/OBJ/STL/3MF, npz/npy, textures, renders, photos, G-code, Blender files.
 > - Copy memory files into `docs/claude_memory/` when you change them.

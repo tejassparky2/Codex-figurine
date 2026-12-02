@@ -1040,3 +1040,11 @@ the shared board.
 - Updated: PRINT_NOTES ("Glasses fix 3"), `reference_models/family_70th_birthday/` (3 print files, ACCEPTANCE,
   2 renders), `docs/FRAGILE_PARTS.md`. Backups: `color/parts_prelintel/`, `models/parts/old/*.before-lintel.*`.
 - Not printed; lintel bridges and blockers unproven on a real print. Suggested: a head-only test print of grandpa.
+
+## 2026-12-03 01:05 IST: push rule widened; brow-gap glasses variant scheduled for 03:45 IST
+- Owner: push everything (code, what worked, findings, fixes, chats; not models) so another account can continue
+  if this one hits its limit. Saved in CLAUDE.md, memory `push-everything-to-github`, and `docs/OWNER_REQUESTS.md`
+  (owner requests and decisions in their words; raw transcripts stay local).
+- OPEN, scheduled 03:45 IST (session-only cron): Fable builds the brow-gap variant of the 70th glasses fix as an
+  alternative to fix 3; details in `docs/OWNER_REQUESTS.md` (2026-12-03). If this session is gone, pick it up.
+- OPEN: owner to answer "head-only test print of grandpa first, or print all?".

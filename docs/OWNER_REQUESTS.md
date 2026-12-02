@@ -1,0 +1,33 @@
+# Owner requests and decisions (the "chats" part of the push rule)
+
+The owner's own words, with the decision taken and where the work is, so any session or account can continue.
+Newest at the bottom. No email addresses, customer names or photos here: the repo is public.
+
+## 2026-12-02
+- Family of 3 (#00025): "The new glass for family of 3 broken replacement you gave is printing spaghetti, ask fable
+  to give glass to that model won't go waste" -> v5 glasses (walls, not pins), `gcode_columns.py` check.
+  Files: `projects/family_portrait_compare/output_r2/new_glasses_v5/`. Not printed yet.
+- "why there are 4 glasses for 2 peoples" -> the 2-set file has one spare of each pair.
+- "always push everything every method every worked every success every failure every findings to github" ->
+  repo: "Always use Codex-figurine repo for everything"; "It's public no problem push i approved".
+- "I don't want you to push all useless things like models tripo textures etc, i want you to push useful things:
+  scripts, findings, improvements, rules, fixes, gates, pipelines, not models".
+- "only upload challenging model which took so much work so other session can see result and acceptance criteria
+  like family of 6" -> `reference_models/family_70th_birthday/` (LFS).
+- "Add the gate for checking object like glasses or anything so thin which could break while removing support or
+  shipping ... with fable plan; also write how you and fable solved it" -> `scripts/fragile_gate.py`,
+  `scripts/fragile_fix.py` (experimental), `docs/FRAGILE_PARTS.md`.
+
+## 2026-12-03
+- 70th glasses: "Show me how it looks for both i will decide", then "No stop let's go for 3" -> fix 3
+  (`fragile_fix.py` as it is) applied to grandpa, grandma, boy and sent. Brow-gap variant stopped.
+  Asked after: head-only test print of grandpa first, or print all? (no answer yet)
+- "Always push everything to github if this account hit limit i will continue with other account. Save as rules
+  everything means code works finds fix chats not models" -> rule in CLAUDE.md, memory `push-everything-to-github`,
+  this file.
+- "At 3:45 wakeup and do the eyebrow fix one of glass with fable, let's see that too; don't do now because 5 hour
+  limit is at 92 %" -> scheduled for 03:45 IST in the session that took the request (session-only: if that session
+  is gone, any account can pick it up from here). Task: Fable finishes the brow-gap variant of `fragile_fix.py`
+  (unfinished diff: `projects/family_70th_birthday/color/glasses_fuse/rejected/fragile_fix_front_hidden_unfinished.patch.txt`),
+  runs it on grandpa and grandma into new folders, fragile gate with supports, 3-column renders (approved / fix 3 /
+  brow gap) to the owner. Do not replace the shipped print files without the owner's OK.

@@ -1,6 +1,6 @@
 ---
 name: push-everything-to-github
-description: "Owner 2026-12-02: after every step push the USEFUL things (scripts, findings, improvements, rules, fixes, gates, pipelines) to tejassparky2/Codex-figurine, branch `figurines`; never models, Tripo files, textures, meshes, renders or photos"
+description: "Owner 2026-12-02/03: after every step push EVERYTHING useful (code, what worked, findings, fixes, rules, gates, pipelines, chat decisions) so another account can continue to tejassparky2/Codex-figurine, branch `figurines`; never models, Tripo files, textures, meshes, renders or photos"
 metadata:
   node_type: memory
   type: feedback
@@ -35,4 +35,11 @@ remote) or a gitignored job folder is invisible to them.
   Blender files, json data dumps. The 44 GB upload (`push_data.py`) was stopped and removed.
 - `scripts/data_manifest.py` writes `docs/DATA_MANIFEST.md`: a short per-job summary of what exists on the owner's PC
   and every Tripo GLB by name, so nobody pays for a model twice. That list is useful; the files themselves stay local.
+- **Owner, 2026-12-03:** "Always push everything to github if this account hit limit i will continue with other
+  account. Save as rules everything means code works finds fix chats not models". So the GitHub branch must be
+  enough for a NEW account to continue mid-task: push after every step, not only at the end of a job.
+  - "chats" = the owner's requests and decisions, in their words, in `docs/OWNER_REQUESTS.md` (date, request,
+    decision, where the work is). Raw chat transcripts stay local: they hold the owner's email and customer names,
+    and the repo is public.
+  - Open work and scheduled wake-ups go in SESSION_LOG so the next account sees them.
 - Still stage specific paths only, never `git add -A` ([[figurines-stage-specific-paths]], [[shared-session-log]]).
