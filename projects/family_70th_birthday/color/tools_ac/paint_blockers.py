@@ -44,7 +44,7 @@ for i in np.flatnonzero(pick):
 others = {n: zi.read(n) for n in zi.namelist() if n != obj}
 zi.close()
 tmp = Path(str(dst) + ".tmp")
-with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as zo:
+with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zo:  # level 1 made grandpa 33.6 MiB, over the 30 MiB send limit
     for n, data in others.items():
         zo.writestr(n, data)
     zo.writestr(obj, body[:i1] + b"<triangle ".join(parts))
