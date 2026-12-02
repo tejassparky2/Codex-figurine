@@ -816,3 +816,16 @@ the shared board.
   - The basekit pocket outline is simplified at 0.4 mm, so check the real shoe-to-rim gap. At 0.4 clearance the
     tightest gap was 0.05 mm.
 - Not done: nothing printed; base text taken from the original art (owner may change it).
+- Same evening, owner: "not only base, hands joining body joining glueing". Checked each joint between people:
+  - joint list from the parts' `cap` faces (`color/tools_ac/joint_check.py`):
+    - grandma's wrist: 35/43 mm², gap 0.24 mm;
+    - dad's shoulder: 225 mm², faces touching;
+    - mom's wrist: 97 mm², gap 0.14 mm;
+    - girl's back on dad: 635 mm²;
+    - grandma's side: 280 mm².
+  - Both seam sides lie on `whole/final_cut.npz` within 0.03-0.06 mm, so every joint is flush.
+  - Seen from outside, nothing at any joint differs from the approved model; only the strengthened glasses differ.
+  - Visible seam: dad's shoulder, across the top of his white sleeve (front and back), where a shirt sleeve seam sits.
+  - Learnt: measure seam steps against the original surface. Centroid-to-centroid distances across a cut read
+    0.2-0.4 mm "steps" that are not there. Raycast renders of two touching meshes show false cracks at the seam.
+  - Map: `renders/joints_map.jpg`; table in PRINT_NOTES.
