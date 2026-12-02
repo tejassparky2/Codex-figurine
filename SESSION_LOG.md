@@ -685,3 +685,15 @@ the shared board.
     medial axis instead.
 - Not done: not opened in the Snapmaker Orca GUI, not printed; owner to print and glue. The family 70th glasses
   (grandpa, grandma, boy) still need fusing before those parts print.
+- Round 2, same day:
+  - Owner asked for a perfect fit to the eyes, nose contact like the earlier print, and arms "till ear so it goes in
+    hair and glue won't be visible on black".
+  - Compared with the r3 print, the round-1 nose pads (marks + 0.7 mm) were lumpy. Now the rim is carried over the
+    marks with 0.4 mm margin, then the outline is closed and smoothed (Gaussian on the signed distance).
+  - The arms are straight bars from the hinge. Each outer line is the upper convex envelope of hair + 1.7 mm, measured
+    along the arm line by `sideprof.py` with rays cast from INSIDE the head, because the neighbour's head blocks rays
+    from outside. Each arm ends at the front of the ear, or above the ear top. From the hairline the inner face sinks
+    0.6 mm into the hair and is cut to its shape.
+  - Result: arm glue seats on hair 49 mm² (dad) and 56 mm² (mom), 0 on skin; marks visible at most 0.36 mm²; slice
+    240 layers, 21 min, 1.3 g, no supports; `verify_3mf` passes.
+  - Learnt: the hair envelope must ignore the ear, which sticks out further, or the arm swings out off the hair.
