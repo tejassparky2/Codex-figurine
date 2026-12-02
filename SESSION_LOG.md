@@ -829,3 +829,54 @@ the shared board.
   - Learnt: measure seam steps against the original surface. Centroid-to-centroid distances across a cut read
     0.2-0.4 mm "steps" that are not there. Raycast renders of two touching meshes show false cracks at the seam.
   - Map: `renders/joints_map.jpg`; table in PRINT_NOTES.
+
+## 2026-12-02 night: family 70th assembly simulated on the print files
+- Owner: "did you try simulating" (print each person separately: do angles and positions come out right?).
+- `color/tools_ac/sim_assembly.py`:
+  - all 6 print 3MFs moved back by their placement offset match their parts at 0.0000 mm (upright, translation only:
+    0 deg angle change);
+  - each glue slide (girl into dad, grandma onto dad+girl, boy under mom's hand) stepped from 20 mm: overlap volume
+    (manifold3d) is 0 at every step;
+  - each group lowered into its base pockets from 3 mm: 0 overlap;
+  - every person and both glued groups stand on their own (centre of mass inside the feet by 2.4-13.4 mm).
+- `color/tools_ac/sim_sweep.py`, a continuous check: rays from every vertex along each slide path.
+  - Only single sharp corners touch, at 0.03-0.05 mm, with one 0.52 mm graze on the girl/dad seam outline.
+  - All of these are below 0.0002 mm³ of volume.
+  - Pocket play: slide at most 0.5 mm, turn at most 0.7-1.4 deg.
+- `color/tools_ac/sim_frames.py`: `renders/assembly_sim.gif` and `renders/assembly_sim_steps.jpg` (sent).
+- Learnt: sampled poses can miss a thin piece passing between samples; a vertex ray sweep along the move is exact
+  and takes seconds.
+
+## 2026-12-02 night: family #00025 glasses v4 (strong), after the printed v3 broke
+- Owner: the family-of-3 specs "got broke, it has no depth or strong", "strong as that baby bracelet model". That
+  is the r3 print (`output_r2/baby-bracelet-r3.png`), whose frames were part of the heads.
+- Why v3 broke:
+  - a free-standing pair 2.0 mm deep, touching the face over only 26-30 mm²;
+  - arms 1.7 mm thick;
+  - weakest spot: the lower inner lens corner beside the nose. It was 0.95-1.07 mm wide face-on, and the nose
+    1.75 mm behind the front stopped any extra depth.
+- `new_frames/build4.py` (v3 untouched):
+  - depth at least 3.2 mm;
+  - the back follows the face wherever it is within 3 mm: 61-64 mm² of glue contact;
+  - only the thin spots widened, to 1.25-1.28 mm;
+  - arms 2.2 x 2.75-3.2 mm;
+  - a bigger hinge block.
+- Measured by `new_frames/rim_sections.py` (true cross-sections along the rim centre line):
+  - weakest section 1.95 → 2.89 mm² (dad) and 2.05 → 2.72 mm² (mom);
+  - median 2.6 → 5.0 / 4.75 mm²;
+  - the outline from the front is unchanged.
+- `new_frames/export4.py`:
+  - posts also go under layers that rest only on slivers Bambu drops (thinner than about 0.25 mm);
+  - every hanging spike over the model is shaved, however small (Bambu flagged dad's 0.003 mm² three-layer tail);
+  - `--extra-posts` adds posts at islands found only in the G-code; `new_frames/gmap.py` maps G-code points back
+    through the sliced.3mf transforms;
+  - it no longer imports `export.py`, which ran its old v1/v2 export on import and wrote stale glasses files.
+- Bambu Studio CLI (A1, Textured PEI, 0.12 mm, supports off, 100 % zig-zag, 230 °C): `warning_message` empty,
+  33 min, 2.4 g. `gcode_islands.py` finds 0. `verify_3mf` passes.
+- Sent: `output_r2/new_glasses_v4/Family-00025-glasses-v4-Bambu-A1-print.3mf` and `v3_vs_v4_preview.jpg`.
+- Learnt:
+  - a separate glued-on pair needs depth behind the rim plus a large face contact to match a frame printed as part
+    of the head;
+  - measure strength as cross-sections along the rim; a face-on projection invents "0.1 mm necks" at hinge-block
+    edges.
+- Not done: not printed. Where exactly v3 broke is not known (asked the owner).
