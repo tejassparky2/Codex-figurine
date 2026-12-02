@@ -1,0 +1,80 @@
+{
+ "lines": [
+  "HAPPY 70TH BIRTHDAY MAA!"
+ ],
+ "text_engine": [
+  "textpath"
+ ],
+ "flat_top": false,
+ "heart": false,
+ "base_mm": [
+  215.0,
+  88.5,
+  22.0
+ ],
+ "top_depth_mm": 74.0,
+ "slope_deg": 56.6,
+ "plaque_mm": [
+  188.7,
+  22.2,
+  1.5
+ ],
+ "text_mm": [
+  176.5,
+  9.5
+ ],
+ "ink_height_mm": 9.5,
+ "min_stroke_mm": 1.5,
+ "pocket_depth_mm": 0.8,
+ "figure_offset_mm": [
+  -0.01,
+  7.26,
+  21.2
+ ],
+ "colours": [
+  "#0E0E10",
+  "#FFFFFF"
+ ],
+ "checks": {
+  "base": {
+   "faces": 2274,
+   "open_edges": 0,
+   "bodies": 1,
+   "size_mm": [
+    215.0,
+    88.5,
+    22.0
+   ]
+  },
+  "plaque": {
+   "faces": 1670,
+   "open_edges": 0,
+   "bodies": 1,
+   "size_mm": [
+    188.7,
+    22.25,
+    2.35
+   ]
+  }
+ },
+ "problems": [],
+ "ok": true,
+ "file": "C:\\Users\\tejas\\Documents\\figurines\\projects\\family_70th_birthday\\base\\out\\Family70-base-U1.3mf",
+ "readback": {
+  "ok": true,
+  "faces": 3944,
+  "filaments": [
+   "#0E0E10",
+   "#FFFFFF"
+  ],
+  "faces_per_slot": [
+   2915,
+   1029
+  ],
+  "extent_mm": [
+   215.0,
+   118.7,
+   22.0
+  ]
+ }
+}

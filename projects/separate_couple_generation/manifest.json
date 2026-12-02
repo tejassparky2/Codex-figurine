@@ -1,0 +1,79 @@
+{
+  "status": "Eight views submitted to two Tripo multiview tasks; see tripo_jobs.json",
+  "assembled_target_height_mm": 150,
+  "view_convention": "front, anatomical left (nose image-left), back, anatomical right (nose image-right)",
+  "files": {
+    "bride/front": {
+      "path": "input\\bride\\front.png",
+      "source": "bride_front_v2.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "a8ea16e794634e46cb29d33973e0b38e2cb96d2e161fbf3071595eda3ebcdef6"
+    },
+    "bride/left": {
+      "path": "input\\bride\\left.png",
+      "source": "bride_left_v1.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "6bb077520e3c5c19e935365cd9f078819aadb569d50f84600b60ebad10d0f1de"
+    },
+    "bride/back": {
+      "path": "input\\bride\\back.png",
+      "source": "bride_back_v1.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "ee47254820fa8f0a30962af58d2dd092cd883668e9f3a0b3d9d8e8a69b835e3f"
+    },
+    "bride/right": {
+      "path": "input\\bride\\right.png",
+      "source": "bride_right_v1.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "8c88a099acc048abb9486d196eef8c311cba3aabfe218ab4ace38175216dfaff"
+    },
+    "groom/front": {
+      "path": "input\\groom\\front.png",
+      "source": "groom_front_v1.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "afce8879a012a3482d7fa70aa7f781220cdb8c97a48d8a9cb457b70168360f03"
+    },
+    "groom/left": {
+      "path": "input\\groom\\left.png",
+      "source": "groom_left_v1.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "c96f387b0891b88416123261e4cc0e21bc3a64d12a856fee41dd6545a5fcf6fe"
+    },
+    "groom/back": {
+      "path": "input\\groom\\back.png",
+      "source": "groom_back_v2.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "9e8bf96be47de35c39d46d860bdc5c22d6100f79255835dfbbe2a6c71e7f5b21"
+    },
+    "groom/right": {
+      "path": "input\\groom\\right.png",
+      "source": "groom_right_v1.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "5f715bea11476f84e6ef025bfb59ce692250e37126d1c2e445ef5376df0f7d2b"
+    }
+  }
+}

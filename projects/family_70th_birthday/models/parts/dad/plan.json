@@ -1,0 +1,68 @@
+{
+ "part": "dad",
+ "tilt_x": -34.5,
+ "merges": [],
+ "heads": [
+  {
+   "tool": "T0",
+   "colours": [
+    "white",
+    "white",
+    "white",
+    "white"
+   ],
+   "spools": [
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T1",
+   "colours": [
+    "skin",
+    "skin",
+    "skin"
+   ],
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T2",
+   "colours": [
+    "tan"
+   ],
+   "spools": [
+    "Tan"
+   ]
+  },
+  {
+   "tool": "T3",
+   "colours": [
+    "black"
+   ],
+   "spools": [
+    "Black"
+   ]
+  }
+ ],
+ "pauses_at_tilt": [],
+ "to_slot": [
+  1,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 101239
+}

@@ -1,0 +1,88 @@
+{
+ "part": "grandpa",
+ "tilt_x": -34.5,
+ "merges": [],
+ "heads": [
+  {
+   "tool": "T0",
+   "colours": [
+    "black",
+    "black",
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "spools": [
+    "Black",
+    "Black",
+    "Black",
+    "Black",
+    "Black",
+    "Black"
+   ]
+  },
+  {
+   "tool": "T1",
+   "colours": [
+    "skin",
+    "skin",
+    "skin"
+   ],
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T2",
+   "colours": [
+    "lightblue",
+    "white",
+    "white"
+   ],
+   "spools": [
+    "Light blue",
+    "Pure White",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T3",
+   "colours": [
+    "silver",
+    "silver"
+   ],
+   "spools": [
+    "Simply Silver",
+    "Simply Silver"
+   ]
+  }
+ ],
+ "pauses_at_tilt": [
+  {
+   "head": "T2",
+   "from": "lightblue",
+   "to": "white",
+   "between_mm": [
+    91.24,
+    103.41
+   ]
+  }
+ ],
+ "to_slot": [
+  1,
+  0,
+  2,
+  2,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 0
+}

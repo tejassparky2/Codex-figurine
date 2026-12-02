@@ -1,0 +1,29 @@
+ARMY OFFICER + DOCTOR COUPLE, 150 mm, Snapmaker U1 - TILTED 39 deg FACE-UP print card (2026-11-28)
+File: Couple-army-doctor-U1-150mm-v7-TILT39.3mf  (Downloads) - ALREADY TILTED 39 deg. Do NOT rotate it again in Orca.
+Your G-code tilt was measured at 39 deg face-up (head-colour heights match within 1.5 mm). Layers 0.2 first + 0.16.
+Slice it, then add the 2 pauses below in Preview. Tilted model height 129 mm, ~14 h 55 m.
+
+LOAD AT THE START
+  T1  Black         (his shoes)
+  T2  Yellow        (her dress, leggings + ankles, bracelet)
+  T3  Pure White    (whole print, never changes; supports / prime tower on T3)
+  T4  ARMY GREEN    (his uniform - whole print, never changes)   <- load green from the start, no apricot
+
+PAUSES (Preview -> right-click the layer slider -> Add pause)
+  PAUSE A  layer 188 (Z 30.12 mm)  about 3 h 25 m in
+           T1: take out Black  -> load APRICOT SKIN   (hands, faces)
+           black ends 19.34 mm, skin starts 41.34 mm
+  PAUSE B  layer 421 (Z 67.40 mm)  about 8 h 01 m in
+           T2: take out Yellow -> load BLACK          (hair, tie, brows, eyes, stethoscope)
+           yellow ends 66.87 mm, black starts 67.87 mm
+
+AFTER PAUSE B THE HEADS ARE
+  T1 Apricot Skin   T2 Black   T3 Pure White   T4 Army Green
+
+WHAT THE TILT COSTS (39 deg puts 5 colours at the same height in two places)
+  - her ankles print YELLOW with the leggings (110 mm2). Paint them skin if you want.
+  - yellow above the second pause prints WHITE and is hand-painted yellow: ~480 mm2
+    (her dress front inside the coat, his shoulder stars + top button, her bracelet).
+    (Upright print: ankles stay skin and only ~290 mm2 to paint.)
+
+Re-check: if you change the tilt angle, the pause plan changes - send the new G-code.

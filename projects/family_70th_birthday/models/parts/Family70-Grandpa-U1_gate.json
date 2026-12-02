@@ -1,0 +1,173 @@
+{
+  "model": "..\\models\\parts\\Family70-Grandpa-U1.3mf",
+  "fails": [],
+  "warnings": [
+    "7 specks < 0.3 mm2 (0.46 mm2 total)",
+    "11 enclosed islands to review in the close-ups"
+  ],
+  "info": {
+    "encoding": {
+      "paint_color": true,
+      "colorgroup": false,
+      "project_settings": true,
+      "build_items": 1,
+      "filaments": 4
+    },
+    "faces": 2168272,
+    "size_mm": [
+      47.93,
+      50.68,
+      148.75
+    ],
+    "geometry": {
+      "nonmanifold_edges_by_index": 0,
+      "nonmanifold_edges_after_weld_0.1um": 0,
+      "degenerate_after_weld": 0,
+      "zero_area_faces": 0
+    },
+    "islands": 29,
+    "specks": {
+      "count": 7,
+      "area_mm2": 0.455
+    },
+    "enclosed_islands": [
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 985.65,
+        "border_on_crease": 0.99,
+        "at_xyz": [
+          140.0,
+          118.2,
+          117.9
+        ]
+      },
+      {
+        "slot": 2,
+        "inside_slot": 1,
+        "area_mm2": 379.69,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          153.6,
+          146.6,
+          48.1
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 2,
+        "area_mm2": 120.49,
+        "border_on_crease": 0.96,
+        "at_xyz": [
+          140.1,
+          117.2,
+          106.1
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 18.65,
+        "border_on_crease": 0.77,
+        "at_xyz": [
+          133.0,
+          117.5,
+          116.2
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 5.16,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          154.6,
+          153.3,
+          57.2
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 3.92,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          143.9,
+          128.1,
+          74.2
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 2.98,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          144.3,
+          127.6,
+          67.1
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 2.57,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          141.3,
+          131.4,
+          87.3
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 1.87,
+        "border_on_crease": 0.39,
+        "at_xyz": [
+          134.1,
+          117.6,
+          117.3
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 1.78,
+        "border_on_crease": 0.59,
+        "at_xyz": [
+          147.1,
+          121.1,
+          117.1
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 1.36,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          142.8,
+          129.3,
+          80.7
+        ]
+      }
+    ],
+    "declared_islands": [],
+    "thin_islands": [],
+    "soles": {
+      "flat_0.6mm_mm2": 474.9,
+      "footprint_1.5mm_mm2": 592.0,
+      "ratio": 0.802
+    },
+    "pause_plan": {
+      "tilt_x": 0.0,
+      "max_colours_at_one_height": 4
+    },
+    "slice": {
+      "dir": "..\\models\\parts\\Family70-Grandpa-U1_slice",
+      "verify_gcode_exit": 0
+    }
+  },
+  "verdict": "PASS"
+}

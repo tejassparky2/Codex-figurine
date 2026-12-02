@@ -1,0 +1,63 @@
+grandpa hair faces 447681
+C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\color_r14\s4_hair.py:42: RuntimeWarning: invalid value encountered in scalar divide
+  j = box[lst]; w = ar[j]; share = (w * (A[j] == A[f])).sum() / w.sum()
+    snap: band 363,318 faces, min-cut moved 42,639, cut 5,606 faces
+    thin slivers undone: 2326 faces
+    snap: band 340,815 faces, min-cut moved 16,529, cut 7,169 faces
+    thin slivers undone: 3142 faces
+grandma hair faces 336066
+    snap: band 240,367 faces, min-cut moved 36,708, cut 5,022 faces
+    thin slivers undone: 2182 faces
+    snap: band 247,351 faces, min-cut moved 33,170, cut 5,468 faces
+    thin slivers undone: 2417 faces
+dad hair faces 171814
+    snap: band 58,412 faces, min-cut moved 5,650, cut 3,151 faces
+    thin slivers undone: 956 faces
+    snap: band 51,947 faces, min-cut moved 5,168, cut 4,068 faces
+    thin slivers undone: 1949 faces
+girl hair faces 214121
+    snap: band 219,662 faces, min-cut moved 19,794, cut 6,365 faces
+    thin slivers undone: 1656 faces
+    snap: band 224,390 faces, min-cut moved 14,526, cut 8,006 faces
+    thin slivers undone: 3064 faces
+mom hair faces 368834
+    snap: band 131,065 faces, min-cut moved 25,335, cut 5,309 faces
+    thin slivers undone: 1108 faces
+    snap: band 122,722 faces, min-cut moved 11,067, cut 6,473 faces
+    thin slivers undone: 2257 faces
+boy hair faces 145494
+    snap: band 151,236 faces, min-cut moved 22,061, cut 3,100 faces
+    thin slivers undone: 1145 faces
+    snap: band 151,119 faces, min-cut moved 8,204, cut 3,994 faces
+    thin slivers undone: 1745 faces
+grandpa skin faces 378980
+    snap: band 35,982 faces, min-cut moved 4,089, cut 2,497 faces
+    snap: band 40,507 faces, min-cut moved 3,419, cut 3,448 faces
+grandma skin faces 394167
+    snap: band 42,720 faces, min-cut moved 5,013, cut 2,660 faces
+    snap: band 45,541 faces, min-cut moved 3,746, cut 3,652 faces
+dad skin faces 222567
+    snap: band 63,089 faces, min-cut moved 5,068, cut 5,604 faces
+    snap: band 67,004 faces, min-cut moved 8,704, cut 6,878 faces
+girl skin faces 155919
+    snap: band 41,051 faces, min-cut moved 5,063, cut 1,271 faces
+    snap: band 36,073 faces, min-cut moved 1,819, cut 1,712 faces
+mom skin faces 230900
+    snap: band 56,930 faces, min-cut moved 7,288, cut 4,711 faces
+    undone 3 island faces (grown)
+    snap: band 62,006 faces, min-cut moved 6,403, cut 6,491 faces
+    undone 3 island faces (grown)
+boy skin faces 209527
+    snap: band 49,709 faces, min-cut moved 4,718, cut 2,683 faces
+    snap: band 51,672 faces, min-cut moved 4,261, cut 3,478 faces
+grandpa frame faces 205918
+    snap: band 92,150 faces, min-cut moved 6,722, cut 1,079 faces
+grandma frame faces 131107
+    snap: band 74,729 faces, min-cut moved 3,030, cut 1,051 faces
+boy frame faces 105568
+    snap: band 60,566 faces, min-cut moved 728, cut 341 faces
+    snap: band 6,315 faces, min-cut moved 513, cut 60 faces
+    snap: band 1,529 faces, min-cut moved 232, cut 68 faces
+girl hair faces under grandma's person id now black: 475
+  despeck < 0.8 mm2: 689 specks, 3.6 mm2
+  despeck < 0.8 mm2: 19 specks, 0.0 mm2

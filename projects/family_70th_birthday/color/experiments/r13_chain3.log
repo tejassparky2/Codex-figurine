@@ -1,0 +1,42 @@
+dad sideburns shortened: 1,312 faces black -> skin
+  kept 8 of 191 changed clusters (6.3 of 7.0 mm2)
+  regularize: spacing 0.055 mm, 328 steps (radius 1.0 mm) on 459,935 faces, 3 s, 394 faces changed (6.3 mm2)
+  kept 54 of 984 changed clusters (4.9 of 10.0 mm2)
+  regularize: spacing 0.055 mm, 82 steps (radius 0.5 mm) on 2,275,952 faces, 6 s, 1,956 faces changed (4.9 mm2)
+  kept 32 of 2157 changed clusters (2.5 of 11.5 mm2)
+  regularize: spacing 0.055 mm, 30 steps (radius 0.3 mm) on 3,395,134 faces, 3 s, 2,495 faces changed (2.5 mm2)
+  kept 7 of 82 changed clusters (5.4 of 5.6 mm2)
+  regularize: spacing 0.055 mm, 66 steps (radius 0.45 mm) on 7,705 faces, 0 s, 104 faces changed (5.4 mm2)
+wrote whole/r13_t.npz: 5,557 faces changed
+  despeck round 0: 134 pieces < 0.6 mm2, 775 faces changed
+  despeck round 1: 1 pieces < 0.6 mm2, 1 faces changed
+wrote whole/r13_final.npz: 774 faces changed
+person   isl_face     mm2 isl_body     mm2 disallow  ragged
+grandpa         1    1.36        5    1.47     0.00     6.6
+grandma         0    0.00      108    3.33     0.00     5.9
+dad             0    0.00      252    3.39     0.00     3.1
+girl            1    0.41       27    0.94     0.00     7.1
+mom             0    0.00       82    2.11     0.00     5.2
+boy             0    0.00        0    0.00     0.00     5.8
+TOTAL           2    1.77      474   11.24     0.00    33.7
+round 0: 1267 findings {'island': 575, 'strand': 690, 'jaggy': 2}, 0 faces changed, 107 s
+recall: 14/17 owner circles have an automatic finding
+  r13-gp-1       missed
+  r13-gp-2       FOUND island,strand
+  r13-gp-3       FOUND strand
+  r13-gm-1       missed
+  r13-gm-2       FOUND island,strand
+  r13-gm-3       FOUND strand
+  r13-gm-4       FOUND island
+  r13-gm-6       FOUND island,strand
+  r13-gm-7       FOUND island,strand
+  r13-dad-1      FOUND island,strand
+  r13-dad-2      FOUND strand
+  r13-dad-3      FOUND island,strand
+  r13-dad-5      FOUND island,strand
+  r13-mom-1      FOUND island,strand
+  r13-mom-2      missed
+  r13-mom-3      FOUND strand
+  r13-mom-4      FOUND island,strand
+findings in the last round: 1267
+EXIT 0

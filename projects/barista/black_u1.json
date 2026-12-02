@@ -1,0 +1,27 @@
+{
+  "palette": [
+    "#F4F2ED",
+    "#3B281D",
+    "#1C1C1C",
+    "#E8A87C"
+  ],
+  "names": [
+    "white",
+    "dark brown",
+    "black",
+    "apricot skin"
+  ],
+  "m600_mm": null,
+  "toolheads": {
+    "1": "white",
+    "2": "dark brown",
+    "3": "black",
+    "4": "apricot skin"
+  },
+  "area_percent": {
+    "#F4F2ED": 37.15,
+    "#3B281D": 22.23,
+    "#1C1C1C": 27.87,
+    "#E8A87C": 12.75
+  }
+}

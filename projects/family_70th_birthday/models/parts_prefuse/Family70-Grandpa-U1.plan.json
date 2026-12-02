@@ -1,0 +1,68 @@
+{
+ "part": "grandpa",
+ "print": "upright (straight), owner 2026-12-01",
+ "size_mm": [
+  47.93,
+  50.68,
+  148.75
+ ],
+ "heads": [
+  {
+   "tool": "T0",
+   "spools": [
+    "Black",
+    "Black",
+    "Black",
+    "Black",
+    "Black"
+   ]
+  },
+  {
+   "tool": "T1",
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T2",
+   "spools": [
+    "Light blue",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T3",
+   "spools": [
+    "Simply Silver",
+    "Simply Silver"
+   ]
+  }
+ ],
+ "pauses": [
+  {
+   "head": "T2",
+   "from": "Light blue",
+   "to": "Pure White",
+   "pause_between_mm": [
+    101.18,
+    113.29
+   ],
+   "pause_at_mm": 107.23
+  }
+ ],
+ "to_slot": [
+  1,
+  0,
+  2,
+  2,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 0
+}

@@ -1,0 +1,6 @@
+TOPOLOGY {'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 683642} HEAD PRESERVATION {'sampled_upper_head_vertices': 68103, 'mean_distance_mm': 0.005077914335201594, 'p99_distance_mm': 0.22653615820467557, 'maximum_distance_mm': 0.9557773819041617}
+Traceback (most recent call last):
+  File "C:\Users\tejas\Documents\figurines\projects\tripo_body_join\repair_tripo.py", line 22, in <module>
+    if preservation['p99_distance_mm']>.06 or preservation['maximum_distance_mm']>.35:raise RuntimeError('Repair changed the head surface too much')
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Repair changed the head surface too much

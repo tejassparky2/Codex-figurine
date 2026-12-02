@@ -1,0 +1,37 @@
+{
+  "remake_2026-11-18_tripo_studio": {
+    "task_id": "f6cc9170-63fd-4e47-bdf6-833dc1de2c63",
+    "source": "approved/family_bracelet_v2.png",
+    "via": "Tripo Studio web (H3.1 HD, Ultra Mesh, 4K texture, Remove Lighting ON, PBR, triangle, 2M polys)",
+    "credits": 55,
+    "url": "https://studio.tripo3d.ai/workspace/generate/f6cc9170-63fd-4e47-bdf6-833dc1de2c63",
+    "note": "free retry also ran from v2 (1.85M faces), not exported"
+  },
+  "remake_2026-11-18_tripo_v4": {
+    "task_id": "d9715d4a-3064-4ebd-ad3e-021e12e563fe",
+    "source": "approved/family_solidhair_v4.png",
+    "via": "Tripo Studio web (H3.1 HD, Ultra Mesh, 4K, Remove Lighting ON, PBR, triangle, 2M)",
+    "credits": 55,
+    "url": "https://studio.tripo3d.ai/workspace/generate/d9715d4a-3064-4ebd-ad3e-021e12e563fe",
+    "why": "customer: facial features not matching + no bumps (bindi/mole painted flat) + solid hair",
+    "free_retry": "same task id d9715d4a; exported as remake/tripoC_retry.glb (1,946,646 faces, 1 non-manifold edge)"
+  },
+  "remake_2026-11-18_tripo_v4_run2": {
+    "task_id": "b7eeada3-b907-4f2e-a882-17576184d107",
+    "source": "approved/family_solidhair_v4.png",
+    "credits": 55,
+    "url": "https://studio.tripo3d.ai/workspace/generate/b7eeada3-b907-4f2e-a882-17576184d107",
+    "why": "owner asked for another run: mother face rounder/older in B and C",
+    "exported": "remake/tripoD_b7eeada3.glb (7 open, 2 non-manifold edges)",
+    "free_retry": "same task id; exported remake/tripoE_retry.glb (watertight, 1 body)"
+  },
+  "remake_2026-11-30_tripo_h35_roundneck_5finger": {
+    "task_id": "0525f468-9115-4eb6-aef6-a25f863fc85d",
+    "source": "approved/family_roundneck_5finger_v7.png",
+    "via": "Tripo Studio web, HD Model (H3.5, 60 credits), Ultra Mesh, 4K texture, Remove Lighting ON, PBR, 5M polycount",
+    "credits": 60,
+    "balance": "1170 -> 1110",
+    "url": "https://studio.tripo3d.ai/workspace/generate/0525f468-9115-4eb6-aef6-a25f863fc85d",
+    "why": "owner 2026-11-30: regenerate with round neck, 5-finger baby hands, no bindi bumps, no baby dimples (art made in ChatGPT from owner's art)"
+  }
+}

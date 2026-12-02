@@ -1,0 +1,12 @@
+00:05.391  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+rendering on OPTIX
+C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\color\render_views.py:55: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(h); m.use_nodes = True
+C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\color\render_views.py:69: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes = True
+locked lens 135.9 mm for all four views
+01:02.297  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\renders\family70_front.png'
+wrote C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/renders/family70_front.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

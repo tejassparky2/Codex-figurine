@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-16",
+  "approved_by_user": "yes, in chat, for 2 multiview jobs (100 credits)",
+  "mode": "Tripo Studio Multi-view Images to 3D, HD, best quality, geometry+texture",
+  "jobs": {
+    "bride": {
+      "inputs": {
+        "front": "tripo\\bride\\front.png",
+        "left": "tripo\\bride\\left.png",
+        "back": "tripo\\bride\\back.png",
+        "right": "tripo\\bride\\right.png"
+      },
+      "sha256": {
+        "front": "889b0f8f9e28af9a",
+        "left": "aa4d1af6dc1a0963",
+        "back": "26f1375304499218",
+        "right": "d0f55c233ce14a95"
+      },
+      "task_id": "bf69198a-2efd-44a3-b248-8f02167bae10",
+      "credits": 50,
+      "url": "https://studio.tripo3d.ai/workspace/generate/bf69198a-2efd-44a3-b248-8f02167bae10",
+      "status": "generated, GLB 4K downloaded",
+      "download": "models/bride.glb",
+      "faces": 1989632,
+      "verts": 1030567
+    },
+    "groom": {
+      "inputs": {
+        "front": "tripo\\groom\\front.png",
+        "left": "tripo\\groom\\left.png",
+        "back": "tripo\\groom\\back.png",
+        "right": "tripo\\groom\\right.png"
+      },
+      "sha256": {
+        "front": "af013f320d08647f",
+        "left": "361620828d17dd77",
+        "back": "1ee5ed7064064ea4",
+        "right": "96f4835581194e90"
+      },
+      "task_id": "81395e1a-13eb-42c7-be29-eca471c40940",
+      "credits": 50,
+      "url": "https://studio.tripo3d.ai/workspace/generate/81395e1a-13eb-42c7-be29-eca471c40940",
+      "status": "generated, GLB 4K downloaded",
+      "download": "models/groom.glb",
+      "faces": 1872737,
+      "verts": 965717,
+      "free_retry": "started 2026-11-16 ~22:41 because try1 has OPEN eyes; try1 kept as models/groom_try1.glb"
+    },
+    "groom_v2": {
+      "task_id": "c3bf9552-b3cf-4cc3-a24b-aedc026f1fd8",
+      "url": "https://studio.tripo3d.ai/workspace/generate/c3bf9552-b3cf-4cc3-a24b-aedc026f1fd8",
+      "credits": 50,
+      "inputs": "tripo_v2/groom/{front,left,right,back}.png (lash lines thickened to the bride's eyeliner weight; bold_eyes.py)",
+      "reason": "groom try1 and free retry both came out with OPEN eyes; user asked to regenerate rather than paint",
+      "status": "generated, GLB 4K downloaded",
+      "download": "models/groom_v2.glb",
+      "faces": 1981804,
+      "verts": 1021152,
+      "free_retry": {
+        "download": "models/groom_v2b.glb",
+        "faces": 1949159,
+        "eyes": "geometry nearly closed (thin slits), still a visible gap"
+      }
+    },
+    "groom_v3": {
+      "task_id": "363bbc7c-1397-48e6-9b80-2188eabddd84",
+      "url": "https://studio.tripo3d.ai/workspace/generate/363bbc7c-1397-48e6-9b80-2188eabddd84",
+      "credits": 50,
+      "inputs": "tripo_v3/groom: front eyes redrawn in the bride closed-eye style (ChatGPT edit, eye boxes only pasted, registration scale 1.00 shift 0); sides/back original",
+      "status": "generated: GEOMETRY STILL OPEN EYES (clay render)",
+      "balance_after": 405,
+      "note": "balance jumped 155 -> 455 before this job: ~300 credits added to the account by the user",
+      "download": "models/groom_v3.glb",
+      "faces": 1898044,
+      "free_retry": {
+        "download": "models/groom_v3b.glb",
+        "faces": 1924704,
+        "eyes": "texture closed; geometry nearly closed (thin lens slit) -- best H3.1 so far"
+      }
+    },
+    "groom_v4_h30": {
+      "task_id": "7d68c229-3c6c-4b7b-acc2-0bd235ab6c27",
+      "url": "https://studio.tripo3d.ai/workspace/generate/7d68c229-3c6c-4b7b-acc2-0bd235ab6c27",
+      "model": "H3.0 Fast & Balanced",
+      "credits": 35,
+      "inputs": "tripo_v3/groom",
+      "status": "generated: geometry CLOSED lids, texture painted open eyes; lower detail (680k faces)",
+      "balance_after": 370,
+      "download": "models/groom_v4_h30.glb"
+    },
+    "groom_v5": {
+      "task_id": "4888b031-f21b-49f6-8457-ab75f4027ca8",
+      "url": "https://studio.tripo3d.ai/workspace/generate/4888b031-f21b-49f6-8457-ab75f4027ca8",
+      "model": "H3.1",
+      "credits": 50,
+      "inputs": "tripo_v3/groom",
+      "status": "generated: OPEN eyes",
+      "download": "models/groom_v5.glb",
+      "free_retry": "started ~23:29"
+    },
+    "groom_v6": {
+      "task_id": "f15791b0-4402-4bdb-be4a-333bdd65fa7f",
+      "url": "https://studio.tripo3d.ai/workspace/generate/f15791b0-4402-4bdb-be4a-333bdd65fa7f",
+      "model": "H3.1",
+      "credits": 50,
+      "inputs": "tripo_v3/groom",
+      "status": "generated: OPEN (half-lidded)",
+      "download": "models/groom_v6.glb",
+      "free_retry": "started ~23:31"
+    },
+    "groom_v7_h30": {
+      "task_id": "200d3f21-1bf2-4bcf-91c0-492450733949",
+      "url": "https://studio.tripo3d.ai/workspace/generate/200d3f21-1bf2-4bcf-91c0-492450733949",
+      "model": "H3.0",
+      "credits": 35,
+      "inputs": "tripo_v3/groom",
+      "status": "WINNER: geometry closed lids AND texture closed eyes",
+      "download": "models/groom_v7_h30.glb",
+      "faces": 715490
+    },
+    "groom_v8_h30": {
+      "task_id": "8d66204e-0b09-4a3d-b004-3a9a79436bd9",
+      "url": "https://studio.tripo3d.ai/workspace/generate/8d66204e-0b09-4a3d-b004-3a9a79436bd9",
+      "model": "H3.0",
+      "credits": 35,
+      "inputs": "tripo_v3/groom",
+      "status": "geometry closed, texture painted OPEN",
+      "download": "models/groom_v8_h30.glb",
+      "faces": 696872,
+      "free_retry": "started ~23:36"
+    }
+  },
+  "credits_before": 305,
+  "credits_after_bride": 255,
+  "credits_after_groom": 205,
+  "credits_after_groom_v2": 155,
+  "balance_now": 200
+}

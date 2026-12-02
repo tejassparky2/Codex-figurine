@@ -1,0 +1,12 @@
+00:04.750  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+rendering on OPTIX
+C:\Users\tejas\Documents\figurines\projects\barista\hero.py:52: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(h); m.use_nodes = True
+C:\Users\tejas\Documents\figurines\projects\barista\hero.py:73: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes = True
+frame: lens 237.9 mm  shift 0.039 -0.041  x 0.050..0.950  y 0.045..0.955
+01:08.937  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_print_v5\output\couple_bust_ponytail_hero.png'
+wrote C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_print_v5\output\couple_bust_ponytail_hero.png at 237.9 mm lens
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

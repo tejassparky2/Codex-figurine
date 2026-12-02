@@ -1,0 +1,5534 @@
+{
+ "job": "family-70th",
+ "palette": {
+  "skin": [
+   "#DEA485",
+   "#E6BAA8"
+  ],
+  "black": "#141414",
+  "white": "#F4F4F2",
+  "lblue": "#7FB2E5",
+  "silver": "#A0A0A0",
+  "brown": "#3B2216",
+  "red": "#C8202C",
+  "gold": "#D9A520",
+  "tan": "#C49A6C",
+  "pink": "#F08CAA"
+ },
+ "fixtures": [
+  {
+   "id": "r10-gp-1",
+   "round": 10,
+   "note": "",
+   "at": [
+    -77.953,
+    -17.991,
+    119.625
+   ],
+   "radius": 1.82,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "not",
+    "colour": "silver",
+    "max_mm2": 0.05
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/20fc349b-image.jpg",
+    "pixel": [
+     375.3,
+     459.3
+    ]
+   },
+   "seen_mm2": {
+    "black": 11.573
+   }
+  },
+  {
+   "id": "r10-gp-2",
+   "round": 10,
+   "note": "",
+   "at": [
+    -78.352,
+    -16.274,
+    118.169
+   ],
+   "radius": 1.83,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/20fc349b-image.jpg",
+    "pixel": [
+     373.2,
+     478.2
+    ]
+   },
+   "seen_mm2": {
+    "black": 8.513
+   }
+  },
+  {
+   "id": "r10-gp-3",
+   "round": 10,
+   "note": "",
+   "at": [
+    -71.228,
+    -20.035,
+    117.67
+   ],
+   "radius": 2.87,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/20fc349b-image.jpg",
+    "pixel": [
+     459.1,
+     484.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 16.71,
+    "black": 10.449,
+    "white": 6.848
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r10-gp-4",
+   "round": 10,
+   "note": "",
+   "at": [
+    -79.319,
+    -10.37,
+    116.702
+   ],
+   "radius": 1.87,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "silver",
+     "skin"
+    ],
+    "allow": [
+     "black"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/20fc349b-image.jpg",
+    "pixel": [
+     371.1,
+     497.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.592,
+    "black": 0.643,
+    "silver": 9.313
+   },
+   "suggest": "clean_boundary:silver,skin"
+  },
+  {
+   "id": "r10-gp-5",
+   "round": 10,
+   "note": "",
+   "at": [
+    -57.681,
+    -20.943,
+    104.215
+   ],
+   "radius": 2.76,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "silver",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/20fc349b-image.jpg",
+    "pixel": [
+     634.3,
+     659.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 9.807,
+    "silver": 18.869
+   },
+   "suggest": "clean_boundary:silver,skin"
+  },
+  {
+   "id": "r10-gpbody-1",
+   "round": 10,
+   "note": "",
+   "at": [
+    -71.362,
+    -11.467,
+    62.694
+   ],
+   "radius": 3.61,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "lblue",
+     "black"
+    ],
+    "allow": [
+     "skin"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/5f885e5b-image.jpg",
+    "pixel": [
+     378.2,
+     572.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.458,
+    "black": 23.505,
+    "lblue": 24.443,
+    "silver": 3.029
+   },
+   "suggest": "clean_boundary:lblue,black"
+  },
+  {
+   "id": "r10-gpbody-2",
+   "round": 10,
+   "note": "",
+   "at": [
+    -57.852,
+    -8.877,
+    60.494
+   ],
+   "radius": 5.7,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "silver"
+    ],
+    "allow": [
+     "lblue"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/5f885e5b-image.jpg",
+    "pixel": [
+     459.6,
+     584.7
+    ]
+   },
+   "seen_mm2": {
+    "black": 104.381,
+    "lblue": 4.27,
+    "silver": 10.262
+   },
+   "suggest": "clean_boundary:black,silver"
+  },
+  {
+   "id": "r10-gpbody-3",
+   "round": 10,
+   "note": "",
+   "at": [
+    -71.28,
+    -12.566,
+    57.934
+   ],
+   "radius": 3.6,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/5f885e5b-image.jpg",
+    "pixel": [
+     377.9,
+     600.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 7.693,
+    "black": 33.977
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r10-girl-1",
+   "round": 10,
+   "note": "",
+   "at": [
+    4.61,
+    -22.534,
+    68.75
+   ],
+   "radius": 1.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/9cd0d141-image.jpg",
+    "pixel": [
+     392.5,
+     781.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 4.208,
+    "black": 7.368
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r10-girl-2",
+   "round": 10,
+   "note": "",
+   "at": [
+    3.07,
+    -22.452,
+    67.199
+   ],
+   "radius": 1.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/9cd0d141-image.jpg",
+    "pixel": [
+     376.7,
+     797.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 4.574,
+    "black": 7.61
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r10-girl-3",
+   "round": 10,
+   "note": "",
+   "at": [
+    1.412,
+    -21.547,
+    65.561
+   ],
+   "radius": 1.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/9cd0d141-image.jpg",
+    "pixel": [
+     360.8,
+     813.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 9.088,
+    "black": 1.946
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r10-girl-4",
+   "round": 10,
+   "note": "",
+   "at": [
+    -0.403,
+    -19.63,
+    63.806
+   ],
+   "radius": 1.83,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/9cd0d141-image.jpg",
+    "pixel": [
+     345.0,
+     829.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 11.553
+   }
+  },
+  {
+   "id": "r10-girl-5",
+   "round": 10,
+   "note": "",
+   "at": [
+    12.917,
+    -13.881,
+    35.502
+   ],
+   "radius": 3.33,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "pink",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/9cd0d141-image.jpg",
+    "pixel": [
+     487.1,
+     1107.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 22.893,
+    "pink": 30.278
+   },
+   "suggest": "clean_boundary:pink,skin"
+  },
+  {
+   "id": "r10-dad-1",
+   "round": 10,
+   "note": "",
+   "at": [
+    17.166,
+    -12.907,
+    111.885
+   ],
+   "radius": 2.68,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/95f9376b-image.jpg",
+    "pixel": [
+     530.7,
+     340.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 24.979
+   }
+  },
+  {
+   "id": "r10-dad-2",
+   "round": 10,
+   "note": "",
+   "at": [
+    15.168,
+    -12.393,
+    110.182
+   ],
+   "radius": 2.69,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/95f9376b-image.jpg",
+    "pixel": [
+     511.1,
+     357.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 23.532,
+    "white": 3.123
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r10-dad-3",
+   "round": 10,
+   "note": "",
+   "at": [
+    13.173,
+    -12.013,
+    108.465
+   ],
+   "radius": 2.7,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/95f9376b-image.jpg",
+    "pixel": [
+     491.6,
+     375.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 15.934,
+    "white": 9.494
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r10-momboy-1",
+   "round": 10,
+   "note": "",
+   "at": [
+    54.094,
+    -17.634,
+    112.406
+   ],
+   "radius": 2.52,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     902.2,
+     332.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 18.011,
+    "black": 3.154
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r10-momboy-2",
+   "round": 10,
+   "note": "",
+   "at": [
+    59.842,
+    -18.411,
+    111.813
+   ],
+   "radius": 2.56,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     961.0,
+     338.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 21.077,
+    "black": 0.213
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r10-momboy-3",
+   "round": 10,
+   "note": "",
+   "at": [
+    63.722,
+    -17.097,
+    102.03
+   ],
+   "radius": 1.68,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     999.7,
+     438.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 9.194
+   }
+  },
+  {
+   "id": "r10-momboy-4",
+   "round": 10,
+   "note": "",
+   "at": [
+    61.621,
+    -17.884,
+    101.148
+   ],
+   "radius": 1.68,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     978.9,
+     447.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 10.009,
+    "white": 0.041
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r10-momboy-5",
+   "round": 10,
+   "note": "",
+   "at": [
+    59.539,
+    -18.458,
+    100.272
+   ],
+   "radius": 1.67,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     958.0,
+     455.9
+    ]
+   },
+   "seen_mm2": {
+    "skin": 9.425,
+    "white": 0.696
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r10-momboy-6",
+   "round": 10,
+   "note": "",
+   "at": [
+    57.524,
+    -17.644,
+    99.414
+   ],
+   "radius": 1.68,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     937.0,
+     464.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 8.061,
+    "white": 1.626
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r10-momboy-7",
+   "round": 10,
+   "note": "",
+   "at": [
+    55.584,
+    -14.452,
+    98.57
+   ],
+   "radius": 1.7,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     916.1,
+     473.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 8.816,
+    "white": 2.751
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r10-momboy-8",
+   "round": 10,
+   "note": "",
+   "at": [
+    53.549,
+    -12.925,
+    97.699
+   ],
+   "radius": 1.71,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "tan"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     895.2,
+     482.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 9.649
+   }
+  },
+  {
+   "id": "r10-momboy-9",
+   "round": 10,
+   "note": "",
+   "at": [
+    50.468,
+    -20.445,
+    87.004
+   ],
+   "radius": 2.6,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     865.9,
+     591.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 3.054,
+    "black": 22.115
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r10-momboy-10",
+   "round": 10,
+   "note": "",
+   "at": [
+    46.815,
+    -21.032,
+    86.714
+   ],
+   "radius": 2.6,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     828.4,
+     595.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 6.497,
+    "black": 22.84
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r10-momboy-11",
+   "round": 10,
+   "note": "",
+   "at": [
+    43.175,
+    -21.49,
+    86.421
+   ],
+   "radius": 2.59,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     791.0,
+     598.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 6.705,
+    "black": 18.053
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r10-momboy-12",
+   "round": 10,
+   "note": "",
+   "at": [
+    39.524,
+    -20.474,
+    86.081
+   ],
+   "radius": 2.6,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     753.6,
+     601.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 7.728,
+    "black": 19.44
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r10-momboy-13",
+   "round": 10,
+   "note": "",
+   "at": [
+    35.802,
+    -17.707,
+    85.681
+   ],
+   "radius": 2.63,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     716.1,
+     604.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 9.848,
+    "black": 17.141
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r10-momboy-14",
+   "round": 10,
+   "note": "",
+   "at": [
+    51.316,
+    -16.048,
+    62.994
+   ],
+   "radius": 6.36,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     873.5,
+     833.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 137.856,
+    "white": 118.681
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r10-momboy-15",
+   "round": 10,
+   "note": "",
+   "at": [
+    54.008,
+    -18.011,
+    42.979
+   ],
+   "radius": 3.08,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ba45b700-image.jpg",
+    "pixel": [
+     901.4,
+     1039.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 30.892,
+    "white": 0.555,
+    "tan": 0.254
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-gp-1",
+   "round": 12,
+   "note": "",
+   "at": [
+    -68.0,
+    -20.283,
+    118.145
+   ],
+   "radius": 1.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     391.4,
+     240.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 0.135,
+    "black": 12.207,
+    "white": 1.368
+   },
+   "suggest": "clean_boundary:black,white"
+  },
+  {
+   "id": "r12-gp-2",
+   "round": 12,
+   "note": "",
+   "at": [
+    -70.717,
+    -20.83,
+    117.344
+   ],
+   "radius": 0.92,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     374.6,
+     245.1
+    ]
+   },
+   "seen_mm2": {
+    "black": 3.152,
+    "white": 0.701
+   },
+   "suggest": "clean_boundary:black,white"
+  },
+  {
+   "id": "r12-gp-3",
+   "round": 12,
+   "note": "",
+   "at": [
+    -71.093,
+    -20.34,
+    116.759
+   ],
+   "radius": 0.92,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "white",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     372.7,
+     248.8
+    ]
+   },
+   "seen_mm2": {
+    "black": 1.225,
+    "white": 1.836
+   },
+   "suggest": "clean_boundary:white,black"
+  },
+  {
+   "id": "r12-gp-4",
+   "round": 12,
+   "note": "",
+   "at": [
+    -71.586,
+    -18.996,
+    116.24
+   ],
+   "radius": 0.92,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     370.9,
+     252.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.171,
+    "white": 0.691
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-gp-5",
+   "round": 12,
+   "note": "",
+   "at": [
+    -71.948,
+    -18.613,
+    115.643
+   ],
+   "radius": 0.93,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     369.0,
+     256.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.746
+   }
+  },
+  {
+   "id": "r12-gp-6",
+   "round": 12,
+   "note": "",
+   "at": [
+    -79.104,
+    -10.331,
+    116.125
+   ],
+   "radius": 1.67,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "silver"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     333.5,
+     257.2
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.652,
+    "silver": 4.024
+   },
+   "suggest": "clean_boundary:skin,silver"
+  },
+  {
+   "id": "r12-gp-7",
+   "round": 12,
+   "note": "",
+   "at": [
+    -48.592,
+    -12.647,
+    115.139
+   ],
+   "radius": 1.62,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     512.0,
+     262.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 8.276,
+    "white": 0.339
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-gp-8",
+   "round": 12,
+   "note": "",
+   "at": [
+    -79.391,
+    -9.421,
+    114.064
+   ],
+   "radius": 1.67,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "silver",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     332.6,
+     269.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 3.62,
+    "silver": 6.646
+   },
+   "suggest": "clean_boundary:silver,skin"
+  },
+  {
+   "id": "r12-gp-9",
+   "round": 12,
+   "note": "",
+   "at": [
+    -49.198,
+    -13.778,
+    113.09
+   ],
+   "radius": 1.62,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     507.8,
+     273.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 8.64
+   }
+  },
+  {
+   "id": "r12-gp-10",
+   "round": 12,
+   "note": "",
+   "at": [
+    -57.465,
+    -19.037,
+    102.679
+   ],
+   "radius": 2.42,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "silver"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     455.4,
+     333.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 18.168,
+    "silver": 3.936
+   },
+   "suggest": "clean_boundary:skin,silver"
+  },
+  {
+   "id": "r12-gp-11",
+   "round": 12,
+   "note": "",
+   "at": [
+    -70.628,
+    -10.117,
+    62.349
+   ],
+   "radius": 2.1,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "lblue"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     383.6,
+     574.0
+    ]
+   },
+   "seen_mm2": {
+    "black": 13.066,
+    "lblue": 6.166
+   },
+   "suggest": "clean_boundary:black,lblue"
+  },
+  {
+   "id": "r12-gp-12",
+   "round": 12,
+   "note": "",
+   "at": [
+    -68.172,
+    -11.33,
+    60.878
+   ],
+   "radius": 2.09,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8e6d06a2-image.jpg",
+    "pixel": [
+     397.2,
+     582.8
+    ]
+   },
+   "seen_mm2": {
+    "black": 14.836
+   }
+  },
+  {
+   "id": "r12-girl-1",
+   "round": 12,
+   "note": "",
+   "at": [
+    6.947,
+    -22.538,
+    67.182
+   ],
+   "radius": 0.94,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     841.4,
+     546.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.484,
+    "black": 0.384
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-girl-2",
+   "round": 12,
+   "note": "",
+   "at": [
+    6.046,
+    -22.44,
+    66.833
+   ],
+   "radius": 0.94,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     835.9,
+     548.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.92,
+    "black": 0.975
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-girl-3",
+   "round": 12,
+   "note": "",
+   "at": [
+    5.147,
+    -22.162,
+    66.481
+   ],
+   "radius": 0.94,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     830.5,
+     550.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.247,
+    "black": 0.62
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-girl-4",
+   "round": 12,
+   "note": "",
+   "at": [
+    4.246,
+    -21.941,
+    66.13
+   ],
+   "radius": 0.94,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     825.1,
+     552.9
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.458,
+    "black": 0.451
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-girl-5",
+   "round": 12,
+   "note": "",
+   "at": [
+    3.344,
+    -21.795,
+    65.78
+   ],
+   "radius": 0.94,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     819.6,
+     555.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.551,
+    "black": 0.354
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-girl-6",
+   "round": 12,
+   "note": "",
+   "at": [
+    2.441,
+    -21.612,
+    65.429
+   ],
+   "radius": 0.94,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     814.2,
+     557.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.745,
+    "black": 0.192
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-girl-7",
+   "round": 12,
+   "note": "",
+   "at": [
+    18.785,
+    -7.308,
+    55.451
+   ],
+   "radius": 2.71,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     909.5,
+     614.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 3.043,
+    "black": 28.205
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r12-girl-8",
+   "round": 12,
+   "note": "",
+   "at": [
+    16.979,
+    -6.136,
+    52.124
+   ],
+   "radius": 2.71,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "pink"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     898.7,
+     633.2
+    ]
+   },
+   "seen_mm2": {
+    "skin": 4.141,
+    "black": 22.163,
+    "pink": 9.122
+   },
+   "suggest": "clean_boundary:black,pink"
+  },
+  {
+   "id": "r12-girl-9",
+   "round": 12,
+   "note": "",
+   "at": [
+    -5.364,
+    -12.935,
+    42.49
+   ],
+   "radius": 3.36,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     767.7,
+     691.9
+    ]
+   },
+   "seen_mm2": {
+    "skin": 35.243,
+    "black": 3.517
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-girl-10",
+   "round": 12,
+   "note": "",
+   "at": [
+    13.611,
+    -13.664,
+    37.128
+   ],
+   "radius": 3.89,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "pink"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f2d4aae7-image.jpg",
+    "pixel": [
+     880.2,
+     724.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 35.726,
+    "pink": 29.835
+   },
+   "suggest": "clean_boundary:skin,pink"
+  },
+  {
+   "id": "r12-dad-1",
+   "round": 12,
+   "note": "",
+   "at": [
+    18.194,
+    -12.295,
+    125.005
+   ],
+   "radius": 0.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     907.1,
+     203.9
+    ]
+   },
+   "seen_mm2": {
+    "skin": 0.792,
+    "black": 1.373
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r12-dad-2",
+   "round": 12,
+   "note": "",
+   "at": [
+    17.615,
+    -12.246,
+    124.701
+   ],
+   "radius": 0.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     903.6,
+     205.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.139,
+    "black": 1.057
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-3",
+   "round": 12,
+   "note": "",
+   "at": [
+    17.042,
+    -12.003,
+    124.415
+   ],
+   "radius": 0.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     900.2,
+     207.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.743,
+    "black": 0.474
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-4",
+   "round": 12,
+   "note": "",
+   "at": [
+    16.47,
+    -11.682,
+    124.136
+   ],
+   "radius": 0.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     896.8,
+     209.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.15
+   }
+  },
+  {
+   "id": "r12-dad-5",
+   "round": 12,
+   "note": "",
+   "at": [
+    9.948,
+    -12.258,
+    123.882
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     858.3,
+     210.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.03
+   }
+  },
+  {
+   "id": "r12-dad-6",
+   "round": 12,
+   "note": "",
+   "at": [
+    15.885,
+    -11.793,
+    123.817
+   ],
+   "radius": 0.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     893.3,
+     211.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.146
+   }
+  },
+  {
+   "id": "r12-dad-7",
+   "round": 12,
+   "note": "",
+   "at": [
+    9.496,
+    -12.207,
+    123.764
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     855.6,
+     211.2
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.916,
+    "black": 0.153
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-8",
+   "round": 12,
+   "note": "",
+   "at": [
+    9.043,
+    -12.238,
+    123.639
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     853.0,
+     212.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.676,
+    "black": 0.437
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-9",
+   "round": 12,
+   "note": "",
+   "at": [
+    8.588,
+    -12.336,
+    123.507
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     850.3,
+     212.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.381,
+    "black": 0.67
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-10",
+   "round": 12,
+   "note": "",
+   "at": [
+    15.3,
+    -11.931,
+    123.495
+   ],
+   "radius": 0.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     889.9,
+     213.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.083
+   }
+  },
+  {
+   "id": "r12-dad-11",
+   "round": 12,
+   "note": "",
+   "at": [
+    8.137,
+    -12.245,
+    123.393
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     847.6,
+     213.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.331,
+    "black": 0.735
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-12",
+   "round": 12,
+   "note": "",
+   "at": [
+    7.685,
+    -12.137,
+    123.281
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     844.9,
+     214.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.239,
+    "black": 0.813
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-13",
+   "round": 12,
+   "note": "",
+   "at": [
+    7.235,
+    -11.905,
+    123.179
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     842.2,
+     214.9
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.273,
+    "black": 0.844
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-14",
+   "round": 12,
+   "note": "",
+   "at": [
+    6.783,
+    -11.808,
+    123.065
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     839.6,
+     215.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.173,
+    "black": 0.892
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-15",
+   "round": 12,
+   "note": "",
+   "at": [
+    6.331,
+    -11.677,
+    122.955
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     836.9,
+     216.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 1.183,
+    "black": 0.867
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-dad-16",
+   "round": 12,
+   "note": "",
+   "at": [
+    19.145,
+    -10.009,
+    110.408
+   ],
+   "radius": 1.35,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     912.2,
+     291.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.522,
+    "white": 0.248
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-dad-17",
+   "round": 12,
+   "note": "",
+   "at": [
+    17.648,
+    -11.225,
+    109.999
+   ],
+   "radius": 1.35,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     903.6,
+     293.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.292,
+    "white": 0.681
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-dad-18",
+   "round": 12,
+   "note": "",
+   "at": [
+    16.168,
+    -12.077,
+    109.615
+   ],
+   "radius": 1.35,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     895.1,
+     294.9
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.319,
+    "white": 0.681
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-dad-19",
+   "round": 12,
+   "note": "",
+   "at": [
+    14.719,
+    -12.003,
+    109.292
+   ],
+   "radius": 1.35,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     886.5,
+     296.9
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.661,
+    "white": 0.596
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-dad-20",
+   "round": 12,
+   "note": "",
+   "at": [
+    13.266,
+    -12.047,
+    108.961
+   ],
+   "radius": 1.35,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     877.9,
+     298.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.553,
+    "white": 0.866
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-dad-21",
+   "round": 12,
+   "note": "",
+   "at": [
+    11.827,
+    -11.461,
+    108.67
+   ],
+   "radius": 1.35,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/59a28ec7-image.jpg",
+    "pixel": [
+     869.3,
+     300.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 4.802,
+    "white": 1.091
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-boy-1",
+   "round": 12,
+   "note": "",
+   "at": [
+    47.911,
+    -21.608,
+    85.838
+   ],
+   "radius": 2.03,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6ba137f8-image.jpg",
+    "pixel": [
+     1087.8,
+     434.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.442,
+    "black": 8.958
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r12-boy-2",
+   "round": 12,
+   "note": "",
+   "at": [
+    45.289,
+    -20.557,
+    85.507
+   ],
+   "radius": 2.04,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6ba137f8-image.jpg",
+    "pixel": [
+     1071.5,
+     436.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 7.857,
+    "black": 9.531
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r12-boy-3",
+   "round": 12,
+   "note": "",
+   "at": [
+    42.6,
+    -20.195,
+    85.162
+   ],
+   "radius": 2.04,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6ba137f8-image.jpg",
+    "pixel": [
+     1055.1,
+     438.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 10.021,
+    "black": 5.1
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-boy-4",
+   "round": 12,
+   "note": "",
+   "at": [
+    39.936,
+    -19.448,
+    84.824
+   ],
+   "radius": 2.04,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6ba137f8-image.jpg",
+    "pixel": [
+     1038.8,
+     440.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 9.983,
+    "black": 6.879
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-boy-5",
+   "round": 12,
+   "note": "",
+   "at": [
+    37.289,
+    -18.358,
+    84.49
+   ],
+   "radius": 2.05,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6ba137f8-image.jpg",
+    "pixel": [
+     1022.5,
+     442.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 11.605,
+    "black": 4.291
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-boy-6",
+   "round": 12,
+   "note": "",
+   "at": [
+    49.077,
+    -12.054,
+    63.947
+   ],
+   "radius": 1.44,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "white",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6ba137f8-image.jpg",
+    "pixel": [
+     1089.5,
+     564.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 0.532,
+    "white": 8.087
+   },
+   "suggest": "clean_boundary:white,skin"
+  },
+  {
+   "id": "r12-boy-7",
+   "round": 12,
+   "note": "",
+   "at": [
+    48.611,
+    -13.443,
+    62.807
+   ],
+   "radius": 1.44,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "white",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6ba137f8-image.jpg",
+    "pixel": [
+     1087.5,
+     571.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 0.007,
+    "white": 7.346
+   },
+   "suggest": "clean_boundary:white,skin"
+  },
+  {
+   "id": "r12-boy-8",
+   "round": 12,
+   "note": "",
+   "at": [
+    48.181,
+    -14.457,
+    61.664
+   ],
+   "radius": 1.43,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "white",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6ba137f8-image.jpg",
+    "pixel": [
+     1085.5,
+     578.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 0.071,
+    "white": 8.488
+   },
+   "suggest": "clean_boundary:white,skin"
+  },
+  {
+   "id": "r12-mom-1",
+   "round": 12,
+   "note": "",
+   "at": [
+    68.355,
+    -21.492,
+    114.865
+   ],
+   "radius": 3.07,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1210.7,
+     259.7
+    ]
+   },
+   "seen_mm2": {
+    "black": 32.767
+   }
+  },
+  {
+   "id": "r12-mom-2",
+   "round": 12,
+   "note": "",
+   "at": [
+    60.005,
+    -20.104,
+    114.858
+   ],
+   "radius": 2.14,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1159.5,
+     260.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 8.273,
+    "black": 6.788
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-mom-3",
+   "round": 12,
+   "note": "",
+   "at": [
+    59.243,
+    -18.682,
+    112.136
+   ],
+   "radius": 2.15,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1154.0,
+     277.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 14.955,
+    "black": 0.031
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-mom-4",
+   "round": 12,
+   "note": "",
+   "at": [
+    46.977,
+    -11.869,
+    111.981
+   ],
+   "radius": 2.76,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1077.0,
+     281.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 21.029,
+    "black": 10.005
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-mom-5",
+   "round": 12,
+   "note": "",
+   "at": [
+    47.05,
+    -10.034,
+    108.855
+   ],
+   "radius": 2.77,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1076.5,
+     300.2
+    ]
+   },
+   "seen_mm2": {
+    "skin": 25.099,
+    "black": 1.868,
+    "white": 0.213
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-mom-6",
+   "round": 12,
+   "note": "",
+   "at": [
+    47.586,
+    -2.916,
+    106.009
+   ],
+   "radius": 2.8,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1076.0,
+     319.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 22.705,
+    "black": 0.705
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r12-mom-7",
+   "round": 12,
+   "note": "",
+   "at": [
+    63.344,
+    -17.213,
+    100.332
+   ],
+   "radius": 1.41,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1177.5,
+     348.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.224,
+    "white": 1.357
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-mom-8",
+   "round": 12,
+   "note": "",
+   "at": [
+    61.458,
+    -18.251,
+    99.932
+   ],
+   "radius": 1.4,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1167.0,
+     350.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 4.396,
+    "white": 1.928
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-mom-9",
+   "round": 12,
+   "note": "",
+   "at": [
+    59.678,
+    -18.404,
+    99.575
+   ],
+   "radius": 1.4,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1156.4,
+     352.5
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.09,
+    "white": 1.641
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-mom-10",
+   "round": 12,
+   "note": "",
+   "at": [
+    57.97,
+    -17.914,
+    99.247
+   ],
+   "radius": 1.41,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1145.9,
+     354.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 5.333,
+    "white": 1.261
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-mom-11",
+   "round": 12,
+   "note": "",
+   "at": [
+    56.368,
+    -16.39,
+    98.965
+   ],
+   "radius": 1.41,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1135.3,
+     356.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 4.838,
+    "white": 1.49
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-mom-12",
+   "round": 12,
+   "note": "",
+   "at": [
+    54.943,
+    -13.059,
+    98.762
+   ],
+   "radius": 1.42,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1124.8,
+     358.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 6.231,
+    "white": 0.25
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r12-mom-13",
+   "round": 12,
+   "note": "",
+   "at": [
+    68.275,
+    -9.943,
+    86.481
+   ],
+   "radius": 6.09,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "red"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1201.4,
+     431.9
+    ]
+   },
+   "seen_mm2": {
+    "skin": 35.087,
+    "black": 85.998,
+    "white": 20.143,
+    "red": 38.271
+   },
+   "suggest": "clean_boundary:black,red"
+  },
+  {
+   "id": "r12-mom-14",
+   "round": 12,
+   "note": "",
+   "at": [
+    74.629,
+    -11.703,
+    83.013
+   ],
+   "radius": 2.98,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "red"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1240.2,
+     452.2
+    ]
+   },
+   "seen_mm2": {
+    "skin": 19.595,
+    "white": 2.984,
+    "red": 7.856
+   },
+   "suggest": "clean_boundary:skin,red"
+  },
+  {
+   "id": "r12-mom-15",
+   "round": 12,
+   "note": "",
+   "at": [
+    67.264,
+    -13.054,
+    78.855
+   ],
+   "radius": 4.32,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "red",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/42ca0b1d-image.jpg",
+    "pixel": [
+     1197.8,
+     476.7
+    ]
+   },
+   "seen_mm2": {
+    "white": 18.406,
+    "red": 41.811
+   },
+   "suggest": "clean_boundary:red,white"
+  },
+  {
+   "id": "r13-gp-1",
+   "round": 13,
+   "note": "lens corner lashes, temple by the frame arm",
+   "at": [
+    -77.662,
+    -12.146,
+    115.904
+   ],
+   "radius": 2.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black",
+     "silver"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f6f4db04-image.jpg",
+    "pixel": [
+     340.5,
+     257.7
+    ]
+   },
+   "more_at": [
+    [
+     -70.412,
+     -19.522,
+     116.135
+    ],
+    [
+     -68.664,
+     -20.135,
+     118.397
+    ],
+    [
+     -80.914,
+     -5.698,
+     114.204
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 65.609,
+    "black": 27.475,
+    "white": 8.449,
+    "silver": 7.531
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r13-gp-2",
+   "round": 13,
+   "note": "right wrist below the cuff",
+   "at": [
+    -47.759,
+    3.951,
+    55.686
+   ],
+   "radius": 4.31,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black",
+     "lblue"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f6f4db04-image.jpg",
+    "pixel": [
+     525.5,
+     610.3
+    ]
+   },
+   "seen_mm2": {
+    "skin": 19.06,
+    "black": 46.435,
+    "lblue": 11.174
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r13-gp-3",
+   "round": 13,
+   "note": "hand in the pocket",
+   "at": [
+    -72.385,
+    -11.07,
+    54.8
+   ],
+   "radius": 3.99,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black",
+     "lblue"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/f6f4db04-image.jpg",
+    "pixel": [
+     372.5,
+     618.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 9.176,
+    "black": 43.03
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r13-gm-1",
+   "round": 13,
+   "note": "grandma hairline bump",
+   "at": [
+    -29.736,
+    -11.43,
+    119.603
+   ],
+   "radius": 2.82,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "silver"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/91f08530-image.jpg",
+    "pixel": [
+     624.0,
+     236.2
+    ]
+   },
+   "more_at": [
+    [
+     -31.388,
+     -11.634,
+     117.935
+    ],
+    [
+     -28.136,
+     -10.237,
+     121.357
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 43.032,
+    "silver": 13.299
+   },
+   "suggest": "clean_boundary:skin,silver"
+  },
+  {
+   "id": "r13-gm-2",
+   "round": 13,
+   "note": "dad temple: sideburn line down to the eye",
+   "at": [
+    -0.95,
+    -4.929,
+    120.345
+   ],
+   "radius": 2.93,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/91f08530-image.jpg",
+    "pixel": [
+     794.0,
+     235.1
+    ]
+   },
+   "seen_mm2": {
+    "skin": 27.753
+   }
+  },
+  {
+   "id": "r13-gm-3",
+   "round": 13,
+   "note": "grandma cheek below the ear",
+   "at": [
+    -31.937,
+    -11.206,
+    97.294
+   ],
+   "radius": 3.82,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "silver"
+    ],
+    "allow": [
+     "black",
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/91f08530-image.jpg",
+    "pixel": [
+     611.1,
+     368.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 47.734
+   }
+  },
+  {
+   "id": "r13-gm-4",
+   "round": 13,
+   "note": "girl temple hair lock",
+   "at": [
+    -2.428,
+    -19.025,
+    64.421
+   ],
+   "radius": 3.87,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "pink",
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/91f08530-image.jpg",
+    "pixel": [
+     785.0,
+     562.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 24.14,
+    "black": 32.482
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r13-gm-6",
+   "round": 13,
+   "note": "grandma cuff: skin wedge above the gold cuff",
+   "at": [
+    -22.242,
+    -17.112,
+    52.678
+   ],
+   "radius": 4.09,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "red",
+     "gold",
+     "skin"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/91f08530-image.jpg",
+    "pixel": [
+     666.8,
+     632.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 48.958,
+    "gold": 13.681
+   },
+   "suggest": "clean_boundary:skin,gold"
+  },
+  {
+   "id": "r13-gm-7",
+   "round": 13,
+   "note": "girl elbow: hair specks on the arm",
+   "at": [
+    -5.077,
+    -12.14,
+    43.339
+   ],
+   "radius": 3.58,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "pink"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/91f08530-image.jpg",
+    "pixel": [
+     769.5,
+     686.6
+    ]
+   },
+   "seen_mm2": {
+    "skin": 39.553,
+    "black": 18.975,
+    "pink": 2.037
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r13-dad-1",
+   "round": 13,
+   "note": "dad temple and eye corner",
+   "at": [
+    0.887,
+    -7.555,
+    120.07
+   ],
+   "radius": 4.85,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/5b18163d-image.jpg",
+    "pixel": [
+     804.7,
+     235.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 57.383,
+    "black": 24.026,
+    "white": 10.429
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r13-dad-2",
+   "round": 13,
+   "note": "dad teeth ragged",
+   "at": [
+    15.311,
+    -11.682,
+    107.986
+   ],
+   "radius": 3.04,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "white"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/5b18163d-image.jpg",
+    "pixel": [
+     889.9,
+     304.7
+    ]
+   },
+   "more_at": [
+    [
+     19.582,
+     -9.598,
+     109.447
+    ],
+    [
+     11.168,
+     -8.95,
+     106.818
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 64.018,
+    "white": 37.342
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r13-dad-3",
+   "round": 13,
+   "note": "girl brows: notch, merged with the lock",
+   "at": [
+    11.785,
+    -21.406,
+    68.544
+   ],
+   "radius": 3.89,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/5b18163d-image.jpg",
+    "pixel": [
+     870.4,
+     538.3
+    ]
+   },
+   "more_at": [
+    [
+     19.065,
+     -9.991,
+     67.413
+    ],
+    [
+     19.687,
+     -6.824,
+     65.618
+    ],
+    [
+     3.598,
+     -21.868,
+     64.207
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 96.155,
+    "black": 73.996,
+    "white": 7.508,
+    "pink": 8.983
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r13-dad-5",
+   "round": 13,
+   "note": "girl thumb painted pink",
+   "at": [
+    12.78,
+    -13.842,
+    36.35
+   ],
+   "radius": 3.52,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "pink"
+    ],
+    "allow": [],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/5b18163d-image.jpg",
+    "pixel": [
+     875.3,
+     728.7
+    ]
+   },
+   "seen_mm2": {
+    "skin": 31.234,
+    "pink": 24.768
+   },
+   "suggest": "clean_boundary:skin,pink"
+  },
+  {
+   "id": "r13-mom-1",
+   "round": 13,
+   "note": "mom brow",
+   "at": [
+    63.39,
+    -18.422,
+    113.4
+   ],
+   "radius": 4.78,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/98dfec76-image.jpg",
+    "pixel": [
+     1178.6,
+     269.8
+    ]
+   },
+   "seen_mm2": {
+    "skin": 36.958,
+    "black": 52.547,
+    "white": 6.634
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r13-mom-2",
+   "round": 13,
+   "note": "mom temple hair edge next to the eye",
+   "at": [
+    47.251,
+    2.155,
+    105.312
+   ],
+   "radius": 2.96,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/98dfec76-image.jpg",
+    "pixel": [
+     1071.5,
+     325.0
+    ]
+   },
+   "more_at": [
+    [
+     46.556,
+     -3.351,
+     108.376
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 46.197,
+    "black": 12.039
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r13-mom-3",
+   "round": 13,
+   "note": "mom shoulder: hair tips",
+   "at": [
+    77.773,
+    -10.352,
+    85.951
+   ],
+   "radius": 3.5,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black",
+     "red"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/98dfec76-image.jpg",
+    "pixel": [
+     1257.7,
+     435.0
+    ]
+   },
+   "more_at": [
+    [
+     76.047,
+     -11.083,
+     85.154
+    ],
+    [
+     70.048,
+     -12.503,
+     91.857
+    ],
+    [
+     72.086,
+     -12.848,
+     94.594
+    ],
+    [
+     74.972,
+     -7.061,
+     97.584
+    ],
+    [
+     80.526,
+     -2.713,
+     86.902
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 79.411,
+    "black": 166.652,
+    "red": 3.736
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r13-mom-4",
+   "round": 13,
+   "note": "boy hair: skin holes and ragged fringe",
+   "at": [
+    49.287,
+    -20.013,
+    84.987
+   ],
+   "radius": 6.84,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "lblue"
+    ],
+    "max_islands": 0
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/98dfec76-image.jpg",
+    "pixel": [
+     1095.2,
+     439.6
+    ]
+   },
+   "more_at": [
+    [
+     45.247,
+     -20.69,
+     84.843
+    ],
+    [
+     47.2,
+     -21.089,
+     84.901
+    ],
+    [
+     49.965,
+     -20.105,
+     75.914
+    ],
+    [
+     43.276,
+     -20.449,
+     84.781
+    ],
+    [
+     41.321,
+     -19.958,
+     84.724
+    ],
+    [
+     54.062,
+     6.706,
+     66.26
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 390.168,
+    "black": 225.925,
+    "white": 10.288,
+    "lblue": 103.247,
+    "red": 8.718
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r14-gp-1",
+   "round": 14,
+   "note": "",
+   "at": [
+    -70.705,
+    -20.71,
+    118.743
+   ],
+   "radius": 3.82,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/2f284676-image.jpg",
+    "pixel": [
+     374.8,
+     236.7
+    ]
+   },
+   "more_at": [
+    [
+     -68.462,
+     -20.286,
+     116.908
+    ],
+    [
+     -79.061,
+     -9.931,
+     113.677
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 80.5,
+    "black": 40.531,
+    "white": 10.013,
+    "silver": 7.55
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r14-gp-2",
+   "round": 14,
+   "note": "",
+   "at": [
+    -71.382,
+    -10.947,
+    62.033
+   ],
+   "radius": 2.07,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/2f284676-image.jpg",
+    "pixel": [
+     378.5,
+     576.0
+    ]
+   },
+   "more_at": [
+    [
+     -69.618,
+     -12.136,
+     60.083
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 0.367,
+    "black": 20.089,
+    "lblue": 8.024
+   },
+   "suggest": "clean_boundary:black,lblue"
+  },
+  {
+   "id": "r14-girl-1",
+   "round": 14,
+   "note": "",
+   "at": [
+    5.382,
+    -20.942,
+    61.237
+   ],
+   "radius": 4.23,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/65e74240-image.jpg",
+    "pixel": [
+     831.8,
+     582.2
+    ]
+   },
+   "more_at": [
+    [
+     2.015,
+     -21.823,
+     67.52
+    ],
+    [
+     0.005,
+     -20.493,
+     65.808
+    ],
+    [
+     10.528,
+     -21.592,
+     62.833
+    ],
+    [
+     -2.018,
+     -18.663,
+     64.077
+    ],
+    [
+     15.784,
+     -18.132,
+     64.343
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 182.436,
+    "black": 127.306,
+    "white": 14.148
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r14-girl-2",
+   "round": 14,
+   "note": "",
+   "at": [
+    -4.918,
+    -13.498,
+    42.115
+   ],
+   "radius": 2.91,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/65e74240-image.jpg",
+    "pixel": [
+     770.4,
+     694.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 28.787
+   }
+  },
+  {
+   "id": "r14-girl-3",
+   "round": 14,
+   "note": "",
+   "at": [
+    11.463,
+    -13.673,
+    35.368
+   ],
+   "radius": 1.85,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/65e74240-image.jpg",
+    "pixel": [
+     867.4,
+     734.4
+    ]
+   },
+   "more_at": [
+    [
+     13.249,
+     -13.347,
+     37.446
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 15.824,
+    "pink": 9.834
+   },
+   "suggest": "clean_boundary:skin,pink"
+  },
+  {
+   "id": "r14-dad-1",
+   "round": 14,
+   "note": "",
+   "at": [
+    0.819,
+    -5.039,
+    115.394
+   ],
+   "radius": 6.76,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6609ded6-image.jpg",
+    "pixel": [
+     377.5,
+     309.9
+    ]
+   },
+   "more_at": [
+    [
+     0.633,
+     -5.393,
+     116.401
+    ],
+    [
+     1.111,
+     -5.47,
+     114.339
+    ],
+    [
+     0.473,
+     -5.943,
+     117.392
+    ],
+    [
+     -5.163,
+     11.324,
+     115.569
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 264.021,
+    "black": 98.256,
+    "white": 11.497,
+    "silver": 70.799
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r14-dad-2",
+   "round": 14,
+   "note": "",
+   "at": [
+    14.966,
+    -12.056,
+    109.25
+   ],
+   "radius": 1.87,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/6609ded6-image.jpg",
+    "pixel": [
+     509.4,
+     367.1
+    ]
+   },
+   "more_at": [
+    [
+     12.434,
+     -11.792,
+     108.624
+    ],
+    [
+     17.414,
+     -11.395,
+     109.914
+    ],
+    [
+     19.778,
+     -9.531,
+     110.636
+    ],
+    [
+     9.646,
+     -9.216,
+     108.085
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 38.683,
+    "white": 16.881
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r14-boy-1",
+   "round": 14,
+   "note": "",
+   "at": [
+    44.508,
+    -20.491,
+    85.416
+   ],
+   "radius": 1.49,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/318ecb36-image.jpg",
+    "pixel": [
+     804.7,
+     608.1
+    ]
+   },
+   "more_at": [
+    [
+     42.581,
+     -20.192,
+     85.152
+    ],
+    [
+     46.427,
+     -21.336,
+     85.698
+    ],
+    [
+     48.342,
+     -21.575,
+     85.958
+    ],
+    [
+     40.646,
+     -19.698,
+     84.88
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 17.974,
+    "black": 17.33
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r14-boy-2",
+   "round": 14,
+   "note": "",
+   "at": [
+    45.352,
+    -19.918,
+    77.857
+   ],
+   "radius": 1.63,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/318ecb36-image.jpg",
+    "pixel": [
+     813.4,
+     685.4
+    ]
+   },
+   "seen_mm2": {
+    "skin": 2.629,
+    "black": 6.636,
+    "white": 0.199,
+    "lblue": 1.571
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r14-boy-3",
+   "round": 14,
+   "note": "",
+   "at": [
+    49.451,
+    -14.071,
+    62.538
+   ],
+   "radius": 2.13,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/318ecb36-image.jpg",
+    "pixel": [
+     854.3,
+     836.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 4.639,
+    "white": 15.436
+   },
+   "suggest": "clean_boundary:white,skin"
+  },
+  {
+   "id": "r14-mom-1",
+   "round": 14,
+   "note": "",
+   "at": [
+    67.76,
+    -22.422,
+    114.663
+   ],
+   "radius": 2.81,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/402326cc-image.jpg",
+    "pixel": [
+     1044.9,
+     306.7
+    ]
+   },
+   "more_at": [
+    [
+     59.397,
+     -19.071,
+     113.157
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 22.862,
+    "black": 26.512
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r14-mom-2",
+   "round": 14,
+   "note": "",
+   "at": [
+    60.077,
+    -17.094,
+    97.925
+   ],
+   "radius": 2.75,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/402326cc-image.jpg",
+    "pixel": [
+     962.7,
+     480.0
+    ]
+   },
+   "more_at": [
+    [
+     57.071,
+     -15.145,
+     96.83
+    ],
+    [
+     63.197,
+     -16.466,
+     99.029
+    ],
+    [
+     66.282,
+     -16.424,
+     100.127
+    ],
+    [
+     54.05,
+     -12.27,
+     95.718
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 85.689,
+    "white": 29.693
+   },
+   "suggest": "clean_boundary:skin,white"
+  },
+  {
+   "id": "r14-mom-3",
+   "round": 14,
+   "note": "",
+   "at": [
+    75.991,
+    -11.834,
+    83.799
+   ],
+   "radius": 7.23,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/402326cc-image.jpg",
+    "pixel": [
+     1118.9,
+     621.3
+    ]
+   },
+   "more_at": [
+    [
+     70.999,
+     -13.967,
+     87.243
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 110.363,
+    "black": 170.417,
+    "white": 14.604,
+    "red": 20.039
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r15-gm-1",
+   "round": 15,
+   "note": "",
+   "at": [
+    -35.919,
+    -8.812,
+    114.287
+   ],
+   "radius": 2.57,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/c198e4b2-image.jpg",
+    "pixel": [
+     912.2,
+     527.0
+    ]
+   },
+   "more_at": [
+    [
+     -34.38,
+     -9.716,
+     116.837
+    ],
+    [
+     -32.812,
+     -9.718,
+     119.372
+    ],
+    [
+     -37.428,
+     -6.391,
+     111.686
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 49.461,
+    "silver": 33.857
+   },
+   "suggest": "clean_boundary:skin,silver"
+  },
+  {
+   "id": "r15-gm-2",
+   "round": 15,
+   "note": "",
+   "at": [
+    -19.816,
+    -12.18,
+    108.679
+   ],
+   "radius": 2.26,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/c198e4b2-image.jpg",
+    "pixel": [
+     1116.1,
+     597.8
+    ]
+   },
+   "more_at": [
+    [
+     -19.118,
+     -11.296,
+     106.702
+    ],
+    [
+     -25.806,
+     -15.061,
+     106.568
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 22.917,
+    "black": 31.967,
+    "white": 0.939
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r15-girl-1",
+   "round": 15,
+   "note": "",
+   "at": [
+    16.21,
+    -17.434,
+    72.519
+   ],
+   "radius": 2.31,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/b78039de-image.jpg",
+    "pixel": [
+     896.3,
+     514.3
+    ]
+   },
+   "more_at": [
+    [
+     13.328,
+     -19.401,
+     73.16
+    ],
+    [
+     10.48,
+     -20.725,
+     73.795
+    ],
+    [
+     18.825,
+     -12.064,
+     68.06
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 40.725,
+    "black": 47.629,
+    "pink": 0.167
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r15-girl-2",
+   "round": 15,
+   "note": "",
+   "at": [
+    3.475,
+    -22.328,
+    68.578
+   ],
+   "radius": 1.29,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/b78039de-image.jpg",
+    "pixel": [
+     820.4,
+     538.2
+    ]
+   },
+   "more_at": [
+    [
+     4.681,
+     -22.487,
+     69.493
+    ],
+    [
+     2.269,
+     -21.922,
+     67.66
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 7.111,
+    "black": 7.837
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r15-girl-3",
+   "round": 15,
+   "note": "",
+   "at": [
+    12.293,
+    -19.224,
+    65.001
+   ],
+   "radius": 0.83,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/b78039de-image.jpg",
+    "pixel": [
+     873.1,
+     559.4
+    ]
+   },
+   "more_at": [
+    [
+     11.979,
+     -19.21,
+     64.194
+    ],
+    [
+     11.652,
+     -19.726,
+     63.399
+    ],
+    [
+     12.611,
+     -19.113,
+     65.805
+    ],
+    [
+     12.903,
+     -20.032,
+     66.626
+    ],
+    [
+     11.308,
+     -21.11,
+     62.626
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 5.346,
+    "black": 6.556
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r15-girl-4",
+   "round": 15,
+   "note": "",
+   "at": [
+    -1.995,
+    -16.765,
+    61.748
+   ],
+   "radius": 1.42,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/b78039de-image.jpg",
+    "pixel": [
+     787.6,
+     578.5
+    ]
+   },
+   "more_at": [
+    [
+     -1.189,
+     -16.654,
+     59.991
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 12.103,
+    "black": 1.007
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r15-mom-1",
+   "round": 15,
+   "note": "",
+   "at": [
+    49.942,
+    -14.141,
+    119.083
+   ],
+   "radius": 2.03,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/0c7c1891-image.jpg",
+    "pixel": [
+     859.3,
+     267.4
+    ]
+   },
+   "more_at": [
+    [
+     48.398,
+     -13.003,
+     117.553
+    ],
+    [
+     51.493,
+     -14.471,
+     120.664
+    ],
+    [
+     53.025,
+     -15.302,
+     122.198
+    ],
+    [
+     46.853,
+     -10.638,
+     116.088
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 36.772,
+    "black": 20.406
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r15-mom-2",
+   "round": 15,
+   "note": "",
+   "at": [
+    68.275,
+    -21.691,
+    115.204
+   ],
+   "radius": 2.18,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/0c7c1891-image.jpg",
+    "pixel": [
+     1049.7,
+     301.6
+    ]
+   },
+   "more_at": [
+    [
+     66.301,
+     -21.513,
+     115.555
+    ],
+    [
+     70.333,
+     -20.857,
+     114.915
+    ]
+   ],
+   "seen_mm2": {
+    "black": 35.48
+   }
+  },
+  {
+   "id": "r15-mom-3",
+   "round": 15,
+   "note": "",
+   "at": [
+    55.651,
+    -14.426,
+    106.969
+   ],
+   "radius": 2.92,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/0c7c1891-image.jpg",
+    "pixel": [
+     916.8,
+     389.1
+    ]
+   },
+   "more_at": [
+    [
+     54.859,
+     -15.606,
+     109.635
+    ],
+    [
+     47.55,
+     -9.923,
+     107.662
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 56.273,
+    "black": 18.622,
+    "white": 3.552
+   },
+   "suggest": "clean_boundary:skin,black"
+  },
+  {
+   "id": "r15-mom-4",
+   "round": 15,
+   "note": "",
+   "at": [
+    58.987,
+    -15.879,
+    95.321
+   ],
+   "radius": 1.54,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/0c7c1891-image.jpg",
+    "pixel": [
+     951.1,
+     506.4
+    ]
+   },
+   "more_at": [
+    [
+     60.68,
+     -16.368,
+     95.432
+    ],
+    [
+     62.398,
+     -16.316,
+     95.541
+    ],
+    [
+     57.323,
+     -14.572,
+     95.208
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 24.209
+   }
+  },
+  {
+   "id": "r15-mom-5",
+   "round": 15,
+   "note": "",
+   "at": [
+    74.127,
+    -10.638,
+    86.195
+   ],
+   "radius": 6.48,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/0c7c1891-image.jpg",
+    "pixel": [
+     1099.1,
+     597.0
+    ]
+   },
+   "seen_mm2": {
+    "skin": 61.252,
+    "black": 120.648,
+    "white": 8.701,
+    "red": 8.42
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r15-dad-1",
+   "round": 15,
+   "note": "",
+   "at": [
+    18.4,
+    -8.913,
+    121.159
+   ],
+   "radius": 1.79,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8ac560d5-image.jpg",
+    "pixel": [
+     546.3,
+     250.6
+    ]
+   },
+   "more_at": [
+    [
+     17.185,
+     -8.808,
+     119.261
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 5.805,
+    "black": 19.533,
+    "white": 0.61
+   },
+   "suggest": "clean_boundary:black,skin"
+  },
+  {
+   "id": "r15-dad-2",
+   "round": 15,
+   "note": "",
+   "at": [
+    11.134,
+    -10.775,
+    118.058
+   ],
+   "radius": 1.45,
+   "view_dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/8ac560d5-image.jpg",
+    "pixel": [
+     472.5,
+     280.0
+    ]
+   },
+   "more_at": [
+    [
+     10.689,
+     -10.73,
+     119.038
+    ],
+    [
+     11.621,
+     -11.225,
+     117.051
+    ]
+   ],
+   "seen_mm2": {
+    "skin": 13.353
+   }
+  }
+ ]
+}

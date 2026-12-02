@@ -1,0 +1,7 @@
+Snapmaker U1 project: hiker, 130 mm tall, scale 100%, PRINT UPRIGHT - NO TILT (a tilt above about 5 deg makes the hands and the mat overlap on T4). Four heads at the start:
+T1 Black #0E0E10 (whole print)   T2 Navy #26244F   T3 Blue #1E8FD0   T4 Apricot #E6BAA8 (skin)
+PAUSE A at the first layer at or above 70.45 mm: swap T4 Apricot -> Grey #8C8C8C (sleeping mat). Hands end 69.53, mat starts 71.37 mm.
+PAUSE B at the first layer at or above 81.43 mm: swap T2 Navy -> Apricot #E6BAA8 (face). Jacket ends 80.74, face starts 82.12 mm.
+PAUSE C at the first layer at or above 87.63 mm: swap T3 Blue -> Pure White #F1ECE1 (teeth, eyes). Straps end 87.23, white starts 88.03 mm.
+No hand-painting. Trekking sticks thickened to about 4.5 mm (owner request).
+Select your real U1 printer, nozzle and PLA+ presets in Snapmaker Orca. Tree supports under the arms, cap brim, backpack and mat; both sticks now stand on the bed on flat ~3.6 mm feet: add a brim there.

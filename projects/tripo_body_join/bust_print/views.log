@@ -1,0 +1,17 @@
+render_3mf: couple_bust_120mm.3mf
+  989,701 vertices, 1,979,414 faces, 6 colour(s)
+  face distribution (count / area):
+    #F4F2ED    20.64%  /   19.52%
+    #3B281D     8.58%  /    7.41%
+    #B5212B    33.48%  /   37.25%
+    #1E3A9E     5.02%  /    6.12%
+    #E8A87C    10.36%  /   10.41%
+    #D4A72C    21.91%  /   19.29%
+  rendering 0 deg
+  rendering 45 deg
+  rendering 135 deg
+  rendering 180 deg
+  rendering 270 deg
+  -> output\couple_bust_120mm_views.png
+
+  Open it. Compare against the approved render before shipping.

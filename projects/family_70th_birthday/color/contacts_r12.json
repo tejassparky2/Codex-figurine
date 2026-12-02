@@ -1,0 +1,217 @@
+{
+ "note": "Family 70th round 12 owner circles (2026-12-02), run with Fable's scripts/contacts.py. Points come from scripts/circles.py from-screenshot (circles.json r12-*).",
+ "contacts": [
+  {
+   "id": "dad.brow_r",
+   "method": "grow",
+   "zone": [
+    4.0,
+    12.5,
+    -16.0,
+    -8.0,
+    121.6,
+    127.0
+   ],
+   "colour": "black",
+   "at": [
+    8.0,
+    -12.2,
+    123.6
+   ],
+   "dist_mm": 0.35,
+   "crease_deg": 12,
+   "over": [
+    "skin"
+   ]
+  },
+  {
+   "id": "dad.brow_l",
+   "method": "grow",
+   "zone": [
+    12.5,
+    21.0,
+    -16.0,
+    -8.0,
+    123.3,
+    127.5
+   ],
+   "colour": "black",
+   "at": [
+    17.0,
+    -12.0,
+    124.6
+   ],
+   "dist_mm": 0.35,
+   "crease_deg": 12,
+   "over": [
+    "skin"
+   ]
+  },
+  {
+   "id": "dad.teeth",
+   "method": "grow",
+   "zone": [
+    8.0,
+    22.0,
+    -16.0,
+    -6.0,
+    107.5,
+    111.5
+   ],
+   "colour": "white",
+   "at": [
+    15.0,
+    -12.0,
+    109.3
+   ],
+   "dist_mm": 0.5,
+   "crease_deg": 15,
+   "over": [
+    "skin"
+   ]
+  },
+  {
+   "id": "mom.teeth",
+   "method": "grow",
+   "zone": [
+    53.0,
+    65.0,
+    -20.0,
+    -10.0,
+    97.5,
+    101.5
+   ],
+   "colour": "white",
+   "at": [
+    59.0,
+    -18.0,
+    99.6
+   ],
+   "dist_mm": 0.5,
+   "crease_deg": 15,
+   "over": [
+    "skin"
+   ]
+  },
+  {
+   "id": "mom.brow_r_inner",
+   "method": "grow",
+   "zone": [
+    57.0,
+    63.0,
+    -22.0,
+    -16.0,
+    113.3,
+    116.5
+   ],
+   "colour": "black",
+   "at": [
+    60.0,
+    -20.1,
+    114.9
+   ],
+   "dist_mm": 0.35,
+   "crease_deg": 12,
+   "over": [
+    "skin"
+   ]
+  },
+  {
+   "id": "grandpa.moustache_lower",
+   "method": "grow",
+   "zone": [
+    -64.0,
+    -51.0,
+    -22.0,
+    -14.0,
+    100.5,
+    104.5
+   ],
+   "colour": "silver",
+   "at": [
+    -59.23,
+    -19.86,
+    104.0
+   ],
+   "dist_mm": 0.5,
+   "crease_deg": 15,
+   "over": [
+    "skin"
+   ]
+  },
+  {
+   "id": "girl.arm|hair",
+   "method": "proud",
+   "zone": [
+    -9.0,
+    -2.0,
+    -17.0,
+    -8.0,
+    39.0,
+    46.0
+   ],
+   "colour": "skin",
+   "at": [
+    -5.4,
+    -12.9,
+    42.5
+   ],
+   "radius": 3.0,
+   "base_ring": [
+    3.5,
+    6.0
+   ],
+   "base": [
+    "black"
+   ],
+   "min_height": 0.3,
+   "from": [
+    "black"
+   ]
+  },
+  {
+   "id": "mom.hair_tip|top",
+   "method": "proud",
+   "zone": [
+    62.0,
+    78.0,
+    -16.0,
+    -4.0,
+    78.0,
+    90.0
+   ],
+   "colour": "black",
+   "at": [
+    68.3,
+    -9.9,
+    86.5
+   ],
+   "radius": 4.0,
+   "base_ring": [
+    4.5,
+    7.0
+   ],
+   "base": [
+    "red",
+    "white"
+   ],
+   "min_height": 0.5,
+   "from": [
+    "red",
+    "white"
+   ]
+  }
+ ],
+ "palette": {
+  "skin": "#DEA485",
+  "black": "#141414",
+  "white": "#F4F4F2",
+  "lblue": "#7FB2E5",
+  "silver": "#A0A0A0",
+  "brown": "#3B2216",
+  "red": "#C8202C",
+  "gold": "#D9A520",
+  "tan": "#C49A6C",
+  "pink": "#F08CAA"
+ }
+}

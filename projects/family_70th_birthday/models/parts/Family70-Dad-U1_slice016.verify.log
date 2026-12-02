@@ -1,0 +1,14 @@
+plate_1.gcode: 569 tool changes, 0 pauses
+  T0: model extrusion z    0.20 -  122.44 mm,    4.49 m filament
+  T1: model extrusion z    6.92 -  136.68 mm,    3.21 m filament
+  T2: model extrusion z   25.48 -   57.16 mm,    2.22 m filament
+  T3: model extrusion z  105.00 -  149.80 mm,    4.19 m filament
+  mesh at tilt +0.0 deg, scale 0.999:
+    ok  slot 1 #F4F4F2         mesh z    0.00- 121.97   T0 z    0.20- 122.44
+    ok  slot 2 #DEA485         mesh z    6.79- 136.54   T1 z    6.92- 136.68
+    ok  slot 3 #C49A6C         mesh z   25.21-  57.16   T2 z   25.48-  57.16
+    ok  slot 4 #141414         mesh z  104.74- 149.80   T3 z  105.00- 149.80
+  paint check alignment: placement from sliced.3mf; median distance 0.232 mm
+  paint check: 77459 outer-wall samples on the surface, 671 on the wrong tool (0.87 %)
+    worst heights: z~56 mm (59), z~122 mm (53), z~10 mm (51), z~108 mm (49), z~120 mm (41), z~118 mm (35)
+RESULT: PASS

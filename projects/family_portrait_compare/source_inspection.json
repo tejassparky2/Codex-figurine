@@ -1,0 +1,126 @@
+{
+  "tripo": {
+    "bytes": 57457792,
+    "sha256": "5e454f1a7f6654c027392b9da034b9de891f6912eb33840d664392cabd3dc9e3",
+    "vertices": 992422,
+    "faces": 1923801,
+    "bounds": [
+      [
+        -0.4898529052734375,
+        0.0,
+        -0.3309783935546875
+      ],
+      [
+        0.4898529052734375,
+        0.853424072265625,
+        0.3309783935546875
+      ]
+    ],
+    "extents": [
+      0.979705810546875,
+      0.853424072265625,
+      0.661956787109375
+    ],
+    "visual": "texture",
+    "geometries": 1,
+    "scene_transforms": {
+      "tripo_node_5cd9e671-6348-4202-98ca-50455b91cafc": {
+        "transform": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "geometry": "meshes[0]"
+      }
+    },
+    "welded_vertices": 961871,
+    "welded_faces": 1923801,
+    "boundary_edges": 2,
+    "nonmanifold_edges": 1,
+    "watertight": false,
+    "winding_consistent": false
+  },
+  "meshy": {
+    "bytes": 78684472,
+    "sha256": "2ab6cf3430dd893651b74a4377a9d5e34693eee18b534981b95d2bee9c04480e",
+    "vertices": 705218,
+    "faces": 1333730,
+    "bounds": [
+      [
+        -0.09092190861701965,
+        0.0,
+        -0.06961651891469955
+      ],
+      [
+        0.09070529788732529,
+        0.15000000596046448,
+        0.06965435296297073
+      ]
+    ],
+    "extents": [
+      0.18162720650434494,
+      0.15000000596046448,
+      0.1392708718776703
+    ],
+    "visual": "texture",
+    "geometries": 1,
+    "scene_transforms": {
+      "0": {
+        "transform": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "geometry": "GLTF"
+      }
+    },
+    "welded_vertices": 666751,
+    "welded_faces": 1333730,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "watertight": true,
+    "winding_consistent": true
+  }
+}

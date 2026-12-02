@@ -1,0 +1,49 @@
+{
+  "chains": {
+    "machine": [
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\machine\\Snapmaker U1 (0.4 nozzle).json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\machine\\fdm_U1.json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\machine\\fdm_toolchanger.json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\machine\\fdm_klipper.json"
+    ],
+    "process": [
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\process\\0.12mm Standard @Snapmaker U1 (0.4 nozzle).json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\process\\fdm_process_U1_0.12.json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\process\\fdm_process_U1_common.json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\process\\fdm_process_U1.json"
+    ],
+    "filament": [
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\filament\\Generic PLA.json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\filament\\Generic PLA @U1 base.json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\filament\\fdm_filament_pla_category.json",
+      "C:\\Program Files\\Snapmaker_Orca\\resources\\profiles\\Snapmaker\\filament\\fdm_filament_common.json"
+    ]
+  },
+  "settings": {
+    "printer_model": "Snapmaker U1",
+    "printer_settings_id": "Snapmaker U1 (0.4 nozzle)",
+    "print_settings_id": "0.12mm Standard @Snapmaker U1 (0.4 nozzle)",
+    "nozzle_diameter": [
+      "0.4",
+      "0.4",
+      "0.4",
+      "0.4"
+    ],
+    "filament_colour": [
+      "#FFFFFF",
+      "#17254F",
+      "#DEA16D",
+      "#202024"
+    ],
+    "layer_height": "0.12",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "printable_area": [
+      "0.5x1",
+      "270.5x1",
+      "270.5x271",
+      "0.5x271"
+    ],
+    "printable_height": "270.05"
+  }
+}

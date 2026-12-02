@@ -1,0 +1,24 @@
+{
+  "height_mm": 150,
+  "pause_1_mm": 41.8,
+  "pause_1": "T4: unload Bahama Yellow (gold), load Apricot (skin)",
+  "pause_2_mm": 77.8,
+  "pause_2": "T2: unload Nuclear Red, load Black",
+  "print_slots": {
+    "T1 Pure White": 26.28,
+    "T2 Nuclear Red -> Black at 77.8 mm": 29.95,
+    "T3 Imperial Red": 24.74,
+    "T4 Bahama Yellow -> Apricot at 41.8 mm": 19.03
+  },
+  "true_colours": {
+    "Pure White": 17.93,
+    "Black": 13.9,
+    "Nuclear Red": 16.67,
+    "Imperial Red": 24.74,
+    "Apricot": 13.13,
+    "Bahama Yellow": 13.64
+  },
+  "paint_gold_mm2": 3660.0,
+  "paint_red_mm2": 288.6,
+  "gold_printed_mm2": 2792.6
+}

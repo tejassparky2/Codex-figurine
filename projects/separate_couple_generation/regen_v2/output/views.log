@@ -1,0 +1,17 @@
+render_3mf: couple_regen_150mm.3mf
+  1,308,567 vertices, 2,617,202 faces, 6 colour(s)
+  face distribution (count / area):
+    #F4F2ED    29.17%  /   23.42%
+    #3B281D     5.85%  /    3.02%
+    #B5212B    13.55%  /   30.57%
+    #1E3A9E    16.64%  /   12.62%
+    #E8A87C     6.07%  /    6.45%
+    #D4A72C    28.71%  /   23.91%
+  rendering 0 deg
+  rendering 45 deg
+  rendering 135 deg
+  rendering 180 deg
+  rendering 270 deg
+  -> couple_regen_150mm_views.png
+
+  Open it. Compare against the approved render before shipping.

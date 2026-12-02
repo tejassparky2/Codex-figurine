@@ -1,0 +1,10 @@
+face zone centre [ -9.5  -3.2 104. ] r 10.0 (5 strokes)
+speckle 3202 faces
+{'Pure White': 44.52, 'Black': 1.55, 'Nuclear Red': 36.15, 'Grass Green': 0.0, 'Apricot (skin)': 7.37, 'Bahama Yellow (gold)': 10.4}
+gold drops on legs cleared: 2
+area %: {'#F1ECE1': np.float64(44.61), '#0E0E10': np.float64(1.55), '#BB1E10': np.float64(36.15), '#00B51B': np.float64(0.0), '#E6BAA8': np.float64(7.37), '#FFCC33': np.float64(10.31)}
+      W x D x H = 57.17 x 56.11 x 120.00 mm
+  ok   watertight, bodies=1
+      => passed
+1/1 passed
+exit 0

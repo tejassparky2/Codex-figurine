@@ -1,0 +1,86 @@
+{
+  "note": "Tripo web-UI task ids. NEVER DELETE - there is no task-listing endpoint.",
+  "tasks": [
+    {
+      "n": 1,
+      "version": "A (photo pose, big smile, pearl strands)",
+      "task_id": "2c498a05-4fa1-444f-9ce8-fbfad8aa8ceb",
+      "url": "https://studio.tripo3d.ai/workspace/generate/2c498a05-4fa1-444f-9ce8-fbfad8aa8ceb",
+      "inputs": {
+        "front": "views_A/front.png",
+        "left": "views_A/left.png (behind groom)",
+        "right": "views_A/right.png (behind bride)",
+        "back": "views_A/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.0",
+      "credits": 35,
+      "balance_before": 130,
+      "balance_after": 95,
+      "started": "2026-11-17",
+      "verdict": null,
+      "downloaded": "models/A_h30.glb",
+      "faces": 1973900,
+      "clay_eyes": "groom lids sculpted closed"
+    },
+    {
+      "n": 2,
+      "version": "B (chosen bride face, closed-lip smile)",
+      "task_id": "a127d633-93ea-486e-b280-91715b0e63f9",
+      "url": "https://studio.tripo3d.ai/workspace/generate/a127d633-93ea-486e-b280-91715b0e63f9",
+      "inputs": {
+        "front": "views_B/front.png",
+        "left": "views_B/left.png (behind groom)",
+        "right": "views_B/right.png (behind bride)",
+        "back": "views_B/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1 (user asked why not 3.1; run as the comparison against A on H3.0)",
+      "credits": 50,
+      "balance_before": 95,
+      "balance_after": 45,
+      "started": "2026-11-17",
+      "verdict": null,
+      "downloaded": "models/B_h31.glb",
+      "faces": 1981962
+    },
+    {
+      "n": 3,
+      "version": "A2 (trimmed beard: front+profile trimmed, both back sides original full-beard)",
+      "task_id": "b52bcb09-7bb2-4180-a254-f845761094f7",
+      "url": "https://studio.tripo3d.ai/workspace/generate/b52bcb09-7bb2-4180-a254-f845761094f7",
+      "inputs": {
+        "front": "views_A2/front.png",
+        "left": "views_A2/left.png (behind groom, = views_A/left.png)",
+        "right": "views_A2/right.png (behind bride, = views_A/right.png)",
+        "back": "views_A2/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1750,
+      "balance_after": 1695,
+      "started": "2026-11-17",
+      "verdict": null,
+      "downloaded": "models/A2_h31.glb",
+      "faces": 1916667
+    },
+    {
+      "n": 4,
+      "version": "B2 (trimmed beard: front+profile trimmed, both back sides original full-beard)",
+      "task_id": "05f97063-39fb-45e2-81b6-61d1ed80d928",
+      "url": "https://studio.tripo3d.ai/workspace/generate/05f97063-39fb-45e2-81b6-61d1ed80d928",
+      "inputs": {
+        "front": "views_B2/front.png",
+        "left": "views_B2/left.png (behind groom, = views_B/left.png)",
+        "right": "views_B2/right.png (behind bride, = views_B/right.png)",
+        "back": "views_B2/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1695,
+      "balance_after": 1640,
+      "started": "2026-11-17",
+      "verdict": null,
+      "downloaded": "models/B2_h31.glb",
+      "faces": 1928298
+    }
+  ]
+}

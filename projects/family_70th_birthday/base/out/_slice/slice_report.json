@@ -1,0 +1,17 @@
+{
+  "model": "projects\\family_70th_birthday\\base\\out\\Family70-base-U1.3mf",
+  "sliced_model": "C:\\Users\\tejas\\Documents\\figurines\\projects\\family_70th_birthday\\base\\out\\Family70-base-U1.3mf",
+  "slicer": "C:\\Program Files\\OrcaSlicer\\orca-slicer.exe",
+  "machine": "Snapmaker U1 (0.4 nozzle)",
+  "process": "0.20 Standard @Snapmaker U1 (0.4 nozzle)",
+  "filament": "Snapmaker PLA @U1",
+  "filaments": 2,
+  "tilt_x": null,
+  "exit_code": 0,
+  "seconds": 5.0,
+  "gcode": [
+    "C:\\Users\\tejas\\Documents\\figurines\\projects\\family_70th_birthday\\base\\out\\_slice\\plate_1.gcode"
+  ],
+  "stdout_tail": "",
+  "stderr_tail": ""
+}

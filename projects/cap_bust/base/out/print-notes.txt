@@ -1,0 +1,4 @@
+Snapmaker U1: display base for the Puma cap bust, text "3650 days of wearing Puma".
+Two objects, print together, flat as laid out: base 180 x 86.2 x 18 mm and plaque 155.7 x 17.5 mm.
+T1 Black #0E0E10 (base and plaque)  T2 Pure White #F1ECE1 (letters). No pauses, no supports.
+Plaque: glue into the pocket on the sloped front, letters upright. Bust: glue into the 1 mm pocket on top, facing the plaque.

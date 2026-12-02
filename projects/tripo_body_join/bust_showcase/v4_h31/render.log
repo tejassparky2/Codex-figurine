@@ -1,0 +1,21 @@
+11:25:20 | INFO: Data are loaded, start creating Blender stuff
+11:25:20 | INFO: Blender create Mesh node meshes[0]
+11:25:24 | INFO: glTF import finished in 3.78s
+bbox (-0.464, -0.396, 0.0) (0.464, 0.396, 0.98)
+00:10.391  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+cycles device CPU
+C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_showcase\render_bust.py:32: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('W'); sc.world = w; w.use_nodes = True
+00:47.906  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_showcase\v4_h31\bust_front.png'
+wrote front
+01:14.766  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_showcase\v4_h31\bust_right.png'
+wrote right
+01:46.750  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_showcase\v4_h31\bust_back.png'
+wrote back
+02:10.844  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_showcase\v4_h31\bust_left.png'
+wrote left
+03:15.703  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_showcase\v4_h31\bust_hero.png'
+wrote hero
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

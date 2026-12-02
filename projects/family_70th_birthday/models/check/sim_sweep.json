@@ -1,0 +1,99 @@
+{
+ "sweeps": [
+  {
+   "move": "girl into dad",
+   "travel_mm": 30,
+   "direction": [
+    0.5,
+    0.86,
+    -0.1
+   ],
+   "moving_points_hit": 1,
+   "fixed_points_hit": 4,
+   "deepest_mm": 0.523
+  },
+  {
+   "move": "dad + girl into grandma",
+   "travel_mm": 30,
+   "direction": [
+    -0.836,
+    0.378,
+    0.398
+   ],
+   "moving_points_hit": 1,
+   "fixed_points_hit": 0,
+   "deepest_mm": 0.041
+  },
+  {
+   "move": "boy into mom",
+   "travel_mm": 30,
+   "direction": [
+    0.81,
+    0.51,
+    -0.29
+   ],
+   "moving_points_hit": 5,
+   "fixed_points_hit": 0,
+   "deepest_mm": 0.043
+  },
+  {
+   "move": "grandpa into the base",
+   "travel_mm": 20.0,
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "moving_points_hit": 0,
+   "fixed_points_hit": 0,
+   "deepest_mm": 0.0
+  },
+  {
+   "move": "grandma + dad + girl into the base",
+   "travel_mm": 20.0,
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "moving_points_hit": 0,
+   "fixed_points_hit": 0,
+   "deepest_mm": 0.0
+  },
+  {
+   "move": "mom + boy into the base",
+   "travel_mm": 20.0,
+   "direction": [
+    0,
+    0,
+    -1
+   ],
+   "moving_points_hit": 0,
+   "fixed_points_hit": 0,
+   "deepest_mm": 0.0
+  }
+ ],
+ "pocket_play": {
+  "grandpa": {
+   "shift_mm": 0.5,
+   "turn_deg": 1.36,
+   "head_moves_mm": 1.0,
+   "feet_reach_mm": 21.1,
+   "height_mm": 148.8
+  },
+  "grandma + dad + girl": {
+   "shift_mm": 0.5,
+   "turn_deg": 0.73,
+   "head_moves_mm": 1.0,
+   "feet_reach_mm": 39.1,
+   "height_mm": 150.0
+  },
+  "mom + boy": {
+   "shift_mm": 0.5,
+   "turn_deg": 1.06,
+   "head_moves_mm": 1.0,
+   "feet_reach_mm": 27.0,
+   "height_mm": 137.3
+  }
+ }
+}

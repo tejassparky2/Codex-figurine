@@ -1,0 +1,106 @@
+{
+    "error_string": "Success.",
+    "layer_height": 0.11999999731779099,
+    "peak_rss_mb": 299.203125,
+    "plate_index": 0,
+    "return_code": 0,
+    "sliced_plates": [
+        {
+            "feature_type_times": {
+                "Bridge": 3.9722187519073486,
+                "Brim": 50.114418029785156,
+                "Custom": 392.8343811035156,
+                "Flush": 25.0,
+                "Gap infill": 1.0930408239364624,
+                "Inner wall": 378.27044677734375,
+                "Internal solid infill": 69.62488555908203,
+                "Outer wall": 497.26544189453125,
+                "Overhang wall": 66.16468048095703,
+                "Top surface": 8.00075626373291,
+                "Travel": 530.5244140625,
+                "Undefined": 513.9694213867188
+            },
+            "filament_change_times": 0,
+            "filaments": [
+                {
+                    "filament_id": "GFL99",
+                    "id": 1,
+                    "main_used_g": 2.3860912322998047,
+                    "total_used_g": 2.3860912322998047
+                }
+            ],
+            "id": 1,
+            "layer_filament_change": 0,
+            "main_predication": 1580.0433349609375,
+            "obj_cached_cnt": 0,
+            "objects": [
+                {
+                    "bbox": {
+                        "depth": 31.372156143188477,
+                        "height": 11.591897964477539,
+                        "width": 44.89365768432617,
+                        "x": 106.8331527709961,
+                        "y": 127.33161163330078,
+                        "z": 0.0
+                    },
+                    "id": 5,
+                    "name": "glasses-v4_1",
+                    "triangle_count": 402650
+                },
+                {
+                    "bbox": {
+                        "depth": 35.38278579711914,
+                        "height": 11.469579696655273,
+                        "width": 50.402496337890625,
+                        "x": 101.63677978515625,
+                        "y": 92.71519470214844,
+                        "z": 0.0
+                    },
+                    "id": 9,
+                    "name": "glasses-v4_2",
+                    "triangle_count": 401832
+                }
+            ],
+            "times": {
+                "conflict_check_time": 56,
+                "detect_overhangs_time": 15,
+                "export_gcode_time": 459,
+                "flush_plan_time": 0,
+                "generate_support_material_time": 198,
+                "infill_generate_time": 21,
+                "infill_time": 118,
+                "ironing_time": 0,
+                "make_perimeters_time": 707,
+                "multifilament_segment_2d_time": 0,
+                "other_slice_time": 15,
+                "prepare_infill_time": 97,
+                "region_split_time": 2,
+                "skirt_brim_time": 20,
+                "slice_layers_time": 315,
+                "sliced_time": 1612,
+                "sliced_time_with_cache": 479,
+                "support_detect_time": 0,
+                "support_interface_time": 0,
+                "support_normal_generate_time": 0,
+                "support_toolpath_time": 0,
+                "support_tree_generate_time": 0,
+                "toolpath_time": 19,
+                "wall_time": 390,
+                "wipe_tower_time": 3
+            },
+            "total_predication": 2006.3226318359375,
+            "triangle_count": 804482,
+            "warning_message": ""
+        }
+    ],
+    "sparse_infill_density": 100.0,
+    "times": {
+        "export_3mf_time": 1394,
+        "export_slicedata_time": 0,
+        "export_time": 1593,
+        "import_time": 1008,
+        "load_slicedata_time": 0,
+        "prepare_time": 1148
+    },
+    "wall_loops": 3
+}

@@ -1,0 +1,17 @@
+{
+  "model": "projects\\family_portrait_compare\\output_r2\\new_glasses_v3\\Family-00025-glasses-v3-onepiece.3mf",
+  "sliced_model": "C:\\Users\\tejas\\Documents\\figurines\\projects\\family_portrait_compare\\output_r2\\new_glasses_v3\\Family-00025-glasses-v3-onepiece.3mf",
+  "slicer": "C:\\Program Files\\Bambu Studio\\bambu-studio.exe",
+  "machine": "Bambu Lab A1 0.4 nozzle",
+  "process": "0.12mm High Quality @BBL A1",
+  "filament": "Generic PLA @BBL A1",
+  "filaments": 1,
+  "tilt_x": null,
+  "exit_code": 0,
+  "seconds": 4.4,
+  "gcode": [
+    "C:\\Users\\tejas\\Documents\\figurines\\projects\\family_portrait_compare\\output_r2\\new_glasses_v3\\_bambu_print\\plate_1.gcode"
+  ],
+  "stdout_tail": "",
+  "stderr_tail": ""
+}

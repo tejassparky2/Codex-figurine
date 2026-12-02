@@ -1,0 +1,3028 @@
+{
+ "status": "FAIL",
+ "fail": 76,
+ "rows": [
+  {
+   "id": "r10-gp-1",
+   "kind": "not",
+   "note": "",
+   "area_mm2": 11.573,
+   "colours_mm2": {
+    "black": 11.573
+   },
+   "status": "PASS",
+   "detail": "silver 0.000 mm2 inside the circle",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-gp-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 8.513,
+   "colours_mm2": {
+    "black": 8.513
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-gp-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 34.005,
+   "colours_mm2": {
+    "skin": 16.111,
+    "black": 11.377,
+    "white": 6.517
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 13.81,
+     "rms_mm": 0.0306,
+     "wiggle": 0.803,
+     "chains": 2,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.031 mm, wiggle 0.80 rad/mm, 0 fragments over 13.8 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-gp-4",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 12.55,
+   "colours_mm2": {
+    "skin": 1.092,
+    "black": 0.263,
+    "silver": 11.195
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "silver|skin": {
+     "length_mm": 2.58,
+     "rms_mm": 0.0053,
+     "wiggle": 0.117,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-gp-5",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 28.676,
+   "colours_mm2": {
+    "skin": 10.964,
+    "silver": 17.712
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "silver|skin": {
+     "length_mm": 4.47,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 2,
+     "fragments": 6,
+     "ragged": true,
+     "fragment_mm": 2.36
+    }
+   },
+   "status": "FAIL",
+   "detail": "silver|skin ragged (rms 0.000 mm, wiggle 0.00 rad/mm, 6 fragments over 4.5 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-gpbody-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 53.44,
+   "colours_mm2": {
+    "skin": 5.796,
+    "black": 23.283,
+    "lblue": 24.361
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "lblue|black": {
+     "length_mm": 7.94,
+     "rms_mm": 0.0348,
+     "wiggle": 0.308,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "lblue|black ragged (rms 0.035 mm, wiggle 0.31 rad/mm, 0 fragments over 7.9 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-gpbody-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 118.909,
+   "colours_mm2": {
+    "black": 84.968,
+    "lblue": 4.486,
+    "silver": 29.454
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|silver": {
+     "length_mm": 12.66,
+     "rms_mm": 0.0182,
+     "wiggle": 0.239,
+     "chains": 2,
+     "fragments": 3,
+     "ragged": true,
+     "fragment_mm": 1.55
+    }
+   },
+   "status": "FAIL",
+   "detail": "black|silver ragged (rms 0.018 mm, wiggle 0.24 rad/mm, 3 fragments over 12.7 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-gpbody-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 41.661,
+   "colours_mm2": {
+    "skin": 13.547,
+    "black": 28.114
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 7.06,
+     "rms_mm": 0.0117,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-girl-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 11.58,
+   "colours_mm2": {
+    "skin": 5.993,
+    "black": 5.587
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 5.85,
+     "rms_mm": 0.0117,
+     "wiggle": 0.117,
+     "chains": 2,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-girl-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 12.187,
+   "colours_mm2": {
+    "skin": 4.083,
+    "black": 8.104
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 8.75,
+     "rms_mm": 0.0118,
+     "wiggle": 0.078,
+     "chains": 3,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-girl-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 11.038,
+   "colours_mm2": {
+    "skin": 6.152,
+    "black": 4.885
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 7.01,
+     "rms_mm": 0.007,
+     "wiggle": 0.088,
+     "chains": 2,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.16
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-girl-4",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 11.557,
+   "colours_mm2": {
+    "skin": 8.875,
+    "black": 2.682
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 5.0,
+     "rms_mm": 0.0124,
+     "wiggle": 0.02,
+     "chains": 2,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-girl-5",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 53.169,
+   "colours_mm2": {
+    "skin": 30.535,
+    "pink": 22.634
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "pink|skin": {
+     "length_mm": 13.01,
+     "rms_mm": 0.0146,
+     "wiggle": 0.138,
+     "chains": 4,
+     "fragments": 11,
+     "ragged": true,
+     "fragment_mm": 2.32
+    }
+   },
+   "status": "FAIL",
+   "detail": "pink|skin ragged (rms 0.015 mm, wiggle 0.14 rad/mm, 11 fragments over 13.0 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-dad-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 24.979,
+   "colours_mm2": {
+    "skin": 24.979
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-dad-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 26.656,
+   "colours_mm2": {
+    "skin": 26.656
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-dad-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 25.44,
+   "colours_mm2": {
+    "skin": 22.547,
+    "white": 2.893
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 4.79,
+     "rms_mm": 0.0314,
+     "wiggle": 0.0,
+     "chains": 2,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.05
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 21.165,
+   "colours_mm2": {
+    "skin": 15.418,
+    "black": 5.748
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 5.73,
+     "rms_mm": 0.0116,
+     "wiggle": 0.004,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 21.29,
+   "colours_mm2": {
+    "skin": 19.146,
+    "black": 2.144
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 3.26,
+     "rms_mm": 0.0098,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 9.194,
+   "colours_mm2": {
+    "skin": 9.194
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: black",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-4",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 10.05,
+   "colours_mm2": {
+    "skin": 10.05
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-5",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 10.122,
+   "colours_mm2": {
+    "skin": 10.122
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-6",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 9.687,
+   "colours_mm2": {
+    "skin": 9.656,
+    "white": 0.031
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 0.8,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.8
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-7",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 11.567,
+   "colours_mm2": {
+    "skin": 8.965,
+    "white": 2.603
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 5.2,
+     "rms_mm": 0.0228,
+     "wiggle": 0.111,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-8",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 9.649,
+   "colours_mm2": {
+    "skin": 9.649
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: tan",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-9",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 25.167,
+   "colours_mm2": {
+    "skin": 2.284,
+    "black": 22.883
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 5.83,
+     "rms_mm": 0.0512,
+     "wiggle": 0.178,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "black|skin ragged (rms 0.051 mm, wiggle 0.18 rad/mm, 0 fragments over 5.8 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-10",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 29.337,
+   "colours_mm2": {
+    "skin": 2.324,
+    "black": 27.013
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 6.58,
+     "rms_mm": 0.0294,
+     "wiggle": 0.461,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "black|skin ragged (rms 0.029 mm, wiggle 0.46 rad/mm, 0 fragments over 6.6 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-11",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 24.757,
+   "colours_mm2": {
+    "skin": 4.722,
+    "black": 20.035
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 5.98,
+     "rms_mm": 0.0326,
+     "wiggle": 0.089,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-12",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 27.169,
+   "colours_mm2": {
+    "skin": 5.17,
+    "black": 21.998
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 7.53,
+     "rms_mm": 0.0454,
+     "wiggle": 0.405,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "black|skin ragged (rms 0.045 mm, wiggle 0.41 rad/mm, 0 fragments over 7.5 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-13",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 26.989,
+   "colours_mm2": {
+    "skin": 6.822,
+    "black": 20.167
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 5.23,
+     "rms_mm": 0.0208,
+     "wiggle": 0.136,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "black|skin ragged (rms 0.021 mm, wiggle 0.14 rad/mm, 0 fragments over 5.2 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-14",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 256.527,
+   "colours_mm2": {
+    "skin": 148.926,
+    "white": 107.601
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 22.14,
+     "rms_mm": 0.0153,
+     "wiggle": 0.327,
+     "chains": 3,
+     "fragments": 21,
+     "ragged": true,
+     "fragment_mm": 4.47
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|white ragged (rms 0.015 mm, wiggle 0.33 rad/mm, 21 fragments over 22.1 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r10-momboy-15",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 31.7,
+   "colours_mm2": {
+    "skin": 30.872,
+    "white": 0.568,
+    "tan": 0.26
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 1.46,
+     "rms_mm": 0.0147,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 13.71,
+   "colours_mm2": {
+    "skin": 0.233,
+    "black": 10.407,
+    "white": 3.071
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|white": {
+     "length_mm": 7.76,
+     "rms_mm": 0.0054,
+     "wiggle": 0.055,
+     "chains": 2,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 3.857,
+   "colours_mm2": {
+    "skin": 0.119,
+    "black": 3.738
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white; 0.12 mm2 of other colours",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 3.065,
+   "colours_mm2": {
+    "skin": 0.247,
+    "black": 2.817,
+    "white": 0.0
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "white|black": {
+     "length_mm": 0.03,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.03
+    }
+   },
+   "status": "FAIL",
+   "detail": "0.25 mm2 of other colours",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-4",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.863,
+   "colours_mm2": {
+    "skin": 2.182,
+    "black": 0.342,
+    "white": 0.339
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 0.6,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.6
+    }
+   },
+   "status": "FAIL",
+   "detail": "0.34 mm2 of other colours",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-5",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.746,
+   "colours_mm2": {
+    "skin": 2.746
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: black",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-6",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 9.675,
+   "colours_mm2": {
+    "skin": 1.452,
+    "silver": 8.224
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|silver": {
+     "length_mm": 2.67,
+     "rms_mm": 0.006,
+     "wiggle": 0.105,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-7",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 8.615,
+   "colours_mm2": {
+    "skin": 7.54,
+    "black": 0.051,
+    "white": 1.024
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 1.57,
+     "rms_mm": 0.0064,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-8",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 10.267,
+   "colours_mm2": {
+    "skin": 0.514,
+    "silver": 9.753
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "silver|skin": {
+     "length_mm": 2.91,
+     "rms_mm": 0.0053,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-9",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 8.64,
+   "colours_mm2": {
+    "skin": 8.565,
+    "white": 0.075
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: black",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-10",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 22.104,
+   "colours_mm2": {
+    "skin": 20.366,
+    "silver": 1.738
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|silver": {
+     "length_mm": 2.6,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 3,
+     "ragged": true,
+     "fragment_mm": 1.53
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|silver ragged (rms 0.000 mm, wiggle 0.00 rad/mm, 3 fragments over 2.6 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-11",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 19.23,
+   "colours_mm2": {
+    "skin": 0.464,
+    "black": 12.588,
+    "lblue": 6.177
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|lblue": {
+     "length_mm": 6.61,
+     "rms_mm": 0.0376,
+     "wiggle": 0.4,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "0.46 mm2 of other colours; black|lblue ragged (rms 0.038 mm, wiggle 0.40 rad/mm, 0 fragments over 6.6 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-gp-12",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 14.836,
+   "colours_mm2": {
+    "black": 14.836
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.869,
+   "colours_mm2": {
+    "skin": 2.486,
+    "black": 0.383
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.31,
+     "rms_mm": 0.0158,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.897,
+   "colours_mm2": {
+    "skin": 1.889,
+    "black": 1.008
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 2.0,
+     "rms_mm": 0.017,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.866,
+   "colours_mm2": {
+    "skin": 2.195,
+    "black": 0.671
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.81,
+     "rms_mm": 0.007,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-4",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.907,
+   "colours_mm2": {
+    "skin": 2.448,
+    "black": 0.459
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.42,
+     "rms_mm": 0.0084,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-5",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.906,
+   "colours_mm2": {
+    "skin": 2.509,
+    "black": 0.396
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.4,
+     "rms_mm": 0.0036,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-6",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.936,
+   "colours_mm2": {
+    "skin": 2.376,
+    "black": 0.56
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.59,
+     "rms_mm": 0.0033,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-7",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 31.248,
+   "colours_mm2": {
+    "black": 31.248
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-8",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 35.418,
+   "colours_mm2": {
+    "black": 26.337,
+    "pink": 9.081
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|pink": {
+     "length_mm": 4.64,
+     "rms_mm": 0.0221,
+     "wiggle": 0.094,
+     "chains": 2,
+     "fragments": 2,
+     "ragged": false,
+     "fragment_mm": 0.46
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-9",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 38.76,
+   "colours_mm2": {
+    "skin": 34.262,
+    "black": 4.498
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "the named colours do not touch inside the circle",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-girl-10",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 65.558,
+   "colours_mm2": {
+    "skin": 33.74,
+    "pink": 31.818
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|pink": {
+     "length_mm": 14.13,
+     "rms_mm": 0.0111,
+     "wiggle": 0.142,
+     "chains": 4,
+     "fragments": 18,
+     "ragged": true,
+     "fragment_mm": 3.5
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|pink ragged (rms 0.011 mm, wiggle 0.14 rad/mm, 18 fragments over 14.1 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.165,
+   "colours_mm2": {
+    "black": 2.165
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.197,
+   "colours_mm2": {
+    "black": 2.197
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.216,
+   "colours_mm2": {
+    "skin": 0.256,
+    "black": 1.96
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.27,
+     "rms_mm": 0.0114,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-4",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.149,
+   "colours_mm2": {
+    "skin": 1.101,
+    "black": 1.047
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.67,
+     "rms_mm": 0.0099,
+     "wiggle": 0.021,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-5",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.03,
+   "colours_mm2": {
+    "skin": 2.024,
+    "black": 0.006
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 0.29,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.29
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-6",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.146,
+   "colours_mm2": {
+    "skin": 1.589,
+    "black": 0.556
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.53,
+     "rms_mm": 0.0124,
+     "wiggle": 0.004,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-7",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.069,
+   "colours_mm2": {
+    "skin": 1.605,
+    "black": 0.464
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.35,
+     "rms_mm": 0.006,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-8",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.113,
+   "colours_mm2": {
+    "skin": 0.977,
+    "black": 1.136
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.7,
+     "rms_mm": 0.0063,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-9",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.051,
+   "colours_mm2": {
+    "skin": 0.26,
+    "black": 1.791
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.55,
+     "rms_mm": 0.0054,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-10",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.083,
+   "colours_mm2": {
+    "skin": 1.96,
+    "black": 0.123
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 0.85,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.85
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-11",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.066,
+   "colours_mm2": {
+    "skin": 0.01,
+    "black": 2.056
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 0.52,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.52
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-12",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.051,
+   "colours_mm2": {
+    "black": 2.051
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-13",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.117,
+   "colours_mm2": {
+    "black": 2.117
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-14",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.065,
+   "colours_mm2": {
+    "black": 2.065
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-15",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 2.051,
+   "colours_mm2": {
+    "black": 2.051
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-16",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 5.77,
+   "colours_mm2": {
+    "skin": 5.77
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: black",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-17",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 5.973,
+   "colours_mm2": {
+    "skin": 5.973
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-18",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.001,
+   "colours_mm2": {
+    "skin": 6.001
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-19",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.256,
+   "colours_mm2": {
+    "skin": 6.256
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-20",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.419,
+   "colours_mm2": {
+    "skin": 6.419
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-dad-21",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 5.893,
+   "colours_mm2": {
+    "skin": 5.893
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-boy-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 14.4,
+   "colours_mm2": {
+    "skin": 1.509,
+    "black": 12.891
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 2.83,
+     "rms_mm": 0.0157,
+     "wiggle": 0.05,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-boy-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 17.388,
+   "colours_mm2": {
+    "skin": 5.738,
+    "black": 11.65
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 6.34,
+     "rms_mm": 0.0327,
+     "wiggle": 0.423,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "black|skin ragged (rms 0.033 mm, wiggle 0.42 rad/mm, 0 fragments over 6.3 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-boy-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 15.121,
+   "colours_mm2": {
+    "skin": 7.111,
+    "black": 8.01
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 4.49,
+     "rms_mm": 0.0132,
+     "wiggle": 0.076,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-boy-4",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 16.862,
+   "colours_mm2": {
+    "skin": 8.153,
+    "black": 8.709
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 7.42,
+     "rms_mm": 0.0454,
+     "wiggle": 0.423,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.045 mm, wiggle 0.42 rad/mm, 0 fragments over 7.4 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-boy-5",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 15.895,
+   "colours_mm2": {
+    "skin": 8.277,
+    "black": 7.618
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 6.9,
+     "rms_mm": 0.0154,
+     "wiggle": 0.048,
+     "chains": 2,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-boy-6",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 8.621,
+   "colours_mm2": {
+    "skin": 2.789,
+    "white": 5.831
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "white|skin": {
+     "length_mm": 3.25,
+     "rms_mm": 0.0181,
+     "wiggle": 0.392,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "white|skin ragged (rms 0.018 mm, wiggle 0.39 rad/mm, 0 fragments over 3.2 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-boy-7",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 7.351,
+   "colours_mm2": {
+    "skin": 1.676,
+    "white": 5.675
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "white|skin": {
+     "length_mm": 2.67,
+     "rms_mm": 0.0152,
+     "wiggle": 0.2,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "white|skin ragged (rms 0.015 mm, wiggle 0.20 rad/mm, 0 fragments over 2.7 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-boy-8",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 8.559,
+   "colours_mm2": {
+    "skin": 0.08,
+    "white": 8.48
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "white|skin": {
+     "length_mm": 0.67,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.67
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 32.767,
+   "colours_mm2": {
+    "black": 32.767
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: skin",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 15.061,
+   "colours_mm2": {
+    "skin": 6.046,
+    "black": 9.015
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 6.77,
+     "rms_mm": 0.0105,
+     "wiggle": 0.031,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 14.986,
+   "colours_mm2": {
+    "skin": 13.448,
+    "black": 1.537
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 2.57,
+     "rms_mm": 0.0073,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-4",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 31.033,
+   "colours_mm2": {
+    "skin": 19.735,
+    "black": 11.297
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 11.03,
+     "rms_mm": 0.0133,
+     "wiggle": 0.041,
+     "chains": 3,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-5",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 27.194,
+   "colours_mm2": {
+    "skin": 22.604,
+    "black": 4.59
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 7.23,
+     "rms_mm": 0.0292,
+     "wiggle": 0.609,
+     "chains": 3,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.029 mm, wiggle 0.61 rad/mm, 0 fragments over 7.2 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-6",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 23.409,
+   "colours_mm2": {
+    "skin": 22.29,
+    "black": 1.119
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 1.52,
+     "rms_mm": 0.0314,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-7",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.581,
+   "colours_mm2": {
+    "skin": 5.946,
+    "white": 0.635
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 1.87,
+     "rms_mm": 0.0094,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-8",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.323,
+   "colours_mm2": {
+    "skin": 6.323
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-9",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.731,
+   "colours_mm2": {
+    "skin": 6.731
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-10",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.594,
+   "colours_mm2": {
+    "skin": 6.594
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: white",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-11",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.328,
+   "colours_mm2": {
+    "skin": 6.153,
+    "white": 0.175
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 1.29,
+     "rms_mm": 0.0037,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-12",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 6.481,
+   "colours_mm2": {
+    "skin": 6.009,
+    "white": 0.472
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: black; 0.47 mm2 of other colours",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-13",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 179.497,
+   "colours_mm2": {
+    "skin": 38.72,
+    "black": 106.266,
+    "white": 15.527,
+    "red": 18.983
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|red": {
+     "length_mm": 10.65,
+     "rms_mm": 0.0301,
+     "wiggle": 0.054,
+     "chains": 4,
+     "fragments": 6,
+     "ragged": false,
+     "fragment_mm": 1.27
+    }
+   },
+   "status": "FAIL",
+   "detail": "54.25 mm2 of other colours",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-14",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 30.431,
+   "colours_mm2": {
+    "skin": 22.94,
+    "black": 0.889,
+    "white": 4.964,
+    "red": 1.638
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|red": {
+     "length_mm": 1.52,
+     "rms_mm": 0.0033,
+     "wiggle": 0.013,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "5.85 mm2 of other colours",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r12-mom-15",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 60.218,
+   "colours_mm2": {
+    "black": 1.137,
+    "white": 17.269,
+    "red": 41.811
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "red|white": {
+     "length_mm": 25.65,
+     "rms_mm": 0.0011,
+     "wiggle": 0.001,
+     "chains": 4,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gp-1",
+   "kind": "clean_boundary",
+   "note": "lens corner lashes, temple by the frame arm",
+   "area_mm2": 109.053,
+   "colours_mm2": {
+    "skin": 58.988,
+    "black": 26.208,
+    "white": 10.183,
+    "silver": 13.673
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 14.47,
+     "rms_mm": 0.0319,
+     "wiggle": 0.768,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    },
+    "skin|silver": {
+     "length_mm": 10.33,
+     "rms_mm": 0.0131,
+     "wiggle": 0.145,
+     "chains": 3,
+     "fragments": 1,
+     "ragged": true,
+     "fragment_mm": 0.52
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.032 mm, wiggle 0.77 rad/mm, 0 fragments over 14.5 mm); skin|silver ragged (rms 0.013 mm, wiggle 0.14 rad/mm, 1 fragments over 10.3 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gp-2",
+   "kind": "clean_boundary",
+   "note": "right wrist below the cuff",
+   "area_mm2": 76.67,
+   "colours_mm2": {
+    "skin": 18.472,
+    "black": 46.28,
+    "lblue": 11.918
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 8.1,
+     "rms_mm": 0.0158,
+     "wiggle": 0.032,
+     "chains": 1,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.23
+    },
+    "skin|lblue": {
+     "length_mm": 0.91,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.91
+    },
+    "black|lblue": {
+     "length_mm": 7.82,
+     "rms_mm": 0.0343,
+     "wiggle": 0.001,
+     "chains": 4,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gp-3",
+   "kind": "clean_boundary",
+   "note": "hand in the pocket",
+   "area_mm2": 52.207,
+   "colours_mm2": {
+    "skin": 12.789,
+    "black": 39.418
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 7.38,
+     "rms_mm": 0.0127,
+     "wiggle": 0.0,
+     "chains": 2,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: lblue",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gm-1",
+   "kind": "clean_boundary",
+   "note": "grandma hairline bump",
+   "area_mm2": 56.331,
+   "colours_mm2": {
+    "skin": 40.638,
+    "silver": 15.693
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|silver": {
+     "length_mm": 7.92,
+     "rms_mm": 0.0294,
+     "wiggle": 0.194,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|silver ragged (rms 0.029 mm, wiggle 0.19 rad/mm, 0 fragments over 7.9 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gm-2",
+   "kind": "clean_boundary",
+   "note": "dad temple: sideburn line down to the eye",
+   "area_mm2": 27.754,
+   "colours_mm2": {
+    "skin": 24.99,
+    "black": 2.763
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 4.73,
+     "rms_mm": 0.025,
+     "wiggle": 0.028,
+     "chains": 2,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gm-3",
+   "kind": "clean_boundary",
+   "note": "grandma cheek below the ear",
+   "area_mm2": 47.734,
+   "colours_mm2": {
+    "skin": 47.734
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: silver",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gm-4",
+   "kind": "clean_boundary",
+   "note": "girl temple hair lock",
+   "area_mm2": 56.621,
+   "colours_mm2": {
+    "skin": 19.213,
+    "black": 37.409
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 12.72,
+     "rms_mm": 0.0176,
+     "wiggle": 0.098,
+     "chains": 2,
+     "fragments": 2,
+     "ragged": false,
+     "fragment_mm": 0.51
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gm-6",
+   "kind": "clean_boundary",
+   "note": "grandma cuff: skin wedge above the gold cuff",
+   "area_mm2": 62.643,
+   "colours_mm2": {
+    "skin": 35.281,
+    "gold": 27.362
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "gold|skin": {
+     "length_mm": 8.87,
+     "rms_mm": 0.0098,
+     "wiggle": 0.001,
+     "chains": 1,
+     "fragments": 2,
+     "ragged": false,
+     "fragment_mm": 0.63
+    }
+   },
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: red",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-gm-7",
+   "kind": "clean_boundary",
+   "note": "girl elbow: hair specks on the arm",
+   "area_mm2": 60.56,
+   "colours_mm2": {
+    "skin": 30.176,
+    "black": 24.493,
+    "pink": 5.891
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 0.06,
+     "rms_mm": 0.0,
+     "wiggle": 0.0,
+     "chains": 0,
+     "fragments": 1,
+     "ragged": false,
+     "fragment_mm": 0.06
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-dad-1",
+   "kind": "clean_boundary",
+   "note": "dad temple and eye corner",
+   "area_mm2": 91.838,
+   "colours_mm2": {
+    "skin": 47.593,
+    "black": 36.236,
+    "white": 8.01
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 28.61,
+     "rms_mm": 0.0242,
+     "wiggle": 0.343,
+     "chains": 4,
+     "fragments": 1,
+     "ragged": true,
+     "fragment_mm": 0.04
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.024 mm, wiggle 0.34 rad/mm, 1 fragments over 28.6 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-dad-2",
+   "kind": "clean_boundary",
+   "note": "dad teeth ragged",
+   "area_mm2": 101.361,
+   "colours_mm2": {
+    "skin": 81.544,
+    "white": 19.817
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 33.11,
+     "rms_mm": 0.0201,
+     "wiggle": 0.195,
+     "chains": 5,
+     "fragments": 4,
+     "ragged": true,
+     "fragment_mm": 0.65
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|white ragged (rms 0.020 mm, wiggle 0.20 rad/mm, 4 fragments over 33.1 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-dad-3",
+   "kind": "clean_boundary",
+   "note": "girl brows: notch, merged with the lock",
+   "area_mm2": 186.636,
+   "colours_mm2": {
+    "skin": 95.882,
+    "black": 79.624,
+    "white": 4.209,
+    "pink": 6.921
+   },
+   "islands": 1,
+   "islands_mm2": 1.393,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 54.6,
+     "rms_mm": 0.0221,
+     "wiggle": 0.171,
+     "chains": 10,
+     "fragments": 3,
+     "ragged": true,
+     "fragment_mm": 1.22
+    }
+   },
+   "status": "FAIL",
+   "detail": "6.92 mm2 of other colours; 1 island(s), 1.39 mm2; skin|black ragged (rms 0.022 mm, wiggle 0.17 rad/mm, 3 fragments over 54.6 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-dad-5",
+   "kind": "clean_boundary",
+   "note": "girl thumb painted pink",
+   "area_mm2": 56.001,
+   "colours_mm2": {
+    "skin": 28.496,
+    "pink": 27.505
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|pink": {
+     "length_mm": 13.73,
+     "rms_mm": 0.0146,
+     "wiggle": 0.136,
+     "chains": 4,
+     "fragments": 14,
+     "ragged": true,
+     "fragment_mm": 2.88
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|pink ragged (rms 0.015 mm, wiggle 0.14 rad/mm, 14 fragments over 13.7 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-mom-1",
+   "kind": "clean_boundary",
+   "note": "mom brow",
+   "area_mm2": 96.117,
+   "colours_mm2": {
+    "skin": 50.938,
+    "black": 42.533,
+    "white": 2.646
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 28.42,
+     "rms_mm": 0.0191,
+     "wiggle": 0.264,
+     "chains": 2,
+     "fragments": 1,
+     "ragged": true,
+     "fragment_mm": 0.99
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.019 mm, wiggle 0.26 rad/mm, 1 fragments over 28.4 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-mom-2",
+   "kind": "clean_boundary",
+   "note": "mom temple hair edge next to the eye",
+   "area_mm2": 58.247,
+   "colours_mm2": {
+    "skin": 36.45,
+    "black": 21.797
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 13.43,
+     "rms_mm": 0.0194,
+     "wiggle": 0.142,
+     "chains": 4,
+     "fragments": 2,
+     "ragged": true,
+     "fragment_mm": 0.62
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.019 mm, wiggle 0.14 rad/mm, 2 fragments over 13.4 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-mom-3",
+   "kind": "clean_boundary",
+   "note": "mom shoulder: hair tips",
+   "area_mm2": 249.73,
+   "colours_mm2": {
+    "skin": 79.474,
+    "black": 158.706,
+    "white": 0.786,
+    "red": 10.765
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 13.52,
+     "rms_mm": 0.0289,
+     "wiggle": 0.133,
+     "chains": 2,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    },
+    "skin|red": {
+     "length_mm": 5.2,
+     "rms_mm": 0.0153,
+     "wiggle": 0.0,
+     "chains": 2,
+     "fragments": 7,
+     "ragged": true,
+     "fragment_mm": 1.72
+    },
+    "black|red": {
+     "length_mm": 7.82,
+     "rms_mm": 0.0186,
+     "wiggle": 0.085,
+     "chains": 1,
+     "fragments": 8,
+     "ragged": true,
+     "fragment_mm": 3.34
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.029 mm, wiggle 0.13 rad/mm, 0 fragments over 13.5 mm); skin|red ragged (rms 0.015 mm, wiggle 0.00 rad/mm, 7 fragments over 5.2 mm); black|red ragged (rms 0.019 mm, wiggle 0.09 rad/mm, 8 fragments over 7.8 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r13-mom-4",
+   "kind": "clean_boundary",
+   "note": "boy hair: skin holes and ragged fringe",
+   "area_mm2": 738.348,
+   "colours_mm2": {
+    "skin": 364.875,
+    "black": 255.822,
+    "white": 12.041,
+    "lblue": 97.525,
+    "red": 8.084
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 87.6,
+     "rms_mm": 0.026,
+     "wiggle": 0.176,
+     "chains": 8,
+     "fragments": 5,
+     "ragged": true,
+     "fragment_mm": 1.72
+    }
+   },
+   "status": "FAIL",
+   "detail": "20.13 mm2 of other colours; skin|black ragged (rms 0.026 mm, wiggle 0.18 rad/mm, 5 fragments over 87.6 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-gp-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 138.583,
+   "colours_mm2": {
+    "skin": 53.874,
+    "black": 48.047,
+    "white": 12.464,
+    "silver": 24.198
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 24.39,
+     "rms_mm": 0.0255,
+     "wiggle": 0.499,
+     "chains": 2,
+     "fragments": 1,
+     "ragged": true,
+     "fragment_mm": 0.22
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.025 mm, wiggle 0.50 rad/mm, 1 fragments over 24.4 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-gp-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 28.481,
+   "colours_mm2": {
+    "skin": 3.189,
+    "black": 17.299,
+    "lblue": 7.993
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|lblue": {
+     "length_mm": 4.53,
+     "rms_mm": 0.0435,
+     "wiggle": 0.488,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "black|lblue ragged (rms 0.043 mm, wiggle 0.49 rad/mm, 0 fragments over 4.5 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-girl-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 323.891,
+   "colours_mm2": {
+    "skin": 166.031,
+    "black": 141.344,
+    "white": 16.516
+   },
+   "islands": 2,
+   "islands_mm2": 2.704,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 70.55,
+     "rms_mm": 0.0245,
+     "wiggle": 0.263,
+     "chains": 8,
+     "fragments": 4,
+     "ragged": true,
+     "fragment_mm": 1.6
+    }
+   },
+   "status": "FAIL",
+   "detail": "2 island(s), 2.70 mm2; skin|black ragged (rms 0.025 mm, wiggle 0.26 rad/mm, 4 fragments over 70.5 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-girl-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 28.787,
+   "colours_mm2": {
+    "skin": 28.787
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {},
+   "status": "FAIL",
+   "detail": "expected colour(s) not present: black",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-girl-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 25.66,
+   "colours_mm2": {
+    "skin": 12.352,
+    "pink": 13.308
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|pink": {
+     "length_mm": 7.58,
+     "rms_mm": 0.0097,
+     "wiggle": 0.22,
+     "chains": 1,
+     "fragments": 5,
+     "ragged": true,
+     "fragment_mm": 0.92
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|pink ragged (rms 0.010 mm, wiggle 0.22 rad/mm, 5 fragments over 7.6 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-dad-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 444.578,
+   "colours_mm2": {
+    "skin": 246.036,
+    "black": 115.945,
+    "white": 11.845,
+    "silver": 70.752
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 41.92,
+     "rms_mm": 0.0244,
+     "wiggle": 0.261,
+     "chains": 7,
+     "fragments": 18,
+     "ragged": true,
+     "fragment_mm": 4.1
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.024 mm, wiggle 0.26 rad/mm, 18 fragments over 41.9 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-dad-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 55.564,
+   "colours_mm2": {
+    "skin": 53.708,
+    "white": 1.856
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 6.2,
+     "rms_mm": 0.0145,
+     "wiggle": 0.219,
+     "chains": 3,
+     "fragments": 1,
+     "ragged": true,
+     "fragment_mm": 0.86
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|white ragged (rms 0.015 mm, wiggle 0.22 rad/mm, 1 fragments over 6.2 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-boy-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 35.307,
+   "colours_mm2": {
+    "skin": 10.507,
+    "black": 24.8
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|black": {
+     "length_mm": 13.25,
+     "rms_mm": 0.0326,
+     "wiggle": 0.416,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|black ragged (rms 0.033 mm, wiggle 0.42 rad/mm, 0 fragments over 13.2 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-boy-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 11.024,
+   "colours_mm2": {
+    "skin": 3.009,
+    "black": 7.753,
+    "white": 0.261
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 4.28,
+     "rms_mm": 0.0171,
+     "wiggle": 0.0,
+     "chains": 2,
+     "fragments": 2,
+     "ragged": false,
+     "fragment_mm": 0.11
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-boy-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 20.075,
+   "colours_mm2": {
+    "skin": 7.951,
+    "white": 12.124
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "white|skin": {
+     "length_mm": 5.46,
+     "rms_mm": 0.0127,
+     "wiggle": 0.286,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "white|skin ragged (rms 0.013 mm, wiggle 0.29 rad/mm, 0 fragments over 5.5 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-mom-1",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 49.375,
+   "colours_mm2": {
+    "skin": 19.512,
+    "black": 29.862
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 6.62,
+     "rms_mm": 0.0107,
+     "wiggle": 0.0,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": false,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "PASS",
+   "detail": "clean",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-mom-2",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 115.382,
+   "colours_mm2": {
+    "skin": 94.93,
+    "white": 20.452
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "skin|white": {
+     "length_mm": 25.84,
+     "rms_mm": 0.021,
+     "wiggle": 0.157,
+     "chains": 1,
+     "fragments": 0,
+     "ragged": true,
+     "fragment_mm": 0.0
+    }
+   },
+   "status": "FAIL",
+   "detail": "skin|white ragged (rms 0.021 mm, wiggle 0.16 rad/mm, 0 fragments over 25.8 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  },
+  {
+   "id": "r14-mom-3",
+   "kind": "clean_boundary",
+   "note": "",
+   "area_mm2": 315.424,
+   "colours_mm2": {
+    "skin": 115.01,
+    "black": 164.173,
+    "white": 15.66,
+    "red": 20.581
+   },
+   "islands": 0,
+   "islands_mm2": 0.0,
+   "boundaries": {
+    "black|skin": {
+     "length_mm": 9.41,
+     "rms_mm": 0.0288,
+     "wiggle": 0.143,
+     "chains": 1,
+     "fragments": 2,
+     "ragged": true,
+     "fragment_mm": 0.91
+    }
+   },
+   "status": "FAIL",
+   "detail": "black|skin ragged (rms 0.029 mm, wiggle 0.14 rad/mm, 2 fragments over 9.4 mm)",
+   "file": "color_r14\\final_r14b.npz"
+  }
+ ]
+}

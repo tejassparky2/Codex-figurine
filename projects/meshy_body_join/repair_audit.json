@@ -1,0 +1,20 @@
+{
+  "topology": {
+    "open_edges": 0,
+    "non_manifold_edges": 7,
+    "body_count": 1,
+    "is_watertight": false,
+    "welded_vertices": 1085313
+  },
+  "indexed_edges_all_have_two_faces": true,
+  "head_preservation": {
+    "sampled_upper_head_vertices": 117119,
+    "mean_distance_mm": 2.8592029224973476e-07,
+    "p99_distance_mm": 9.5367431640625e-07,
+    "maximum_distance_mm": 1.3486991523486091e-06
+  },
+  "vertices_before": 1089952,
+  "faces_before": 2180140,
+  "vertices_after": 1085317,
+  "faces_after": 2170866
+}

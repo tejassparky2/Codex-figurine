@@ -1,0 +1,11 @@
+{"job": "family-70th", "palette": {"skin": ["#DEA485", "#E6BAA8"], "black": "#141414", "white": "#F4F4F2", "lblue": "#7FB2E5", "silver": "#A0A0A0", "brown": "#3B2216", "red": "#C8202C", "gold": "#D9A520", "tan": "#C49A6C", "pink": "#F08CAA"},
+ "objects": [], "pairs": [],
+ "boundaries": [
+  {"id": "boy.fringe|forehead", "zone": [33, 53, -25, -12, 83, 90], "colours": ["skin", "black"], "max_islands": 0},
+  {"id": "grandpa.hand|trousers", "zone": [-76, -66, -17, -6, 54, 67], "colours": ["skin", "black"], "max_islands": 0},
+  {"id": "mom.hand|boy.shirt", "zone": [45, 58, -23, -9, 57, 69], "colours": ["skin", "white"], "max_islands": 0},
+  {"id": "girl.fist|dress", "zone": [9, 17, -18, -9, 31, 40], "colours": ["skin", "pink"], "max_islands": 0},
+  {"id": "grandpa.buckle|belt", "zone": [-64, -52, -14, -4, 55, 66], "colours": ["black", "silver"], "max_islands": 0},
+  {"id": "control: boy.hem (plane cut)", "zone": [36, 52, -22, -10, 38, 44], "colours": ["white", "tan"], "max_islands": 0},
+  {"id": "control: grandpa.iris_r|white (designed)", "zone": [-70, -63, -24, -16, 113.5, 119.5], "colours": ["black", "white"], "max_islands": 0}
+ ]}

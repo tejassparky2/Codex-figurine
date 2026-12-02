@@ -1,0 +1,43 @@
+{
+  "tripo_studio_2026-11-19": {
+    "task_id": "d3a4cb08-3ced-421a-9ac7-124142d5c0b7",
+    "source": "approved/man_black_polo.jpg",
+    "via": "Tripo Studio web, Best Quality (HD Model), owner said run as is (thin wire glasses, streaky grey hair, clear glass not cleaned)",
+    "credits": 55,
+    "balance_after": 695,
+    "url": "https://studio.tripo3d.ai/workspace/generate/d3a4cb08-3ced-421a-9ac7-124142d5c0b7",
+    "free_retry": "same task id d3a4cb08, 0 credits (balance still 695); 1,990,830 faces; exported tripo_d3a4cb08_retry.glb"
+  },
+  "tripo_r3_multiview_2026-11-19": {
+    "task_id": "44d6aa1e-9667-4a03-a733-05098021266a",
+    "url": "https://studio.tripo3d.ai/workspace/generate/44d6aa1e-9667-4a03-a733-05098021266a",
+    "via": "Tripo Studio web, HD Model H3.1 multi-view",
+    "inputs": {
+      "front": "approved_r3/front.png (ChatGPT printable edit of input/customer_target.jpg)",
+      "left": "approved_r3/left.png (faces image-left)",
+      "right": "approved_r3/right.png (faces image-right)",
+      "back": "approved_r3/back.png"
+    },
+    "why": "customer: likeness low, head tilt wrong, smile gap; the target image is input/customer_target.jpg (= Codex round-1 photo-front.jpg), not original.jpg",
+    "credits": 55,
+    "balance_after": 640,
+    "downloaded": "tripo_r3_44d6aa1e.glb (1,958,214 faces)",
+    "free_retry": "same task id, 0 credits; tripo_r3_retry.glb (1,922,528 faces)"
+  },
+  "tripo_r4_multiview_2026-11-19": {
+    "task_id": "f40b6cef-48a8-4158-9bc0-1550bbbacf34",
+    "url": "https://studio.tripo3d.ai/workspace/generate/f40b6cef-48a8-4158-9bc0-1550bbbacf34",
+    "via": "Tripo Studio web, HD Model H3.1 multi-view",
+    "inputs": {
+      "front": "approved_r4/front.png (= approved_r3/front.png)",
+      "left": "approved_r4/left.png (eyes opened)",
+      "right": "approved_r4/right.png (eyes opened)",
+      "back": "approved_r4/back.png"
+    },
+    "why": "round 3 sculpted the eyes nearly shut; side views edited to open eyes, smoother skin around the eyes",
+    "credits": 55,
+    "balance_after": 585,
+    "downloaded": "tripo_r4_f40b6cef.glb (1,904,884 faces)",
+    "free_retry": "same task id, 0 credits; tripo_r4_retry.glb"
+  }
+}

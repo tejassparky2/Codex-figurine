@@ -1,0 +1,17 @@
+{
+  "model": "projects\\family_portrait_compare\\output_r2\\new_glasses_v3\\Family-00025-glasses-v3-onepiece.3mf",
+  "sliced_model": "C:\\Users\\tejas\\Documents\\figurines\\projects\\family_portrait_compare\\output_r2\\new_glasses_v3\\Family-00025-glasses-v3-onepiece.3mf",
+  "slicer": "C:\\Program Files\\OrcaSlicer\\orca-slicer.exe",
+  "machine": "Snapmaker U1 (0.4 nozzle)",
+  "process": "0.12 Fine @Snapmaker U1 (0.4 nozzle)",
+  "filament": "Snapmaker PLA @U1",
+  "filaments": 1,
+  "tilt_x": null,
+  "exit_code": 0,
+  "seconds": 5.7,
+  "gcode": [
+    "C:\\Users\\tejas\\Documents\\figurines\\projects\\family_portrait_compare\\output_r2\\new_glasses_v3\\_slice_one\\plate_1.gcode"
+  ],
+  "stdout_tail": "",
+  "stderr_tail": ""
+}

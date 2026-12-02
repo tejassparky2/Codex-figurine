@@ -1,0 +1,84 @@
+[
+ {
+  "id": "dad.brow_r",
+  "method": "grow",
+  "changed_faces": 4031,
+  "changed_mm2": 2.032,
+  "snapped_mm": [
+   0.109
+  ]
+ },
+ {
+  "id": "dad.brow_l",
+  "method": "grow",
+  "changed_faces": 4006,
+  "changed_mm2": 2.521,
+  "snapped_mm": [
+   0.146
+  ]
+ },
+ {
+  "id": "dad.teeth",
+  "method": "grow",
+  "changed_faces": 3678,
+  "changed_mm2": 5.187,
+  "snapped_mm": [
+   0.948
+  ]
+ },
+ {
+  "id": "mom.teeth",
+  "method": "grow",
+  "changed_faces": 3758,
+  "changed_mm2": 6.088,
+  "snapped_mm": [
+   0.778
+  ]
+ },
+ {
+  "id": "mom.brow_r_inner",
+  "method": "grow",
+  "changed_faces": 1457,
+  "changed_mm2": 1.787,
+  "snapped_mm": [
+   0.027
+  ]
+ },
+ {
+  "id": "grandpa.moustache_lower",
+  "method": "grow",
+  "changed_faces": 391,
+  "changed_mm2": 0.228,
+  "snapped_mm": [
+   0.018
+  ]
+ },
+ {
+  "id": "girl.arm|hair",
+  "method": "proud",
+  "changed_faces": 260,
+  "changed_mm2": 3.607,
+  "base_fit_rms_mm": 1.104,
+  "base_fit_mad_mm": 1.108,
+  "ring_outlier_share": 0.765,
+  "warning": "the base is not a smooth surface here (typical misfit 1.11 mm vs min_height 0.3): 'proud' is the wrong method for this contact; draw it as a primitive (stroke / ellipse with points3d) or raise min_height above 2.2 mm"
+ },
+ {
+  "id": "mom.hair_tip|top",
+  "method": "proud",
+  "changed_faces": 2707,
+  "changed_mm2": 29.277,
+  "base_fit_rms_mm": 0.691,
+  "base_fit_mad_mm": 0.65,
+  "ring_outlier_share": 0.363,
+  "warning": "the base is not a smooth surface here (typical misfit 0.65 mm vs min_height 0.5): 'proud' is the wrong method for this contact; draw it as a primitive (stroke / ellipse with points3d) or raise min_height above 1.3 mm"
+ },
+ {
+  "id": "girl.brow_r",
+  "method": "primitive",
+  "shape": "stroke",
+  "faces_before": 6339392,
+  "faces_after": 6340514,
+  "painted_mm2": 28.3
+ }
+]

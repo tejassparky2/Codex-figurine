@@ -1,0 +1,4 @@
+Snapmaker U1: display base for the 130 mm hiker, text "Keep Climbing, Keep Smiling".
+Two objects, print together, flat as laid out: base 80 x 74.8 x 18 mm and plaque 55.7 x 17.5 mm.
+T1 Black #0E0E10 (base and plaque)  T2 Pure White #F1ECE1 (letters). No pauses, no supports.
+Plaque: glue into the pocket on the sloped front, letters upright. Hiker: glue his shoes and both stick feet into the 1 mm pocket on top (super glue under the sticks too), facing the plaque.

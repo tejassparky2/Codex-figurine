@@ -1,0 +1,28 @@
+HIKER 130 mm - Snapmaker U1 print card
+File: Hiker-U1-130mm.3mf, upright (0 deg), face support-blocked, supports on build plate only
+Total print about 11 h 07 m
+
+LOAD AT THE START
+  T1  Black          (whole print, never changes)
+  T2  Indigo blue   (no navy on the shelf; Indigo ordered from WOL3D)
+  T3  Blue
+  T4  Apricot Skin
+
+CHANGES DURING THE PRINT (the printer pauses by itself)
+
+  PAUSE 1 - layer 441 (70.60 mm) - about 6 h 13 m in
+      T4: take out Apricot Skin  ->  put in GREY        (sleeping mat)
+
+  PAUSE 2 - layer 509 (81.48 mm) - about 7 h 49 m in
+      T2: take out Indigo blue   ->  put in APRICOT SKIN (face)
+
+  PAUSE 3 - layer 548 (87.72 mm) - about 8 h 40 m in
+      T3: take out Blue          ->  put in PURE WHITE   (teeth, eyes)
+
+AT EACH PAUSE
+  1. Unload the old spool from that head on the U1 screen.
+  2. Load the new spool into the same head.
+  3. Resume. The head purges itself when its turn comes.
+
+AFTER PAUSE 3 THE HEADS ARE
+  T1 Black   T2 Apricot Skin   T3 Pure White   T4 Grey

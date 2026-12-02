@@ -1,0 +1,26 @@
+band faces 634120 of 1963226 (5 s)
+alpha-expansion pass 1: 305959 faces changed (9 s)
+alpha-expansion pass 2: 429 faces changed (10 s)
+alpha-expansion pass 3: 0 faces changed (11 s)
+faces re-coloured by crease snap: 200522 (450.06 mm2)
+   skin -> black: 4.40 mm2
+   skin -> white: 33.56 mm2
+   skin -> green: 50.26 mm2
+   skin -> yellow: 5.42 mm2
+   black -> skin: 10.29 mm2
+   black -> white: 27.87 mm2
+   black -> green: 24.75 mm2
+   white -> skin: 65.07 mm2
+   white -> black: 50.74 mm2
+   white -> green: 40.31 mm2
+   white -> yellow: 0.53 mm2
+   green -> skin: 13.16 mm2
+   green -> black: 6.86 mm2
+   green -> white: 19.35 mm2
+   green -> yellow: 5.25 mm2
+   yellow -> skin: 18.12 mm2
+   yellow -> black: 4.59 mm2
+   yellow -> white: 48.40 mm2
+   yellow -> green: 21.12 mm2
+islands after the snap: 1568 faces re-coloured
+label areas {'skin': 2499.2, 'black': 4480.9, 'white': 4785.9, 'green': 11471.7, 'yellow': 6120.3} (13 s)

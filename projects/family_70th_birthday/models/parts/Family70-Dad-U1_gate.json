@@ -1,0 +1,187 @@
+{
+  "model": "..\\models\\parts\\Family70-Dad-U1.3mf",
+  "fails": [],
+  "warnings": [
+    "16 specks < 0.3 mm2 (0.29 mm2 total)",
+    "11 enclosed islands to review in the close-ups"
+  ],
+  "info": {
+    "encoding": {
+      "paint_color": true,
+      "colorgroup": false,
+      "project_settings": true,
+      "build_items": 1,
+      "filaments": 4
+    },
+    "faces": 1139520,
+    "size_mm": [
+      53.02,
+      43.66,
+      150.0
+    ],
+    "geometry": {
+      "nonmanifold_edges_by_index": 0,
+      "nonmanifold_edges_after_weld_0.1um": 0,
+      "degenerate_after_weld": 0,
+      "zero_area_faces": 0
+    },
+    "islands": 37,
+    "specks": {
+      "count": 16,
+      "area_mm2": 0.292
+    },
+    "enclosed_islands": [
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 904.5,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          148.1,
+          137.3,
+          3.6
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 603.98,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          132.0,
+          146.5,
+          3.7
+        ]
+      },
+      {
+        "slot": 2,
+        "inside_slot": 1,
+        "area_mm2": 188.49,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          148.7,
+          153.5,
+          62.9
+        ]
+      },
+      {
+        "slot": 2,
+        "inside_slot": 3,
+        "area_mm2": 70.71,
+        "border_on_crease": 0.48,
+        "at_xyz": [
+          115.8,
+          134.2,
+          45.1
+        ],
+        "declared": "glue face"
+      },
+      {
+        "slot": 4,
+        "inside_slot": 2,
+        "area_mm2": 43.13,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          138.6,
+          117.5,
+          125.9
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 2,
+        "area_mm2": 40.56,
+        "border_on_crease": 0.99,
+        "at_xyz": [
+          122.8,
+          118.4,
+          123.2
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 1,
+        "area_mm2": 22.88,
+        "border_on_crease": 0.82,
+        "at_xyz": [
+          138.6,
+          119.8,
+          119.1
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 1,
+        "area_mm2": 22.63,
+        "border_on_crease": 0.85,
+        "at_xyz": [
+          125.1,
+          120.5,
+          116.7
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 20.32,
+        "border_on_crease": 0.99,
+        "at_xyz": [
+          134.3,
+          119.3,
+          107.4
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 4,
+        "area_mm2": 2.26,
+        "border_on_crease": 0.6,
+        "at_xyz": [
+          126.0,
+          120.2,
+          118.1
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 4,
+        "area_mm2": 2.15,
+        "border_on_crease": 0.64,
+        "at_xyz": [
+          139.6,
+          119.7,
+          120.4
+        ]
+      }
+    ],
+    "declared_islands": [
+      {
+        "slot": 2,
+        "inside_slot": 3,
+        "area_mm2": 70.71,
+        "border_on_crease": 0.48,
+        "at_xyz": [
+          115.8,
+          134.2,
+          45.1
+        ],
+        "declared": "glue face"
+      }
+    ],
+    "thin_islands": [],
+    "soles": {
+      "flat_0.6mm_mm2": 356.1,
+      "footprint_1.5mm_mm2": 401.2,
+      "ratio": 0.888
+    },
+    "pause_plan": {
+      "tilt_x": 0.0,
+      "max_colours_at_one_height": 3
+    },
+    "slice": {
+      "dir": "..\\models\\parts\\Family70-Dad-U1_slice",
+      "verify_gcode_exit": 0
+    }
+  },
+  "verdict": "PASS"
+}

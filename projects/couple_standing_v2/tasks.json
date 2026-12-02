@@ -1,0 +1,135 @@
+{
+  "note": "Tripo web-UI task ids. NEVER DELETE - there is no task-listing endpoint.",
+  "tasks": [
+    {
+      "n": 1,
+      "version": "full standing figure, red (no maroon)",
+      "task_id": "9102f8b8-a3ab-46ba-8d02-b91152bb419f",
+      "url": "https://studio.tripo3d.ai/workspace/generate/9102f8b8-a3ab-46ba-8d02-b91152bb419f",
+      "inputs": {
+        "front": "views_full/front.png",
+        "left": "views_full/bride_side.png",
+        "right": "views_full/groom_side.png",
+        "back": "views_full/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1640,
+      "balance_after": 1585,
+      "started": "2026-11-17",
+      "downloaded": "models/standing_full_h31.glb",
+      "faces": 1888326
+    },
+    {
+      "n": 2,
+      "version": "bust, red (no maroon)",
+      "task_id": "318d7172-bee7-4516-9d72-897661a2ed06",
+      "url": "https://studio.tripo3d.ai/workspace/generate/318d7172-bee7-4516-9d72-897661a2ed06",
+      "inputs": {
+        "front": "views_bust/front.png",
+        "left": "views_bust/bride_side.png",
+        "right": "views_bust/groom_side.png",
+        "back": "views_bust/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1585,
+      "balance_after": 1530,
+      "started": "2026-11-17",
+      "downloaded": "models/standing_bust_h31.glb",
+      "faces": 1936814
+    },
+    {
+      "n": 3,
+      "version": "bust v2 - fresh ChatGPT bust from the customer photo (chat 'Create Bust Figurine Image'), red, no maroon",
+      "task_id": "9fccb1c4-c95f-4bd1-aa4b-0e6a061278fc",
+      "url": "https://studio.tripo3d.ai/workspace/generate/9fccb1c4-c95f-4bd1-aa4b-0e6a061278fc",
+      "inputs": {
+        "front": "views_bust2/front.png",
+        "left": "views_bust2/bride_side.png",
+        "right": "views_bust2/groom_side.png",
+        "back": "views_bust2/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1530,
+      "balance_after": 1475,
+      "started": "2026-11-17",
+      "downloaded": "models/standing_bust2_h31.glb",
+      "faces": 1888284
+    },
+    {
+      "n": 4,
+      "version": "bust v4 - bride face matched to photo, long jasmine plait down her BACK, skin recoloured to measured Apricot #DEA485",
+      "task_id": "a5401d1b-6682-46e8-a503-2e1178f5d6f8",
+      "url": "https://studio.tripo3d.ai/workspace/generate/a5401d1b-6682-46e8-a503-2e1178f5d6f8",
+      "inputs": {
+        "front": "views_bust4/front.png",
+        "left": "views_bust4/bride_side.png",
+        "right": "views_bust4/groom_side.png",
+        "back": "views_bust4/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1475,
+      "balance_after": 1420,
+      "started": "2026-11-17",
+      "downloaded": "models/standing_bust4_h31.glb",
+      "faces": 1996062
+    },
+    {
+      "n": 5,
+      "version": "BRIDE ONLY bust (more face detail), from bust v4 art; jasmine plait at back; skin #DEA485",
+      "task_id": "baab37ac-4584-4c97-b912-a9d336862dc0",
+      "url": "https://studio.tripo3d.ai/workspace/generate/baab37ac-4584-4c97-b912-a9d336862dc0",
+      "inputs": {
+        "front": "views_bride/front.png",
+        "left": "views_bride/faces_left.png",
+        "right": "views_bride/faces_right.png",
+        "back": "views_bride/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1420,
+      "balance_after": 1365,
+      "started": "2026-11-17",
+      "downloaded": "models/standing_bride_h31_try1.glb (first result)",
+      "faces": 1979246,
+      "free_retry": "2026-11-17 ~19:26, same task id, free (balance stayed 1315); user judged try 1 not good"
+    },
+    {
+      "n": 6,
+      "version": "BRIDE ONLY v2 - corrected head-to-shoulder proportions (v1 head looked oversized); face from both photos",
+      "task_id": "c6224e2e-4d6c-4dd8-9224-162e4f516731",
+      "url": "https://studio.tripo3d.ai/workspace/generate/c6224e2e-4d6c-4dd8-9224-162e4f516731",
+      "inputs": {
+        "front": "views_bride2/front.png",
+        "left": "views_bride2/faces_left.png",
+        "right": "views_bride2/faces_right.png",
+        "back": "views_bride2/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1315,
+      "balance_after": 1260,
+      "started": "2026-11-17",
+      "downloaded": "models/standing_bride_v2_h31.glb",
+      "faces": 1954458
+    },
+    {
+      "task_id": "fe2855e8-86a2-4715-973b-554fbf4ee99a",
+      "model": "H3.1 multi-view",
+      "credits": 55,
+      "date": "2026-11-18",
+      "job": "pixar standing couple (studio prompt)",
+      "inputs": {
+        "front": "pixar/views/front.png",
+        "left": "pixar/views/faces_left.png (bride near)",
+        "right": "pixar/views/faces_right.png (groom near)",
+        "back": "pixar/views/back.png"
+      },
+      "balance_after": 1095
+    }
+  ],
+  "note_balance": "Balance fell 1365 -> 1315 between 19:22 and 19:26 from a job not started here (task 27d235b8, \"...grey-hair-and-glasses...\"), likely the user's own."
+}

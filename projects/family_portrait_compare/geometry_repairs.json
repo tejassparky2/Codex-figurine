@@ -1,0 +1,52 @@
+{
+  "meshy": {
+    "before": {
+      "watertight": true,
+      "winding_consistent": true,
+      "faces": 1333730,
+      "vertices": 666751
+    },
+    "after": {
+      "vertices": 666751,
+      "faces": 1333730,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_bodies": 1,
+      "extents_mm": [
+        181.6271992871285,
+        139.27086634354328,
+        150.0
+      ],
+      "repair_nearest_vertex_max_mm": 0.0,
+      "repair_nearest_vertex_mean_mm": 0.0
+    },
+    "source_preserved": true
+  },
+  "tripo": {
+    "before": {
+      "watertight": false,
+      "winding_consistent": false,
+      "faces": 1923801,
+      "vertices": 961871
+    },
+    "after": {
+      "vertices": 961861,
+      "faces": 1923782,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_bodies": 1,
+      "extents_mm": [
+        172.1956024169922,
+        116.34722137451172,
+        150.0
+      ],
+      "repair_nearest_vertex_max_mm": 7.873701951121892e-06,
+      "repair_nearest_vertex_mean_mm": 2.1772908906857855e-06
+    },
+    "source_preserved": true
+  }
+}

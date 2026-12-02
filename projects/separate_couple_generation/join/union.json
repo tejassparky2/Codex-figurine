@@ -1,0 +1,12 @@
+{
+  "suffix": "_c3",
+  "volume_mm3": 163541.03367478697,
+  "genus": 33,
+  "topology": {
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "body_count": 1,
+    "is_watertight": true,
+    "welded_vertices": 1880739
+  }
+}

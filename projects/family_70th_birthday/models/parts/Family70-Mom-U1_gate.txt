@@ -1,0 +1,31 @@
+  tilting +0.0 deg about X -> Family70-Mom-U1_tilt+0.0.3mf
+  "C:\Program Files\OrcaSlicer\orca-slicer.exe" --slice 0 --outputdir C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1_slice --export-3mf sliced.3mf --load-settings C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1_slice\profiles\machine.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1_slice\profiles\process.json --load-filaments C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1_slice\profiles\filament.json C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1_slice\Family70-Mom-U1_tilt+0.0.3mf
+  exit 0 after 21.5 s; G-code: plate_1.gcode
+plate_1.gcode: 590 tool changes, 0 pauses
+  T0: model extrusion z    0.25 -   89.25 mm,    1.35 m filament
+  T1: model extrusion z    4.65 -  123.45 mm,    3.02 m filament
+  T2: model extrusion z   10.45 -  111.45 mm,    2.26 m filament
+  T3: model extrusion z   70.65 -  137.25 mm,    5.73 m filament
+  mesh at tilt +0.0 deg, scale 1.000:
+    ok  slot 1 #C8202C         mesh z    0.00-  89.29   T0 z    0.25-  89.25
+    ok  slot 2 #DEA485         mesh z    4.37- 123.43   T1 z    4.65- 123.45
+    ok  slot 3 #F4F4F2         mesh z   10.15- 111.30   T2 z   10.45- 111.45
+    ok  slot 4 #141414         mesh z   70.40- 137.25   T3 z   70.65- 137.25
+  paint check alignment: placement from sliced.3mf; median distance 0.230 mm
+  paint check: 57696 outer-wall samples on the surface, 677 on the wrong tool (1.17 %)
+    worst heights: z~108 mm (42), z~110 mm (37), z~98 mm (35), z~62 mm (35), z~74 mm (34), z~78 mm (30)
+RESULT: PASS
+Family70-Mom-U1.3mf: 1,091,420 faces, [48.39, 47.99, 137.26] mm
+  FAIL  11 enclosed islands >= 15.0 mm2 whose border is mostly NOT on a sculpted crease: likely paint leaks (list in json)
+  FAIL  soles: flat contact 259 of 324 mm2 (80 %) < 80 %: plane-cut the bottom 1-1.5 mm
+  warn  4 specks < 0.3 mm2 (0.02 mm2 total)
+  warn  22 enclosed islands to review in the close-ups
+        island slot 1 #C8202C inside slot 2 #DEA485: 483.49 mm2, border 100 % on crease, at [135.2, 140.5, 2.4]
+        island slot 1 #C8202C inside slot 3 #F4F4F2: 184.38 mm2, border 17 % on crease, at [136.8, 137.4, 63.7]
+        island slot 1 #C8202C inside slot 3 #F4F4F2: 151.87 mm2, border 37 % on crease, at [138.4, 136.2, 53.8]
+        island slot 1 #C8202C inside slot 3 #F4F4F2: 146.99 mm2, border 5 % on crease, at [136.5, 135.2, 68.0]
+        island slot 1 #C8202C inside slot 3 #F4F4F2: 146.13 mm2, border 13 % on crease, at [138.3, 136.3, 59.9]
+        island slot 3 #F4F4F2 inside slot 1 #C8202C: 132.4 mm2, border 1 % on crease, at [136.1, 135.0, 70.1]
+        island slot 1 #C8202C inside slot 3 #F4F4F2: 130.94 mm2, border 20 % on crease, at [138.8, 136.6, 57.0]
+        island slot 3 #F4F4F2 inside slot 1 #C8202C: 120.62 mm2, border 33 % on crease, at [138.6, 136.5, 55.4]
+RESULT: FAIL   (Family70-Mom-U1_gate.json)

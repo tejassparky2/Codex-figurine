@@ -1,0 +1,110 @@
+{
+ "dad_front": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 4,
+  "volume_mm3": 234.9,
+  "faces": 159654,
+  "size_mm": [
+   34.92,
+   5.36,
+   11.08
+  ],
+  "flat_contact_mm2": 1.6,
+  "overhang_over45_mm2": 84.65,
+  "orientation": "standing up as worn, rolled -11.0 deg so both lens bottoms touch the plate",
+  "plate_contact_mm2": 9.0
+ },
+ "dad_armL": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 0,
+  "volume_mm3": -102.3,
+  "faces": 102764,
+  "size_mm": [
+   23.76,
+   6.4,
+   2.91
+  ],
+  "flat_contact_mm2": 0.0,
+  "overhang_over45_mm2": 44.85,
+  "orientation": "standing on its straight bottom edge, inner (glue) side vertical",
+  "plate_contact_mm2": 0.0
+ },
+ "dad_armR": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 0,
+  "volume_mm3": -100.8,
+  "faces": 103260,
+  "size_mm": [
+   23.92,
+   5.92,
+   3.04
+  ],
+  "flat_contact_mm2": 0.0,
+  "overhang_over45_mm2": 40.19,
+  "orientation": "standing on its straight bottom edge, inner (glue) side vertical",
+  "plate_contact_mm2": 0.0
+ },
+ "mom_front": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 3,
+  "volume_mm3": 226.8,
+  "faces": 159996,
+  "size_mm": [
+   33.69,
+   5.53,
+   10.68
+  ],
+  "flat_contact_mm2": 1.6,
+  "overhang_over45_mm2": 85.53,
+  "orientation": "standing up as worn, rolled +8.0 deg so both lens bottoms touch the plate",
+  "plate_contact_mm2": 9.4
+ },
+ "mom_armL": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 0,
+  "volume_mm3": -123.2,
+  "faces": 121832,
+  "size_mm": [
+   24.35,
+   8.09,
+   3.3
+  ],
+  "flat_contact_mm2": 0.0,
+  "overhang_over45_mm2": 45.34,
+  "orientation": "standing on its straight bottom edge, inner (glue) side vertical",
+  "plate_contact_mm2": 0.0
+ },
+ "mom_armR": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 0,
+  "volume_mm3": -109.5,
+  "faces": 105404,
+  "size_mm": [
+   19.48,
+   8.44,
+   3.38
+  ],
+  "flat_contact_mm2": 0.0,
+  "overhang_over45_mm2": 36.0,
+  "orientation": "standing on its straight bottom edge, inner (glue) side vertical",
+  "plate_contact_mm2": 0.0
+ }
+}

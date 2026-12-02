@@ -1,0 +1,685 @@
+{
+ "status": "FAIL",
+ "fail": 97,
+ "rows": [
+  {
+   "id": "r10-gp-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "not",
+   "note": ""
+  },
+  {
+   "id": "r10-gp-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-gp-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-gp-4",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-gp-5",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-gpbody-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-gpbody-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-gpbody-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-girl-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-girl-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-girl-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-girl-4",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-girl-5",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-dad-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-dad-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-dad-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-4",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-5",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-6",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-7",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-8",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-9",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-10",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-11",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-12",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-13",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-14",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r10-momboy-15",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-4",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-5",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-6",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-7",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-8",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-9",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-10",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-11",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-gp-12",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-4",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-5",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-6",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-7",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-8",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-9",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-girl-10",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-4",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-5",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-6",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-7",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-8",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-9",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-10",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-11",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-12",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-13",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-14",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-15",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-16",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-17",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-18",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-19",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-20",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-dad-21",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-boy-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-boy-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-boy-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-boy-4",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-boy-5",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-boy-6",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-boy-7",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-boy-8",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-1",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-2",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-3",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-4",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-5",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-6",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-7",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-8",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-9",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-10",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-11",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-12",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-13",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-14",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  },
+  {
+   "id": "r12-mom-15",
+   "status": "FAIL",
+   "detail": "ABSENT in every file given",
+   "kind": "clean_boundary",
+   "note": ""
+  }
+ ]
+}

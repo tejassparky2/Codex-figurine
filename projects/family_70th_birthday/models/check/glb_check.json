@@ -1,0 +1,16 @@
+{
+  "glb": "projects\\family_70th_birthday\\models\\h35_b81115a5.glb",
+  "faces": 4719628,
+  "vertices_raw": 2450606,
+  "vertices_welded": 2359378,
+  "degenerate_dropped": 0,
+  "size_mm": [
+    175.3,
+    55.64,
+    150.0
+  ],
+  "units_per_mm": 0.005704,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "bodies": 3
+}

@@ -1,0 +1,118 @@
+{
+  "meshy": {
+    "6color": {
+      "path": "output\\meshy_family_150mm_6color.3mf",
+      "sha256": "04a640d3bd907274eb74ac90d52515043a496d048a9ab85c28a890adbd1380e5",
+      "faces": 1531218,
+      "vertices": 765495,
+      "height_mm": 150.0,
+      "extents_mm": [
+        181.6272,
+        139.2708,
+        150.0
+      ],
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_bodies": 1,
+      "palette": [
+        "#FFFFFF",
+        "#17254F",
+        "#7BB7B4",
+        "#DEA16D",
+        "#202024",
+        "#B74E4B"
+      ],
+      "painted_project": false,
+      "build_items": 1,
+      "surface_layer_estimate": {
+        "layer_height_mm": 0.12,
+        "maximum_simultaneous_colors": 5,
+        "layers_exceeding_four": 252,
+        "first_exceeding_four_z_mm": 37.8,
+        "last_exceeding_four_z_mm": 83.39999999999999,
+        "note": "Conservative geometric surface estimate, not a sliced toolpath; two simple height swaps cannot solve overlapping colors."
+      }
+    },
+    "4color": {
+      "path": "output\\meshy_family_150mm_U1_4color.3mf",
+      "sha256": "8eae130c7a4e08b2561d2cb3e1b8c30bb6e954d3be1be3f1258c39f6a34f2de5",
+      "faces": 1531218,
+      "vertices": 765495,
+      "height_mm": 150.0,
+      "extents_mm": [
+        181.6272,
+        139.2708,
+        150.0
+      ],
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_bodies": 1,
+      "palette": [
+        "#FFFFFF",
+        "#17254F",
+        "#DEA16D",
+        "#202024"
+      ],
+      "painted_project": true,
+      "build_items": 1
+    }
+  },
+  "tripo": {
+    "6color": {
+      "path": "output\\tripo_family_150mm_6color.3mf",
+      "sha256": "0a8cf93b53f39d15f4ba0ba7f57df7128031b77464bc729d2cd73b2027bbc482",
+      "faces": 2387178,
+      "vertices": 1193559,
+      "height_mm": 150.0,
+      "extents_mm": [
+        172.1956,
+        116.3472,
+        150.0
+      ],
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_bodies": 1,
+      "palette": [
+        "#FFFFFF",
+        "#17254F",
+        "#7BB7B4",
+        "#DEA16D",
+        "#202024",
+        "#B74E4B"
+      ],
+      "painted_project": false,
+      "build_items": 1,
+      "surface_layer_estimate": {
+        "layer_height_mm": 0.12,
+        "maximum_simultaneous_colors": 5,
+        "layers_exceeding_four": 214,
+        "first_exceeding_four_z_mm": 40.44,
+        "last_exceeding_four_z_mm": 109.08,
+        "note": "Conservative geometric surface estimate, not a sliced toolpath; two simple height swaps cannot solve overlapping colors."
+      }
+    },
+    "4color": {
+      "path": "output\\tripo_family_150mm_U1_4color.3mf",
+      "sha256": "800ac798c6fe6f9c2a003720b083cfab03afe3df91e9a95257d50d8bb3854b2b",
+      "faces": 2387178,
+      "vertices": 1193559,
+      "height_mm": 150.0,
+      "extents_mm": [
+        172.1956,
+        116.3472,
+        150.0
+      ],
+      "watertight": true,
+      "winding_consistent": true,
+      "connected_bodies": 1,
+      "palette": [
+        "#FFFFFF",
+        "#17254F",
+        "#DEA16D",
+        "#202024"
+      ],
+      "painted_project": true,
+      "build_items": 1
+    }
+  }
+}

@@ -1,0 +1,8 @@
+loaded 997365 verts 1932358 faces
+welded 966143 verts; 2898537 adjacent pairs; concave folds >20deg: 69127
+  alpha-expansion pass 1: 41828 faces changed
+  alpha-expansion pass 2: 645 faces changed
+  alpha-expansion pass 3: 27 faces changed
+  alpha-expansion pass 4: 0 faces changed
+  islands < 0.75 mm2 merged: 266 faces
+wrote expA_baseline.npz  area %: #EEDDCF 13.4 #241F1B 25.2 #CF8045 19.0 #15173D 36.6 #739798 5.3 #B0232A 0.3 #2B1877 0.1

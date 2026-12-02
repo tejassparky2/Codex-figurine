@@ -1,0 +1,16 @@
+{
+  "tasks": [
+    {
+      "task_id": "b81115a5-2d98-4544-accd-39a1d97ae53f",
+      "created": "2026-12-01",
+      "kind": "image_to_model (Tripo Studio web, HD Model)",
+      "model": "H3.5 Preview",
+      "settings": "Ultra Mesh Quality on, Texture 4K, Remove Lighting on, PBR on, polycount 5,000,000, part completion off",
+      "input": "approved/family70_nobase_v1.png",
+      "credits": 60,
+      "balance_before": 1110,
+      "balance_after": 1050,
+      "studio_url": "https://studio.tripo3d.ai/workspace/generate/b81115a5-2d98-4544-accd-39a1d97ae53f"
+    }
+  ]
+}

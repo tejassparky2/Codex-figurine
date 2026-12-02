@@ -1,0 +1,19 @@
+{
+  "palette": [
+    "#C82020",
+    "#123C9C",
+    "#D8A13B",
+    "#FFFFFF",
+    "#E9AC70",
+    "#211913"
+  ],
+  "body_faces_preserved": 840862,
+  "head_transfer_distance_median_mm": 0.44172868121307163,
+  "final_scale": 1.0301127534610852,
+  "dimensions_mm": [
+    72.0654534045937,
+    49.66524007618962,
+    150.0
+  ],
+  "note": "Meshy file has no texture. Head colors transferred from independently registered Tripo bust and regularized; approximate boundaries need visual review."
+}

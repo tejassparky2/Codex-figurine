@@ -1,0 +1,33 @@
+pass r13 59 pass r14 51 of 127
+newly passing 18 r10-gp-4,r10-girl-1,r10-girl-4,r10-momboy-11,r12-gp-1,r12-gp-8,r12-girl-5,r12-dad-5,r12-dad-6,r12-dad-10,r12-boy-1,r12-boy-5,r12-mom-2,r12-mom-6,r13-gm-2,r13-gm-4,r13-gm-7,r14-boy-2
+newly failing 26
+colour gone from circle (expected colour not present) 15 r10-dad-2,r10-momboy-4,r10-momboy-5,r12-dad-12,r12-dad-13,r12-dad-14,r12-dad-15,r12-dad-17,r12-dad-18,r12-dad-19,r12-dad-20,r12-dad-21,r12-mom-8,r12-mom-9,r12-mom-10
+outline wiggle only 9 r10-gp-5,r12-gp-10,r12-boy-6,r12-boy-7,r12-mom-5,r13-dad-2,r14-dad-2,r14-boy-3,r14-mom-2
+other colours / islands 2 r12-gp-3,r12-gp-4
+  r10-gp-5 | silver|skin ragged (rms 0.000 mm, wiggle 0.00 rad/mm, 6 fragments over 4.5 mm)
+  r10-dad-2 | expected colour(s) not present: white
+  r10-momboy-4 | expected colour(s) not present: white
+  r10-momboy-5 | expected colour(s) not present: white
+  r12-gp-3 | 0.25 mm2 of other colours
+  r12-gp-4 | 0.34 mm2 of other colours
+  r12-gp-10 | skin|silver ragged (rms 0.000 mm, wiggle 0.00 rad/mm, 3 fragments over 2.6 mm)
+  r12-dad-12 | expected colour(s) not present: skin
+  r12-dad-13 | expected colour(s) not present: skin
+  r12-dad-14 | expected colour(s) not present: skin
+  r12-dad-15 | expected colour(s) not present: skin
+  r12-dad-17 | expected colour(s) not present: white
+  r12-dad-18 | expected colour(s) not present: white
+  r12-dad-19 | expected colour(s) not present: white
+  r12-dad-20 | expected colour(s) not present: white
+  r12-dad-21 | expected colour(s) not present: white
+  r12-boy-6 | white|skin ragged (rms 0.018 mm, wiggle 0.39 rad/mm, 0 fragments over 3.2 mm)
+  r12-boy-7 | white|skin ragged (rms 0.015 mm, wiggle 0.20 rad/mm, 0 fragments over 2.7 mm)
+  r12-mom-5 | skin|black ragged (rms 0.029 mm, wiggle 0.61 rad/mm, 0 fragments over 7.2 mm)
+  r12-mom-8 | expected colour(s) not present: white
+  r12-mom-9 | expected colour(s) not present: white
+  r12-mom-10 | expected colour(s) not present: white
+  r13-dad-2 | skin|white ragged (rms 0.020 mm, wiggle 0.20 rad/mm, 4 fragments over 33.1 mm)
+  r14-dad-2 | skin|white ragged (rms 0.015 mm, wiggle 0.22 rad/mm, 1 fragments over 6.2 mm)
+  r14-boy-3 | white|skin ragged (rms 0.013 mm, wiggle 0.29 rad/mm, 0 fragments over 5.5 mm)
+  r14-mom-2 | skin|white ragged (rms 0.021 mm, wiggle 0.16 rad/mm, 1 fragments over 25.9 mm)
+WORSE_IDS=r10-gp-5,r10-dad-2,r10-momboy-4,r10-momboy-5,r12-gp-3,r12-gp-4,r12-gp-10,r12-dad-12,r12-dad-13,r12-dad-14,r12-dad-15,r12-dad-17,r12-dad-18,r12-dad-19,r12-dad-20,r12-dad-21,r12-boy-6,r12-boy-7,r12-mom-5,r12-mom-8,r12-mom-9,r12-mom-10,r13-dad-2,r14-dad-2,r14-boy-3,r14-mom-2

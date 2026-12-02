@@ -1,0 +1,26 @@
+{
+  "palette": [
+    "#F1ECE1",
+    "#0E0E10",
+    "#BB1E10",
+    "#01387B",
+    "#E6BAA8",
+    "#FFCC33"
+  ],
+  "names": [
+    "Pure White",
+    "Black",
+    "Nuclear Red",
+    "Royal Blue",
+    "Apricot (skin)",
+    "Bahama Yellow (gold)"
+  ],
+  "area_percent": {
+    "#F1ECE1": 21.21,
+    "#0E0E10": 14.73,
+    "#BB1E10": 31.45,
+    "#01387B": 5.67,
+    "#E6BAA8": 13.43,
+    "#FFCC33": 13.5
+  }
+}

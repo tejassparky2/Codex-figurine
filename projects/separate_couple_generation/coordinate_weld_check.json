@@ -1,0 +1,14 @@
+{
+  "bride": {
+    "boundary_edges_after_coordinate_weld": 7,
+    "nonmanifold_edges_after_coordinate_weld": 3,
+    "watertight_after_coordinate_weld": false,
+    "note": "Diagnostic weld only; original preserved"
+  },
+  "groom": {
+    "boundary_edges_after_coordinate_weld": 6,
+    "nonmanifold_edges_after_coordinate_weld": 4,
+    "watertight_after_coordinate_weld": false,
+    "note": "Diagnostic weld only; original preserved"
+  }
+}

@@ -1,0 +1,101 @@
+  mode filter pass 1: 60143 candidate faces, 1017 changed
+  mode filter pass 2: 59625 candidate faces, 366 changed
+  mode filter pass 3: 59456 candidate faces, 188 changed
+mode filter done; 6639 eye faces protected
+specks round 1: 509 faces (19.6 mm2) -> neighbour colour
+specks round 2: 485 faces (19.4 mm2) -> neighbour colour
+specks round 3: 478 faces (19.2 mm2) -> neighbour colour
+specks round 4: 448 faces (18.8 mm2) -> neighbour colour
+specks round 5: 416 faces (18.5 mm2) -> neighbour colour
+specks round 6: 494 faces (19.7 mm2) -> neighbour colour
+contour split: 696050 -> 717966 faces, 10904 cut edges, 54 three-colour faces | watertight, 1 body, area 21636.649959 = 21636.649959 mm2 | faces whose label changed vs parent: 13328
+C:\Users\tejas\.venvs\e3d\Scripts\python.exe C:\Users\tejas\Documents\figurines\scripts\export_paint.py C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\grandpa\cs.npz C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1.3mf --palette #141414,#DEA485,#7FB2E5,#A0A0A0 --to-slot 1,0,2,2,3,0,0,0,0,0 --tilt-x -34.5 --name Family70-Grandpa --no-gate
+wrote C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1.3mf: 717,966 faces, #141414 27.37 %, #DEA485 13.48 %, #7FB2E5 16.99 %, #A0A0A0 42.16 %
+{
+ "part": "grandpa",
+ "tilt_x": -34.5,
+ "merges": [],
+ "heads": [
+  {
+   "tool": "T0",
+   "colours": [
+    "black",
+    "black",
+    "black",
+    "black",
+    "black",
+    "black"
+   ],
+   "spools": [
+    "Black",
+    "Black",
+    "Black",
+    "Black",
+    "Black",
+    "Black"
+   ]
+  },
+  {
+   "tool": "T1",
+   "colours": [
+    "skin",
+    "skin",
+    "skin"
+   ],
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T2",
+   "colours": [
+    "lightblue",
+    "white",
+    "white"
+   ],
+   "spools": [
+    "Light blue",
+    "Pure White",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T3",
+   "colours": [
+    "silver",
+    "silver"
+   ],
+   "spools": [
+    "Simply Silver",
+    "Simply Silver"
+   ]
+  }
+ ],
+ "pauses_at_tilt": [
+  {
+   "head": "T2",
+   "from": "lightblue",
+   "to": "white",
+   "between_mm": [
+    91.24,
+    103.41
+   ]
+  }
+ ],
+ "to_slot": [
+  1,
+  0,
+  2,
+  2,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 0
+}

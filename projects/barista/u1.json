@@ -1,0 +1,31 @@
+{
+  "palette": [
+    "#F4F2ED",
+    "#3B281D",
+    "#1C1C1C",
+    "#E8A87C",
+    "#A5AAAE"
+  ],
+  "names": [
+    "white",
+    "dark brown",
+    "black",
+    "apricot skin",
+    "silver"
+  ],
+  "area_percent": {
+    "#F4F2ED": 32.84,
+    "#3B281D": 22.23,
+    "#1C1C1C": 17.34,
+    "#E8A87C": 12.79,
+    "#A5AAAE": 14.8
+  },
+  "merged": "tan -> dark brown",
+  "toolheads": {
+    "1": "white",
+    "2": "dark brown",
+    "4": "silver",
+    "3": "blue below the M600, apricot skin above it"
+  },
+  "m600_mm": 68.0
+}

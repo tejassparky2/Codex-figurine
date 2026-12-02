@@ -1,0 +1,26 @@
+{
+  "palette": [
+    "#F4F2ED",
+    "#3B281D",
+    "#A0683C",
+    "#1C1C1C",
+    "#E8A87C",
+    "#A5AAAE"
+  ],
+  "names": [
+    "white",
+    "dark brown",
+    "tan",
+    "black",
+    "apricot skin",
+    "silver"
+  ],
+  "area_percent": {
+    "#F4F2ED": 32.91,
+    "#3B281D": 15.31,
+    "#A0683C": 6.92,
+    "#1C1C1C": 27.87,
+    "#E8A87C": 12.75,
+    "#A5AAAE": 4.24
+  }
+}

@@ -1,0 +1,4 @@
+{"task": "6e467a7b-e596-4933-bb9c-080d0d554ec7", "url": "https://studio.tripo3d.ai/workspace/generate/6e467a7b-e596-4933-bb9c-080d0d554ec7",
+ "model": "H3.1 HD, multi-view", "credits": 55, "balance_after": 985, "started": "2026-11-18",
+ "inputs": {"Front": "approved/front.png", "Left": "approved/faces_left.png", "Right": "approved/faces_right.png", "Back": "approved/back.png"},
+ "note": "Groom's outfit (sherwani, turban, shoes) recoloured to Imperial Red #6E0B05 in ChatGPT; user approved the 4 views 2026-11-18."}

@@ -1,0 +1,48 @@
+{
+ "dad": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 3,
+  "volume_mm3": 554.7,
+  "faces": 399464,
+  "size_mm": [
+   41.15,
+   15.39,
+   29.07
+  ],
+  "flat_contact_mm2": 0.5,
+  "overhang_over45_mm2": 105.61,
+  "thickness_mm": {
+   "area_under_0.8": 237.01,
+   "area_under_1.2": 476.48,
+   "p1": 0.16,
+   "median": 1.41
+  },
+  "decimated_from_faces": 557936
+ },
+ "mom": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 7,
+  "volume_mm3": 571.2,
+  "faces": 399278,
+  "size_mm": [
+   44.55,
+   14.88,
+   29.24
+  ],
+  "flat_contact_mm2": 0.4,
+  "overhang_over45_mm2": 107.35,
+  "thickness_mm": {
+   "area_under_0.8": 255.98,
+   "area_under_1.2": 481.47,
+   "p1": 0.15,
+   "median": 1.35
+  },
+  "decimated_from_faces": 571740
+ }
+}

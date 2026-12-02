@@ -1,0 +1,13 @@
+islands (before): 0 faces re-coloured (1 s)
+edge smoothing: 32077 boundary vertices, 462805 band faces, 24871859 vertex pairs (12 s)
+   skin   edge: exact cut through 17967 faces
+   black  edge: exact cut through 15927 faces
+   white  edge: exact cut through 31879 faces
+   green  edge: exact cut through 24962 faces
+   yellow edge: exact cut through 11425 faces
+edges done: 102160 faces cut (14 s)
+   black  on green  0.322 mm2 at (-1.8 0.4 123.5) -> green
+   + 82 patches below 0.1 mm2
+islands (after smoothing): 1926 faces re-coloured (17 s)
+faces 1963226, area 29358.1209 -> 29358.1209, edges not shared by 2: 0
+label areas {'skin': 2486.4, 'black': 4477.3, 'white': 4813.4, 'green': 11379.8, 'yellow': 6201.3}

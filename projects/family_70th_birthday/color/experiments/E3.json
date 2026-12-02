@@ -1,0 +1,58 @@
+{
+ "grandpa": {
+  "islands_face": 37,
+  "islands_face_mm2": 5.58,
+  "islands_body": 78,
+  "islands_body_mm2": 6.22,
+  "disallowed_mm2": 0.0,
+  "ragged_face": 13.0
+ },
+ "grandma": {
+  "islands_face": 44,
+  "islands_face_mm2": 2.74,
+  "islands_body": 181,
+  "islands_body_mm2": 6.38,
+  "disallowed_mm2": 0.0,
+  "ragged_face": 14.4
+ },
+ "dad": {
+  "islands_face": 13,
+  "islands_face_mm2": 1.81,
+  "islands_body": 298,
+  "islands_body_mm2": 6.13,
+  "disallowed_mm2": 0.0,
+  "ragged_face": 6.0
+ },
+ "girl": {
+  "islands_face": 23,
+  "islands_face_mm2": 2.87,
+  "islands_body": 58,
+  "islands_body_mm2": 3.24,
+  "disallowed_mm2": 0.0,
+  "ragged_face": 4.5
+ },
+ "mom": {
+  "islands_face": 18,
+  "islands_face_mm2": 3.34,
+  "islands_body": 136,
+  "islands_body_mm2": 6.29,
+  "disallowed_mm2": 0.0,
+  "ragged_face": 5.5
+ },
+ "boy": {
+  "islands_face": 6,
+  "islands_face_mm2": 0.37,
+  "islands_body": 14,
+  "islands_body_mm2": 1.34,
+  "disallowed_mm2": 0.0,
+  "ragged_face": 7.7
+ },
+ "TOTAL": {
+  "islands_face": 141,
+  "islands_face_mm2": 16.71,
+  "islands_body": 765,
+  "islands_body_mm2": 29.6,
+  "disallowed_mm2": 0.0,
+  "ragged_face": 51.1
+ }
+}

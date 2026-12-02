@@ -1,0 +1,22 @@
+{
+  "body": {
+    "vertices": 350654,
+    "faces": 701335,
+    "boundary": 1,
+    "nonmanifold": 8,
+    "collapsed_edge_lengths_mm": [
+      0.08186838775873184,
+      0.13545818626880646,
+      0.1607368141412735
+    ],
+    "volume_mm3": 148683.50268164466
+  },
+  "tripo": {
+    "vertices": 339146,
+    "faces": 678338,
+    "boundary": 0,
+    "nonmanifold": 0,
+    "collapsed_edge_lengths_mm": [],
+    "volume_mm3": 14519.415021896322
+  }
+}

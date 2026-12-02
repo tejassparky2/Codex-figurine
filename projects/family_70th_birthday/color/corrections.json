@@ -1,0 +1,167 @@
+[
+ {
+  "note": "grandpa hinge block underside was skin",
+  "person": "grandpa",
+  "at": [
+   -81.0,
+   -11.0,
+   119.5
+  ],
+  "radius": 1.4,
+  "mode": "brush",
+  "from": [
+   "skin"
+  ],
+  "to": "black"
+ },
+ {
+  "note": "R11 owner circle: grey strand under grandpa's temple arm (art: sideburn ends at the ear) -> skin",
+  "person": "grandpa",
+  "at": [
+   -79.14,
+   -10.39,
+   116.27
+  ],
+  "radius": 0.8,
+  "to": "skin",
+  "mode": "brush",
+  "from": [
+   "silver"
+  ]
+ },
+ {
+  "note": "R11 temple strand (mid)",
+  "person": "grandpa",
+  "at": [
+   -79.0,
+   -10.3,
+   115.1
+  ],
+  "radius": 0.8,
+  "to": "skin",
+  "mode": "brush",
+  "from": [
+   "silver"
+  ]
+ },
+ {
+  "note": "R11 temple strand (low)",
+  "person": "grandpa",
+  "at": [
+   -78.84,
+   -10.21,
+   113.98
+  ],
+  "radius": 0.8,
+  "to": "skin",
+  "mode": "brush",
+  "from": [
+   "silver"
+  ]
+ },
+ {
+  "note": "R11 owner circle: black blob in grandpa's right eye white at the outer corner -> white",
+  "person": "grandpa",
+  "at": [
+   -71.02,
+   -21.05,
+   117.19
+  ],
+  "radius": 0.22,
+  "to": "white",
+  "mode": "brush",
+  "from": [
+   "black"
+  ]
+ },
+ {
+  "note": "R11 eye-corner blob (2)",
+  "person": "grandpa",
+  "at": [
+   -70.5,
+   -20.27,
+   117.14
+  ],
+  "radius": 0.22,
+  "to": "white",
+  "mode": "brush",
+  "from": [
+   "black"
+  ]
+ },
+ {
+  "note": "R11 owner circle: grey patch on grandpa's trousers at the pocket -> black",
+  "person": "grandpa",
+  "at": [
+   -70.5,
+   -10.1,
+   62.25
+  ],
+  "radius": 1.8,
+  "to": "black",
+  "mode": "brush",
+  "from": [
+   "silver"
+  ]
+ },
+ {
+  "note": "R12 owner circle: grey sideburn strand under grandpa's temple arm (upper) -> skin",
+  "person": "grandpa",
+  "at": [
+   -79.1,
+   -10.3,
+   116.1
+  ],
+  "radius": 1.7,
+  "to": "skin",
+  "mode": "brush",
+  "from": [
+   "silver"
+  ]
+ },
+ {
+  "note": "R12 temple strand (lower)",
+  "person": "grandpa",
+  "at": [
+   -79.4,
+   -9.4,
+   114.1
+  ],
+  "radius": 1.7,
+  "to": "skin",
+  "mode": "brush",
+  "from": [
+   "silver"
+  ]
+ },
+ {
+  "note": "R12 owner circle: grandpa's outer eye corner, white wedge between two lash strokes -> one lash",
+  "person": "grandpa",
+  "at": [
+   -71.06,
+   -21.0,
+   117.25
+  ],
+  "radius": 0.18,
+  "to": "black",
+  "mode": "brush",
+  "from": [
+   "white"
+  ]
+ },
+ {
+  "note": "R12 owner circle: skin island inside the girl's hair at her jaw -> hair",
+  "person": "girl",
+  "at": [
+   16.79,
+   -7.17,
+   54.3
+  ],
+  "radius": 0.5,
+  "to": "black",
+  "mode": "brush",
+  "from": [
+   "skin"
+  ]
+ }
+]

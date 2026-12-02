@@ -1,0 +1,43 @@
+dad sideburns shortened: 1,310 faces black -> skin
+  smooth_mm r 0.8 round 0: 6,804 faces voted, 257 changed, 1 s
+  smooth_mm r 0.8 round 1: 6,700 faces voted, 108 changed, 1 s
+  smooth_mm r 0.35 round 0: 201,672 faces voted, 11,081 changed, 31 s
+  smooth_mm r 0.35 round 1: 197,068 faces voted, 3,965 changed, 31 s
+  smooth_mm r 0.2 round 0: 234,238 faces voted, 12,116 changed, 20 s
+  smooth_mm r 0.2 round 1: 228,518 faces voted, 5,827 changed, 19 s
+  smooth_mm r 0.45 round 0: 1,738 faces voted, 221 changed, 0 s
+  smooth_mm r 0.45 round 1: 1,658 faces voted, 46 changed, 0 s
+wrote whole/r13_t.npz: 32,791 faces changed
+  despeck round 0: 262 pieces < 0.6 mm2, 1,294 faces changed
+  despeck round 1: 2 pieces < 0.6 mm2, 6 faces changed
+  despeck round 0: 1 pieces < 1.5 mm2, 52 faces changed
+wrote whole/r13_final.npz: 1,340 faces changed
+person   isl_face     mm2 isl_body     mm2 disallow  ragged
+grandpa         1    1.36        5    1.47     0.00     6.7
+grandma         0    0.00      108    3.33     0.00     5.9
+dad             0    0.00      252    3.39     0.00     3.8
+girl            1    0.41       27    0.94     0.00     9.4
+mom             0    0.00       82    2.11     0.00     5.3
+boy             5    1.51        5    1.51     0.00     7.4
+TOTAL           7    3.28      479   12.75     0.00    38.5
+round 0: 1128 findings {'island': 459, 'strand': 668, 'jaggy': 1}, 0 faces changed, 102 s
+recall: 15/17 owner circles have an automatic finding
+  r13-gp-1       missed
+  r13-gp-2       FOUND island,strand
+  r13-gp-3       FOUND strand
+  r13-gm-1       missed
+  r13-gm-2       FOUND island,strand
+  r13-gm-3       FOUND strand
+  r13-gm-4       FOUND island,strand
+  r13-gm-6       FOUND island,strand
+  r13-gm-7       FOUND island,strand
+  r13-dad-1      FOUND island,strand
+  r13-dad-2      FOUND island,strand
+  r13-dad-3      FOUND island,strand
+  r13-dad-5      FOUND island,strand
+  r13-mom-1      FOUND island,strand
+  r13-mom-2      FOUND island
+  r13-mom-3      FOUND strand
+  r13-mom-4      FOUND island,strand
+findings in the last round: 1128
+EXIT 0

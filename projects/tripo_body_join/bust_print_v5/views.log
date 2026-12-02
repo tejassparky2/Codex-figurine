@@ -1,0 +1,17 @@
+render_3mf: couple_bust_ponytail_120mm.3mf
+  963,902 vertices, 1,927,844 faces, 6 colour(s)
+  face distribution (count / area):
+    #F4F2ED    26.53%  /   23.80%
+    #3B281D    12.90%  /   11.34%
+    #B5212B    27.28%  /   37.66%
+    #1E3A9E     2.08%  /    2.63%
+    #E8A87C     8.41%  /    8.67%
+    #D4A72C    22.80%  /   15.90%
+  rendering 0 deg
+  rendering 45 deg
+  rendering 135 deg
+  rendering 180 deg
+  rendering 270 deg
+  -> output\couple_bust_ponytail_120mm_views.png
+
+  Open it. Compare against the approved render before shipping.

@@ -1,0 +1,12 @@
+{
+  "r_in": -5.0,
+  "r_cross": -1.5,
+  "r_out": 0.5,
+  "r_full": 0.0,
+  "r_free": 3.0,
+  "offset_mm": 0.9,
+  "near_mm": 9.0,
+  "cap_mm": 9.0,
+  "moved": 620594,
+  "max_move_mm": 6.916473106509942
+}

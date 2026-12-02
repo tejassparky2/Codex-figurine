@@ -1,0 +1,6 @@
+TOPOLOGY {'open_edges': 0, 'non_manifold_edges': 2, 'body_count': 1, 'is_watertight': False, 'welded_vertices': 1127572} HEAD PRESERVATION {'sampled_upper_head_vertices': 49051, 'mean_distance_mm': 0.0021155522588843347, 'p99_distance_mm': 0.07269793155509738, 'maximum_distance_mm': 0.6051448780998083}
+Traceback (most recent call last):
+  File "C:\Users\tejas\Documents\figurines\projects\couple_v3\repair.py", line 22, in <module>
+    if preservation['p99_distance_mm']>.06 or preservation['maximum_distance_mm']>.35:raise RuntimeError('Repair changed the head surface too much')
+                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Repair changed the head surface too much

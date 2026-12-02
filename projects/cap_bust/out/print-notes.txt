@@ -1,0 +1,6 @@
+Snapmaker U1 project: cap bust, 120 mm tall, scale 100%. Four heads, no pauses, no hand-painting:
+T1 Apricot (skin) #E6BAA8
+T2 Black (hair, brows, eyes, cap logo) #0E0E10
+T3 Pure White (cap, teeth, eye whites, chest logo) #F1ECE1
+T4 Royal Blue (shirt) #01387B
+Print tilted back -34.5 deg about X (face toward the sky) so tree supports land on the back and shoulders, never the face; support the cap brim underside. Select your real U1 printer, nozzle and PLA+ presets in Snapmaker Orca.

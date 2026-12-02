@@ -1,0 +1,76 @@
+{
+ "part": "boy",
+ "tilt_x": -34.5,
+ "merges": [],
+ "heads": [
+  {
+   "tool": "T0",
+   "colours": [
+    "white",
+    "white",
+    "white"
+   ],
+   "spools": [
+    "Pure White",
+    "Pure White",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T1",
+   "colours": [
+    "tan",
+    "lightblue"
+   ],
+   "spools": [
+    "Tan",
+    "Light blue"
+   ]
+  },
+  {
+   "tool": "T2",
+   "colours": [
+    "skin",
+    "skin"
+   ],
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T3",
+   "colours": [
+    "black"
+   ],
+   "spools": [
+    "Black"
+   ]
+  }
+ ],
+ "pauses_at_tilt": [
+  {
+   "head": "T1",
+   "from": "tan",
+   "to": "lightblue",
+   "between_mm": [
+    44.96,
+    70.55
+   ]
+  }
+ ],
+ "to_slot": [
+  2,
+  3,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 7650
+}

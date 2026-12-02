@@ -1,0 +1,81 @@
+  mode filter pass 1: 57008 candidate faces, 703 changed
+  mode filter pass 2: 55471 candidate faces, 218 changed
+  mode filter pass 3: 55148 candidate faces, 125 changed
+mode filter done; 5669 eye faces protected
+specks round 1: 373 faces (9.5 mm2) -> neighbour colour
+specks round 2: 321 faces (8.9 mm2) -> neighbour colour
+specks round 3: 284 faces (7.8 mm2) -> neighbour colour
+specks round 4: 248 faces (6.7 mm2) -> neighbour colour
+specks round 5: 202 faces (5.3 mm2) -> neighbour colour
+specks round 6: 233 faces (5.7 mm2) -> neighbour colour
+contour split: 591662 -> 613002 faces, 10662 cut edges, 8 three-colour faces | watertight, 1 body, area 21160.121806 = 21160.121806 mm2 | faces whose label changed vs parent: 12920
+C:\Users\tejas\.venvs\e3d\Scripts\python.exe C:\Users\tejas\Documents\figurines\scripts\export_paint.py C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\dad\cs.npz C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Dad-U1.3mf --palette #F4F4F2,#DEA485,#C49A6C,#141414 --to-slot 1,3,0,0,0,0,0,0,2,0 --tilt-x -34.5 --name Family70-Dad --no-gate
+wrote C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Dad-U1.3mf: 613,002 faces, #F4F4F2 33.58 %, #DEA485 20.92 %, #C49A6C 16.52 %, #141414 28.99 %
+{
+ "part": "dad",
+ "tilt_x": -34.5,
+ "merges": [],
+ "heads": [
+  {
+   "tool": "T0",
+   "colours": [
+    "white",
+    "white",
+    "white",
+    "white"
+   ],
+   "spools": [
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T1",
+   "colours": [
+    "skin",
+    "skin",
+    "skin"
+   ],
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T2",
+   "colours": [
+    "tan"
+   ],
+   "spools": [
+    "Tan"
+   ]
+  },
+  {
+   "tool": "T3",
+   "colours": [
+    "black"
+   ],
+   "spools": [
+    "Black"
+   ]
+  }
+ ],
+ "pauses_at_tilt": [],
+ "to_slot": [
+  1,
+  3,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 101239
+}

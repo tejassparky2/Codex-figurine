@@ -1,0 +1,27 @@
+{
+  "palette": [
+    "#C82020",
+    "#123C9C",
+    "#D8A13B",
+    "#FFFFFF",
+    "#E9AC70",
+    "#211913"
+  ],
+  "body_faces_preserved": 803701,
+  "head_colour_sample_median_mm": 0.04570082939313362,
+  "final_scale": 0.9988456334186534,
+  "dimensions_mm": [
+    69.87804316727464,
+    48.15774585462906,
+    150.0
+  ],
+  "area_percent_by_filament": {
+    "#C82020": 22.32,
+    "#123C9C": 17.05,
+    "#D8A13B": 22.58,
+    "#FFFFFF": 30.28,
+    "#E9AC70": 5.25,
+    "#211913": 2.51
+  },
+  "note": "Colour is native to the Tripo bust -- geometry and texture are the same mesh, so no second registration and no hand-painted face repaint. Body faces below the per-figure neck cut keep their original slots verbatim."
+}

@@ -1,0 +1,156 @@
+[
+ {
+  "joint": "dad's shoulder (his arm prints on grandma)",
+  "a": "grandma",
+  "b": "dad",
+  "area_a_mm2": 232.8,
+  "area_b_mm2": 242.9,
+  "glue_seat_mm2": 225.2,
+  "gap_median_mm": 0.0,
+  "gap_p90_mm": 0.243,
+  "seam_step_median_mm": 0.238,
+  "seam_step_p95_mm": 0.575,
+  "seam_len_mm": 0.0,
+  "height_mm": [
+   83.1,
+   99.2
+  ],
+  "centre": [
+   -2.5,
+   15.9,
+   90.1
+  ]
+ },
+ {
+  "joint": "grandma's wrist at the gold cuff (her hand prints on the girl)",
+  "a": "grandma",
+  "b": "girl",
+  "area_a_mm2": 34.6,
+  "area_b_mm2": 43.1,
+  "glue_seat_mm2": 31.8,
+  "gap_median_mm": 0.243,
+  "gap_p90_mm": 0.298,
+  "seam_step_median_mm": 0.186,
+  "seam_step_p95_mm": 0.344,
+  "seam_len_mm": 0.0,
+  "height_mm": [
+   51.1,
+   54.0
+  ],
+  "centre": [
+   -24.1,
+   -14.0,
+   52.4
+  ]
+ },
+ {
+  "joint": "grandma's side against the girl",
+  "a": "grandma",
+  "b": "girl",
+  "area_a_mm2": 334.3,
+  "area_b_mm2": 1138.5,
+  "glue_seat_mm2": 280.1,
+  "gap_median_mm": 0.2,
+  "gap_p90_mm": 0.484,
+  "seam_step_median_mm": 0.289,
+  "seam_step_p95_mm": 3.824,
+  "seam_len_mm": 0.0,
+  "height_mm": [
+   37.8,
+   68.6
+  ],
+  "centre": [
+   -6.0,
+   1.4,
+   52.4
+  ]
+ },
+ {
+  "joint": "girl's back against dad",
+  "a": "dad",
+  "b": "girl",
+  "area_a_mm2": 701.0,
+  "area_b_mm2": 1138.5,
+  "glue_seat_mm2": 635.2,
+  "gap_median_mm": 0.188,
+  "gap_p90_mm": 0.273,
+  "seam_step_median_mm": 0.206,
+  "seam_step_p95_mm": 3.413,
+  "seam_len_mm": 0.0,
+  "height_mm": [
+   34.2,
+   73.3
+  ],
+  "centre": [
+   8.2,
+   3.1,
+   51.8
+  ]
+ },
+ {
+  "joint": "mom's wrist (her hand prints on the boy)",
+  "a": "mom",
+  "b": "boy",
+  "area_a_mm2": 99.0,
+  "area_b_mm2": 113.6,
+  "glue_seat_mm2": 96.9,
+  "gap_median_mm": 0.139,
+  "gap_p90_mm": 0.263,
+  "seam_step_median_mm": 0.047,
+  "seam_step_p95_mm": 0.318,
+  "seam_len_mm": 0.0,
+  "height_mm": [
+   72.3,
+   84.2
+  ],
+  "centre": [
+   55.3,
+   -1.5,
+   78.3
+  ]
+ },
+ {
+  "joint": "mom and boy, lower touch",
+  "a": "mom",
+  "b": "boy",
+  "area_a_mm2": 18.5,
+  "area_b_mm2": 19.2,
+  "glue_seat_mm2": 13.0,
+  "gap_median_mm": 0.286,
+  "gap_p90_mm": 0.348,
+  "seam_step_median_mm": 0.227,
+  "seam_step_p95_mm": 0.328,
+  "seam_len_mm": 0.0,
+  "height_mm": [
+   59.3,
+   63.5
+  ],
+  "centre": [
+   62.1,
+   -14.2,
+   61.3
+  ]
+ },
+ {
+  "joint": "mom and boy, lower touch",
+  "a": "mom",
+  "b": "boy",
+  "area_a_mm2": 2.6,
+  "area_b_mm2": 3.4,
+  "glue_seat_mm2": 2.5,
+  "gap_median_mm": 0.222,
+  "gap_p90_mm": 0.282,
+  "seam_step_median_mm": 0.132,
+  "seam_step_p95_mm": 0.241,
+  "seam_len_mm": 0.0,
+  "height_mm": [
+   60.1,
+   61.5
+  ],
+  "centre": [
+   60.2,
+   -9.4,
+   60.7
+  ]
+ }
+]

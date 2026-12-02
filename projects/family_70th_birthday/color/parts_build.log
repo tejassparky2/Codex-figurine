@@ -1,0 +1,33 @@
+Warning:
+Unable to load the following plugins:
+
+	filter_embree.dll: filter_embree.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_embree.dll: The specified module could not be found.
+	filter_func.dll: filter_func.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_func.dll: The specified module could not be found.
+	filter_mesh_alpha_wrap.dll: filter_mesh_alpha_wrap.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_mesh_alpha_wrap.dll: The specified module could not be found.
+	filter_mesh_booleans.dll: filter_mesh_booleans.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_mesh_booleans.dll: The specified module could not be found.
+	filter_sketchfab.dll: filter_sketchfab.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_sketchfab.dll: The specified module could not be found.
+	io_3ds.dll: io_3ds.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\io_3ds.dll: The specified module could not be found.
+	io_3mf.dll: io_3mf.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\io_3mf.dll: The specified module could not be found.
+	io_e57.dll: io_e57.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\io_e57.dll: The specified module could not be found.
+
+Traceback (most recent call last):
+  File "C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\color\build_parts.py", line 165, in <module>
+    assert all(len(adj[w]) == 3 for w in junction), "seam vertex of degree > 3"
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: seam vertex of degree > 3

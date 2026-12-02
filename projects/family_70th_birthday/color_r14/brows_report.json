@@ -1,0 +1,62 @@
+{
+ "grandpa_R": {
+  "length": 11.025,
+  "thickness": 2.8460498941515415,
+  "area": 26.92375
+ },
+ "grandpa_L": {
+  "length": 11.05,
+  "thickness": 2.7,
+  "area": 25.40375
+ },
+ "grandma_R": {
+  "length": 9.175,
+  "thickness": 2.3837994882120435,
+  "area": 16.58875
+ },
+ "grandma_L": {
+  "length": 9.025,
+  "thickness": 2.5622255950637913,
+  "area": 17.23
+ },
+ "dad_R": {
+  "length": 11.0,
+  "thickness": 2.8609439001839934,
+  "area": 26.82875
+ },
+ "dad_L": {
+  "length": 11.4,
+  "thickness": 3.1196954979612994,
+  "area": 27.833125
+ },
+ "mom_R": {
+  "length": 9.35,
+  "thickness": 2.164486082191336,
+  "area": 16.484375
+ },
+ "mom_L": {
+  "length": 6.45,
+  "thickness": 2.3,
+  "area": 11.1325
+ },
+ "girl_R": {
+  "length": 7.45,
+  "thickness": 1.7613914953808536,
+  "area": 10.61
+ },
+ "girl_L": {
+  "length": 6.9,
+  "thickness": 1.55,
+  "area": 9.033125
+ },
+ "boy_R": {
+  "length": 6.975,
+  "thickness": 1.94164878389476,
+  "area": 11.386875
+ },
+ "boy_L": {
+  "length": 7.225,
+  "thickness": 2.0506096654409878,
+  "area": 12.40125
+ }
+}

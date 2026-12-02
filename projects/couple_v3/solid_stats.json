@@ -1,0 +1,18 @@
+{
+  "body": {
+    "vertices": 830970,
+    "faces": 1661399,
+    "cut_boundary": 1495,
+    "boundary": 613,
+    "nonmanifold": 679,
+    "volume_mm3": 173727.35607247474
+  },
+  "bust": {
+    "vertices": 505770,
+    "faces": 1010065,
+    "cut_boundary": 2813,
+    "boundary": 1493,
+    "nonmanifold": 1655,
+    "volume_mm3": 31974.654709865204
+  }
+}

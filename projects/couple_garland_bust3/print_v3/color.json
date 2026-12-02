@@ -1,0 +1,29 @@
+{
+  "palette": [
+    "#F1ECE1",
+    "#0E0E10",
+    "#BB1E10",
+    "#00B51B",
+    "#DEA485",
+    "#FFCC33",
+    "#F1B3C0"
+  ],
+  "names": [
+    "Pure White",
+    "Black",
+    "Nuclear Red",
+    "Grass Green",
+    "Apricot (skin)",
+    "Bahama Yellow (gold)",
+    "Cotton Candy Pink"
+  ],
+  "area_percent": {
+    "#F1ECE1": 14.89,
+    "#0E0E10": 13.17,
+    "#BB1E10": 35.78,
+    "#00B51B": 1.35,
+    "#DEA485": 25.48,
+    "#FFCC33": 7.72,
+    "#F1B3C0": 1.61
+  }
+}

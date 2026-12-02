@@ -1,0 +1,78 @@
+{
+  "tasks": [
+    {
+      "task_id": "3d964c6f-d505-4325-beb3-f60cb72c66cb",
+      "date": "2026-11-20",
+      "kind": "Tripo Studio web, HD Model H3.1, multi-view (Front + Back)",
+      "inputs": [
+        "approved/front_approved.jpg",
+        "approved/back_v1.png"
+      ],
+      "settings": "Ultra mesh, texture 4K, Remove Lighting, PBR, triangle, 2,000,000 polys",
+      "credits": 55,
+      "balance_after": 530,
+      "url": "https://studio.tripo3d.ai/workspace/generate/3d964c6f-d505-4325-beb3-f60cb72c66cb"
+    },
+    {
+      "task_id": "71d140fb-feeb-474a-bb9b-4e71a1b59ffb",
+      "date": "2026-11-25",
+      "kind": "Tripo Studio web, HD Model H3.5 Preview, multi-view (Front + Back) - owner asked to regenerate with the new model to compare with H3.1",
+      "inputs": [
+        "approved/front_approved.jpg",
+        "approved/back_v1.png"
+      ],
+      "settings": "Ultra mesh, 4K texture, Remove Lighting, PBR, 5,000,000 polys",
+      "credits": 60,
+      "balance_before": 1470,
+      "balance_after": 1410,
+      "eta_s": 1125,
+      "url": "https://studio.tripo3d.ai/workspace/generate/71d140fb-feeb-474a-bb9b-4e71a1b59ffb",
+      "result": "done ~75 min: 4,804,898 faces / 2,455,563 vertices (Tripo viewer)"
+    },
+    {
+      "task_id": "57076db8-7972-4a7f-92b3-d90862266a61",
+      "date": "2026-11-26",
+      "kind": "Tripo Studio web, HD Model H3.5 Preview, multi-view (Front + Back) - re-run with back_v2 because back_v1 dropped her hugging arm",
+      "inputs": [
+        "approved/front_approved.jpg",
+        "art_v2/back_v2.png"
+      ],
+      "settings": "Ultra mesh, 4K texture, Remove Lighting, PBR, 5,000,000 polys",
+      "credits": 60,
+      "balance_before": 1410,
+      "balance_after": 1350,
+      "url": "https://studio.tripo3d.ai/workspace/generate/57076db8-7972-4a7f-92b3-d90862266a61",
+      "free_retry": "done 2026-11-26 ~16:13 (same inputs: front + back_v2); owner saw two hands on her waist in the first result"
+    },
+    {
+      "task_id": "4219fa6f-1015-4ad9-bd93-7fde4859f4d6",
+      "date": "2026-11-26",
+      "kind": "Tripo Studio web, HD Model H3.5 Preview, multi-view (Front + Back) - back_v3: only her arm across his back, his left hand hangs down, not on her (back_v2 gave her two hands at the waist)",
+      "inputs": [
+        "approved/front_approved.jpg",
+        "art_v2/back_v3.png"
+      ],
+      "settings": "Ultra mesh, 4K texture, Remove Lighting, PBR, 5,000,000 polys",
+      "credits": 60,
+      "balance_before": 1350,
+      "balance_after": 1290,
+      "url": "https://studio.tripo3d.ai/workspace/generate/4219fa6f-1015-4ad9-bd93-7fde4859f4d6",
+      "result": "done: 4,980,720 faces; owner found 2 pocket hands (back_v3 drew her left hand into a back pocket) -> coloured v3 not to be printed"
+    },
+    {
+      "task_id": "9760d61b-2eab-4df1-9a28-7486e8aca5c2",
+      "date": "2026-11-26",
+      "kind": "Tripo Studio web, HD Model H3.5 Preview, multi-view (Front + Back) - back_v5: her left arm elbow only (hand hidden in the front pocket), her right hand at his right side with fingers curled to the front (matches the 4 fingertips in the front)",
+      "inputs": [
+        "approved/front_approved.jpg",
+        "art_v2/back_v5.png"
+      ],
+      "settings": "Ultra mesh, 4K texture, Remove Lighting, PBR, 5,000,000 polys",
+      "credits": 60,
+      "balance_before": 1290,
+      "balance_after": 1230,
+      "url": "https://studio.tripo3d.ai/workspace/generate/9760d61b-2eab-4df1-9a28-7486e8aca5c2",
+      "result": "done: 4,943,642 faces; GLB regen_v5/couple_9760d61b_textured.glb (147 MB), 0 open edges, 1 body; hands checked OK (regen_v5/hands_check.png)"
+    }
+  ]
+}

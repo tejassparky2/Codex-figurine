@@ -1,0 +1,50 @@
+C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\color\build_parts.py:79: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  ccw = np.cross(a[:, 1] - a[:, 0], a[:, 2] - a[:, 0]) > 0
+Warning:
+Unable to load the following plugins:
+
+	filter_embree.dll: filter_embree.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_embree.dll: The specified module could not be found.
+	filter_func.dll: filter_func.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_func.dll: The specified module could not be found.
+	filter_mesh_alpha_wrap.dll: filter_mesh_alpha_wrap.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_mesh_alpha_wrap.dll: The specified module could not be found.
+	filter_mesh_booleans.dll: filter_mesh_booleans.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_mesh_booleans.dll: The specified module could not be found.
+	filter_sketchfab.dll: filter_sketchfab.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\filter_sketchfab.dll: The specified module could not be found.
+	io_3ds.dll: io_3ds.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\io_3ds.dll: The specified module could not be found.
+	io_3mf.dll: io_3mf.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\io_3mf.dll: The specified module could not be found.
+	io_e57.dll: io_e57.dll does not seem to be a Qt Plugin.
+
+Cannot load library C:\Users\tejas\.venvs\e3d\Lib\site-packages\pymeshlab\lib\plugins\io_e57.dll: The specified module could not be found.
+
+body 1: loop grandma|girl 136 verts -> membrane 1032 faces
+body 1: loop dad|girl 19 verts -> membrane 31 faces
+body 1: loop grandma|dad 600 verts -> membrane 23472 faces
+body 1: loop grandma|dad 505 verts -> membrane 30215 faces
+body 1: junction path + spine grandma|dad 210 verts -> membrane 3958 faces
+body 1: junction path + spine dad|girl 599 verts -> membrane 39605 faces
+body 1: junction path + spine grandma|girl 556 verts -> membrane 31370 faces
+body 1: membrane vertices outside the solid before relaxing: 602 of 63536
+body 1: membrane vertices outside after 60 rounds: 95
+body 2: loop mom|boy 303 verts -> membrane 6497 faces
+body 2: loop mom|boy 60 verts -> membrane 330 faces
+body 2: loop mom|boy 63 verts -> membrane 165 faces
+body 2: membrane vertices outside the solid before relaxing: 37 of 3286
+body 2: membrane vertices outside after 2 rounds: 0
+grandpa    696050 faces  open edges 0  bodies 1  manifold NoError  vol   106258 mm3  glue     0 faces (   0.0 mm2)  self-intersecting: glue 0, surface 0
+grandma    543828 faces  open edges 0  bodies 1  manifold NoError  vol    87591 mm3  glue 90047 faces (1307.8 mm2)  self-intersecting: glue 308, surface 152
+dad        591662 faces  open edges 0  bodies 1  manifold NoError  vol   102948 mm3  glue 97281 faces (1375.5 mm2)  self-intersecting: glue 218, surface 91
+girl       264904 faces  open edges 0  bodies 1  manifold NoError  vol    25470 mm3  glue 72038 faces (1238.0 mm2)  self-intersecting: glue 550, surface 331
+mom        524922 faces  open edges 0  bodies 1  manifold NoError  vol    82984 mm3  glue  6992 faces ( 120.1 mm2)  self-intersecting: glue 81, surface 12
+boy        285586 faces  open edges 0  bodies 1  manifold NoError  vol    26578 mm3  glue  6992 faces ( 120.1 mm2)  self-intersecting: glue 87, surface 17

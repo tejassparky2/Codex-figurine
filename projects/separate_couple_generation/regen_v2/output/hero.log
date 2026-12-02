@@ -1,0 +1,12 @@
+00:02.141  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+rendering on OPTIX
+C:\Users\tejas\Documents\figurines\projects\barista\hero.py:46: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(h); m.use_nodes = True
+C:\Users\tejas\Documents\figurines\projects\barista\hero.py:67: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes = True
+frame: lens 190.7 mm  shift 0.293 -0.030  x 0.282..0.718  y 0.045..0.955
+07:51.735  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\separate_couple_generation\regen_v2\output\couple_regen_hero.png'
+wrote C:\Users\tejas\Documents\figurines\projects\separate_couple_generation\regen_v2\output\couple_regen_hero.png at 190.7 mm lens
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

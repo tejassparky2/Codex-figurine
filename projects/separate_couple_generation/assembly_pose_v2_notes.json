@@ -1,0 +1,41 @@
+{
+  "status": "Assembly draft only: preserved textured meshes, closed-eye likeness and hand contact require review; not print-ready, no watertight union or filament mapping.",
+  "initial_groom_height_mm": 150,
+  "initial_bride_height_mm": 135,
+  "groom_yaw_degrees": 20,
+  "bride_yaw_degrees": 145,
+  "groom_additional_head_pitch_degrees": 8,
+  "bride_head_lowering_mm": 2.5,
+  "overall_final_height_mm": 150,
+  "global_final_rescale": 1.0126453638076782,
+  "bride_initial_translation_mm": [
+    0.5,
+    -18.5,
+    0.0
+  ],
+  "groom_hand_displacements_mm": [
+    [
+      3.5219240559844787,
+      8.807076659062098,
+      0.0
+    ],
+    [
+      -0.020397265354745286,
+      2.287436751024803,
+      0.0
+    ]
+  ],
+  "bride_hand_displacements_mm": [
+    [
+      0.020397265354745286,
+      -2.2874367510248046,
+      0.0
+    ],
+    [
+      -3.5219240559844787,
+      -8.807076659062098,
+      0.0
+    ]
+  ],
+  "notes": "Second local pose fit; not an exact reproduction or final printable union; source downloads preserved."
+}

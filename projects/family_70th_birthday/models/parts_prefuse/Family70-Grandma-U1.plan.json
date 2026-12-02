@@ -1,0 +1,113 @@
+{
+ "part": "grandma",
+ "print": "upright (straight), owner 2026-12-01",
+ "size_mm": [
+  44.74,
+  42.18,
+  131.97
+ ],
+ "heads": [
+  {
+   "tool": "T0",
+   "spools": [
+    "Simply Silver",
+    "Pure White",
+    "Black"
+   ]
+  },
+  {
+   "tool": "T1",
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T2",
+   "spools": [
+    "Pure White",
+    "Red",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T3",
+   "spools": [
+    "Yellow/gold",
+    "Yellow/gold",
+    "Yellow/gold",
+    "Simply Silver"
+   ]
+  }
+ ],
+ "pauses": [
+  {
+   "head": "T0",
+   "from": "Simply Silver",
+   "to": "Pure White",
+   "pause_between_mm": [
+    9.55,
+    81.97
+   ],
+   "pause_at_mm": 45.76
+  },
+  {
+   "head": "T0",
+   "from": "Pure White",
+   "to": "Black",
+   "pause_between_mm": [
+    99.6,
+    100.79
+   ],
+   "pause_at_mm": 100.19
+  },
+  {
+   "head": "T2",
+   "from": "Pure White",
+   "to": "Red",
+   "pause_between_mm": [
+    21.75,
+    24.13
+   ],
+   "pause_at_mm": 22.94
+  },
+  {
+   "head": "T2",
+   "from": "Red",
+   "to": "Pure White",
+   "pause_between_mm": [
+    88.6,
+    103.49
+   ],
+   "pause_at_mm": 96.05
+  },
+  {
+   "head": "T3",
+   "from": "Yellow/gold",
+   "to": "Simply Silver",
+   "pause_between_mm": [
+    88.79,
+    92.2
+   ],
+   "pause_at_mm": 90.5
+  }
+ ],
+ "to_slot": [
+  1,
+  0,
+  2,
+  0,
+  0,
+  0,
+  2,
+  3,
+  0,
+  0
+ ],
+ "swaps": [
+  "2:0@81.97",
+  "4:3@92.20",
+  "2:2@103.49"
+ ],
+ "glue_faces": 49178
+}

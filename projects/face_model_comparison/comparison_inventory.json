@@ -1,0 +1,73 @@
+{
+  "meshy": {
+    "source": "C:\\Users\\tejas\\Documents\\figurines\\projects\\face_model_comparison\\input\\meshy_faces.3mf",
+    "sha256": "17af4ed84450b8a990e7f4a2e8afc051ffd4c6c3788352604c0ca30680436e3a",
+    "vertices": 864699,
+    "triangles": 1729636,
+    "bounds": [
+      [
+        -88.5634,
+        -75.0801,
+        0.0
+      ],
+      [
+        88.4864,
+        74.2606,
+        150.0
+      ]
+    ],
+    "extents_native": [
+      177.0498,
+      149.3407,
+      150.0
+    ],
+    "material": {
+      "palette": [
+        "#FFFFFFFF"
+      ],
+      "painted_faces": false,
+      "embedded_image_textures": false
+    },
+    "topology": {
+      "open_edges": 0,
+      "non_manifold_edges": 6,
+      "body_count": 1,
+      "is_watertight": false,
+      "welded_vertices": 864699
+    }
+  },
+  "tripo": {
+    "source": "C:\\Users\\tejas\\Documents\\figurines\\projects\\face_model_comparison\\input\\tripo_faces.glb",
+    "sha256": "0544089a060e03582267ce5bdf167e31b5c73d55a966387d20e7cbfb611f33c3",
+    "vertices": 429390,
+    "triangles": 818262,
+    "bounds": [
+      [
+        -0.489837646484375,
+        0.0,
+        -0.3565368354320526
+      ],
+      [
+        0.489837646484375,
+        0.791015625,
+        0.3565368354320526
+      ]
+    ],
+    "extents_native": [
+      0.97967529296875,
+      0.791015625,
+      0.7130736708641052
+    ],
+    "material": {
+      "embedded_image_textures": true,
+      "geometry_count": 1
+    },
+    "topology": {
+      "open_edges": 0,
+      "non_manifold_edges": 0,
+      "body_count": 1,
+      "is_watertight": true,
+      "welded_vertices": 409100
+    }
+  }
+}

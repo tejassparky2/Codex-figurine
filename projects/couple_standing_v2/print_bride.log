@@ -1,0 +1,78 @@
+standing_bride_h31.glb: 1023944 -> 989569 verts, 1979246 faces  {'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 989569}  bbox [0.7461 0.5719 0.9807]
+bbox mm [ 91.29  69.98 120.  ]
+bust: 1979246 faces  {'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 989569}
+bust: flipped 2 faces, 1 components, volume 243421.1 mm3, directed half-edges used twice: 0
+{'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 989569}
+manifold Error.NoError volume 243421 mm3 genus 28
+  tone L  3.7 a  13.8 b   5.4 (C14.8 h  21) 20.9%  -> Black
+  tone L 45.4 a  68.6 b  55.1 (C88.0 h  39)  6.8%  -> Nuclear Red
+  tone L 75.4 a  20.1 b  25.7 (C32.6 h  52)  6.6%  -> Apricot (skin)
+  tone L 95.0 a   1.8 b   3.2 (C 3.7 h  60)  5.9%  -> Pure White
+  tone L 39.8 a  63.5 b  52.4 (C82.4 h  40)  5.7%  -> Nuclear Red
+  tone L 79.1 a   9.7 b  80.7 (C81.3 h  83)  5.6%  -> Bahama Yellow (gold)
+  tone L 84.2 a   0.5 b  82.3 (C82.3 h  90)  5.0%  -> Bahama Yellow (gold)
+  tone L 92.0 a   2.8 b   6.1 (C 6.7 h  65)  4.9%  -> Pure White
+  tone L 80.2 a  17.5 b  22.7 (C28.7 h  52)  4.6%  -> Apricot (skin)
+  tone L 68.6 a  21.2 b  27.9 (C35.1 h  53)  4.2%  -> Apricot (skin)
+  tone L 15.8 a  15.5 b  15.9 (C22.2 h  46)  3.5%  -> Black
+  tone L 59.4 a  22.4 b  30.4 (C37.7 h  54)  3.5%  -> Apricot (skin)
+  tone L 88.6 a   4.3 b   9.8 (C10.7 h  66)  3.1%  -> Pure White
+  tone L  5.3 a   1.6 b   0.8 (C 1.8 h  28)  2.3%  -> Black
+  tone L 33.4 a  55.7 b  45.8 (C72.1 h  39)  2.2%  -> Nuclear Red
+  tone L 69.6 a  21.9 b  73.1 (C76.3 h  73)  2.0%  -> Bahama Yellow (gold)
+  tone L 13.3 a   2.2 b  -1.1 (C 2.4 h 334)  1.9%  -> Black
+  tone L 43.1 a  22.6 b  32.3 (C39.4 h  55)  1.8%  -> Apricot (skin)
+  tone L 30.9 a  13.8 b  21.3 (C25.4 h  57)  1.6%  -> Apricot (skin)
+  tone L 21.3 a   2.4 b  -2.2 (C 3.2 h 317)  1.4%  -> Black
+  tone L 87.8 a   4.3 b  16.7 (C17.3 h  76)  1.2%  -> Pure White
+  tone L 80.4 a   9.5 b  16.2 (C18.8 h  60)  1.2%  -> Pure White
+  tone L 53.1 a  34.6 b  59.2 (C68.6 h  60)  1.1%  -> Apricot (skin)
+  tone L 50.4 a  16.7 b  24.2 (C29.4 h  55)  0.9%  -> Apricot (skin)
+  tone L 52.5 a -52.2 b  52.6 (C74.2 h 135)  0.8%  -> Grass Green
+  tone L 64.8 a  12.4 b  19.4 (C23.0 h  58)  0.7%  -> Apricot (skin)
+  tone L 23.7 a  38.7 b  31.5 (C49.9 h  39)  0.4%  -> Nuclear Red
+  tone L 81.6 a   6.0 b  34.7 (C35.2 h  80)  0.2%  -> Bahama Yellow (gold)
+face zone centre [ 0.3 18.6 47.4] r 16.3 (4 strokes)
+face zone centre [ -1.7 -18.4 101. ] r 18.0 (7 strokes)
+speckle 2921 faces
+{'Pure White': 22.09, 'Black': 19.44, 'Nuclear Red': 17.97, 'Grass Green': 1.27, 'Apricot (skin)': 23.21, 'Bahama Yellow (gold)': 16.02}
+exported
+
+=== output\couple_standing_bride_120mm.3mf
+      24.61 MB
+  ok   zip order: [Content_Types].xml first
+  ok   _rels/.rels present
+      bare 3MF;  mesh in 3D/3dmodel.model;  build in 3D/3dmodel.model
+  ok   <build>: 1 item(s) -> objects [2]
+  ok   trimesh.load(process=False): 989,569 vertices, 1,979,246 faces
+      object 2: 989,569 vertices, 1,979,246 faces
+      W x D x H = 91.29 x 69.98 x 120.00 mm
+  ok   watertight, bodies=1
+  ok   colorgroup: 6 filament(s)
+        #F1ECE1   23.03% faces /  22.09% area 
+        #0E0E10   22.39% faces /  19.44% area 
+        #BB1E10   17.39% faces /  17.97% area 
+        #00B51B    1.48% faces /   1.27% area 
+        #DEA485   19.01% faces /  23.21% area 
+        #FFCC33   16.70% faces /  16.02% area 
+
+      => passed
+
+1/1 passed
+render_3mf: couple_standing_bride_120mm.3mf
+  989,569 vertices, 1,979,246 faces, 6 colour(s)
+  face distribution (count / area):
+    #F1ECE1    23.03%  /   22.09%
+    #0E0E10    22.39%  /   19.44%
+    #BB1E10    17.39%  /   17.97%
+    #00B51B     1.48%  /    1.27%
+    #DEA485    19.01%  /   23.21%
+    #FFCC33    16.70%  /   16.02%
+  rendering 0 deg
+  rendering 45 deg
+  rendering 135 deg
+  rendering 180 deg
+  rendering 270 deg
+  -> output\couple_standing_bride_120mm_views.png
+
+  Open it. Compare against the approved render before shipping.

@@ -1,0 +1,452 @@
+{
+ "files": {
+  "grandpa": {
+   "file": "Family70-Grandpa-U1.3mf",
+   "tilt_x": 0.0,
+   "faces": 2175242,
+   "max_dev_from_part_mm": 0.0,
+   "manifold": "Error.NoError",
+   "volume_mm3": 106346.2
+  },
+  "grandma": {
+   "file": "Family70-Grandma-U1.3mf",
+   "tilt_x": 0.0,
+   "faces": 1715386,
+   "max_dev_from_part_mm": 0.0,
+   "manifold": "Error.NoError",
+   "volume_mm3": 89915.4
+  },
+  "dad": {
+   "file": "Family70-Dad-U1.3mf",
+   "tilt_x": 0.0,
+   "faces": 1139520,
+   "max_dev_from_part_mm": 0.0,
+   "manifold": "Error.NoError",
+   "volume_mm3": 98633.3
+  },
+  "girl": {
+   "file": "Family70-Girl-U1.3mf",
+   "tilt_x": 0.0,
+   "faces": 817970,
+   "max_dev_from_part_mm": 0.0,
+   "manifold": "Error.NoError",
+   "volume_mm3": 27354.1
+  },
+  "mom": {
+   "file": "Family70-Mom-U1.3mf",
+   "tilt_x": 0.0,
+   "faces": 1091420,
+   "max_dev_from_part_mm": 0.0,
+   "manifold": "Error.NoError",
+   "volume_mm3": 82983.7
+  },
+  "boy": {
+   "file": "Family70-Boy-U1.3mf",
+   "tilt_x": 0.0,
+   "faces": 1046318,
+   "max_dev_from_part_mm": 0.0,
+   "manifold": "Error.NoError",
+   "volume_mm3": 26621.6
+  }
+ },
+ "steps": [
+  {
+   "step": "girl slides into dad",
+   "direction": [
+    0.5,
+    0.86,
+    -0.1
+   ],
+   "overlap_mm3_by_distance": [
+    [
+     20,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.75,
+     0.0
+    ],
+    [
+     0.5,
+     -7.945273620545418e-07
+    ],
+    [
+     0.25,
+     -5.0055916495744064e-05
+    ],
+    [
+     0.0,
+     -0.00020135746642468023
+    ]
+   ],
+   "worst_mm3": 0.0,
+   "worst_at_mm": 20
+  },
+  {
+   "step": "dad + girl (glued) slide into grandma",
+   "direction": [
+    -0.836,
+    0.378,
+    0.398
+   ],
+   "overlap_mm3_by_distance": [
+    [
+     20,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.75,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     0.25,
+     0.0
+    ],
+    [
+     0.0,
+     -0.00023918169308151128
+    ]
+   ],
+   "worst_mm3": 0.0,
+   "worst_at_mm": 20
+  },
+  {
+   "step": "boy slides in under mom's hand",
+   "direction": [
+    0.81,
+    0.51,
+    -0.29
+   ],
+   "overlap_mm3_by_distance": [
+    [
+     20,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.75,
+     0.0
+    ],
+    [
+     0.5,
+     0.0
+    ],
+    [
+     0.25,
+     0.0
+    ],
+    [
+     0.0,
+     4.031031361377803e-06
+    ]
+   ],
+   "worst_mm3": 0.0,
+   "worst_at_mm": 0.0
+  }
+ ],
+ "base": [
+  {
+   "group": "grandpa",
+   "overlap_mm3_by_height": [
+    [
+     3.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.8,
+     0.0
+    ],
+    [
+     0.6,
+     0.0
+    ],
+    [
+     0.4,
+     0.0
+    ],
+    [
+     0.2,
+     0.0
+    ],
+    [
+     0.1,
+     0.0
+    ],
+    [
+     0.0,
+     0.00012511226475234245
+    ]
+   ],
+   "worst_mm3": 0.0001
+  },
+  {
+   "group": "grandma + dad + girl",
+   "overlap_mm3_by_height": [
+    [
+     3.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.8,
+     0.0
+    ],
+    [
+     0.6,
+     0.0
+    ],
+    [
+     0.4,
+     0.0
+    ],
+    [
+     0.2,
+     0.0
+    ],
+    [
+     0.1,
+     0.0
+    ],
+    [
+     0.0,
+     0.00021362285951991472
+    ]
+   ],
+   "worst_mm3": 0.0002
+  },
+  {
+   "group": "mom + boy",
+   "overlap_mm3_by_height": [
+    [
+     3.0,
+     0.0
+    ],
+    [
+     1.5,
+     0.0
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.8,
+     0.0
+    ],
+    [
+     0.6,
+     0.0
+    ],
+    [
+     0.4,
+     0.0
+    ],
+    [
+     0.2,
+     0.0
+    ],
+    [
+     0.1,
+     0.0
+    ],
+    [
+     0.0,
+     8.284866468467822e-05
+    ]
+   ],
+   "worst_mm3": 0.0001
+  }
+ ],
+ "final": {
+  "grandma-dad": 0.0,
+  "mom-boy": 0.0
+ },
+ "stand": {
+  "grandpa": {
+   "stands": true,
+   "margin_mm": 10.8,
+   "com": [
+    -63.5,
+    0.8,
+    92.4
+   ]
+  },
+  "grandma": {
+   "stands": true,
+   "margin_mm": 5.9,
+   "com": [
+    -23.7,
+    4.0,
+    72.6
+   ]
+  },
+  "dad": {
+   "stands": true,
+   "margin_mm": 5.0,
+   "com": [
+    15.7,
+    10.7,
+    90.8
+   ]
+  },
+  "girl": {
+   "stands": true,
+   "margin_mm": 6.7,
+   "com": [
+    5.2,
+    -7.5,
+    50.6
+   ]
+  },
+  "mom": {
+   "stands": true,
+   "margin_mm": 2.4,
+   "com": [
+    64.5,
+    0.9,
+    88.3
+   ]
+  },
+  "boy": {
+   "stands": true,
+   "margin_mm": 3.8,
+   "com": [
+    45.3,
+    -9.3,
+    56.2
+   ]
+  },
+  "grandma + dad + girl": {
+   "stands": true,
+   "margin_mm": 13.4,
+   "com": [
+    -2.0,
+    5.6,
+    78.1
+   ]
+  },
+  "mom + boy": {
+   "stands": true,
+   "margin_mm": 7.1,
+   "com": [
+    59.8,
+    -1.6,
+    80.5
+   ]
+  }
+ }
+}

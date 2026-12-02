@@ -1,0 +1,96 @@
+garland_bust3_v3_h31.glb: 1007837 -> 970454 verts, 1940954 faces  {'open_edges': 0, 'non_manifold_edges': 1, 'body_count': 1, 'is_watertight': False, 'welded_vertices': 970454}  bbox [0.9008 0.603  0.9791]
+bbox mm [110.4  73.9 120. ]
+bust: 1940944 faces  {'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 970451}
+bust: flipped 2 faces, 1 components, volume 250748.6 mm3, directed half-edges used twice: 0
+{'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 970451}
+manifold Error.NoError volume 250749 mm3 genus 11
+  tone L 10.0 a  29.4 b  15.5 (C33.3 h  28) 16.3%  -> Apricot (skin)
+  tone L 10.6 a   1.9 b   0.0 (C 1.9 h   1)  7.5%  -> Black
+  tone L 39.2 a  63.2 b  51.8 (C81.7 h  39)  7.1%  -> Nuclear Red
+  tone L 92.4 a   3.4 b   4.2 (C 5.4 h  51)  6.7%  -> Pure White
+  tone L 37.6 a  61.4 b  50.6 (C79.6 h  39)  6.0%  -> Nuclear Red
+  tone L 41.0 a  65.0 b  52.9 (C83.8 h  39)  5.8%  -> Nuclear Red
+  tone L 74.6 a  19.5 b  26.1 (C32.6 h  53)  5.6%  -> Apricot (skin)
+  tone L 35.5 a  58.8 b  48.9 (C76.5 h  40)  4.4%  -> Nuclear Red
+  tone L 82.9 a  14.3 b  22.1 (C26.3 h  57)  4.1%  -> Apricot (skin)
+  tone L 43.0 a  67.0 b  53.9 (C86.0 h  39)  3.9%  -> Nuclear Red
+  tone L 45.3 a  68.9 b  55.0 (C88.2 h  39)  3.6%  -> Nuclear Red
+  tone L 61.2 a  20.3 b  25.9 (C32.9 h  52)  3.5%  -> Apricot (skin)
+  tone L 32.8 a  55.7 b  46.1 (C72.3 h  40)  3.3%  -> Nuclear Red
+  tone L 47.2 a  21.2 b  25.2 (C32.9 h  50)  2.5%  -> Apricot (skin)
+  tone L 29.9 a  52.1 b  42.5 (C67.2 h  39)  2.5%  -> Nuclear Red
+  tone L 26.5 a  47.6 b  38.1 (C61.0 h  39)  2.3%  -> Nuclear Red
+  tone L 79.4 a   8.2 b  80.4 (C80.8 h  84)  2.3%  -> Bahama Yellow (gold)
+  tone L 84.6 a  -1.2 b  82.4 (C82.5 h  91)  2.2%  -> Bahama Yellow (gold)
+  tone L 22.4 a  43.1 b  32.8 (C54.1 h  37)  2.0%  -> Nuclear Red
+  tone L 76.3 a  10.8 b   7.8 (C13.4 h  36)  1.7%  -> Pure White
+  tone L 31.2 a  17.8 b  21.0 (C27.5 h  50)  1.6%  -> Apricot (skin)
+  tone L 68.4 a  20.2 b  70.4 (C73.2 h  74)  1.2%  -> Bahama Yellow (gold)
+  tone L 55.0 a  31.6 b  59.5 (C67.4 h  62)  0.8%  -> Apricot (skin)
+  tone L 19.0 a  36.0 b  26.1 (C44.4 h  36)  0.8%  -> Nuclear Red
+  tone L 36.0 a -27.3 b  38.7 (C47.4 h 125)  0.7%  -> Grass Green
+  tone L 72.8 a  41.2 b   1.2 (C41.3 h   2)  0.7%  -> Cotton Candy Pink
+  tone L 65.6 a  52.3 b   8.5 (C53.0 h   9)  0.6%  -> Apricot (skin)
+  tone L 55.3 a  57.5 b  24.3 (C62.5 h  23)  0.4%  -> Nuclear Red
+face zone centre [-6.3 -6.  44. ] r 40.4 (4 strokes)
+face zone centre [  5.6 -11.3  79.6] r 52.3 (7 strokes)
+speckle 3735 faces
+{'Pure White': 14.92, 'Black': 12.76, 'Nuclear Red': 35.78, 'Grass Green': 1.35, 'Apricot (skin)': 25.86, 'Bahama Yellow (gold)': 7.72, 'Cotton Candy Pink': 1.61}
+groom: skin L 59.7, face height 25.0 mm, strokes 481.5 mm2, whites 2.2 mm2, lips 15.9 mm2 -> skin
+  bride box lo [-40.6 -10.6  49.4] hi [-12.9   5.6  86.7]
+bride: skin L 71.2, face height 29.3 mm, strokes 164.7 mm2, whites 1.6 mm2, lips 45.5 mm2 -> red
+changed faces: 15228
+groom: NCC 0.96 at shift dx -0.4 dz 1.6 mm over 23288 visible vertices
+  groom: skin L(art) 67.0; black 236.7 mm2, white 53.4 mm2, red 7.2 mm2 (tilak only)
+  groom after smoothing: black 247.5, white 53.5, red 0.0 mm2
+  groom with eye whites + teeth: white 60.5 mm2
+bride: NCC 0.94 at shift dx -0.6 dz 0.6 mm over 24232 visible vertices
+  bride: skin L(art) 74.0; black 89.6 mm2, white 69.6 mm2, red 14.6 mm2 (lips+bindi)
+  bride after smoothing: black 92.7, white 69.6, red 14.7 mm2
+  bride with eye whites + teeth: white 77.7 mm2
+changed faces: 5991
+{'#F1ECE1': 14.89, '#0E0E10': 13.17, '#BB1E10': 35.78, '#00B51B': 1.35, '#DEA485': 25.48, '#FFCC33': 7.72, '#F1B3C0': 1.61}
+
+=== output\garland_bust3_v3_120mm.3mf
+      24.03 MB
+  ok   zip order: [Content_Types].xml first
+  ok   _rels/.rels present
+      bare 3MF;  mesh in 3D/3dmodel.model;  build in 3D/3dmodel.model
+  ok   <build>: 1 item(s) -> objects [2]
+  ok   trimesh.load(process=False): 970,451 vertices, 1,940,944 faces
+      object 2: 970,451 vertices, 1,940,944 faces
+      W x D x H = 110.40 x 73.90 x 120.00 mm
+  ok   watertight, bodies=1
+  ok   colorgroup: 7 filament(s)
+        #F1ECE1   21.07% faces /  14.89% area 
+        #0E0E10   19.31% faces /  13.17% area 
+        #BB1E10   21.67% faces /  35.78% area 
+        #00B51B    2.05% faces /   1.35% area 
+        #DEA485   22.77% faces /  25.48% area 
+        #FFCC33   10.21% faces /   7.72% area 
+        #F1B3C0    2.92% faces /   1.61% area 
+
+      => passed
+
+1/1 passed
+render_3mf: garland_bust3_v3_120mm.3mf
+  970,451 vertices, 1,940,944 faces, 7 colour(s)
+  face distribution (count / area):
+    #F1ECE1    21.07%  /   14.89%
+    #0E0E10    19.31%  /   13.17%
+    #BB1E10    21.67%  /   35.78%
+    #00B51B     2.05%  /    1.35%
+    #DEA485    22.77%  /   25.48%
+    #FFCC33    10.21%  /    7.72%
+    #F1B3C0     2.92%  /    1.61%
+  rendering 0 deg
+  rendering 45 deg
+  rendering 135 deg
+  rendering 180 deg
+  rendering 270 deg
+  -> output\garland_bust3_v3_120mm_views.png
+
+  Open it. Compare against the approved render before shipping.
+00:04.828  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+wrote C:\Users\tejas\Documents\figurines\projects\couple_garland_bust3\print_v3\output\garland_bust3_v3_hero.png at 236.8 mm lens
+4

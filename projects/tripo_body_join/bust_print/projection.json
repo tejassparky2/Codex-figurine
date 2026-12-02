@@ -1,0 +1,22 @@
+{
+ "front": {
+  "camera": "-Y",
+  "mirror": false,
+  "iou": 0.9769500634101705
+ },
+ "back": {
+  "camera": "+Y",
+  "mirror": false,
+  "iou": 0.9812467496363187
+ },
+ "right": {
+  "camera": "-X",
+  "mirror": false,
+  "iou": 0.934010238120859
+ },
+ "left": {
+  "camera": "+X",
+  "mirror": false,
+  "iou": 0.9370179804770604
+ }
+}

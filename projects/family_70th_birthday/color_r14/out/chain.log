@@ -1,0 +1,112 @@
+grandpa frame pieces mm2: [6.308e+02 3.920e+01 3.400e+01 7.000e+00 6.800e+00 4.000e-01]
+grandma frame pieces mm2: [4.04e+02 2.37e+01 2.03e+01 9.00e-01 4.00e-01 4.00e-01]
+boy frame pieces mm2: [243.4   0.    0.    0. ]
+grandpa_R {'open_w': 7.75, 'open_h': 5.28, 'iris_r': 2.64, 'lash_w': 1.0, 'dot_r': 0.79, 'iris_c': [0.34, 0.19], 'area': 31.17, 'sculpt_dev_max': 0.14} faces 6353026
+grandpa_L {'open_w': 7.75, 'open_h': 5.28, 'iris_r': 2.64, 'lash_w': 1.0, 'dot_r': 0.79, 'iris_c': [-1.18, 0.06], 'area': 31.19, 'sculpt_dev_max': 0.14} faces 6360188
+grandma_R {'open_w': 7.08, 'open_h': 4.78, 'iris_r': 2.39, 'lash_w': 1.0, 'dot_r': 0.72, 'iris_c': [0.61, 0.16], 'area': 24.76, 'sculpt_dev_max': 0.17} faces 6366350
+grandma_L {'open_w': 7.1, 'open_h': 4.78, 'iris_r': 2.39, 'lash_w': 1.0, 'dot_r': 0.72, 'iris_c': [-0.78, 0.15], 'area': 24.76, 'sculpt_dev_max': 0.17} faces 6373424
+dad_R {'open_w': 7.82, 'open_h': 5.78, 'iris_r': 2.89, 'lash_w': 1.0, 'dot_r': 0.87, 'iris_c': [0.86, -0.04], 'area': 33.29, 'sculpt_dev_max': 0.14} faces 6381634
+dad_L {'open_w': 7.82, 'open_h': 5.78, 'iris_r': 2.89, 'lash_w': 1.0, 'dot_r': 0.87, 'iris_c': [-0.91, 0.0], 'area': 33.29, 'sculpt_dev_max': 0.14} faces 6390310
+mom_R {'open_w': 7.15, 'open_h': 5.22, 'iris_r': 2.62, 'lash_w': 1.0, 'dot_r': 0.79, 'iris_c': [0.99, 0.14], 'area': 27.41, 'sculpt_dev_max': 0.11} faces 6399224
+mom_L {'open_w': 7.18, 'open_h': 5.25, 'iris_r': 2.62, 'lash_w': 1.0, 'dot_r': 0.79, 'iris_c': [-0.21, 0.11], 'area': 27.41, 'sculpt_dev_max': 0.11} faces 6406966
+girl_R {'open_w': 5.75, 'open_h': 4.2, 'iris_r': 2.1, 'lash_w': 0.85, 'dot_r': 0.63, 'iris_c': [0.24, 0.22], 'area': 18.22, 'sculpt_dev_max': 0.08} faces 6413844
+girl_L {'open_w': 5.75, 'open_h': 4.2, 'iris_r': 2.1, 'lash_w': 0.85, 'dot_r': 0.63, 'iris_c': [-0.96, 0.0], 'area': 18.24, 'sculpt_dev_max': 0.08} faces 6419736
+boy_R {'open_w': 5.7, 'open_h': 4.0, 'iris_r': 1.99, 'lash_w': 0.85, 'dot_r': 0.6, 'iris_c': [0.17, 0.09], 'area': 16.62, 'sculpt_dev_max': 0.08} faces 6425640
+boy_L {'open_w': 5.68, 'open_h': 3.98, 'iris_r': 1.99, 'lash_w': 0.85, 'dot_r': 0.6, 'iris_c': [-0.44, -0.01], 'area': 16.62, 'sculpt_dev_max': 0.08} faces 6431622
+  grandpa pair IoU 0.92 edge scores 6.84 6.65
+   pre-clip grandpa_R 11.025 0 0
+   pre-clip grandpa_L 11.05 0 0
+  grandpa final IoU 0.92, largest left/right outline difference 0.28 mm
+  grandma pair IoU 0.67 edge scores 6.02 4.31
+   pre-clip grandma_R 9.625 0 0
+   pre-clip grandma_L 9.2 0 0
+  grandma final IoU 0.85, largest left/right outline difference 0.33 mm
+  dad pair IoU 0.88 edge scores 6.42 6.61
+   pre-clip dad_R 11.0 0 0
+   pre-clip dad_L 11.7 0 0
+  dad final IoU 0.89, largest left/right outline difference 0.26 mm
+  mom pair IoU 0.00 edge scores 5.12 -1.00
+   pre-clip mom_R 9.35 0 62495
+   pre-clip mom_L 6.45 20753 149402
+  mom final IoU 0.53, largest left/right outline difference 3.38 mm
+  girl pair IoU 0.44 edge scores 1.50 5.67
+   pre-clip girl_R 8.35 0 0
+   pre-clip girl_L 6.875 0 0
+  girl final IoU 0.82, largest left/right outline difference 0.43 mm
+  boy pair IoU 0.88 edge scores 6.59 6.85
+   pre-clip boy_R 6.95 0 0
+   pre-clip boy_L 7.4 0 0
+  boy final IoU 0.91, largest left/right outline difference 0.28 mm
+grandpa_R  brow length 11.00 mm, max thickness 2.85 mm, area 26.9 mm2, plateau 1.77 mm, old black area 21.1
+grandpa_L  brow length 11.03 mm, max thickness 2.70 mm, area 25.4 mm2, plateau 2.00 mm, old black area 22.8
+grandma_R  brow length 9.15 mm, max thickness 2.38 mm, area 16.6 mm2, plateau 1.34 mm, old black area 16.5
+grandma_L  brow length 9.00 mm, max thickness 2.56 mm, area 17.2 mm2, plateau 1.38 mm, old black area 13.8
+dad_R      brow length 10.97 mm, max thickness 2.86 mm, area 26.8 mm2, plateau 1.52 mm, old black area 20.5
+dad_L      brow length 11.38 mm, max thickness 3.12 mm, area 27.8 mm2, plateau 1.49 mm, old black area 23.9
+mom_R      brow length 9.32 mm, max thickness 2.16 mm, area 16.5 mm2, plateau 1.18 mm, old black area 13.5
+mom_L      brow length 6.42 mm, max thickness 2.30 mm, area 11.1 mm2, plateau 0.98 mm, old black area 0.0
+girl_R     brow length 7.42 mm, max thickness 1.76 mm, area 10.6 mm2, plateau 0.60 mm, old black area 5.8
+girl_L     brow length 6.88 mm, max thickness 1.55 mm, area 9.0 mm2, plateau 0.74 mm, old black area 6.7
+boy_R      brow length 6.95 mm, max thickness 1.94 mm, area 11.4 mm2, plateau 1.23 mm, old black area 7.5
+boy_L      brow length 7.20 mm, max thickness 2.05 mm, area 12.4 mm2, plateau 1.33 mm, old black area 8.9
+grandpa_R {'length': 11.03, 'thickness': 2.85, 'area': 26.92} faces 6433918
+grandpa_L {'length': 11.05, 'thickness': 2.7, 'area': 25.4} faces 6436410
+grandma_R {'length': 9.18, 'thickness': 2.38, 'area': 16.59} faces 6438582
+grandma_L {'length': 9.03, 'thickness': 2.56, 'area': 17.23} faces 6440726
+dad_R {'length': 11.0, 'thickness': 2.86, 'area': 26.83} faces 6443084
+dad_L {'length': 11.4, 'thickness': 3.12, 'area': 27.83} faces 6446440
+mom_R {'length': 9.35, 'thickness': 2.16, 'area': 16.48} faces 6448314
+mom_L {'length': 6.45, 'thickness': 2.3, 'area': 11.13} faces 6449740
+girl_R {'length': 7.45, 'thickness': 1.76, 'area': 10.61} faces 6451384
+girl_L {'length': 6.9, 'thickness': 1.55, 'area': 9.03} faces 6453488
+boy_R {'length': 6.97, 'thickness': 1.94, 'area': 11.39} faces 6454988
+boy_L {'length': 7.22, 'thickness': 2.05, 'area': 12.4} faces 6456446
+dad {'width': 10.98, 'height': 1.4538225476308997, 'area': 12.0308} old white 24.9504
+mom {'width': 8.86, 'height': 1.4843180252223578, 'area': 10.474} old white 19.0288
+grandpa hair faces 447681
+    snap: band 363,318 faces, min-cut moved 42,639, cut 5,606 faces
+    snap: band 343,312 faces, min-cut moved 15,704, cut 7,201 faces
+grandma hair faces 336066
+    snap: band 240,367 faces, min-cut moved 36,708, cut 5,022 faces
+    snap: band 248,622 faces, min-cut moved 31,418, cut 5,468 faces
+dad hair faces 171814
+    snap: band 58,412 faces, min-cut moved 5,650, cut 3,151 faces
+    snap: band 51,984 faces, min-cut moved 5,011, cut 4,067 faces
+girl hair faces 214121
+    snap: band 219,662 faces, min-cut moved 19,794, cut 6,365 faces
+    snap: band 224,497 faces, min-cut moved 13,972, cut 8,006 faces
+mom hair faces 368834
+    snap: band 131,065 faces, min-cut moved 25,335, cut 5,309 faces
+    snap: band 122,589 faces, min-cut moved 10,655, cut 6,471 faces
+boy hair faces 145494
+    snap: band 151,236 faces, min-cut moved 22,061, cut 3,100 faces
+    snap: band 151,375 faces, min-cut moved 7,738, cut 4,010 faces
+grandpa skin faces 379942
+    snap: band 35,943 faces, min-cut moved 4,088, cut 2,495 faces
+    snap: band 40,462 faces, min-cut moved 3,417, cut 3,445 faces
+grandma skin faces 395886
+    snap: band 42,720 faces, min-cut moved 5,013, cut 2,660 faces
+    snap: band 45,541 faces, min-cut moved 3,746, cut 3,652 faces
+dad skin faces 223319
+    snap: band 63,145 faces, min-cut moved 5,068, cut 5,604 faces
+    snap: band 67,004 faces, min-cut moved 8,704, cut 6,878 faces
+girl skin faces 156406
+    snap: band 41,026 faces, min-cut moved 5,077, cut 1,242 faces
+    snap: band 35,897 faces, min-cut moved 1,782, cut 1,685 faces
+mom skin faces 230965
+    snap: band 56,922 faces, min-cut moved 7,172, cut 4,698 faces
+    snap: band 61,970 faces, min-cut moved 6,390, cut 6,478 faces
+boy skin faces 210426
+    snap: band 49,709 faces, min-cut moved 4,718, cut 2,683 faces
+    snap: band 51,672 faces, min-cut moved 4,261, cut 3,478 faces
+grandpa frame faces 205918
+    snap: band 92,214 faces, min-cut moved 6,722, cut 1,079 faces
+grandma frame faces 131107
+    snap: band 74,729 faces, min-cut moved 3,030, cut 1,051 faces
+boy frame faces 105568
+    snap: band 60,566 faces, min-cut moved 728, cut 341 faces
+    snap: band 6,242 faces, min-cut moved 517, cut 53 faces
+    snap: band 1,451 faces, min-cut moved 202, cut 63 faces
+girl hair faces under grandma's person id now black: 475
+  despeck < 0.8 mm2: 153 specks, 3.0 mm2
+  despeck < 0.8 mm2: 0 specks, 0.0 mm2

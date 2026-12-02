@@ -1,0 +1,34 @@
+{
+  "bride": {
+    "bytes": 58710484,
+    "sha256": "4b9d5fb091f2ec269f7be988b422e83513864a8532bf2f6c5c1cbae503f2e094",
+    "vertices": 1016177,
+    "triangles": 1961881,
+    "native_extents": [
+      0.3233489990234375,
+      0.97918701171875,
+      0.306732177734375
+    ],
+    "indexed_boundary_edges": 69815,
+    "indexed_nonmanifold_edges": 0,
+    "watertight_indexed": false,
+    "texture": "texture",
+    "status": "downloaded; raw textured model, not yet slicer-validated or assembled"
+  },
+  "groom": {
+    "bytes": 58879312,
+    "sha256": "4c475d34388ea01a11805cc8910726373531d5eeb4d56b55e0b94bccdf8f65bc",
+    "vertices": 1023638,
+    "triangles": 1982781,
+    "native_extents": [
+      0.38446044921875,
+      0.979339599609375,
+      0.268890380859375
+    ],
+    "indexed_boundary_edges": 64009,
+    "indexed_nonmanifold_edges": 0,
+    "watertight_indexed": false,
+    "texture": "texture",
+    "status": "downloaded; raw textured model, not yet slicer-validated or assembled"
+  }
+}

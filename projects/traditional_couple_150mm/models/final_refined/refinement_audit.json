@@ -1,0 +1,36 @@
+{
+  "source_sha256": "d2e0452d83f689fd997f3b279a9c312d08a2286c20b6e27bfaf4a8f2e248f00c",
+  "palette": [
+    "#C82020",
+    "#123C9C",
+    "#D8A13B",
+    "#FFFFFF",
+    "#E9AC70",
+    "#211913"
+  ],
+  "vertices": 590272,
+  "triangles": 1180615,
+  "dimensions_mm": [
+    69.9588,
+    48.2134,
+    150.0
+  ],
+  "smoothed_color_faces": 18314,
+  "gold_detail_faces": 73243,
+  "lip_faces": 3484,
+  "brows": [
+    {
+      "name": "bride brow",
+      "dark_faces": 394
+    },
+    {
+      "name": "groom near brow",
+      "dark_faces": 1111
+    },
+    {
+      "name": "groom far brow",
+      "dark_faces": 1149
+    }
+  ],
+  "geometry": "Local subdivision only; all new points lie on source triangles. No pose or face-volume reconstruction."
+}

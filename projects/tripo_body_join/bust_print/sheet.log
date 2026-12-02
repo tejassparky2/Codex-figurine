@@ -1,0 +1,18 @@
+00:05.031  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+rendering on OPTIX
+C:\Users\tejas\Documents\figurines\projects\barista\sheet.py:55: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(h); m.use_nodes = True
+C:\Users\tejas\Documents\figurines\projects\barista\sheet.py:69: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes = True
+locked lens 188.6 mm for all four views
+00:31.500  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_print\output\turnaround_front.png'
+wrote C:/Users/tejas/Documents/figurines/projects/tripo_body_join/bust_print/output/turnaround_front.png
+00:53.203  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_print\output\turnaround_right.png'
+wrote C:/Users/tejas/Documents/figurines/projects/tripo_body_join/bust_print/output/turnaround_right.png
+01:15.375  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_print\output\turnaround_back.png'
+wrote C:/Users/tejas/Documents/figurines/projects/tripo_body_join/bust_print/output/turnaround_back.png
+01:37.766  render           | Saved: 'C:\Users\tejas\Documents\figurines\projects\tripo_body_join\bust_print\output\turnaround_left.png'
+wrote C:/Users/tejas/Documents/figurines/projects/tripo_body_join/bust_print/output/turnaround_left.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

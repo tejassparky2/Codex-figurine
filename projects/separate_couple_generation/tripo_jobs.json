@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-16",
+  "source": "Tripo Studio in user's logged-in Chrome",
+  "mode": "Multi-view Images to 3D, HD Model, H3.1 Best Quality, Geometry & Texture",
+  "credits_before": 405,
+  "credits_after_submissions": 305,
+  "jobs": {
+    "bride": {
+      "id": "a42451c7-4c9b-4d7b-9be1-7df59d3acc17",
+      "url": "https://studio.tripo3d.ai/workspace/generate/a42451c7-4c9b-4d7b-9be1-7df59d3acc17",
+      "input_directory": "input/bride",
+      "views": [
+        "front.png",
+        "left.png",
+        "right.png",
+        "back.png"
+      ],
+      "credits": 50,
+      "status": "generated and textured GLB downloaded",
+      "download": "models/bride_textured.glb",
+      "3mf_export": "Conversion submitted, download blocked by Chrome ERR_BLOCKED_BY_CLIENT; no bypass attempted"
+    },
+    "groom": {
+      "id": "a8c75712-3f14-4c98-9041-4f0400b7d04c",
+      "url": "https://studio.tripo3d.ai/workspace/generate/a8c75712-3f14-4c98-9041-4f0400b7d04c",
+      "input_directory": "input/groom",
+      "views": [
+        "front.png",
+        "left.png",
+        "right.png",
+        "back.png"
+      ],
+      "credits": 50,
+      "status": "generated and textured GLB downloaded",
+      "download": "models/groom_textured.glb",
+      "3mf_export": "Conversion submitted, download blocked by Chrome ERR_BLOCKED_BY_CLIENT; no bypass attempted"
+    }
+  },
+  "notes": "Batch Images to 3D was identified and left WITHOUT generating. Exactly one multiview generation submitted per person. Do not resubmit these jobs.",
+  "export_credits_after": 305
+}

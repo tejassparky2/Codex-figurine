@@ -1,0 +1,52 @@
+{
+  "source_sha256": "bbe24465407a104852d18ae2f16b79b03d48c637f149fb14de116947ea310872",
+  "eyelids": [
+    {
+      "eye": "bride near",
+      "moved_vertices": 12485,
+      "maximum_outward_mm": 0.22378209328861753
+    },
+    {
+      "eye": "groom near",
+      "moved_vertices": 17258,
+      "maximum_outward_mm": 0.22696119170241671
+    },
+    {
+      "eye": "groom far",
+      "moved_vertices": 14762,
+      "maximum_outward_mm": 0.21264024154253713
+    }
+  ],
+  "paint": [
+    {
+      "eye": "bride near",
+      "dark_faces": 17732,
+      "lash_count": 7
+    },
+    {
+      "eye": "groom near",
+      "dark_faces": 20831,
+      "lash_count": 6
+    },
+    {
+      "eye": "groom far",
+      "dark_faces": 18698,
+      "lash_count": 6
+    }
+  ],
+  "maximum_vertex_displacement_mm": 0.014053040429656449,
+  "dimensions_mm": [
+    69.9588,
+    48.2134,
+    150.0
+  ],
+  "orientation_guard": {
+    "iterations": 4,
+    "sculpt_strength": 0.0625,
+    "minimum_normal_dot": 0.8816515261192844,
+    "inverted_triangles": 0,
+    "fold_backoff_checks": 1509,
+    "preexisting_zero_area_after_subdivision": 0
+  },
+  "scope": "Local near-eye surface fill and reference-guided paint. Bride far eye remains occluded and unmodified; no global facial proportion or pose changes."
+}

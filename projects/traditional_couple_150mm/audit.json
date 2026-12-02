@@ -1,0 +1,74 @@
+{
+  "height_mm": 150,
+  "dimensions_mm": [
+    69.95882142857143,
+    48.21342857142857,
+    150.0
+  ],
+  "palette": [
+    "#C82020",
+    "#10326F",
+    "#C2924A",
+    "#FFFFFF",
+    "#C08A5A",
+    "#2B170E"
+  ],
+  "source_sha256": "d8b1e7b70cbc812a1c96d48cbd5da486c2d071d5598231f1f3f910913d89b91e",
+  "geometry_preserved_except_uniform_scale": true,
+  "local_color_corrections": {
+    "beard_faces": 1122,
+    "blouse_faces": 12453
+  },
+  "surface_layer_audit": {
+    "step_mm": 0.2,
+    "method": "At least 3 surface triangles intersect a sampled layer; conservative, not sliced toolpaths.",
+    "layers_with_more_than_4_colors": 321,
+    "first_conflict_z": 36.30000000000001,
+    "last_conflict_z": 124.70000000000002,
+    "maximum_concurrent_colors": 5
+  },
+  "colors": [
+    {
+      "slot": 1,
+      "hex": "#C82020",
+      "surface_area_percent": 22.64852543298873,
+      "z_min": 0.0,
+      "z_max": 146.0892857142857
+    },
+    {
+      "slot": 2,
+      "hex": "#10326F",
+      "surface_area_percent": 17.47780474423742,
+      "z_min": 7.303039285714285,
+      "z_max": 101.7909642857143
+    },
+    {
+      "slot": 3,
+      "hex": "#C2924A",
+      "surface_area_percent": 22.668119089083238,
+      "z_min": 0.5707467857142857,
+      "z_max": 142.89857142857144
+    },
+    {
+      "slot": 4,
+      "hex": "#FFFFFF",
+      "surface_area_percent": 30.04523701692308,
+      "z_min": 6.872571428571428,
+      "z_max": 150.0
+    },
+    {
+      "slot": 5,
+      "hex": "#C08A5A",
+      "surface_area_percent": 5.091824328821975,
+      "z_min": 4.449160714285714,
+      "z_max": 136.10999999999999
+    },
+    {
+      "slot": 6,
+      "hex": "#2B170E",
+      "surface_area_percent": 2.0684893879455553,
+      "z_min": 113.13107142857142,
+      "z_max": 133.11107142857142
+    }
+  ]
+}

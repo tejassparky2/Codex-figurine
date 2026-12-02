@@ -1,0 +1,297 @@
+{
+  "model": "..\\models\\parts\\Family70-Mom-U1.3mf",
+  "fails": [
+    "11 enclosed islands >= 15.0 mm2 whose border is mostly NOT on a sculpted crease: likely paint leaks (list in json)",
+    "soles: flat contact 259 of 324 mm2 (80 %) < 80 %: plane-cut the bottom 1-1.5 mm"
+  ],
+  "warnings": [
+    "4 specks < 0.3 mm2 (0.02 mm2 total)",
+    "22 enclosed islands to review in the close-ups"
+  ],
+  "info": {
+    "encoding": {
+      "paint_color": true,
+      "colorgroup": false,
+      "project_settings": true,
+      "build_items": 1,
+      "filaments": 4
+    },
+    "faces": 1091420,
+    "size_mm": [
+      48.39,
+      47.99,
+      137.26
+    ],
+    "geometry": {
+      "nonmanifold_edges_by_index": 0,
+      "nonmanifold_edges_after_weld_0.1um": 0,
+      "degenerate_after_weld": 0,
+      "zero_area_faces": 0
+    },
+    "islands": 48,
+    "specks": {
+      "count": 4,
+      "area_mm2": 0.023
+    },
+    "enclosed_islands": [
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 483.49,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          135.2,
+          140.5,
+          2.4
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 184.38,
+        "border_on_crease": 0.17,
+        "at_xyz": [
+          136.8,
+          137.4,
+          63.7
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 151.87,
+        "border_on_crease": 0.37,
+        "at_xyz": [
+          138.4,
+          136.2,
+          53.8
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 146.99,
+        "border_on_crease": 0.05,
+        "at_xyz": [
+          136.5,
+          135.2,
+          68.0
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 146.13,
+        "border_on_crease": 0.13,
+        "at_xyz": [
+          138.3,
+          136.3,
+          59.9
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 132.4,
+        "border_on_crease": 0.01,
+        "at_xyz": [
+          136.1,
+          135.0,
+          70.1
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 130.94,
+        "border_on_crease": 0.2,
+        "at_xyz": [
+          138.8,
+          136.6,
+          57.0
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 120.62,
+        "border_on_crease": 0.33,
+        "at_xyz": [
+          138.6,
+          136.5,
+          55.4
+        ]
+      },
+      {
+        "slot": 2,
+        "inside_slot": 1,
+        "area_mm2": 118.83,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          136.3,
+          140.9,
+          7.7
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 107.13,
+        "border_on_crease": 0.12,
+        "at_xyz": [
+          136.4,
+          136.3,
+          66.1
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 96.63,
+        "border_on_crease": 0.09,
+        "at_xyz": [
+          138.6,
+          136.6,
+          58.4
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 89.83,
+        "border_on_crease": 0.13,
+        "at_xyz": [
+          133.2,
+          127.6,
+          76.0
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 88.04,
+        "border_on_crease": 0.26,
+        "at_xyz": [
+          137.7,
+          137.3,
+          61.5
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 69.32,
+        "border_on_crease": 0.16,
+        "at_xyz": [
+          134.7,
+          127.3,
+          80.3
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 56.43,
+        "border_on_crease": 0.16,
+        "at_xyz": [
+          135.5,
+          125.4,
+          76.3
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 2,
+        "area_mm2": 23.28,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          121.1,
+          121.0,
+          112.6
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 2,
+        "area_mm2": 20.35,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          133.7,
+          117.2,
+          114.8
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 3,
+        "area_mm2": 18.33,
+        "border_on_crease": 0.69,
+        "at_xyz": [
+          123.6,
+          123.0,
+          106.7
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 3,
+        "area_mm2": 18.26,
+        "border_on_crease": 0.73,
+        "at_xyz": [
+          135.4,
+          119.9,
+          108.6
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 2,
+        "area_mm2": 8.32,
+        "border_on_crease": 0.99,
+        "at_xyz": [
+          130.5,
+          120.3,
+          98.2
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 4,
+        "area_mm2": 1.79,
+        "border_on_crease": 0.22,
+        "at_xyz": [
+          136.3,
+          119.6,
+          109.8
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 4,
+        "area_mm2": 1.76,
+        "border_on_crease": 0.59,
+        "at_xyz": [
+          124.4,
+          122.5,
+          107.8
+        ]
+      }
+    ],
+    "declared_islands": [],
+    "thin_islands": [],
+    "soles": {
+      "flat_0.6mm_mm2": 258.8,
+      "footprint_1.5mm_mm2": 324.5,
+      "ratio": 0.797
+    },
+    "pause_plan": {
+      "tilt_x": 0.0,
+      "max_colours_at_one_height": 4
+    },
+    "slice": {
+      "dir": "..\\models\\parts\\Family70-Mom-U1_slice",
+      "verify_gcode_exit": 0
+    }
+  },
+  "verdict": "FAIL"
+}

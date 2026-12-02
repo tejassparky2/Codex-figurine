@@ -1,0 +1,26 @@
+{
+  "palette": [
+    "#F4F2ED",
+    "#3B281D",
+    "#B5212B",
+    "#1E3A9E",
+    "#E8A87C",
+    "#D4A72C"
+  ],
+  "names": [
+    "white",
+    "dark brown",
+    "red",
+    "blue",
+    "apricot skin",
+    "gold"
+  ],
+  "area_percent": {
+    "#F4F2ED": 19.52,
+    "#3B281D": 7.41,
+    "#B5212B": 37.25,
+    "#1E3A9E": 6.12,
+    "#E8A87C": 10.41,
+    "#D4A72C": 19.29
+  }
+}

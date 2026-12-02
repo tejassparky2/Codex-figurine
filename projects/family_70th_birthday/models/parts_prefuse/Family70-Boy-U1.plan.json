@@ -1,0 +1,65 @@
+{
+ "part": "boy",
+ "print": "upright (straight), owner 2026-12-01",
+ "size_mm": [
+  32.26,
+  32.52,
+  97.04
+ ],
+ "heads": [
+  {
+   "tool": "T0",
+   "spools": [
+    "Pure White",
+    "Pure White",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T1",
+   "spools": [
+    "Tan",
+    "Black"
+   ]
+  },
+  {
+   "tool": "T2",
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T3",
+   "spools": [
+    "Light blue"
+   ]
+  }
+ ],
+ "pauses": [
+  {
+   "head": "T1",
+   "from": "Tan",
+   "to": "Black",
+   "pause_between_mm": [
+    41.65,
+    74.34
+   ],
+   "pause_at_mm": 58.0
+  }
+ ],
+ "to_slot": [
+  2,
+  1,
+  0,
+  3,
+  0,
+  0,
+  0,
+  0,
+  1,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 7206
+}

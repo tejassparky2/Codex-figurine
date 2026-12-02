@@ -1,0 +1,10 @@
+{
+  "source": "models/bride_textured.glb",
+  "output": "models\\bride_closed_lids_refined.glb",
+  "change": "Local depth smoothing of raised upper eyelid folds; closed lash line and brow bands kept outside the main mask. No new eye geometry or lash painting.",
+  "normalized_reference_height_mm": 150,
+  "candidate_vertices": 3097,
+  "max_displacement_mm": 0.34999999999999964,
+  "p95_displacement_mm": 0.23644378165410346,
+  "status": "local sculpt candidate; must inspect rendered shape before selecting"
+}

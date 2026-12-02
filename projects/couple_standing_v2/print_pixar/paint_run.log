@@ -1,0 +1,11 @@
+front.png  registered: scale 7.915 px/mm shift u -0.25 z -2.25 mm; painted from art 0.0% of area
+back.png   registered: scale 7.836 px/mm shift u +1.50 z +2.50 mm; painted from art 0.0% of area
+speckles merged: 17535 faces
+art-decided islands: 4234 faces
+skin above 127 mm (feather shading) -> white: 14184 faces
+highlights: white glints on gold -> gold 2920 faces, shine on skin -> skin 7865 faces
+low skin (< 58 mm) -> cloth: 98595 faces
+low black (< 60 mm) -> cloth: 5111 faces
+graph cut pass 1: 78184 faces changed
+graph cut pass 2: 673 faces changed
+graph cut pass 3: 2 faces changed

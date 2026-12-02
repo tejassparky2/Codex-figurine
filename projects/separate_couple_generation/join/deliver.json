@@ -1,0 +1,22 @@
+{
+  "file": "couple_separate_joined_150mm",
+  "palette": [
+    "#F4F2ED",
+    "#3B281D",
+    "#B5212B",
+    "#1E3A9E",
+    "#E8A87C",
+    "#D4A72C"
+  ],
+  "names": [
+    "white",
+    "dark brown",
+    "red",
+    "blue",
+    "apricot skin",
+    "gold"
+  ],
+  "max_live_per_layer": 6,
+  "layers_over_4": 397,
+  "disjoint_pairs": []
+}

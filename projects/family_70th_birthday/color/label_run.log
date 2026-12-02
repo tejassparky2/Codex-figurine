@@ -1,0 +1,15 @@
+start E=395919
+pass 1 E=362655 changed 127187
+pass 2 E=362561 changed 1378
+pass 3 E=362555 changed 130
+pass 4 E=362555 changed 0
+skin          18092 mm2  z   2.5..136.8  bodies [0, 1, 2]
+black         14741 mm2  z   0.0..150.0  bodies [0, 1, 2]
+white         17142 mm2  z   0.0..122.5  bodies [0, 1, 2]
+lightblue      4675 mm2  z  54.0..100.1  bodies [0, 2]
+silver        10862 mm2  z   0.0..148.7  bodies [0, 1]
+brown          9960 mm2  z  31.2..137.3  bodies [1, 2]
+red            8959 mm2  z   0.0.. 89.7  bodies [1, 2]
+gold           1793 mm2  z  16.1.. 88.3  bodies [1]
+tan            5563 mm2  z   7.0.. 56.5  bodies [1, 2]
+pink           1367 mm2  z   2.0.. 81.7  bodies [1]

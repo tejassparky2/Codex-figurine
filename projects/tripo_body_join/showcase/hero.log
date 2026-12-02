@@ -1,0 +1,7 @@
+00:02.922  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+rendering on OPTIX
+C:\Users\tejas\Documents\figurines\projects\barista\hero.py:52: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(h); m.use_nodes = True
+C:\Users\tejas\Documents\figurines\projects\barista\hero.py:73: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  sc.world.use_nodes = True
+frame: lens 194.8 mm  shift 0.022 -0.023  x 0.240..0.760  y 0.045..0.955

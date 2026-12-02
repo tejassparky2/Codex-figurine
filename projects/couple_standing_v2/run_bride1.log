@@ -1,0 +1,13 @@
+bride: NCC 0.68 at shift dx 3.0 dz -3.0 mm over 45338 visible vertices
+  bride: skin L(art) 73.4; black 98.5 mm2, white 14.7 mm2, red 54.3 mm2 (lips+bindi)
+  bride after smoothing: black 110.7, white 14.8, red 54.2 mm2
+  bride with eye whites + teeth: white 24.9 mm2
+changed faces: 6727
+{'#F1ECE1': 22.04, '#0E0E10': 19.53, '#BB1E10': 17.92, '#00B51B': 1.27, '#DEA485': 23.22, '#FFCC33': 16.02}
+      W x D x H = 91.29 x 69.98 x 120.00 mm
+  ok   watertight, bodies=1
+      => passed
+1/1 passed
+00:04.844  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+wrote C:\Users\tejas\Documents\figurines\projects\couple_standing_v2\print_bride1\output\bride_bride1_hero.png at 240.2 mm lens
+4

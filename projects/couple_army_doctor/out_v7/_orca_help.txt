@@ -1,0 +1,4 @@
+sentry_init returned: 0
+sentry_init succeeded, init_success set to true
+Starting Sentry session and setting flags...
+[2026-11-27 17:21:20.402173] [0x00000820] [trace]   Initializing StaticPrintConfigs

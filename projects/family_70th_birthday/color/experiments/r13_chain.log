@@ -1,0 +1,60 @@
+cuff 612924: 1191.1 mm2 at [-24.5   2.9  21.2], axis [ 0.   -0.01  1.  ], band 4.91 mm radius 19.01; skin -> gold 0.00 mm2, skin -> red 0.00 mm2
+cuff 613797: 84.4 mm2 at [-27.  -14.3  51.6], axis [-0.46  0.45  0.77], band 4.71 mm radius 6.01; skin -> gold 72.33 mm2, skin -> red 1.45 mm2
+cuff 731074: 127.9 mm2 at [-6.1  3.6 48.7], axis [-0.58  0.46  0.67], band 5.95 mm radius 8.30; skin -> gold 0.11 mm2, skin -> red 0.00 mm2
+wrote whole/r13_a.npz
+protected: eyes 800,171, frames 750,243, total 1,227,617
+  kept 94 of 905 changed clusters (13.8 of 18.2 mm2)
+  regularize: spacing 0.055 mm, 554 steps (radius 1.3 mm) on 1,574,888 faces, 36 s, 6,462 faces changed (13.8 mm2)
+  kept 40 of 500 changed clusters (5.2 of 7.8 mm2)
+  regularize: spacing 0.055 mm, 554 steps (radius 1.3 mm) on 1,329,531 faces, 33 s, 2,632 faces changed (5.2 mm2)
+  kept 42 of 702 changed clusters (4.0 of 7.2 mm2)
+  regularize: spacing 0.055 mm, 554 steps (radius 1.3 mm) on 917,598 faces, 16 s, 760 faces changed (4.0 mm2)
+  kept 28 of 287 changed clusters (4.0 of 5.6 mm2)
+  regularize: spacing 0.055 mm, 554 steps (radius 1.3 mm) on 572,389 faces, 16 s, 941 faces changed (4.0 mm2)
+  kept 50 of 558 changed clusters (5.4 of 7.7 mm2)
+  regularize: spacing 0.055 mm, 554 steps (radius 1.3 mm) on 824,695 faces, 14 s, 676 faces changed (5.4 mm2)
+  kept 34 of 283 changed clusters (3.1 of 4.3 mm2)
+  regularize: spacing 0.055 mm, 554 steps (radius 1.3 mm) on 839,427 faces, 20 s, 1,178 faces changed (3.1 mm2)
+  kept 9 of 130 changed clusters (1.6 of 3.0 mm2)
+  regularize: spacing 0.055 mm, 118 steps (radius 0.6 mm) on 2,053,061 faces, 7 s, 877 faces changed (1.6 mm2)
+wrote whole/r13_b.npz: 13,526 faces changed
+dad sideburns shortened: 1,312 faces black -> skin
+  kept 54 of 984 changed clusters (4.9 of 10.0 mm2)
+  regularize: spacing 0.055 mm, 82 steps (radius 0.5 mm) on 2,275,952 faces, 6 s, 1,956 faces changed (4.9 mm2)
+  kept 32 of 2157 changed clusters (2.5 of 11.5 mm2)
+  regularize: spacing 0.055 mm, 30 steps (radius 0.3 mm) on 3,395,134 faces, 3 s, 2,495 faces changed (2.5 mm2)
+  kept 7 of 82 changed clusters (5.4 of 5.6 mm2)
+  regularize: spacing 0.055 mm, 66 steps (radius 0.45 mm) on 7,705 faces, 0 s, 104 faces changed (5.4 mm2)
+wrote whole/r13_t.npz: 5,867 faces changed
+  despeck round 0: 134 pieces < 0.6 mm2, 775 faces changed
+  despeck round 1: 1 pieces < 0.6 mm2, 1 faces changed
+wrote whole/r13_final.npz: 774 faces changed
+person   isl_face     mm2 isl_body     mm2 disallow  ragged
+grandpa         1    1.36        5    1.47     0.00     6.6
+grandma         0    0.00      108    3.33     0.00     5.9
+dad             0    0.00      252    3.39     0.00     3.1
+girl            1    0.41       27    0.94     0.00     7.1
+mom             0    0.00       82    2.11     0.00     5.2
+boy             0    0.00        0    0.00     0.00     5.8
+TOTAL           2    1.77      474   11.24     0.00    33.7
+round 0: 1261 findings {'island': 569, 'strand': 690, 'jaggy': 2}, 0 faces changed, 124 s
+recall: 14/17 owner circles have an automatic finding
+  r13-gp-1       missed
+  r13-gp-2       FOUND island,strand
+  r13-gp-3       FOUND strand
+  r13-gm-1       missed
+  r13-gm-2       FOUND island,strand
+  r13-gm-3       FOUND strand
+  r13-gm-4       FOUND island
+  r13-gm-6       FOUND island,strand
+  r13-gm-7       FOUND island,strand
+  r13-dad-1      FOUND island,strand
+  r13-dad-2      FOUND strand
+  r13-dad-3      FOUND island,strand
+  r13-dad-5      FOUND island,strand
+  r13-mom-1      FOUND island,strand
+  r13-mom-2      missed
+  r13-mom-3      FOUND strand
+  r13-mom-4      FOUND island,strand
+findings in the last round: 1261
+EXIT 0

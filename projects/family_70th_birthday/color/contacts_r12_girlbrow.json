@@ -1,0 +1,63 @@
+{
+ "note": "R12 girl's right brow: designed stroke on the sculpted arc, clear of the side hair",
+ "contacts": [
+  {
+   "id": "girl.brow_r",
+   "method": "primitive",
+   "zone": [
+    2.8,
+    9.6,
+    -26.0,
+    -19.0,
+    65.8,
+    68.8
+   ],
+   "at": [
+    5.5,
+    -22.7,
+    67.2
+   ],
+   "right": [
+    1,
+    0,
+    0
+   ],
+   "shape": {
+    "kind": "stroke",
+    "points3d": [
+     [
+      3.4,
+      -22.1,
+      66.87
+     ],
+     [
+      3.97,
+      -22.6,
+      66.99
+     ],
+     [
+      6.03,
+      -22.84,
+      67.48
+     ],
+     [
+      8.66,
+      -22.3,
+      67.75
+     ]
+    ],
+    "w0": 0.45,
+    "w1": 1.0,
+    "w2": 0.9
+   },
+   "colour": "black",
+   "only": [
+    "skin",
+    "black"
+   ],
+   "shell_mm": 1.0,
+   "outside": "skin",
+   "reach_mm": 0.4
+  }
+ ]
+}

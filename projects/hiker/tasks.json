@@ -1,0 +1,15 @@
+{
+  "tasks": [
+    {
+      "task_id": "411de91b-d59a-4fce-9149-42bb734fa5cb",
+      "date": "2026-11-27",
+      "kind": "Tripo Studio web, HD Model H3.5 Preview, single image (approved/hiker_front.png)",
+      "settings": "Ultra mesh, 4K texture, Remove Lighting, PBR, 5,000,000 polys",
+      "credits": 60,
+      "balance_before": 1230,
+      "balance_after": 1170,
+      "url": "https://studio.tripo3d.ai/workspace/generate/411de91b-d59a-4fce-9149-42bb734fa5cb",
+      "result": "done: 4,718,812 faces; GLB models/hiker_411de91b_textured.glb (141 MB); welded 0 open edges, 1 non-manifold edge, 1 body; 64.4 x 61.1 x 150 mm"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+red -> white: 26.3 mm2
+silver -> white: 93.1 mm2
+his right shoulder board   5 emblems, 19.1 mm2
+   black specks on the board -> green: 0.00 mm2
+his left shoulder board    3 emblems, 9.3 mm2
+   black specks on the board -> green: 1.02 mm2
+name tag 7.2 x 3.3 mm, border 0.55 mm
+hairlines                    black/skin boundary re-cut through 4171 faces (sigma 0.40 mm)
+her V-neckline               yellow/skin boundary re-cut through 878 faces (sigma 0.30 mm)
+coat lapel vs skin           white/skin boundary re-cut through 2296 faces (sigma 0.30 mm)
+his collar vs neck           white/skin boundary re-cut through 2318 faces (sigma 0.30 mm)
+skin wedge left of the tie -> white: 2.29 mm2
+tie vs collar                black/white boundary re-cut through 1252 faces (sigma 0.25 mm)
+tie vs lapel                 black/green boundary re-cut through 1149 faces (sigma 0.25 mm)
+leggings hem straight cut through 1549 faces
+specks merged: 3467 faces
+join clean-up: 7409 faces re-coloured
+faces 1549886, area 29358.1209 -> 29358.1209 mm2, edges not shared by 2 faces: 0
+label areas: {'skin': 2535.8, 'black': 4475.9, 'white': 4794.9, 'green': 11400.9, 'yellow': 6150.6, 'red': 0.0, 'silver': 0.0}

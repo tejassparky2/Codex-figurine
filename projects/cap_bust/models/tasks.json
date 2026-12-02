@@ -1,0 +1,30 @@
+[
+ {
+  "task_id": "8b4861f5-8498-4280-89fd-fcfffd1421de",
+  "kind": "image_to_model (Tripo Studio web, Best Quality)",
+  "input": "approved/cap_bust_front.png",
+  "input_sha256": "f751f75666a494edd7f3c1cf6f0b976f8d01076113e5bc8fb7391a686e7ac6a8",
+  "url": "https://studio.tripo3d.ai/workspace/generate/8b4861f5-8498-4280-89fd-fcfffd1421de",
+  "credits": 60,
+  "balance_before": 1530,
+  "balance_after": 1470,
+  "started": "2026-11-25",
+  "model_version": "H3.5 Preview (new, slow: ~30 min ETA); compare against H3.1 before committing",
+  "result": "FAILED/vanished after ~75 min (H3.5 Preview): task URL opens an empty workspace, no asset, 60 credits refunded (balance 1410 -> 1470). Checked 2026-11-25 ~20:00."
+ },
+ {
+  "task_id": "36315f76-8ccd-4de9-9694-b623146c7355",
+  "kind": "image_to_model retry (Tripo Studio web, HD Model H3.5 Preview)",
+  "input": "approved/cap_bust_front.png",
+  "input_sha256": "f751f75666a494edd7f3c1cf6f0b976f8d01076113e5bc8fb7391a686e7ac6a8",
+  "settings": "Ultra mesh, 4K, Remove Lighting, PBR, 5M polys",
+  "url": "https://studio.tripo3d.ai/workspace/generate/36315f76-8ccd-4de9-9694-b623146c7355",
+  "credits": 60,
+  "balance_before": 1470,
+  "balance_after": 1410,
+  "started": "2026-11-25 ~20:30",
+  "eta_s": 836,
+  "owner": "H3.5 retry for bust",
+  "result": "done in ~20 min: 4,810,290 faces / 2,439,063 vertices (Tripo viewer)"
+ }
+]

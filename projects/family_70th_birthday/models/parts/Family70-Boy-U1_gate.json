@@ -1,0 +1,184 @@
+{
+  "model": "..\\models\\parts\\Family70-Boy-U1.3mf",
+  "fails": [],
+  "warnings": [
+    "18 specks < 0.3 mm2 (0.41 mm2 total)",
+    "11 enclosed islands to review in the close-ups",
+    "1 colour islands narrower than one 0.4 mm line everywhere (may vanish; lash lines often are, by design)"
+  ],
+  "info": {
+    "encoding": {
+      "paint_color": true,
+      "colorgroup": false,
+      "project_settings": true,
+      "build_items": 1,
+      "filaments": 4
+    },
+    "faces": 1045910,
+    "size_mm": [
+      32.26,
+      32.52,
+      97.04
+    ],
+    "geometry": {
+      "nonmanifold_edges_by_index": 0,
+      "nonmanifold_edges_after_weld_0.1um": 0,
+      "degenerate_after_weld": 0,
+      "zero_area_faces": 0
+    },
+    "islands": 39,
+    "specks": {
+      "count": 18,
+      "area_mm2": 0.407
+    },
+    "enclosed_islands": [
+      {
+        "slot": 2,
+        "inside_slot": 3,
+        "area_mm2": 1715.21,
+        "border_on_crease": 0.76,
+        "at_xyz": [
+          133.5,
+          138.7,
+          87.9
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 672.7,
+        "border_on_crease": 0.93,
+        "at_xyz": [
+          127.4,
+          137.2,
+          3.1
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 638.75,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          141.3,
+          130.4,
+          3.2
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 231.32,
+        "border_on_crease": 0.89,
+        "at_xyz": [
+          145.9,
+          132.7,
+          62.4
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 228.01,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          145.2,
+          132.2,
+          46.6
+        ]
+      },
+      {
+        "slot": 2,
+        "inside_slot": 3,
+        "area_mm2": 31.45,
+        "border_on_crease": 0.86,
+        "at_xyz": [
+          136.4,
+          125.4,
+          81.6
+        ]
+      },
+      {
+        "slot": 2,
+        "inside_slot": 3,
+        "area_mm2": 21.19,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          125.0,
+          128.1,
+          81.8
+        ]
+      },
+      {
+        "slot": 2,
+        "inside_slot": 1,
+        "area_mm2": 10.35,
+        "border_on_crease": 0.63,
+        "at_xyz": [
+          135.1,
+          126.4,
+          76.4
+        ]
+      },
+      {
+        "slot": 2,
+        "inside_slot": 1,
+        "area_mm2": 10.13,
+        "border_on_crease": 0.64,
+        "at_xyz": [
+          126.0,
+          128.8,
+          76.6
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 1.02,
+        "border_on_crease": 0.27,
+        "at_xyz": [
+          126.8,
+          128.6,
+          77.4
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 0.98,
+        "border_on_crease": 0.0,
+        "at_xyz": [
+          135.9,
+          126.1,
+          77.2
+        ]
+      }
+    ],
+    "declared_islands": [],
+    "thin_islands": [
+      {
+        "slot": 2,
+        "area_mm2": 0.57,
+        "at_xyz": [
+          126.4,
+          128.6,
+          79.3
+        ]
+      }
+    ],
+    "soles": {
+      "flat_0.6mm_mm2": 306.7,
+      "footprint_1.5mm_mm2": 377.2,
+      "ratio": 0.813
+    },
+    "pause_plan": {
+      "tilt_x": 0.0,
+      "max_colours_at_one_height": 4
+    },
+    "slice": {
+      "dir": "..\\models\\parts\\Family70-Boy-U1_slice",
+      "verify_gcode_exit": 0
+    }
+  },
+  "verdict": "PASS"
+}

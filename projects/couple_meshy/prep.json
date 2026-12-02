@@ -1,0 +1,14 @@
+{
+  "topology": {
+    "open_edges": 0,
+    "non_manifold_edges": 12,
+    "body_count": 1,
+    "is_watertight": false,
+    "welded_vertices": 907091
+  },
+  "mm": [
+    71.74789620447572,
+    55.749741961568915,
+    150.0
+  ]
+}

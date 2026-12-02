@@ -1,0 +1,13 @@
+{
+  "a_skin": 18.0,
+  "rough": 0.055,
+  "halo": 7,
+  "decay": 0.8,
+  "lambda": 0.6,
+  "mu": -0.63,
+  "pairs": 120,
+  "core_vertices": 5261,
+  "max_move_mm": 0.3485601147781461,
+  "core_roughness_before": 0.12670692841499576,
+  "core_roughness_after": 0.07698397349063844
+}

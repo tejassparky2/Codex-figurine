@@ -1,0 +1,72 @@
+{
+  "eyes": [
+    {
+      "name": "bride visible eye",
+      "center": [
+        4.2,
+        7.55,
+        118.99
+      ],
+      "axis": [
+        0.7,
+        0.714,
+        0
+      ],
+      "half": 1.25,
+      "width": 0.34,
+      "lashes": true
+    },
+    {
+      "name": "groom near eye",
+      "center": [
+        -0.23,
+        6.76,
+        129.62
+      ],
+      "axis": [
+        -0.51,
+        0.86,
+        0
+      ],
+      "half": 1.37,
+      "width": 0.29,
+      "lashes": false
+    },
+    {
+      "name": "groom far eye",
+      "center": [
+        1.88,
+        1.17,
+        129.62
+      ],
+      "axis": [
+        0.13,
+        0.9915,
+        0
+      ],
+      "half": 1.55,
+      "width": 0.29,
+      "lashes": false
+    }
+  ],
+  "changes": [
+    {
+      "eye": "bride visible eye",
+      "cleared_faces": 5621,
+      "painted_faces": 905
+    },
+    {
+      "eye": "groom near eye",
+      "cleared_faces": 5936,
+      "painted_faces": 997
+    },
+    {
+      "eye": "groom far eye",
+      "cleared_faces": 5894,
+      "painted_faces": 1078
+    }
+  ],
+  "faces": 793843,
+  "vertices": 396886,
+  "note": "Only eye surface colors and local triangulation changed. No eyelid volume reconstruction. Occluded bride far eye preserved."
+}

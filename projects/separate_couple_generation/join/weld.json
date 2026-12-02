@@ -1,0 +1,16 @@
+{
+  "groom": {
+    "open_edges": 6,
+    "non_manifold_edges": 4,
+    "body_count": 1,
+    "is_watertight": false,
+    "welded_vertices": 991388
+  },
+  "bride": {
+    "open_edges": 7,
+    "non_manifold_edges": 3,
+    "body_count": 1,
+    "is_watertight": false,
+    "welded_vertices": 980902
+  }
+}

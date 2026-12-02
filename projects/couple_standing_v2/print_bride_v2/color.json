@@ -1,0 +1,26 @@
+{
+  "palette": [
+    "#F1ECE1",
+    "#0E0E10",
+    "#BB1E10",
+    "#00B51B",
+    "#DEA485",
+    "#FFCC33"
+  ],
+  "names": [
+    "Pure White",
+    "Black",
+    "Nuclear Red",
+    "Grass Green",
+    "Apricot (skin)",
+    "Bahama Yellow (gold)"
+  ],
+  "area_percent": {
+    "#F1ECE1": 19.7,
+    "#0E0E10": 19.7,
+    "#BB1E10": 20.27,
+    "#00B51B": 0.94,
+    "#DEA485": 21.59,
+    "#FFCC33": 17.79
+  }
+}

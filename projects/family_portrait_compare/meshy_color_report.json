@@ -1,0 +1,23 @@
+{
+  "height_mm": 150,
+  "palette": {
+    "White": "#FFFFFF",
+    "Navy blue": "#17254F",
+    "Teal": "#7BB7B4",
+    "Skin": "#DEA16D",
+    "Dark hair and glasses": "#202024",
+    "Muted red lips and bindi": "#B74E4B"
+  },
+  "area_percent": {
+    "White": 32.294937876969854,
+    "Navy blue": 21.928863504734977,
+    "Teal": 1.6262912118255826,
+    "Skin": 21.01268512652296,
+    "Dark hair and glasses": 23.019002287914535,
+    "Muted red lips and bindi": 0.1182199920320976
+  },
+  "geometry_watertight": true,
+  "four_color_merge": "Teal -> navy; muted red -> skin. Tiny gold ring uses skin in both printable palettes; optional hand-paint gold.",
+  "color_solver": "global alpha-expansion on original full detail mesh, lambda 2.5, minimum island 0.12 mm2",
+  "U1_six_color_warning": "Six filament channels are an appearance master, not six U1 toolheads; evaluate layer overlap before manual swaps."
+}

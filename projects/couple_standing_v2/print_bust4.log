@@ -1,0 +1,78 @@
+standing_bust4_h31.glb: 1031018 -> 998011 verts, 1996062 faces  {'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 998011}  bbox [0.9518 0.4603 0.9796]
+bbox mm [116.59  56.39 120.  ]
+bust: 1996062 faces  {'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 998011}
+bust: flipped 6 faces, 1 components, volume 246506.8 mm3, directed half-edges used twice: 0
+{'open_edges': 0, 'non_manifold_edges': 0, 'body_count': 1, 'is_watertight': True, 'welded_vertices': 998011}
+manifold Error.NoError volume 246507 mm3 genus 11
+  tone L  1.9 a   4.6 b   2.0 (C 5.0 h  24) 26.1%  -> Black
+  tone L 95.0 a   0.6 b   3.1 (C 3.2 h  79)  7.3%  -> Pure White
+  tone L 91.6 a   1.8 b   5.8 (C 6.0 h  73)  7.2%  -> Pure White
+  tone L 41.2 a  64.4 b  52.9 (C83.3 h  39)  6.2%  -> Nuclear Red
+  tone L 44.1 a  67.3 b  54.4 (C86.5 h  39)  5.3%  -> Nuclear Red
+  tone L 70.9 a  19.8 b  26.6 (C33.1 h  53)  4.6%  -> Apricot (skin)
+  tone L 81.3 a  15.7 b  23.6 (C28.3 h  56)  4.2%  -> Apricot (skin)
+  tone L 38.1 a  61.2 b  50.6 (C79.3 h  40)  4.0%  -> Nuclear Red
+  tone L 47.7 a  69.9 b  55.2 (C89.1 h  38)  3.7%  -> Nuclear Red
+  tone L 86.6 a   3.7 b  10.0 (C10.6 h  70)  3.7%  -> Pure White
+  tone L 34.3 a  56.4 b  46.8 (C73.3 h  40)  2.8%  -> Nuclear Red
+  tone L 57.0 a  19.3 b  24.8 (C31.4 h  52)  2.6%  -> Apricot (skin)
+  tone L 79.0 a   7.2 b  13.6 (C15.4 h  62)  2.6%  -> Pure White
+  tone L 77.0 a  12.1 b  78.5 (C79.4 h  81)  2.6%  -> Bahama Yellow (gold)
+  tone L 15.6 a   2.1 b  -0.6 (C 2.1 h 345)  2.5%  -> Black
+  tone L 83.0 a   2.2 b  80.8 (C80.8 h  88)  2.2%  -> Bahama Yellow (gold)
+  tone L 30.3 a  50.0 b  41.5 (C65.0 h  40)  2.1%  -> Nuclear Red
+  tone L 68.4 a  12.4 b  18.3 (C22.1 h  56)  1.9%  -> Apricot (skin)
+  tone L 43.5 a  23.4 b  27.6 (C36.2 h  50)  1.6%  -> Apricot (skin)
+  tone L 27.0 a  41.8 b  34.5 (C54.2 h  39)  1.5%  -> Nuclear Red
+  tone L 67.3 a  23.9 b  70.2 (C74.1 h  71)  1.1%  -> Bahama Yellow (gold)
+  tone L  7.7 a   9.1 b   6.9 (C11.4 h  37)  1.0%  -> Black
+  tone L 22.3 a  31.5 b  25.0 (C40.2 h  38)  0.9%  -> Nuclear Red
+  tone L 52.1 a  28.7 b  51.9 (C59.4 h  61)  0.8%  -> Apricot (skin)
+  tone L 50.5 a -45.0 b  50.4 (C67.5 h 132)  0.5%  -> Grass Green
+  tone L 29.5 a  11.7 b  17.1 (C20.7 h  56)  0.5%  -> Black
+  tone L 49.5 a  43.7 b  30.8 (C53.4 h  35)  0.3%  -> Nuclear Red
+  tone L 53.4 a  44.4 b  60.2 (C74.8 h  54)  0.3%  -> Nuclear Red
+face zone centre [ 20.3 -13.7  69.3] r 11.8 (4 strokes)
+face zone centre [-16.9 -13.5  82.8] r 12.7 (3 strokes)
+speckle 537 faces
+{'Pure White': 26.27, 'Black': 14.07, 'Nuclear Red': 34.9, 'Grass Green': 1.15, 'Apricot (skin)': 15.12, 'Bahama Yellow (gold)': 8.49}
+exported
+
+=== output\couple_standing_bust4_120mm.3mf
+      24.07 MB
+  ok   zip order: [Content_Types].xml first
+  ok   _rels/.rels present
+      bare 3MF;  mesh in 3D/3dmodel.model;  build in 3D/3dmodel.model
+  ok   <build>: 1 item(s) -> objects [2]
+  ok   trimesh.load(process=False): 998,011 vertices, 1,996,062 faces
+      object 2: 998,011 vertices, 1,996,062 faces
+      W x D x H = 116.59 x 56.39 x 120.00 mm
+  ok   watertight, bodies=1
+  ok   colorgroup: 6 filament(s)
+        #F1ECE1   27.41% faces /  26.27% area 
+        #0E0E10   13.43% faces /  14.07% area 
+        #BB1E10   33.55% faces /  34.90% area 
+        #00B51B    1.86% faces /   1.15% area 
+        #DEA485   13.39% faces /  15.12% area 
+        #FFCC33   10.36% faces /   8.49% area 
+
+      => passed
+
+1/1 passed
+render_3mf: couple_standing_bust4_120mm.3mf
+  998,011 vertices, 1,996,062 faces, 6 colour(s)
+  face distribution (count / area):
+    #F1ECE1    27.41%  /   26.27%
+    #0E0E10    13.43%  /   14.07%
+    #BB1E10    33.55%  /   34.90%
+    #00B51B     1.86%  /    1.15%
+    #DEA485    13.39%  /   15.12%
+    #FFCC33    10.36%  /    8.49%
+  rendering 0 deg
+  rendering 45 deg
+  rendering 135 deg
+  rendering 180 deg
+  rendering 270 deg
+  -> output\couple_standing_bust4_120mm_views.png
+
+  Open it. Compare against the approved render before shipping.

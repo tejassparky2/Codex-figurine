@@ -1,0 +1,213 @@
+{
+  "model": "..\\models\\parts\\Family70-Grandma-U1.3mf",
+  "fails": [],
+  "warnings": [
+    "17 specks < 0.3 mm2 (0.13 mm2 total)",
+    "11 enclosed islands to review in the close-ups"
+  ],
+  "info": {
+    "encoding": {
+      "paint_color": true,
+      "colorgroup": false,
+      "project_settings": true,
+      "build_items": 1,
+      "filaments": 4
+    },
+    "faces": 1711760,
+    "size_mm": [
+      44.74,
+      42.18,
+      131.97
+    ],
+    "geometry": {
+      "nonmanifold_edges_by_index": 0,
+      "nonmanifold_edges_after_weld_0.1um": 0,
+      "degenerate_after_weld": 0,
+      "zero_area_faces": 0
+    },
+    "islands": 41,
+    "specks": {
+      "count": 17,
+      "area_mm2": 0.125
+    },
+    "enclosed_islands": [
+      {
+        "slot": 4,
+        "inside_slot": 3,
+        "area_mm2": 1191.11,
+        "border_on_crease": 0.47,
+        "at_xyz": [
+          132.3,
+          134.9,
+          21.2
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 668.6,
+        "border_on_crease": 0.97,
+        "at_xyz": [
+          133.1,
+          119.2,
+          108.1
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 605.35,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          125.9,
+          132.1,
+          2.4
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 2,
+        "area_mm2": 581.99,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          140.4,
+          133.8,
+          2.3
+        ]
+      },
+      {
+        "slot": 4,
+        "inside_slot": 3,
+        "area_mm2": 224.77,
+        "border_on_crease": 0.74,
+        "at_xyz": [
+          151.0,
+          134.8,
+          48.6
+        ],
+        "declared": "glue face"
+      },
+      {
+        "slot": 4,
+        "inside_slot": 3,
+        "area_mm2": 165.28,
+        "border_on_crease": 0.99,
+        "at_xyz": [
+          131.5,
+          117.8,
+          52.4
+        ],
+        "declared": "glue face"
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 15.31,
+        "border_on_crease": 0.85,
+        "at_xyz": [
+          139.1,
+          120.7,
+          106.8
+        ]
+      },
+      {
+        "slot": 1,
+        "inside_slot": 3,
+        "area_mm2": 15.2,
+        "border_on_crease": 0.79,
+        "at_xyz": [
+          127.2,
+          120.3,
+          106.1
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 1.52,
+        "border_on_crease": 0.55,
+        "at_xyz": [
+          128.1,
+          120.1,
+          107.1
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 1,
+        "area_mm2": 1.48,
+        "border_on_crease": 0.62,
+        "at_xyz": [
+          140.1,
+          120.5,
+          107.8
+        ]
+      },
+      {
+        "slot": 3,
+        "inside_slot": 4,
+        "area_mm2": 0.78,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          148.8,
+          128.4,
+          52.2
+        ],
+        "declared": "glue face"
+      }
+    ],
+    "declared_islands": [
+      {
+        "slot": 4,
+        "inside_slot": 3,
+        "area_mm2": 224.77,
+        "border_on_crease": 0.74,
+        "at_xyz": [
+          151.0,
+          134.8,
+          48.6
+        ],
+        "declared": "glue face"
+      },
+      {
+        "slot": 4,
+        "inside_slot": 3,
+        "area_mm2": 165.28,
+        "border_on_crease": 0.99,
+        "at_xyz": [
+          131.5,
+          117.8,
+          52.4
+        ],
+        "declared": "glue face"
+      },
+      {
+        "slot": 3,
+        "inside_slot": 4,
+        "area_mm2": 0.78,
+        "border_on_crease": 1.0,
+        "at_xyz": [
+          148.8,
+          128.4,
+          52.2
+        ],
+        "declared": "glue face"
+      }
+    ],
+    "thin_islands": [],
+    "soles": {
+      "flat_0.6mm_mm2": 354.9,
+      "footprint_1.5mm_mm2": 409.8,
+      "ratio": 0.866
+    },
+    "pause_plan": {
+      "tilt_x": 0.0,
+      "max_colours_at_one_height": 4
+    },
+    "slice": {
+      "dir": "..\\models\\parts\\Family70-Grandma-U1_slice",
+      "verify_gcode_exit": 0
+    }
+  },
+  "verdict": "PASS"
+}

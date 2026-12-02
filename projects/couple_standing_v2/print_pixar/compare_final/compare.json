@@ -1,0 +1,38 @@
+[
+  {
+    "view": "front.png",
+    "mismatch_pct": 11.67,
+    "zones": {
+      "head": 6.21,
+      "upper body": 14.32,
+      "lower body": 15.69
+    }
+  },
+  {
+    "view": "faces_right.png",
+    "mismatch_pct": 49.58,
+    "zones": {
+      "head": 41.01,
+      "upper body": 58.27,
+      "lower body": 50.72
+    }
+  },
+  {
+    "view": "back.png",
+    "mismatch_pct": 10.51,
+    "zones": {
+      "head": 6.39,
+      "upper body": 10.52,
+      "lower body": 15.49
+    }
+  },
+  {
+    "view": "faces_left.png",
+    "mismatch_pct": 42.33,
+    "zones": {
+      "head": 35.56,
+      "upper body": 54.7,
+      "lower body": 36.32
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "topology": {
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "body_count": 1,
+    "is_watertight": true,
+    "welded_vertices": 683642
+  },
+  "indexed_edges_all_have_two_faces": true,
+  "head_preservation": {
+    "sampled_head_vertices": 239145,
+    "mean_distance_mm": 3.626829141132463e-07,
+    "p99_distance_mm": 9.5367431640625e-07,
+    "maximum_distance_mm": 0.015208563840142988
+  },
+  "seam_changes": {
+    "sampled_seam_vertices": 117201,
+    "p99_distance_mm": 0.5905418616602234,
+    "maximum_distance_mm": 1.2022860014567842
+  },
+  "vertices_before": 689217,
+  "faces_before": 1373712,
+  "vertices_after": 683642,
+  "faces_after": 1367336,
+  "note": "Head region is r>3 on the per-figure cut field, not the Meshy job's z+0.35x>119 plane, which overlaps this join's seam."
+}

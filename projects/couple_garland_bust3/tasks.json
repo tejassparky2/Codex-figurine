@@ -1,0 +1,60 @@
+{
+  "note": "Tripo web-UI task ids. NEVER DELETE - there is no task-listing endpoint.",
+  "tasks": [
+    {
+      "n": 1,
+      "version": "bust 3 - garland exchange pose (from garland_exchange_screen.jpg); black pheta, red sherwani (no maroon), pink+white garlands; bride jasmine veni down her back",
+      "task_id": "7576ca81-ad28-4e2e-a799-d4b0ab8189b9",
+      "url": "https://studio.tripo3d.ai/workspace/generate/7576ca81-ad28-4e2e-a799-d4b0ab8189b9",
+      "inputs": {
+        "front": "views/front.png",
+        "left": "views/faces_left.png (groom side)",
+        "right": "views/faces_right.png (bride side)",
+        "back": "views/back.png"
+      },
+      "settings": "Multi-view, HD Model, H3.1, second Tripo account",
+      "credits": 55,
+      "balance_before": 1260,
+      "balance_after": 1205,
+      "started": "2026-11-17",
+      "downloaded": "models/garland_bust3_h31.glb",
+      "faces": 1879683,
+      "note": "ChatGPT side views turned the couple to face the same way (front has them facing each other); the Tripo result still kept the front pose. For facing-each-other poses use front + back only.",
+      "verdict": "REJECTED by user: bride has 2 shoulders (side views contradicted the front pose). GLB kept in rejected/."
+    },
+    {
+      "task_id": "6a8048b7-3531-4e3b-bf1d-fc61448f23bf",
+      "model": "H3.1 multi-view",
+      "credits": 55,
+      "inputs": {
+        "front": "views/v3/front.png",
+        "right": "views/v3/faces_right.png (bride near, faces right)",
+        "back": "views/v3/back.png",
+        "left": "EMPTY (groom-side view contradicted the bride-side view)"
+      },
+      "date": "2026-11-17",
+      "balance_after": 1150,
+      "note": "v3: plain dress with borders",
+      "free_retry": {
+        "date": "2026-11-17",
+        "same_task_id": true,
+        "glb": "models/garland_bust3_v3_try2_h31.glb",
+        "try1_glb": "models/garland_bust3_v3_try1_h31.glb"
+      }
+    },
+    {
+      "task_id": "111f22af-7845-410e-85ed-c0a9b529f6a0",
+      "model": "H3.1 multi-view",
+      "credits": 55,
+      "date": "2026-11-18",
+      "job": "pixar garland couple (studio prompt)",
+      "inputs": {
+        "front": "pixar/views/front.png",
+        "left": "pixar/views/faces_left.png (groom near)",
+        "right": "pixar/views/faces_right.png (bride near)",
+        "back": "pixar/views/back.png"
+      },
+      "balance_after": 1040
+    }
+  ]
+}

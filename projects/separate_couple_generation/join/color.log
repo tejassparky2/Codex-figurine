@@ -1,0 +1,13 @@
+face boxes: bride 31260 faces, groom 54385 faces
+faces 3761610  adjacency 5642415
+  pass 1 changed 155028
+  pass 2 changed 2669
+  pass 3 changed 37
+speckle clean: moved 4268 faces
+skin-inside-hair: healed 0 faces
+  white         #F4F2ED  17.17%  z 8..150
+  dark brown    #3B281D   2.34%  z 10..135
+  red           #B5212B  29.87%  z 0..147
+  blue          #1E3A9E  18.99%  z 9..109
+  apricot skin  #E8A87C   7.03%  z 5..144
+  gold          #D4A72C  24.60%  z 0..141

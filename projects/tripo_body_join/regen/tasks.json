@@ -1,0 +1,110 @@
+{
+  "note": "Tripo web-UI task ids. NEVER DELETE - there is no task-listing endpoint, an id that is not on disk is a paid-for orphan.",
+  "budget_credits": 500,
+  "tasks": [
+    {
+      "n": 1,
+      "task_id": "544fe2bf-7ab1-48f9-b695-023f540c53e8",
+      "url": "https://studio.tripo3d.ai/workspace/generate/544fe2bf-7ab1-48f9-b695-023f540c53e8",
+      "input": "projects/tripo_body_join/regen/heads_crop.png",
+      "settings": "HD Model / Best Quality",
+      "credits": 55,
+      "balance_before": 610,
+      "balance_after": 555,
+      "started_utc": "2026-11-15T17:04:48+00:00",
+      "verdict": "GOOD - cheeks clean on both sides, no crumpled band",
+      "faces": 1881686,
+      "vertices_welded": 940810,
+      "open_edges": 0,
+      "non_manifold": 0,
+      "bbox_aspect": 0.902,
+      "crop_aspect": 0.957,
+      "downloaded": "projects/tripo_body_join/regen/v1/bust.glb"
+    },
+    {
+      "n": 2,
+      "task_id": "d5a391e4-fdd4-4407-8237-57495b5a7567",
+      "url": "https://studio.tripo3d.ai/workspace/generate/d5a391e4-fdd4-4407-8237-57495b5a7567",
+      "kind": "MULTI-VIEW, whole couple (no head graft)",
+      "inputs": {
+        "front": "v06.png",
+        "right": "v03.png",
+        "back": "v04.png",
+        "left": "v10.png"
+      },
+      "settings": "Ultra Mesh Quality / 4K texture / triangle / 2M polycount / remove-lighting on",
+      "credits": 50,
+      "balance_before": 255,
+      "balance_after": 205,
+      "started_utc": "2026-11-16T08:21:36+00:00",
+      "verdict": null
+    },
+    {
+      "n": 3,
+      "task_id": "4683dcfe-8801-4298-ac16-4b856c0ed63b",
+      "url": "https://studio.tripo3d.ai/workspace/generate/4683dcfe-8801-4298-ac16-4b856c0ed63b",
+      "kind": "MULTI-VIEW BUST: front + back only (left/right empty)",
+      "inputs": {
+        "front": "bust_mv/front.png (v06 rows 0-680)",
+        "back": "bust_mv/back.png (v10 rows 0-680)"
+      },
+      "why": "user 2026-11-17: v1 bust back is wrong (groom ponytail, groom face merged into bride hair seen from behind); v1 came from one front crop so Tripo invented the back",
+      "settings": "HD Model, H3.0 Fast & Balanced (H3.1 opens the groom's eyes), Geometry & Texture",
+      "credits": 35,
+      "balance_before": 200,
+      "balance_after": 165,
+      "started_local": "2026-11-17",
+      "verdict": null,
+      "downloaded": "projects/tripo_body_join/regen/v3/bust.glb",
+      "faces": 1985103,
+      "vertices": 1015176,
+      "preview_note": "Tripo viewer: one jasmine braid behind the bride, turban tail + red dupatta behind the groom (no ponytail)",
+      "user_verdict": "user 2026-11-17: \"Retry it didn't came well\"",
+      "free_retry": {
+        "started": "2026-11-17 ~11:05 via \"Free Retry (x1)\" on the same task page",
+        "balance_after_click": 115,
+        "note": "retry was free; the 165 -> 115 drop was the user generating something else from their own side at the same time (user, 2026-11-17)",
+        "downloaded": "projects/tripo_body_join/regen/v3b/bust.glb",
+        "faces": 1977775,
+        "balance_after_finish": 115,
+        "user_verdict_v3b": "shown to user; user asked next for ChatGPT 4-view bust art + Tripo H3.0 and H3.1"
+      }
+    },
+    {
+      "n": 4,
+      "task_id": "4202347c-47f8-4823-a438-931517d8655b",
+      "url": "https://studio.tripo3d.ai/workspace/generate/4202347c-47f8-4823-a438-931517d8655b",
+      "kind": "MULTI-VIEW BUST from ChatGPT 4-view art",
+      "inputs": {
+        "front": "bust_cg/front.png",
+        "left": "bust_cg/left.png (behind groom)",
+        "right": "bust_cg/right.png (behind bride)",
+        "back": "bust_cg/back.png"
+      },
+      "settings": "HD Model, H3.1 Best Quality",
+      "credits": 50,
+      "balance_before": 315,
+      "balance_after": 265,
+      "started_local": "2026-11-17 ~11:18",
+      "verdict": null,
+      "downloaded": "projects/tripo_body_join/regen/v4_h31/bust.glb",
+      "faces": 1917654
+    },
+    {
+      "n": 5,
+      "task_id": "b7e309a3-8efc-4c47-8a34-14366b15a100",
+      "url": "https://studio.tripo3d.ai/workspace/generate/b7e309a3-8efc-4c47-8a34-14366b15a100",
+      "kind": "MULTI-VIEW BUST from ChatGPT 4-view art",
+      "inputs": "same 4 as task 4 (bust_cg/*)",
+      "settings": "HD Model, H3.0 Fast & Balanced",
+      "credits": 35,
+      "balance_before": 265,
+      "balance_after": 230,
+      "started_local": "2026-11-17 ~11:19",
+      "verdict": null,
+      "downloaded": "projects/tripo_body_join/regen/v4_h30/bust.glb",
+      "faces": 1979416
+    }
+  ],
+  "spent_credits": 105
+}

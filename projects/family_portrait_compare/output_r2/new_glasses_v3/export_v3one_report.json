@@ -1,0 +1,38 @@
+{
+ "dad_pair": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 5,
+  "volume_mm3": 621.7,
+  "faces": 403266,
+  "size_mm": [
+   43.04,
+   30.43,
+   11.02
+  ],
+  "flat_contact_mm2": 59.6,
+  "overhang_over45_mm2": 173.05,
+  "orientation": "standing up as worn, rolled -11.0 deg so both lens bottoms touch the plate; 10 snap-off posts under the arms (supports OFF); turned so the front faces the front of the bed",
+  "plate_contact_mm2": 67.1
+ },
+ "mom_pair": {
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "manifold_status": "Error.NoError",
+  "bodies": 1,
+  "genus": 9,
+  "volume_mm3": 602.0,
+  "faces": 400982,
+  "size_mm": [
+   46.66,
+   30.37,
+   10.81
+  ],
+  "flat_contact_mm2": 44.1,
+  "overhang_over45_mm2": 165.18,
+  "orientation": "standing up as worn, rolled +8.0 deg so both lens bottoms touch the plate; 6 snap-off posts under the arms (supports OFF); turned so the front faces the front of the bed",
+  "plate_contact_mm2": 52.2
+ }
+}

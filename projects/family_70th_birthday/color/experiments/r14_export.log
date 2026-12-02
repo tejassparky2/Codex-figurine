@@ -1,0 +1,52 @@
+grandpa   1725318 faces  open edges 0  bodies 1  manifold NoError  vol   106258 mm3  glue     0 faces (   0.0 mm2)  self-intersecting: glue 0, surface 3317
+grandma   1475828 faces  open edges 0  bodies 1  manifold NoError  vol    87389 mm3  glue 172666 faces ( 980.6 mm2)  self-intersecting: glue 2372, surface 3661
+dad       1276778 faces  open edges 0  bodies 1  manifold NoError  vol   102009 mm3  glue 194216 faces (1307.3 mm2)  self-intersecting: glue 1745, surface 3771
+girl       781324 faces  open edges 0  bodies 1  manifold NoError  vol    26610 mm3  glue 99168 faces ( 961.0 mm2)  self-intersecting: glue 924, surface 3234
+mom       1069964 faces  open edges 0  bodies 1  manifold NoError  vol    82984 mm3  glue  7206 faces ( 120.1 mm2)  self-intersecting: glue 97, surface 3600
+boy        838024 faces  open edges 0  bodies 1  manifold NoError  vol    26579 mm3  glue  7206 faces ( 120.1 mm2)  self-intersecting: glue 85, surface 2404
+grandpa: before weld-check 1 non-manifold / 276 degenerate -> after 1 / 68; by index non-manifold 0, open 0; volume 106258.1 -> 106258.1 mm3 (-0.000 %)
+grandma: before weld-check 2 non-manifold / 130 degenerate -> after 0 / 34; by index non-manifold 0, open 0; volume 87389.2 -> 87389.2 mm3 (-0.000 %)
+dad: before weld-check 0 non-manifold / 252 degenerate -> after 0 / 52; by index non-manifold 0, open 0; volume 102009.2 -> 102009.2 mm3 (-0.000 %)
+mom: before weld-check 5 non-manifold / 310 degenerate -> after 0 / 60; by index non-manifold 0, open 0; volume 82983.7 -> 82983.7 mm3 (-0.000 %)
+boy: before weld-check 9 non-manifold / 270 degenerate -> after 1 / 92; by index non-manifold 0, open 0; volume 26578.6 -> 26578.6 mm3 (-0.000 %)
+girl: before weld-check 4 non-manifold / 342 degenerate -> after 3 / 96; by index non-manifold 0, open 0; volume 26610.5 -> 26610.5 mm3 (-0.000 %)
+wrote C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1.3mf: 1,725,318 faces, #141414 35.99 %, #DEA485 25.56 %, #7FB2E5 10.59 %, #A0A0A0 27.86 %
+grandpa: 1 pause(s); heads T0 black>black>black>black>black | T1 skin>skin | T2 lightblue>white | T3 silver>silver
+wrote C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1.3mf: 1,475,828 faces, #A0A0A0 21.96 %, #DEA485 39.51 %, #F4F4F2 31.84 %, #D9A520 6.69 %
+grandma: 3 pause(s); heads T0 silver>silver | T1 skin>skin>skin | T2 white>red>black | T3 gold>gold>gold>white
+wrote C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Dad-U1.3mf: 1,276,778 faces, #F4F4F2 31.65 %, #DEA485 28.69 %, #C49A6C 9.68 %, #141414 29.98 %
+dad: 0 pause(s); heads T0 white>white>white>white | T1 skin>skin>skin>skin | T2 tan | T3 black
+wrote C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1.3mf: 781,324 faces, #F4F4F2 8.45 %, #F08CAA 8.59 %, #141414 53.84 %, #DEA485 29.12 %
+girl: 0 pause(s); heads T0 white>white>white | T1 pink>pink>pink | T2 black | T3 skin
+wrote C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Mom-U1.3mf: 1,069,964 faces, #C8202C 6.61 %, #DEA485 30.54 %, #F4F4F2 13.59 %, #141414 49.27 %
+mom: 0 pause(s); heads T0 red>red>red>red>red>red>red>red | T1 skin>skin | T2 white>white>white>white>white>white>white>white>white>white | T3 black
+wrote C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1.3mf: 838,024 faces, #F4F4F2 15.09 %, #C49A6C 38.19 %, #DEA485 34.09 %, #7FB2E5 12.64 %
+boy: 1 pause(s); heads T0 white>white>white | T1 tan>black | T2 skin>skin | T3 lightblue
+Grandpa: RESULT: PASS
+RESULT: FAIL   (Family70-Grandpa-U1_gate.json) 1.07 %
+  FAIL  after slicer-style welding: 5 non-manifold edges, 186 degenerate triangles (micro edges)
+      W x D x H = 47.93 x 50.68 x 148.75 mm
+Grandma: RESULT: PASS
+RESULT: FAIL   (Family70-Grandma-U1_gate.json) 1.28 %
+  FAIL  after slicer-style welding: 0 non-manifold edges, 98 degenerate triangles (micro edges)
+      W x D x H = 44.76 x 44.57 x 131.97 mm
+Dad: RESULT: PASS
+RESULT: FAIL   (Family70-Dad-U1_gate.json) 0.85 %
+  FAIL  after slicer-style welding: 5 non-manifold edges, 138 degenerate triangles (micro edges)
+      W x D x H = 78.39 x 43.66 x 150.00 mm
+  ok   watertight, bodies=1
+Girl: RESULT: PASS
+RESULT: FAIL   (Family70-Girl-U1_gate.json) 1.80 %
+  FAIL  after slicer-style welding: 1 non-manifold edges, 168 degenerate triangles (micro edges)
+      W x D x H = 34.37 x 33.58 x 82.32 mm
+Mom: RESULT: PASS
+RESULT: FAIL   (Family70-Mom-U1_gate.json) 1.13 %
+  FAIL  after slicer-style welding: 1 non-manifold edges, 132 degenerate triangles (micro edges)
+  FAIL  11 enclosed islands >= 15.0 mm2 whose border is mostly NOT on a sculpted crease: likely paint leaks (list in json)
+  FAIL  soles: flat contact 259 of 324 mm2 (80 %) < 80 %: plane-cut the bottom 1-1.5 mm
+      W x D x H = 48.39 x 47.99 x 137.26 mm
+Boy: RESULT: PASS
+RESULT: FAIL   (Family70-Boy-U1_gate.json) 1.30 %
+  FAIL  after slicer-style welding: 1 non-manifold edges, 184 degenerate triangles (micro edges)
+      W x D x H = 32.43 x 32.52 x 97.04 mm
+EXIT 0
