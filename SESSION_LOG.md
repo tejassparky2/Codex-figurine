@@ -443,6 +443,9 @@ the shared board.
   watertight, 1 body. Pauses: grandpa 1 (107.23), grandma 3 (22.94, 95.59, 96.14), boy 1 (57.92), others none.
   Sent: Cycles front + head close-ups, renders/r14_heads_all_angles.jpg, renders/r14_circles_before_after.jpg.
   Not opened in the Snapmaker Orca GUI, not printed.
+- Owner on round 14: "there are few but really it's far better than before" (4 screenshots). Round-15 fixtures
+  r15-* (13): inner eye corners (grandma, dad, girl, mom), temple hairlines, girl's brow inner end, mom's brow under
+  the lock, mom's lower lip/teeth edge, mom's shoulder strap. Same Fable agent resumed with its round-14 tools.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
