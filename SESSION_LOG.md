@@ -457,6 +457,18 @@ the shared board.
   swapping T2 red->black and T3 gold->white; supports were OFF in the gate slices, so the owner slices with tree
   supports (build plate only / blockers on faces). Suggested order Dad -> Mom -> Grandpa -> Grandma -> Girl -> Boy
   (fewest spool changes; skin stays on T1 for the first four). Gate-slice estimate ~22 h 51 m, 330 g, no supports.
+- Owner asked if separate parts assemble perfectly. New check color/tools_ac/assembly_check.py / assembly_search.py
+  (straight insertion along 300 directions; overlap of B's far side past A's near side on a 0.2 mm grid):
+  dad<->grandma interlocked (dad's arm wraps behind her, 18-24 mm), girl<->grandma interlocked (joined hands +
+  her bare arm was on grandma's part, 8 mm). Mom+boy and girl+dad OK. Printing pairs as one piece: no 4-head plan
+  upright (5-7 colours at one height); leaning: mom+boy -30/+20 deg 3 pauses, dad+grandma forward 10-15 deg 7 pauses.
+- Owner chose the re-split: build_parts.py now takes PERSON_FINAL (per final face) / PARTS_OUT; dad's arm -> grandma
+  (plane square to the slide direction through x -6, tools_ac/resplit_dad_arm.py), girl's arm + grandma's hand ->
+  girl (cut at grandma's gold cuff), fragments merged. tools_ac/clearance.py pushed hidden contact surfaces back
+  (<= 2.1 mm) so every step slides in: girl->dad (0.38,0.92,0.04), dad+girl vs grandma (grandma moves
+  0.84,-0.38,-0.40), boy->mom (0.81,0.51,-0.29); verified <= 0.1 mm (one 0.1 mm2 spot 0.57 mm). Old parts in
+  color/parts_r15/. Gate: grandpa, grandma (5 pauses -> 3 merged), dad, girl, boy PASS; mom stripes + soles.
+  renders/assembly_steps.jpg; PRINT_NOTES.md has the assembly steps.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
