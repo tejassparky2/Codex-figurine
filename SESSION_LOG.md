@@ -446,6 +446,12 @@ the shared board.
 - Owner on round 14: "there are few but really it's far better than before" (4 screenshots). Round-15 fixtures
   r15-* (13): inner eye corners (grandma, dad, girl, mom), temple hairlines, girl's brow inner end, mom's brow under
   the lock, mom's lower lip/teeth edge, mom's shoulder strap. Same Fable agent resumed with its round-14 tools.
+- Round 15 (Fable color_r14/final_r15.npz): inner eye corners on all 12 eyes (white wraps the iris, iris 8 % smaller),
+  solid lash strokes, grandma temple, mom's brow tail, white rim under mom's teeth removed. Not fixed: girl's temple
+  wisps by the ear (two automatic tries were worse), mom's strap white = end of the top stripe. Fixtures 51 -> 56/127.
+- Opus: r15_export.sh (MICRO 0.0003, tools_ac/split_pinch.py, tools_ac/drop_micro_bodies.py on all parts). Gate with
+  slicing: grandpa, grandma, dad, girl (1.80 %), boy PASS; mom FAIL only on designed stripes + soles 79.9 %. All six
+  watertight, 1 body. whole/final_cut.npz = final_r15 (round 14 kept as final_cut_r14.npz). Sent renders + sheets.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
