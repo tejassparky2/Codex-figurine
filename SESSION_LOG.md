@@ -452,6 +452,11 @@ the shared board.
 - Opus: r15_export.sh (MICRO 0.0003, tools_ac/split_pinch.py, tools_ac/drop_micro_bodies.py on all parts). Gate with
   slicing: grandpa, grandma, dad, girl (1.80 %), boy PASS; mom FAIL only on designed stripes + soles 79.9 %. All six
   watertight, 1 body. whole/final_cut.npz = final_r15 (round 14 kept as final_cut_r14.npz). Sent renders + sheets.
+- Owner approved round 15 ("Good now") and asked how to print on the U1. Print guide given: one part per plate, head
+  loadouts per part, grandma's two close pauses (95.59 / 96.14, overlapping windows) can be ONE pause at ~95.6 mm
+  swapping T2 red->black and T3 gold->white; supports were OFF in the gate slices, so the owner slices with tree
+  supports (build plate only / blockers on faces). Suggested order Dad -> Mom -> Grandpa -> Grandma -> Girl -> Boy
+  (fewest spool changes; skin stays on T1 for the first four). Gate-slice estimate ~22 h 51 m, 330 g, no supports.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
