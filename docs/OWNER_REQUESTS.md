@@ -31,3 +31,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   (unfinished diff: `projects/family_70th_birthday/color/glasses_fuse/rejected/fragile_fix_front_hidden_unfinished.patch.txt`),
   runs it on grandpa and grandma into new folders, fragile gate with supports, 3-column renders (approved / fix 3 /
   brow gap) to the owner. Do not replace the shipped print files without the owner's OK.
+- 03:45 IST, scheduled task done: brow-gap version built (Fable, `fragile_fix.py --front-hidden`), sheets sent.
+  Asked: print fix 3 (files already sent) or the brow-gap version (needs the export chain first)? (no answer yet)

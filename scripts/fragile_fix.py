@@ -3,6 +3,7 @@
 
     python scripts/fragile_fix.py part.npz -o out_dir --frame-labels 1 [--src-3mf Part-U1.3mf] [--slice]
                                   [--gmax-up 4] [--gmax-low 4] [--gmax-arm 5] [--no-lintel] [--no-blockers]
+                                  [--front-hidden]
 
 Why this exists (owner, 2026-12-02: "the gate should find and make it strong"): family #00025 v11's glasses snapped
 at support removal (a 26 h print), and the repair that worked on the family 70th parts was job code
@@ -26,6 +27,9 @@ was BEFORE any earlier fuse):
   3. SUPPORT BLOCKERS (from blockers3mf.py).  The frame-colour faces under each lens top get Orca's
      paint_supports="8" in the 3MF, so no support branch is grown inside the ring.  Blockers WITHOUT the lintel
      printed 73 mm of wall in mid-air on grandpa: the two go together.
+--front-hidden (2026-12-03, the "brow gap" variant): joins and lintel are kept only where the straight, level front
+view cannot see them as new (inside the frame's own silhouette, or behind what is seen there).  The skin between
+brow and upper rim stays; the rim's own widening stays.  Costs joined length: see docs/FRAGILE_PARTS.md.
 Then the gate runs on the result (with --slice: on the real G-code) and both sets of numbers are printed.
 
 What it does NOT do: invent geometry for anything that is not a frame.  A failing finger, staff, strand or hair
@@ -133,6 +137,55 @@ def _mesh_fill(fill, origin, axes, sigma=0.7):
         for lam in (0.5, -0.53):
             Wv = Wv + lam * (A @ Wv / deg[:, None] - Wv)
     return Wv, ff
+
+
+# ------------------------------------------------------------------ 0. --front-hidden
+def _vis_of(V, F, L, FL, seed, front):
+    """What the level front view shows before the fix: the scene, and the faces of the frame's own colour patch."""
+    from scipy import sparse
+    from scipy.sparse.csgraph import connected_components
+    idx = np.flatnonzero(L == FL)
+    f = F[idx]
+    e = np.sort(np.r_[f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]], axis=1)
+    key = e[:, 0] * (len(V) + 1) + e[:, 1]
+    own = np.tile(np.arange(len(idx)), 3)
+    o_ = np.argsort(key, kind="stable")
+    same = key[o_][1:] == key[o_][:-1]
+    a, b = own[o_][:-1][same], own[o_][1:][same]
+    g = sparse.coo_matrix((np.ones(len(a)), (a, b)), shape=(len(idx), len(idx)))
+    _, comp = connected_components(g, directed=False)
+    pos = np.full(len(F), -1, np.int64); pos[idx] = np.arange(len(idx))
+    sd = pos[seed]; sd = sd[sd >= 0]
+    frame = np.zeros(len(F), bool)
+    frame[idx[np.isin(comp, np.unique(comp[sd]))]] = True
+    v = -np.asarray(front, float); v[2] = 0.0; v /= np.linalg.norm(v)
+    return dict(scene=scene_of(V, F), frame=frame, v=v, front=np.asarray(front, float), seed_c=V[F[seed]].mean(1))
+
+
+def _front_clip(fill, origin, axes, vis, log, what):
+    """Keep only the fill that the straight, level front view cannot see as something new: voxels whose line of
+    sight first meets the frame itself (they sit inside the frame's own front silhouette) or that lie behind
+    whatever is seen there (skin, eye, brow).  The rim's own widening (to 1.25 mm face-on) is not passed through
+    here: that is the approved slim rim, not a join."""
+    ii = np.argwhere(fill)
+    if not len(ii):
+        return fill
+    P = origin[None] + (ii[:, :1] * axes[0] + ii[:, 1:2] * axes[1] + ii[:, 2:3] * axes[2]) * VX
+    v = vis["v"]
+    res = vis["scene"].run((P - v * 200.0).astype(np.float32), np.repeat(v[None].astype(np.float32), len(P), 0), output=1)
+    hit = res["geomID"] >= 0
+    onframe = hit & vis["frame"][np.maximum(res["primID"], 0)]
+    hidden = hit & (res["tfar"] < 200.0 - 0.3)
+    bad = np.zeros_like(fill)
+    bad[tuple(ii[~(onframe | hidden)].T)] = True
+    cross = np.abs(np.array([a @ v for a in axes])) < 0.8          # grow the cut sideways only, not along the view
+    st = np.zeros((3, 3, 3), bool); st[1, 1, 1] = True
+    for k in np.flatnonzero(cross):
+        sl = [1, 1, 1]; sl[k] = slice(None); st[tuple(sl)] = True
+    out = fill & ~ndimage.binary_dilation(bad, st)
+    log(f"    front-hidden: {what} {fill.sum() * VX ** 3:.1f} -> {out.sum() * VX ** 3:.1f} mm3 "
+        f"({bad.sum() * VX ** 3:.1f} mm3 would have shown from the level front)")
+    return out
 
 
 # ------------------------------------------------------------------ 1. joins (fuse70.py, generalised)
@@ -304,6 +357,7 @@ def fuse_pair(V, F, L, extra, FL, box, front, o, log):
     mw = Mw[RR, CC]
     frontT = np.where(M, tf_e + 0.05, tf_e)[RR, CC]
     fill |= mw[:, :, None] & (G3 >= frontT[:, :, None]) & (G3 <= tb_e[RR, CC][:, :, None])
+    rim_body = fill.copy() if o.front_hidden else None           # the widened, deepened rim itself: always kept
     fF = fillF[RR, CC]
     lo = (tb_e - OVER)[RR, CC]
     hi = (beh_t + SINK)[RR, CC]
@@ -326,9 +380,14 @@ def fuse_pair(V, F, L, extra, FL, box, front, o, log):
     inlens = ndimage.binary_dilation(lens, iterations=2)[RR, CC]
     fill &= ~inlens[:, :, None]
     fill = ndimage.binary_closing(fill, iterations=1) | fill
+    vis = None
+    if o.front_hidden:
+        vis = _vis_of(V, F, L, FL, np.unique(p1.reshape(Hh, W)[M]), front)
+        fill = _front_clip(fill & ~rim_body, p0 + GX[0] * r + GY[0] * up + GT[0] * d, (r, up, d), vis, log,
+                           "joins") | (fill & rim_body)
     Wv, ff = _mesh_fill(fill, p0 + GX[0] * r + GY[0] * up + GT[0] * d, (r, up, d))
     V2, F2, L2, ex2 = _union(V, F, L, extra, Wv, ff, FL, log)
-    frame = dict(p0=p0, r=r, up=up, d=d, Mw=Mw, lens=lens, gx=gx, gy=gy, HW=HW, HH=HHH, FL=FL)
+    frame = dict(p0=p0, r=r, up=up, d=d, Mw=Mw, lens=lens, gx=gx, gy=gy, HW=HW, HH=HHH, FL=FL, vis=vis)
     return V2, F2, L2, ex2, frame
 
 
@@ -360,6 +419,11 @@ def lintel(V, F, L, extra, fr, o, log):
     ll, nl = ndimage.label(lens)
     ls = ndimage.sum(lens, ll, range(1, nl + 1)) * PX * PX
     done = 0
+    vis = None
+    if fr.get("vis") is not None:                                # --front-hidden: the silhouette of the joined frame
+        iFL = np.flatnonzero(L == FL)
+        dist, nn = cKDTree(V[F[iFL]].mean(1)).query(fr["vis"]["seed_c"])
+        vis = _vis_of(V, F, L, FL, iFL[nn[dist < 0.3]], fr["vis"]["front"])
     slab = o.gmax_up <= 0
     for i in np.flatnonzero(ls > 12) + 1:
         Lm = ll == i
@@ -421,6 +485,8 @@ def lintel(V, F, L, extra, fr, o, log):
             back[:, j:, :] |= fill[:, :-j, :]
         fill = back & (G3 >= zlin[:, None, None])
         fill[~ok] = False
+        if vis is not None:
+            fill = _front_clip(fill, p0 * [1, 1, 0] + S[0] * r + B[0] * bv + GZ[0] * zv, (r, bv, zv), vis, log, "lintel")
         if fill.sum() * VX ** 3 < 0.5:
             continue
         depth = (col_ok.sum(1) * VX)[ok]
@@ -545,6 +611,10 @@ def main(argv=None):
     ap.add_argument("--gmax-arm", type=float, default=5.0, help="arms to the head within this gap")
     ap.add_argument("--outer-free", type=float, default=0.25, help="outer fraction of each side left without joins")
     ap.add_argument("--onto", type=int, nargs="*", default=[0], help="labels a join may land on (skin)")
+    ap.add_argument("--front-hidden", action="store_true",
+                    help="add material only where the straight, level front view (--front) cannot see it as new: "
+                         "inside the frame's own front silhouette or behind what is seen there.  Nothing appears "
+                         "between brow and rim; the joins are smaller, so the gate numbers are lower")
     ap.add_argument("--no-lintel", action="store_true")
     ap.add_argument("--no-blockers", action="store_true")
     ap.add_argument("--edge", type=float, default=1.3, help="lintel: keep this far in from the lens corners, mm")

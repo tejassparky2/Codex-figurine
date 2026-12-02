@@ -99,6 +99,23 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
   grandpa FAIL narrowly (0 trapped, 23 of 340 touches free, span 13.8 mm), grandma glasses PASS (one flag on a gold
   cuff lip at a glue joint, not glasses), boy PASS. Only skin and frame colour changed (<= 28 mm²). Assembly still
   slides in. Supports in the gate slice: tree (auto), build plate only; the slicer honours the painted blockers.
+- **Brow-gap alternative (`fragile_fix.py --front-hidden`, Fable, 2026-12-03; NOT shipped, for the owner to compare
+  with fix 3).** Same inputs and options as fix 3 plus the flag. Joins and lintel are kept only where the straight,
+  level front view cannot see them as new: inside the frame's own front silhouette, or behind what is seen there
+  (skin, eye, brow). The rim's own widening to 1.25 mm is kept. Cut away: grandpa 43.9 mm3 of joins and 20.1 mm3 of
+  lintel (of 171 and 104), grandma 32.2 and 10.0 mm3 (of 84 and 61).
+  - Front: the skin gap between brow and upper rim is back on both. New black against the approved front render:
+    0.2 / 0.7 mm2 (fix 3: 4.3 / 3.9 mm2).
+  - Gate with supports, grandpa: FAIL as fix 3 does, joined 87 % (fix 3: 86 %), free span **18.0 mm** (13.8), 21 of
+    358 touches free (23 of 340), 92 % on joined frame (92 / 88 %), 0 trapped, bridge 8.2 mm (8.3).
+  - Grandma: glasses PASS, joined 89-92 % (93-99 %), free span **9.3 mm** (2.5), 0 free of 205, 0 trapped, bridge
+    5.4 mm (4.5). The same gold cuff strip still fails the part.
+  - Cost: the upper rims are held less (longer free spans; the lintel is thinner and no longer reaches the brow).
+    From 20 deg above the black is still there, now as a second band under the brow with a skin slit between; from
+    3/4 a thin black line shows between brow and rim. The lashes read thinner and the eye tops flatter than approved.
+  - Files: `fragile_trial/{grandpa,grandma}_browgap/` (`_fixed.npz`, `_fixed.3mf` with blockers, `fix.json`),
+    sheets `fragile_trial/{grandpa,grandma}_browgap_sheet.jpg` (approved | fix 3 | brow gap). Not run through the
+    chain (topology repair, export_parts, print_gate, verify_3mf); not printed.
 - Still not done: a real print of the lintel bridge.
 3. **Then the usual chain**: topology repair, export, `print_gate.py --slice`, `verify_3mf.py`, pause plan, and the
    fragile gate again with supports.

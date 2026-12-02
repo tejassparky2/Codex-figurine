@@ -79,7 +79,7 @@ support or shipping, so the gate should find and make it strong". Three glasses 
   blockers on the lens tops. Never skin-coloured fins (curtains). Re-check renders from the front, below, above, 3/4.
 - Gate (ready): `$PY scripts/fig.py gate $J/JOB.yaml $J/models/parts/*.3mf --fragile --slice`, or per part
   `$PY scripts/fragile_gate.py part.3mf -o out/ --slice --frame-labels 1 [--box ...]` (exit 1 = FAIL,
-  `fragile.png` circles each failing feature). Tests: `$PY scripts/selftest_fragile.py` (26).
+  `fragile.png` circles each failing feature). Tests: `$PY scripts/selftest_fragile.py` (29). Brow-gap option: `fragile_fix.py --front-hidden` (keeps the skin gap between brow and rim from the front; weaker upper rims; see FRAGILE_PARTS).
 - Fix: `scripts/fragile_fix.py` is **EXPERIMENTAL**: it can merge the eyebrows into the rim with black, visible from
   the front. Show the owner before/after renders and get an OK before shipping its output.
 - Handoff: say whether the fragile gate ran with supports, and its numbers per part.

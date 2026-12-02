@@ -1048,3 +1048,18 @@ the shared board.
 - OPEN, scheduled 03:45 IST (session-only cron): Fable builds the brow-gap variant of the 70th glasses fix as an
   alternative to fix 3; details in `docs/OWNER_REQUESTS.md` (2026-12-03). If this session is gone, pick it up.
 - OPEN: owner to answer "head-only test print of grandpa first, or print all?".
+
+## 2026-12-03 03:45-04:10 IST: brow-gap glasses variant (scheduled by the owner; Fable built, Opus verified)
+- `scripts/fragile_fix.py --front-hidden` (off by default; default output array-identical on the selftest fixture):
+  joins and lintel are kept only where the level front view cannot see them as new. Selftest_fragile 29/29 (3 new
+  cases), re-run by Opus.
+- Run on grandpa and grandma (same inputs and options as fix 3) into `color/fragile_trial/<part>_browgap/`; the
+  shipped files were not touched. Sheets: `fragile_trial/{grandpa,grandma}_browgap_sheet.jpg` (approved | fix 3 |
+  brow gap), sent to the owner.
+- Front and from below: the skin gap between brow and rim is back, close to the approved look (new black 0.2 / 0.7
+  mm² vs fix 3's 4.3 / 3.9). From 20 deg above: a second black band under the brow with a skin slit. 3/4: thin line.
+- Gate with supports: 0 trapped in the lenses on both (same as fix 3). Grandpa FAIL: free span 18.0 mm (fix 3
+  13.8), 21 of 358 touches free (fix 3: 23 of 340). Grandma glasses PASS, free span 9.3 mm (fix 3 2.5).
+- OPEN: owner to choose fix 3 (shipped) or brow gap. If brow gap: run the shipping chain on it
+  (`chain_lintel.sh` with the browgap npz copied into color/parts after backing up, then paint_blockers with the
+  browgap mask, print_gate, verify, fragile gate) and resend. Also still open: grandpa head-only test print?

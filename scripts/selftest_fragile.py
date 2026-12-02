@@ -12,6 +12,7 @@ right, plus the controls that must pass:
                                     the r3 / v11 construction)
   the same ring on the face  PASS  (rims fused flat to the face)
   fix the free ring          PASS  (fragile_fix.py: joins + lintel; frame colour only; new file; one closed body)
+  --front-hidden             fill that would show above a frame bar from the level front is cut; hidden fill stays
 `selftest.py` and the other selftests are untouched.
 """
 from __future__ import annotations
@@ -152,7 +153,28 @@ def main():
         check("support-blocker faces chosen under the lens tops", bl.is_file() and np.load(bl).sum() > 100,
               str(int(np.load(bl).sum())) if bl.is_file() else "")
 
-    print("5. no invented geometry for a non-frame feature")
+    print("4b. --front-hidden: nothing new in the level front view")
+    import fragile_fix as FX
+    # a skin wall (front face at y = 0) with a frame bar 2.4 mm in front of it; a fill block from the bar back into
+    # the wall that also rises 2.8 mm above the bar (the black a brow join would show between brow and rim)
+    Vw, Fw, Lw = save(box(-10, 10, 0, 5, 0, 40) + box(-8, 8, -4, -2.4, 20, 21.2), tmp / "wall.npz", lambda c: c[:, 1] < -0.01)
+    vis = FX._vis_of(Vw, Fw, Lw, 1, np.flatnonzero(Lw == 1)[:1], [0, -1, 0])
+    org = np.array([-6.0, -2.37, 20.1])
+    blk = np.ones((200, 56, 65), bool)                           # 12 x 3.4 x 3.9 mm at 0.06 mm
+    out = FX._front_clip(blk, org, np.eye(3), vis, quiet, "test")
+    yy = org[1] + np.arange(56) * FX.VX
+    zz = org[2] + np.arange(65) * FX.VX
+    open_air, behind_bar, in_skin = yy < -0.1, zz < 21.0, yy > 0.4
+    check("fill seen above the bar from the front is removed", not out[:, open_air][:, :, zz > 21.3].any(),
+          f"{int(out[:, open_air][:, :, zz > 21.3].sum())} voxels left")
+    check("fill behind the bar and inside the skin is kept", out[:, open_air][:, :, behind_bar].mean() > 0.95 and
+          out[:, in_skin].mean() > 0.95, f"{out[:, open_air][:, :, behind_bar].mean() * 100:.0f} %, {out[:, in_skin].mean() * 100:.0f} %")
+    rc, txt = run(HERE / "fragile_fix.py", tmp / "ring.npz", "-o", tmp / "fixfh", "--frame-labels", 1, "--front-hidden")
+    jf = json.loads((tmp / "fixfh" / "fix.json").read_text()) if (tmp / "fixfh" / "fix.json").is_file() else {}
+    check("--front-hidden on the free ring: runs, logs the clip, gate PASS", rc == 0 and "front-hidden: joins" in txt and
+          "front-hidden: lintel" in txt and jf.get("after", {}).get("pass"), f"rc {rc}")
+
+    print("5.no invented geometry for a non-frame feature")
     rc, txt = run(HERE / "fragile_fix.py", tmp / "rod.npz", "-o", tmp / "fixrod", "--frame-labels", 1)
     check("rod: nothing changed, options listed, exit 1", rc == 1 and "option 1" in txt and not (tmp / "fixrod" / "rod_fixed.npz").exists())
     rc, txt = run(HERE / "fragile_gate.py", "--help")
