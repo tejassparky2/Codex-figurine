@@ -476,6 +476,9 @@ the shared board.
   girl, mom's hand on the boy - the last from the original person split). Glue joints: dad's shoulder behind grandma
   (83-99 mm), grandma's wrist at her gold cuff (51-54 mm), mom's wrist (72-84 mm), girl's back against dad (34-73 mm),
   grandma's side against girl/dad (38-69 mm). renders/hands_and_joints.jpg.
+- 0.16 mm layers checked: slice_cli --process "0.16 Optimal @Snapmaker U1 (0.4 nozzle)" + verify_gcode on all six
+  parts: all PASS, wrong tool 0.87-1.55 %; ~30 h 20 min, ~371 g without supports (0.20 mm: ~23 h). Added to
+  PRINT_NOTES.md.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
