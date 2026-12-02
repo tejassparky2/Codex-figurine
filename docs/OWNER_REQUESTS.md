@@ -33,3 +33,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   brow gap) to the owner. Do not replace the shipped print files without the owner's OK.
 - 03:45 IST, scheduled task done: brow-gap version built (Fable, `fragile_fix.py --front-hidden`), sheets sent.
   Asked: print fix 3 (files already sent) or the brow-gap version (needs the export chain first)? (no answer yet)
+- Family #00025 glasses: "The new glass also didn't got printed" (photo of the A1 plate: arms and their walls
+  printed, both standing fronts a tangle) -> v5 failed too. Fable diagnosing from the v5 G-code, writing an overhang
+  check that would have caught it, and building v6 in a different orientation (upside down on the brow bar, or front
+  face up with separate arms). Photo kept locally: `output_r2/new_glasses_v5/print_photo/` (not pushed).

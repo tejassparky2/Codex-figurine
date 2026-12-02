@@ -1063,3 +1063,10 @@ the shared board.
 - OPEN: owner to choose fix 3 (shipped) or brow gap. If brow gap: run the shipping chain on it
   (`chain_lintel.sh` with the browgap npz copied into color/parts after backing up, then paint_blockers with the
   browgap mask, print_gate, verify, fragile gate) and resend. Also still open: grandpa head-only test print?
+
+## 2026-12-03 morning: family #00025 glasses v5 FAILED on the A1 too
+- Owner photo: on both pairs the arms and their support walls printed; the standing fronts (lens rings) became a
+  tangle. Third failure in a row (v3 broke in use, v4 spaghetti on pins, v5 front failed). v5's README had named the
+  risk: lens bottoms on small dots, lens sides free for 5.8 mm. No check measured overhangs.
+- In progress (Fable): diagnose from the v5 G-code, new `new_frames/gcode_overhang.py` check (v5 must fail it), v6 in
+  a different orientation, output in `output_r2/new_glasses_v6/`. Opus to verify, commit, push.
