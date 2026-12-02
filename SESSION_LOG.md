@@ -306,6 +306,12 @@ the shared board.
   Then propose split points and a colour plan per part (~10 colours on 4 heads). **Height 150 mm** (owner, 2026-12-01).
 
 ### Family #00025 (`projects/family_portrait_compare/`)
+- **2026-12-02: the printed v11-neon BROKE at mom's glasses during support removal (26 h print).** The 12-01 check
+  only compared frame thickness with the r3 print that survived (both ~0.8 mm rings standing off the face) and said OK;
+  nothing was reinforced, although the owner had asked for "strong as the previous model". Owner wants to save this
+  print (repair advice given: snip supports, CA glue / black 3D pen or epoxy, back-fuse the rims with glue).
+  New: scripts/fuse_glasses.py (fills the gap behind rims/temples down to the skin in frame colour, manifold union).
+  Printed file kept at output_r2/versions/v11-neon-printed/. Memory: glasses-must-be-fused.
 - **2026-12-01: v11-neon (Gemini) strength check.** Solid overall: 0.52 % of the surface is under 1 mm.
   - Weakest part: both adults' glasses frames, ~0.8 mm deep rings standing off the face.
   - Supports are build-plate only and the print is tilted face-up, so supports should not touch the glasses.
