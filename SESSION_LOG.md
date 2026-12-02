@@ -949,3 +949,17 @@ the shared board.
   job's data and every Tripo GLB by name (93 GLBs, the paid ones), and `docs/DATA_MANIFEST.tsv` has one row per file.
   **Look there before generating anything paid or slow.**
 - Waiting for the repo to go private before pushing any photos (156 customer input photos), renders or json.
+
+## 2026-12-02 late: Fable on figurine glasses strength (70th) — r3 survived because of the TILT, not the design
+- Full report and scripts: `projects/family_70th_birthday/color/glasses_fuse/fable/FABLE_REPORT.md`.
+- Measured: the printed r3 rims were free rings (12-17 % of the centre line joined, free spans 68-77 mm), the same as
+  the v11 that broke. r3 survived because it was printed tilted face-up, where supports miss the glasses. The 70th
+  prints upright, so supports touch them. Grandpa now is far more joined (73 %, longest free span 12.5 mm).
+- Proposed fix for the lens tops (grandpa prototype only): a flat frame-colour "lintel" under each upper rim + support
+  blockers (`paint_supports="8"`) on the lens-top faces. Real G-code: touches on joined frame 61 % -> 99 %, 0 under
+  the lens tops, the lens tops print as bridges up to 11.3 mm anchored at both ends. Blockers alone FAIL (73 mm of
+  overhang wall in air, 19 loose ends).
+- Seen in renders: the front is unchanged; from 15-35 deg below the lens tops look darker; from 20 deg above,
+  today's GMAX_UP join already shows as black slabs between rim and brow (current parts too). Owner to decide.
+- Data push: `scripts/push_data.py` started on all 44.5 GB (35 batches, Git LFS, branch `figurines-data`, about
+  1.6 MB/s, so 7-8 h). Batch 1 (1,534 text files and photos) is on GitHub.
