@@ -751,3 +751,15 @@ the shared board.
   - Glue paddle on the last 6 mm of each arm: 2 mm taller, upward, and deeper into the hair.
   - Built-in snap-off posts replace slicer supports (owner: "too much support"): 1.4 g and 18.5 min with supports OFF,
     against 3.6 g with tree supports.
+- Family #00025 one-piece, second update:
+  - Glue paddles 8 mm long, 2.5 mm taller: glue seat 78 / 98 mm² at a 0.14 mm gap.
+  - Dad's lower inner corner had a "broken" waist. Found by dumping the solid after each stage: the opening step
+    removed the rim where the nose sits only 0.5 mm behind the front. Fix:
+    - an even forward shift for the mark cover;
+    - a 2.5 mm-gaussian swell so the frame keeps at least 1 mm of depth in front of the face near the nose;
+    - near the nose, cut against a smooth face map (never closer than 0.6 mm behind the front);
+    - a gentler opening there.
+  - Learnt:
+    - a local forward bump with a narrow blend leaves a visible crease; spread corrections over at least 5 mm or
+      apply them evenly;
+    - when a shape looks broken, dump the solid after each stage instead of guessing.
