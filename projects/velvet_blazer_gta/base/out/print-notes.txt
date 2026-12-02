@@ -1,0 +1,4 @@
+Snapmaker U1: GTA 6 / Vice City style base. Two objects on one plate: base 84 x 58 x 21.2 mm and front panel 62 x 13 mm (prints flat, art facing up).
+LOAD: T1 Black (palms)  T2 Yellow (sun)  T3 Pink (base sides, panel)  T4 Orange (horizon band).
+PAUSE at Z 10.0 mm: T2 take out Yellow -> load PURPLE (top platform). The panel is finished by then.
+No supports. Glue the panel into the front pocket, sun up. Glue the figurine on the purple top.

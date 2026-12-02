@@ -1,0 +1,349 @@
+
+========================================================================
+figurines live test -- stage 12 -- slug livetest
+python 3.13.14  at  C:\Users\tejas\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cwd C:\Users\tejas\Documents\figurines
+========================================================================
+.env present: True
+no photo in C:\Users\tejas\Documents\figurines\projects\livetest\input -- generating a synthetic one for the test
+
+========================================================================
+$ scripts/make_demo_photo.py C:\Users\tejas\Documents\figurines\projects\livetest\input -q medium
+========================================================================
+  generating client_photo.png via openai/gpt-image-2 (-q medium)
+  -> C:\Users\tejas\Documents\figurines\projects\livetest\input\client_photo.png
+--- demo photo: OK in 44.7s
+
+========================================================================
+$ scripts/remove_bg.py C:\Users\tejas\Documents\figurines\projects\livetest\input -o C:\Users\tejas\Documents\figurines\projects\livetest\nobg
+========================================================================
+remove_bg: 2 image(s) -> C:\Users\tejas\Documents\figurines\projects\livetest\nobg
+  -> input1.png  1238x1238
+  -> client_photo.png  1113x1113
+done: 2/2
+--- remove_bg: OK in 14.1s
+
+========================================================================
+$ scripts/generate_render.py C:\Users\tejas\Documents\figurines\projects\livetest\nobg -o C:\Users\tejas\Documents\figurines\projects\livetest\renders -s pixar -q medium -v 2
+========================================================================
+generate_render: style=pixar quality=medium variants=2
+  2 image(s) -> C:\Users\tejas\Documents\figurines\projects\livetest\renders
+  -> input1_v1.png
+  -> client_photo_v1.png
+  -> input1_v2.png
+  -> client_photo_v2.png
+done: 4 render(s)
+
+next: proportion pass (required)
+  python3 scripts/generate_render.py C:\Users\tejas\Documents\figurines\projects\livetest\renders -o C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed -s proportion_fix -q medium
+--- pixar render: OK in 95.4s
+
+========================================================================
+$ scripts/generate_render.py C:\Users\tejas\Documents\figurines\projects\livetest\renders -o C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed -s proportion_fix -q medium
+========================================================================
+generate_render: style=proportion_fix quality=medium variants=1
+  4 image(s) -> C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed
+  -> client_photo_v1.png
+  -> client_photo_v2.png
+  -> input1_v2.png
+  -> input1_v1.png
+done: 4 render(s)
+--- proportion fix: OK in 49.2s
+
+========================================================================
+$ scripts/make_review_pdf.py C:\Users\tejas\Documents\figurines\projects\livetest\nobg C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed -o C:\Users\tejas\Documents\figurines\projects\livetest\review.pdf --source-dir C:\Users\tejas\Documents\figurines\projects\livetest\input --title Pixar-Style Figurine Render - Review
+========================================================================
+review_pdf -> C:\Users\tejas\Documents\figurines\projects\livetest\review.pdf  (3 pages, 2 subject(s))
+
+  STOP. Send the PDF. Wait for approval before any Tripo command.
+--- review pdf: OK in 1.2s
+
+########################################################################
+#  STAGES 1-2 COMPLETE -- APPROVAL GATE
+#  review PDF : C:\Users\tejas\Documents\figurines\projects\livetest\review.pdf
+#  renders    : C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed
+#
+#  Nothing below this line runs until a human approves a render.
+#  Copy the chosen file into C:\Users\tejas\Documents\figurines\projects\livetest\approved then run:
+#    python scripts/live_test.py --stage 3456 --slug livetest
+########################################################################
+
+log written to C:\Users\tejas\Documents\figurines\projects\livetest\live_log.txt
+RESULT: ALL STEPS OK
+
+========================================================================
+figurines live test -- stage 3456 -- slug livetest
+python 3.13.14  at  C:\Users\tejas\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cwd C:\Users\tejas\Documents\figurines
+========================================================================
+.env present: True
+approved render: input1_v2.png  ->  C:\Users\tejas\Documents\figurines\projects\livetest\models
+
+========================================================================
+$ scripts/gen_textured_for_color.py C:\Users\tejas\Documents\figurines\projects\livetest\approved\input1_v2.png C:\Users\tejas\Documents\figurines\projects\livetest\models
+========================================================================
+gen_textured_for_color: input1_v2.png
+  THIS SPENDS TRIPO CREDITS (~35/model).
+  task ids -> input1_v2_tasks.json  (do not delete: it is how a killed run resumes for free)
+  + task image_to_model -> f2811a00-8103-46f1-8027-109276f58b17
+    f2811a00 queued 0%
+    f2811a00 running 6%
+    f2811a00 running 9%
+    f2811a00 running 11%
+    f2811a00 running 14%
+    f2811a00 running 16%
+    f2811a00 running 19%
+    f2811a00 running 22%
+    f2811a00 running 24%
+    f2811a00 running 27%
+    f2811a00 running 29%
+    f2811a00 running 32%
+    f2811a00 running 35%
+    f2811a00 running 37%
+    f2811a00 running 40%
+    f2811a00 running 43%
+    f2811a00 running 45%
+    f2811a00 running 48%
+    f2811a00 running 50%
+    f2811a00 running 53%
+    f2811a00 running 56%
+    f2811a00 running 58%
+    f2811a00 running 60%
+    f2811a00 running 64%
+    f2811a00 running 66%
+    f2811a00 running 68%
+    f2811a00 running 71%
+    f2811a00 running 73%
+    f2811a00 running 76%
+    f2811a00 running 79%
+    f2811a00 running 81%
+    f2811a00 running 84%
+    f2811a00 running 87%
+    f2811a00 running 89%
+    f2811a00 success 100%
+  -> C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_textured.glb  (43.4 MB)
+  + task convert_model -> 79b22da7-b147-4762-88ee-d62031d0101f
+    79b22da7 running 1%
+    79b22da7 running 9%
+    79b22da7 running 15%
+    79b22da7 running 21%
+    79b22da7 running 27%
+    79b22da7 running 33%
+    79b22da7 running 40%
+    79b22da7 running 46%
+    79b22da7 success 100%
+  -> C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_geometry.3mf  (28.3 MB)
+
+both halves ready:
+  colour   C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_textured.glb
+  geometry C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_geometry.3mf
+
+next (free, iterate as much as you like):
+  python3 scripts/colorize_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_textured.glb \
+      --geometry C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_geometry.3mf \
+      -o C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.3mf \
+      --palette "#...,#...,#...,#...,#..." --height 120 --obj \
+      --black-chroma 8 --color-space lab --luma-weight 0.35
+--- tripo generate: OK in 159.7s
+
+========================================================================
+$ scripts/colorize_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_textured.glb --geometry C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_geometry.3mf -o C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.3mf --palette #1B3C9E,#B81E1E,#D9A128,#E8B98F,#14100E --height 120.0 --obj --black-chroma 8 --color-space lab --luma-weight 0.35
+========================================================================
+colorize_3mf: input1_v2_textured.glb + input1_v2_geometry.3mf
+  colour source: 764,645 vertices, 1,476,348 faces, up-axis=y
+  palette sorted by Lab L (dark -> light):
+    #14100E   L=  5.0  C=  1.9
+    #1B3C9E   L= 29.2  C= 62.2   gap  24.3
+    #B81E1E   L= 39.9  C= 71.5   gap  10.7
+    #D9A128   L= 69.8  C= 66.3   gap  29.8
+    #E8B98F   L= 78.4  C= 30.0   gap   8.6
+  largest L gap: 29.8
+  geometry:      738,140 vertices, 1,476,348 faces, up-axis=z
+  colour transfer: mean 0.0000 mm, max 0.0000 mm
+  --black-chroma 8: 71.7% of vertices barred from the darkest slot (chroma >= 8)
+
+  face distribution (by face count / by area):
+    #1B3C9E    20.11%  /   25.56%
+    #B81E1E     0.28%  /    0.19%
+    #D9A128     0.13%  /    0.08%
+    #E8B98F    51.18%  /   46.81%
+    #14100E    28.29%  /   27.36%
+
+  -> C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.3mf
+  -> C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.obj
+  -> C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.mtl
+
+  49.7 x 54.5 x 120.0 mm, 1,476,348 faces, watertight=False, bodies=1, open_edges=6
+
+next (mandatory):
+  python3 scripts/render_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.3mf -o C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_views.png
+  python3 scripts/verify_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.3mf
+--- colorize: OK in 32.5s
+
+========================================================================
+$ scripts/render_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.3mf -o C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_views.png
+========================================================================
+render_3mf: input1_v2_colored.3mf
+  738,140 vertices, 1,476,348 faces, 5 colour(s)
+  face distribution (count / area):
+    #1B3C9E    20.11%  /   25.56%
+    #B81E1E     0.28%  /    0.19%
+    #D9A128     0.13%  /    0.08%
+    #E8B98F    51.18%  /   46.81%
+    #14100E    28.29%  /   27.36%
+  rendering 0 deg
+  rendering 45 deg
+  rendering 135 deg
+  rendering 180 deg
+  rendering 270 deg
+  -> C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_views.png
+
+  Open it. Compare against the approved render before shipping.
+--- render views: OK in 26.4s
+
+========================================================================
+$ scripts/verify_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.3mf
+========================================================================
+
+=== C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_v2_colored.3mf
+      20.85 MB
+  ok   zip order: [Content_Types].xml first
+  ok   _rels/.rels present
+      bare 3MF;  mesh in 3D/3dmodel.model;  build in 3D/3dmodel.model
+  ok   <build>: 1 item(s) -> objects [2]
+  ok   trimesh.load(process=False): 738,140 vertices, 1,476,348 faces
+      object 2: 738,140 vertices, 1,476,348 faces
+      W x D x H = 49.72 x 54.50 x 120.00 mm
+  warn open_edges=6, non_manifold=120, bodies=1
+       sub-nozzle slivers are auto-repaired on import; chasing them has never improved a print.
+  ok   colorgroup: 5 filament(s)
+        #1B3C9E   20.11% faces /  25.56% area 
+        #B81E1E    0.28% faces /   0.19% area 
+        #D9A128    0.13% faces /   0.08% area 
+        #E8B98F   51.18% faces /  46.81% area 
+        #14100E   28.29% faces /  27.36% area 
+
+      => passed
+
+1/1 passed
+--- verify: OK in 31.4s
+
+########################################################################
+#  DELIVERABLES
+#    projects\livetest\models\input1_v2_colored.3mf  (20.85 MB)
+#    projects\livetest\models\input1_v2_colored.mtl  (0.00 MB)
+#    projects\livetest\models\input1_v2_colored.obj  (55.24 MB)
+#    projects\livetest\models\input1_v2_geometry.3mf  (28.32 MB)
+#    projects\livetest\models\input1_v2_textured.glb  (43.43 MB)
+#    projects\livetest\models\input1_v2_views.png  (0.36 MB)
+########################################################################
+
+log written to C:\Users\tejas\Documents\figurines\projects\livetest\live_log.txt
+RESULT: ALL STEPS OK
+
+========================================================================
+figurines live test -- stage 12 -- slug livetest
+python 3.13.14  at  C:\Users\tejas\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cwd C:\Users\tejas\Documents\figurines
+========================================================================
+.env present: True
+using 2 photo(s) already in C:\Users\tejas\Documents\figurines\projects\livetest\input:
+  client_photo.png
+  input1.jpg
+
+========================================================================
+$ scripts/remove_bg.py C:\Users\tejas\Documents\figurines\projects\livetest\input -o C:\Users\tejas\Documents\figurines\projects\livetest\nobg
+========================================================================
+remove_bg: 2 image(s) -> C:\Users\tejas\Documents\figurines\projects\livetest\nobg
+  = client_photo.png exists, skipping (delete it to regenerate)
+  = input1.png exists, skipping (delete it to regenerate)
+done: 2/2
+--- remove_bg: OK in 1.0s
+
+========================================================================
+$ scripts/generate_render.py C:\Users\tejas\Documents\figurines\projects\livetest\nobg -o C:\Users\tejas\Documents\figurines\projects\livetest\renders -s pixar -q medium -v 2
+========================================================================
+generate_render: style=pixar quality=medium variants=2
+  2 image(s) -> C:\Users\tejas\Documents\figurines\projects\livetest\renders
+  = client_photo_v1.png exists, skipping (delete it to regenerate)
+  = client_photo_v2.png exists, skipping (delete it to regenerate)
+  = input1_v1.png exists, skipping (delete it to regenerate)
+  = input1_v2.png exists, skipping (delete it to regenerate)
+done: 4 render(s)
+
+next: proportion pass (required)
+  python3 scripts/generate_render.py C:\Users\tejas\Documents\figurines\projects\livetest\renders -o C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed -s proportion_fix -q medium
+--- pixar render: OK in 0.7s
+
+========================================================================
+$ scripts/generate_render.py C:\Users\tejas\Documents\figurines\projects\livetest\renders -o C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed -s proportion_fix -q medium
+========================================================================
+generate_render: style=proportion_fix quality=medium variants=1
+  4 image(s) -> C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed
+  = client_photo_v1.png exists, skipping (delete it to regenerate)
+  = client_photo_v2.png exists, skipping (delete it to regenerate)
+  = input1_v2.png exists, skipping (delete it to regenerate)
+  = input1_v1.png exists, skipping (delete it to regenerate)
+done: 4 render(s)
+--- proportion fix: OK in 0.7s
+
+========================================================================
+$ scripts/make_review_pdf.py C:\Users\tejas\Documents\figurines\projects\livetest\nobg C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed -o C:\Users\tejas\Documents\figurines\projects\livetest\review.pdf --source-dir C:\Users\tejas\Documents\figurines\projects\livetest\input --title Pixar-Style Figurine Render - Review
+========================================================================
+review_pdf -> C:\Users\tejas\Documents\figurines\projects\livetest\review.pdf  (3 pages, 2 subject(s))
+
+  STOP. Send the PDF. Wait for approval before any Tripo command.
+--- review pdf: OK in 0.8s
+
+########################################################################
+#  STAGES 1-2 COMPLETE -- APPROVAL GATE
+#  review PDF : C:\Users\tejas\Documents\figurines\projects\livetest\review.pdf
+#  renders    : C:\Users\tejas\Documents\figurines\projects\livetest\renders_fixed
+#
+#  Nothing below this line runs until a human approves a render.
+#  Copy the chosen file into C:\Users\tejas\Documents\figurines\projects\livetest\approved then run:
+#    python scripts/live_test.py --stage 3456 --slug livetest
+########################################################################
+
+log written to C:\Users\tejas\Documents\figurines\projects\livetest\live_log.txt
+RESULT: ALL STEPS OK
+
+========================================================================
+figurines live test -- stage 3456 -- slug livetest
+python 3.13.14  at  C:\Users\tejas\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cwd C:\Users\tejas\Documents\figurines
+========================================================================
+.env present: True
+approved render: input1_silver_v2.png  ->  C:\Users\tejas\Documents\figurines\projects\livetest\models
+
+========================================================================
+$ scripts/gen_textured_for_color.py C:\Users\tejas\Documents\figurines\projects\livetest\approved\input1_silver_v2.png C:\Users\tejas\Documents\figurines\projects\livetest\models
+========================================================================
+gen_textured_for_color: input1_silver_v2.png
+  THIS SPENDS TRIPO CREDITS (~35/model).
+  task ids -> input1_silver_v2_tasks.json  (do not delete: it is how a killed run resumes for free)
+    65587d01 success 100%
+  = input1_silver_v2_textured.glb exists
+  = input1_silver_v2_geometry.3mf exists
+
+both halves ready:
+  colour   C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_textured.glb
+  geometry C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_geometry.3mf
+
+next (free, iterate as much as you like):
+  python3 scripts/colorize_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_textured.glb \
+      --geometry C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_geometry.3mf \
+      -o C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_colored.3mf \
+      --palette "#...,#...,#...,#...,#..." --height 120 --obj \
+      --black-chroma 8 --color-space lab --luma-weight 0.35
+--- tripo generate: OK in 1.2s
+
+========================================================================
+$ scripts/colorize_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_textured.glb --geometry C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_geometry.3mf -o C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_colored.3mf --palette #1B3C9E,#B81E1E,#D9A128,#E8B98F,#14100E --height 120.0 --obj --black-chroma 8 --color-space lab --luma-weight 0.35
+========================================================================
+
+--- colorize: EXIT 3221225786 in 21.7s
+
+========================================================================
+$ scripts/render_3mf.py C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_colored.3mf -o C:\Users\tejas\Documents\figurines\projects\livetest\models\input1_silver_v2_views.png
+========================================================================

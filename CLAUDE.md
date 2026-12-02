@@ -2,8 +2,16 @@
 
 > **Several Claude sessions share this folder.** Read `SESSION_LOG.md` first.
 > After every meaningful step, update it with what you did, what you learnt and
-> what comes next, then commit it. Stage only specific paths. The repo has no
-> remote, so a local commit is what both sessions see.
+> what comes next, then commit it. Stage only specific paths.
+>
+> **Then push** (owner rule, 2026-12-02: "always push everything, every method,
+> every success, every failure, every finding to GitHub"):
+> `git push origin master:figurines`. `origin` is
+> https://github.com/tejassparky2/Codex-figurine, which is **public**, so never
+> push keys, `.env`, customer photos or client inputs. Job code and notes under
+> `projects/` are tracked (`*.py`, `*.md`, `*.sh`, `*.txt`); meshes, renders and
+> print files stay local. Copy memory files into `docs/claude_memory/` when you
+> change them. Log what failed as well as what worked, with numbers.
 
 Photo → Pixar render → 3D model → coloured multi-filament 3MF for printing.
 

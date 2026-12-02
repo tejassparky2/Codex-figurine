@@ -1,0 +1,30 @@
+  tilting +0.0 deg about X -> Family70-Girl-U1_tilt+0.0.3mf
+  "C:\Program Files\OrcaSlicer\orca-slicer.exe" --slice 0 --outputdir C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1_slice --export-3mf sliced.3mf --load-settings C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1_slice\profiles\machine.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1_slice\profiles\process.json --load-filaments C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1_slice\profiles\filament.json C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Girl-U1_slice\Family70-Girl-U1_tilt+0.0.3mf
+  exit 0 after 14.4 s; G-code: plate_1.gcode
+plate_1.gcode: 482 tool changes, 0 pauses
+  T0: model extrusion z    0.25 -   66.65 mm,    0.77 m filament
+  T1: model extrusion z    2.05 -   81.45 mm,    1.11 m filament
+  T2: model extrusion z   31.25 -   82.25 mm,    2.37 m filament
+  T3: model extrusion z   31.65 -   75.85 mm,    1.18 m filament
+  mesh at tilt +0.0 deg, scale 0.999:
+    ok  slot 1 #F4F4F2         mesh z    0.00-  66.46   T0 z    0.25-  66.65
+    ok  slot 2 #F08CAA         mesh z    1.82-  81.39   T1 z    2.05-  81.45
+    ok  slot 3 #141414         mesh z   31.10-  82.25   T2 z   31.25-  82.25
+    ok  slot 4 #DEA485         mesh z   31.46-  75.87   T3 z   31.65-  75.85
+  paint check alignment: placement from sliced.3mf; median distance 0.236 mm
+  paint check: 28106 outer-wall samples on the surface, 461 on the wrong tool (1.64 %)
+    worst heights: z~42 mm (40), z~68 mm (38), z~44 mm (34), z~8 mm (31), z~62 mm (28), z~80 mm (26)
+RESULT: PASS
+Family70-Girl-U1.3mf: 817,970 faces, [50.5, 33.45, 82.32] mm
+  warn  10 specks < 0.3 mm2 (0.46 mm2 total)
+  warn  15 enclosed islands to review in the close-ups
+  warn  1 colour islands narrower than one 0.4 mm line everywhere (may vanish; lash lines often are, by design)
+        island slot 4 #DEA485 inside slot 2 #F08CAA: 699.74 mm2, border 100 % on crease, at [122.4, 129.1, 44.4]
+        island slot 4 #DEA485 inside slot 2 #F08CAA: 351.4 mm2, border 91 % on crease, at [155.5, 137.2, 37.4]
+        island slot 2 #F08CAA inside slot 1 #F4F4F2: 297.76 mm2, border 97 % on crease, at [149.3, 137.2, 4.6]
+        island slot 1 #F4F4F2 inside slot 2 #F08CAA: 256.34 mm2, border 71 % on crease, at [134.9, 131.8, 0.8]
+        island slot 2 #F08CAA inside slot 1 #F4F4F2: 244.54 mm2, border 81 % on crease, at [135.2, 133.0, 5.0]
+        island slot 1 #F4F4F2 inside slot 2 #F08CAA: 239.98 mm2, border 95 % on crease, at [149.9, 135.7, 0.6]
+        island slot 2 #F08CAA inside slot 3 #141414: 183.75 mm2, border 92 % on crease, at [142.1, 128.6, 75.2]
+        island slot 3 #141414 inside slot 4 #DEA485: 13.58 mm2, border 99 % on crease, at [151.3, 123.4, 69.6]
+RESULT: PASS   (Family70-Girl-U1_gate.json)

@@ -1,10 +1,23 @@
 # Secrets
 .env
 
-# Client work. Nothing here is recoverable from git, so anything worth keeping
-# permanently goes into docs/auto_coloring.md or .claude/skills/ instead.
-projects/
+# Client work. Meshes, renders, photos and print files stay local (the GitHub repo is PUBLIC).
+# Since 2026-12-02 (owner: "always push everything, every method, every success and failure")
+# each job's code and notes ARE tracked: *.py, *.md, *.sh and *.txt reports under projects/.
+projects/**
+!projects/**/
+!projects/**/*.py
+!projects/**/*.md
+!projects/**/*.sh
+!projects/**/*.txt
 archive/
+
+# Slicer CLI logs and Codex's own output folders (gigabytes of meshes)
+00000.log
+**/00000.log
+codex works/
+codex-results/
+.codex-attachments/
 
 # Tripo / segmentation caches
 **/seg_cache/

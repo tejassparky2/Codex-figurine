@@ -1,0 +1,11 @@
+Snapmaker U1 project, 150 mm tall, scale 100%. Four tool heads at the start:
+T1 Pure White #F1ECE1   T2 Yellow #FFCC33   T3 Black #0E0E10   T4 Apricot #E6BAA8 (skin, whole print)
+PAUSE 1 at the first layer at or above 6.90 mm: swap T1 Pure White -> Green #2E4A2C (uniform). White (her shoes) ends 6.17 mm, green starts 7.60 mm.
+PAUSE 2 at the first layer at or above 12.00 mm: swap T3 Black -> Pure White #F1ECE1 (coat, eyes, paint bases). Black (his shoes) ends 9.46 mm, white starts 34.95 mm.
+PAUSE 3 at the first layer at or above 88.30 mm: swap T2 Yellow -> Black #0E0E10 (hair, stethoscope, tie, eyes, brows). Yellow ends 88.04 mm, black starts 88.57 mm.
+Printed white, hand-paint afterwards:
+  - gold (buttons, shoulder stars): 133.0 mm2
+  - red (dress buttons): 14.0 mm2
+  - silver (stethoscope chest piece): 16.7 mm2
+  - yellow (dress top inside the coat, above 88.05 mm): 204.4 mm2
+Select your real U1 printer, nozzle and PLA+ presets in Snapmaker Orca before slicing. Supports and wipe tower on white.

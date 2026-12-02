@@ -1,0 +1,96 @@
+---
+name: filament-stock
+description: "Filament colours Tejas actually has on the shelf, photographed 2026-11-16 — pick print palettes from this list"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 09f8783b-2c19-4dc1-befb-3e4947af5e67
+  modified: 2026-11-18T15:12:26.770Z
+---
+
+Filament stock as photographed 2026-11-16 (mostly Numakers PLA+, 1.75 mm):
+
+**Open spools:** Pure White, Apricot Skin (pale beige, the skin tone), Tan /
+light milk-brown, Dark chocolate brown, Black, Simply Silver (mid grey),
+Royal blue, Orange, Yellow/gold, Red, Pink, Purple, Light blue.
+
+**Still sealed in boxes:** Pure White, Simply Silver, Apricot Skin, Grass Green.
+
+**Loaded right now:** Snapmaker U1 slot 1 dark brown, slot 2 gold, slot 3 red,
+slot 4 white. A Bambu A1 nearby holds dark brown and light blue.
+
+**Why:** a print palette is only real if the filament is on the shelf. Choosing
+hexes from client art alone produces a file that cannot be printed this week.
+
+**How to apply:** pick the printing hexes for a job from this list, then say in
+the handoff which spool each slot is. No cream — use Pure White where the art
+asks for ivory, or Apricot Skin where it asks for warm cream. See
+[[printer-snapmaker-u1]] for the 4-toolhead limit that caps a palette at 4
+unless M600 changes are inserted.
+
+**CORRECTION, later on 2026-11-17: use #DEA485 (Lab 72 / 17.5 / 24.5, hue ~53°, chroma ~30) for preview and render skin.**
+- The user rejected #E2C4A6 as "too bright".
+- Measured from 4 photos of the user's own Apricot prints (projects/couple_standing_v2/input/real_prints/). Lit forehead and cheeks read L 71-77, a 16-19, b 21-28, e.g. #E0A387, #DEA182.
+- The notes below are superseded wherever they say #E2C4A6.
+
+**Measured skin colour (2026-11-17, superseded):** the Apricot Skin spool prints as a PALE PEACH-BEIGE.
+- Measured from the user's own printed figurines (TejasSparky, Prof Dr Beena): Lab a~5, b~17 (chroma ~18) under room light. In studio light that is about **#E2C4A6**.
+- The `#E8A87C` used in palettes so far is far too orange and saturated (chroma ~39). The user rejected previews with it: "skin color different from real filament skin color".
+- Use #E2C4A6 for skin in every preview and render. Keep #E8A87C only as the colour-group label if a slicer needs it, or replace it too.
+- Real prints also show black hair (not dark brown) and silk-gold PLA for gold.
+
+**Official Numakers swatch hexes** (measured from the numakers.com product page the user sent, 2026-11-17). Use these for ALL previews and render palettes:
+- Apricot (SKIN) #E5BAA9
+- Red #BB1D11
+- Maroon #6E0B05
+- Gold #FFCC33
+- Yellow #FFF600
+- Orange #F9A800
+- Royal Blue #01387B
+- Navy #031732
+- Blue #007CB0
+- Green #00B51B
+- Dark Brown #4C2C21
+- Tan #976E52
+- Black #0E0E10
+- White #FFFFFF
+- Grey #8C979D
+- Pink #F1B3C0
+- Purple #854C83
+User: "Numakers apricot is the skin". The swatch #E5BAA9 agrees with the colour measured off real prints (pale peach, low chroma).
+
+**OFFICIAL Numakers names + hex (from numakers.com colour list, 2026-11-17)** -- these override the measured values above:
+- Pure White #F1ECE1
+- Cool White #EEF3F8
+- Bone White #ACA79D
+- Ivory White #E6D2B5
+- Transparent #F5F5F5
+- Light Beige #D7CAAB
+- **Apricot #E6BAA8 (= skin)**
+- Lemon Yellow #F9A800
+- Fluorescent Yellow #FFF600
+- **Bahama Yellow #FFCC33 (= the gold)**
+- Fluorescent Orange #FF4D08
+- Outrageous Orange #E25303
+- Terracotta Orange #D67842
+- Rust Copper #8D4931
+- **Nuclear Red #BB1E10 (= red)**
+- Imperial Red #6E0B05 (maroon)
+- Cotton Candy Pink #F2B3C0
+- Atomic Pink #D8A0A6
+
+Print palette for figurines by default:
+- Pure White #F1ECE1
+- Apricot #E6BAA8
+- Bahama Yellow #FFCC33
+- Nuclear Red #BB1E10
+- plus blues/browns as measured above (Royal Blue ~#01387B, Dark Brown ~#4C2C21, Black ~#0E0E10)
+
+**UPDATE 2026-11-18:**
+- Imperial Red #6E0B05 IS now on the shelf; the user bought it for the garland couple's groom.
+- The gold actually loaded is a SILK gold PLA. The slicer colour is #EFC13A. It is not Bahama Yellow, and it sticks poorly to the bed, so supports and the wipe tower go in white.
+- U1 heads were loaded 1 black, 2 silk gold, 3 red, 4 white before that print.
+
+(Superseded) **Imperial Red (maroon) is NOT on the shelf.** On 2026-11-17 the user said "Maroon to red only use what filament colors we have". Maroon clothing (turban, shawl, sherwani) goes to Nuclear Red #BB1E10. The official list above is for naming hexes only; choose colours from the shelf list at the top. Pink and Grass Green are on the shelf.
+
+**Hair and beard are BLACK by default** (user, 2026-11-17: "for hair and beard black not brown"). Use Numakers black (~#0E0E10) for hair, beard, eyebrows and lash lines unless the client's hair is clearly brown. The user's own printed figurines all use black hair.

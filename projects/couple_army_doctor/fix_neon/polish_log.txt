@@ -1,0 +1,32 @@
+   skin   on green  0.882 mm2 at (-15.2 -15.1 104.8) -> green
+   skin   on white  0.705 mm2 at (-15.3 -1.1 127.8) -> white
+   skin   on white  0.502 mm2 at (-14.3 2.1 128.7) -> white
+   skin   on green  1.717 mm2 at (-12.4 -7.4 121.9) -> green
+   skin   on black  0.113 mm2 at (-10.1 -13.1 136.4) -> black
+   skin   on black  0.115 mm2 at (-4.4 -12.7 135.8) -> black
+   skin   on black  0.964 mm2 at (-0.8 -2.6 121.1) -> black
+   white  on skin   0.307 mm2 at (2.5 -7.7 117.2) -> skin
+   white  on skin   0.147 mm2 at (3.1 -7.7 117.0) -> skin
+   skin   on yellow 0.976 mm2 at (12.1 -9.4 100.5) -> yellow
+   skin   on black  0.234 mm2 at (9.6 -9.1 122.7) -> black
+   skin   on white  1.369 mm2 at (10.8 -13.0 92.1) -> white
+   skin   on yellow 1.289 mm2 at (12.4 -11.0 99.0) -> yellow
+   skin   on yellow 0.936 mm2 at (15.6 -12.4 54.0) -> yellow
+   skin   on white  0.464 mm2 at (24.6 -1.0 111.6) -> white
+   skin   on yellow 0.523 mm2 at (33.4 -7.5 58.7) -> yellow
+   + 66 patches below 0.1 mm2
+islands (before): 3610 faces re-coloured (2 s)
+edge smoothing: 23772 boundary vertices, 209006 band faces, 2618188 vertex pairs (5 s)
+   skin   edge: exact cut through 19033 faces
+   black  edge: exact cut through 16188 faces
+   white  edge: exact cut through 31414 faces
+   green  edge: exact cut through 20274 faces
+   yellow edge: exact cut through 14908 faces
+edges done: 101817 faces cut (7 s)
+   skin   on yellow 1.448 mm2 at (7.5 10.6 55.8) -> yellow
+   skin   on yellow 1.616 mm2 at (6.9 -2.2 105.6) -> yellow
+   skin   on yellow 0.383 mm2 at (32.4 4.2 56.8) -> yellow
+   + 31 patches below 0.1 mm2
+islands (after smoothing): 2099 faces re-coloured (8 s)
+faces 1758906, area 29358.1209 -> 29358.1209, edges not shared by 2: 0
+label areas {'skin': 2523.3, 'black': 4478.7, 'white': 4801.0, 'green': 11388.7, 'yellow': 6166.5}

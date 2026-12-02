@@ -1,0 +1,29 @@
+Army officer and doctor | 150 mm | Snapmaker U1 | v7
+
+Print file: Couple-army-doctor-U1-150mm-v7.3mf
+Colour reference: Couple-army-doctor-150mm-finish-guide-v7.3mf
+Dimensions: 78.35 x 37.76 x 150.00 mm, upright, one watertight body.
+
+Load T1 Black (#0E0E10), T2 Yellow (#FFCC33), T3 White (#F1ECE1),
+and T4 Apricot Skin (#E6BAA8). Use T3 for supports, interface and prime
+tower if enabled. Keep supports off the faces. Do not tilt the model if
+using the swap heights below.
+
+Add pauses in the slicer preview:
+  7.77 mm   T4 Apricot Skin -> Army Olive (#2E4A2C)
+ 30.00 mm   T1 Black -> Apricot Skin
+ 85.56 mm   T2 Yellow -> Black
+
+The coloured geometry has at least 0.50 mm clearance on either side of
+each pause in this upright orientation. Pauses are instructions, not
+embedded in the 3MF. Check the actual layer heights after slicing.
+
+After printing, paint the white areas shown as yellow above 85.06 mm in
+the finish guide (uniform buttons and shoulder insignia, plus the upper
+strip of the dress). Total yellow hand finishing area: about 300.5 mm2.
+The dress buttons, metal stethoscope pieces and earrings stay white.
+
+The finish guide uses five colours. The U1 version uses four slots and
+three spool swaps. Its on-screen colours show initial slot assignments
+until the swaps. Both files passed 3MF checks. No G-code or test print
+was produced.

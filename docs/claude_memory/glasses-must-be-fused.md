@@ -1,0 +1,59 @@
+---
+name: glasses-must-be-fused
+description: "Glasses must be strong before ANY print file goes out: slim rims like the r3 print (~1.2-1.3 mm face-on), joined to skin near the face; separate pairs print standing up with separate arms; never a thickness comparison alone (family #00025 v11 broke, 26 h print)"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
+  modified: 2026-12-02T17:34:14.673Z
+---
+
+Owner, 2026-12-02: family #00025 v11-neon broke at the glasses while the tree supports were removed, losing a 26-hour
+print. The owner had asked beforehand to make it "strong as the previous model". The check only compared frame
+thickness with the earlier r3 print and said OK; nothing was reinforced.
+
+The owner's reference for "strong and good" is that earlier **r3** print:
+- rims about 1.2-1.3 mm wide face-on;
+- partly fused to the face;
+- glossy, printed upright as part of the figurine.
+
+**Why:** thin rims (0.7-1.1 mm) standing off the face, with supports touching them, snap. The owner also rejected
+frames that are wide face-on ("frame should not be very wide in front") and the textured-plate pattern on a front
+that was printed face down.
+
+**How to apply:**
+- **Glasses printed as part of a figurine:** use `projects/family_70th_birthday/color/glasses_fuse/fuse70.py`.
+  - Rims at least 1.25 mm wide face-on and 1.6 mm deep.
+  - Join rims to SKIN only (or to same-colour brows), where the face is within 1.8 mm: 0.5 mm back from the lens
+    openings, not on the outer quarter of each side.
+  - Arms at least 1.5 mm thick.
+  - Then run the topology repair before export.
+  - Check 3/4 renders for eye corners hidden by the joins, and for lashes swallowed into the rim.
+- **A replacement pair, printed separately:** use `projects/family_portrait_compare/new_frames/build4.py` and
+  `export4.py` (v4, 2026-12-02).
+  - The one-piece v3 printed and BROKE ("no depth or strong"). It was 2 mm deep, touched the face over only 26-30 mm²,
+    and was 0.95 mm wide at the lower inner corner by the nose.
+  - v4 adds:
+    - rims at least 3.2 mm deep, the back following the face wherever it is within 3 mm (61-64 mm² of glue contact);
+    - thin spots widened to 1.25 mm face-on;
+    - arms 2.2 x 2.75 mm or more;
+    - a bigger hinge block.
+  - Measure with `rim_sections.py` (weakest cross-section, aim for at least 2.7 mm²), not a face-on projection.
+  - Slim traced rims and a curved front; the outline seen from the front stays slim.
+  - Separate arms on a wide joint block (glue face about 2.6 x 2.5 mm).
+  - The front prints STANDING UP, never face down on the textured sheet. Arms print on their bottom edge.
+  - Arms run over the hair to the ear (glue hidden on black).
+  - Cover any old joint marks.
+- **Supports on figurine glasses (2026-12-02, grandpa: "strong enough to survive support and shipping?"):**
+  - Check where the slicer's tree supports actually touch: slice with supports, `tools_ac/support_contacts.py`,
+    then `tools_ac/support_joined.py` (is the frame joined to the head at each touch?). Old grandpa: 43 % joined;
+    the 200 touches under the upper rims, inside the lenses, were all on free rim.
+  - Fix by JOINING, black and hidden behind the frame: `GMAX_ARM=5 GMAX_LOW=4 GMAX_UP=4 fuse70.py` (arms to the
+    head, lower rims to the cheeks, upper rims to the brow line; never the outer ends, which showed as black "wings"
+    in 3/4 views). Arm joins must not show through a lens (the boy got a blue bar across each eye; now clipped).
+  - Do NOT add self-supporting fins under the frame: 45-60 deg fins coloured as skin/hair (EXP 2026-12-02) made
+    skin curtains under the lenses and skin dots on the rims. The Tripo frames stand 2-5 mm off the face.
+- In manifold3d booleans, build the model with an explicit `face_id`. `as_original()` scrambles the colours.
+- Never answer "is it strong enough?" with a comparison alone: reinforce, then measure.
+
+Related: [[print-tilt-face-up]], [[auto-check-before-sending]].

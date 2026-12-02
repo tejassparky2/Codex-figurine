@@ -1,0 +1,7 @@
+mother bindi: p0 (19.77, -12.85, 120.23), R 1.4 mm, 255 faces, 117 vertices; max move 0.539 mm (bump height); skin fit residual median 0.029 mm; boundary off-fit max 0.043 mm
+baby forehead dot: p0 (38.25, -41.52, 80.20), R 1.3 mm, 292 faces, 133 vertices; max move 0.697 mm (bump height); skin fit residual median 0.013 mm; boundary off-fit max 0.012 mm
+baby cheek dot (his left): p0 (49.56, -40.68, 67.44), R 1.1 mm, 309 faces, 142 vertices; max move 0.844 mm (bump height); skin fit residual median 0.029 mm; boundary off-fit max 0.058 mm
+baby cheek dot (his right): p0 (29.80, -37.55, 63.90), R 1.1 mm, 283 faces, 128 vertices; max move 0.654 mm (bump height); skin fit residual median 0.015 mm; boundary off-fit max 0.023 mm
+watertight True; patch faces now facing backwards: 121
+self-intersecting faces before: 4
+self-intersecting faces after: 4

@@ -1,0 +1,132 @@
+C:\Users\tejas\.venvs\e3d\Lib\site-packages\numpy\lib\_function_base_impl.py:1518: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+round 0: 686 findings {'island': 236, 'strand': 450}, 0 faces changed, 98 s
+recall: 52/127 owner circles have an automatic finding
+  r10-gp-1       missed
+  r10-gp-2       missed
+  r10-gp-3       FOUND strand
+  r10-gp-4       missed
+  r10-gp-5       FOUND island,strand
+  r10-gpbody-1   FOUND island
+  r10-gpbody-2   FOUND island,strand
+  r10-gpbody-3   FOUND island,strand
+  r10-girl-1     FOUND strand
+  r10-girl-2     FOUND island,strand
+  r10-girl-3     FOUND island,strand
+  r10-girl-4     FOUND strand
+  r10-girl-5     FOUND island,strand
+  r10-dad-1      missed
+  r10-dad-2      missed
+  r10-dad-3      missed
+  r10-momboy-1   missed
+  r10-momboy-2   missed
+  r10-momboy-3   missed
+  r10-momboy-4   missed
+  r10-momboy-5   missed
+  r10-momboy-6   missed
+  r10-momboy-7   missed
+  r10-momboy-8   missed
+  r10-momboy-9   FOUND strand
+  r10-momboy-10  FOUND strand
+  r10-momboy-11  missed
+  r10-momboy-12  FOUND island
+  r10-momboy-13  missed
+  r10-momboy-14  FOUND island,strand
+  r10-momboy-15  FOUND island,strand
+  r12-gp-1       missed
+  r12-gp-2       FOUND strand
+  r12-gp-3       FOUND strand
+  r12-gp-4       FOUND strand
+  r12-gp-5       missed
+  r12-gp-6       missed
+  r12-gp-7       missed
+  r12-gp-8       missed
+  r12-gp-9       missed
+  r12-gp-10      FOUND island,strand
+  r12-gp-11      FOUND island
+  r12-gp-12      missed
+  r12-girl-1     missed
+  r12-girl-2     missed
+  r12-girl-3     missed
+  r12-girl-4     missed
+  r12-girl-5     missed
+  r12-girl-6     FOUND island
+  r12-girl-7     missed
+  r12-girl-8     missed
+  r12-girl-9     missed
+  r12-girl-10    FOUND island,strand
+  r12-dad-1      missed
+  r12-dad-2      missed
+  r12-dad-3      missed
+  r12-dad-4      missed
+  r12-dad-5      missed
+  r12-dad-6      missed
+  r12-dad-7      missed
+  r12-dad-8      missed
+  r12-dad-9      missed
+  r12-dad-10     missed
+  r12-dad-11     missed
+  r12-dad-12     missed
+  r12-dad-13     missed
+  r12-dad-14     missed
+  r12-dad-15     missed
+  r12-dad-16     missed
+  r12-dad-17     missed
+  r12-dad-18     missed
+  r12-dad-19     missed
+  r12-dad-20     missed
+  r12-dad-21     missed
+  r12-boy-1      FOUND strand
+  r12-boy-2      missed
+  r12-boy-3      FOUND island
+  r12-boy-4      FOUND island
+  r12-boy-5      FOUND island
+  r12-boy-6      FOUND island,strand
+  r12-boy-7      missed
+  r12-boy-8      missed
+  r12-mom-1      FOUND island,strand
+  r12-mom-2      FOUND island,strand
+  r12-mom-3      missed
+  r12-mom-4      FOUND strand
+  r12-mom-5      FOUND strand
+  r12-mom-6      FOUND strand
+  r12-mom-7      missed
+  r12-mom-8      missed
+  r12-mom-9      missed
+  r12-mom-10     missed
+  r12-mom-11     missed
+  r12-mom-12     missed
+  r12-mom-13     FOUND island,strand
+  r12-mom-14     missed
+  r12-mom-15     FOUND island,strand
+  r13-gp-1       missed
+  r13-gp-2       FOUND island,strand
+  r13-gp-3       FOUND island,strand
+  r13-gm-1       missed
+  r13-gm-2       FOUND strand
+  r13-gm-3       FOUND strand
+  r13-gm-4       FOUND strand
+  r13-gm-6       FOUND strand
+  r13-gm-7       FOUND island,strand
+  r13-dad-1      FOUND strand
+  r13-dad-2      missed
+  r13-dad-3      missed
+  r13-dad-5      FOUND island,strand
+  r13-mom-1      FOUND island,strand
+  r13-mom-2      missed
+  r13-mom-3      FOUND strand
+  r13-mom-4      FOUND island,strand
+  r14-gp-1       FOUND strand
+  r14-gp-2       FOUND island
+  r14-girl-1     missed
+  r14-girl-2     missed
+  r14-girl-3     FOUND island,strand
+  r14-dad-1      FOUND island,strand
+  r14-dad-2      missed
+  r14-boy-1      missed
+  r14-boy-2      missed
+  r14-boy-3      missed
+  r14-mom-1      missed
+  r14-mom-2      FOUND island,strand
+  r14-mom-3      FOUND strand
+findings in the last round: 686

@@ -1,0 +1,29 @@
+  tilting +0.0 deg about X -> Family70-Boy-U1_tilt+0.0.3mf
+  "C:\Program Files\OrcaSlicer\orca-slicer.exe" --slice 0 --outputdir C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice --export-3mf sliced.3mf --load-settings C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\machine.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\process.json --load-filaments C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\filament.json C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\Family70-Boy-U1_tilt+0.0.3mf
+  exit 0 after 13.6 s; G-code: plate_1.gcode
+plate_1.gcode: 293 tool changes, 0 pauses
+  T0: model extrusion z    0.25 -   78.65 mm,    1.44 m filament
+  T1: model extrusion z    7.65 -   97.05 mm,    2.09 m filament
+  T2: model extrusion z   29.65 -   86.05 mm,    1.29 m filament
+  T3: model extrusion z   72.85 -   80.25 mm,    0.04 m filament
+  mesh at tilt +0.0 deg, scale 1.000:
+    ok  slot 1 #F4F4F2         mesh z    0.00-  78.70   T0 z    0.25-  78.65
+    ok  slot 2 #C49A6C         mesh z    7.55-  97.05   T1 z    7.65-  97.05
+    ok  slot 3 #DEA485         mesh z   29.46-  86.22   T2 z   29.65-  86.05
+    ok  slot 4 #7FB2E5         mesh z   72.66-  80.23   T3 z   72.85-  80.25
+  paint check alignment: placement from sliced.3mf; median distance 0.231 mm
+  paint check: 30095 outer-wall samples on the surface, 408 on the wrong tool (1.36 %)
+    worst heights: z~78 mm (64), z~74 mm (41), z~64 mm (41), z~76 mm (31), z~62 mm (30), z~8 mm (27)
+RESULT: PASS
+Family70-Boy-U1.3mf: 852,538 faces, [32.26, 32.52, 97.04] mm
+  warn  12 specks < 0.3 mm2 (0.20 mm2 total)
+  warn  11 enclosed islands to review in the close-ups
+        island slot 2 #C49A6C inside slot 3 #DEA485: 1715.23 mm2, border 76 % on crease, at [133.5, 138.7, 87.9]
+        island slot 1 #F4F4F2 inside slot 2 #C49A6C: 672.7 mm2, border 93 % on crease, at [127.4, 137.2, 3.1]
+        island slot 1 #F4F4F2 inside slot 2 #C49A6C: 638.75 mm2, border 100 % on crease, at [141.3, 130.4, 3.2]
+        island slot 3 #DEA485 inside slot 1 #F4F4F2: 231.32 mm2, border 89 % on crease, at [145.9, 132.7, 62.4]
+        island slot 3 #DEA485 inside slot 1 #F4F4F2: 228.01 mm2, border 100 % on crease, at [145.2, 132.2, 46.6]
+        island slot 2 #C49A6C inside slot 3 #DEA485: 31.46 mm2, border 86 % on crease, at [136.4, 125.4, 81.6]
+        island slot 2 #C49A6C inside slot 3 #DEA485: 21.2 mm2, border 100 % on crease, at [125.0, 128.1, 81.8]
+        island slot 2 #C49A6C inside slot 1 #F4F4F2: 10.35 mm2, border 59 % on crease, at [135.1, 126.4, 76.4]
+RESULT: PASS   (Family70-Boy-U1_gate.json)

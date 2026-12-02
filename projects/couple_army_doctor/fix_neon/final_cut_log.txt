@@ -1,0 +1,13 @@
+labels carried over from v7 (2 s)
+base triangles holding a colour edge: 6314
+smoothing: 183216 band faces (8 s)
+   skin   edge: exact cut through 27953 faces
+   black  edge: exact cut through 24660 faces
+   white  edge: exact cut through 47138 faces
+   green  edge: exact cut through 37154 faces
+   yellow edge: exact cut through 24635 faces
+hem 8.30: 1372 faces cut
+   green now starts at 8.313 mm
+islands: 153 faces re-coloured
+faces 1719682, area 29358.1209 -> 29358.1209, edges not shared by 2: 0, shortest edge 0.00001 mm, coincident vertices at 6 dp: 0, bodies 1
+label areas {'skin': 2500.2, 'black': 4481.7, 'white': 4784.6, 'green': 11471.9, 'yellow': 6119.8} (21 s)

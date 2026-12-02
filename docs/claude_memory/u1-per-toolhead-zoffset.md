@@ -1,0 +1,30 @@
+---
+name: u1-per-toolhead-zoffset
+description: Snapmaker U1 prints with gaps after a firmware update — the fix is per-toolhead z_offset in printer.cfg, not calibration
+metadata:
+  type: project
+---
+
+On 2026-09-16 the Snapmaker U1 started printing every model with gaps between
+lines — nozzle depositing from too high — immediately after firmware 1.6.0.
+
+**Root cause:** `printer.cfg` holds a SEPARATE `z_offset` for each toolhead
+(`[inductance_coil extruder]`, `extruder1`, `extruder2`, `extruder3`, plus a
+global) — six occurrences in total. The update left them inconsistent
+(e0 was -0.05, e1 was 0). Editing only e0 did nothing when the print ran on a
+different head, which is why the setting appeared to be ignored.
+
+**Fix:** set all four toolhead `z_offset` values to the same corrected number
+(-0.25 worked), via http://<printer-ip> -> Advanced Mode -> Calibration ->
+printer.cfg, then SAVE & RESTART. There is no `SAVE_CONFIG` block at the bottom
+of this machine's config, so file values are live.
+
+**What did NOT help, and why:** firmware rollback (reverts code, not stored
+values), factory reset, repeated auto bed levelling, manual bed levelling,
+changing filament, washing the plate, both 0.16 and 0.20 mm profiles. The
+auto-calibration routine recomputes the same wrong value every time, so anything
+that ends in "re-run calibration" reproduces the fault.
+
+**How to apply:** do NOT run auto Z-offset calibration after fixing this — it
+overwrites the working values. Keep a backup of printer.cfg. If prints suddenly
+gap again, check all six z_offset entries before anything else.

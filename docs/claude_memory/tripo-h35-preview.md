@@ -1,0 +1,19 @@
+---
+name: tripo-h35-preview
+description: "Tripo H3.5 Preview (Nov 2026) - sharper busts, ~140 MB GLBs, 20-75 min, can silently fail and refund; compare to H3.1 per job"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 7166c202-1431-4dab-a0f5-0d545907a58d
+  modified: 2026-11-25T16:06:55.289Z
+---
+
+Tripo Studio added **H3.5 Preview** in the model dropdown (Nov 2026): 60 credits on the web account vs 55 for H3.1, default polycount 5 M.
+
+- **Cap bust (2026-11-25, customer approved):** much better sculpt than H3.1 usually gives. Shaped eyes and irises, separate teeth, crisp logos, 0 open edges, 1 body.
+- **Army/doctor couple:** H3.5 improved his likeness (fuller face, hair) but added fine wrinkly noise on fabric and softer eyes. Not clearly better than H3.1 there.
+- **Time:** 20 min to more than 75 min. Tripo's countdown runs slow and sticks at "1s".
+- **Failure mode:** the first cap-bust run vanished after about 75 min (task URL empty, no asset) and the 60 credits were refunded. The retry worked.
+- **GLB size:** about 140 MB (4.8 M faces, 4K texture). The owner allows Tripo downloads of any size ([[downloads-under-100mb-ok]]).
+
+**How to apply:** offer H3.5 for busts and faces. On busy multi-figure scenes, compare H3.1 vs H3.5 (texture and plain-grey sculpt, same camera) before colouring. Record every task id on disk at once, and check the credit balance afterwards: a refund means the task failed. Related: [[figurines-live-api-status]], [[glb-often-printable-skip-convert]].

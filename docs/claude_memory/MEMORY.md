@@ -1,0 +1,51 @@
+- [u1-per-toolhead-zoffset](u1-per-toolhead-zoffset.md) — Snapmaker U1 prints with gaps after a firmware update — the fix is per-toolhead z_offset…
+- [figurines-stage-specific-paths](figurines-stage-specific-paths.md) — In the figurines repo, stage specific paths — never `git add -A`, the user…
+- [figurines-live-api-status](figurines-live-api-status.md) — Tripo API key returns 403; generation goes through the web account in Chrome
+- [printer-snapmaker-u1](printer-snapmaker-u1.md) — Target printer is a Snapmaker U1 (4 toolheads, up to 5 colours), not a Bambu — but the whole…
+- [tripo-fails-truncated-crops](tripo-fails-truncated-crops.md) — Tripo cannot rebuild a figure the art cuts off; flat relief keychains are built from the image, not Tripo
+- [glb-often-printable-skip-convert](glb-often-printable-skip-convert.md) — Weld Tripo's GLB and count open edges before paying for convert_model; it is often already watertight
+- [Tripo crumpled cheek bands](tripo-crumpled-cheek-bands.md) — crumpled face bands that smoothing cannot repair; regenerate instead
+- [Figurine faces need scale](figurine-faces-need-scale.md) — 20 mm heads cannot carry a face in 6 filaments; print busts large
+- [Verify before declaring done](verify-before-declaring-done.md) — show a large flat-shaded face close-up before calling a figurine finished
+- [Filament stock](filament-stock.md) — spools on the shelf; real skin prints pale peach-beige ~#E2C4A6, NOT #E8A87C
+- [Always ship a 4-side turnaround](always-four-side-turnaround.md) — front/right/back/left on every figurine, one locked lens across all four
+- [Hero render = FRONT](hero-render-recipe.md) — "hero render" always means the straight-front full figure, never 3/4; Blender mm scenes need clip_end raised
+- [Blender GPU needs driver 580](blender-gpu-driver.md) — Cycles fell back to CPU on driver 577; fixed with 621.24 on 2026-11-17
+- [Previews in slicer colours](previews-in-slicer-colours.md) — customer review = filament colours + designed Pixar eyes, NEVER Tripo texture (owner 2026-12-01)
+- [Bride hair: jasmine veni](bride-hair-jasmine-veni.md) — always hair pulled back + long thick jasmine veni down her back; never bun, never plait in front
+- [ChatGPT side views lose pose](chatgpt-side-views-lose-pose.md) — couples facing each other get re-posed in side views; check vs front, use front+back only
+- [Plain dress with borders](plain-dress-with-borders.md) — always plain solid clothes, borders only; simplify the front first, then derive the sides
+- [Pixar style = chibi](pixar-style-means-chibi.md) — big head, big round eyes, toy body; attach projects/style_reference/ example to every ChatGPT prompt
+- [Studio Pixar prompts](studio-pixar-prompts.md) — source of truth yourideas3d/lib/ai/render.ts; generate_render.py differs; pose-lock variant for hugs/garland
+- [TaskStop leaves children (Windows)](taskstop-leaves-children-windows.md) — stopped runs keep python children alive; kill them before rerunning
+- [U1 gold swap + hand-paint](u1-gold-swap-handpaint.md) — 5-colour couples: toolhead 4 gold→black swap mid-print; upper gold printed white, hand-painted
+- [Standing couple abandoned](standing-couple-abandoned.md) — 2026-11-18: couple_standing_v2 Pixar job dropped; garland couple only
+- [Clean edges: contour split](clean-edges-contour-split.md) — cut triangles along colour boundaries (maroon_refine.py); no sawtooth, no black in mouths
+- [Re-texture with Remove Lighting + paint_color](retexture-delight-paintcolor.md) — Tripo Texture tool 20 cr kills shadow patches; ship paint_color 3MF for Orca/U1
+- [Downloads OK](downloads-under-100mb-ok.md) — <100 MB, Tripo exports, and open-source models/tools any size (2026-12-02); credit spends/purchases still need approval
+- [Bindi = flat paint, never bump](bindi-always-flat-paint.md) — all jobs: remove bindi/tilak/kaala tika/mole from art before Tripo, paint flat after
+- [Solid hair, no strands/dots](solid-hair-no-stray-strands.md) — before Tripo: remove wispy hairlines, beard speckle, bindis/moles from art (Tripo makes unprintable clay)
+- [Keep improving colouring](keep-improving-coloring.md) — read docs/COLORING_PLAYBOOK.md before each job, retrospective after; merge ours + Codex + research
+- [Codex-figurine repo](codex-figurine-repo.md) — user's Codex A–Z workflow cloned + skill wedding-figurine-u1; e3d venv + Windows EGL shim
+- [Tilt breaks height swaps](tilt-breaks-height-swaps.md) — −34.5° tilt made red/black overlap 7.7 mm; ≤10° clean; Orca Pause swaps the mounted head
+- [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot upper-right + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
+- [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
+- [Normal previews, not shadow](previews-normal-not-shadow.md) — send flat-lit front/hero renders; make features read without AO (e.g. dark inside a mouth cut)
+- [Print tilted face-up](print-tilt-face-up.md) — tilted (-34.5°) by default; if the tilt makes the pause plan impossible, print STRAIGHT (2026-12-01); multi-person: split per person + glue
+- [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
+- [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
+- [Fit geometry per model](fit-geometry-per-model.md) — re-fit glass radius/head pose on every new mesh; decal_refine for irises and teeth
+- [Tripo H3.5 Preview](tripo-h35-preview.md) — sharper busts, ~140 MB GLB, 20-75 min, can silently fail + refund; compare vs H3.1 on couples
+- [Base: no heart unless asked](base-no-heart-unless-asked.md) — quote/name plaques text only; heart or ornaments only on request
+- [Learn from Gemini (neon)](learn-from-gemini-neon.md) — owner rates Gemini's colouring higher; study neon works/g_* scripts+3MFs and docs/GEMINI_METHOD.md before colouring
+- [Renders: no props](renders-no-props.md) — product renders on a plain light studio sweep, never a wooden desk (owner thinks props are product)
+- [Flat soles for gluing](flat-soles-for-gluing.md) — plane-cut feet flat before export; curved soles print on supports and won't glue to the base
+- [Fix hands by adding a finger](fix-hands-add-finger.md) — add the missing finger to the original Tripo hand; SDF hands and procedural arm re-poses (cut or bend) looked twisted/jagged
+- [Shared session log](shared-session-log.md) — read SESSION_LOG.md first; update + commit it after every step (parallel sessions)
+- [No hand-painting (minimum)](minimize-hand-painting.md) — design for 0 mm² hand-paint: split parts, pause swaps, re-plan tilt; paint only leftovers, with area
+- [Measure colour rounds](measure-colour-rounds.md) — leak_score + re-render circled spots before sending; circles -> corrections.json; log experiments
+- [Fable improves, Opus runs](fable-improves-opus-runs.md) — Fable improves the pipeline; may make model-specific tools for a live job if that gives a perfect output (2026-12-02); Opus verifies/exports
+- [Auto-check before sending](auto-check-before-sending.md) — owner goal: GLB+art in, no leaks out in 1-2 tries; run scripts/autocheck.py all views + fix before any render; owner must not circle
+- [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py, GMAX_ARM/LOW/UP joins where supports touch; no skin fins); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
+- [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file
+- [Push everything to GitHub](push-everything-to-github.md) — after every step push methods+wins+failures to tejassparky2/Codex-figurine (this repo: master -> branch `figurines`); repo is PUBLIC, no photos/keys

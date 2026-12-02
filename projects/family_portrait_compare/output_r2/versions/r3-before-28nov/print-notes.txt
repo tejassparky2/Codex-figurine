@@ -1,0 +1,9 @@
+Snapmaker U1 project, 150 mm tall, scale 100%. Flat bottom: glue onto the separately printed base.
+Four heads at the start: T1 Apricot #E6BAA8 (skin)  T2 Black #0E0E10  T3 Pure White #F1ECE1  T4 Navy #17254F
+PAUSE at the first layer at or above 100.0 mm: swap T4 Navy -> Red #BB1E10 (mother bindi). Navy ends 91.34 mm, red starts 119.50 mm.
+Bracelet beads print white and navy; baby T-shirt prints white.
+Kaala tika on the baby cheek prints black, flat. Baby forehead dot prints white, paint it red.
+Printed white, hand-paint afterwards:
+  - red (baby forehead dot; 5 colours meet at its height): 0.6 mm2
+  - optional: gold on the ring finger of the mother (printed skin)
+Select your real U1 printer, nozzle and PLA+ presets in Snapmaker Orca before slicing. Supports and wipe tower on white.

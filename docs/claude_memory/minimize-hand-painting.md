@@ -1,0 +1,22 @@
+---
+name: minimize-hand-painting
+description: "Owner rule — always design for zero (or minimum) hand-painting; split parts, add pauses/swaps, re-plan tilt before leaving anything to paint"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
+  modified: 2026-12-01T08:28:59.767Z
+---
+
+The owner does not like hand-painting (2026-12-01, family 70th colouring: "Color it, always look around for no to minimum hand paint, I don't prefer hand-painting, save it in rules"). It repeats 2026-11-28 ("the owner avoids hand-painting").
+
+**Why:** every painted detail is extra labour per figurine and a quality risk. Printed colour is the product.
+
+**How to apply, in this order, before ever leaving a colour to paint:**
+1. Split the figure into parts that each fit the 4 heads. Use separate bodies Tripo already made, or cut at contacts with `figurine-split`. Glue the parts onto the separately printed base.
+2. Add filament swaps at pauses, planned at the print tilt with `scripts/pause_plan.py`. Look for the "absent ... can swap" gaps.
+3. Re-plan the tilt or a part's orientation so the colours separate by height.
+4. Merge a colour into a near shelf colour only if the owner agrees, for example gold border to yellow.
+5. Hand-paint only what is still left, and list it with its area in mm² in the print notes.
+
+Every colour plan states its hand-paint area, the target being 0 mm². Related: [[u1-gold-swap-handpaint]], [[print-tilt-face-up]], [[filament-stock]].

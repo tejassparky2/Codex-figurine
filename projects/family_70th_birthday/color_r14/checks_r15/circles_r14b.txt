@@ -1,0 +1,129 @@
+PASS   r10-gp-1       not            silver 0.000 mm2 inside the circle
+FAIL   r10-gp-2       clean_boundary expected colour(s) not present: skin
+FAIL   r10-gp-3       clean_boundary skin|black ragged (rms 0.031 mm, wiggle 0.80 rad/mm, 0 fragments over 13.8 mm)
+PASS   r10-gp-4       clean_boundary clean
+FAIL   r10-gp-5       clean_boundary silver|skin ragged (rms 0.000 mm, wiggle 0.00 rad/mm, 6 fragments over 4.5 mm)
+FAIL   r10-gpbody-1   clean_boundary lblue|black ragged (rms 0.035 mm, wiggle 0.31 rad/mm, 0 fragments over 7.9 mm)
+FAIL   r10-gpbody-2   clean_boundary black|silver ragged (rms 0.018 mm, wiggle 0.24 rad/mm, 3 fragments over 12.7 mm)
+PASS   r10-gpbody-3   clean_boundary clean
+PASS   r10-girl-1     clean_boundary clean
+PASS   r10-girl-2     clean_boundary clean
+PASS   r10-girl-3     clean_boundary clean
+PASS   r10-girl-4     clean_boundary clean
+FAIL   r10-girl-5     clean_boundary pink|skin ragged (rms 0.015 mm, wiggle 0.14 rad/mm, 11 fragments over 13.0 mm)
+FAIL   r10-dad-1      clean_boundary expected colour(s) not present: white
+FAIL   r10-dad-2      clean_boundary expected colour(s) not present: white
+PASS   r10-dad-3      clean_boundary clean
+PASS   r10-momboy-1   clean_boundary clean
+PASS   r10-momboy-2   clean_boundary clean
+FAIL   r10-momboy-3   clean_boundary expected colour(s) not present: black
+FAIL   r10-momboy-4   clean_boundary expected colour(s) not present: white
+FAIL   r10-momboy-5   clean_boundary expected colour(s) not present: white
+PASS   r10-momboy-6   clean_boundary clean
+PASS   r10-momboy-7   clean_boundary clean
+FAIL   r10-momboy-8   clean_boundary expected colour(s) not present: tan
+FAIL   r10-momboy-9   clean_boundary black|skin ragged (rms 0.051 mm, wiggle 0.18 rad/mm, 0 fragments over 5.8 mm)
+FAIL   r10-momboy-10  clean_boundary black|skin ragged (rms 0.029 mm, wiggle 0.46 rad/mm, 0 fragments over 6.6 mm)
+PASS   r10-momboy-11  clean_boundary clean
+FAIL   r10-momboy-12  clean_boundary black|skin ragged (rms 0.045 mm, wiggle 0.41 rad/mm, 0 fragments over 7.5 mm)
+FAIL   r10-momboy-13  clean_boundary black|skin ragged (rms 0.021 mm, wiggle 0.14 rad/mm, 0 fragments over 5.2 mm)
+FAIL   r10-momboy-14  clean_boundary skin|white ragged (rms 0.015 mm, wiggle 0.33 rad/mm, 21 fragments over 22.1 mm)
+PASS   r10-momboy-15  clean_boundary clean
+PASS   r12-gp-1       clean_boundary clean
+FAIL   r12-gp-2       clean_boundary expected colour(s) not present: white; 0.12 mm2 of other colours
+FAIL   r12-gp-3       clean_boundary 0.25 mm2 of other colours
+FAIL   r12-gp-4       clean_boundary 0.34 mm2 of other colours
+FAIL   r12-gp-5       clean_boundary expected colour(s) not present: black
+PASS   r12-gp-6       clean_boundary clean
+PASS   r12-gp-7       clean_boundary clean
+PASS   r12-gp-8       clean_boundary clean
+FAIL   r12-gp-9       clean_boundary expected colour(s) not present: black
+FAIL   r12-gp-10      clean_boundary skin|silver ragged (rms 0.000 mm, wiggle 0.00 rad/mm, 3 fragments over 2.6 mm)
+FAIL   r12-gp-11      clean_boundary 0.46 mm2 of other colours; black|lblue ragged (rms 0.038 mm, wiggle 0.40 rad/mm, 0 fragments over 6.6 mm)
+FAIL   r12-gp-12      clean_boundary expected colour(s) not present: skin
+PASS   r12-girl-1     clean_boundary clean
+PASS   r12-girl-2     clean_boundary clean
+PASS   r12-girl-3     clean_boundary clean
+PASS   r12-girl-4     clean_boundary clean
+PASS   r12-girl-5     clean_boundary clean
+PASS   r12-girl-6     clean_boundary clean
+FAIL   r12-girl-7     clean_boundary expected colour(s) not present: skin
+PASS   r12-girl-8     clean_boundary clean
+FAIL   r12-girl-9     clean_boundary the named colours do not touch inside the circle
+FAIL   r12-girl-10    clean_boundary skin|pink ragged (rms 0.011 mm, wiggle 0.14 rad/mm, 18 fragments over 14.1 mm)
+FAIL   r12-dad-1      clean_boundary expected colour(s) not present: skin
+FAIL   r12-dad-2      clean_boundary expected colour(s) not present: skin
+PASS   r12-dad-3      clean_boundary clean
+PASS   r12-dad-4      clean_boundary clean
+PASS   r12-dad-5      clean_boundary clean
+PASS   r12-dad-6      clean_boundary clean
+PASS   r12-dad-7      clean_boundary clean
+PASS   r12-dad-8      clean_boundary clean
+PASS   r12-dad-9      clean_boundary clean
+PASS   r12-dad-10     clean_boundary clean
+PASS   r12-dad-11     clean_boundary clean
+FAIL   r12-dad-12     clean_boundary expected colour(s) not present: skin
+FAIL   r12-dad-13     clean_boundary expected colour(s) not present: skin
+FAIL   r12-dad-14     clean_boundary expected colour(s) not present: skin
+FAIL   r12-dad-15     clean_boundary expected colour(s) not present: skin
+FAIL   r12-dad-16     clean_boundary expected colour(s) not present: black
+FAIL   r12-dad-17     clean_boundary expected colour(s) not present: white
+FAIL   r12-dad-18     clean_boundary expected colour(s) not present: white
+FAIL   r12-dad-19     clean_boundary expected colour(s) not present: white
+FAIL   r12-dad-20     clean_boundary expected colour(s) not present: white
+FAIL   r12-dad-21     clean_boundary expected colour(s) not present: white
+PASS   r12-boy-1      clean_boundary clean
+FAIL   r12-boy-2      clean_boundary black|skin ragged (rms 0.033 mm, wiggle 0.42 rad/mm, 0 fragments over 6.3 mm)
+PASS   r12-boy-3      clean_boundary clean
+FAIL   r12-boy-4      clean_boundary skin|black ragged (rms 0.045 mm, wiggle 0.42 rad/mm, 0 fragments over 7.4 mm)
+PASS   r12-boy-5      clean_boundary clean
+FAIL   r12-boy-6      clean_boundary white|skin ragged (rms 0.018 mm, wiggle 0.39 rad/mm, 0 fragments over 3.2 mm)
+FAIL   r12-boy-7      clean_boundary white|skin ragged (rms 0.015 mm, wiggle 0.20 rad/mm, 0 fragments over 2.7 mm)
+PASS   r12-boy-8      clean_boundary clean
+FAIL   r12-mom-1      clean_boundary expected colour(s) not present: skin
+PASS   r12-mom-2      clean_boundary clean
+PASS   r12-mom-3      clean_boundary clean
+PASS   r12-mom-4      clean_boundary clean
+FAIL   r12-mom-5      clean_boundary skin|black ragged (rms 0.029 mm, wiggle 0.61 rad/mm, 0 fragments over 7.2 mm)
+PASS   r12-mom-6      clean_boundary clean
+PASS   r12-mom-7      clean_boundary clean
+FAIL   r12-mom-8      clean_boundary expected colour(s) not present: white
+FAIL   r12-mom-9      clean_boundary expected colour(s) not present: white
+FAIL   r12-mom-10     clean_boundary expected colour(s) not present: white
+PASS   r12-mom-11     clean_boundary clean
+FAIL   r12-mom-12     clean_boundary expected colour(s) not present: black; 0.47 mm2 of other colours
+FAIL   r12-mom-13     clean_boundary 54.25 mm2 of other colours
+FAIL   r12-mom-14     clean_boundary 5.85 mm2 of other colours
+PASS   r12-mom-15     clean_boundary clean
+FAIL   r13-gp-1       clean_boundary skin|black ragged (rms 0.032 mm, wiggle 0.77 rad/mm, 0 fragments over 14.5 mm); skin|silver ragged (rms 0.013 mm, wiggle 0.14 rad/mm, 1 fragments over 10.3 mm)   [lens corner lashes, temple by the frame arm]
+PASS   r13-gp-2       clean_boundary clean   [right wrist below the cuff]
+FAIL   r13-gp-3       clean_boundary expected colour(s) not present: lblue   [hand in the pocket]
+FAIL   r13-gm-1       clean_boundary skin|silver ragged (rms 0.029 mm, wiggle 0.19 rad/mm, 0 fragments over 7.9 mm)   [grandma hairline bump]
+PASS   r13-gm-2       clean_boundary clean   [dad temple: sideburn line down to the eye]
+FAIL   r13-gm-3       clean_boundary expected colour(s) not present: silver   [grandma cheek below the ear]
+PASS   r13-gm-4       clean_boundary clean   [girl temple hair lock]
+FAIL   r13-gm-6       clean_boundary expected colour(s) not present: red   [grandma cuff: skin wedge above the gold cuff]
+PASS   r13-gm-7       clean_boundary clean   [girl elbow: hair specks on the arm]
+FAIL   r13-dad-1      clean_boundary skin|black ragged (rms 0.024 mm, wiggle 0.34 rad/mm, 1 fragments over 28.6 mm)   [dad temple and eye corner]
+FAIL   r13-dad-2      clean_boundary skin|white ragged (rms 0.020 mm, wiggle 0.20 rad/mm, 4 fragments over 33.1 mm)   [dad teeth ragged]
+FAIL   r13-dad-3      clean_boundary 6.92 mm2 of other colours; 1 island(s), 1.39 mm2; skin|black ragged (rms 0.022 mm, wiggle 0.17 rad/mm, 3 fragments over 54.6 mm)   [girl brows: notch, merged with the lock]
+FAIL   r13-dad-5      clean_boundary skin|pink ragged (rms 0.015 mm, wiggle 0.14 rad/mm, 14 fragments over 13.7 mm)   [girl thumb painted pink]
+FAIL   r13-mom-1      clean_boundary skin|black ragged (rms 0.019 mm, wiggle 0.26 rad/mm, 1 fragments over 28.4 mm)   [mom brow]
+FAIL   r13-mom-2      clean_boundary skin|black ragged (rms 0.019 mm, wiggle 0.14 rad/mm, 2 fragments over 13.4 mm)   [mom temple hair edge next to the eye]
+FAIL   r13-mom-3      clean_boundary skin|black ragged (rms 0.029 mm, wiggle 0.13 rad/mm, 0 fragments over 13.5 mm); skin|red ragged (rms 0.015 mm, wiggle 0.00 rad/mm, 7 fragments over 5.2 mm); black|red ragged (rms 0.019 mm, wiggle 0.09 rad/mm, 8 fragments over 7.8 mm)   [mom shoulder: hair tips]
+FAIL   r13-mom-4      clean_boundary 20.13 mm2 of other colours; skin|black ragged (rms 0.026 mm, wiggle 0.18 rad/mm, 5 fragments over 87.6 mm)   [boy hair: skin holes and ragged fringe]
+FAIL   r14-gp-1       clean_boundary skin|black ragged (rms 0.025 mm, wiggle 0.50 rad/mm, 1 fragments over 24.4 mm)
+FAIL   r14-gp-2       clean_boundary black|lblue ragged (rms 0.043 mm, wiggle 0.49 rad/mm, 0 fragments over 4.5 mm)
+FAIL   r14-girl-1     clean_boundary 2 island(s), 2.70 mm2; skin|black ragged (rms 0.025 mm, wiggle 0.26 rad/mm, 4 fragments over 70.5 mm)
+FAIL   r14-girl-2     clean_boundary expected colour(s) not present: black
+FAIL   r14-girl-3     clean_boundary skin|pink ragged (rms 0.010 mm, wiggle 0.22 rad/mm, 5 fragments over 7.6 mm)
+FAIL   r14-dad-1      clean_boundary skin|black ragged (rms 0.024 mm, wiggle 0.26 rad/mm, 18 fragments over 41.9 mm)
+FAIL   r14-dad-2      clean_boundary skin|white ragged (rms 0.015 mm, wiggle 0.22 rad/mm, 1 fragments over 6.2 mm)
+FAIL   r14-boy-1      clean_boundary skin|black ragged (rms 0.033 mm, wiggle 0.42 rad/mm, 0 fragments over 13.2 mm)
+PASS   r14-boy-2      clean_boundary clean
+FAIL   r14-boy-3      clean_boundary white|skin ragged (rms 0.013 mm, wiggle 0.29 rad/mm, 0 fragments over 5.5 mm)
+PASS   r14-mom-1      clean_boundary clean
+FAIL   r14-mom-2      clean_boundary skin|white ragged (rms 0.021 mm, wiggle 0.16 rad/mm, 0 fragments over 25.8 mm)
+FAIL   r14-mom-3      clean_boundary black|skin ragged (rms 0.029 mm, wiggle 0.14 rad/mm, 2 fragments over 9.4 mm)
+
+51 of 127 fixtures pass on final_r14b.npz

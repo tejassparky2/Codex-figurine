@@ -880,3 +880,62 @@ the shared board.
   - measure strength as cross-sections along the rim; a face-on projection invents "0.1 mm necks" at hinge-block
     edges.
 - Not done: not printed. Where exactly v3 broke is not known (asked the owner).
+
+## 2026-12-02 late night: family 70th glasses joined where the supports touch (grandpa, grandma, boy)
+- Owner: "is grandpa specs very strong to survive support and shipping like family of 3 baby bracelet model?"
+- Measured on the real G-code (Orca 2.4.2 CLI, U1 0.20 Standard, tree(auto), build plate only):
+  `color/tools_ac/support_contacts.py` maps every support-interface move back to the part, and the new
+  `color/tools_ac/support_joined.py` tests whether the frame is joined to the head at each touch (horizontal rays
+  from inside the frame stay in material for more than 5 mm).
+  - Grandpa before: 394 moves on the frame; 43 % on joined frame. The 200 moves under the upper rims, inside the
+    lenses, were all on free rim; the arms were about 70 % joined.
+- Tried first, rejected: self-supporting fins under the frame (45-70 deg, coloured as the skin or hair they land on;
+  layer simulation `color/glasses_fuse/layersim70.py` picked the overhangs). The Tripo frames stand 2-5 mm off the
+  face, so the fins became skin curtains under the lenses and skin dots on the rims. Moved to the scratchpad.
+- Done instead, `color/glasses_fuse/fuse70.py` with env options (defaults unchanged):
+  - `GMAX_ARM=5`: arms joined to the head wherever it is within 5 mm (was 1 mm);
+  - `GMAX_UP=4`: upper rims joined to the brow line (skin or black brows), not at the outer ends;
+  - `GMAX_LOW=4`: lower rims joined to the cheeks, not at the outer ends (there the join showed as black "wings"
+    in 3/4 views);
+  - nothing the arm join adds may show through a lens (the boy got a blue bar across each eye; grandma had 40 mm³
+    and grandpa 46 mm³ of hidden join there): clipped with the lens mask.
+  - Run: `GMAX_ARM=5 GMAX_LOW=4 GMAX_UP=4 python fuse70.py grandpa 1` (grandma 1, boy 3), then the topology
+    repair, `export_parts.py grandpa grandma boy`, gate, verify (`scratchpad chain3.sh` = the r15 chain for 3 parts).
+- Results (re-sliced with supports, same settings):
+  - grandpa: 399 moves on the frame, 61 % joined (was 43 %). Arms and lower rims ~100 %. Still free: under the
+    upper rims inside the lens openings (left lens 90 moves 39 %, right lens 98 moves 5 %).
+  - grandma: 194 moves, 72 % joined; free spots under the upper rims (54 moves 33 %, 45 moves 60 %).
+  - boy: 48 moves, 100 % joined.
+  - gates: grandpa PASS 1.09 % wrong tool, grandma PASS 1.41 %, boy PASS 1.48 %; verify_3mf passed all three
+    (watertight, 1 body).
+    Grandpa pause unchanged (T2 light blue -> white at 107.23 mm).
+- Next: Fable consulted on the lens-top touches and on how the r3 frames were held.
+- Scripts from this step now in the job folder: `color/glasses_fuse/session_tools/` (`chain3.sh` repair → export →
+  gate → verify for 3 parts; `supcheck.sh` slice with supports → `support_contacts.py` → `support_joined.py`;
+  `compare.py` before/after renders; `section.py`; `r3_load.py`/`r3_front.py`/`r3_attach.py` read the printed r3 file)
+  and the rejected fin code in `color/glasses_fuse/rejected/`.
+- Backups: `models/parts/old/Family70-{Grandpa,Grandma,Boy}-U1.before-join.3mf` (+ plan.json) and
+  `color/parts_prejoin/`.
+- Not done: renders of the boy after the lens clip were checked only from the top; the lens-top touches on grandpa are
+  still free; nothing sent to the owner yet.
+
+## 2026-12-02 night: FAILED — family #00025 glasses v4 printed as spaghetti on the Bambu A1
+- Owner photo: a ball of black spaghetti in hand, small first-layer blobs left on the textured plate. The file was
+  `output_r2/new_glasses_v4/Family-00025-glasses-v4-Bambu-A1-print.3mf` (fronts standing up on modelled posts,
+  supports off, 0.12 mm, brim 3 mm).
+- The Bambu Studio CLI check passed (`warning_message` empty, 0 G-code islands), so **an empty warning_message does
+  not prove a small standing part will print on a bed-slinger**.
+- Fable consulted on the cause and a v5 that prints (`output_r2/new_glasses_v5/`), and separately on the strongest
+  method for the 70th glasses (how r3's frames were held). Results to follow in the next entry.
+
+## 2026-12-02: everything is pushed to GitHub from now on (owner rule)
+- Owner: "always push everything, every method, every success, every failure, every finding to GitHub, for you and
+  new sessions, so other people or sessions can work"; repo: "Always use Codex-figurine repo for everything".
+- `origin` = https://github.com/tejassparky2/Codex-figurine (**public**); this repo's `master` → branch `figurines`
+  (unrelated history to Codex-figurine `main`). `git push origin master:figurines` after every commit.
+- `.gitignore`: job code and notes under `projects/` are now tracked (`*.py`, `*.md`, `*.sh`, `*.txt`, about 650
+  files, 4 MB); meshes, renders, photos, json and print files stay local. Slicer `00000.log` and Codex's output
+  folders (`codex works/`, `codex-results/`, 3 GB) are ignored.
+- Memory files mirrored to `docs/claude_memory/` for sessions on other machines.
+- Checked before the first push: no keys or tokens in the history or the new files, no photos, nothing over 5 MB.
+- Left untracked on purpose: `site/` (the owner's website, kept out since 2026-09-16) and `scad/`.
