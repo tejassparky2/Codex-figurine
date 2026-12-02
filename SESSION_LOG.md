@@ -436,7 +436,13 @@ the shared board.
   further down the sculpted locks (color_r14/boy_back_hair.py v3: roughness, closed, back-facing only, add-only;
   v1 striped the hair, v2 painted the ears) -> final_r14b.npz.
 - fix_parts_topology with MICRO 0.005 collapsed Fable's cut slivers into 20-135 non-manifold edges per part (grandpa
-  gate FAIL); MICRO=0 (nudge weld-coincident vertices only) used for round 14.
+  gate FAIL); MICRO=0.0003 cleans them (0 / 0 after the gate's weld). Two 4-face pinch edges (grandma, boy) split with
+  color/tools_ac/split_pinch.py; the 6-face micro shells it freed were dropped.
+- Round 14 delivered: whole/final_cut.npz = color_r14/final_r14b.npz (round 13 kept as final_cut_r13.npz). Gate with
+  slicing: grandpa, grandma, dad, girl (1.78 %), boy PASS; mom FAIL only on designed stripes + soles 79.9 %. All six
+  watertight, 1 body. Pauses: grandpa 1 (107.23), grandma 3 (22.94, 95.59, 96.14), boy 1 (57.92), others none.
+  Sent: Cycles front + head close-ups, renders/r14_heads_all_angles.jpg, renders/r14_circles_before_after.jpg.
+  Not opened in the Snapmaker Orca GUI, not printed.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
