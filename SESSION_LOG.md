@@ -648,3 +648,40 @@ the shared board.
   - A ridge trace near an ear paints the ear rim. Raised wisps beside an ear need a hand-placed outline.
   - Every local fix was rendered next to the grey sculpt before keeping it; five attempts were dropped that way.
 - Not fixed: the hair wisps in front of one ear; one strap colour is the owner's call. Parts, export, gate not run.
+
+### Family #00025: new separate glasses for dad and mom (Opus, 2026-12-02)
+- The owner cut both broken v11 pairs off the print and asked for new strong frames, printed separately and glued on,
+  that also cover the black marks the old frames left on the nose.
+- Output: `projects/family_portrait_compare/output_r2/new_glasses/`
+  - `Family-00025-new-glasses-both.3mf`, plus one file per pair;
+  - a README with the print and glue steps, and the preview.
+- Tools: `projects/family_portrait_compare/new_frames/` (gitignored job folder). The method is below.
+- Method:
+  - Find each pair's forward axis from the rim-front normals.
+  - Ray-cast two masks: the front outline along that axis, where the first hit is black, the exit is within 3 mm and
+    there is a gap behind; and each arm from the side, with rays started 3 mm outside the arm because the
+    neighbouring heads block the view from far away.
+  - Find the joint marks: black surface that continues out of the frame with no depth jump. The brows sit 3 mm
+    behind the rim, so this excludes them; a first version that did not check depth picked up every brow edge.
+  - Build a distance-like field on a 0.07 mm grid in the pair's own frame:
+    - the front: a flat plane to max(old back, plane + 2 mm);
+    - pads that follow the face wherever it is within 1.5 mm;
+    - nose pads over each mark plus 0.7 mm;
+    - arms at least 1.6 mm thick;
+    - minus the head with 0.12 mm clearance. The head = inside the model minus the old glasses; the inside test is
+      ray parity per column.
+  - Remove slivers with an opening, run marching cubes, smooth (Taubin), decimate to 160k faces, keep 1 body.
+- Measured:
+  - rims 1.46 / 1.57 mm wide (was 1.1) and 2.7 mm deep (was 1.6);
+  - arms at least 1.57 mm thick;
+  - marks visible from 9 angles: at most 0.3 mm²;
+  - `verify_3mf.py` passes;
+  - OrcaSlicer CLI at 0.12 mm with supports off: 185 layers, 16 min, 1.1 g, no support extrusion.
+- Learnt:
+  - The marks sit at the old frame's FRONT depth (mom's nose bridge reaches the frame front). The cover needed the
+    flat front moved forward 0.7 to 0.8 mm. Constrain that move on the marks only, not on the 0.7 mm margin: the
+    lower nose is in front of the frame, and including the margin pushed the front 2.3 mm forward (goggles).
+  - `strength_check.thickness` flags rounded edges and glue lips on a small part. Measure the cross-section on the
+    medial axis instead.
+- Not done: not opened in the Snapmaker Orca GUI, not printed; owner to print and glue. The family 70th glasses
+  (grandpa, grandma, boy) still need fusing before those parts print.
