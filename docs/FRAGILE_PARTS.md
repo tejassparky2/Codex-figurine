@@ -24,6 +24,8 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 8. **An empty slicer warning does not prove a small standing part prints.** The v4 replacement glasses passed the
    Bambu CLI check (no warning, 0 G-code islands) and printed as spaghetti on the A1 (a bed-slinger): they stood on
    thin pins that got knocked over. Run `gcode_columns.py` (0 thin columns) and support with walls, not pins.
+   v5 then passed that too and still failed: its front stood on edge. **Lay small parts flat**, and run
+   `gcode_overhang.py` as well (see "Separate small parts" below).
 9. In manifold3d booleans, build the mesh with an explicit `face_id`. `as_original()` scrambles the colours.
 10. Owner's look rules for glasses: slim from the front (rims about 1.2-1.3 mm face-on, never "very wide in front"),
     frame colour only, no hand-painting, the front never printed face-down on the textured plate.
@@ -36,7 +38,8 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 | 12-02 | Separate replacement pairs v1/v2 (glued on): slim traced rims, nose pads over the old marks, arms over the hair to the ear | built and checked; not printed. Lumpy pads fixed by smoothing the signed distance. |
 | 12-02 | v3 one-piece pair, printed standing up with supports | **FAILED** in print: "no depth or strong". 2.0 mm deep, 26-30 mm² face contact, 0.95 mm at the lower inner corner by the nose. |
 | 12-02 | v4 (`build4.py`): at least 3.2 mm deep, back follows the face (61-64 mm² glue), weakest section 2.72-2.89 mm², arms 2.2 x 2.75 mm, built-in snap-off posts, supports off, Bambu CLI no warning | **FAILED** in print: spaghetti on the A1. Fable's diagnosis on the G-code: the pairs stood on 16 pins (0.34-1.2 mm², 0.5-0.8 mm wide, 3.2-6 mm tall); up to 22 separate islands per layer until 7 mm; travel 700 mm/s at 10,000 mm/s². A knocked pin left the arm printing in air. The first layer stayed on the plate. |
-| 12-02 | v5 (`new_frames/export5.py`): same pair, one solid wall under each arm and hinge block (62-78 mm² base on a 178-217 mm² foot, 0.16 mm gap + small fused teeth), front facing the bed front (seam on the glue side), slow travel (150 mm/s, 3000 mm/s²), brim 6 mm joined to the part | Bambu CLI no warning; **0 thin columns** in the G-code (v4: 10); first layer 809 mm² per set (v4: 109). Not printed yet. |
+| 12-02 | v5 (`new_frames/export5.py`): same pair, one solid wall under each arm and hinge block (62-78 mm² base on a 178-217 mm² foot, 0.16 mm gap + small fused teeth), front facing the bed front (seam on the glue side), slow travel (150 mm/s, 3000 mm/s²), brim 6 mm joined to the part | Bambu CLI no warning; **0 thin columns** in the G-code (v4: 10); first layer 809 mm² per set (v4: 109). **FAILED** in print (12-03): arms and walls printed, the standing front became a tangle. |
+| 12-03 | v6 (`new_frames/export6.py`): same pair cut into front + two arms. Front lying face up, its two hinge-block cut faces on the plate, the back on slicer supports; arms standing on their straight bottom edge; arm glued flat to the hinge block | `gcode_overhang.py` PASS (v4 and v5 FAIL), 0 thin columns, Bambu CLI no warning, 5.84 mm tall, first layer 2043 mm² per set. Not printed yet. |
 | 12-02 | 70th `fuse70.py`: rims >= 1.25 mm face-on and >= 1.6 mm deep, joined to skin within 1.8 mm, 0.5 mm back from the lens, not on the outer quarter; arms >= 1.5 mm | gate PASS; front unchanged. But supports still landed on free rim: grandpa 43 % of touches on joined frame. |
 | 12-02 | Self-supporting fins under the frame (45-70 deg, coloured as skin/hair, from a layer simulation) | **REJECTED**: skin curtains under the lenses, skin dots on the rims. Code kept in `color/glasses_fuse/rejected/`. |
 | 12-02 | `GMAX_ARM=5 GMAX_UP=4 GMAX_LOW=4 fuse70.py`: arms joined to the head, upper rims to the brow line, lower rims to the cheeks, none at the outer ends | grandpa 61 %, grandma 72 %, boy 100 % of touches on joined frame; arms and lower rims ~100 %. Still free: the lens tops. Black "wings" at the outer ends: removed with `~outer`. |
@@ -132,8 +135,39 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
    it follows every island upward and fails any column under 2 mm² that stands more than 2 mm tall (a pin).
    Support small parts with solid walls on a wide foot, not pins; slow the travel; keep the brim joined to the part;
    never let the slicer auto-arrange or auto-orient (it moved the seam and made new mid-air slivers).
+   That was not enough for v5: also run `new_frames/gcode_overhang.py plate_1.gcode`, and lay the pieces flat.
 6. **Before sending:** renders from the front, below, above and 3/4; state the checks actually run and that nothing
    has been printed yet if so. For anything new, propose a short test print of the head only (about 2 h).
+
+## Separate small parts: the v5 failure and the overhang check (2026-12-03)
+- **What failed.** v5 printed the one-piece pair standing, front as a side wall. Arms and walls printed; both
+  fronts became a tangle (photo: `projects/family_portrait_compare/output_r2/new_glasses_v5/print_photo/`).
+- **Cause, measured on the v5 G-code:**
+  - a ring standing on edge grows sideways almost flat just above its contact: the second layer reached 1.0-1.7 mm
+    past the first with nothing under it, then 77-82 deg from vertical for 5-11 layers (6 places per set);
+  - the same where the rings close at the top (7 places, 1.1-1.4 mm in the air);
+  - the ring sides stood 4.8-7.3 mm tall on dots of 4.6-11.3 mm², height over contact width up to 5.2;
+  - 257 mm² of unsupported overhang summed over height. The brim held the dots, not the lever above them.
+- **The check: `new_frames/gcode_overhang.py plate_1.gcode`** (exit 1 = FAIL; `--help`, `--json`, `--png`).
+  Per layer it finds model extrusion more than 0.5 line widths past everything in the layer below (slicer support
+  counts, also under its gap), joins the patches over height, and follows every stack up from the plate. It fails:
+  more than 1.0 mm in the air in one layer; steeper than 55 deg from vertical for more than 1.5 mm sideways; a
+  bridge over 10 mm; a stack over 3 mm tall on less than 25 mm² or taller than 2.5 x its contact width; an island
+  starting in mid-air.
+  - v4 FAIL (40 problems), v5 FAIL (28), v6 PASS (0.8 mm² overhang, worst layer 0.39 mm, most slender 2.0).
+  - Limit: slicer support counts as solid, so a thin wall standing in support can pass. One-piece candidates on
+    slicer supports still failed it (standing: 4.8 mm tall on 6.7 mm²; upside down: 3.7 mm on 2.7 mm²).
+- **The v6 choice: cut the part so every piece lies low and flat.** A one-piece pair cannot: the arms are at right
+  angles to the front. Front face up (the front is the top surface, the glued back is on supports, the rim loops
+  are closed rings inside each layer), arms on their straight bottom edge, flat butt joint at the hinge block.
+- **Rules from this:**
+  - no ring, arch or hook standing on edge without support under its first millimetres and its closing top;
+  - nothing over 3 mm tall on less than 25 mm² of its own plate contact;
+  - put the cut faces of a split part on the plate: they give flat feet and clean joint faces;
+  - with slicer supports, set `independent_support_layer_height=0` for the G-code checks, and
+    `support_expansion=0.8` so no support sliver becomes a thin column (v6: 1 thin column without it, 0 with it);
+  - the old checks stay: Bambu CLI `warning_message` empty, `gcode_columns.py` 0, `verify_3mf.py`.
+- Three versions passed every check of their day and failed on the printer. Say "not printed" until it is.
 
 ## Tools
 - `color/tools_ac/support_contacts.py <name> <slice_dir> <zmin>`: real support-interface moves mapped onto the part.
@@ -143,5 +177,7 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 - `color/glasses_fuse/fable/`: `frame_measure.py`, `lintel70.py`, `blockers3mf.py`, `contacts2.py`, `gcode_air.py`,
   `cmp_views.py`, and `FABLE_REPORT.md`.
 - `projects/family_portrait_compare/new_frames/`: separate pairs (`build4.py`, `export4.py`, `export5.py` (walls, not
-  pins), `rim_sections.py`, `floating.py`, `gcode_islands.py`, `gcode_columns.py` (standing-column check), `gmap.py`).
+  pins), `rim_sections.py`, `floating.py`, `gcode_islands.py`, `gcode_columns.py` (standing-column check), `gmap.py`,
+  `gcode_overhang.py` (overhang and standing check), `export6.py` + `slice6.sh` (v6: flat pieces, the exact slicer
+  settings), `compare_v6.py` (one-piece candidates), `preview_v6.py`).
 - (all paths under `projects/family_70th_birthday/` unless they say otherwise)

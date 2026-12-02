@@ -1070,3 +1070,22 @@ the shared board.
   risk: lens bottoms on small dots, lens sides free for 5.8 mm. No check measured overhangs.
 - In progress (Fable): diagnose from the v5 G-code, new `new_frames/gcode_overhang.py` check (v5 must fail it), v6 in
   a different orientation, output in `output_r2/new_glasses_v6/`. Opus to verify, commit, push.
+
+## 2026-12-03: family #00025 glasses v6 for the A1 (Fable; NOT committed, Opus to verify, commit, push)
+- v5 diagnosis on its G-code: lens bottoms printed 1.0-1.7 mm in the air in layer 2, then 77-82 deg from vertical
+  for 5-11 layers; the same at the ring tops (1.1-1.4 mm); ring sides 4.8-7.3 mm tall on dots of 4.6-11.3 mm²
+  (height/width up to 5.2); 257 mm² unsupported overhang summed. The arms on their walls were fine.
+- New check `new_frames/gcode_overhang.py` (overhang past the layer below, summed over height, plus tall stacks on a
+  small contact; exit 1 on FAIL): v4 FAIL 40, v5 FAIL 28, v6 PASS.
+- v6 (`export6.py`, `slice6.sh`): same pair mesh cut 4.6 mm behind the front into front + 2 arms. Front face up
+  (cut faces of the hinge blocks on the plate, back on slicer supports), arms on their straight bottom edge, butt
+  joint at the hinge block (11.8-13.8 mm²). 5.84 mm tall. One-piece candidates on slicer supports (standing, upside
+  down; `compare_v6.py`) both FAIL the check.
+- Checks: Bambu CLI warning empty; gcode_overhang PASS (0.8 mm² overhang, worst layer 0.39 mm); gcode_columns 0;
+  verify_3mf 4/4. 1 set 56 min / 4.0 g, 2 sets 104 min / 8.0 g. Not opened in the Bambu window, not printed.
+- Found: Bambu writes support-only layers at their own heights unless `independent_support_layer_height=0`; the old
+  G-code checks then read every model layer as floating. `support_expansion=0.8` removed one thin support column.
+- Files: `projects/family_portrait_compare/output_r2/new_glasses_v6/` (README, 4 x 3MF, `v6_preview.jpg`).
+  `docs/FRAGILE_PARTS.md` has the new section.
+- Risks: front is now a top surface (about 8 layer steps, line pattern); rough back from supports; three pieces to
+  glue per pair; arms are the most slender thing on the plate (height/width 2.0).

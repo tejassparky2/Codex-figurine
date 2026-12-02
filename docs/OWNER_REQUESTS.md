@@ -37,3 +37,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   printed, both standing fronts a tangle) -> v5 failed too. Fable diagnosing from the v5 G-code, writing an overhang
   check that would have caught it, and building v6 in a different orientation (upside down on the brow bar, or front
   face up with separate arms). Photo kept locally: `output_r2/new_glasses_v5/print_photo/` (not pushed).
+- v6 glasses sent (front face up on supports under the hidden back + 2 arms glued at the hinge block; 3 pieces per
+  pair instead of one). Passes the new overhang check that v5 fails. Not printed yet. Waiting for the owner's print.
