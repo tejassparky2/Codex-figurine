@@ -773,3 +773,10 @@ the shared board.
   3.7 mm where the arm slopes down between posts); mom had two small low ones. `export3.py` now adds a snap-off post
   under every island of 0.04 mm² or more above 0.3 mm and repeats until none is left (6 posts per pair). Only
   0.01 mm² specks remain.
+- Family #00025 one-piece, checked in Bambu Studio (owner: "check with bambu slicer before giving to me"):
+  - The Bambu CLI (`slice_cli.py --slicer-exe bambu-studio.exe`, A1 presets) reproduced "glasses-v3_1 has floating
+    regions" in `result.json` → `warning_message`.
+  - `floating.py` at Bambu's layers (0.2/0.12 mm, 0.04 mm grid, no dilation) found dad's 0.13-0.17 mm² islands.
+  - `export3.py` now posts islands with nothing below, and shaves bumps over the model (one inside the left lens top).
+    Result: dad 10 posts, mom 6.
+  - Bambu re-slice: warning_message empty.
