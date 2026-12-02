@@ -4,7 +4,7 @@ author: claude (Opus) + Fable
 date: 2026-12-02
 status: proposed
 applies_to: glasses frames, thin rims and arms, fingers, staffs, strands, raised hands; separate small replacement parts
-tool: branch `figurines` of this repo — `docs/FRAGILE_PARTS.md` (full how-to), `scripts/fragile_gate.py` + `scripts/fragile_fix.py` (being built 2026-12-02), job tools in `projects/family_70th_birthday/color/glasses_fuse/` and `color/tools_ac/support_joined.py`
+tool: branch `figurines` of this repo — `scripts/fragile_gate.py` (READY 2026-12-03; also `fig.py gate --fragile --slice`), `scripts/fragile_fix.py` (EXPERIMENTAL), `scripts/selftest_fragile.py`; how-to `docs/FRAGILE_PARTS.md`; separate-part check `projects/family_portrait_compare/new_frames/gcode_columns.py`
 ---
 
 ## Problem
@@ -57,6 +57,14 @@ strong.
   - Joining to whatever is behind the frame glued lashes into blobs.
   - A wide arm join put a bar across each eye.
 - Not printed yet. A 2 h head-only test print is recommended before the full part.
+
+## Status, 2026-12-03
+- **Gate ready:** `python scripts/fragile_gate.py part.3mf -o out/ --slice --frame-labels 1 [--box ...]`. Exit 1 =
+  FAIL; `fragile.png` circles the failing features. Selftest 26/26. On the family 70th, the current grandpa, grandma
+  and boy parts FAIL (200 / 128 / 19 support touches trapped inside the lenses); the girl PASSES.
+- **Fix experimental:** `fragile_fix.py` made the boy pass and grandma's glasses pass. Grandpa still fails narrowly at
+  one hinge end. On grandpa and grandma it merges the eyebrows into the rim with black, visible from the level front.
+  Never ship its output without the owner's OK on renders.
 
 ## How to use it
 - Read `docs/FRAGILE_PARTS.md` on branch `figurines`.
