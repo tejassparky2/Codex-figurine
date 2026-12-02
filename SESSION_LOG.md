@@ -469,6 +469,9 @@ the shared board.
   0.84,-0.38,-0.40), boy->mom (0.81,0.51,-0.29); verified <= 0.1 mm (one 0.1 mm2 spot 0.57 mm). Old parts in
   color/parts_r15/. Gate: grandpa, grandma (5 pauses -> 3 merged), dad, girl, boy PASS; mom stripes + soles.
   renders/assembly_steps.jpg; PRINT_NOTES.md has the assembly steps.
+- Assembled-vs-approved check: the six final part files put back together vs whole/final_cut.npz, unlit label
+  renders from 10 angles (8 yaws + high + low): at most 24 px (~1 mm2, 0.01 %) differ per view, i.e. the trimmed
+  contact clearances are invisible from every angle. renders/assembled_vs_approved.jpg.
 
 ### Family 70th, parts + U1 export (2026-12-02)
 - Round 12 colours (whole/final_cut.npz) -> build_parts.py: 6 watertight parts; grandma had a 976-face duplicate sliver
