@@ -588,3 +588,24 @@ the shared board.
     the circle. Expectations for a leak should be "not B".
   - The person map gives the girl's forearm and some of her hair strands to grandma (`person_fix_grandma_to_girl_parents.npy`).
 - Not done: contact patches between people, parts, export, gate, Cycles render, slicer, print.
+
+### Family 70th round 15 (Fable), the few faults left after round 14 (2026-12-02)
+- Owner on round 14: "few faults but really far better than before". Round 15 circles: inner eye corners, temple
+  hairlines, two brows, one mouth, one strap. Input `color_r14/final_r14b.npz`, output `color_r14/final_r15.npz`,
+  report `color_r14/REPORT_r15.md`, chain `color_r14/run_r15.sh`. Nothing in `color/` changed.
+- Done: all 12 eyes redrawn so white wraps the iris (iris 0.46 of the opening height, at least 0.55 mm white to the
+  inner corner, corners traced sharper) with a solid lash stroke; one brow given its sculpted tail (ridge = top-hat
+  of the height map made without the hair); one hairline re-cut on the sculpt; one mouth trimmed to the tooth tips;
+  three edges smoothed 0.35 mm.
+- Measured (round 14b -> 15): fixtures 51 -> 56 of 127; leak_score body islands 4 -> 2, raggedness 23.0 -> 23.8;
+  autocheck 690 (round 14: 686).
+- Learnt:
+  - The sculpted iris sits against the inner eye corner; the art has white on both sides. For eyes the art wins over
+    the sculpt on WHERE the iris sits; the sculpt still gives the opening.
+  - A prior from "strand texture" (ridged = hair) is not reliable: forehead wrinkles and brows read as hair, and the
+    cut flooded two foreheads. Thrown away.
+  - With black hair, a fixed black brow must not count as the hair side of a hair cut, or the hair grows to it.
+  - Growing a plateau trace for more rounds makes brows fatter; a thin tail is better found as a ridge (top-hat).
+  - A ridge trace near an ear paints the ear rim. Raised wisps beside an ear need a hand-placed outline.
+  - Every local fix was rendered next to the grey sculpt before keeping it; five attempts were dropped that way.
+- Not fixed: the hair wisps in front of one ear; one strap colour is the owner's call. Parts, export, gate not run.
