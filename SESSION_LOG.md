@@ -1002,3 +1002,17 @@ the shared board.
 - Files: `output_r2/new_glasses_v5/Family-00025-glasses-v5-Bambu-A1-print-2sets.3mf` (+ 1set, README, preview).
   Not opened in the Bambu Studio window, not printed. Do not let Bambu auto-arrange/orient.
 - Residual risk: lens sides stand free for 5.8 mm (3.4 mm²) before joining, as in v4; lens bottoms rely on the brim.
+
+## 2026-12-03: fragile parts gate built (Fable), verified (Opus); the auto-fix stays experimental
+- New: `scripts/fragile_gate.py` (thin features in any colour; with `--slice` the real Orca support touches), opt-in
+  `fig.py gate --fragile`, `scripts/fragile_fix.py` (widen + joins + lintel + support blockers, new file, never in
+  place), `scripts/selftest_fragile.py` (26). `strength_check.py` marked replaced.
+- Opus re-ran: selftest_fragile 26/26, selftest 25, p2 105, gate 17, build 49, consolidate 25 (pipeline below).
+- Trial on the 70th (`color/fragile_trial/`): the CURRENT grandpa, grandma and boy parts FAIL (200 / 128 / 19
+  support touches trapped inside the lenses); the girl PASSES. After the fix: boy PASS; grandma's glasses pass but an
+  unidentified thin strip fails; grandpa fails narrowly (span 13.8 mm at the right hinge end).
+- **The fix is not front-neutral:** on grandpa and grandma the upper join and lintel merge into the eyebrows (black
+  block between brow and rim from the level front; checked in `grandpa_before_after.jpg`). So: gate shipped, fix
+  experimental, owner decides. `GMAX_UP=0` + lintel: cleaner front, slabs from above smaller, gate worse.
+- Seen in the same renders: the CURRENT parts' lower-rim joins look ragged from 3/4 (black teeth under the lenses).
+- Details and numbers: `docs/FRAGILE_PARTS.md` (How to + Trial table).

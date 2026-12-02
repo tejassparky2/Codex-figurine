@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Will it survive support removal and shipping?  Thin-part and support-contact check on a painted 3MF.
 
+REPLACED by scripts/fragile_gate.py (2026-12-03).  This check said "OK to print" for family #00025 v11, whose
+glasses then broke at support removal: it compares wall THICKNESS only, and guesses the support contacts from
+downward faces.  It cannot see that a rim stands free of the face or that a support sits inside a lens ring.
+Use fragile_gate.py (what holds each thin feature, free span, true cross-section, real G-code support contacts) and
+fragile_fix.py.  This file is kept for its thickness map (`thickness()`, the 4-side render), which is still a useful
+picture; do not use its verdict.
+
     python scripts/strength_check.py fig.3mf -o out_dir [--tilt-x -34.5] [--nozzle 0.4]
 
 Why (2026-12-01, owner: "check whether all parts are strong enough to survive support removal and

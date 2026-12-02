@@ -77,8 +77,11 @@ support or shipping, so the gate should find and make it strong". Three glasses 
 - Fix glasses that are part of the figurine: widen, then join hidden in frame colour (arms to the head, upper rims to
   the brow line, lower rims to the cheeks, never the outer ends), then a lintel under each upper rim plus support
   blockers on the lens tops. Never skin-coloured fins (curtains). Re-check renders from the front, below, above, 3/4.
-- Tools: `scripts/fragile_gate.py` and `scripts/fragile_fix.py` (Fable, 2026-12-02; see their `--help`). Older job
-  tools are listed in `docs/FRAGILE_PARTS.md`.
+- Gate (ready): `$PY scripts/fig.py gate $J/JOB.yaml $J/models/parts/*.3mf --fragile --slice`, or per part
+  `$PY scripts/fragile_gate.py part.3mf -o out/ --slice --frame-labels 1 [--box ...]` (exit 1 = FAIL,
+  `fragile.png` circles each failing feature). Tests: `$PY scripts/selftest_fragile.py` (26).
+- Fix: `scripts/fragile_fix.py` is **EXPERIMENTAL**: it can merge the eyebrows into the rim with black, visible from
+  the front. Show the owner before/after renders and get an OK before shipping its output.
 - Handoff: say whether the fragile gate ran with supports, and its numbers per part.
 
 ## Choosing a split (still true, measured on earlier jobs)

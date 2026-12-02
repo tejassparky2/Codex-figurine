@@ -63,7 +63,7 @@ keeps old commands and imports working. `scripts/` is the one source: do not cop
 **Verified offline** — six selftests, no keys, no network, no credits (counts on
 2026-12-02): `selftest.py` 25, `selftest_p2.py` 105, `selftest_gate.py` 17,
 `selftest_pipeline.py` 98 (GPU cases skip without a GL context),
-`selftest_build.py` 49, `selftest_consolidate.py` 25. `selftest.py` covers the 3MF round trip in both encodings, GLB
+`selftest_build.py` 49, `selftest_consolidate.py` 25, `selftest_fragile.py` 26 (2026-12-03; its slice cases skip without Orca). `selftest.py` covers the 3MF round trip in both encodings, GLB
 parsing and texture sampling, the whole Stage 4 colour path, `--black-chroma`
 taking black from 41.5% → 14.6% on a fixture built to reproduce the
 ambient-occlusion defect, `--open` removing thin bands while keeping thick ones,
@@ -112,7 +112,7 @@ Set-Content .env "FAL_KEY=<key>"          # Claude cannot write .env for you
 Add-Content .env "TRIPO_API_KEY=<key>"
 
 $py = "C:\Users\tejas\.venvs\e3d\Scripts\python.exe"     # the venv every V2 tool runs in
-foreach ($t in "selftest","selftest_p2","selftest_gate","selftest_pipeline","selftest_build","selftest_consolidate") { & $py scripts\$t.py }
+foreach ($t in "selftest","selftest_p2","selftest_gate","selftest_pipeline","selftest_build","selftest_consolidate","selftest_fragile") { & $py scripts\$t.py }
 
 # a job (default workflow; the full command list is README.md § Script reference)
 $J = "projects\<job>"
@@ -195,7 +195,9 @@ including saying plainly if the file has not been opened in a slicer.
 
 ## Fragile parts: glasses and anything thin (owner rule, 2026-12-02)
 - Every file with glasses, fingers, staffs, strands or other thin features goes through the **fragile parts gate**
-  (`scripts/fragile_gate.py`, with supports, at the print tilt) and, if it fails, `scripts/fragile_fix.py`.
+  (`scripts/fragile_gate.py`, or `fig.py gate --fragile --slice`, with supports, at the print tilt).
+- If it fails, `scripts/fragile_fix.py` can strengthen glasses, but it is **experimental**: it can show black between
+  brow and rim from the front. Owner OK on renders before shipping its output.
 - Never answer "is it strong enough?" by comparing with an earlier print: three glasses prints broke or failed.
 - What worked, what failed, the numbers and the thresholds: **`docs/FRAGILE_PARTS.md`**.
 

@@ -53,15 +53,45 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 | 70th grandpa, joined | >= 1.17 x 2.2 mm | 2.4 mm² | 73 % | 12.5 mm (outer ends) | not printed |
 
 ## How to, on a new job
-1. **Find the fragile features.** `scripts/fragile_gate.py` (being built by Fable, 2026-12-02; until it lands, use
-   `color/tools_ac/support_contacts.py` + `support_joined.py` and Fable's `frame_measure.py` in
-   `projects/family_70th_birthday/color/glasses_fuse/fable/`). Run it at the real print tilt, with `--slice`.
+1. **Find the fragile features: the gate (ready, 2026-12-03).**
+   ```
+   python scripts/fragile_gate.py part.3mf -o out/ --slice --tilt-x 0 --frame-labels 1 [--box x0 x1 y0 y1 z0 z1]
+   python scripts/fig.py gate JOB.yaml parts/*.3mf --fragile --slice      # same, for every part
+   ```
+   - Exit 0 PASS, 1 FAIL; writes `fragile.json` and `fragile.png` with the failing features circled.
+   - It finds thin features in ANY colour (voxels, 0.2 mm). The body is everything at least 3.5 mm thick; a feature is
+     anything standing more than 1 mm clear of it. A point is joined when its path through material back to the body
+     is at most 6 mm.
+   - With `--slice` it slices with Orca tree supports and maps every real support touch onto the part.
+   - For a big group model, pass `--box` around the person, or the voxels get coarser.
+   - The ruler follows the path through material, not the face-on view the thresholds were measured with. Bridges read
+     up to 25 % short and sections within about 15 %.
+   - `scripts/strength_check.py` (thickness only) is replaced by this gate.
 2. **Fix glasses printed as part of the figurine**, in this order:
    - widen and deepen the rims (>= 1.25 mm face-on, >= 1.6 mm deep) and arms (>= 1.5 mm);
    - join, hidden and in frame colour: arms to the head, upper rims to the brow line, lower rims to the cheeks, never
      at the outer ends; clip anything that shows through a lens;
-   - lintel under each upper rim, plus support blockers on the lens tops;
-   - `scripts/fragile_fix.py` will do this automatically (being built).
+   - lintel under each upper rim, plus support blockers on the lens tops.
+   - **`scripts/fragile_fix.py` does this automatically, but it is EXPERIMENTAL** (2026-12-03): on grandpa and grandma
+     the upper join and lintel merge into the eyebrows, so a black block shows between brow and rim **from the level
+     front**. That changes the approved face. Never ship its output without the owner's OK on renders. Start it from
+     the un-fused part:
+     `python scripts/fragile_fix.py prefuse_part.npz -o out/ --frame-labels 1 --front x y z --src-3mf part.3mf --slice`
+     (writes `_fixed.npz/.3mf`, `before/`, `after/`, `fix.json`; never in place).
+   - Non-frame thin features (fingers, staffs, strips): the fix lists four options and changes nothing.
+
+### Trial on the family 70th (2026-12-03, `projects/family_70th_birthday/color/fragile_trial/`)
+| part | un-fused | current print part (with supports) | after `fragile_fix` (with supports) |
+|---|---|---|---|
+| Grandpa | FAIL: joined 46 %, span 33.9 mm | FAIL: span 18.2 mm, 200 touches trapped in the lenses | FAIL, narrowly: joined 86-96 %, span 13.8 mm (right hinge end), 0 trapped, 92 % / 88 % of touches on joined frame |
+| Grandma | FAIL: 63 %, span 16.6 mm, section 1.63 mm² | FAIL: 128 trapped | glasses PASS (93-99 %, 0 trapped); part FAILS on an unidentified thin strip (label 7 near x -7, y -1, z 50) |
+| Boy | FAIL | FAIL: 19 trapped | PASS: 58 touches, all on joined frame |
+| Girl (no glasses) | - | PASS: 7 thin features | - |
+
+- The current print parts FAIL the gate: the joins from 12-02 are not enough on their own; the lens tops are the gap.
+- `GMAX_UP=0` + lintel (to lose the black slabs seen from 20 deg above): front is cleaner, slabs smaller but not gone,
+  gate worse (span 16.1 mm, 4 trapped, 93 % / 91 %). The slabs cannot go for free.
+- Not done yet on the fixed parts: topology repair, `verify_3mf`, `print_gate`, a real print of the lintel bridge.
 3. **Then the usual chain**: topology repair, export, `print_gate.py --slice`, `verify_3mf.py`, pause plan, and the
    fragile gate again with supports.
 4. **Pass thresholds** (Fable, from the measurements above):

@@ -56,8 +56,10 @@ that was printed face down.
   - Fable, same night: r3 survived because it was printed TILTED face-up (supports missed the glasses); its rims were
     free rings, 12-17 % joined. For the lens tops: a flat frame-colour lintel under each upper rim + support blockers
     (`paint_supports`) -> grandpa 99 % of touches on joined frame, lens tops bridge <= 11.3 mm. Blockers ALONE fail.
-- **Fragile parts gate** (owner, 2026-12-02: "add the gate ... find and make it strong"): `scripts/fragile_gate.py` +
-  `scripts/fragile_fix.py`. Full history, what worked, what failed, thresholds: `docs/FRAGILE_PARTS.md`.
+- **Fragile parts gate** (owner, 2026-12-02: "add the gate ... find and make it strong"; READY 2026-12-03): `scripts/fragile_gate.py` (or `fig.py gate --fragile --slice`) +
+  `scripts/fragile_fix.py` (EXPERIMENTAL: merges brows into the rim with black, visible from the front; owner OK on
+  renders first). The current 70th grandpa/grandma/boy parts FAIL the gate (touches trapped in the lenses). Full
+  history, what worked, what failed, thresholds: `docs/FRAGILE_PARTS.md`.
 - The v4 separate pair passed the Bambu CLI check and still printed as SPAGHETTI on the A1: a slicer check does not
   prove a small standing part prints on a bed-slinger.
 - In manifold3d booleans, build the model with an explicit `face_id`. `as_original()` scrambles the colours.

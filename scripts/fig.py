@@ -161,6 +161,15 @@ def cmd_gate(a):
         rc, txt = run(*args)
         results.append((f"print_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
                         txt.splitlines()[-1][:120] if txt else ""))
+    if getattr(a, "fragile", False):               # opt-in: thin features that snap at support removal or in shipping
+        for m in a.models:
+            fo = Path(m).with_name(Path(m).stem + "_fragile")
+            args = [HERE / "fragile_gate.py", m, "-o", fo, "--tilt-x", a.tilt if a.tilt is not None else tilt]
+            if a.slice:
+                args.append("--slice")
+            rc, txt = run(*args)
+            results.append((f"fragile_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
+                            txt.splitlines()[-1][:120] if txt else ""))
     ok = all(r[1] for r in results)
     for name, good, note in results:
         print(f"{'PASS' if good else 'FAIL'}  {name:<40s} {note}")
@@ -186,6 +195,8 @@ def main(argv=None):
     p = sub.add_parser("gate"); p.add_argument("job"); p.add_argument("models", nargs="+")
     p.add_argument("--npz", nargs="*"); p.add_argument("--slice", action="store_true"); p.add_argument("--tilt", type=float)
     p.add_argument("--report"); p.add_argument("--quiet", action="store_true")
+    p.add_argument("--fragile", action="store_true", help="also run scripts/fragile_gate.py on every model (thin "
+                   "features that break at support removal or in shipping); fix with scripts/fragile_fix.py")
     p.set_defaults(fn=cmd_gate)
     for name, kit in KIT.items():                    # the shared builders (scripts/kit.py), same arguments
         sub.add_parser(name, help=f"kit.py {kit}: see `python scripts/kit.py {kit} -h`", add_help=False)
