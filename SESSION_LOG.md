@@ -737,3 +737,10 @@ the shared board.
     `original_id()` of a Manifold built from a Mesh is -1. Both scrambled every colour. `scripts/fuse_glasses.py`
     is fixed the same way.
 - Not done: nothing printed; the family 70th parts are not opened in the Snapmaker Orca GUI.
+- Family #00025 glasses, one piece (same day): the owner wants no arm gluing ("ok with support") and said version 3
+  looked "broken uneven". `build3.py --one` joins the arms through the joint block. The front is now a robust cubic
+  fit of the traced front, because the old frame surface was uneven by 0.14-0.24 mm RMS. Outline smoothing raised to
+  0.3 mm.
+  - Copying the r3 outline (`--r3`) was tried and dropped: it merged into mom's brows and covered the marks worse.
+  - File: `new_glasses_v3/Family-00025-glasses-v3-onepiece.3mf`, printed standing up with tree supports (build plate
+    only): 92 layers, 38 min, 4.4 g.
