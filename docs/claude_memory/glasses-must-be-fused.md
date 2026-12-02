@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
-  modified: 2026-12-02T18:17:05.277Z
+  modified: 2026-12-02T19:29:31.320Z
 ---
 
 Owner, 2026-12-02: family #00025 v11-neon broke at the glasses while the tree supports were removed, losing a 26-hour
@@ -58,8 +58,11 @@ that was printed face down.
     (`paint_supports`) -> grandpa 99 % of touches on joined frame, lens tops bridge <= 11.3 mm. Blockers ALONE fail.
 - **Fragile parts gate** (owner, 2026-12-02: "add the gate ... find and make it strong"; READY 2026-12-03): `scripts/fragile_gate.py` (or `fig.py gate --fragile --slice`) +
   `scripts/fragile_fix.py` (EXPERIMENTAL: merges brows into the rim with black, visible from the front; owner OK on
-  renders first). The current 70th grandpa/grandma/boy parts FAIL the gate (touches trapped in the lenses). Full
-  history, what worked, what failed, thresholds: `docs/FRAGILE_PARTS.md`.
+  renders first). Full history, what worked, what failed, thresholds: `docs/FRAGILE_PARTS.md`.
+- **70th, 2026-12-03:** owner chose the fix as it is ("let's go for 3"), accepting black between brow and rim.
+  Touches inside the lenses 200/128/19 -> 0/0/0; grandpa still fails narrowly at one hinge. After any re-export,
+  re-paint the blockers with `color/tools_ac/paint_blockers.py` (the export drops them), then run the fragile gate
+  on the exported 3MF.
 - The v4 separate pair passed the Bambu CLI check and still printed as SPAGHETTI on the A1: a slicer check does not
   prove a small standing part prints on a bed-slinger.
 - In manifold3d booleans, build the model with an explicit `face_id`. `as_original()` scrambles the colours.

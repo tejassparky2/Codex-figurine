@@ -19,8 +19,9 @@ Snapmaker U1 (4 heads, pause swaps), glued together and into a base with shoe po
   grandma's hand on the girl), with 0.15 mm clearance on hidden contact faces.
 - 20-25 mm heads: faces, glasses and eyes at the limit of a 0.4 mm nozzle.
 - Glasses on three people, printed upright with tree supports touching them. The family-of-3 glasses broke during
-  support removal, so these were joined to the head (see `glasses_strong_before_after.jpg`) and are still being made
-  stronger at the lens tops (`glasses_lintel_proposal.jpg`, `projects/family_70th_birthday/color/glasses_fuse/fable/FABLE_REPORT.md`).
+  support removal, so these were joined to the head (see `glasses_strong_before_after.jpg`), then given a lintel under
+  each upper rim plus support blockers (`scripts/fragile_fix.py`, owner's option 3, 2026-12-03; `glasses_fix3_faces.jpg`).
+  Checked by the fragile parts gate (`scripts/fragile_gate.py --slice`, `docs/FRAGILE_PARTS.md`).
 
 ## Acceptance criteria (all must hold before a file goes to the owner)
 | # | criterion | how it is checked | pass |
@@ -33,30 +34,34 @@ Snapmaker U1 (4 heads, pause swaps), glued together and into a base with shoe po
 | 6 | Loads as a real model | `verify_3mf.py` | watertight, 1 body |
 | 7 | Flat soles that glue | gate sole check; pockets in the base | >= 80 % flat contact |
 | 8 | Parts go together | `assembly_search.py`, `glue_check.py` | every step slides in (<= 0.1 mm rub); glue >= 138 mm² per joint at gap <= 0.3 mm |
-| 9 | Glasses survive supports and shipping | `frame_measure.py`, slice with supports + `support_joined.py` | rims >= 1.25 mm face-on, >= 1.6 mm deep, arms >= 1.5 mm; centre line joined >= 70 %; free span <= 13 mm; 0 support touches inside a lens; >= 95 % of frame touches on joined frame |
+| 9 | Glasses survive supports and shipping | `scripts/fragile_gate.py <part>.3mf --slice` (real Orca tree supports) | rims >= 1.25 mm face-on, >= 1.6 mm deep, arms >= 1.5 mm; centre line joined >= 70 %; free span <= 13 mm; 0 support touches inside a lens; >= 95 % of frame touches on joined frame |
 | 10 | Base fits | shoe pockets 0.8 mm deep | clearance 0.15-0.28 mm, one way in |
 
-## Result now (2026-12-02)
-| part | size W x D x H mm | filaments | pauses | gate | glasses: touches on joined frame |
+## Result now (2026-12-03, glasses fix 3)
+| part | size W x D x H mm | filaments | pauses | gate | fragile gate with supports |
 |---|---|---|---|---|---|
-| Grandpa | 47.9 x 50.7 x 148.8 | black, skin, light blue > white, silver | 1 (107.23 mm) | PASS 1.09 % | 61 % (lens tops still free) |
-| Grandma | 44.7 x 42.2 x 132.0 | silver/white/black, skin, white/red, gold/silver | 5 (3 if merged) | PASS 1.41 % | 72 % |
+| Grandpa | 47.9 x 50.7 x 148.8 | black, skin, light blue > white, silver | 1 (107.23 mm) | PASS 1.07 % | FAIL narrowly: 0 touches in the lenses (was 200); 23 of 340 touches on free frame; free span 13.8 mm at the right hinge (limit 13) |
+| Grandma | 44.7 x 42.2 x 132.0 | silver/white/black, skin, white/red, gold/silver | 5 (3 if merged) | PASS 1.40 % | glasses PASS (0 in the lenses, was 128); flag on the gold cuff lip at the wrist glue joint (1.2 mm², no support touches it) |
 | Dad | 53.0 x 43.7 x 150.0 | white, skin, tan, black | 0 | PASS 0.91 % | - |
-| Girl | 50.5 x 33.5 x 82.3 | white, pink, black, skin | 0 | PASS 1.64 % | - |
+| Girl | 50.5 x 33.5 x 82.3 | white, pink, black, skin | 0 | PASS 1.64 % | PASS (no glasses) |
 | Mom | 48.4 x 48.0 x 137.3 | red, skin, white, black | 0 | PASS | - |
-| Boy | 32.3 x 32.5 x 97.0 | white, tan > black, skin, light blue | 1 (58.00 mm) | PASS 1.48 % | 100 % |
+| Boy | 32.3 x 32.5 x 97.0 | white, tan > black, skin, light blue | 1 (58.00 mm) | PASS 1.47 % | PASS (0 in the lenses, was 19) |
 | Base | 215 x 88.5 x 22 | black + white letters | 0 | sliced, verify passes | - |
 
 Assembled vs art: group IoU 0.92, adults 0.89-0.97. Glue: dad-girl 667, grandma-girl 361, grandma-dad 277,
 mom-boy 138 mm².
 
-**Status:** the Girl went to the owner as the first print. Grandpa, grandma and the boy wait for the lens-top fix
-(criterion 9 is not met yet for grandpa and grandma). Dad's shoulder seam (keep it, or move it behind grandma's head)
-is the owner's call. None of the other parts has been printed yet.
+**Status:** the Girl went to the owner as the first print. Grandpa, grandma and the boy now carry the glasses fix the
+owner chose (option 3), with the visible cost the owner accepted: black between the eyebrows and the upper rims on grandpa
+and grandma from the front. Criterion 9 is met for the boy and for grandma's glasses; grandpa misses it narrowly
+at one hinge. None of these three has been printed; the lintel bridges and blockers are not proven on a real print.
+Dad's shoulder seam (keep it, or move it behind grandma's head) is the owner's call.
 
 ## Learnt here (details in SESSION_LOG)
 - The family-of-3 print whose glasses survived (r3) was NOT better attached; it was printed tilted face-up, where
   supports miss the glasses. Upright prints need the glasses joined, and no supports inside the lenses.
+- Support blockers ALONE fail (supports reroute under the lens tops); a frame-colour lintel under each upper rim plus
+  blockers took the touches inside the lenses from 200 / 128 / 19 to 0. It costs black between brow and rim from the front.
 - Self-supporting fins under the glasses (skin/hair coloured) were rejected: skin curtains under the lenses.
 - An empty slicer warning does not prove a small standing part prints on a bed-slinger (the family-of-3 v4 glasses
   printed as spaghetti on the A1).

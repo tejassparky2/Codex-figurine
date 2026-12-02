@@ -1016,3 +1016,27 @@ the shared board.
   experimental, owner decides. `GMAX_UP=0` + lintel: cleaner front, slabs from above smaller, gate worse.
 - Seen in the same renders: the CURRENT parts' lower-rim joins look ragged from 3/4 (black teeth under the lenses).
 - Details and numbers: `docs/FRAGILE_PARTS.md` (How to + Trial table).
+
+## 2026-12-03: 70th glasses fix "3" applied to the print parts (owner: "No stop let's go for 3")
+- Owner chose column 3 of the before/after sheets: `scripts/fragile_fix.py` output as it is (widen + joins + lintel
+  + support blockers), accepting black between brow and upper rim on grandpa and grandma from the front. Fable's
+  unfinished brow-gap variant (`--front-hidden`) was stopped; its diff is kept in
+  `color/glasses_fuse/rejected/fragile_fix_front_hidden_unfinished.patch.txt`, fragile_fix.py is back to 094d95c.
+- Chain (`color/glasses_fuse/session_tools/chain_lintel.sh`): topology repair (0 open / 0 non-manifold, volume
+  unchanged) -> `export_parts.py` (pause plans unchanged: grandpa 1 at 107.23 mm, grandma 5, boy 1 at 58.00 mm) ->
+  NEW `color/tools_ac/paint_blockers.py` (the export writes a fresh 3MF without blockers; this re-paints the fix's
+  blocker mask by centroid match, 0 skipped, max 0.003 mm) -> `print_gate --slice` PASS 1.07 / 1.40 / 1.47 % ->
+  `verify_3mf` watertight, 1 body -> `fragile_gate.py <3mf> --slice`.
+- Fragile gate with supports (tree auto, build plate only): touches INSIDE the lenses 200 / 128 / 19 -> **0 / 0 / 0**.
+  Grandpa FAIL narrowly (23 of 340 touches on free frame, 92 % / 88 % vs 95 %; free span 13.8 mm at his right
+  hinge, limit 13). Grandma: glasses PASS; one flag on her left gold cuff lip at the wrist glue joint (1.2 mm²,
+  no support touches it, same in the approved part). Boy PASS.
+- Colour area check: only skin and frame colour changed (<= 28 mm²). Assembly re-check: all steps slide in
+  (0.65 / 0.93 / 0.12 mm over <= 0.3 mm², the known cuff speck).
+- Supported slice estimates: grandpa 5h36 / 94.0 g, grandma 5h17 / 84.8 g, boy 2h49 / 38.5 g.
+- Finding: `preview_sheets.py` on this job's exported 3MFs shows only the FIRST spool of each head (grandma's hair
+  gold, the boy's hair tan), because this job's `export_parts.py` writes `finish_hexes: null` in the sidecar.
+  Render from the part npz with `--palette` instead (done: `renders/r16_glasses_fix/`).
+- Updated: PRINT_NOTES ("Glasses fix 3"), `reference_models/family_70th_birthday/` (3 print files, ACCEPTANCE,
+  2 renders), `docs/FRAGILE_PARTS.md`. Backups: `color/parts_prelintel/`, `models/parts/old/*.before-lintel.*`.
+- Not printed; lintel bridges and blockers unproven on a real print. Suggested: a head-only test print of grandpa.

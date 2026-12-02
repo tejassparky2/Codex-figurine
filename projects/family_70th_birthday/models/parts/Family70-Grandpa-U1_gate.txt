@@ -1,9 +1,9 @@
   tilting +0.0 deg about X -> Family70-Grandpa-U1_tilt+0.0.3mf
   "C:\Program Files\OrcaSlicer\orca-slicer.exe" --slice 0 --outputdir C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1_slice --export-3mf sliced.3mf --load-settings C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1_slice\profiles\machine.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1_slice\profiles\process.json --load-filaments C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1_slice\profiles\filament.json C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandpa-U1_slice\Family70-Grandpa-U1_tilt+0.0.3mf
-  exit 0 after 44.1 s; G-code: plate_1.gcode
+  exit 0 after 27.6 s; G-code: plate_1.gcode
 plate_1.gcode: 538 tool changes, 0 pauses
-  T0: model extrusion z    0.25 -  124.45 mm,    4.39 m filament
-  T1: model extrusion z   41.85 -  134.25 mm,    2.88 m filament
+  T0: model extrusion z    0.25 -  124.45 mm,    4.41 m filament
+  T1: model extrusion z   41.85 -  134.25 mm,    2.85 m filament
   T2: model extrusion z   54.05 -  119.25 mm,    2.99 m filament
   T3: model extrusion z   60.65 -  148.65 mm,    4.77 m filament
   mesh at tilt +0.0 deg, scale 0.999:
@@ -12,13 +12,14 @@ plate_1.gcode: 538 tool changes, 0 pauses
     ok  slot 3 #7FB2E5         mesh z   53.64- 118.86   T2 z   54.05- 119.25
     ok  slot 4 #A0A0A0         mesh z   60.48- 148.65   T3 z   60.65- 148.65
   paint check alignment: placement from sliced.3mf; median distance 0.226 mm
-  paint check: 65681 outer-wall samples on the surface, 719 on the wrong tool (1.09 %)
-    worst heights: z~118 mm (75), z~120 mm (74), z~114 mm (55), z~116 mm (44), z~66 mm (38), z~112 mm (31)
+  paint check: 65533 outer-wall samples on the surface, 700 on the wrong tool (1.07 %)
+    worst heights: z~118 mm (78), z~120 mm (61), z~114 mm (54), z~116 mm (40), z~66 mm (39), z~108 mm (30)
 RESULT: PASS
-Family70-Grandpa-U1.3mf: 2,168,272 faces, [47.93, 50.68, 148.75] mm
-  warn  7 specks < 0.3 mm2 (0.46 mm2 total)
-  warn  11 enclosed islands to review in the close-ups
-        island slot 1 #141414 inside slot 2 #DEA485: 985.65 mm2, border 99 % on crease, at [140.0, 118.2, 117.9]
+Family70-Grandpa-U1.3mf: 2,157,604 faces, [47.93, 50.68, 148.75] mm
+  warn  6 specks < 0.3 mm2 (0.19 mm2 total)
+  warn  13 enclosed islands to review in the close-ups
+  warn  1 colour islands narrower than one 0.4 mm line everywhere (may vanish; lash lines often are, by design)
+        island slot 1 #141414 inside slot 2 #DEA485: 1054.33 mm2, border 97 % on crease, at [140.1, 118.3, 117.8]
         island slot 2 #DEA485 inside slot 1 #141414: 379.69 mm2, border 100 % on crease, at [153.6, 146.6, 48.1]
         island slot 4 #A0A0A0 inside slot 2 #DEA485: 120.49 mm2, border 96 % on crease, at [140.1, 117.2, 106.1]
         island slot 1 #141414 inside slot 3 #7FB2E5: 18.65 mm2, border 77 % on crease, at [133.0, 117.5, 116.2]

@@ -1,19 +1,21 @@
-# Family 70th - U1 print notes (round 15 colours, re-split for assembly, 2026-12-02)
+# Family 70th - U1 print notes (round 15 colours, re-split for assembly 2026-12-02; glasses fix "3" 2026-12-03)
 
 Printed **upright**, one part per person, glued together and onto the base. Snapmaker U1, 4 heads.
 Pauses are NOT in the files: add each one in Snapmaker Orca with **Add pause** at the height given (layer at or
-just above it); at the pause, swap the filament on the head named. Turn tree supports on (build plate only; support
-blockers on faces if any support touches one).
+just above it); at the pause, swap the filament on the head named. Supports: **tree (auto), on build plate only**.
+Grandpa, grandma and the boy carry **support blockers painted on their glasses** in the file: keep them (do not
+clear the support painting). See "Glasses fix 3" at the end.
 
-## Grandpa - `models/parts/Family70-Grandpa-U1.3mf`
-- Size W x D x H: 47.9 x 50.7 x 148.8 mm; 1,747,992 faces; slice estimate 4h 37m 1s, 71.53 g (no supports)
+## Grandpa - `models/parts/Family70-Grandpa-U1.3mf` (glasses fix 3, 2026-12-03)
+- Size W x D x H: 47.9 x 50.7 x 148.8 mm; 2,157,604 faces; with supports (tree, build plate only): 5h 36m, 94.0 g
 - Filaments (5, share of surface area): Black #141414 36.5 %, Simply Silver #A0A0A0 28.4 %, Light blue #7FB2E5 20.8 %, Apricot Skin #DEA485 14.2 %, Pure White #F4F4F2 0.2 %
 - Heads: T0: Black | T1: Apricot Skin | T2: Light blue > Pure White | T3: Simply Silver
   - PAUSE at **107.23 mm** (window 101.18-113.29 mm): T2 Light blue -> Pure White
-- Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **PASS**; wrong-tool outer wall 1.10 %; watertight, 1 body
+- Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **PASS**; wrong-tool outer wall 1.07 %; watertight, 1 body
+- Fragile gate with supports: FAIL narrowly (see "Glasses fix 3")
 
-## Grandma - `models/parts/Family70-Grandma-U1.3mf`
-- Size W x D x H: 44.7 x 42.2 x 132.0 mm; 1,388,896 faces; slice estimate 4h 18m 39s, 64.81 g (no supports)
+## Grandma - `models/parts/Family70-Grandma-U1.3mf` (glasses fix 3, 2026-12-03)
+- Size W x D x H: 44.7 x 42.2 x 132.0 mm; 1,733,616 faces; with supports (tree, build plate only): 5h 17m, 84.8 g
 - Filaments (6, share of surface area): Red #C8202C 35.3 %, Simply Silver #A0A0A0 25.0 %, Apricot Skin #DEA485 15.1 %, Pure White #F4F4F2 12.6 %, Yellow/gold #D9A520 9.2 %, Black #141414 2.9 %
 - Heads: T0: Simply Silver > Pure White > Black | T1: Apricot Skin | T2: Pure White > Red | T3: Yellow/gold > Simply Silver
   - PAUSE at **22.94 mm** (window 21.75-24.13 mm): T2 Pure White -> Red
@@ -22,6 +24,7 @@ blockers on faces if any support touches one).
   - PAUSE at **96.05 mm** (window 88.60-103.49 mm): T2 Red -> Pure White
   - PAUSE at **100.16 mm** (window 99.60-100.72 mm): T0 Pure White -> Black
 - Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **PASS**; wrong-tool outer wall 1.40 %; watertight, 1 body
+- Fragile gate with supports: glasses PASS; one flag on the gold cuff lip at the wrist glue joint (see "Glasses fix 3")
 
 ## Dad - `models/parts/Family70-Dad-U1.3mf`
 - Size W x D x H: 53.0 x 43.7 x 150.0 mm; 1,139,520 faces; slice estimate 4h 1m 59s, 63.76 g (no supports)
@@ -44,12 +47,13 @@ blockers on faces if any support touches one).
   - no pauses
 - Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **FAIL: 11 enclosed islands >= 15.0 mm2 whose border is mostly NOT on a sculpted crease: likely paint leaks (list in json); soles: flat contact 259 of 324 mm2 (80 %) < 80 %: plane-cut the bottom 1-1.5 mm**; wrong-tool outer wall 1.17 %; watertight, 1 body
 
-## Boy - `models/parts/Family70-Boy-U1.3mf`
-- Size W x D x H: 32.3 x 32.5 x 97.0 mm; 852,538 faces; slice estimate 2h 24m 50s, 30.30 g (no supports)
+## Boy - `models/parts/Family70-Boy-U1.3mf` (glasses fix 3, 2026-12-03)
+- Size W x D x H: 32.3 x 32.5 x 97.0 mm; 1,051,788 faces; with supports (tree, build plate only): 2h 49m, 38.5 g
 - Filaments (5, share of surface area): Pure White #F4F4F2 33.1 %, Apricot Skin #DEA485 23.4 %, Tan #C49A6C 21.9 %, Black #141414 19.1 %, Light blue #7FB2E5 2.6 %
 - Heads: T0: Pure White | T1: Tan > Black | T2: Apricot Skin | T3: Light blue
   - PAUSE at **58.00 mm** (window 41.65-74.34 mm): T1 Tan -> Black
-- Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **PASS**; wrong-tool outer wall 1.36 %; watertight, 1 body
+- Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **PASS**; wrong-tool outer wall 1.47 %; watertight, 1 body
+- Fragile gate with supports: **PASS**
 
 **Grandma, fewer stops:** pauses whose windows overlap can be ONE pause swapping both heads:
 ~23 mm (T2 white -> red AND T0 silver -> white), ~90.5 mm (T3 gold -> silver AND T2 red -> white), 100.16 mm (T0 white -> black).
@@ -154,3 +158,37 @@ Measured on the parts put together as in the model.
 - **Visible change from the approved model above the soles:** only the strengthened glasses. Nothing at any joint.
 - **Glue:** 5-minute epoxy on joints 2-4; gel super glue or epoxy on the wrists (1 and 5). Use a thin film: the gaps
   are 0.14-0.24 mm. Wipe the squeeze-out at joint 1 (gold cuff edge) and joint 4 (white sleeve) before it sets.
+
+## Glasses fix 3 (owner, 2026-12-03: "let's go for 3") - grandpa, grandma, boy
+The 12-02 joins were not enough: sliced with tree supports, 200 (grandpa), 128 (grandma) and 19 (boy) support
+touches landed INSIDE the lenses, on free rim, where removing them snaps the frame. Option 3 = the automatic fix
+`scripts/fragile_fix.py`, applied as it is, then the usual chain (topology repair, export with the pause plan,
+`print_gate`, `verify_3mf`) and the fragile gate again with supports:
+- thin rim spots widened; joins in frame colour, hidden behind the frame: arms to the head, upper rims to the brow
+  line, lower rims to the cheeks (never the outer ends);
+- a flat frame-colour **lintel** under each upper rim, so each lens top prints as a short bridge, not on supports;
+- **support blockers painted on the frames** in the file (grandpa 352 mm², grandma 299, boy 154). Keep them.
+- **Visible change (owner accepted):** from the level front, black fills between grandpa's and grandma's eyebrows
+  and the upper rims (brow and rim read as one black band). The boy shows no visible change. Area check: only skin and
+  frame colour changed (grandpa skin -28 mm², black -10; grandma skin -22, black +11; boy at most 2 mm²).
+  Pictures: `renders/glasses_fix3_faces.jpg` (approved vs print file: front, below, above, both 3/4),
+  `renders/glasses_fix3_turnarounds.jpg` (4 sides, finish colours).
+
+Fragile gate (`scripts/fragile_gate.py <part>.3mf --slice`, OrcaSlicer 2.4.2, tree auto, build plate only):
+
+| part | glasses support touches | trapped inside a lens | on free frame | longest lens-top bridge | result |
+|---|---|---|---|---|---|
+| Grandpa | 340 (was 693) | **0** (was 200) | 23 (92 % / 88 % on joined, gate wants 95 %) | 8.3 mm | FAIL narrowly: free span 13.8 mm (limit 13) at his right hinge |
+| Grandma | 198 | **0** (was 128) | 0 | 4.5 mm | glasses PASS |
+| Boy | 58 | **0** (was 19) | 0 | 2.1 mm | PASS |
+
+- Grandma's one remaining flag is NOT the glasses: the thin gold lip of her left cuff at the wrist glue joint (her
+  hand prints on the girl), free section 1.2 mm², no support touches it, unchanged from the approved part. Once glued
+  to her hand it is backed; until then do not hold the loose part by that cuff.
+- Removing grandpa's supports: cut the tree branches at his hinges (outer ends of the frame) with flush cutters;
+  do not twist or pull them off the frame.
+- Not printed. The lintel bridges and blockers have not been tested on a real print: a short test print of grandpa's head
+  only (cut at the neck in Orca) would prove them before the 5 h 36 min full print.
+- Assembly re-checked on the new parts (`assembly_search.py parts steps`): girl into dad 0.65 mm over 0.1 mm², dad+girl
+  into grandma 0.93 mm over 0.3 mm² (the speck at her gold cuff, as before), boy into mom 0.12 mm over 0.0 mm²: all slide in.
+- Backups of the 12-02 parts: `color/parts_prelintel/`, `models/parts/old/*.before-lintel.*`.

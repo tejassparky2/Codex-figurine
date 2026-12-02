@@ -91,7 +91,15 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 - The current print parts FAIL the gate: the joins from 12-02 are not enough on their own; the lens tops are the gap.
 - `GMAX_UP=0` + lintel (to lose the black slabs seen from 20 deg above): front is cleaner, slabs smaller but not gone,
   gate worse (span 16.1 mm, 4 trapped, 93 % / 91 %). The slabs cannot go for free.
-- Not done yet on the fixed parts: topology repair, `verify_3mf`, `print_gate`, a real print of the lintel bridge.
+- **Shipped as the print parts (owner chose option 3, the automatic fix as it is, 2026-12-03)**, after the full chain:
+  `fix_parts_topology.py` -> `export_parts.py` (pause plan) -> `color/tools_ac/paint_blockers.py` (re-paints the
+  fix's blocker mask into the exported 3MF by centroid match: 315,696 / 266,312 / 135,695 triangles, max match
+  0.003 mm; the export writes a fresh 3MF WITHOUT blockers, so this step is needed) -> `print_gate.py --slice` PASS
+  (1.07 / 1.40 / 1.47 % wrong tool) -> `verify_3mf` (watertight, 1 body) -> fragile gate on the exported 3MF:
+  grandpa FAIL narrowly (0 trapped, 23 of 340 touches free, span 13.8 mm), grandma glasses PASS (one flag on a gold
+  cuff lip at a glue joint, not glasses), boy PASS. Only skin and frame colour changed (<= 28 mm²). Assembly still
+  slides in. Supports in the gate slice: tree (auto), build plate only; the slicer honours the painted blockers.
+- Still not done: a real print of the lintel bridge.
 3. **Then the usual chain**: topology repair, export, `print_gate.py --slice`, `verify_3mf.py`, pause plan, and the
    fragile gate again with supports.
 4. **Pass thresholds** (Fable, from the measurements above):
