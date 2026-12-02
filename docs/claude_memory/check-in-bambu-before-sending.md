@@ -31,3 +31,8 @@ dilation) missed islands of 0.1-0.2 mm² that Bambu flags.
   - Run `new_frames/gcode_islands.py` on the G-code. Bambu's mesh check misses post tips that are too thin to print.
 
 Related: [[glasses-must-be-fused]], [[auto-check-before-sending]].
+
+**Not enough on its own (2026-12-02):** the v4 glasses had an empty `warning_message` and 0 G-code islands, and still
+printed as spaghetti on the A1: they stood on thin pins that got knocked over. Also run
+`projects/family_portrait_compare/new_frames/gcode_columns.py plate_1.gcode` (must report 0 thin columns) and support
+small parts with solid walls on a wide foot, not pins. See `docs/FRAGILE_PARTS.md`.

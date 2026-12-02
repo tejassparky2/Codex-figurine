@@ -988,3 +988,17 @@ the shared board.
   thresholds), `scripts/fragile_fix.py` (joins + lintel + blockers, written to a new file) and
   `scripts/selftest_fragile.py`; trial on the 70th parts in `projects/family_70th_birthday/color/fragile_trial/`,
   including GMAX_UP=0 + lintel to remove the black slabs seen from above. Not landed yet.
+
+## 2026-12-02 late: family #00025 glasses v5 for the A1 (after v4 printed as spaghetti) — Fable
+- Diagnosis on v4's real G-code: the pairs stood on 16 modelled pins (0.34-1.2 mm², 0.5-0.8 mm wide, 3.2-6 mm tall),
+  up to 22 separate islands per layer until 7 mm, travel 700 mm/s at 10,000 mm/s². A knocked pin left the arm in
+  air. The first layer (109 mm² in 14 dots) stayed on the plate. The front faced the back, so the seam was on it.
+- New check `new_frames/gcode_columns.py`: follows every G-code island upward, fails columns under 2 mm² taller than
+  2 mm. v4: 10 failures; v5: 0 (re-run by Opus).
+- v5 (`new_frames/export5.py`): same strong pair (weakest rim 2.89 / 2.72 mm²), one solid wall under each arm and hinge
+  block on a wide foot, 0.16 mm gap + fused teeth, front to the bed front, travel 150 mm/s at 3000 mm/s², brim 6 mm
+  joined. Bambu CLI: warning_message empty; `verify_3mf` passes (59 non-manifold edges warned, 1 body).
+  First layer 809 mm² per set; 70 min / 4.3 g per set; the 2-set file has one spare of each pair (128 min, 8.6 g).
+- Files: `output_r2/new_glasses_v5/Family-00025-glasses-v5-Bambu-A1-print-2sets.3mf` (+ 1set, README, preview).
+  Not opened in the Bambu Studio window, not printed. Do not let Bambu auto-arrange/orient.
+- Residual risk: lens sides stand free for 5.8 mm (3.4 mm²) before joining, as in v4; lens bottoms rely on the brim.

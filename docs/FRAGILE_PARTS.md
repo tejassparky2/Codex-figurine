@@ -22,7 +22,8 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 7. **Check every change in renders**: level front (must match the art), 15-35 deg from below, 20 deg from above, both
    3/4 views. Numbers looked fine every time a join showed as a blob or a bar across an eye.
 8. **An empty slicer warning does not prove a small standing part prints.** The v4 replacement glasses passed the
-   Bambu CLI check (no warning, 0 G-code islands) and printed as spaghetti on the A1 (a bed-slinger).
+   Bambu CLI check (no warning, 0 G-code islands) and printed as spaghetti on the A1 (a bed-slinger): they stood on
+   thin pins that got knocked over. Run `gcode_columns.py` (0 thin columns) and support with walls, not pins.
 9. In manifold3d booleans, build the mesh with an explicit `face_id`. `as_original()` scrambles the colours.
 10. Owner's look rules for glasses: slim from the front (rims about 1.2-1.3 mm face-on, never "very wide in front"),
     frame colour only, no hand-painting, the front never printed face-down on the textured plate.
@@ -34,7 +35,8 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 | 12-02 | `fuse_glasses.py`: fill the gap behind rims and arms down to the skin, frame colour, manifold union | worked as a first repair; joining to whatever is behind glued lashes and eyelids into blobs. Join to skin (or same-colour brows) only. |
 | 12-02 | Separate replacement pairs v1/v2 (glued on): slim traced rims, nose pads over the old marks, arms over the hair to the ear | built and checked; not printed. Lumpy pads fixed by smoothing the signed distance. |
 | 12-02 | v3 one-piece pair, printed standing up with supports | **FAILED** in print: "no depth or strong". 2.0 mm deep, 26-30 mm² face contact, 0.95 mm at the lower inner corner by the nose. |
-| 12-02 | v4 (`build4.py`): at least 3.2 mm deep, back follows the face (61-64 mm² glue), weakest section 2.72-2.89 mm², arms 2.2 x 2.75 mm, built-in snap-off posts, supports off, Bambu CLI no warning | **FAILED** in print: spaghetti on the A1. Diagnosis by Fable in progress (`output_r2/new_glasses_v5/`). |
+| 12-02 | v4 (`build4.py`): at least 3.2 mm deep, back follows the face (61-64 mm² glue), weakest section 2.72-2.89 mm², arms 2.2 x 2.75 mm, built-in snap-off posts, supports off, Bambu CLI no warning | **FAILED** in print: spaghetti on the A1. Fable's diagnosis on the G-code: the pairs stood on 16 pins (0.34-1.2 mm², 0.5-0.8 mm wide, 3.2-6 mm tall); up to 22 separate islands per layer until 7 mm; travel 700 mm/s at 10,000 mm/s². A knocked pin left the arm printing in air. The first layer stayed on the plate. |
+| 12-02 | v5 (`new_frames/export5.py`): same pair, one solid wall under each arm and hinge block (62-78 mm² base on a 178-217 mm² foot, 0.16 mm gap + small fused teeth), front facing the bed front (seam on the glue side), slow travel (150 mm/s, 3000 mm/s²), brim 6 mm joined to the part | Bambu CLI no warning; **0 thin columns** in the G-code (v4: 10); first layer 809 mm² per set (v4: 109). Not printed yet. |
 | 12-02 | 70th `fuse70.py`: rims >= 1.25 mm face-on and >= 1.6 mm deep, joined to skin within 1.8 mm, 0.5 mm back from the lens, not on the outer quarter; arms >= 1.5 mm | gate PASS; front unchanged. But supports still landed on free rim: grandpa 43 % of touches on joined frame. |
 | 12-02 | Self-supporting fins under the frame (45-70 deg, coloured as skin/hair, from a layer simulation) | **REJECTED**: skin curtains under the lenses, skin dots on the rims. Code kept in `color/glasses_fuse/rejected/`. |
 | 12-02 | `GMAX_ARM=5 GMAX_UP=4 GMAX_LOW=4 fuse70.py`: arms joined to the head, upper rims to the brow line, lower rims to the cheeks, none at the outer ends | grandpa 61 %, grandma 72 %, boy 100 % of touches on joined frame; arms and lower rims ~100 %. Still free: the lens tops. Black "wings" at the outer ends: removed with `~outer`. |
@@ -70,8 +72,11 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
    - >= 95 % of frame touches on joined material;
    - lens-top bridges <= 12 mm, anchored at both ends.
 5. **Separate replacement parts** (glued on later): depth behind the rim plus a large face contact, weakest section >=
-   2.7 mm², arms on a wide glue block. Printability on a bed-slinger is NOT proven by the slicer; see the v5
-   diagnosis when it lands.
+   2.7 mm², arms on a wide glue block. Printability on a bed-slinger (Bambu A1) is NOT proven by the slicer's
+   warning or by "nothing starts in mid-air". Run `new_frames/gcode_columns.py plate_1.gcode` on the real G-code:
+   it follows every island upward and fails any column under 2 mm² that stands more than 2 mm tall (a pin).
+   Support small parts with solid walls on a wide foot, not pins; slow the travel; keep the brim joined to the part;
+   never let the slicer auto-arrange or auto-orient (it moved the seam and made new mid-air slivers).
 6. **Before sending:** renders from the front, below, above and 3/4; state the checks actually run and that nothing
    has been printed yet if so. For anything new, propose a short test print of the head only (about 2 h).
 
@@ -82,6 +87,6 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 - `color/glasses_fuse/layersim70.py`: layer simulation (overhangs, islands).
 - `color/glasses_fuse/fable/`: `frame_measure.py`, `lintel70.py`, `blockers3mf.py`, `contacts2.py`, `gcode_air.py`,
   `cmp_views.py`, and `FABLE_REPORT.md`.
-- `projects/family_portrait_compare/new_frames/`: separate pairs (`build4.py`, `export4.py`, `rim_sections.py`,
-  `floating.py`, `gcode_islands.py`, `gmap.py`).
+- `projects/family_portrait_compare/new_frames/`: separate pairs (`build4.py`, `export4.py`, `export5.py` (walls, not
+  pins), `rim_sections.py`, `floating.py`, `gcode_islands.py`, `gcode_columns.py` (standing-column check), `gmap.py`).
 - (all paths under `projects/family_70th_birthday/` unless they say otherwise)
