@@ -542,3 +542,28 @@ the shared board.
   one); `fig.py soles` and `print_gate` measure sole contact differently (82 % vs 72.8 % on one file).
 - Not done: `colour_cut.py` (the one colour cut), thin-object locks, a full rebuild of a past job from JOB.yaml,
   any slice or print of a re-made file, a calibrated automatic leak checker (next target; spec in the README).
+
+### Family 70th round 14 (Fable), colours traced to the sculpt (2026-12-02)
+- Owner: teeth on the lips, eyes and brows differ left/right, lashes not lined, hair and brow edges; "trace to the
+  geometry"; model-specific tools allowed. Work folder `projects/family_70th_birthday/color_r14/` (REPORT.md there);
+  output `color_r14/final_r14.npz`; nothing in `color/` changed. Opus builds parts, exports and gates.
+- Method: every feature is measured on a height map in its own local frame and cut into the mesh along its outline
+  (`cut.py`, conforming split, stays watertight). Eyes: sphere fit per eyeball, opening = surface on the sphere,
+  left/right outlines mirrored and averaged, iris on the sculpted pupil ring, lash band + sculpted lash teeth.
+  Brows and grandpa's sideburns: plateau above a membrane, outline snapped to the foot crease (watershed).
+  Teeth: band between the lower lip line and the height step under the upper lip. Hair/skin and skin/clothes:
+  min-cut in a 3 mm band, cost = length in mm, cheap in concave creases (`snap.py`), then a smooth contour cut.
+- Measured (round 13 -> 14): leak_score face islands 7 -> 1, body islands 479 -> 2, raggedness 38.5 -> 23.0;
+  autocheck findings 1128 -> 686; owner fixtures 59 -> 51 of 127 (26 newly fail: 15 because the leaked
+  colour left the circle, 9 on outline wiggle at rms <= 0.03 mm, 2 on black lash teeth; all 26 looked at).
+- Learnt:
+  - The Tripo sculpt has eyes, lashes, brows, sideburns and teeth as crisp geometry. Trace them there first; the
+    texture is only a seed. Round 13's girl brow was painted flat ABOVE the sculpted brow.
+  - A min-cut on a mesh eats thin objects (a glasses rim) and floods a narrow strip between the hair and a fixed
+    feature when fixed neighbours cost nothing. Count fixed neighbours as boundary; never min-cut thin objects.
+  - A wide band with almost no area price removed grandpa's sideburn instead of finding it. Raised pieces far from
+    the old edge need the plateau trace, not a wider cut.
+  - Fixtures written as "clean boundary between A and B inside the circle" fail when the leak is removed and B leaves
+    the circle. Expectations for a leak should be "not B".
+  - The person map gives the girl's forearm and some of her hair strands to grandma (`person_fix_grandma_to_girl_parents.npy`).
+- Not done: contact patches between people, parts, export, gate, Cycles render, slicer, print.
