@@ -92,10 +92,12 @@ def fuse(V, F, L, frame_label, boxes=(), gap=4.0, sink=0.4, max_t=1.8, thick=Non
     PF = (pf[None] + base[:, :, None]).reshape(-1, 3)
     # build manifolds in chunks (each prism is closed; union them all with the model)
     log(f"  {k:,} prisms; boolean union ...")
-    model = mf.Manifold(mf.Mesh(vert_properties=V.astype(np.float32), tri_verts=F.astype(np.uint32)))
+    # face_id given explicitly so every output face maps back to its source triangle.  (original_id() of a Manifold
+    # built from a Mesh is -1, and as_original() renumbers faces on a big mesh - both scrambled the colours.)
+    model = mf.Manifold(mf.Mesh(vert_properties=V.astype(np.float32), tri_verts=F.astype(np.uint32),
+                                face_id=np.arange(len(F), dtype=np.uint32)))
     if model.status() != mf.Error.NoError:
         raise SystemExit(f"input is not a valid manifold: {model.status()}")
-    orig_id = model.original_id()
     pris = []
     for s in range(0, k, 4000):
         sl = slice(s * 6, min(k, s + 4000) * 6)
@@ -106,7 +108,7 @@ def fuse(V, F, L, frame_label, boxes=(), gap=4.0, sink=0.4, max_t=1.8, thick=Non
         parts = [p for p in parts if p.status() == mf.Error.NoError and p.volume() > 1e-9]
         if parts:
             pris.append(mf.Manifold.batch_boolean(parts, mf.OpType.Add))
-    fill = mf.Manifold.batch_boolean(pris, mf.OpType.Add)
+    fill = mf.Manifold.batch_boolean(pris, mf.OpType.Add).as_original()
     out = model + fill
     mg = out.to_mesh()
     V2 = np.asarray(mg.vert_properties)[:, :3].astype(np.float64)
@@ -114,7 +116,7 @@ def fuse(V, F, L, frame_label, boxes=(), gap=4.0, sink=0.4, max_t=1.8, thick=Non
     # colours: triangles that came from the model keep their face's label (run original id + face id), new = frame
     run_idx = np.asarray(mg.run_index); run_oid = np.asarray(mg.run_original_id); fid = np.asarray(mg.face_id)
     tri_run = np.searchsorted(run_idx[1:], np.arange(len(F2)) * 3, side="right")
-    from_model = run_oid[tri_run] == orig_id
+    from_model = run_oid[tri_run] != fill.original_id()
     L2 = np.full(len(F2), frame_label, dtype=L.dtype)
     src = np.full(len(F2), -1, np.int64)
     src[from_model] = fid[from_model]

@@ -697,3 +697,43 @@ the shared board.
   - Result: arm glue seats on hair 49 mm² (dad) and 56 mm² (mom), 0 on skin; marks visible at most 0.36 mm²; slice
     240 layers, 21 min, 1.3 g, no supports; `verify_3mf` passes.
   - Learnt: the hair envelope must ignore the ear, which sticks out further, or the arm swings out off the hair.
+
+### Glasses round 3: family #00025 version 3, and family 70th glasses made strong (Opus, 2026-12-02)
+
+**Family #00025, glasses version 3** (`projects/family_portrait_compare/output_r2/new_glasses_v3/`; built by
+`new_frames/build3.py` and `export3.py`)
+- Owner on the printed version 2:
+  - "frame should not be very wide in front";
+  - "end frame wider to glue" (an arm broke at the hinge);
+  - "change print position, the sheet look gets on it";
+  - "more like the previous model".
+- Version 3:
+  - rims as traced (about 1.25 mm, versus r3 1.2-1.28 and version 2 1.44-1.54);
+  - the curved front as traced;
+  - at least 2.0 mm deep;
+  - separate arms with a 2.6 x 2.5 mm glue face on a joint block behind each end piece (grows up and in only);
+  - the fronts print STANDING UP (side-wall finish like r3, no sheet pattern), the arms on their straight bottom edge.
+- Checks: marks visible at most 0.46 mm²; `verify_3mf` passes (6 bodies); OrcaSlicer CLI at 0.12 mm with supports
+  off: 92 layers, 15 min, 1.1 g.
+
+**Family 70th glasses** (`color/glasses_fuse/fuse70.py`; originals in `color/parts_prefuse/` and
+`models/parts_prefuse/`)
+- Grandpa, grandma and the boy:
+  - rims widened to at least 1.25 mm and 1.6 mm deep;
+  - rims joined to skin, or to black brows behind black frames, where the face is within 1.8 mm: set back 0.5 mm from
+    the lens openings, not on the outer quarter of each side;
+  - arms at least 1.5 mm thick.
+- Then the topology repair (MICRO 0.0003, split_pinch, drop_micro_bodies), export and gate: PASS for all three
+  (1.08 / 1.42 / 1.49 % wrong tool). Pause plans unchanged except grandma at 100.16 mm.
+- Learnt (each looked fine in numbers and wrong in a render):
+  - Joining rims to whatever is behind them glued lashes and eyelids into black or blue blobs. Join to skin (or
+    same-colour brows) only.
+  - Lashes that touch the rim join its component: remove thin spikes that reach more than 0.7 mm in from the
+    frame's outer edge.
+  - The arms seen from the front are lines running back; they are not rim.
+  - Deep joins and extra depth at the outer ends hide the eye corners in 3/4 views; short joins (within 1.8 mm)
+    don't.
+  - manifold3d: build the model with an explicit `face_id`. `as_original()` renumbers faces on a big mesh, and
+    `original_id()` of a Manifold built from a Mesh is -1. Both scrambled every colour. `scripts/fuse_glasses.py`
+    is fixed the same way.
+- Not done: nothing printed; the family 70th parts are not opened in the Snapmaker Orca GUI.
