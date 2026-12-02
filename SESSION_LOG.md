@@ -768,3 +768,8 @@ the shared board.
     (not the outer ends, where the old arm is behind), and the back map is smoothed (gaussian 0.5 mm, at least front +
     2 mm).
   - Checked from four angles, including straight below.
+- Family #00025 one-piece: Bambu Studio warned "object has floating regions". New `new_frames/floating.py` slices each
+  object into 0.12 mm layers and reports islands that start in mid-air. Dad had two (0.2-0.3 mm², under the arms at
+  3.7 mm where the arm slopes down between posts); mom had two small low ones. `export3.py` now adds a snap-off post
+  under every island of 0.04 mm² or more above 0.3 mm and repeats until none is left (6 posts per pair). Only
+  0.01 mm² specks remain.
