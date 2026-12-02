@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
-  modified: 2026-12-02T17:34:14.673Z
+  modified: 2026-12-02T18:17:05.277Z
 ---
 
 Owner, 2026-12-02: family #00025 v11-neon broke at the glasses while the tree supports were removed, losing a 26-hour
@@ -53,6 +53,13 @@ that was printed face down.
     in 3/4 views). Arm joins must not show through a lens (the boy got a blue bar across each eye; now clipped).
   - Do NOT add self-supporting fins under the frame: 45-60 deg fins coloured as skin/hair (EXP 2026-12-02) made
     skin curtains under the lenses and skin dots on the rims. The Tripo frames stand 2-5 mm off the face.
+  - Fable, same night: r3 survived because it was printed TILTED face-up (supports missed the glasses); its rims were
+    free rings, 12-17 % joined. For the lens tops: a flat frame-colour lintel under each upper rim + support blockers
+    (`paint_supports`) -> grandpa 99 % of touches on joined frame, lens tops bridge <= 11.3 mm. Blockers ALONE fail.
+- **Fragile parts gate** (owner, 2026-12-02: "add the gate ... find and make it strong"): `scripts/fragile_gate.py` +
+  `scripts/fragile_fix.py`. Full history, what worked, what failed, thresholds: `docs/FRAGILE_PARTS.md`.
+- The v4 separate pair passed the Bambu CLI check and still printed as SPAGHETTI on the A1: a slicer check does not
+  prove a small standing part prints on a bed-slinger.
 - In manifold3d booleans, build the model with an explicit `face_id`. `as_original()` scrambles the colours.
 - Never answer "is it strong enough?" with a comparison alone: reinforce, then measure.
 

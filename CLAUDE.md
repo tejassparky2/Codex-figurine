@@ -193,6 +193,12 @@ including saying plainly if the file has not been opened in a slicer.
   - Grep for the pauses (Orca "Add pause" writes `machine_pause_gcode`, M600 on the U1). Report any missing pause.
 - **Print notes always state the tilt angle and the pause heights for that tilt.** Design the colour → head plan for the tilt from the start of colouring, not after slicing.
 
+## Fragile parts: glasses and anything thin (owner rule, 2026-12-02)
+- Every file with glasses, fingers, staffs, strands or other thin features goes through the **fragile parts gate**
+  (`scripts/fragile_gate.py`, with supports, at the print tilt) and, if it fails, `scripts/fragile_fix.py`.
+- Never answer "is it strong enough?" by comparing with an earlier print: three glasses prints broke or failed.
+- What worked, what failed, the numbers and the thresholds: **`docs/FRAGILE_PARTS.md`**.
+
 ## Hand-painting: avoid it (owner rule, 2026-12-01)
 - Design every colour plan for **zero hand-painting**.
 - Before leaving any colour to paint, in this order:

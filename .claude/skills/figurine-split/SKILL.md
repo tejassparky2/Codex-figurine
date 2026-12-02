@@ -63,6 +63,24 @@ the owner's options. Do not work around it: take it to the owner.
 - **paint_color only** (5.9). During a pause any head can be unloaded and loaded (5.10).
 - Print notes always state the tilt angle and the pause heights for that tilt (6.3).
 
+## Fragile parts gate: glasses, fingers, staffs, strands (owner, 2026-12-02)
+
+Owner: "add the gate for checking object like glasses or anything so thin which could break while removing
+support or shipping, so the gate should find and make it strong". Three glasses prints broke or failed
+(v11 at support removal, the v3 separate pair, and the v4 pair as spaghetti on the A1). **Read
+`docs/FRAGILE_PARTS.md` first**: what worked, what failed, the numbers and the thresholds.
+
+- Run after `export`, at the real print tilt, WITH supports: the slicer's real support touches are mapped back onto
+  the part, and every touch on a thin feature must land on material joined to the body.
+- Pass: centre line joined >= 70 %, free span <= 13 mm, free section >= 1.9 mm² median, 0 support touches inside a
+  ring (lens), >= 95 % of frame touches on joined material, lens-top bridges <= 12 mm.
+- Fix glasses that are part of the figurine: widen, then join hidden in frame colour (arms to the head, upper rims to
+  the brow line, lower rims to the cheeks, never the outer ends), then a lintel under each upper rim plus support
+  blockers on the lens tops. Never skin-coloured fins (curtains). Re-check renders from the front, below, above, 3/4.
+- Tools: `scripts/fragile_gate.py` and `scripts/fragile_fix.py` (Fable, 2026-12-02; see their `--help`). Older job
+  tools are listed in `docs/FRAGILE_PARTS.md`.
+- Handoff: say whether the fragile gate ran with supports, and its numbers per part.
+
 ## Choosing a split (still true, measured on earlier jobs)
 
 - A split only pays if a PART drops to the head count. Build the parts and read `fig.py plan` / the export plan

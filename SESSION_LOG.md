@@ -977,3 +977,14 @@ the shared board.
   status). First: `reference_models/family_70th_birthday/` (6 parts + base, 112 MB).
 - Rule in CLAUDE.md and memory (`push-everything-to-github`): push code, notes, findings, gates, rules after every
   step; never models, meshes, textures, renders or photos, except a hard job's accepted result in `reference_models/`.
+
+## 2026-12-02 late: fragile parts gate asked for; how-to written
+- Owner: "add the gate for checking object like glasses or anything so thin which could break while removing
+  support or shipping, so the gate should find and make it strong with fable plan; also write how you and fable solved
+  it, what worked and what didn't, how to, so all agents and users get it".
+- Written: `docs/FRAGILE_PARTS.md` (rules, every attempt with its result, numbers, how-to, tools). Pointers in
+  CLAUDE.md, the `figurine-split` skill and memory (`glasses-must-be-fused`).
+- Fable is building `scripts/fragile_gate.py` (find thin/free features, real support touches with `--slice`,
+  thresholds), `scripts/fragile_fix.py` (joins + lintel + blockers, written to a new file) and
+  `scripts/selftest_fragile.py`; trial on the 70th parts in `projects/family_70th_birthday/color/fragile_trial/`,
+  including GMAX_UP=0 + lintel to remove the black slabs seen from above. Not landed yet.
