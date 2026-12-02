@@ -54,43 +54,77 @@ DEFAULTS = {
 
 
 # ---------------------------------------------------------------- presets ---
-def _index_profiles(root: Path) -> dict[tuple[str, str], Path]:
-    """(kind, name) -> json path, for every preset under resources/profiles."""
-    idx: dict[tuple[str, str], Path] = {}
+def _index_profiles(root: Path) -> dict[tuple[str, str], list[Path]]:
+    """(kind, name) -> every json path with that preset name, under resources/profiles.
+
+    Several vendors ship presets with the SAME name (each vendor folder has its
+    own `fdm_machine_common`, `fdm_process_common`, ...).  Keeping only the first
+    one found (Anker, alphabetically) gave Bambu presets Anker's parents: the A1
+    project came out with absolute E and the wrong machine defaults (2026-12-02).
+    So every candidate is kept and `resolve_preset` picks by vendor folder."""
+    idx: dict[tuple[str, str], list[Path]] = {}
     for kind in ("machine", "process", "filament"):
         for p in root.glob(f"*/{kind}/**/*.json"):
             try:
                 name = json.loads(p.read_text(encoding="utf-8-sig")).get("name") or p.stem
             except Exception:
                 continue
-            # vendor-local presets win over same-named ones elsewhere
-            if (kind, name) not in idx or VENDOR in p.parts:
-                idx[(kind, name)] = p
+            idx.setdefault((kind, name), []).append(p)
     return idx
 
 
-def resolve_preset(idx, kind: str, name: str, _seen=None) -> dict:
-    """Flatten one preset: parents first, then includes, then own keys."""
+def _pick(paths: list[Path], root: Path, vendor: str | None) -> Path:
+    """Same vendor folder as the child preset first, then Snapmaker, then any."""
+    def vend(p):
+        return p.relative_to(root).parts[0]
+    for want in (vendor, VENDOR):
+        for p in paths:
+            if want and vend(p) == want:
+                return p
+    return paths[0]
+
+
+def resolve_preset(idx, kind: str, name: str, _seen=None, root: Path | None = None,
+                   vendor: str | None = None) -> dict:
+    """Flatten one preset: parents first, then includes, then own keys.
+    Parents and includes come from the child's own vendor folder."""
     _seen = _seen or set()
     if (kind, name) in _seen:
         raise SystemExit(f"preset inheritance loop at {kind}/{name}")
     _seen.add((kind, name))
-    path = idx.get((kind, name))
-    if path is None:
+    paths = idx.get((kind, name))
+    if not paths:
         raise SystemExit(f"preset not found: {kind}/{name}")
+    if root is None:
+        raise SystemExit("resolve_preset needs the profiles root")
+    path = _pick(paths, root, vendor)
+    vendor = path.relative_to(root).parts[0]
     own = json.loads(path.read_text(encoding="utf-8-sig"))
     out: dict = {}
     parent = own.get("inherits")
     if parent:
-        out.update(resolve_preset(idx, kind, parent, _seen))
+        out.update(resolve_preset(idx, kind, parent, _seen, root, vendor))
     for inc in own.get("include", []) or []:
-        out.update(resolve_preset(idx, kind, inc, _seen))
+        out.update(resolve_preset(idx, kind, inc, _seen, root, vendor))
     out.update({k: v for k, v in own.items() if k not in ("inherits", "include")})
     return out
 
 
+def apply_overrides(cfg: dict, kind: str, sets: list[str]) -> None:
+    """--set kind.key=value: change one key of a flattened preset.  A key that
+    holds a list in the preset (per-extruder / per-filament values) gets the
+    value as a one-element list, so the CLI parses it the same way."""
+    for s in sets:
+        k, _, v = s.partition("=")
+        knd, _, key = k.partition(".")
+        if knd != kind:
+            continue
+        cfg[key] = [v] if isinstance(cfg.get(key), list) else v
+
+
 def write_flat_presets(slicer_exe: Path, out: Path, machine: str, process: str,
-                       filament: str, n_filaments: int) -> tuple[Path, Path, Path]:
+                       filament: str, n_filaments: int, sets: list[str] = (),
+                       label: str = "cli") -> tuple[Path, Path, Path]:
     root = slicer_exe.parent / "resources" / "profiles"
     idx = _index_profiles(root)
     pdir = out / "profiles"
@@ -105,9 +139,10 @@ def write_flat_presets(slicer_exe: Path, out: Path, machine: str, process: str,
         #    compares the process's own `compatible_printers` with the printer's
         #    *system* name (its inherits), and exits -17 otherwise;
         #  * a user name different from the system name.
-        cfg = resolve_preset(idx, kind, name)
+        cfg = resolve_preset(idx, kind, name, root=root)
         cfg["inherits"] = name
-        cfg["name"] = name + " - cli"
+        cfg["name"] = name + " - " + label
+        apply_overrides(cfg, kind, list(sets))
         cfg["from"] = "User"
         cfg["type"] = kind
         cfg.pop("instantiation", None)
@@ -191,6 +226,12 @@ def main(argv=None) -> int:
                     help="filament count (default: from the 3MF's project settings)")
     ap.add_argument("--tilt-x", type=float, default=None,
                     help="rotate about X by this many degrees first (owner: -34.5)")
+    ap.add_argument("--set", action="append", default=[], metavar="KIND.KEY=VALUE",
+                    help="override one preset key, e.g. process.sparse_infill_density=100%% "
+                         "or filament.filament_colour=#000000 (repeatable).  The exported "
+                         "3MF then carries these settings for the owner to open and print")
+    ap.add_argument("--label", default="cli",
+                    help="suffix for the preset names the exported project shows")
     ap.add_argument("--timeout", type=int, default=3600, help="seconds")
     ap.add_argument("--extra", nargs=argparse.REMAINDER, default=[],
                     help="extra raw CLI arguments, passed through last")
@@ -213,7 +254,7 @@ def main(argv=None) -> int:
 
     n_fil = a.filaments or project_filament_count(model)
     mach, proc, fil = write_flat_presets(exe, out, a.machine, a.process,
-                                         a.filament, n_fil)
+                                         a.filament, n_fil, a.set, a.label)
     exported = out / "sliced.3mf"
     cmd = [str(exe), "--slice", "0", "--outputdir", str(out),
            "--export-3mf", exported.name,   # bare name: the CLI joins it to --outputdir

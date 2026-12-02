@@ -780,3 +780,18 @@ the shared board.
   - `export3.py` now posts islands with nothing below, and shaves bumps over the model (one inside the left lens top).
     Result: dad 10 posts, mom 6.
   - Bambu re-slice: warning_message empty.
+
+## 2026-12-02 late: family #00025 glasses, Bambu A1 print file with all settings
+- Did: sliced the one-piece glasses with Bambu Studio's CLI into a project 3MF that carries the print settings:
+  - A1 0.4, Textured PEI, 0.12 mm, supports off, outer brim 3 mm, 3 walls, 100 % zig-zag, Arachne, seam back, black PLA.
+  - Result: no warning, 21.8 min, 1.68 g. Sent to the owner.
+- Learnt:
+  - `slice_cli.py` resolved Bambu presets through the WRONG vendor's parents. Every vendor folder has an
+    `fdm_machine_common`, and Anker's was found first. The A1 project came out with absolute E and Cool Plate (35 °C).
+    Bambu's own estimate showed 196 g. Parents now resolve inside the child's vendor folder.
+  - `--set kind.key=value` and `--label` were added to embed settings.
+  - Bambu rejects 100 % infill with gyroid ("Invalid parameter value(s)"); use zig-zag.
+  - Bambu's floating check runs on the mesh. The G-code can still start in mid-air when a thin post tip is dropped
+    (0.6 mm tips). New check: `new_frames/gcode_islands.py` on the real G-code. Post tips are now about 0.9 mm.
+- Next: owner prints. Not verified: placing the one-piece pair on the head. A slide-on check was confused by the old
+  glasses, which are still in `src.npz`.
