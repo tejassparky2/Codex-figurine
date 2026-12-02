@@ -1,0 +1,6 @@
+# Reference results of the hardest jobs (reference_models/): binaries go through Git LFS.
+reference_models/**/*.3mf filter=lfs diff=lfs merge=lfs -text
+reference_models/**/*.glb filter=lfs diff=lfs merge=lfs -text
+reference_models/**/*.png filter=lfs diff=lfs merge=lfs -text
+reference_models/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+reference_models/**/*.gif filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,54 @@
+{
+ "part": "girl",
+ "print": "upright (straight), owner 2026-12-01",
+ "size_mm": [
+  50.5,
+  33.45,
+  82.32
+ ],
+ "heads": [
+  {
+   "tool": "T0",
+   "spools": [
+    "Pure White",
+    "Pure White",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T1",
+   "spools": [
+    "Pink",
+    "Pink",
+    "Pink"
+   ]
+  },
+  {
+   "tool": "T2",
+   "spools": [
+    "Black"
+   ]
+  },
+  {
+   "tool": "T3",
+   "spools": [
+    "Apricot Skin"
+   ]
+  }
+ ],
+ "pauses": [],
+ "to_slot": [
+  3,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1
+ ],
+ "swaps": [],
+ "glue_faces": 99995
+}

@@ -1,0 +1,67 @@
+{
+ "part": "mom",
+ "print": "upright (straight), owner 2026-12-01",
+ "size_mm": [
+  48.39,
+  47.99,
+  137.26
+ ],
+ "heads": [
+  {
+   "tool": "T0",
+   "spools": [
+    "Red",
+    "Red",
+    "Red",
+    "Red",
+    "Red",
+    "Red",
+    "Red",
+    "Red"
+   ]
+  },
+  {
+   "tool": "T1",
+   "spools": [
+    "Apricot Skin",
+    "Apricot Skin"
+   ]
+  },
+  {
+   "tool": "T2",
+   "spools": [
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White",
+    "Pure White"
+   ]
+  },
+  {
+   "tool": "T3",
+   "spools": [
+    "Black"
+   ]
+  }
+ ],
+ "pauses": [],
+ "to_slot": [
+  1,
+  3,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 7206
+}

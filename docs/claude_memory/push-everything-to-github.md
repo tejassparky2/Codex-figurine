@@ -1,11 +1,11 @@
 ---
 name: push-everything-to-github
-description: "Owner 2026-12-02: push EVERYTHING (methods, successes, failures, findings) to GitHub after every step, always to tejassparky2/Codex-figurine; this repo pushes master to its branch `figurines`"
+description: "Owner 2026-12-02: after every step push the USEFUL things (scripts, findings, improvements, rules, fixes, gates, pipelines) to tejassparky2/Codex-figurine, branch `figurines`; never models, Tripo files, textures, meshes, renders or photos"
 metadata:
   node_type: memory
   type: feedback
   originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
-  modified: 2026-12-02T17:55:23.694Z
+  modified: 2026-12-02T18:10:40.459Z
 ---
 
 Owner, 2026-12-02: "always push everything every method every worked every success every failure every findings to
@@ -26,12 +26,13 @@ remote) or a gitignored job folder is invisible to them.
 - Memory files are mirrored to `docs/claude_memory/` so sessions on other machines can read them; copy after editing.
 - `C:\Users\tejas\Documents\Codex-figurine`: push committed branches too (e.g. `neon/experiment-01-gate` had 7
   unpushed commits). Never commit another session's uncommitted changes there.
-- **Codex-figurine is PUBLIC** (checked 2026-12-02; the owner chose it anyway). Before every push: no keys/.env, no
+- **Codex-figurine is PUBLIC** (checked 2026-12-02; the owner said public is fine). Before every push: no keys/.env, no
   customer photos or client inputs, no files over 100 MB.
-- Owner, same night: "I will make private but i want all stored so other team users other session can know and not
-  do what you already did". The job DATA is about 44 GB (npz 15, 3mf 9.8, obj 5.8, glb 5.6, png 2.4 GB): far too big
-  for a git repo. So `scripts/data_manifest.py` writes `docs/DATA_MANIFEST.md/.tsv` (every local file, per-job
-  summary, every Tripo GLB by name). Re-run it and push whenever new data lands. Push photos, renders or json only
-  after the repo is private: `curl -s -o /dev/null -w '%{http_code}' https://github.com/tejassparky2/Codex-figurine`
-  returns 404 when it is private, 200 while public.
+- **Push only USEFUL things** (owner, same night, after a data upload had started: "I don't want you to push all
+  useless things like models tripo textures etc, i want you to push useful things: scripts, findings, improvements,
+  rules, fixes, gates, pipelines, not models"). So: scripts, job notes and READMEs, SESSION_LOG, docs, gate and
+  check reports (`.txt`), memory, skills. NEVER: GLB/OBJ/STL/3MF, npz/npy, textures, renders, photos, G-code,
+  Blender files, json data dumps. The 44 GB upload (`push_data.py`) was stopped and removed.
+- `scripts/data_manifest.py` writes `docs/DATA_MANIFEST.md`: a short per-job summary of what exists on the owner's PC
+  and every Tripo GLB by name, so nobody pays for a model twice. That list is useful; the files themselves stay local.
 - Still stage specific paths only, never `git add -A` ([[figurines-stage-specific-paths]], [[shared-session-log]]).

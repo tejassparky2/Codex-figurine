@@ -1,0 +1,62 @@
+# Family of 6, 70th birthday: reference result and acceptance criteria
+
+One of the hardest jobs so far, kept on GitHub as a reference: what "done" looks like, and how it is checked.
+Six people from one Tripo H3.5 model (4.7 M faces), split into one part per person, printed **upright** on a
+Snapmaker U1 (4 heads, pause swaps), glued together and into a base with shoe pockets. 150 mm tall.
+
+- Approved art: `approved_art.png` (the owner approved this render; the base was removed from the art on request).
+- Print files: `print/` (Bambu `paint_color` 3MF for Snapmaker Orca, one per person, plus the base), each with its
+  pause plan (`*.plan.json`).
+- Pictures: `renders/`.
+- How it was built: `projects/family_70th_birthday/README.md` (every decision and command),
+  `projects/family_70th_birthday/models/parts/PRINT_NOTES.md` (heads, pauses, assembly steps), and the job code
+  under `projects/family_70th_birthday/` (colour, contacts, parts, glasses, joints, base). Day-by-day in
+  `SESSION_LOG.md`.
+
+## Why it was hard
+- Ten colours on a 4-head printer: solved by one part per person plus pause swaps, not hand-painting.
+- Six people touching each other: re-split so nothing interlocks (dad's arm behind grandma is printed on grandma,
+  grandma's hand on the girl), with 0.15 mm clearance on hidden contact faces.
+- 20-25 mm heads: faces, glasses and eyes at the limit of a 0.4 mm nozzle.
+- Glasses on three people, printed upright with tree supports touching them. The family-of-3 glasses broke during
+  support removal, so these were joined to the head (see `glasses_strong_before_after.jpg`) and are still being made
+  stronger at the lens tops (`glasses_lintel_proposal.jpg`, `projects/family_70th_birthday/color/glasses_fuse/fable/FABLE_REPORT.md`).
+
+## Acceptance criteria (all must hold before a file goes to the owner)
+| # | criterion | how it is checked | pass |
+|---|---|---|---|
+| 1 | Looks like the approved art from the front | assembled front outline vs art (`assembled_vs_art_overlay.jpg`) | group IoU >= 0.9; each adult column >= 0.89 |
+| 2 | Previews in slicer colours, not the Tripo texture; 4-side turnaround | `preview_sheets.py`, renders | owner OK |
+| 3 | Colours only from the shelf; zero hand-painting | palette in each `*.plan.json` | 0 mm² to paint |
+| 4 | At most 4 colours at any height; every swap is a pause | `pause_plan.py` / `export_parts.py` | a plan exists per part |
+| 5 | Slices and the G-code has the right colours | `print_gate.py --base --tilt-x 0 --slice` (OrcaSlicer 2.4.2 CLI) | PASS |
+| 6 | Loads as a real model | `verify_3mf.py` | watertight, 1 body |
+| 7 | Flat soles that glue | gate sole check; pockets in the base | >= 80 % flat contact |
+| 8 | Parts go together | `assembly_search.py`, `glue_check.py` | every step slides in (<= 0.1 mm rub); glue >= 138 mm² per joint at gap <= 0.3 mm |
+| 9 | Glasses survive supports and shipping | `frame_measure.py`, slice with supports + `support_joined.py` | rims >= 1.25 mm face-on, >= 1.6 mm deep, arms >= 1.5 mm; centre line joined >= 70 %; free span <= 13 mm; 0 support touches inside a lens; >= 95 % of frame touches on joined frame |
+| 10 | Base fits | shoe pockets 0.8 mm deep | clearance 0.15-0.28 mm, one way in |
+
+## Result now (2026-12-02)
+| part | size W x D x H mm | filaments | pauses | gate | glasses: touches on joined frame |
+|---|---|---|---|---|---|
+| Grandpa | 47.9 x 50.7 x 148.8 | black, skin, light blue > white, silver | 1 (107.23 mm) | PASS 1.09 % | 61 % (lens tops still free) |
+| Grandma | 44.7 x 42.2 x 132.0 | silver/white/black, skin, white/red, gold/silver | 5 (3 if merged) | PASS 1.41 % | 72 % |
+| Dad | 53.0 x 43.7 x 150.0 | white, skin, tan, black | 0 | PASS 0.91 % | - |
+| Girl | 50.5 x 33.5 x 82.3 | white, pink, black, skin | 0 | PASS 1.64 % | - |
+| Mom | 48.4 x 48.0 x 137.3 | red, skin, white, black | 0 | PASS | - |
+| Boy | 32.3 x 32.5 x 97.0 | white, tan > black, skin, light blue | 1 (58.00 mm) | PASS 1.48 % | 100 % |
+| Base | 215 x 88.5 x 22 | black + white letters | 0 | sliced, verify passes | - |
+
+Assembled vs art: group IoU 0.92, adults 0.89-0.97. Glue: dad-girl 667, grandma-girl 361, grandma-dad 277,
+mom-boy 138 mm².
+
+**Status:** the Girl went to the owner as the first print. Grandpa, grandma and the boy wait for the lens-top fix
+(criterion 9 is not met yet for grandpa and grandma). Dad's shoulder seam (keep it, or move it behind grandma's head)
+is the owner's call. None of the other parts has been printed yet.
+
+## Learnt here (details in SESSION_LOG)
+- The family-of-3 print whose glasses survived (r3) was NOT better attached; it was printed tilted face-up, where
+  supports miss the glasses. Upright prints need the glasses joined, and no supports inside the lenses.
+- Self-supporting fins under the glasses (skin/hair coloured) were rejected: skin curtains under the lenses.
+- An empty slicer warning does not prove a small standing part prints on a bed-slinger (the family-of-3 v4 glasses
+  printed as spaghetti on the A1).

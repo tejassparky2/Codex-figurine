@@ -963,3 +963,17 @@ the shared board.
   today's GMAX_UP join already shows as black slabs between rim and brow (current parts too). Owner to decide.
 - Data push: `scripts/push_data.py` started on all 44.5 GB (35 batches, Git LFS, branch `figurines-data`, about
   1.6 MB/s, so 7-8 h). Batch 1 (1,534 text files and photos) is on GitHub.
+
+## 2026-12-02 late: what goes to GitHub, settled (owner)
+- Owner, after the 44 GB data upload started: "I don't want you to push useless things like models, Tripo textures
+  etc. Push useful things: scripts, findings, improvements, rules, fixes, gates, pipelines, not models", then "only
+  upload the challenging models which took so much work, so other sessions can see the result and the acceptance
+  criteria, like the family of 6; not everything, only the complete pipeline and our toughest models".
+- Done: the data upload was stopped (batch 1 of 35 had gone up: text, json and photos on branch `figurines-data`);
+  `scripts/push_data.py` removed; `docs/DATA_MANIFEST.tsv` (one row per file) removed, `docs/DATA_MANIFEST.md`
+  (per-job summary + every Tripo GLB) kept.
+- New: `reference_models/<job>/` holds the hardest jobs' results through Git LFS (`.gitattributes`): approved art,
+  print files with pause plans, key renders, and `ACCEPTANCE.md` (criteria, how each is checked, the numbers now,
+  status). First: `reference_models/family_70th_birthday/` (6 parts + base, 112 MB).
+- Rule in CLAUDE.md and memory (`push-everything-to-github`): push code, notes, findings, gates, rules after every
+  step; never models, meshes, textures, renders or photos, except a hard job's accepted result in `reference_models/`.
