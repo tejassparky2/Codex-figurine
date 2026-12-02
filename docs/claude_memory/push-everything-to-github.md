@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
-  modified: 2026-12-02T17:48:51.330Z
+  modified: 2026-12-02T17:55:23.694Z
 ---
 
 Owner, 2026-12-02: "always push everything every method every worked every success every failure every findings to
@@ -28,4 +28,10 @@ remote) or a gitignored job folder is invisible to them.
   unpushed commits). Never commit another session's uncommitted changes there.
 - **Codex-figurine is PUBLIC** (checked 2026-12-02; the owner chose it anyway). Before every push: no keys/.env, no
   customer photos or client inputs, no files over 100 MB.
+- Owner, same night: "I will make private but i want all stored so other team users other session can know and not
+  do what you already did". The job DATA is about 44 GB (npz 15, 3mf 9.8, obj 5.8, glb 5.6, png 2.4 GB): far too big
+  for a git repo. So `scripts/data_manifest.py` writes `docs/DATA_MANIFEST.md/.tsv` (every local file, per-job
+  summary, every Tripo GLB by name). Re-run it and push whenever new data lands. Push photos, renders or json only
+  after the repo is private: `curl -s -o /dev/null -w '%{http_code}' https://github.com/tejassparky2/Codex-figurine`
+  returns 404 when it is private, 200 while public.
 - Still stage specific paths only, never `git add -A` ([[figurines-stage-specific-paths]], [[shared-session-log]]).

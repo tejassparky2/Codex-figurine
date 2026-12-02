@@ -1,0 +1,1099 @@
+<title>Sparky 3D Craft Co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* =========================================================
+   SPARKY 3D CRAFT CO — sticker-craft shop
+   ========================================================= */
+:root{
+  --paper:#FBF8F3; --paper-2:#F3EDE2; --card:#FFFFFF; --card-2:#FAF6EF;
+  --ink:#191520; --ink-2:#514A5C; --ink-3:#847B92;
+  --line:#191520; --line-soft:#E2DACB;
+  --coral:#FF5A36; --coral-ink:#FFFFFF; --coral-soft:#FFE7E0;
+  --spark:#FFC61A; --spark-soft:#FFF4D2;
+  --plum:#2B1B3D; --jade:#0E9F6E; --jade-soft:#DFF5EC;
+  --stage-a:#FFFFFF; --stage-b:#EDE5D6; --stage-ink:#6E6479;
+  --hard:4px 4px 0 var(--line);
+  --hard-sm:3px 3px 0 var(--line);
+  --bw:2px;
+  --r-s:10px; --r-m:16px; --r-l:24px;
+  --maxw:1200px;
+  --f-d:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --f-b:"Plus Jakarta Sans",-apple-system,"Segoe UI",sans-serif;
+  --f-m:"DM Mono",ui-monospace,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --paper:#17121F; --paper-2:#1E1729; --card:#231B30; --card-2:#2A2139;
+  --ink:#F6F1EA; --ink-2:#BCB2C6; --ink-3:#8C8299;
+  --line:#463857; --line-soft:#332943;
+  --coral:#FF6B4A; --coral-ink:#1A0D08; --coral-soft:#3B221A;
+  --spark:#FFC61A; --spark-soft:#3A2E10;
+  --plum:#0F0A16; --jade:#2BC08D; --jade-soft:#123024;
+  --stage-a:#2E2440; --stage-b:#17111F; --stage-ink:#9A90A8;
+  --hard:4px 4px 0 var(--line);
+  --hard-sm:3px 3px 0 var(--line);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#17121F; --paper-2:#1E1729; --card:#231B30; --card-2:#2A2139;
+    --ink:#F6F1EA; --ink-2:#BCB2C6; --ink-3:#8C8299;
+    --line:#463857; --line-soft:#332943;
+    --coral:#FF6B4A; --coral-ink:#1A0D08; --coral-soft:#3B221A;
+    --spark:#FFC61A; --spark-soft:#3A2E10;
+    --plum:#0F0A16; --jade:#2BC08D; --jade-soft:#123024;
+    --stage-a:#2E2440; --stage-b:#17111F; --stage-ink:#9A90A8;
+    --hard:4px 4px 0 var(--line);
+    --hard-sm:3px 3px 0 var(--line);
+  }
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-b);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--f-d);font-weight:800;margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--spark);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+html{scroll-behavior:smooth}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+.mono{font-family:var(--f-m);font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:7px;border:var(--bw) solid var(--line);border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700;letter-spacing:.02em;background:var(--card)}
+.pill.spark{background:var(--spark-soft)}
+.pill.jade{background:var(--jade-soft);color:var(--jade)}
+.eyebrow{font-family:var(--f-m);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--coral);color:var(--coral-ink);border:var(--bw) solid var(--line);border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;box-shadow:var(--hard);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--line)}
+.btn.wide{width:100%}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.sm{padding:9px 16px;font-size:13.5px;box-shadow:var(--hard-sm)}
+
+/* ---------- spark mark ---------- */
+.spk{display:inline-block;vertical-align:-2px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:var(--bw) solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;height:66px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-family:var(--f-d);font-weight:800;font-size:18px;letter-spacing:-.01em;line-height:1.05}
+.brand .mk{width:34px;height:34px;border:var(--bw) solid var(--line);border-radius:10px;background:var(--spark);display:grid;place-items:center;flex:0 0 auto;box-shadow:var(--hard-sm)}
+.brand small{display:block;font-family:var(--f-m);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);font-weight:400;text-transform:uppercase}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;font-weight:600}
+.nav-links a{text-decoration:none;color:var(--ink-2)}
+.nav-links a:hover{color:var(--coral)}
+.icon-btn{width:38px;height:38px;border:var(--bw) solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;display:grid;place-items:center;flex:0 0 auto;font-size:15px}
+@media (max-width:1000px){.nav-links{display:none}.nav-in{gap:10px}.nav .btn{margin-left:auto}}
+@media (max-width:520px){.nav .btn{padding:10px 15px;font-size:13.5px}.brand small{display:none}}
+
+/* ---------- hero band ---------- */
+.hero{padding-block:40px 26px;position:relative}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end}
+.hero h1{font-size:clamp(34px,5.6vw,58px);margin-top:14px}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--spark) 62%);color:inherit;padding-inline:2px}
+.hero p.sub{margin-top:14px;color:var(--ink-2);font-size:17px;max-width:52ch}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero-side{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+@media (max-width:820px){.hero-in{grid-template-columns:1fr}.hero-side{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+
+/* ---------- product detail block ---------- */
+.pdp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;border:var(--bw) solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--card);box-shadow:6px 6px 0 var(--line)}
+@media (max-width:940px){.pdp{grid-template-columns:1fr;box-shadow:var(--hard)}}
+.viewer{position:relative;border-right:var(--bw) solid var(--line);display:flex;flex-direction:column;min-width:0}
+@media (max-width:940px){.viewer{border-right:none;border-bottom:var(--bw) solid var(--line)}}
+.stage{position:relative;width:100%;height:clamp(330px,52vh,500px);background:radial-gradient(120% 95% at 50% 8%,var(--stage-a),var(--stage-b));touch-action:pan-y;cursor:grab}
+.stage.dragging{cursor:grabbing}
+.stage canvas{display:block;width:100%;height:100%}
+.stage-badge{position:absolute;left:14px;top:14px;display:flex;gap:7px;flex-wrap:wrap}
+.tag360{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--paper);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;letter-spacing:.03em}
+.stage-hint{position:absolute;right:14px;bottom:14px;font-family:var(--f-m);font-size:11px;color:var(--stage-ink);background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:4px 12px;pointer-events:none}
+.stage-boot{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-m);font-size:12px;color:var(--stage-ink)}
+.rail{display:flex;gap:8px;padding:12px;overflow-x:auto;border-top:var(--bw) solid var(--line);background:var(--card-2)}
+.rail button{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--card);border:var(--bw) solid var(--line);border-radius:999px;padding:5px 15px 5px 5px;cursor:pointer;font-size:13.5px;font-weight:700;white-space:nowrap;transition:.12s}
+.rail button i{width:26px;height:26px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line-soft);display:block;flex:0 0 auto;background-size:cover;background-position:center}
+.rail button:hover{background:var(--spark-soft)}
+.rail button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.panel{padding:24px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel-top{display:flex;flex-direction:column;gap:9px}
+.panel h2{font-size:27px}
+.panel .desc{font-size:14.5px;color:var(--ink-2)}
+.priceline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.priceline .amt{font-family:var(--f-d);font-weight:800;font-size:38px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.priceline .was{font-family:var(--f-m);font-size:14px;color:var(--ink-3);text-decoration:line-through}
+.opt{display:flex;flex-direction:column;gap:9px}
+.opt-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.opt-h span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.opt-h b{font-size:13px;font-weight:600;color:var(--ink-2)}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.size{border:var(--bw) solid var(--line);border-radius:var(--r-s);background:var(--card);padding:10px 6px;cursor:pointer;text-align:center;display:flex;flex-direction:column;gap:2px;transition:.12s}
+.size b{font-family:var(--f-d);font-size:17px;font-weight:800}
+.size em{font-style:normal;font-family:var(--f-m);font-size:10.5px;color:var(--ink-3)}
+.size:hover{background:var(--spark-soft)}
+.size[aria-pressed="true"]{background:var(--spark);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
+.size[aria-pressed="true"] em{color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:var(--bw) solid var(--line);border-radius:var(--r-s);background:var(--card);padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:5px;text-align:left}
+.slot[aria-pressed="true"]{box-shadow:var(--hard-sm)}
+.slot .chip{height:26px;border-radius:5px;border:1px solid rgba(25,21,32,.25)}
+.slot em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.sw{aspect-ratio:1;border-radius:6px;border:1px solid rgba(25,21,32,.3);cursor:pointer;padding:0;position:relative}
+.sw[aria-pressed="true"]::after{content:"";position:absolute;inset:-4px;border:var(--bw) solid var(--ink);border-radius:9px}
+.panel-foot{display:flex;flex-direction:column;gap:10px;border-top:var(--bw) dashed var(--line-soft);padding-top:16px;margin-top:auto}
+.ships{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--ink-2)}
+.ships i{width:8px;height:8px;border-radius:50%;background:var(--jade);flex:0 0 auto}
+
+/* ---------- strips & sections ---------- */
+.strip{border-block:var(--bw) solid var(--line);background:var(--spark);overflow:hidden}
+.strip-in{display:flex;gap:44px;padding-block:13px;white-space:nowrap;font-family:var(--f-d);font-weight:800;font-size:15px;letter-spacing:.01em;color:#191520;animation:slide 30s linear infinite;width:max-content}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip-in span{display:inline-flex;gap:44px}
+@media (prefers-reduced-motion:reduce){.strip-in{animation:none}}
+
+.sec{padding-block:72px}
+.sec.tight{padding-block:56px}
+.sec-alt{background:var(--paper-2);border-block:var(--bw) solid var(--line)}
+.sec-head{max-width:62ch;margin-bottom:34px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.sec-head h2{font-size:clamp(28px,4.4vw,44px)}
+.sec-head p{color:var(--ink-2);font-size:16.5px}
+
+/* shop grid */
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){.shop{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.shop{grid-template-columns:1fr}}
+.prod{display:flex;flex-direction:column;background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r-m);overflow:hidden;box-shadow:var(--hard);transition:transform .14s,box-shadow .14s}
+.prod:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+.prod .shot{aspect-ratio:1/.85;background:radial-gradient(115% 95% at 50% 6%,var(--stage-a),var(--stage-b));position:relative;border-bottom:var(--bw) solid var(--line)}
+.prod .shot img{width:100%;height:100%;object-fit:cover}
+.prod .flag{position:absolute;left:12px;top:12px;background:var(--coral);color:var(--coral-ink);border:var(--bw) solid var(--line);border-radius:999px;padding:3px 11px;font-size:11px;font-weight:700}
+.prod-b{padding:16px 16px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.prod-b h3{font-size:19px}
+.prod-b p{font-size:13.5px;color:var(--ink-2);flex:1}
+.prod-price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-family:var(--f-m);font-size:13px;color:var(--ink-3)}
+.prod-price b{font-family:var(--f-d);font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r-m);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--hard)}
+.step .n{width:36px;height:36px;border:var(--bw) solid var(--line);border-radius:10px;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:17px;background:var(--spark);color:#191520}
+.step h3{font-size:17.5px}
+.step p{font-size:14px;color:var(--ink-2)}
+.step .when{font-family:var(--f-m);font-size:11.5px;color:var(--ink-3);margin-top:auto;padding-top:6px}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
+@media (max-width:760px){.ba{grid-template-columns:1fr;gap:14px}}
+.ba-card{border:var(--bw) solid var(--line);border-radius:var(--r-m);overflow:hidden;background:var(--card);box-shadow:var(--hard)}
+.ba-card .lab{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-bottom:var(--bw) solid var(--line);font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--card-2)}
+.ba-card .body{aspect-ratio:1/.8;display:grid;place-items:center;background:radial-gradient(115% 95% at 50% 6%,var(--stage-a),var(--stage-b))}
+.ba-card .body img{width:100%;height:100%;object-fit:cover}
+.ba-arrow{display:grid;place-items:center;width:58px;height:58px;border:var(--bw) solid var(--line);border-radius:50%;background:var(--spark);font-size:22px;box-shadow:var(--hard-sm);justify-self:center}
+@media (max-width:760px){.ba-arrow{transform:rotate(90deg)}}
+
+/* bulk band */
+.bulk{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;background:var(--plum);color:#F6F1EA;border:var(--bw) solid var(--line);border-radius:var(--r-l);padding:36px;box-shadow:6px 6px 0 var(--line)}
+@media (max-width:820px){.bulk{grid-template-columns:1fr;padding:26px;gap:22px}}
+.bulk h2{font-size:clamp(26px,3.6vw,38px)}
+.bulk p{color:#C8BFD4;margin-top:12px;font-size:15.5px}
+.bulk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bulk-grid div{border:var(--bw) solid #4A3A5E;border-radius:var(--r-s);padding:14px}
+.bulk-grid b{display:block;font-family:var(--f-d);font-size:24px;font-weight:800;letter-spacing:-.02em}
+.bulk-grid span{font-size:12.5px;color:#B3A8C1}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:860px){.revs{grid-template-columns:1fr}}
+.rev{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r-m);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--hard)}
+.rev .stars{color:var(--spark);font-size:16px;letter-spacing:2px;-webkit-text-stroke:1px var(--line)}
+.rev p{font-size:14.5px;color:var(--ink-2)}
+.rev footer{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.ph{display:inline-block;font-family:var(--f-m);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);border:1px dashed var(--coral);border-radius:999px;padding:2px 9px}
+
+/* faq */
+details{border:var(--bw) solid var(--line);border-radius:var(--r-m);background:var(--card);margin-bottom:10px;box-shadow:var(--hard-sm)}
+summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-d);font-size:22px;color:var(--coral);line-height:1}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 18px 18px;color:var(--ink-2);font-size:14.5px;max-width:74ch}
+
+/* order */
+.order{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media (max-width:860px){.order{grid-template-columns:1fr}}
+.form{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r-l);padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--hard)}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.form .row{grid-template-columns:1fr}}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.form input,.form textarea,.form select{background:var(--card-2);border:var(--bw) solid var(--line);border-radius:var(--r-s);padding:11px 13px;font-family:var(--f-b);font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);width:100%}
+.form textarea{resize:vertical;min-height:88px}
+.form .note{font-size:12px;color:var(--ink-3);line-height:1.5}
+.brief{font-family:var(--f-m);font-size:12.5px;background:var(--card);border:var(--bw) dashed var(--line);border-radius:var(--r-m);padding:16px;white-space:pre-wrap;color:var(--ink-2);line-height:1.75;overflow-x:auto}
+.reach{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.reach a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r-m);padding:14px 16px;font-weight:600;box-shadow:var(--hard-sm)}
+.reach a em{font-style:normal;font-family:var(--f-m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);min-width:74px}
+.reach a:hover{background:var(--spark-soft)}
+
+/* footer */
+.foot{border-top:var(--bw) solid var(--line);background:var(--ink);color:var(--paper);padding-block:42px 48px}
+.foot .brand{color:var(--paper)}
+.foot .brand small{color:#9C93A8}
+.foot-in{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.foot p{font-size:13.5px;color:#A79DB3;max-width:42ch;margin-top:12px}
+.foot nav{display:flex;flex-wrap:wrap;gap:16px 22px;font-size:14px;font-weight:600}
+.foot nav a{color:#D6CFDE;text-decoration:none}
+.foot nav a:hover{color:var(--spark)}
+
+/* floating whatsapp */
+.wa{position:fixed;right:16px;bottom:16px;z-index:70;display:inline-flex;align-items:center;gap:9px;background:var(--jade);color:#fff;border:var(--bw) solid var(--line);border-radius:999px;padding:12px 18px;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:var(--hard)}
+.wa:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+@media (max-width:520px){.wa{padding:12px 14px}.wa span{display:none}}
+</style>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <span class="mk" aria-hidden="true">
+        <svg class="spk" width="17" height="17" viewBox="0 0 24 24" fill="#191520"><path d="M12 0l2.6 8.1L23 12l-8.4 3.9L12 24l-2.6-8.1L1 12l8.4-3.9z"/></svg>
+      </span>
+      <span>Sparky 3D<small>Craft Co</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#studio">Design yours</a>
+      <a href="#shop">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#bulk">Corporate</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">&#9681;</button>
+    <a class="btn sm" href="#order">Start my figurine</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="wrap hero">
+  <div class="hero-in">
+    <div>
+      <span class="pill spark"><svg class="spk" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.1L23 12l-8.4 3.9L12 24l-2.6-8.1L1 12l8.4-3.9z"/></svg> Free preview before you pay</span>
+      <h1>Send us a photo. Get back a <mark>tiny you</mark> you can hold.</h1>
+      <p class="sub">Mini&#8209;me figurines, deity murtis, pets and corporate awards &mdash; sculpted from your photo, printed in full colour, delivered across India. Spin every product below in 3D before you order.</p>
+      <div class="hero-chips">
+        <span class="pill">7&#8209;day make time</span>
+        <span class="pill">13 / 15 / 18 cm</span>
+        <span class="pill jade">Free delivery in India</span>
+      </div>
+    </div>
+    <div class="hero-side">
+      <a class="btn" href="#studio">Design yours in 3D</a>
+      <a class="btn ghost" href="#shop">See the shop</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCT + 3D VIEWER ================= -->
+<section class="wrap" id="studio" style="padding-bottom:26px">
+  <div class="pdp">
+    <div class="viewer">
+      <div class="stage" id="stage">
+        <div class="stage-badge">
+          <span class="tag360">&#8635; 360&deg; view</span>
+          <span class="tag360" id="stageName" style="background:var(--card);color:var(--ink);border:2px solid var(--line)">&nbsp;</span>
+        </div>
+        <span class="stage-hint" id="stageHint">drag to spin</span>
+        <div class="stage-boot" id="stageBoot">Loading 3D preview&hellip;</div>
+      </div>
+      <div class="rail" id="rail" role="group" aria-label="Choose a product"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <span class="eyebrow" id="pTag">&nbsp;</span>
+        <h2 id="pName">&nbsp;</h2>
+        <p class="desc" id="pDesc">&nbsp;</p>
+      </div>
+
+      <div class="priceline">
+        <span class="amt" id="pPrice">&mdash;</span>
+        <span class="was" id="pWas"></span>
+      </div>
+
+      <div class="opt">
+        <div class="opt-h"><span>Size</span><b id="sizeNote">Height of the figure</b></div>
+        <div class="sizes" id="sizes"></div>
+      </div>
+
+      <div class="opt">
+        <div class="opt-h"><span>Colours</span><b id="slotNote">Pick a part, then a colour</b></div>
+        <div class="slots" id="slots"></div>
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="panel-foot">
+        <div class="ships"><i></i><span id="shipNote">Ready in 7 days &middot; free delivery across India</span></div>
+        <a class="btn wide" href="#order" id="toOrder">Start my figurine &rarr;</a>
+        <p class="note" style="font-size:12px;color:var(--ink-3);text-align:center">No payment until you approve the preview</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip-in">
+    <span>
+      <em style="font-style:normal">FREE PREVIEW FIRST</em><em style="font-style:normal">&#9733;</em>
+      <em style="font-style:normal">FULL&#8209;COLOUR 3D PRINTED</em><em style="font-style:normal">&#9733;</em>
+      <em style="font-style:normal">MADE IN INDIA</em><em style="font-style:normal">&#9733;</em>
+      <em style="font-style:normal">UNLIMITED REVISIONS</em><em style="font-style:normal">&#9733;</em>
+      <em style="font-style:normal">CORPORATE GIFTING</em><em style="font-style:normal">&#9733;</em>
+    </span>
+    <span>
+      <em style="font-style:normal">FREE PREVIEW FIRST</em><em style="font-style:normal">&#9733;</em>
+      <em style="font-style:normal">FULL&#8209;COLOUR 3D PRINTED</em><em style="font-style:normal">&#9733;</em>
+      <em style="font-style:normal">MADE IN INDIA</em><em style="font-style:normal">&#9733;</em>
+      <em style="font-style:normal">UNLIMITED REVISIONS</em><em style="font-style:normal">&#9733;</em>
+      <em style="font-style:normal">CORPORATE GIFTING</em><em style="font-style:normal">&#9733;</em>
+    </span>
+  </div>
+</div>
+
+<!-- ================= SHOP ================= -->
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The shop</span>
+      <h2>Six things we make. Every one spins in 3D.</h2>
+      <p>Tap any product to load it into the viewer above, then pick your size and colours.</p>
+    </div>
+    <div class="shop" id="shopGrid"></div>
+  </div>
+</section>
+
+<!-- ================= HOW ================= -->
+<section class="sec sec-alt" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Four steps. You only pay at step three.</h2>
+      <p>The preview is free and the revisions are unlimited. Nothing goes on the printer until you say it looks like them.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="n">1</span>
+        <h3>Send a photo</h3>
+        <p>Two clear phone photos on WhatsApp &mdash; one straight on, one at an angle. Daylight, no sunglasses. That is the whole ask.</p>
+        <span class="when">Takes you 2 minutes</span>
+      </article>
+      <article class="step">
+        <span class="n">2</span>
+        <h3>See it free</h3>
+        <p>We send back a colour preview of your figurine. Want the shirt changed, the pose fixed, a saree instead? Say so &mdash; revisions are unlimited and still free.</p>
+        <span class="when">Back within 24 hours</span>
+      </article>
+      <article class="step">
+        <span class="n">3</span>
+        <h3>Approve &amp; pay</h3>
+        <p>Happy with it? Pick 13, 15 or 18 cm, add your engraving, and pay. This is the first time money changes hands.</p>
+        <span class="when">Your call, no deadline</span>
+      </article>
+      <article class="step">
+        <span class="n">4</span>
+        <h3>Printed &amp; posted</h3>
+        <p>Printed in full colour, seams cleaned by hand, mounted on a nameplate and packed in foam. Tracked courier, free anywhere in India.</p>
+        <span class="when">7 days to your door</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Straight talk</span>
+      <h2>What you send, and what actually comes back.</h2>
+      <p>A figurine is a <strong>stylised</strong> version of a person, not a shrunken photograph. Fine details get simplified so they survive printing and handling &mdash; thin glasses get thicker, loose hair gets shaped, tiny patterns get dropped. That is what makes it printable, and we would rather say it up front.</p>
+    </div>
+    <div class="ba">
+      <div class="ba-card">
+        <div class="lab"><span>What you send</span><span class="mono" style="color:var(--ink-3)">JPG from your phone</span></div>
+        <div class="body">
+          <svg viewBox="0 0 320 256" width="100%" height="100%" role="img" aria-label="Illustration of a phone photo of two people">
+            <rect width="320" height="256" fill="none"/>
+            <rect x="96" y="30" width="128" height="196" rx="14" fill="#CFC5B6" stroke="#191520" stroke-width="3"/>
+            <rect x="104" y="46" width="112" height="164" rx="6" fill="#8FA9C4"/>
+            <circle cx="140" cy="118" r="20" fill="#E0AC7E" stroke="#191520" stroke-width="2.5"/>
+            <path d="M112 196c0-22 12-38 28-38s28 16 28 38z" fill="#C0392B" stroke="#191520" stroke-width="2.5"/>
+            <circle cx="182" cy="112" r="18" fill="#B9855F" stroke="#191520" stroke-width="2.5"/>
+            <path d="M158 196c0-21 11-36 24-36s24 15 24 36z" fill="#2F5D8C" stroke="#191520" stroke-width="2.5"/>
+            <circle cx="160" cy="220" r="5" fill="#191520"/>
+          </svg>
+        </div>
+      </div>
+      <div class="ba-arrow" aria-hidden="true">&rarr;</div>
+      <div class="ba-card">
+        <div class="lab"><span>What you get</span><span class="mono" style="color:var(--jade)">printed, in colour</span></div>
+        <div class="body"><img id="baShot" alt="3D preview of the finished couple figurine"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BULK ================= -->
+<section class="sec tight" id="bulk">
+  <div class="wrap">
+    <div class="bulk">
+      <div>
+        <span class="pill" style="background:#3E2B52;border-color:#5E4A73;color:#F6F1EA">Corporate &amp; bulk</span>
+        <h2 style="margin-top:14px">Awards, mascots and joining gifts your team actually keeps.</h2>
+        <p>One sculpt, many prints. We match your brand colours to real filament, engrave names on every base, and invoice with GST. Minimum 25 units for bulk pricing &mdash; smaller runs are welcome at standard rates.</p>
+        <a class="btn" style="margin-top:20px" href="#order">Ask for a rate card</a>
+      </div>
+      <div class="bulk-grid">
+        <div><b>25+</b><span>units for bulk pricing</span></div>
+        <div><b>&#8377;2,499</b><span>per unit, from</span></div>
+        <div><b>10&ndash;14</b><span>days for a full run</span></div>
+        <div><b>GST</b><span>invoice, PO accepted</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="sec sec-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Reviews &nbsp;<span class="ph">Replace with your real ones</span></span>
+      <h2>Gifts that get put on a shelf, not in a drawer.</h2>
+    </div>
+    <div class="revs">
+      <article class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Example review slot. Paste a real customer message here &mdash; the best ones name the occasion and say what they were worried about before ordering.</p><footer>Customer name &middot; City &middot; Couple figurine</footer></article>
+      <article class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Example review slot. A short one works well in the middle. Screenshots of real WhatsApp messages convert better than typed quotes &mdash; ask permission first.</p><footer>Customer name &middot; City &middot; Ganesha murti</footer></article>
+      <article class="rev"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Example review slot. Finish with a corporate or repeat order, because that is the proof that matters to someone about to buy 25 units.</p><footer>Manager name &middot; Company &middot; Bulk awards</footer></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec" id="faq">
+  <div class="wrap" style="max-width:880px">
+    <div class="sec-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Everything people ask before ordering.</h2>
+    </div>
+    <details open><summary>Is the preview really free?</summary><p>Yes. You send photos, we send back a colour preview of your figurine, and you can ask for changes as many times as you need. You pay only when you approve one and place the order. If you never like it, you never pay.</p></details>
+    <details><summary>How close will it look to the person?</summary><p>It is a stylised figurine, not a 3D scan &mdash; think a well&#8209;made cartoon of that person rather than a miniature photograph. Faces read best at 15 cm and 18 cm. You will see the preview before anything is printed, so you decide whether it is close enough.</p></details>
+    <details><summary>What photos work best?</summary><p>Two or three daylight photos: one straight&#8209;on, one at a slight angle, and a full&#8209;body one if the clothing matters. Avoid heavy filters, sunglasses and group photos where the face is small. Ordinary phone photos are perfect.</p></details>
+    <details><summary>Can you make a specific deity or family murti?</summary><p>Yes. Send a photo of the form you want and we match the posture, ornaments and vahana. Traditional colours &mdash; gold, vermilion, jade, marigold &mdash; are always in stock.</p></details>
+    <details><summary>Is the colour painted on?</summary><p>No. The colour is in the plastic itself, printed in during the build, so it will not chip off the way paint does. It stays bright on a shelf for years.</p></details>
+    <details><summary>How strong is it? Can a child play with it?</summary><p>It is sturdy for display and normal handling, but it is a keepsake, not a toy &mdash; thin parts like fingers or a trunk can snap on a hard fall. If it is for a child, tell us and we will thicken the design.</p></details>
+    <details><summary>How long does it take?</summary><p>About 7 days to make once you approve, plus 2&ndash;5 days for delivery. The preview itself usually comes back within 24 hours. Rush orders are possible &mdash; ask before you order.</p></details>
+    <details><summary>What if it arrives damaged?</summary><p>Send us a photo within 48 hours of delivery and we reprint and reship it free. Courier damage is on us, not you.</p></details>
+    <details><summary>Do you ship outside India?</summary><p>Yes, at actual courier cost. Figurines are light but bulky, so international shipping is usually the biggest line on the bill &mdash; we quote it to you before you pay.</p></details>
+  </div>
+</section>
+
+<!-- ================= ORDER ================= -->
+<section class="sec sec-alt" id="order">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Start your order</span>
+      <h2>Tell us who we are shrinking.</h2>
+      <p>Fill this in and it writes your order note below. Copy it into WhatsApp with your photos attached &mdash; that is the fastest way to get your free preview.</p>
+    </div>
+    <div class="order">
+      <form class="form" id="briefForm" novalidate>
+        <div class="row">
+          <label for="qName">Your name<input id="qName" type="text" placeholder="Priya S." autocomplete="name"></label>
+          <label for="qReach">Phone or email<input id="qReach" type="text" placeholder="how we reply" autocomplete="off"></label>
+        </div>
+        <div class="row">
+          <label for="qWhat">Product<select id="qWhat"></select></label>
+          <label for="qWhen">Needed by<input id="qWhen" type="text" placeholder="e.g. 14 Nov, Diwali"></label>
+        </div>
+        <label for="qEngrave">Engraving on the base<input id="qEngrave" type="text" placeholder="Balaji &amp; Aishu &middot; since 2011"></label>
+        <label for="qNotes">Anything else<textarea id="qNotes" placeholder="Clothing, pose, colours, the occasion, who it is a gift for..."></textarea></label>
+        <button class="btn wide" type="button" id="copyBrief">Copy my order note</button>
+        <p class="note" id="formNote">Nothing is sent from this page &mdash; copying puts the text on your clipboard so you stay in control of it.</p>
+      </form>
+      <div>
+        <span class="eyebrow">Your order note</span>
+        <pre class="brief" id="briefOut" style="margin-top:10px">Fill the form and your note appears here.</pre>
+        <div class="reach">
+          <a href="#" id="waLink"><em>WhatsApp</em><span>+91 00000 00000 &mdash; add your number</span></a>
+          <a href="#" id="mailLink"><em>Email</em><span>hello@sparky3d.in &mdash; add your address</span></a>
+          <a href="#" id="igLink"><em>Instagram</em><span>@sparky3dcraftco &mdash; add your handle</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="#top">
+        <span class="mk" aria-hidden="true">
+          <svg class="spk" width="17" height="17" viewBox="0 0 24 24" fill="#191520"><path d="M12 0l2.6 8.1L23 12l-8.4 3.9L12 24l-2.6-8.1L1 12l8.4-3.9z"/></svg>
+        </span>
+        <span>Sparky 3D<small>Craft Co</small></span>
+      </a>
+      <p>Custom 3D&#8209;printed mini&#8209;me figurines, deity murtis, pet portraits and corporate awards. <span class="ph">Add your city, GSTIN and policy pages</span></p>
+    </div>
+    <nav>
+      <a href="#studio">Design yours</a>
+      <a href="#shop">Shop</a>
+      <a href="#how">How it works</a>
+      <a href="#bulk">Corporate</a>
+      <a href="#faq">FAQ</a>
+      <a href="#order">Start an order</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="wa" href="#order" id="waFloat">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.7 15L2 22l5.2-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1 2.1-.2 3.4a10 10 0 003.9 3.6c1.7.7 2.4.8 3.2.7.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1z"/></svg>
+  <span>Chat with us</span>
+</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+var root = document.documentElement;
+document.getElementById("themeBtn").addEventListener("click", function(){
+  var cur = root.getAttribute("data-theme");
+  if(!cur){ cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+  root.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+});
+
+/* ---------------- colour shelf ---------------- */
+var FILAMENTS = [
+  {n:"Ivory",       h:"#F4F1E8"},
+  {n:"Cream",       h:"#E7D9BB"},
+  {n:"Gold",        h:"#C9A227"},
+  {n:"Saffron",     h:"#EF8A21"},
+  {n:"Vermilion",   h:"#CF3A28"},
+  {n:"Marigold",    h:"#F2B705"},
+  {n:"Rose",        h:"#E58A94"},
+  {n:"Skin Light",  h:"#E8B48C"},
+  {n:"Skin Warm",   h:"#C98B5E"},
+  {n:"Skin Deep",   h:"#8B5A38"},
+  {n:"Jade",        h:"#2E8B62"},
+  {n:"Peacock",     h:"#1F6F8B"},
+  {n:"Indigo",      h:"#31408C"},
+  {n:"Lavender",    h:"#9C7CD6"},
+  {n:"Slate",       h:"#4A4B55"},
+  {n:"Black",       h:"#1B1B1F"}
+];
+
+/* ---------------- products ---------------- */
+var SIZES = [
+  {cm:13, k:0.86, lab:"palm size"},
+  {cm:15, k:1.00, lab:"most picked"},
+  {cm:18, k:1.20, lab:"gift size"}
+];
+
+var PRODUCTS = [
+  { id:"minime", name:"Mini-Me Figurine", rail:"Mini-Me", tag:"Best seller", flag:"Best seller",
+    desc:"One person, standing, in the clothes from your photo. Mounted on a black nameplate with your engraving.",
+    card:"The one everyone orders first. Birthdays, farewells, and the colleague who is finally retiring.",
+    prices:[3999, 4799, 5999],
+    slotNames:["Nameplate","Top","Trousers","Skin"],
+    colors:["#1B1B1F","#31408C","#4A4B55","#E8B48C"] },
+
+  { id:"couple", name:"Couple Figurine", rail:"Couple", tag:"Wedding favourite", flag:"Wedding pick",
+    desc:"Two figures on one engraved plate. Names and the date go on the front, exactly as you write them.",
+    card:"Anniversaries, weddings and engagements. The gift people photograph and put on the TV unit.",
+    prices:[6999, 7999, 9499],
+    slotNames:["Nameplate","Her outfit","His outfit","Skin"],
+    colors:["#1B1B1F","#CF3A28","#31408C","#E8B48C"] },
+
+  { id:"ganesha", name:"Deity Murti", rail:"Murti", tag:"Made to your reference", flag:"Festival ready",
+    desc:"Ganesha, Lakshmi, Krishna or your family's own form. Posture and ornaments matched from your reference photo.",
+    card:"Printed in gold and vermilion that will not flake off the crown, unlike painted resin.",
+    prices:[3499, 4299, 5299],
+    slotNames:["Plinth","Body","Ornaments","Eyes"],
+    colors:["#C9A227","#CF3A28","#F2B705","#F4F1E8"] },
+
+  { id:"pet", name:"Pet Portrait", rail:"Pet", tag:"Any breed", flag:"Coat matched",
+    desc:"Dogs, cats and the occasional parrot. We match the coat pattern block by block and engrave the collar tag.",
+    card:"Our most requested memorial piece. Send a photo with the ears up and the markings clear.",
+    prices:[3299, 3999, 4899],
+    slotNames:["Nameplate","Coat","Collar","Muzzle"],
+    colors:["#1B1B1F","#C98B5E","#CF3A28","#E7D9BB"] },
+
+  { id:"bust", name:"Portrait Bust", rail:"Bust", tag:"Desk scale", flag:"Best value",
+    desc:"Head and shoulders on a classical plinth. All the print height goes into the face, so it reads clearly even at 13 cm.",
+    card:"Founders, grandparents, graduations. Looks deliberate on a desk in a way a full figure sometimes does not.",
+    prices:[2999, 3599, 4499],
+    slotNames:["Plinth","Shoulders","Hair","Skin"],
+    colors:["#1B1B1F","#F4F1E8","#4A4B55","#E8B48C"] },
+
+  { id:"custom", name:"Custom & Corporate", rail:"Custom", tag:"Bring a sketch", flag:"Bulk 25+",
+    desc:"Awards, mascots, logos, trophies, cake toppers, replacement parts. Brand colours matched to real filament.",
+    card:"The half of the business that is not people. Priced per unit and it drops sharply past 25.",
+    prices:[2499, 2999, 3699],
+    slotNames:["Base","Form","Accent","Inlay"],
+    colors:["#1B1B1F","#2E8B62","#C9A227","#F4F1E8"] }
+];
+
+var state = { prod:PRODUCTS[0], size:1, slot:1 };
+var palette = {};
+PRODUCTS.forEach(function(p){ palette[p.id] = p.colors.slice(); });
+var inr = new Intl.NumberFormat("en-IN", { maximumFractionDigits:0 });
+
+/* ---------------- three.js ---------------- */
+var stageEl = document.getElementById("stage");
+var boot = document.getElementById("stageBoot");
+var renderer, scene, camera, root3d, current = null, currentMats = null;
+var layerU = { value: 1 };
+var hasThree = (typeof THREE !== "undefined");
+
+function makeMat(hex){
+  var m = new THREE.MeshStandardMaterial({ color:new THREE.Color(hex), roughness:0.6, metalness:0.03 });
+  m.onBeforeCompile = function(sh){
+    sh.uniforms.uLayer = layerU;
+    sh.vertexShader = "varying float vLY;\n" + sh.vertexShader.replace(
+      "#include <begin_vertex>", "#include <begin_vertex>\n  vLY = position.y;");
+    sh.fragmentShader = "varying float vLY;\nuniform float uLayer;\n" + sh.fragmentShader.replace(
+      "#include <dithering_fragment>",
+      "#include <dithering_fragment>\n  float _f = fract(vLY / 0.055);\n  float _b = 1.0 - uLayer * 0.11 * smoothstep(0.35, 1.0, abs(_f - 0.5) * 2.0);\n  gl_FragColor.rgb *= _b;");
+  };
+  return m;
+}
+function lathe(pts, mat, seg){
+  return new THREE.Mesh(new THREE.LatheGeometry(pts.map(function(p){ return new THREE.Vector2(p[0],p[1]); }), seg || 40), mat);
+}
+function ball(r, mat, seg){ return new THREE.Mesh(new THREE.SphereGeometry(r, seg||26, (seg||26)/2), mat); }
+function tube(pts, r, mat){
+  var c = new THREE.CatmullRomCurve3(pts.map(function(p){ return new THREE.Vector3(p[0],p[1],p[2]); }));
+  return new THREE.Mesh(new THREE.TubeGeometry(c, 26, r, 12, false), mat);
+}
+function cyl(rt, rb, h, mat){ return new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 22), mat); }
+function box(w, h, d, mat){ return new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); }
+function put(m, x, y, z){ m.position.set(x||0, y||0, z||0); return m; }
+
+/* the signature black nameplate the figures stand on */
+function plate(mat, w, d){
+  var g = new THREE.Group();
+  var b = box(w || 5.6, .55, d || 3.6, mat); put(b, 0, .275, 0); g.add(b);
+  var t = box((w||5.6) - .7, .18, (d||3.6) - .7, mat); put(t, 0, .64, 0); g.add(t);
+  return g;
+}
+
+function bGanesha(M){
+  var g = new THREE.Group();
+  g.add(lathe([[0,0],[2.75,0],[2.85,.22],[2.6,.45],[2.25,.6],[2.4,.82],[2.05,1.0],[0,1.0]], M[0]));
+  var legs = new THREE.Mesh(new THREE.TorusGeometry(1.55,.58,12,30), M[2]);
+  legs.rotation.x = Math.PI/2; legs.scale.set(1,1,.62); put(legs,0,1.45,.15); g.add(legs);
+  g.add(lathe([[0,1.15],[1.45,1.4],[1.95,2.15],[1.82,2.95],[1.4,3.45],[1.05,3.72],[.7,3.85],[0,3.9]], M[1]));
+  var sh = ball(1.12, M[1]); sh.scale.set(1.25,.72,.9); put(sh,0,3.72,0); g.add(sh);
+  var hd = ball(1.35, M[1]); hd.scale.set(1,.96,.94); put(hd,0,4.95,0); g.add(hd);
+  [-1,1].forEach(function(s){ var e = ball(1.02, M[1]); e.scale.set(.22,1.05,.78); put(e,s*1.32,4.85,-.12); e.rotation.z = s*.12; g.add(e); });
+  g.add(tube([[0,4.55,1.05],[0,4.0,1.5],[.25,3.35,1.6],[.75,2.9,1.35],[.95,2.5,.95]], .3, M[1]));
+  g.add(put(ball(.26,M[1]), .95, 2.42, .9));
+  [-1,1].forEach(function(s){ g.add(tube([[s*1.1,3.9,.35],[s*1.75,3.3,.6],[s*1.7,2.6,.95],[s*1.2,2.25,1.1]], .26, M[1])); });
+  var mo = ball(.32, M[2]); put(mo,1.15,2.2,1.15); mo.scale.set(1,1.15,1); g.add(mo);
+  g.add(put(new THREE.Mesh(new THREE.ConeGeometry(.92,1.75,24), M[2]), 0, 6.35, 0));
+  g.add(put(ball(.22,M[2]), 0, 7.32, 0));
+  g.add(put(lathe([[0,0],[1.3,.12],[1.22,.3],[0,.32]], M[2], 24), 0, 5.72, 0));
+  [-1,1].forEach(function(s){ var e = ball(.16,M[3]); e.scale.set(1,.72,.6); put(e,s*.45,5.12,1.18); g.add(e); });
+  g.add(put(ball(.13,M[3]), 0, 5.62, 1.22));
+  return g;
+}
+
+function bPerson(M, o){
+  o = o || {};
+  var g = new THREE.Group();
+  var y0 = 0;
+  if(!o.noBase){ g.add(plate(M[0])); y0 = .73; }
+  if(o.skirt){
+    g.add(lathe([[0,y0],[1.7,y0+.05],[1.5,y0+1.4],[1.15,y0+2.6],[.95,y0+3.2],[0,y0+3.25]], M[2]));
+  } else {
+    [-1,1].forEach(function(s){
+      g.add(put(cyl(.46,.58,3.1,M[2]), s*.52, y0+1.6, 0));
+      var sh = ball(.5, M[0]); sh.scale.set(.85,.5,1.35); put(sh, s*.52, y0+.18, .25); g.add(sh);
+    });
+  }
+  var tt = y0 + 6.1;
+  g.add(lathe([[0,y0+2.9],[1.18,y0+3.15],[1.32,y0+4.3],[1.26,y0+5.2],[1.02,y0+5.85],[.62,y0+6.1],[0,y0+6.12]], M[1]));
+  [-1,1].forEach(function(s){
+    g.add(tube([[s*1.1,tt-.35,0],[s*1.5,tt-1.3,.12],[s*1.42,tt-2.2,.3]], .27, M[1]));
+    g.add(put(ball(.29,M[3]), s*1.4, tt-2.42, .34));
+  });
+  g.add(put(cyl(.38,.42,.55,M[3]), 0, tt+.18, 0));
+  var hd = ball(1.02, M[3]); hd.scale.set(1,1.1,.98); put(hd,0,tt+1.35,0); g.add(hd);
+  var hair = new THREE.Mesh(new THREE.SphereGeometry(1.08,26,18,0,Math.PI*2,0,o.skirt?1.9:1.25), M[0]);
+  hair.scale.set(1,1.12,1); put(hair,0,tt+1.35,o.skirt?-.04:0); g.add(hair);
+  [-1,1].forEach(function(s){ var e = ball(.11,M[0]); e.scale.set(1,.8,.5); put(e,s*.34,tt+1.4,.92); g.add(e); });
+  return g;
+}
+
+function bCouple(M){
+  var g = new THREE.Group();
+  g.add(plate(M[0], 8.2, 4.2));
+  var her = bPerson([M[0],M[1],M[1],M[3]], { skirt:true, noBase:true });
+  her.scale.setScalar(.92); put(her,-1.45,.73,0); her.rotation.y = .28; g.add(her);
+  var him = bPerson([M[0],M[2],M[2],M[3]], { noBase:true });
+  put(him,1.5,.73,0); him.rotation.y = -.28; g.add(him);
+  return g;
+}
+
+function bPet(M){
+  var g = new THREE.Group();
+  g.add(plate(M[0], 7.0, 4.0));
+  var y = .73;
+  var b1 = ball(1.5,M[1]); b1.scale.set(1.5,1.05,1.05); put(b1,-.15,y+2.1,0); g.add(b1);
+  var b2 = ball(1.3,M[1]); b2.scale.set(1,1.1,1.05); put(b2,-1.55,y+2.05,0); g.add(b2);
+  [[1.0,.75],[1.0,-.75],[-1.55,.7],[-1.55,-.7]].forEach(function(p){
+    g.add(put(cyl(.35,.42,1.75,M[1]), p[0], y+.88, p[1]));
+    g.add(put(ball(.42,M[0]), p[0], y+.13, p[1]+.12));
+  });
+  var nk = cyl(.62,.8,1.2,M[1]); put(nk,1.55,y+2.85,0); nk.rotation.z = -.32; g.add(nk);
+  g.add(put(new THREE.Mesh(new THREE.TorusGeometry(.72,.16,10,24), M[2]), 1.42, y+2.6, 0));
+  var hd = ball(1.05,M[1]); hd.scale.set(1.05,1,1); put(hd,2.0,y+3.7,0); g.add(hd);
+  var sn = ball(.6,M[3]); sn.scale.set(1.25,.72,.8); put(sn,2.95,y+3.4,0); g.add(sn);
+  g.add(put(ball(.19,M[0]), 3.5, y+3.5, 0));
+  [-1,1].forEach(function(s){
+    var ear = ball(.62,M[2]); ear.scale.set(.28,1.05,.72); put(ear,1.72,y+4.45,s*.68); ear.rotation.z = .3; g.add(ear);
+    var ey = ball(.15,M[0]); ey.scale.set(1,1,.7); put(ey,2.65,y+3.95,s*.5); g.add(ey);
+  });
+  g.add(tube([[-2.6,y+2.45,0],[-3.3,y+3.05,0],[-3.5,y+3.85,.2]], .22, M[1]));
+  return g;
+}
+
+function bBust(M){
+  var g = new THREE.Group();
+  g.add(lathe([[0,0],[2.35,0],[2.45,.5],[2.1,.75],[1.9,1.1],[2.0,1.35],[0,1.4]], M[0]));
+  g.add(lathe([[0,1.3],[2.3,1.7],[2.45,2.9],[2.0,3.9],[1.35,4.5],[.85,4.8],[0,4.85]], M[1]));
+  g.add(put(cyl(.52,.62,.9,M[3]), 0, 5.1, 0));
+  var hd = ball(1.32,M[3]); hd.scale.set(1,1.12,1); put(hd,0,6.5,0); g.add(hd);
+  var hair = new THREE.Mesh(new THREE.SphereGeometry(1.4,26,18,0,Math.PI*2,0,1.3), M[2]);
+  hair.scale.set(1,1.14,1); put(hair,0,6.5,0); g.add(hair);
+  [-1,1].forEach(function(s){
+    var e = ball(.15,M[0]); e.scale.set(1,.8,.5); put(e,s*.44,6.6,1.18); g.add(e);
+    var ear = ball(.26,M[3]); ear.scale.set(.35,1,.75); put(ear,s*1.3,6.45,-.05); g.add(ear);
+  });
+  var no = ball(.24,M[3]); no.scale.set(.8,1.1,1.2); put(no,0,6.32,1.24); g.add(no);
+  return g;
+}
+
+function bCustom(M){
+  var g = new THREE.Group();
+  g.add(lathe([[0,0],[2.5,0],[2.6,.45],[2.3,.7],[2.1,1.0],[2.2,1.25],[0,1.3]], M[0]));
+  var k = new THREE.Mesh(new THREE.TorusKnotGeometry(1.55,.48,120,20,2,3), M[1]);
+  put(k,0,4.4,0); k.rotation.x = .3; g.add(k);
+  var r = new THREE.Mesh(new THREE.TorusGeometry(2.35,.16,12,48), M[2]);
+  put(r,0,4.4,0); r.rotation.x = Math.PI/2.6; g.add(r);
+  g.add(put(cyl(.42,.55,1.7,M[2]), 0, 2.0, 0));
+  g.add(put(lathe([[0,0],[1.75,.1],[1.6,.28],[0,.3]], M[3], 28), 0, 1.3, 0));
+  return g;
+}
+
+var BUILD = { ganesha:bGanesha, minime:bPerson, couple:bCouple, pet:bPet, bust:bBust, custom:bCustom };
+
+function initScene(){
+  renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
+  stageEl.appendChild(renderer.domElement);
+
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(32, 1, .1, 200);
+
+  /* bright, even product lighting - this is a shop shot, not a studio rig */
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cdb8, 1.05));
+  var key = new THREE.DirectionalLight(0xfff6e8, 1.5); key.position.set(5, 9, 7); scene.add(key);
+  var fill = new THREE.DirectionalLight(0xdfe8ff, .6); fill.position.set(-7, 3, 5); scene.add(fill);
+  var rim = new THREE.DirectionalLight(0xffd9a8, .7); rim.position.set(-3, 5, -8); scene.add(rim);
+
+  var c = document.createElement("canvas"); c.width = c.height = 256;
+  var cx = c.getContext("2d");
+  var gr = cx.createRadialGradient(128,128,4,128,128,124);
+  gr.addColorStop(0,"rgba(40,28,18,.42)"); gr.addColorStop(.55,"rgba(40,28,18,.13)"); gr.addColorStop(1,"rgba(40,28,18,0)");
+  cx.fillStyle = gr; cx.fillRect(0,0,256,256);
+  var sh = new THREE.Mesh(new THREE.PlaneGeometry(10,10),
+    new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false }));
+  sh.rotation.x = -Math.PI/2; sh.position.y = .004; scene.add(sh);
+
+  root3d = new THREE.Group(); scene.add(root3d);
+}
+
+function loadModel(p){
+  if(current){ root3d.remove(current); current.traverse(function(o){ if(o.geometry) o.geometry.dispose(); if(o.material) o.material.dispose(); }); }
+  currentMats = palette[p.id].map(makeMat);
+  var g = BUILD[p.id](currentMats);
+  var bb = new THREE.Box3().setFromObject(g);
+  var sz = new THREE.Vector3(); bb.getSize(sz);
+  var ct = new THREE.Vector3(); bb.getCenter(ct);
+  g.userData.fit = { cx:ct.x, my:bb.min.y, cz:ct.z, h:sz.y };
+  current = g; root3d.add(g);
+  applyScale(1);
+}
+function applyScale(mult){
+  if(!current) return;
+  var f = current.userData.fit;
+  var s = (6.0 / f.h) * mult;
+  current.scale.setScalar(s);
+  current.position.set(-f.cx*s, -f.my*s, -f.cz*s);
+}
+function frameCam(){
+  var w = stageEl.clientWidth || 600;
+  camera.position.set(0, 3.9, 17.6 * (w < 520 ? 1.15 : 1));
+  camera.lookAt(0, 3.0, 0);
+}
+function resize(){
+  if(!renderer) return;
+  var w = stageEl.clientWidth, h = stageEl.clientHeight;
+  if(!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+  frameCam();
+}
+
+var rotY = -.45, rotX = .06, auto = true, idle = 0, last = 0;
+var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tick(t){
+  requestAnimationFrame(tick);
+  if(!renderer || !current) return;
+  var dt = Math.min((t-last)/1000, .05); last = t;
+  if(auto && !reduced) rotY += dt * .3;
+  else if(!auto){ idle += dt; if(idle > 3) auto = true; }
+  root3d.rotation.y = rotY; root3d.rotation.x = rotX;
+  renderer.render(scene, camera);
+}
+function bindOrbit(){
+  var down = false, px = 0, py = 0, touch = false;
+  stageEl.addEventListener("pointerdown", function(e){
+    down = true; touch = (e.pointerType === "touch");
+    px = e.clientX; py = e.clientY; auto = false; idle = 0;
+    stageEl.classList.add("dragging");
+    if(!touch && stageEl.setPointerCapture) stageEl.setPointerCapture(e.pointerId);
+  });
+  stageEl.addEventListener("pointermove", function(e){
+    if(!down) return;
+    var dx = e.clientX - px, dy = e.clientY - py;
+    px = e.clientX; py = e.clientY;
+    rotY += dx * .0085;
+    if(!touch) rotX = Math.max(-.4, Math.min(.5, rotX + dy * .005));
+    idle = 0;
+  });
+  function up(){ down = false; idle = 0; stageEl.classList.remove("dragging"); }
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){ stageEl.addEventListener(ev, up); });
+}
+
+/* ---------------- UI ---------------- */
+var railEl = document.getElementById("rail");
+var sizesEl = document.getElementById("sizes");
+var slotsEl = document.getElementById("slots");
+var swEl = document.getElementById("swatches");
+var qWhat = document.getElementById("qWhat");
+
+PRODUCTS.forEach(function(p){
+  var b = document.createElement("button");
+  b.type = "button"; b.dataset.id = p.id;
+  b.setAttribute("aria-pressed", p.id === state.prod.id ? "true" : "false");
+  b.innerHTML = '<i data-thumb="' + p.id + '"></i>' + p.rail;
+  b.addEventListener("click", function(){ select(p.id, false); });
+  railEl.appendChild(b);
+
+  var o = document.createElement("option");
+  o.value = p.id; o.textContent = p.name; qWhat.appendChild(o);
+});
+
+var shopGrid = document.getElementById("shopGrid");
+PRODUCTS.forEach(function(p){
+  var c = document.createElement("article");
+  c.className = "prod";
+  c.innerHTML =
+    '<div class="shot"><img alt="3D preview of the ' + p.name + '" data-shot="' + p.id + '"><span class="flag">' + p.flag + '</span></div>' +
+    '<div class="prod-b">' +
+      '<h3>' + p.name + '</h3>' +
+      '<p>' + p.card + '</p>' +
+      '<div class="prod-price"><b>₹' + inr.format(p.prices[0]) + '</b><span>from &middot; 13 cm</span></div>' +
+      '<button class="btn ghost sm" type="button" style="width:100%">Spin it in 3D &uarr;</button>' +
+    '</div>';
+  c.querySelector("button").addEventListener("click", function(){ select(p.id, true); });
+  shopGrid.appendChild(c);
+});
+
+function paintSizes(){
+  var p = state.prod;
+  sizesEl.innerHTML = "";
+  SIZES.forEach(function(s, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "size";
+    b.setAttribute("aria-pressed", state.size === i ? "true" : "false");
+    b.innerHTML = "<b>" + s.cm + " cm</b><em>" + s.lab + "</em>";
+    b.addEventListener("click", function(){ state.size = i; paintSizes(); updatePrice(); });
+    sizesEl.appendChild(b);
+  });
+}
+function paintSlots(){
+  var p = state.prod, cols = palette[p.id];
+  slotsEl.innerHTML = "";
+  p.slotNames.forEach(function(nm, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "slot";
+    b.setAttribute("aria-pressed", state.slot === i ? "true" : "false");
+    b.innerHTML = '<span class="chip" style="background:' + cols[i] + '"></span><em>' + nm + '</em>';
+    b.addEventListener("click", function(){ state.slot = i; paintSlots(); paintSwatches(); });
+    slotsEl.appendChild(b);
+  });
+}
+function paintSwatches(){
+  var cur = palette[state.prod.id][state.slot];
+  swEl.innerHTML = "";
+  FILAMENTS.forEach(function(f){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "sw";
+    b.style.background = f.h;
+    b.title = f.n;
+    b.setAttribute("aria-label", f.n);
+    b.setAttribute("aria-pressed", f.h.toLowerCase() === cur.toLowerCase() ? "true" : "false");
+    b.addEventListener("click", function(){
+      palette[state.prod.id][state.slot] = f.h;
+      if(currentMats && currentMats[state.slot]) currentMats[state.slot].color.set(f.h);
+      paintSlots(); paintSwatches(); buildNote();
+    });
+    swEl.appendChild(b);
+  });
+}
+function updatePrice(){
+  var p = state.prod, s = SIZES[state.size];
+  document.getElementById("pPrice").textContent = "₹" + inr.format(p.prices[state.size]);
+  document.getElementById("pWas").textContent = state.size > 0 ? "₹" + inr.format(p.prices[0]) + " at 13 cm" : "";
+  applyScale(0.86 + .16 * state.size);
+  buildNote();
+}
+function select(id, scroll){
+  var p = PRODUCTS.filter(function(x){ return x.id === id; })[0];
+  if(!p) return;
+  state.prod = p; state.slot = 1;
+  document.getElementById("pName").textContent = p.name;
+  document.getElementById("pTag").textContent = p.tag;
+  document.getElementById("pDesc").textContent = p.desc;
+  document.getElementById("stageName").textContent = p.name;
+  document.getElementById("shipNote").textContent = p.id === "custom"
+    ? "10–14 days for a bulk run · GST invoice"
+    : "Ready in 7 days · free delivery across India";
+  qWhat.value = p.id;
+  Array.prototype.forEach.call(railEl.children, function(b){
+    b.setAttribute("aria-pressed", b.dataset.id === id ? "true" : "false");
+  });
+  if(renderer) loadModel(p);
+  paintSizes(); paintSlots(); paintSwatches(); updatePrice();
+  if(scroll) document.getElementById("studio").scrollIntoView({ block:"start" });
+}
+
+document.getElementById("toOrder").addEventListener("click", function(){
+  qWhat.value = state.prod.id; buildNote();
+});
+
+/* ---------------- order note ---------------- */
+function buildNote(){
+  var p = PRODUCTS.filter(function(x){ return x.id === qWhat.value; })[0] || state.prod;
+  var cols = palette[p.id], s = SIZES[state.size];
+  var v = function(id){ return (document.getElementById(id).value || "").trim(); };
+  var lines = [
+    "SPARKY 3D CRAFT CO - ORDER NOTE",
+    "-------------------------------",
+    "Product   : " + p.name,
+    "Size      : " + s.cm + " cm",
+    "Colours   : " + p.slotNames.map(function(n,i){
+        var f = FILAMENTS.filter(function(x){ return x.h.toLowerCase() === cols[i].toLowerCase(); })[0];
+        return n + " " + (f ? f.n : cols[i]);
+      }).join(", "),
+    "Price     : ₹" + inr.format(p.prices[state.size]) + " (to be confirmed)",
+    "Engraving : " + (v("qEngrave") || "(none)"),
+    "Needed by : " + (v("qWhen") || "no fixed date"),
+    "",
+    "Name      : " + (v("qName") || "(your name)"),
+    "Contact   : " + (v("qReach") || "(phone or email)"),
+    "",
+    "Notes     : " + (v("qNotes") || "(none)"),
+    "",
+    "Photos attached: __"
+  ];
+  document.getElementById("briefOut").textContent = lines.join("\n");
+}
+["qName","qReach","qWhen","qNotes","qEngrave"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", buildNote);
+});
+qWhat.addEventListener("change", function(){ select(qWhat.value, false); });
+
+document.getElementById("copyBrief").addEventListener("click", function(){
+  var txt = document.getElementById("briefOut").textContent;
+  var note = document.getElementById("formNote");
+  var base = "Nothing is sent from this page — copying puts the text on your clipboard so you stay in control of it.";
+  function done(msg, col){ note.textContent = msg; note.style.color = col || ""; setTimeout(function(){ note.textContent = base; note.style.color = ""; }, 4500); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ done("Copied. Paste it into WhatsApp with your photos attached.", "var(--jade)"); },
+      function(){ done("Could not reach the clipboard. Select the note and copy it manually."); });
+  } else {
+    done("Clipboard is unavailable here. Select the note and copy it manually.");
+  }
+});
+
+/* ---------------- product shots from the real geometry ---------------- */
+function shoot(){
+  var W = stageEl.clientWidth, H = stageEl.clientHeight;
+  var ky = rotY, kx = rotX;
+  rotX = .05; rotY = -.5;
+  renderer.setSize(440, 374, false);
+  PRODUCTS.forEach(function(p){
+    loadModel(p);
+    camera.aspect = 440/374; camera.updateProjectionMatrix();
+    camera.position.set(0, 3.9, 18.2); camera.lookAt(0, 3.0, 0);
+    root3d.rotation.set(rotX, rotY, 0);
+    renderer.render(scene, camera);
+    var url = renderer.domElement.toDataURL("image/png");
+    var shot = document.querySelector('[data-shot="' + p.id + '"]');
+    if(shot) shot.src = url;
+    var chip = document.querySelector('[data-thumb="' + p.id + '"]');
+    if(chip) chip.style.backgroundImage = "url(" + url + ")";
+    if(p.id === "couple"){ document.getElementById("baShot").src = url; }
+  });
+  rotY = ky; rotX = kx;
+  renderer.setSize(W, H, false);
+  camera.aspect = W/H; camera.updateProjectionMatrix();
+  frameCam();
+}
+
+/* ---------------- boot ---------------- */
+if(hasThree){
+  try{
+    initScene(); resize(); shoot(); select("minime", false); bindOrbit();
+    boot.style.display = "none";
+    requestAnimationFrame(tick);
+    if(window.ResizeObserver) new ResizeObserver(resize).observe(stageEl);
+    else window.addEventListener("resize", resize);
+  } catch(e){
+    boot.textContent = "3D preview needs WebGL — the rest of the page works fine.";
+    document.getElementById("stageHint").style.display = "none";
+    select("minime", false);
+  }
+} else {
+  boot.textContent = "3D preview needs WebGL — the rest of the page works fine.";
+  select("minime", false);
+}
+
+/* contact links stay inert until the owner fills them in */
+["waLink","mailLink","igLink"].forEach(function(id){
+  document.getElementById(id).addEventListener("click", function(e){ e.preventDefault(); });
+});
+
+})();
+</script>

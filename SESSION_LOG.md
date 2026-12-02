@@ -939,3 +939,13 @@ the shared board.
 - Memory files mirrored to `docs/claude_memory/` for sessions on other machines.
 - Checked before the first push: no keys or tokens in the history or the new files, no photos, nothing over 5 MB.
 - Left untracked on purpose: `site/` (the owner's website, kept out since 2026-09-16) and `scad/`.
+
+## 2026-12-02 late: all code pushed; a list of all local data for the team
+- Owner: "I will make [the repo] private but I want all stored so other team users [and] other sessions can know and
+  not do what you already did".
+- Pushed now: `scad/` (OpenSCAD bases), `site/` (owner's website), `scripts/data_manifest.py`.
+- Local job data is 44.5 GB in 5,331 files (npz 15.4 GB, 3mf 9.8, obj 5.8, glb 5.6, npy 2.4, png 2.4, blend 2.2):
+  too big for GitHub (100 MB per file; repos should stay at a few GB). Instead `docs/DATA_MANIFEST.md` lists every
+  job's data and every Tripo GLB by name (93 GLBs, the paid ones), and `docs/DATA_MANIFEST.tsv` has one row per file.
+  **Look there before generating anything paid or slow.**
+- Waiting for the repo to go private before pushing any photos (156 customer input photos), renders or json.
