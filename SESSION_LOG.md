@@ -744,3 +744,10 @@ the shared board.
   - Copying the r3 outline (`--r3`) was tried and dropped: it merged into mom's brows and covered the marks worse.
   - File: `new_glasses_v3/Family-00025-glasses-v3-onepiece.3mf`, printed standing up with tree supports (build plate
     only): 92 layers, 38 min, 4.4 g.
+- Family #00025 one-piece, update:
+  - The surface looked "broken": the mark pad was a lump, and the walls had fine diagonal steps.
+    - Fix: smooth signed-distance outline (gaussian on the distance field, no re-binarising), a mark pad blended by
+      a 1.0 mm closing, an opening margin of 3 voxels, Taubin 8 iterations.
+  - Glue paddle on the last 6 mm of each arm: 2 mm taller, upward, and deeper into the hair.
+  - Built-in snap-off posts replace slicer supports (owner: "too much support"): 1.4 g and 18.5 min with supports OFF,
+    against 3.6 g with tree supports.
