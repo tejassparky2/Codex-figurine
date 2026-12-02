@@ -795,3 +795,24 @@ the shared board.
     (0.6 mm tips). New check: `new_frames/gcode_islands.py` on the real G-code. Post tips are now about 0.9 mm.
 - Next: owner prints. Not verified: placing the one-piece pair on the head. A slide-on check was confused by the old
   glasses, which are still in `src.npz`.
+
+## 2026-12-02 late: family 70th, glue/angle/height check + base with shoe pockets
+- Owner wanted every person to glue correctly and stand as in the art: enough glue space, correct angles, correct height.
+- Checked on the six current parts (after the glasses fuse):
+  - joints between people: 138-667 mm² of glue face, gaps 0.16-0.19 mm (`color/tools_ac/glue_check.py`);
+  - every sole on one plane; flat sole area 170-429 mm² per person;
+  - slide-in steps still work (`assembly_search.py parts steps`);
+  - front outline vs approved art: IoU 0.92 for the group, 0.89-0.97 per adult (`color/tools_ac/art_overlay.py`).
+- Gap found: grandpa, the grandma+dad+girl trio and mom+boy touch nothing between groups. Their spacing and facing
+  would be set by eye.
+- Fix: `base/make_base.py` (pipeline basekit), the art's black wedge with a "HAPPY 70TH BIRTHDAY MAA!" plaque.
+  - 12 shoe pockets, 0.8 mm deep, 0.5 mm clearance, cut from all six parts standing together.
+  - Clearance 0.15-0.28 mm at the tightest point; no rim contact.
+  - `verify_3mf` passes; Orca U1 slice 2 h 58 min, 121 g.
+  - PRINT_NOTES has the assembly order: glue each group standing in its pockets, glue the pockets last.
+- Learnt:
+  - A multi-person base needs locating pockets. The groups are rigid only within themselves.
+  - Groups whose joints slide together sideways must be joined off the base, then lowered straight in.
+  - The basekit pocket outline is simplified at 0.4 mm, so check the real shoe-to-rim gap. At 0.4 clearance the
+    tightest gap was 0.05 mm.
+- Not done: nothing printed; base text taken from the original art (owner may change it).
