@@ -1,0 +1,12 @@
+FAIL  bride.teeth|lips (round 3 crescent)  ragged (wiggle 0.38 rad/mm, rms 0.035 mm, 0 fragments over 43 mm)
+PASS  spec                                     0 error(s)
+PASS  circles                                  no fixtures: nothing was checked
+FAIL  objects                                  object_fail = 1 of 1 checks (0 objects, 0 pairs, 1 boundaries)
+PASS  readback couple_gown_sherwani-bride-U1.3mf paint == labels
+PASS  readback couple_gown_sherwani-groom-U1.3mf paint == labels
+FAIL  autocheck couple_gown_sherwani-bride-U1.3mf 411 findings, 4 leaks >= 0.5 mm2 {'strand': 4}; marked views in couple_gown_sherwani-bride-U1_autocheck/
+FAIL  autocheck couple_gown_sherwani-groom-U1.3mf 372 findings, 14 leaks >= 0.5 mm2 {'island': 4, 'strand': 10}; marked views in couple_gown_sherwani-groom-U1_autocheck/
+PASS  print_gate couple_gown_sherwani-bride-U1.3mf --slice RESULT: PASS   (couple_gown_sherwani-bride-U1_gate.json)
+PASS  print_gate couple_gown_sherwani-groom-U1.3mf --slice RESULT: PASS   (couple_gown_sherwani-groom-U1_gate.json)
+
+GATE FAIL: do not send

@@ -1,0 +1,32 @@
+{
+ "job": "couple-gown-sherwani",
+ "palette": {
+  "skin": "#E6BAA8",
+  "black": "#0E0E10",
+  "white": "#FFFFFF",
+  "gold": "#FFCC33",
+  "purple": "#854C83"
+ },
+ "objects": [],
+ "pairs": [],
+ "boundaries": [
+  {
+   "id": "bride.teeth|lips (round 3 crescent)",
+   "zone": [
+    -12.2,
+    -2.5,
+    -20,
+    -8,
+    81.4,
+    86.8
+   ],
+   "colours": [
+    "skin",
+    "white"
+   ],
+   "max_islands": 0,
+   "max_wiggle": 0.475,
+   "_note": "round 3 decal crescent (ac/teeth_decal.py): wiggle 0.38 rad/mm from 0.08 mm sub-face steps, rms 0.035 mm (< 0.045); render ac/teeth_after.png is smooth. Limit = 1.25 x measured (object_score draft rule): guards against getting worse, does not certify the edge as designed"
+  }
+ ]
+}

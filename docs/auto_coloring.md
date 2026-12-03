@@ -2947,3 +2947,18 @@ Ours classified triangles from texture colour, so baked shadows leaked into pain
   final labels; keep the texture for hidden faces; save the disagreement sheet into every review
   (`projects/family_portrait_compare/art_transfer/art_vs_v10.png`) — it points straight at intended
   changes and at leaks.
+
+## EXP-096 · Teeth crescent at sub-triangle resolution on a part (couple gown + sherwani round 3, 2026-12-03)
+
+Owner: "fix ... her ... theeth". The texture's teeth were a jagged white patch covering ~3/4 of the sculpted teeth.
+
+| try | result |
+|---|---|
+| `colour_cleanup.py` `redraw` (front 2-D redraw, face level, sigma 0.3 mm, ppm 40) | WORSE: white shrank, sawtooth spikes (mouth triangles 0.3-0.5 mm) |
+| one fold-bounded piece from a teeth seed (`ac/teeth_piece.py`, fold 20-50 deg) | leaks: 139-141 mm2, mostly lips/face. No crease between teeth and lips |
+| mouth opening from the front depth recess (closing 0.6-1.5 mm, threshold 0.08-0.3 mm) | fragile: leaks onto the cheek at 0.2, breaks into one tip at 0.3. Teeth bulge forward, so only the groove ring is recessed |
+| **outline drawn on the close-up (19 points, corner to corner), gaussian 0.15 mm, painted with `decal_refine.refine` (2 levels) + island merge < 0.1 mm2 (`ac/teeth_decal.py`)** | **one smooth crescent, 6.2 mm2 front, white +2.4 mm2; 1,768,374 -> 1,845,406 faces, watertight, area unchanged** |
+
+Rules: refine on the **130 mm part after `relabel_parts.py`** (refining the whole model breaks relabel's exact
+centroid match). Carry per-face keys (`cap`, `src`) through refine by passing own face ids as the "parent".
+Edge-on sub-faces the camera misses leave skin streaks inside the white: the island merge removes them (3,585 sub-faces).

@@ -1311,3 +1311,20 @@ the shared board.
   Note: the 12:55 G-code we hold has no M600 in its body (the 92.84 mm pause is only in the 13:05 project).
 - Owner confirmed (2026-12-03): the skin filament TANGLED and the U1 printed on without any warning. A tangle keeps filament in the sensor, so a run-out sensor does not trip; check spools before night prints.
 - 2026-12-03 ~19:30 HANDOFF (account limit near): open work written at the top of CLAUDE.md (family 70th print state + couple round 3). Couple side session stopped mid round 3; its colour_cleanup.py keys (redraw, smooth_after, catchlights) and color/ac/cleanup_r3.json + log committed as unverified WIP. Transcripts too large to export (619 MB): local jsonl only.
+- 2026-12-03 night, couple round 3 ("fix his beard and her eyes and theeth") DONE to renders; NOT sent as print files (gate FAIL on autocheck only).
+  - Chain: `color/ac/cleanup_r3c.json` (= cleanup_r3.json minus the face-level teeth redraw) on whole/final_r2v.npz -> ac/r3c.npz
+    (82.7 mm2 changed) -> `relabel_parts.py ac/r3c.npz parts130_r2 parts130_r3` (z shift -0.867) -> bride teeth by
+    `color/ac/teeth_decal.py` (hand-drawn 19-point crescent in whole mm, decal_refine.refine 2 levels, island merge
+    < 0.1 mm2; 1,768,374 -> 1,845,406 faces, white +2.4 mm2, watertight, area unchanged) -> `fig.py export --no-gate`
+    -> `models/parts_r3/` (bride tilt -45, 0 pauses; groom tilt -45, 1 pause 76.39 mm T2 Yellow -> White).
+  - Teeth methods that FAILED (numbers in docs/auto_coloring.md EXP-096): face-level redraw (sawtooth, less white),
+    fold piece (leaks 139-141 mm2), depth-recess mouth (leaks to the cheek / breaks).
+  - Gate (`models/parts_r3/gate_r3.log`): spec, readback x2, print_gate --slice x2 PASS (groom watch now declared:
+    `declared.json`; `fig.py gate` now passes declared.json to print_gate). objects PASS after the teeth boundary got
+    max_wiggle 0.475 (measured 0.38 from sub-face steps, rms 0.035). autocheck FAIL: bride 4 (earrings x2 + necklace
+    designed, 1 eye-corner sliver 0.83 mm2), groom 14 (4 buttons = false positives; 5 eye-side slivers 0.5-0.8 mm2 seen
+    only at 40-90 deg; ear/collar bits). r2b had groom 18 (10.3 mm2) -> r3 14 (8.1 mm2).
+  - FAILED: `autocheck.py --fix` limited by a protect mask to 1.6 mm balls round those findings wrecked both
+    eyes (black specks in his whites, skin blotches in hers). Discarded. Eye-side slivers need a designed fix, not autocheck.
+  - verify_3mf PASS on both. Renders sent: renders/r3/hero_front, faces_r3, teeth_before_after, turnaround.
+  - Next: owner OK on the look; then either accept the eye-side slivers or fix them by design; gate green -> send files.

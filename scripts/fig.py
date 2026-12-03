@@ -189,6 +189,9 @@ def cmd_gate(a):
         args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else tilt]
         if a.slice:
             args.append("--slice")
+        decl = root / files.get("declared", "declared.json")      # designed islands (a watch, buttons): same file as export
+        if decl.is_file():
+            args += ["--declared", decl]
         rc, txt = run(*args)
         results.append((f"print_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
                         txt.splitlines()[-1][:120] if txt else ""))

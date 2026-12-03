@@ -320,7 +320,10 @@ def main(argv=None):
         # label `from` in the zone, cut into pieces at sharp folds (dihedral > fold_deg); the pieces that hold one of
         # the seed points take `to`.  Couple r2: the cape lining (same texture tone as skin, art = cape colour) came
         # off the arms as its own two pieces at 40 deg, 807 + 277 mm2.
-        sel = (L == pc["from"]) & in_box(c, pc["box"]) & ~prot
+        # `from` may be a list: the couple's teeth surface (skin + white, art = all white) is ONE piece inside the lip
+        # crease, so it is taken whole whatever the texture painted on it.
+        fr = pc["from"] if isinstance(pc["from"], list) else [pc["from"]]
+        sel = np.isin(L, fr) & in_box(c, pc["box"]) & ~prot
         if "person" in pc:
             sel &= P == pc["person"]
         ang = np.degrees(np.arccos(np.clip(np.einsum("ij,ij->i", nrm[fa], nrm[fb]), -1, 1)))
