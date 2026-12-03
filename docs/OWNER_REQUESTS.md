@@ -103,3 +103,10 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   picture sent. "For some reason grandpa pocket hand didn't got printed" -> the file and their G-code both print it in
   skin; the cuff may have sagged over it. Asked for a look under the cuff once the supports are off.
 - 2026-12-03: "Skin filament tangled and printed didn't even said" -> grandpa's missing pocket hand and head explained (skin head stopped at ~50 mm); reprint grandpa after untangling.
+- 2026-12-03 night, on the couple round 3 renders: "That's still not fixed that's why I said save what worked or do
+  what you did for family of 7 now let's do that afterwards" -> couple round 3 NOT accepted; redo the couple with the
+  family-70th method that worked (colour_cleanup.py chain as used there) AFTER the bust below.
+- 2026-12-03 night: (realistic bust render: man, teal shirt, arms crossed, gold watch/bracelet/ring) "for now this is
+  priority make a 3d model for this it need to be delivered witin 8th" -> job `projects/teal_shirt_bust`, semi_real
+  bust, 120 mm, due 2026-12-08. Art cleaned before Tripo (stubble -> solid beard, stud removed, solid side hair,
+  plain shirt); owner approval of the cleaned art + Tripo spend before any credits.

@@ -1328,3 +1328,8 @@ the shared board.
     eyes (black specks in his whites, skin blotches in hers). Discarded. Eye-side slivers need a designed fix, not autocheck.
   - verify_3mf PASS on both. Renders sent: renders/r3/hero_front, faces_r3, teeth_before_after, turnaround.
   - Next: owner OK on the look; then either accept the eye-side slivers or fix them by design; gate green -> send files.
+- 2026-12-03 night: owner did NOT accept couple round 3 ("still not fixed ... do what you did for family of 7 ...
+  afterwards"); couple paused. PRIORITY now: new semi_real bust `projects/teal_shirt_bust` due 2026-12-08 (README there).
+  JOB.yaml validated (0 errors). Art cleaned with edit_render.py (3 edits, cents): A full solid beard, B moustache +
+  chin beard, C original; `art/beard_options.jpg` sent. Waiting on: beard choice, shirt spool (no teal: Royal Blue?),
+  Tripo spend approval. No credits spent.
