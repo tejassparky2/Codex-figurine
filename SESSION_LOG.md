@@ -1160,3 +1160,7 @@ the shared board.
   glue joint (1.2 mm2, 0 touches; same since fix 3). reference_models print/ updated (tilt12 removed).
 - Next: owner to confirm the 2-stop case; boy's G-code when sliced (pause 44.4-52.3 mm); grandpa's right hinge end
   free span 13.8 mm (no supports touch it) is the one glasses number still over the 13 mm guide.
+- Owner: "2 stops: tilt" -> rule 5.2a is tilt with 0-2 stops, straight with 3+ (`rules.MAX_TILT_PAUSES = 2`; CLAUDE.md,
+  RULES, memory updated). Grandma: still no plan at 45 deg; 2 stops at every tilt 0..-15 (stop-2 window 3.41 mm upright,
+  2.14 at -8, 1.69 at -10, 1.04 at -12, 0.05 at -15; none from -16). Asked the owner whether to keep her straight or
+  tilt ~10 deg.

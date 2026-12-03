@@ -74,3 +74,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   file is withdrawn). Rule for every part: tilt (about 45 deg, face up) when the tilted print needs 0 or 1 pause;
   print straight when it needs more. Exactly 2 pauses: asked the owner (default straight until answered).
   At 45 deg: grandpa 1 pause, boy 1 pause, dad / mom / girl none -> tilt; grandma 5 -> straight.
+- "2 stops: tilt" (answer to "if a tilted print needs exactly 2 stops, tilt or straight?") -> rule is now: tilt with
+  0, 1 or 2 printer stops; 3 or more -> straight. JOB.yaml `printer.max_tilt_pauses` default 2. Grandma still has no
+  plan at 45 deg; she has 2 stops at any tilt from 0 to 15 deg (second stop window 1.04 mm at 12, 1.69 mm at 10).

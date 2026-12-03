@@ -182,9 +182,9 @@ including saying plainly if the file has not been opened in a slicer.
 ## Print orientation: TILTED face-up (owner rule, 2026-11-22 / 2026-11-27)
 - **The owner prints every figurine tilted back about the X axis, face to the sky,** so tree supports never touch the face (support marks on a face cannot be cleaned). His usual angle is **−34.5°**; the hiker was sliced at **−53°**. Ask for the angle, or detect it from his G-code.
 - **If the tilt makes the pause/swap plan impossible, print straight (upright)** (owner rule, 2026-12-01). Check the tilt first; when no 4-head pause plan exists at the tilt, plan upright, and say so in the print notes.
-- **Tilt only when the tilted print needs 0 or 1 pause; with more pauses, print straight** (owner rule, 2026-12-03:
-  "1 to no pause let's tilt so support won't grow on face more then 2 pause let it print straight"). Exactly 2 pauses:
-  ask the owner, straight until answered. The owner now tilts about 45°. Count STOPS (swaps whose height windows overlap
+- **Tilt only when the tilted print needs 0, 1 or 2 stops; with more, print straight** (owner rule, 2026-12-03:
+  "1 to no pause let's tilt so support won't grow on face more then 2 pause let it print straight", then "2 stops:
+  tilt"). The owner now tilts about 45°. Count STOPS (swaps whose height windows overlap
   share one stop: `pause_plan.count_stops`), from a planner that minimises swaps (`assign_heads_min_pauses`; the
   greedy one over-counts: boy at 45° showed 2 swaps where 1 is enough). Family 70th: grandma straight (5 pauses),
   the other five tilted.

@@ -89,7 +89,7 @@ How to read it:
 |---|---|---|
 | 5.1 | Default tilt -34.5 deg about X, face to the sky, so supports never touch a face. | MEM/print-tilt-face-up |
 | 5.2 | If no 4-head pause plan exists at the tilt, print upright and say so in the print notes. | CLAUDE.md (2026-12-01) |
-| 5.2a | Tilt (owner now ~45 deg) only when the tilted print needs 0 or 1 pause; more pauses = print straight. 2 pauses: ask, straight until answered. Count printer STOPS (overlapping swap windows = one stop, `pause_plan.count_stops`) on the swap-minimising plan (`assign_heads_min_pauses`). JOB.yaml `printer.max_tilt_pauses` (default 1). | Owner 2026-12-03; MEM/print-tilt-face-up |
+| 5.2a | Tilt (owner now ~45 deg) only when the tilted print needs 0, 1 or 2 stops; 3 or more = print straight (owner: "2 stops: tilt"). Count printer STOPS (overlapping swap windows = one stop, `pause_plan.count_stops`) on the swap-minimising plan (`assign_heads_min_pauses`). JOB.yaml `printer.max_tilt_pauses` (default 2). | Owner 2026-12-03; MEM/print-tilt-face-up |
 | 5.3 | Every pause and head plan is computed at the print tilt. | CLAUDE.md "Print orientation" |
 | 5.4 | Count colours at every height with a 0.3 mm margin. More than 4 at one height = no plan at that tilt; name the colliding colours and offer merge / smaller tilt / upright. | CLAUDE.md |
 | 5.5 | Quote hand-paint area upright vs tilted side by side when both leave paint. | MEM/print-tilt-face-up (2026-11-28) |

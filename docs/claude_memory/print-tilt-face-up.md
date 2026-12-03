@@ -1,6 +1,6 @@
 ---
 name: print-tilt-face-up
-description: "OWNER RULE 2026-12-03: tilt ~45 deg face up ONLY when the tilted print needs 0-1 pause; more pauses -> print STRAIGHT (2 pauses: ask, default straight). Plans at the tilt; multi-person: split per person + glue"
+description: "OWNER RULE 2026-12-03: tilt ~45 deg face up ONLY when the tilted print needs 0-2 printer stops; 3+ stops -> print STRAIGHT. Plans at the tilt; multi-person: split per person + glue"
 metadata:
   node_type: memory
   type: feedback
@@ -28,8 +28,8 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
   `pause_plan.py` on a slot-per-head 3MF cannot see swaps. `color/export_parts.py` takes `TILT=-12`.
 - **OWNER RULE, 2026-12-03 evening (supersedes the "largest tilt" offer above):** "Na let this print straight note this
   1 to no pause let's tilt so support won't grow on face more then 2 pause let it print straight".
-  - Tilted (about 45 deg, face up) **only when the tilted print needs 0 or 1 pause**. Otherwise print STRAIGHT.
-  - Exactly 2 pauses is not settled: ask the owner; until then, straight.
+  - Tilted (about 45 deg, face up) **only when the tilted print needs 0, 1 or 2 stops** (owner answered "2 stops:
+    tilt", 2026-12-03). 3 or more stops -> print STRAIGHT.
   - Grandma (5 pauses at 12 deg, no plan at 45) -> straight; the 12 deg file was withdrawn. Grandpa 1, boy 1,
     dad / mom / girl 0 pauses at 45 deg -> tilted.
   - Count printer STOPS: swaps whose windows overlap are one stop (`pause_plan.count_stops`); grandma straight is
