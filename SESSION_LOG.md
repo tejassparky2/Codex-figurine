@@ -1362,3 +1362,11 @@ the shared board.
 - 2026-12-04 bust: owner "It's good can you fix the eyes" -> eyes round 2 (round iris r 0.97, solid 0.4 mm lash, white
   to the lower lid edge; details in the job README). Gate r6 PASS, verify PASS (export + READY), previews renders/r2
   sent with the updated READY file. Next: owner OK -> print. Then the couple redo (family-70th method).
+- 2026-12-03/04 bust: owner "Is head direction is different from eyes direction i want them to be same" -> eyes round 3.
+  Head measured on the mesh (face mirror plane: midline x 0.375, turned 1.75 deg toward +x, error 0.27 mm): almost
+  straight. r2 irises (GAZE 0.58 for both) looked 0.18 / 0.14 mm further to the figure's left than the head. r3:
+  irises mirror-symmetric about the head plane (fractions 0.554 / 0.557); size, lash, white unchanged.
+  `bash projects/teal_shirt_bust/color/tools/run_r3.sh`: gate r7 PASS (autocheck 217 findings, 0 leaks, 9 declared;
+  print_gate --slice PASS), verify PASS on export + READY (1,870,540 faces, watertight, 1 body), pause still 67.72 mm
+  head 4 Yellow -> Pure White. Renders renders/r3 (+ eyes_before_after.png) and READY sent. Rule added: RULES 4.10
+  "Gaze = the head's direction". Next: owner OK -> print; then the couple redo (family-70th method).

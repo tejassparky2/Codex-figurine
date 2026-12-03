@@ -118,3 +118,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-04 (bust): "It's good can you fix the eyes" -> eyes round 2: round iris r 0.97 (0.58 x opening; the
   0.8 x rule gave a flat-topped black block on this narrow, smiling sculpt), solid upper lash 0.4 mm on the lid margin
   tapering to the inner corner with a short flick, white opening down to the lower lid edge (+0.2 mm). Rest unchanged.
+- 2026-12-03/04 (bust): "Is head direction is different from eyes direction i want them to be same" -> eyes round 3:
+  the eyes look where the head looks. Head direction measured on the mesh (mirror plane of the face: midline x 0.375,
+  turned 1.75 deg toward +x); irises mirror-symmetric about that plane at the front of the eyeball (gaze fraction
+  0.554 / 0.557; r2 had 0.58 for both, 0.18 / 0.14 mm further to one side). Rule for every job: iris gaze follows the
+  measured head direction unless the art clearly looks elsewhere AND the owner wants that.

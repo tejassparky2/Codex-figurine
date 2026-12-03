@@ -89,3 +89,14 @@ dial navy -> black; ear stud removed in the art edit; lips skin.
   upper lid margin (45 % at the inner corner, tapering to a point), a 0.55 mm flick past the outer corner. No catchlight.
 - Deviation from RULES 4.10 (iris radius 0.8 x opening), for this sculpt only: the opening is 1.5 mm, so 0.8 x makes a
   block; owner asked for the eyes to be fixed. Render `color/renders/eyes_r2.png`.
+
+## 2026-12-03/04: owner "Is head direction is different from eyes direction i want them to be same" -> eyes round 3
+- Head direction measured on the mesh: mirror plane of the face (front faces, z 76-104), midline x 0.375 at y 0,
+  turned 1.75 deg toward +x (symmetry error 0.27 mm). The head is almost straight.
+- r2 put both irises at GAZE 0.58 from the -x corner (copied from the art's sideways look): 0.18 mm (R) / 0.14 mm (L)
+  further toward +x than the head.
+- r3 (`color/tools/design_bust.py`, r2 kept as `design_bust_r2.py`): irises mirror-symmetric about the head plane at
+  the mean opening centre in the head frame, at the front of the eyeball: R x -5.22, L x 6.65 (fractions 0.554 /
+  0.557). Iris size, lash and white unchanged.
+- Run: `bash color/tools/run_r3.sh` (chain -> export -45 deg -> gate --slice -> verify -> READY -> previews renders/r3).
+  r2 outputs moved to `models/old_r2/`.

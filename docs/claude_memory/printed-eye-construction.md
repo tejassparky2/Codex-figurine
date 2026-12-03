@@ -31,3 +31,7 @@ Code: projects/face_fix.py "socket eye" block. **How to apply:** for every new f
 - one white catchlight dot at the upper right of the iris (same side on both eyes), radius ~0.3 x iris radius;
 - thick black upper lash line (~0.4-0.5 mm at 150 mm figure scale), no lower line; brows a solid shape.
 Tool: projects/family_70th_birthday/color/eyes_pixar.py (design map + decal_refine).
+
+2026-12-03 (teal bust, owner: "Is head direction is different from eyes direction i want them to be same"): the iris
+gaze must follow the HEAD direction measured on the mesh (fit the face's mirror plane; irises mirror-symmetric about
+it), not a sideways fraction copied from the art. See docs/RULES.md 4.10.

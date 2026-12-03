@@ -29,7 +29,16 @@ EYES = [dict(n='R', A=(-9.0, 92.38), B=(-2.17, 92.0),
         dict(n='L', A=(9.42, 92.58), B=(3.17, 92.04),
              U=[(5.17, 93.21), (6.83, 93.2), (8.5, 93.0)],
              D=[(4.33, 92.13), (6.0, 91.88), (7.25, 91.88), (8.5, 92.13)])]
-GAZE = 0.58                                   # iris centre as a fraction from the -x corner to the +x corner (both look the same way; sculpted domes 0.555 / 0.61)
+# Round 3 (owner 2026-12-03 "Is head direction is different from eyes direction i want them to be same"):
+# the eyes look where the head looks. The head's mirror plane, fitted on the face (z 76-104, front): midline
+# x 0.375 at y 0, turned 1.75 deg toward +x. Irises sit mirror-symmetric about that plane at the mean of the
+# two openings' centres (head frame), at the front of the eyeball. r2 used GAZE 0.58 from the -x corner for
+# both eyes: 0.18 / 0.14 mm further toward +x than the head (gaze fraction now 0.554 / 0.557).
+HEAD_MID, HEAD_TURN = 0.375, np.radians(1.75)
+_V = np.load('printable.npz')['v']
+def ysurf(px, pz):
+    s = (np.abs(_V[:, 0] - px) < 0.25) & (np.abs(_V[:, 2] - pz) < 0.25); return _V[s, 1].min()
+def head_u(px, pz): return (px - HEAD_MID)*np.cos(HEAD_TURN) + ysurf(px, pz)*np.sin(HEAD_TURN)
 # Round 2 (owner 2026-12-04 "It's good can you fix the eyes"; art: almond eyes, round iris, solid dark upper lash):
 #  * white opening down to the lower lid edge (LOW_DROP at the middle, 0 at the corners)
 #  * round iris: r = IRIS_K x opening height (diameter 1.16 h), resting on the lower lid, top under the upper lid
@@ -42,7 +51,13 @@ for e in EYES:
     e['cu'] = curve([A] + e['U'] + [B], 3); e['cl0'] = curve([A] + e['D'] + [B], 3)
     xa, xb = sorted([A[0], B[0]]); e['xa'], e['xb'] = xa, xb
     e['lo'] = lambda X, e=e: np.polyval(e['cl0'], X) - LOW_DROP*np.sin(np.pi*np.clip((X - e['xa'])/(e['xb'] - e['xa']), 0, 1))
-    e['ix'] = xa + GAZE*(xb - xa)
+    e['ix'] = None
+HALF = np.mean([abs(np.mean([head_u(*e['A']), head_u(*e['B'])])) for e in EYES])
+for e in EYES:
+    u = HALF*np.sign(e['A'][0]); xi = HEAD_MID + u
+    for _ in range(3):
+        xi = HEAD_MID + (u - ysurf(xi, np.mean([e['A'][1], e['B'][1]]))*np.sin(HEAD_TURN))/np.cos(HEAD_TURN)
+    e['ix'] = xi; print('eye %s: iris x %.2f, gaze fraction %.3f' % (e['n'], xi, (xi - e['xa'])/(e['xb'] - e['xa'])))
     up, lo = np.polyval(e['cu'], e['ix']), e['lo'](e['ix']); e['h'] = up - lo; e['lo_i'] = lo
 R = IRIS_K*np.mean([e['h'] for e in EYES])
 for e in EYES:

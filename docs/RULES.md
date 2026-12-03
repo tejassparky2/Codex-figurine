@@ -80,6 +80,10 @@ How to read it:
 - Thin upper lash (0.22 mm as approved; see 9.2). NO catchlight.
 - Trace openings on the grey sculpt, never only on the texture.
 - Turned heads: design in the FACE frame, one mirrored almond.
+- Gaze = the head's direction (owner 2026-12-03, teal bust: "i want them to be same"). Measure the face's mirror
+  plane on the mesh; put the irises mirror-symmetric about it, not at a fraction copied from the art's sideways look.
+- Narrow sculpted openings (< ~1.8 mm, a smiling face): the 0.8 x rule gives a flat black block; the teal bust used
+  0.58 x with a solid 0.4 mm lash (owner asked "fix the eyes" on the 0.8 x version).
 - Brows = the full sculpted shape.
 - Source: MEM/printed-eye-construction (2026-11-21, 11-22, 11-28 entries); P/cap_bust/README.md (approved).
 
