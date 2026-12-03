@@ -128,3 +128,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-04 (bust): spool photo + "We using this for skin because his photo is dark skin" -> skin = the Tan
   (light milk-brown) spool, slicer hex Numakers Tan #976E52 (photo: shadowed L ~40 next to Bahama Yellow L 77, which
   fits Tan). Rule: dark-skinned clients print skin in Tan, not Apricot.
+- 2026-12-04 (family 70th): "grandpa printed give me next dad" -> grandpa done; Dad READY file resent (0 pauses).

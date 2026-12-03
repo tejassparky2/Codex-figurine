@@ -1376,3 +1376,8 @@ the shared board.
   (autocheck 217 findings, 0 leaks, 9 declared; print_gate --slice PASS), verify PASS on export + READY, filaments
   #4B5320 #0E0E10 #976E52 #FFCC33, pause 67.72 mm head 4 Yellow -> Pure White. Renders renders/r4 + READY sent.
   Learnt: dark-skinned clients print skin in Tan (memory filament-stock). Next: owner's beard choice.
+- 2026-12-04 family 70th: owner "grandpa printed give me next dad" -> grandpa reprint DONE (owner's 13:05 project).
+  Resent `models/parts/print_ready/Family70-Dad-U1-tilt45-READY.3mf` (unchanged since 2026-12-03 19:05: owner's
+  settings, -45 deg, 0 pauses; heads 1 Pure White, 2 Apricot Skin, 3 Tan, 4 Black; owner's slice 7h34m, 93 g;
+  gate PASS, fragile gate at -45 deg PASS). Left after Dad: girl (0 stops), mom (0), boy (1 stop), grandma
+  (straight, 2 stops), base.
