@@ -110,3 +110,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   priority make a 3d model for this it need to be delivered witin 8th" -> job `projects/teal_shirt_bust`, semi_real
   bust, 120 mm, due 2026-12-08. Art cleaned before Tripo (stubble -> solid beard, stud removed, solid side hair,
   plain shirt); owner approval of the cleaned art + Tripo spend before any credits.
+- 2026-12-03 night (bust): "Why fal use chatgpt in chrome" -> art edits go through ChatGPT in Chrome, not fal
+  edit_render.py. "Just reduce the side of beard" -> ChatGPT edit: solid trimmed beard with thin sides.

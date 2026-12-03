@@ -15,3 +15,10 @@ Every edit branches off the pristine `input/owner_render.jpg`.
 
 ## Status
 No credits spent. Waiting on: beard option, shirt spool, Tripo spend (H3.5 ~60 cr, as cap_bust).
+
+## 2026-12-03: owner "Why fal use chatgpt in chrome" + "Just reduce the side of beard"
+- Art fixes go through ChatGPT in Chrome (rule 2026-11-30); the fal edits above were a mistake (cents, discarded).
+- ChatGPT (owner's account, chat "Edit Image Details"), one edit off the pristine input: solid trimmed black beard,
+  full moustache + chin, SIDES thin (slim band along the jaw to the sideburns), solid side hair, stud removed, plain teal
+  shirt -> `art/front_chatgpt_v1.png` (1254²). Compare: `art/compare_chatgpt_v1.jpg`. Shirt came out a brighter teal.
+- Waiting: owner approval of this file + Tripo spend (H3.5 ~60 cr) + shirt spool.
