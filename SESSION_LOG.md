@@ -1192,3 +1192,12 @@ the shared board.
   `boy_parts_now.npz`). reference_models print copies + ACCEPTANCE updated. verify_3mf on the final paths: both
   watertight, 1 body (grandma 44.74 x 42.18 x 131.97, boy 32.26 x 32.52 x 97.04). Turnarounds in finish colours:
   `renders/glasses_strong/{grandma,boy}/turnaround.png` (local). Not printed.
+
+### 2026-12-03 night (Opus): family #00025 glasses v7 finished (one piece, tree supports)
+- Owner asked again for the one-piece pair. Ran Fable's unfinished v7 (`new_frames/build7/export7/trial7`): 17 plates
+  sliced with Bambu CLI and judged on the G-code. Chosen: tilt 60 face up, blockers on front + lens walls, enforcers on
+  the hidden back >= 3 mm from the lenses (new `export7.py --enf-margin`). Touch PASS (0 visible, 0.4 mm trapped),
+  overhang FAIL 5 (11.1 mm2 summed, worst 1.25 mm; v4 268), rims 3.76 / 3.97 mm2 (v4 2.89 / 2.72), 2 h, 8.2 g.
+- Learnt: enforcers right up to the lenses grow trees THROUGH the rings (630-1200 mm trapped); blocker volumes
+  (`--plugs`) had no effect in the Bambu CLI slice. Files: `output_r2/new_glasses_v7/`. Not printed.
+- Owner: "Why you taking hours for single task" -> deliver the best measured option fast; stop exploring.

@@ -86,3 +86,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "Yes, use strong" (answer to "use the stronger glasses files for grandma and the boy?") -> the `-strong` files are now
   `Family70-Grandma-U1.3mf` and `Family70-Boy-U1.3mf` (sent ones moved to `models/parts/old/*.r17-2stop-sent`,
   `*.fix3-sent`); parts npz, reference_models print copies and ACCEPTANCE updated.
+- "What about family of 3 glass ... one piece and ok with support" -> v7 finished and sent (tilt 60, tree supports, `output_r2/new_glasses_v7/`). "Why you taking hours for single task" -> stop long searches, deliver.
