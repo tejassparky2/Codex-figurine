@@ -1295,3 +1295,10 @@ the shared board.
     `renders/grandpa_pocket_hand_check.jpg`.
   - If it sagged, the fix for the next print is a support enforcer under the cuff edge; not made yet.
 - Couple beard/eyes/teeth fix handed to its own session (forked from this one).
+- 2026-12-03 19:05: owner wants Snapmaker files "with all done and ready to slice" (the earlier part files had no
+  settings and no tilt). New `projects/family_70th_birthday/color/tools_ac/tilt_project.py`: puts a part into the
+  owner's own saved project (their machine/process/filament presets: U1 0.4 mm, 0.16mm Standard, tree(auto) supports
+  anywhere at 30 deg, prime tower), tilts it (default -45 deg about X = face up), centres it on the plate, writes only
+  the pauses given (--pause Z:HEAD), drops the template's pauses/thumbnails. Sent
+  `models/parts/print_ready/Family70-Dad-U1-tilt45-READY.3mf` (0 pauses). Not sliced by us (owner asked not to); not
+  opened in the GUI by us. Desktop control was switched on but its tools did not load in this session (needs a new one).
