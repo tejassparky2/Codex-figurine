@@ -1340,3 +1340,19 @@ the shared board.
   model views sent. Waiting: owner OK + shirt spool (Grass Green or Light Blue). Details: projects/teal_shirt_bust/README.md.
 - 2026-12-03 ~22:00 bust: owner asked "Free retry" -> retry 1 done (0 cr, 4.84 M faces, 1 body, eyes more open 2.7-2.9 mm);
   first vs retry sheet sent; waiting for the pick + shirt spool. Note: Studio's free retry keeps the same task id.
+- 2026-12-03/04 bust: owner "Model 2 shirt army green" -> retry GLB coloured (Army Green #4B5320 added to the shelf in
+  pipeline/rules.py, owner to confirm the swatch). Chain in projects/teal_shirt_bust/color/tools (label_bust.py, then
+  chain.sh: clean_bust -> design_bust -> contour_split -> decal_refine -> collar_cut -> protect_bust); commands and
+  numbers in the job README. Export at -45 deg: ONE pause ~67.7 mm (T4 Yellow -> Pure White), 0 mm2 hand paint.
+  - Learnt: intake's eye corners were 2 mm high (they hit the brows): trace eyes on the CLAY close-up (eyecrops.py).
+  - Learnt: "same gaze" = same direction (fraction from the -x corner), not the same outer->inner fraction.
+  - Learnt: a front-camera design vote must be limited to front-facing faces; at the neck silhouette 2-D smoothing gave
+    beard black to faces far away in 3-D.
+  - Learnt: a sculpted crease beats texture for the collar edge: split_by_field on z = crease(theta) (concave edges
+    > 40 deg); a per-face label staircased along sliver triangles and contour_split could not fix it.
+  - Shared: `fig.py gate` passes an npz `protect` array to autocheck (designed eye/teeth windows) and applies
+    declared.json regions with "kinds" to autocheck findings (each entry carries its measurement in "_why").
+    `autocheck.py` skips strands seen edge-on (GRAZE 0.35, `--graze`); recall on family 70th r13 circles 13/17 with
+    and without, strand findings 734 -> 534 (docs/auto_coloring.md EXP-097).
+  - Gate r1 FAIL (no circles/objects; 29 leaks) -> r2 FAIL (13) -> r3 FAIL (9, all measured as designed) -> r4 PASS
+    (9 declared) -> collar fix -> r5 running. Gate files (JSON, not tracked) copied in projects/teal_shirt_bust/GATE_FILES.md.

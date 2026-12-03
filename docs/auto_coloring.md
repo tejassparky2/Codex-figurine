@@ -2962,3 +2962,16 @@ Owner: "fix ... her ... theeth". The texture's teeth were a jagged white patch c
 Rules: refine on the **130 mm part after `relabel_parts.py`** (refining the whole model breaks relabel's exact
 centroid match). Carry per-face keys (`cap`, `src`) through refine by passing own face ids as the "parent".
 Edge-on sub-faces the camera misses leave skin streaks inside the white: the island merge removes them (3,585 sub-faces).
+
+## EXP-097 · Autocheck: strands seen edge-on are foreshortening, and a protect mask for designed windows (teal bust, 2026-12-04)
+- Problem: the gate's autocheck failed the teal bust on "strands" that were not thin in 3-D:
+  - the jaw band in front of the ears is 2.4 mm wide (measured on a side render) but reads 0.3 mm from the front;
+  - the beard's back edge seen from behind; the edge of a hand seen from the side.
+  - The designed 0.22 mm lash and the iris/teeth edges were also flagged on every view.
+- Change 1, `autocheck.py`: `GRAZE = 0.35` (new `--graze`, 0 = off). A strand whose pixels have median |cos(normal, view)|
+  under 0.35 is skipped; the views 40-90 deg apart see it face-on and still judge it.
+  - Recall on family 70th round-13 owner circles (round-12 file `whole/final_cut.npz`, six views): 13/17 with and
+    without it (same 4 misses: gp-1, gm-1, dad-2, mom-2). Strand findings 734 -> 534, leaks >= 0.5 mm2 123 -> 109.
+- Change 2, `fig.py gate`: when the working npz has a `protect` array (bool per face), it is passed to
+  `autocheck.py --protect`. The bust protects only its designed eye and teeth windows (135 mm2), front-facing.
+- Real leak the check found and that WAS fixed: a gold strip along the cuff hem (graph-cut gold zone too wide).

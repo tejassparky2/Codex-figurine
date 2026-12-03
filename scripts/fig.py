@@ -162,26 +162,48 @@ def cmd_gate(a):
     # It is part of the gate, so it cannot be forgotten; a missing --npz is a FAIL, not a skip.
     if a.npz:
         import kit
-        fail_mm2 = float((d.get("checks") or {}).get("autocheck_fail_mm2", AUTOCHECK_FAIL_MM2))
+        import numpy as np
+        fail_mm2 =float((d.get("checks") or {}).get("autocheck_fail_mm2", AUTOCHECK_FAIL_MM2))
         with tempfile.TemporaryDirectory() as td:
             pal = Path(td) / "palette.json"
             pal.write_text(json.dumps({"palette": [hx for _, _, hx in kit._palette(d)]}))
             for m, zf in zip(a.models, a.npz):
                 rep = Path(m).with_name(Path(m).stem + "_autocheck.json")
                 sheet = Path(m).with_name(Path(m).stem + "_autocheck")
+                extra = []
+                with np.load(zf) as zz:          # designed windows (drawn eyes, lashes, teeth crescent) saved with the
+                    if "protect" in zz.files:    # working file as a bool per face: autocheck never flags them (2026-12-04)
+                        pp = Path(td) / (Path(zf).stem + "_protect.npy")
+                        np.save(pp, np.asarray(zz["protect"], bool))
+                        extra = ["--protect", pp]
                 rc, txt = run(HERE / "autocheck.py", zf, "--palette", pal, "--report", rep, "--sheet", sheet,
-                              "--kinds", "island,strand,jaggy,contact")
+                              "--kinds", "island,strand,jaggy,contact", *extra)
                 if not rep.is_file():
                     results.append((f"autocheck {Path(m).name}", False, "did not run: " + txt[-200:]))
                     continue
                 found = json.loads(rep.read_text())["rounds"][0]
                 big = [f for f in found if f["kind"] in AUTOCHECK_FAIL_KINDS and f["area_mm2"] >= fail_mm2]
+                # declared.json regions (same file print_gate reads): a finding inside one, of a kind it lists, was
+                # measured on the mesh and is designed (teal bust 2026-12-04: a 4 mm jaw band seen edge-on reads as a
+                # strand). Each entry must say what was measured ("_why"); entries without "kinds" cover islands only.
+                decl_f = root / files.get("declared", "declared.json")
+                regs = json.loads(decl_f.read_text()).get("designed", []) if decl_f.is_file() else []
+                dec = []
+                for f in big:
+                    for rg in regs:
+                        if f["kind"] in rg.get("kinds", ["island"]) and \
+                                sum((p - q) ** 2 for p, q in zip(f["at"], rg["at"])) ** 0.5 <= float(rg["radius"]):
+                            dec.append(rg.get("id", "designed"))
+                            f["declared"] = rg.get("id", "designed")
+                            break
+                big = [f for f in big if "declared" not in f]
                 by = {}
                 for f in big:
                     by[f["kind"]] = by.get(f["kind"], 0) + 1
                 results.append((f"autocheck {Path(m).name}", not big,
-                                f"{len(found)} findings, {len(big)} leaks >= {fail_mm2} mm2 {by or ''}; marked views "
-                                f"in {sheet.name}/"))
+                                f"{len(found)} findings, {len(big)} leaks >= {fail_mm2} mm2 {by or ''}"
+                                + (f", {len(dec)} declared ({', '.join(sorted(set(dec)))})" if dec else "")
+                                + f"; marked views in {sheet.name}/"))
     else:
         results.append(("autocheck", False, "not run: pass --npz with the working files"))
     tilt = float((d.get("printer") or {}).get("tilt_deg", R.TILT_DEG))

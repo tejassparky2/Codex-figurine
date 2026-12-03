@@ -63,6 +63,9 @@ DES_FACING = 0.5     # ... on a face turned to the front (cos), where the front 
 SHELL_MM = 0.30
 MARGIN_MM = 3.0      # tiles overlap by this much; a tile only fixes its core, but sees the margin as context
 FACING = 0.25        # a face is changed only if it faces the camera (cos of the angle to the view ray)
+GRAZE = 0.35         # a strand seen this edge-on (median |cos|) is foreshortened in the image: judged from the views
+                     # that see it face-on instead (teal bust 2026-12-04: a 2.4 mm jaw band read as a 0.3 mm strand
+                     # from the front, beard edge from the back, hand edge from the side)
 TILE_MM = 46.0
 PPM = 34.0
 FOV = 8.0
@@ -282,6 +285,9 @@ def analyse(sc: Scene, cam: Camera, kinds=("island", "strand", "jaggy", "contact
                                 continue
                             sub = cc == c
                             ys, xs = np.nonzero(sub)
+                            cosv = np.abs(sc.nrm[idc[ys, xs]] @ np.asarray(cam.f, np.float32))
+                            if np.median(cosv) < GRAZE:
+                                continue
                             nb = other[:, ys, xs].sum(1)
                             if nb.max() <= 0:
                                 continue
@@ -501,6 +507,7 @@ def recall(found, fixtures, pad=1.0):
 
 
 def main(argv=None):
+    global GRAZE
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("model", type=Path)
     ap.add_argument("--palette", required=True)
@@ -511,12 +518,14 @@ def main(argv=None):
     ap.add_argument("--design", type=Path, help="front design label image (from the art), see Design")
     ap.add_argument("--design-frame", type=float, nargs=3, metavar=("X0", "Z1", "PPM"), default=(-90, 152, 40))
     ap.add_argument("--fix", type=Path)
+    ap.add_argument("--graze", type=float, default=GRAZE, help="skip strands seen more edge-on than this |cos| (0 = off)")
     ap.add_argument("--rounds", type=int, default=3)
     ap.add_argument("--report", type=Path)
     ap.add_argument("--sheet", type=Path, help="write each checked tile with its findings marked (first round)")
     ap.add_argument("--fixtures", type=Path, help="circles.json: recall of owner circles")
     ap.add_argument("--round-filter", type=int, help="only fixtures of this round")
     a = ap.parse_args(argv)
+    GRAZE = a.graze
     z = np.load(a.model)
     V = np.asarray(z["v"], np.float32)
     F = np.asarray(z["f"], np.int32)

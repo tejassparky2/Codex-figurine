@@ -22,3 +22,53 @@ No credits spent. Waiting on: beard option, shirt spool, Tripo spend (H3.5 ~60 c
   full moustache + chin, SIDES thin (slim band along the jaw to the sideburns), solid side hair, stud removed, plain teal
   shirt -> `art/front_chatgpt_v1.png` (1254²). Compare: `art/compare_chatgpt_v1.jpg`. Shirt came out a brighter teal.
 - Waiting: owner approval of this file + Tripo spend (H3.5 ~60 cr) + shirt spool.
+- 2026-12-03 ~21:35 owner: "Yes go i have grass green on light blue" -> art APPROVED (`approved/teal_shirt_bust_front.png`
+  = art/front_chatgpt_v1.png) and the Tripo HD spend (~60 cr). Shirt spool: Grass Green or Light Blue (owner has both;
+  pick in colouring against the teal, owner to confirm).
+- 2026-12-03 ~21:40 Tripo Studio HD Model (Ultra mesh, 4K, Remove Lighting, PBR, 5M), task bb7caf77-28d5-4038-8547-69d2027fe2b9,
+  70 credits (980 -> 910; the button showed 70, owner had been quoted ~60). models/tasks.json.
+
+## 2026-12-03 ~21:50: model (task bb7caf77)
+- GLB `models/teal_shirt_bust_bb7caf77_textured.glb`: 146 MB, 4,917,168 faces, 4K texture (sha256 in glb.sha256).
+- Intake (`fig.py measure`): 92.81 x 63.57 x 120.0 mm; 0 open edges, 0 non-manifold; 4 bodies = main + the 3 placket
+  buttons (~2.6 mm separate shells at x~0, z 25-52). Base 97 % flat on the floor. Texture 14 % shadow-dark.
+- Face: eyes 12.3 mm apart, openings L 7.97 x 1.82, R 8.75 x 1.98 mm. Teeth sculpted and visible; intake's mouth finder
+  said "closed" (it locked on the moustache): ignore.
+- Sent `models/model_check.jpg` + `models/tripo_viewer.png`. Next: owner OK on the model, shirt spool, then colouring
+  (figurine-colorize; cap_bust chain as the precedent).
+- 2026-12-03 ~22:00 owner: "Free retry" -> Studio Free Retry on task bb7caf77 (0 cr, balance stays 910; Studio keeps the same
+  task id). `models/teal_shirt_bust_bb7caf77_retry1_textured.glb`, 4,836,048 faces, 93.58 x 62.04 x 120 mm, 0 open edges,
+  1 body (buttons joined), base 97 %. Eyes open L 7.12 x 2.92, R 6.6 x 2.65 mm (first: 1.82 / 1.98); teeth opening
+  13.4 x 2.4 mm found. Intake `intake_retry1/`, lock `JOB.lock.retry1.yaml` (JOB.lock.yaml still = first model).
+  Compare `models/compare_first_retry.jpg` sent; owner picks.
+
+## 2026-12-03/04: owner "Model 2 shirt army green" -> colouring (retry GLB, Army Green shirt)
+Working dir `color/` (cap_bust tool chain, adapted). Commands, in order:
+1. `tools/make_printable.py ../models/teal_shirt_bust_bb7caf77_retry1_textured.glb 120 1500000` -> printable.npz
+   (1,499,844 faces, watertight, 1 body, 93.58 x 62.03 x 120 mm); `tools/sample_texture.py` -> face_rgb.npy; `tools/facecam.py`.
+2. `tools/label_bust.py`: graph cut, 5 labels (0 skin, 1 black, 2 white, 3 green, 4 gold) with region limits; gold only
+   at x > -1.2, z < 25 (x > -3 left a gold strip along the cuff hem, gate r2).
+3. `bash tools/chain.sh`:
+   - `clean_bust.py`: collar shadow behind the neck (y > 5.5, z 66-84) -> skin (y > 2 ate the sculpted beard behind the
+     jaw; |x| < 13.5 left slivers); nostril specks; black/skin share-field smoothing (8 passes, 150 in the sideburn/jaw
+     band: stubble speckle); green/skin collar smoothing; islands < 2 mm2.
+   - `design_bust.py` (front camera 80 px/mm): 0.2 mm one-hot smoothing; eyes traced on the CLAY (`renders/eyeR.png`,
+     `eyeL.png`: openings 6.84 x 1.53 and 6.27 x 1.42 mm; intake's eye corners were 2 mm too high, they hit the brows);
+     iris r 1.18 = 0.8 x mean opening, same gaze (0.58 from the -x corner, as the sculpted domes), 0.22 mm lash, no
+     catchlight; teeth crescent pinned at (-4.2, 80.85) and (5.3, 81.3), 9.25 mm2; mouth black -> skin, moustache
+     rounded. The vote onto faces only takes front-facing faces (else beard pixels reached the neck silhouette).
+   - contour_split `--t-iter 10`; decal_refine (eyes, teeth windows, 2 levels, `--clean-everywhere --min-mm2 0.15`);
+     `protect_bust.py` adds the designed windows as npz `protect` for the gate's autocheck.
+4. `fig.py export JOB.yaml models/print color/final/teal_shirt_bust.npz --tilt -45`: tilted -45 deg, ONE pause
+   (~67.7 mm, window 53.1-82.3 mm): T4 Yellow -> Pure White. T1 Army Green, T2 Black, T3 Apricot. Hand paint 0 mm2.
+5. `fig.py gate ... --slice`: r1 FAIL (no circles/objects files; 29 autocheck leaks), r2 FAIL (13: lash/teeth now
+   protected; left: edge-on views of the 2.4 mm jaw band, beard back edge, hand edge = foreshortening; gold strip on
+   the cuff hem = REAL, fixed in labels).
+Deviations from the art: shirt Army Green (art teal, owner's choice); brown irises printed black (rule 4.10); watch
+dial navy -> black; ear stud removed in the art edit; lips skin.
+- Gate r4: PASS (0 leaks; 9 strand findings inside `declared.json` regions, each measured on the mesh: jaw band 3.5-4.5 mm
+  wide seen edge-on from the front, beard back edge 4 mm from behind, goatee bar 1.2 mm, strap end at the base).
+- Then the collar top behind the neck (ragged green/skin zigzag in the turnaround) was fixed:
+  the texture had the collar stand dark; the boundary now follows the sculpted concave neck/collar crease
+  (z 80.0 at the centre back, 75.6-75.9 at +-50 deg). `tools/collar_cut.py` cuts the triangles exactly on it with
+  `pipeline.contact.split_by_field` (a per-face label staircased along the sliver triangles). Gate r5 on that file.

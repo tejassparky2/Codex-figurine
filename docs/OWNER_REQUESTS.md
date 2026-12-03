@@ -112,3 +112,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   plain shirt); owner approval of the cleaned art + Tripo spend before any credits.
 - 2026-12-03 night (bust): "Why fal use chatgpt in chrome" -> art edits go through ChatGPT in Chrome, not fal
   edit_render.py. "Just reduce the side of beard" -> ChatGPT edit: solid trimmed beard with thin sides.
+- 2026-12-03 night (bust): "Yes go i have grass green on light blue" -> cleaned art approved + Tripo HD spend (70 cr).
+  "Free retry" -> Studio free retry of the same task (0 cr). "Model 2 shirt army green" -> the retry GLB is the model,
+  shirt printed Army Green (#4B5320, added to the shelf in pipeline/rules.py; owner to confirm the swatch).
