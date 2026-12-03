@@ -129,3 +129,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   (light milk-brown) spool, slicer hex Numakers Tan #976E52 (photo: shadowed L ~40 next to Bahama Yellow L 77, which
   fits Tan). Rule: dark-skinned clients print skin in Tan, not Apricot.
 - 2026-12-04 (family 70th): "grandpa printed give me next dad" -> grandpa done; Dad READY file resent (0 pauses).
+- 2026-12-04 (family 70th): "colors to load" -> Dad: head 1 Pure White, 2 Apricot Skin, 3 Tan, 4 Black. "tan??" ->
+  Tan = Dad's khaki shorts (turnaround sent). "tab is pla mate beinge?" -> yes: the shelf "Tan" spool is PLA Matte
+  Beige (the same spool as the bust skin). SHELF hex Tan/Matte Beige #C9AE8F (estimate; was Numakers Tan #976E52, too
+  dark). The hex only changes the slicer display; the printer prints whatever is on the head.

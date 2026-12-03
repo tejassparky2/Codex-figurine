@@ -1381,3 +1381,7 @@ the shared board.
   settings, -45 deg, 0 pauses; heads 1 Pure White, 2 Apricot Skin, 3 Tan, 4 Black; owner's slice 7h34m, 93 g;
   gate PASS, fragile gate at -45 deg PASS). Left after Dad: girl (0 stops), mom (0), boy (1 stop), grandma
   (straight, 2 stops), base.
+- 2026-12-04: owner: Dad's "Tan" = PLA Matte Beige (same spool as the bust skin). pipeline/rules.py SHELF: Tan ->
+  #C9AE8F + alias "Matte Beige" (estimate from the spool photo, owner to confirm); bust JOB.yaml skin: Matte Beige.
+  The bust files/renders sent at r4 still show #976E52 (darker than the spool); the next bust export (beard round)
+  picks up the new hex. Dad's file unchanged (its display hex #C49A6C; head 3 = Matte Beige).

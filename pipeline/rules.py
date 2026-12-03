@@ -9,9 +9,11 @@ STYLES = ("pixar", "semi_real", "statue")                      # RULES 2: ask th
 
 # RULES 4.2 / MEM filament-stock: spools on the shelf, with the hex written into the 3MF
 SHELF = {
-    "Apricot": "#E6BAA8", "Black": "#0E0E10", "Pure White": "#FFFFFF", "Tan": "#976E52", "Dark Brown": "#4C2C21",
+    "Apricot": "#E6BAA8", "Black": "#0E0E10", "Pure White": "#FFFFFF", "Tan": "#C9AE8F", "Dark Brown": "#4C2C21",
     "Simply Silver": "#8C979D", "Royal Blue": "#01387B", "Orange": "#F9A800", "Yellow": "#FFCC33", "Red": "#BB1D11",
     "Pink": "#F1B3C0", "Purple": "#854C83", "Light Blue": "#7FB2E5", "Grass Green": "#00B51B",
+    "Matte Beige": "#C9AE8F",  # owner 2026-12-04: the "Tan" spool on the shelf IS PLA Matte Beige (light milk-brown);
+                               # hex estimated from the spool photo (shadowed), OWNER CONFIRM. Skin for dark-skinned clients.
     "Army Green": "#4B5320",   # owner 2026-12-03 (bust shirt): on the shelf; hex = standard army green, OWNER CONFIRM swatch
 }
 SKIN_SLICER_HEX = "#E6BAA8"     # RULES 9.10 (OWNER TO CONFIRM)

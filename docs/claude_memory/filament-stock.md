@@ -96,5 +96,5 @@ Print palette for figurines by default:
 **Hair and beard are BLACK by default** (user, 2026-11-17: "for hair and beard black not brown"). Use Numakers black (~#0E0E10) for hair, beard, eyebrows and lash lines unless the client's hair is clearly brown. The user's own printed figurines all use black hair.
 
 **UPDATE 2026-12-04 (teal bust):** owner sent a spool photo: "We using this for skin because his photo is dark skin".
-Dark-skinned clients print skin in the **Tan** spool (light milk-brown, Numakers Tan #976E52), not Apricot. Previews
+Dark-skinned clients print skin in the **Tan** spool, not Apricot. CORRECTION same day (owner "tab is pla mate beinge?"): the Tan spool on the shelf IS **PLA Matte Beige** (light milk-brown), NOT Numakers Tan #976E52 (too dark). SHELF "Tan" / "Matte Beige" = #C9AE8F, estimated from a shadowed photo, owner to confirm. Previews
 use the Tan hex directly (SKIN_PREVIEW_HEX only replaces Apricot).
