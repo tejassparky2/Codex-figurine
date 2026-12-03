@@ -30,24 +30,36 @@ EYES = [dict(n='R', A=(-9.0, 92.38), B=(-2.17, 92.0),
              U=[(5.17, 93.21), (6.83, 93.2), (8.5, 93.0)],
              D=[(4.33, 92.13), (6.0, 91.88), (7.25, 91.88), (8.5, 92.13)])]
 GAZE = 0.58                                   # iris centre as a fraction from the -x corner to the +x corner (both look the same way; sculpted domes 0.555 / 0.61)
+# Round 2 (owner 2026-12-04 "It's good can you fix the eyes"; art: almond eyes, round iris, solid dark upper lash):
+#  * white opening down to the lower lid edge (LOW_DROP at the middle, 0 at the corners)
+#  * round iris: r = IRIS_K x opening height (diameter 1.16 h), resting on the lower lid, top under the upper lid
+#    (r1 used 0.8 h: clipped top and bottom it printed as a flat black block)
+#  * solid upper lash ON the lid margin above the white, LASH thick at the outer corner -> 45 % at the inner corner,
+#    a short flick past the outer corner, touching the white (r1: 0.22 mm, broken, a white sliver above the eye white)
+LOW_DROP, IRIS_K, LASH, WING = 0.20, 0.58, 0.40, 0.55
 for e in EYES:
     A, B = np.array(e['A']), np.array(e['B'])
-    e['cu'] = curve([A] + e['U'] + [B], 3); e['cl'] = curve([A] + e['D'] + [B], 3)
-    e['ix'] = min(A[0], B[0]) + GAZE*abs(B[0] - A[0])
-    up, lo = np.polyval(e['cu'], e['ix']), np.polyval(e['cl'], e['ix']); e['iz'] = (up + lo)/2; e['h'] = up - lo
-R = 0.8*np.mean([e['h'] for e in EYES])
+    e['cu'] = curve([A] + e['U'] + [B], 3); e['cl0'] = curve([A] + e['D'] + [B], 3)
+    xa, xb = sorted([A[0], B[0]]); e['xa'], e['xb'] = xa, xb
+    e['lo'] = lambda X, e=e: np.polyval(e['cl0'], X) - LOW_DROP*np.sin(np.pi*np.clip((X - e['xa'])/(e['xb'] - e['xa']), 0, 1))
+    e['ix'] = xa + GAZE*(xb - xa)
+    up, lo = np.polyval(e['cu'], e['ix']), e['lo'](e['ix']); e['h'] = up - lo; e['lo_i'] = lo
+R = IRIS_K*np.mean([e['h'] for e in EYES])
 for e in EYES:
-    A, B = np.array(e['A']), np.array(e['B']); xa, xb = sorted([A[0], B[0]])
-    sel = box(xa - 0.8, xb + 0.8, min(A[1], B[1]) - 1.6, max(A[1], B[1]) + 1.8)
-    opening = sel & (XX > xa) & (XX < xb) & (ZZ < np.polyval(e['cu'], XX)) & (ZZ > np.polyval(e['cl'], XX))
+    A, B = np.array(e['A']), np.array(e['B']); xa, xb = e['xa'], e['xb']
+    e['iz'] = e['lo_i'] + R - 0.06                       # rests on the lower lid, the upper lid covers the top
+    sel = box(xa - 1.0, xb + 1.0, min(A[1], B[1]) - 1.6, max(A[1], B[1]) + 1.8)
+    cuX = np.polyval(e['cu'], XX)
+    opening = sel & (XX > xa) & (XX < xb) & (ZZ < cuX) & (ZZ > e['lo'](XX))
     iris = opening & ((XX - e['ix'])**2 + (ZZ - e['iz'])**2 < R**2)
-    xs = np.linspace(A[0], B[0], 1000); upf = np.c_[xs, np.polyval(e['cu'], xs)]
-    pts = np.c_[XX[sel], ZZ[sel]]; d, j = cKDTree(upf).query(pts); tpar = j/999.0
-    taper = np.clip((1 - tpar)/0.3, 0, 1)**0.7           # full at the outer corner, thinning to the inner corner
-    ins = opening[sel]
-    lash_s = np.where(ins, d < 0.10*np.maximum(taper, 0.35), (d < 0.14*taper) & (j > 2)) & (d < 0.3)
-    lash = np.zeros_like(sel); lash[sel] = lash_s
-    lash &= ~(~opening & (ZZ < np.polyval(e['cl'], XX) + 0.05))
+    outer_x = A[0]; sgn = np.sign(A[0] - B[0])          # +1 if the outer corner is on +x
+    s_out = np.clip((XX - B[0])/(A[0] - B[0]), 0, 1)     # 0 at the inner corner, 1 at the outer corner
+    t = LASH*(0.45 + 0.55*s_out**0.8)*np.clip(s_out/0.15, 0, 1)**0.6   # tapers to a point at the inner corner
+    lash = sel & (XX > xa) & (XX < xb) & (ZZ >= cuX - 0.05) & (ZZ < cuX + t)
+    u = (XX - outer_x)*sgn                               # past the outer corner: a short tapering flick along the lid
+    zc = np.polyval(e['cu'], XX) + (u/WING)*0.10                # along the lid line, extrapolated, lifting slightly
+    wing = sel & (u >= 0) & (u < WING) & (ZZ > zc) & (ZZ < zc + LASH*(1 - u/WING))
+    lash |= wing
     dist_open = ndi.distance_transform_edt(~opening)/PPM
     cls[sel & np.isin(cls, [1, 2]) & ~opening & (dist_open < 0.6) & ~lash] = 0
     cls[opening] = 2; cls[iris] = 1; cls[lash] = 1

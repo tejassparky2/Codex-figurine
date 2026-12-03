@@ -2975,3 +2975,6 @@ Edge-on sub-faces the camera misses leave skin streaks inside the white: the isl
 - Change 2, `fig.py gate`: when the working npz has a `protect` array (bool per face), it is passed to
   `autocheck.py --protect`. The bust protects only its designed eye and teeth windows (135 mm2), front-facing.
 - Real leak the check found and that WAS fixed: a gold strip along the cuff hem (graph-cut gold zone too wide).
+- EXP-097 addendum (teal bust eyes round 2): on a narrow, smiling semi-real sculpt (opening 1.5 mm for 6.8 mm width)
+  the 0.8 x opening iris radius (RULES 4.10) printed as a flat-topped block; 0.58 x with the iris resting on the lower
+  lid reads round. A 0.22 mm lash vanishes at a 0.4 mm nozzle (preview "as printed"); 0.4 mm on the lid margin stays.

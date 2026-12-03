@@ -79,3 +79,13 @@ dial navy -> black; ear stud removed in the art edit; lips skin.
   as the settings template, -45 deg, pause 67.72 mm on head 4: Yellow -> Pure White). verify_3mf PASS. Not opened in
   the Snapmaker Orca GUI; the gate sliced the export with OrcaSlicer CLI. Fragile gate not run (no glasses or free thin parts).
 - Previews of the exported file: `renders/r1/` (hero_front, turnaround, face_person1, eyes). Sent to the owner.
+
+## 2026-12-04: owner "It's good can you fix the eyes" -> eyes round 2
+- Compared with the art (`color/renders/art_eyes.png`): r1 irises printed as flat-topped black blocks (r 1.18 = 0.8 x a
+  1.5 mm opening, clipped top and bottom), the 0.22 mm lash was broken with a white sliver above the eye white, and
+  the eyes read narrower than the art.
+- `design_bust.py` round 2 (r1 kept as `design_bust_r1.py`): lower lid edge -0.2 mm at the middle (opening 1.72 / 1.62 mm);
+  iris r 0.97 = 0.58 x opening, resting on the lower lid, top under the upper lid, same gaze; solid lash 0.4 mm on the
+  upper lid margin (45 % at the inner corner, tapering to a point), a 0.55 mm flick past the outer corner. No catchlight.
+- Deviation from RULES 4.10 (iris radius 0.8 x opening), for this sculpt only: the opening is 1.5 mm, so 0.8 x makes a
+  block; owner asked for the eyes to be fixed. Render `color/renders/eyes_r2.png`.

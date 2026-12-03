@@ -115,3 +115,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-03 night (bust): "Yes go i have grass green on light blue" -> cleaned art approved + Tripo HD spend (70 cr).
   "Free retry" -> Studio free retry of the same task (0 cr). "Model 2 shirt army green" -> the retry GLB is the model,
   shirt printed Army Green (#4B5320, added to the shelf in pipeline/rules.py; owner to confirm the swatch).
+- 2026-12-04 (bust): "It's good can you fix the eyes" -> eyes round 2: round iris r 0.97 (0.58 x opening; the
+  0.8 x rule gave a flat-topped black block on this narrow, smiling sculpt), solid upper lash 0.4 mm on the lid margin
+  tapering to the inner corner with a short flick, white opening down to the lower lid edge (+0.2 mm). Rest unchanged.

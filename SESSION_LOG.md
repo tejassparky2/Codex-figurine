@@ -1359,3 +1359,6 @@ the shared board.
 - 2026-12-04 bust: gate r5 PASS on the final file; READY project `models/print_ready/TealBust-U1-tilt45-READY.3mf`
   (owner's own settings, -45 deg, 1 pause 67.72 mm head 4 Yellow -> Pure White); previews sent. Next: owner OK on the
   look + Army Green swatch, then print. Couple redo (family-70th method) after the bust.
+- 2026-12-04 bust: owner "It's good can you fix the eyes" -> eyes round 2 (round iris r 0.97, solid 0.4 mm lash, white
+  to the lower lid edge; details in the job README). Gate r6 PASS, verify PASS (export + READY), previews renders/r2
+  sent with the updated READY file. Next: owner OK -> print. Then the couple redo (family-70th method).
