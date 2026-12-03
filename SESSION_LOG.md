@@ -1268,3 +1268,30 @@ the shared board.
   designed watch), autocheck FAIL (bride 4, groom 18 findings >= 0.5 mm2: button edges, eye slivers, neck/beard
   threads), circles.json / objects.json missing (FAIL). Renders of the exported files: `renders/r2/` (hero_front,
   turnaround, before_after_circles). Asked the owner: print these, or keep going until the gate is green.
+
+## 2026-12-03 evening: family 70th, files for the night + grandpa's pocket hand (Opus)
+- Sent the owner `Family70-Grandma-U1.3mf` (stronger glasses, 1,888,592 faces = the gated `-strong` file; STRAIGHT,
+  2 stops: ~16.8 mm T0 Silver -> Red; ~90.5 mm T0 Red -> Silver + T3 Gold -> Black). Owner then: "its night so cant do
+  so much swaps so give other family member who has 1 or no swap" -> sent `Family70-Dad-U1.3mf` (0 stops at ~45 deg;
+  gate PASS 0.91 % wrong tool). NEW: fragile gate on Dad at -45 deg with tree supports (`fragile_gate.py --slice
+  --tilt-x -45`, 71 s): PASS, 8 thin features, 0 support moves on thin parts (his hand behind the back included).
+  Still 0/1-stop and not printed: Girl (0), Mom (0, gate FAIL only on designed stripes + soles 79.9 %), Boy (1).
+- Owner asked about the flat patch on Dad's shorts in Orca: it is the glue face for the girl's back (635 mm2, 0.19 mm
+  gap). Sent `renders/dad_glue_face_girl.jpg` (Dad alone vs Dad + girl: the patch is hidden).
+  Their Orca screenshot showed Nozzle 1 = 0.2 mm and the "0.08mm High Quality" profile, and the
+  "object over the plate boundary" error: our checks used the 0.4 nozzle at 0.16/0.20 mm.
+- Owner: "grandpa pocket hand didn't got printed" (photo of the print on the plate, supports still on).
+  - The model has it: a skin wedge of 30 mm2 under the right cuff (x -76..-72, z 54-62 in the part frame).
+  - The owner's own project (`models/parts/Family70-Grandpa-U1.3mf`, saved 13:05) still paints it skin (code 8 on all
+    2,472 faces).
+  - Their G-code (`Family70-Grandpa_PLA_9h22m.gcode`) prints it with T1 skin on every layer from 51.7 to 59.6 mm plate
+    z: outer + inner wall, 5-9 mm per layer, normal flow (E/mm 0.025), never the first move after a tool change.
+    Support touches only its lowest layers (51.9-52.5 mm). New tools in `color/tools_ac/`: `gcode_spot_layers.py`
+    (per-layer heads at a model spot in a G-code), `gcode_spot_tools.py`, `plate_view.py` (part as it lies on the
+    owner's plate), `part_label_render.py`.
+  - The photo shows no skin there, and the blue cuff looks lower than in the file. Most likely the unsupported cuff
+    underside (an overhang at the tilt) sagged over the recessed hand, or the hand is in the cuff's shadow. NOT
+    confirmed: asked the owner to look under the cuff once the supports are off. Picture:
+    `renders/grandpa_pocket_hand_check.jpg`.
+  - If it sagged, the fix for the next print is a support enforcer under the cuff edge; not made yet.
+- Couple beard/eyes/teeth fix handed to its own session (forked from this one).

@@ -97,3 +97,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   worked so we apply what worked for other models" -> the family-6 cleanup is now ONE shared step,
   `scripts/colour_cleanup.py` (job numbers in `cleanup.json`), and `fig.py gate` runs `autocheck.py` on every part
   and fails on leaks >= 0.5 mm2 (not skippable: no --npz = FAIL).
+- 2026-12-03 evening: "send grandma file let me prepare for print" -> sent Family70-Grandma-U1.3mf (straight, 2 stops).
+  "well its night so cant do so much swaps so give other family member who has 1 or no swap" -> sent Dad (0 stops,
+  ~45 deg tilt). "why dad pant has this wierd objet what it does how it joins show me" -> the girl's glue face,
+  picture sent. "For some reason grandpa pocket hand didn't got printed" -> the file and their G-code both print it in
+  skin; the cuff may have sagged over it. Asked for a look under the cuff once the supports are off.
