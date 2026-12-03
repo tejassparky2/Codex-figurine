@@ -1,6 +1,6 @@
 ---
 name: print-tilt-face-up
-description: Owner always prints figurines tilted back ~34.5 deg about X (face up) so tree supports never touch the face
+description: "tilted (-34.5 deg) by default; owner now tilts ~45 deg; if no 4-head plan at the tilt, offer the largest tilt with ~1 mm pause windows (grandma 12 deg), else straight; multi-person: split per person + glue"
 metadata:
   node_type: memory
   type: feedback
@@ -20,3 +20,9 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
 - The rule is written for every agent in figurines/CLAUDE.md, Codex-figurine AGENTS.md/CLAUDE.md/FIGURINE-AGENT-PROMPT.md/wedding-u1-skill PLAYBOOK.md.
 - 2026-11-28 army-doctor couple: the owner DOES weigh hand-painting against the tilt. Upright needed 297 mm2 of yellow hand-paint; at -39 deg it needed ~480 mm2 plus the ankles. His answer: "if this needs more painting lets print straight only". So always quote the hand-paint area for upright AND tilted side by side, and let him choose. With 5 colours on 4 heads some paint is unavoidable at every angle; this couple's minimum is ~160 mm2 upright and ~400 mm2 at -39 deg.
 - **2026-12-01 owner rule (family 70th): "If tilt makes pauses swap not possible we print straight".** So: try the tilt first; if no 4-head pause plan exists at the tilt, plan the part UPRIGHT instead and say so. Multi-person models are split per person and glued on the base (local segmentation or Tripo segment, whichever works better). See [[minimize-hand-painting]].
+- **2026-12-03 family 70th: the owner tilts every part about 45 deg face up** (grandpa G-code: 128.20 mm tall = -45 deg at
+  scale 1). Grandpa had a plan at that tilt (one pause, layer 580 / 92.84 mm, found from the G-code). Grandma had none
+  (5 colours at 12-71 mm). Between "full tilt" and "upright", offer the LARGEST tilt whose narrowest pause window is
+  still about 1 mm: grandma 12 deg (15.5 is the limit, but at 15 one window was 0.05 mm). At 12 deg the glasses got
+  0 support touches (155 upright). Compute windows from the part's per-face labels (npz), not the exported 3MF:
+  `pause_plan.py` on a slot-per-head 3MF cannot see swaps. `color/export_parts.py` takes `TILT=-12`.
