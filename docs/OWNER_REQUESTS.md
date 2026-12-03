@@ -42,3 +42,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "I want one piece let the tree support build but frame should be strong to survive removal" -> v7 under way
   (Fable): one piece, Bambu tree supports, no touches on the visible front or inside the lenses, rims >= 3.5 mm²,
   thickened only on the hidden back. v6 (3 pieces) not wanted.
+- "Give family of 6 i didn't started it let me start" -> sent all six U1 parts (grandpa, grandma, boy with glasses
+  fix 3; dad, girl, mom unchanged from 12-02), the base and PRINT_NOTES. Same files as reference_models/ (md5 match).
+  Brow-gap version not exported; fix 3 is what was sent.
