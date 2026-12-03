@@ -1231,3 +1231,23 @@ the shared board.
   groom 5 (gold buttons z 52-98 vs white eyes z 115+: one swap expected).
 - Owner: family #00025 glasses v7 PRINTED, supports removed, intact (first separate pair that survived); gluing next.
   Logged in docs/FRAGILE_PARTS.md. Owner: couple_gown_sherwani is 130 mm tall (not 150): parts are scaled 130/150.
+- Split bug: `fig.py parts final_flat.npz --person whole/person_final.npy` mixed the two people (final_flat's
+  `parent` points to the PRE-contour-split mesh; the person map was for the post-split mesh): one part took 4.0 M of
+  4.1 M faces and ran 25 min. Right map (`color/person.npy`): 1 min 40 s, bride 90.6 % soles, groom 96.5 %.
+  `kit.py` now refuses a person map whose length does not match `parent`.
+- First export at 130 mm (bride 0 pauses at -45 deg; groom 1 swap Yellow -> White at 76.39 mm) FAILED print_gate on
+  islands, and the owner circled 9 leaks on the render: hairlines, her eye corner + ear, teeth, his beard edges, skin
+  on the gown beside her arms, gold by his right hand, gold on his shoe toe. Owner: "our auto check guard didn't
+  run? Apply the same as worked for 6 of family one" + "I already said you save it when it worked so we apply what
+  worked for other models".
+- NEW shared step `scripts/colour_cleanup.py` (= family 70th r13-14 job code + this couple, driven by the job's
+  `cleanup.json`): moves (box / person / texture), crease_cuts (2-label min cut, boundary onto sculpted creases),
+  pieces (a label cut at sharp folds; seed points pick the pieces to recolour), smooth (smooth_mm zones; unprotect /
+  protect_design to lock only the drawn pixels inside an eye window), specks; `--check` runs autocheck.
+  `fig.py gate` now RUNS autocheck on every part (island/contact/strand >= 0.5 mm2 = FAIL; no --npz = FAIL).
+  `regularize_labels.smooth_mm`: parallel ball query + chain flatten (same result; couple cleanup 6 min, was > 30).
+- Couple numbers: autocheck findings 938 (40 >= 0.5 mm2) -> 779 (31). Moved: arm|gown crease cut 363 mm2 skin->gold;
+  cape lining came off the arms as two pieces at 40 deg (807 + 277 mm2 -> gold; a thickness test did NOT separate
+  them: lining 4.4 mm median, same as an arm); gold patch by his hand 21.5 mm2 -> purple; shoe toe 22.1 mm2 -> groom
+  black; temple skin groove 33 mm2 -> black. Not solved yet: beard edge raggedness (texture strands), his upper lash
+  line strands (autocheck 1 -> 0 at z 122.5).

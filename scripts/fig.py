@@ -30,6 +30,11 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# autocheck findings that fail the gate: colour that crossed onto another object (contact), a stray piece of one
+# colour inside another (island), a strand.  Jaggy edges are reported, not failed (not calibrated yet).
+# JOB.yaml checks.autocheck_fail_mm2 overrides the area.
+AUTOCHECK_FAIL_KINDS = ("island", "contact", "strand")
+AUTOCHECK_FAIL_MM2 = 0.5      # couple r1 (owner circled it): 40 findings >= 0.5 mm2 (38 strands, 2 islands) of 938
 sys.path.insert(0, str(HERE.parent))
 from pipeline import job as JB  # noqa: E402
 from pipeline import rules as R  # noqa: E402
@@ -153,6 +158,32 @@ def cmd_gate(a):
             results.append((f"readback {Path(m).name}", rc == 0, "paint == labels" if rc == 0 else txt[-200:]))
     else:
         results.append(("readback", False, "not run: pass --npz with the working files"))
+    # the leak guard (owner 2026-12-03: "our auto check guard didn't run?"): autocheck.py on every part, six views.
+    # It is part of the gate, so it cannot be forgotten; a missing --npz is a FAIL, not a skip.
+    if a.npz:
+        import kit
+        fail_mm2 = float((d.get("checks") or {}).get("autocheck_fail_mm2", AUTOCHECK_FAIL_MM2))
+        with tempfile.TemporaryDirectory() as td:
+            pal = Path(td) / "palette.json"
+            pal.write_text(json.dumps({"palette": [hx for _, _, hx in kit._palette(d)]}))
+            for m, zf in zip(a.models, a.npz):
+                rep = Path(m).with_name(Path(m).stem + "_autocheck.json")
+                sheet = Path(m).with_name(Path(m).stem + "_autocheck")
+                rc, txt = run(HERE / "autocheck.py", zf, "--palette", pal, "--report", rep, "--sheet", sheet,
+                              "--kinds", "island,strand,jaggy,contact")
+                if not rep.is_file():
+                    results.append((f"autocheck {Path(m).name}", False, "did not run: " + txt[-200:]))
+                    continue
+                found = json.loads(rep.read_text())["rounds"][0]
+                big = [f for f in found if f["kind"] in AUTOCHECK_FAIL_KINDS and f["area_mm2"] >= fail_mm2]
+                by = {}
+                for f in big:
+                    by[f["kind"]] = by.get(f["kind"], 0) + 1
+                results.append((f"autocheck {Path(m).name}", not big,
+                                f"{len(found)} findings, {len(big)} leaks >= {fail_mm2} mm2 {by or ''}; marked views "
+                                f"in {sheet.name}/"))
+    else:
+        results.append(("autocheck", False, "not run: pass --npz with the working files"))
     tilt = float((d.get("printer") or {}).get("tilt_deg", R.TILT_DEG))
     for m in a.models:
         args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else tilt]

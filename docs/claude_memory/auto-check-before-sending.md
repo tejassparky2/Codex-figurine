@@ -36,4 +36,17 @@ spot-patching texture-derived boundaries kept producing new circles. No render g
 - Do not use its graph-diffusion `regularize()` on contour-split or plane-cut edges (stripes, highlights): it made
   them wavy and 7 passing fixtures regressed.
 
+Owner, 2026-12-03 (couple gown + sherwani, 9 circles on the first render): "There are still so many color leaks our auto
+check guard didn't run? Apply the same as worked for 6 of family one", then "I already said you save it when it worked
+so we apply what worked for other models". The couple was coloured from scratch and never auto-checked: the family-6
+fixes lived only as that job's scripts.
+- **What worked is a shared step now:** `scripts/colour_cleanup.py in.npz out.npz --config cleanup.json --person
+  person.npy [--rgb printable.npz] --check palette.json` (moves, crease cuts, smooth_mm zones, specks; every model
+  number in the job's `cleanup.json`; `--check` runs autocheck on the result). Start each new job's cleanup.json
+  from the last job's (couple: `projects/couple_gown_sherwani/color/cleanup.json`).
+- **The guard is in the gate:** `fig.py gate ... --npz` runs autocheck on every part and FAILS on island / contact /
+  strand findings >= 0.5 mm2 (JOB.yaml `checks.autocheck_fail_mm2`); without --npz the gate fails "autocheck not run".
+- When something works on one model, make it a shared script with a job config the same day, never leave it as job
+  code only.
+
 Related: [[measure-colour-rounds]], [[fable-improves-opus-runs]], [[keep-improving-coloring]].

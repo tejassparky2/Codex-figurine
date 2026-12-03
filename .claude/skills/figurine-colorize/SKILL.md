@@ -47,6 +47,9 @@ $PY scripts/contacts.py apply face_contacts.json c.npz d.npz --palette palette.j
 $PY scripts/contacts.py apply contacts.json d.npz e.npz --palette palette.json --names $J/JOB.yaml --stage post
 # 8 specks: the ONLY step after designs
 $PY scripts/contacts.py specks e.npz final.npz
+# 8b ALWAYS: the cleanup that worked (family 70th r13-14, couple r2), numbers in the job's cleanup.json (start from
+#    the last job's), then measured.  Owner 2026-12-03: "apply what worked for other models".
+$PY scripts/colour_cleanup.py final.npz final_clean.npz --config cleanup.json --person person.npy --check palette.json
 $PY scripts/object_score.py holes final.npz --palette palette.json --names $J/JOB.yaml --surround black,silver
 $PY scripts/circles.py check final.npz --palette palette.json --circles circles.json
 $PY scripts/object_score.py check final.npz --palette palette.json --objects objects.json
@@ -55,7 +58,8 @@ $PY scripts/fig.py soles $J/JOB.yaml final.npz final_flat.npz
 $PY scripts/fig.py parts $J/JOB.yaml final.npz parts/ --person person.npy --soles
 # 11 export: 4-head plan at the print tilt, else upright, else exit 2 with the colliding colours and the options
 $PY scripts/fig.py export $J/JOB.yaml $J/models/parts/ parts/*.npz --slice
-# 12 gate: spec, circles, objects, read-back, print_gate --slice.  One exit code.
+# 12 gate: spec, circles, objects, read-back, AUTOCHECK leak guard (every part, six views; fails on leaks >= 0.5 mm2),
+#    print_gate --slice.  One exit code.
 $PY scripts/fig.py gate $J/JOB.yaml $J/models/parts/*.3mf --npz parts/*.npz --slice
 $PY scripts/verify_3mf.py <each delivered .3mf>
 # 13 preview sheets of the EXPORTED files: hero front, turnaround, unlit paint, face cards, eye strip

@@ -17,6 +17,7 @@ Measured on family 70th round 13 (2026-12-02): see docs/auto_coloring.md (EXP lo
 from __future__ import annotations
 
 import argparse
+import itertools
 import sys
 import time
 from pathlib import Path
@@ -223,12 +224,12 @@ def smooth_mm(V, F, L, radius, protect=None, may_change=None, labels_only=None, 
         t = time.time()
         for s0 in range(0, len(q), 20000):
             qq = q[s0:s0 + 20000]
-            lists = tree.query_ball_point(cen[qq], radius)
+            lists = tree.query_ball_point(cen[qq], radius, workers=-1)
             cnt = np.fromiter((len(x) for x in lists), np.int64, len(lists))
             if cnt.sum() == 0:
                 continue
             qi = np.repeat(np.arange(len(qq)), cnt)
-            vj = np.fromiter((j for x in lists for j in x), np.int64, int(cnt.sum()))
+            vj = np.fromiter(itertools.chain.from_iterable(lists), np.int64, int(cnt.sum()))
             ok = (vl[vj] >= 0) & ((nrm[qq[qi]] * nrm[vid[vj]]).sum(1) > 0.2)
             qi, vj = qi[ok], vj[ok]
             d2 = ((cen[qq[qi]] - cen[vid[vj]]) ** 2).sum(1)

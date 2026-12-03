@@ -110,6 +110,12 @@ def cmd_split(a):
     if len(person) != len(F):
         if "parent" in m and person.shape[0] > int(np.max(m["parent"])):
             par = np.asarray(m["parent"]).astype(np.int64)
+            # `parent` points into the mesh the person map was made for; a person map of ANOTHER mesh (e.g. the
+            # contour-split one when parent points to the pre-split mesh) indexes garbage and mixes the people
+            # (couple 2026-12-03: one part took 4.0 M of 4.1 M faces and ran 25 min).  Same length or refuse.
+            if int(par.max()) + 1 < 0.98 * len(person):
+                raise SystemExit(f"{a.person}: {len(person)} entries, but `parent` points into a mesh of about "
+                                 f"{int(par.max()) + 1} faces. Pass the person map of THAT mesh")
             if (par < 0).any():                                    # caps of a sole cut: nearest real face
                 from pipeline import solecut as SC
                 tmp = np.where(par >= 0, person[np.maximum(par, 0)], -1)

@@ -1,0 +1,320 @@
+{
+ "_doc": "couple gown + sherwani round 2 (owner circles 2026-12-03), for scripts/colour_cleanup.py. Labels: 0 skin 1 black 2 white 3 gold 4 purple. Person: 0 bride, 1 groom. Model frame 150 mm, front -Y.",
+ "n_labels": 5,
+ "protect_win_file": "views/face_args.txt",
+ "protect_win_count": 4,
+ "moves": [
+  {
+   "name": "groom gold below the lowest button (patch by his right hand)",
+   "person": 1,
+   "from": [
+    3
+   ],
+   "to": 4,
+   "box": [
+    -99,
+    99,
+    -99,
+    99,
+    -99,
+    58
+   ]
+  },
+  {
+   "name": "shoe toe under her hem -> groom, black",
+   "person": 0,
+   "box": [
+    18,
+    28,
+    -99,
+    99,
+    -1,
+    7
+   ],
+   "tex_below": 70,
+   "to": 1,
+   "to_person": 1
+  },
+  {
+   "name": "groom temple: skin groove inside the hair -> black",
+   "person": 1,
+   "from": [
+    0
+   ],
+   "to": 1,
+   "box": [
+    14.5,
+    16.6,
+    -20,
+    -2,
+    116,
+    129.5
+   ]
+  }
+ ],
+ "crease_cuts": [
+  {
+   "name": "bride arm | gown (same texture tone)",
+   "person": 0,
+   "labels": [
+    0,
+    3
+   ],
+   "box": [
+    -40,
+    20,
+    35,
+    86.5
+   ],
+   "lam": 3.0,
+   "keep": [
+    {
+     "label": 3,
+     "box": [
+      -19,
+      -10,
+      56,
+      62.5
+     ]
+    },
+    {
+     "label": 3,
+     "box": [
+      3,
+      13,
+      72.5,
+      79.5
+     ]
+    }
+   ]
+  }
+ ],
+ "smooth": [
+  {
+   "name": "bride head: hairline, ear strands, cheek specks",
+   "person": 0,
+   "box": [
+    -40,
+    12,
+    88,
+    140
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "radii": [
+    0.9,
+    0.3
+   ]
+  },
+  {
+   "name": "bride forehead hairline",
+   "person": 0,
+   "box": [
+    -12,
+    9,
+    117,
+    127
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "radii": [
+    1.4,
+    0.5
+   ]
+  },
+  {
+   "name": "groom head: hairline, brows",
+   "person": 1,
+   "box": [
+    12,
+    62,
+    97,
+    140
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "radii": [
+    0.9,
+    0.3
+   ],
+   "exclude_boxes": [
+    [
+     17,
+     51,
+     98.5,
+     114
+    ]
+   ]
+  },
+  {
+   "name": "groom beard edge",
+   "person": 1,
+   "box": [
+    17,
+    51,
+    98.5,
+    114
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "radii": [
+    0.9,
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "name": "bride teeth",
+   "person": 0,
+   "box": [
+    -16,
+    -2,
+    96,
+    101.5
+   ],
+   "labels": [
+    0,
+    2
+   ],
+   "radii": [
+    0.5
+   ]
+  },
+  {
+   "name": "bride R eye window: lash spikes (drawn eye locked, texture spikes smoothed)",
+   "box": [
+    -20.4,
+    -6.8,
+    103.0,
+    114.2
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "radii": [
+    0.8,
+    0.4
+   ],
+   "protect_design": true
+  },
+  {
+   "name": "bride L eye window: lash spikes (drawn eye locked, texture spikes smoothed)",
+   "box": [
+    -5.8,
+    6.2,
+    101.0,
+    112.2
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "radii": [
+    0.8,
+    0.4
+   ],
+   "protect_design": true
+  },
+  {
+   "name": "groom L eye window: lash spikes (drawn eye locked, texture spikes smoothed)",
+   "box": [
+    30.7,
+    43.1,
+    115.1,
+    124.7
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "radii": [
+    0.8,
+    0.4
+   ],
+   "protect_design": true
+  },
+  {
+   "name": "groom R eye window: lash spikes (drawn eye locked, texture spikes smoothed)",
+   "box": [
+    17.1,
+    28.7,
+    113.1,
+    122.7
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "radii": [
+    0.8,
+    0.4
+   ],
+   "protect_design": true
+  }
+ ],
+ "specks": {
+  "mm2": 0.6,
+  "face_mm2": 1.5,
+  "face_boxes": [
+   [
+    -40,
+    12,
+    88,
+    140
+   ],
+   [
+    12,
+    62,
+    97,
+    140
+   ]
+  ]
+ },
+ "pieces": [
+  {
+   "name": "bride cape lining (art: cape colour; came off the arms at 40 deg)",
+   "person": 0,
+   "box": [
+    -40,
+    20,
+    -99,
+    99,
+    30,
+    86.5
+   ],
+   "from": 0,
+   "to": 3,
+   "fold_deg": 40,
+   "seeds": [
+    [
+     -28.24,
+     -11.15,
+     62.99
+    ],
+    [
+     4.29,
+     9.52,
+     62.06
+    ]
+   ]
+  }
+ ],
+ "design": {
+  "cls": "views/face_cls.npy",
+  "frame": [
+   -27.0,
+   130.0,
+   40.0
+  ],
+  "_doc": "eyes_pixar camera; face_cls = drawn eyes + beard2d (-1 = not drawn)"
+ }
+}

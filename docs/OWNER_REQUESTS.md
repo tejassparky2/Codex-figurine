@@ -91,3 +91,9 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   -> FIRST glasses that survived support removal on the A1: v7 one piece, tilt 60 face up, blockers on front + lens
   walls, enforcers >= 3 mm from the lenses (`export7.py --enf-margin 3`), Bambu 0.16 mm, top Z 0.20 mm. Gluing next.
 - 2026-12-03: "The purple and yellow couple are 130mm" -> couple_gown_sherwani prints at 130 mm tall (was 150).
+- 2026-12-03: (9 circles on the couple render: hairlines, her eye corner and ear, teeth, his beard edges, skin on the
+  gown beside her arms, gold by his right hand, gold on his shoe toe) "There are still so many color leaks our auto
+  check guard didn't run? Apply the same as worked for 6 of family one" and "I already said you save it when it
+  worked so we apply what worked for other models" -> the family-6 cleanup is now ONE shared step,
+  `scripts/colour_cleanup.py` (job numbers in `cleanup.json`), and `fig.py gate` runs `autocheck.py` on every part
+  and fails on leaks >= 0.5 mm2 (not skippable: no --npz = FAIL).
