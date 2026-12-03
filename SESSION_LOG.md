@@ -1336,3 +1336,5 @@ the shared board.
 - 2026-12-03 ~21:40 bust: owner "Yes go i have grass green on light blue" -> ChatGPT art approved
   (projects/teal_shirt_bust/approved/), Tripo Studio HD task bb7caf77-28d5-4038-8547-69d2027fe2b9 started, 70 cr
   (980 -> 910). Shirt spool: Grass Green or Light Blue (pick in colouring). Art edits through ChatGPT in Chrome, NOT fal.
+- 2026-12-03 ~21:50 bust model done (bb7caf77, 4.9 M faces, watertight, 3 buttons as separate shells); intake run,
+  model views sent. Waiting: owner OK + shirt spool (Grass Green or Light Blue). Details: projects/teal_shirt_bust/README.md.
