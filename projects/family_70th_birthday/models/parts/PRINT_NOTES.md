@@ -14,17 +14,42 @@ clear the support painting). See "Glasses fix 3" at the end.
 - Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **PASS**; wrong-tool outer wall 1.07 %; watertight, 1 body
 - Fragile gate with supports: FAIL narrowly (see "Glasses fix 3")
 
-## Grandma - `models/parts/Family70-Grandma-U1.3mf` (glasses fix 3, 2026-12-03)
-- Size W x D x H: 44.7 x 42.2 x 132.0 mm; 1,733,616 faces; with supports (tree, build plate only): 5h 17m, 84.8 g
-- Filaments (6, share of surface area): Red #C8202C 35.3 %, Simply Silver #A0A0A0 25.0 %, Apricot Skin #DEA485 15.1 %, Pure White #F4F4F2 12.6 %, Yellow/gold #D9A520 9.2 %, Black #141414 2.9 %
+## Grandma r17 (2026-12-03 afternoon, owner: "fix glass touching eyebrows, fix color leaks in hair and hands"; "can grandma be tilted like grandpa?")
+- Changes: brow-gap glasses (`fragile_fix.py --front-hidden`: skin gap between brows and rim), and the gold that
+  spilled from the left cuff onto the kurta painted red (about 100 mm2; a 2-3 mm2 gold tab is left at the back of
+  that cuff, where it meets the hip, on grandpa's side). Hair had no real leak: Orca shows it gold because the head
+  that prints it starts with gold and is swapped to silver at a pause.
+- Tilt: at grandpa's angle (about 45 deg) grandma has 5 colours at the same heights (12-71 mm), so no 4-head plan.
+  The most is 15.5 deg; at 15 deg one pause window is 0.05 mm, so **12 deg** (narrowest window 1.04 mm, like upright).
+- **Recommended: `Family70-Grandma-U1-tilt12.3mf`, tilt 12 deg back (face up, same direction as grandpa)** in Orca
+  about X before slicing. Size 44.7 x 42.2 x 132.0 mm upright; 1,768,248 faces.
+  - Heads: T0: Simply Silver > Apricot Skin | T1: Apricot Skin > Red > Pure White | T2: Pure White > Black | T3: Yellow/gold > Simply Silver
+  - PAUSE at **16.44 mm** (window 10.75-22.13 mm): T1 Apricot Skin -> Red
+  - PAUSE at **44.73 mm** (window 9.91-79.56 mm): T0 Simply Silver -> Apricot Skin
+  - PAUSE at **88.95 mm** (window 88.43-89.47 mm): T3 Yellow/gold -> Simply Silver
+  - PAUSE at **97.02 mm** (window 88.08-105.96 mm): T1 Red -> Pure White
+  - PAUSE at **100.05 mm** (window 96.65-103.45 mm): T2 Pure White -> Black
+  - The heights hold only at exactly 12 deg: send the G-code and the pauses are checked against it.
+  - Gate (`print_gate.py --base --tilt-x -12 --slice`): **PASS**, wrong-tool outer wall 1.60 %; verify_3mf watertight,
+    1 body. Gate slice (0.20 mm, no supports): 4h 27m, 66.1 g.
+  - Fragile gate at -12 with tree supports: glasses get **0 support touches**; one flag, the cuff lip at the wrist glue
+    joint (same as fix 3; no touches on it).
+- Upright file `Family70-Grandma-U1.3mf` (same model): pauses 22.94 / 45.76 / 90.50 / 96.05 / 100.16 mm as below.
+  Gate PASS (1.42 %), verify watertight 1 body; fragile gate: glasses 155 touches, all on joined frame, 0 free,
+  0 trapped; the same cuff-lip flag.
+- Filaments (6, share of surface area): Red #C8202C 35.5 %, Simply Silver #A0A0A0 24.7 %, Apricot Skin #DEA485 14.6 %, Pure White #F4F4F2 12.5 %, Yellow/gold #D9A520 8.6 %, Black #141414 4.1 %
+- Not opened in Snapmaker Orca by us; not printed. Glasses-fix-3 version kept in `models/parts/old/*.fix3`.
+
+## Grandma (upright) - `models/parts/Family70-Grandma-U1.3mf` (r17 model; heads and pauses unchanged from fix 3)
+- Size W x D x H: 44.7 x 42.2 x 132.0 mm; 1,768,248 faces
 - Heads: T0: Simply Silver > Pure White > Black | T1: Apricot Skin | T2: Pure White > Red | T3: Yellow/gold > Simply Silver
   - PAUSE at **22.94 mm** (window 21.75-24.13 mm): T2 Pure White -> Red
   - PAUSE at **45.76 mm** (window 9.55-81.97 mm): T0 Simply Silver -> Pure White
   - PAUSE at **90.50 mm** (window 88.79-92.20 mm): T3 Yellow/gold -> Simply Silver
   - PAUSE at **96.05 mm** (window 88.60-103.49 mm): T2 Red -> Pure White
   - PAUSE at **100.16 mm** (window 99.60-100.72 mm): T0 Pure White -> Black
-- Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **PASS**; wrong-tool outer wall 1.40 %; watertight, 1 body
-- Fragile gate with supports: glasses PASS; one flag on the gold cuff lip at the wrist glue joint (see "Glasses fix 3")
+- Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **PASS**; wrong-tool outer wall 1.42 %; watertight, 1 body. Gate slice (0.20 mm, no supports): 4h 21m, 65.2 g
+- Fragile gate with supports: glasses PASS (155 touches, all on joined frame); one flag on the cuff lip at the wrist glue joint (see "Glasses fix 3")
 
 ## Dad - `models/parts/Family70-Dad-U1.3mf`
 - Size W x D x H: 53.0 x 43.7 x 150.0 mm; 1,139,520 faces; slice estimate 4h 1m 59s, 63.76 g (no supports)

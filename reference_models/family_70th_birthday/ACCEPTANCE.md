@@ -48,6 +48,19 @@ Snapmaker U1 (4 heads, pause swaps), glued together and into a base with shoe po
 | Boy | 32.3 x 32.5 x 97.0 | white, tan > black, skin, light blue | 1 (58.00 mm) | PASS 1.47 % | PASS (0 in the lenses, was 19) |
 | Base | 215 x 88.5 x 22 | black + white letters | 0 | sliced, verify passes | - |
 
+## Grandma r17 (2026-12-03 afternoon)
+Owner: "for grandma fix glass touching eyebrows fix color leaks in hair and hands"; "can grandma be tilted and printed
+like grandpa?". Brow-gap glasses (skin gap between brows and rim) and the left-cuff gold spill painted red (about
+100 mm2; a 2-3 mm2 gold tab left at the back of that cuff). No real hair leak (Orca shows the first spool per head).
+At grandpa's tilt (about 45 deg) grandma has 5 colours at one height: no plan. 12 deg is the most with a roomy plan.
+
+| file | tilt | pauses | gate | fragile gate with supports |
+|---|---|---|---|---|
+| `print/Family70-Grandma-U1-tilt12.3mf` | 12 deg face up | 5 (16.44 / 44.73 / 88.95 / 97.02 / 100.05 mm) | PASS 1.60 % | glasses 0 support touches; cuff-lip flag (no touches) |
+| `print/Family70-Grandma-U1.3mf` | upright | 5 (22.94 / 45.76 / 90.50 / 96.05 / 100.16 mm) | PASS 1.42 % | glasses 155 touches, all on joined frame; same flag |
+
+Renders: `renders/grandma_r17_turnaround.png`, `renders/grandma_r17_face.png`. Not printed yet.
+
 Assembled vs art: group IoU 0.92, adults 0.89-0.97. Glue: dad-girl 667, grandma-girl 361, grandma-dad 277,
 mom-boy 138 mm².
 

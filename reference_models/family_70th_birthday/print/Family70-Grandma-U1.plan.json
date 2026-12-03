@@ -1,6 +1,7 @@
 {
  "part": "grandma",
  "print": "upright (straight), owner 2026-12-01",
+ "tilt_x": 0.0,
  "size_mm": [
   44.74,
   42.18,
@@ -57,7 +58,7 @@
    "to": "Black",
    "pause_between_mm": [
     99.6,
-    100.72
+    100.71
    ],
    "pause_at_mm": 100.16
   },

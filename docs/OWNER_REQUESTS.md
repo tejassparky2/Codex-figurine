@@ -56,3 +56,9 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   580 (92.84 mm), any layer 511-648 works; swap light blue -> white. The exported G-code had no pause yet.
 - "right?" (Orca screenshot: Pause at layer 580, 92.84 mm, 6h33m) -> yes; re-export or send from Device, because the
   G-code in Downloads was exported before the pause was added.
+- "for grandma fix glass touching eyebrows fix color leaks in hair and hands" (Orca screenshots: gold patches beside
+  the left cuff, hair gold, brows merged into the rim) -> grandma r17: brow-gap glasses, left-cuff gold spill painted
+  red. Hair: no real leak; Orca shows the first spool of each head (T3 gold, swapped to silver at a pause).
+- "and can gradma be tilted and printed like grandpa?" -> not at grandpa's ~45 deg (5 colours at the same heights,
+  12-71 mm). Sent `Family70-Grandma-U1-tilt12.3mf` for a 12 deg tilt (15.5 is the limit; at 15 one pause window is
+  0.05 mm). Glasses get 0 support touches at 12 deg. Upright file kept as the fallback.

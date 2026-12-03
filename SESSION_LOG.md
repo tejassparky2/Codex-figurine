@@ -1119,3 +1119,12 @@ the shared board.
   models/check) 5.9 GB; regenerable npz/npy/obj/mtl/blend1/gcode/log in jobs untouched since before 11-25 13.2 GB.
   Not proposed: Tripo GLBs, `_tasks.json`, approved art, delivered 3MFs, renders. Separately ~35 GB of voice/video
   AI models in `~/.cache/huggingface` (not figurines; the owner's call).
+- Grandma r17 results. Upright: gate PASS 1.42 %, verify watertight 1 body, fragile: glasses 155 touches all joined,
+  0 free/trapped; one flag #8 cuff lip at the wrist glue joint (1.2 mm2, 0 touches; same as fix 3). Tilt -15: one
+  pause window 0.05 mm (T3 gold -> silver) inside the 0.3 mm margins, so moved to **-12** (window widths by tilt:
+  0: 1.11, -5: 0.89, -8: 2.14 (6 pauses), -10: 1.69 (6), -12: 1.04, -13: 0.71, -14: 0.38, -15: 0.05 mm).
+  Tilt -12: gate PASS 1.60 %, verify passed, fragile gate (--frame-labels 3: in that file the glasses are on T2)
+  glasses 0 support touches, same cuff-lip flag. Gate slices (0.20 mm, no supports): upright 4h21m 65.2 g, -12
+  4h27m 66.1 g. Sent tilt12 3MF + PRINT_NOTES. The -15 export is in `models/parts/old/`.
+- FINDING: the fragile gate's `--frame-labels` is a paint SLOT; it changes with the head plan (glasses on T0 upright,
+  T2 at -12). Read the plan before passing it.
