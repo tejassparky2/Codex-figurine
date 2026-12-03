@@ -1356,3 +1356,6 @@ the shared board.
     and without, strand findings 734 -> 534 (docs/auto_coloring.md EXP-097).
   - Gate r1 FAIL (no circles/objects; 29 leaks) -> r2 FAIL (13) -> r3 FAIL (9, all measured as designed) -> r4 PASS
     (9 declared) -> collar fix -> r5 running. Gate files (JSON, not tracked) copied in projects/teal_shirt_bust/GATE_FILES.md.
+- 2026-12-04 bust: gate r5 PASS on the final file; READY project `models/print_ready/TealBust-U1-tilt45-READY.3mf`
+  (owner's own settings, -45 deg, 1 pause 67.72 mm head 4 Yellow -> Pure White); previews sent. Next: owner OK on the
+  look + Army Green swatch, then print. Couple redo (family-70th method) after the bust.

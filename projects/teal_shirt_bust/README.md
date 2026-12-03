@@ -72,3 +72,10 @@ dial navy -> black; ear stud removed in the art edit; lips skin.
   the texture had the collar stand dark; the boundary now follows the sculpted concave neck/collar crease
   (z 80.0 at the centre back, 75.6-75.9 at +-50 deg). `tools/collar_cut.py` cuts the triangles exactly on it with
   `pipeline.contact.split_by_field` (a per-face label staircased along the sliver triangles). Gate r5 on that file.
+- Gate r5 on the final file: GATE PASS (spec, circles, objects, readback, autocheck 0 leaks + 9 declared, print_gate
+  --slice at -45 deg). verify_3mf PASS: watertight, 1 body, 93.58 x 62.03 x 120.00 mm, 1,862,538 faces, paint codes
+  Army Green 39.5 %, Black 30.0 %, Apricot 24.5 %, Yellow/White slot 6.0 % of faces.
+- READY file: `models/print_ready/TealBust-U1-tilt45-READY.3mf` (tilt_project.py with the owner's own Grandpa project
+  as the settings template, -45 deg, pause 67.72 mm on head 4: Yellow -> Pure White). verify_3mf PASS. Not opened in
+  the Snapmaker Orca GUI; the gate sliced the export with OrcaSlicer CLI. Fragile gate not run (no glasses or free thin parts).
+- Previews of the exported file: `renders/r1/` (hero_front, turnaround, face_person1, eyes). Sent to the owner.
