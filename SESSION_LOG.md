@@ -1333,3 +1333,6 @@ the shared board.
   JOB.yaml validated (0 errors). Art cleaned with edit_render.py (3 edits, cents): A full solid beard, B moustache +
   chin beard, C original; `art/beard_options.jpg` sent. Waiting on: beard choice, shirt spool (no teal: Royal Blue?),
   Tripo spend approval. No credits spent.
+- 2026-12-03 ~21:40 bust: owner "Yes go i have grass green on light blue" -> ChatGPT art approved
+  (projects/teal_shirt_bust/approved/), Tripo Studio HD task bb7caf77-28d5-4038-8547-69d2027fe2b9 started, 70 cr
+  (980 -> 910). Shirt spool: Grass Green or Light Blue (pick in colouring). Art edits through ChatGPT in Chrome, NOT fal.
