@@ -1309,3 +1309,4 @@ the shared board.
   clog), and the printer carried on. Not a model or slice fault, and not cuff sag. The skin is in the file and the
   G-code. Told the owner: stop the print, fix head 2 (also needed for Dad), reprint grandpa from their own project.
   Note: the 12:55 G-code we hold has no M600 in its body (the 92.84 mm pause is only in the 13:05 project).
+- Owner confirmed (2026-12-03): the skin filament TANGLED and the U1 printed on without any warning. A tangle keeps filament in the sensor, so a run-out sensor does not trip; check spools before night prints.

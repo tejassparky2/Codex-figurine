@@ -102,3 +102,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   ~45 deg tilt). "why dad pant has this wierd objet what it does how it joins show me" -> the girl's glue face,
   picture sent. "For some reason grandpa pocket hand didn't got printed" -> the file and their G-code both print it in
   skin; the cuff may have sagged over it. Asked for a look under the cuff once the supports are off.
+- 2026-12-03: "Skin filament tangled and printed didn't even said" -> grandpa's missing pocket hand and head explained (skin head stopped at ~50 mm); reprint grandpa after untangling.
