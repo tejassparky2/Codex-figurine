@@ -28,7 +28,7 @@ PY = sys.executable
 OUT = H.parent / "models" / "parts"
 OUT.mkdir(parents=True, exist_ok=True)
 TILT = float(os.environ.get("TILT", "0"))
-SUF = f"-tilt{abs(TILT):g}" if TILT else ""
+SUF = os.environ.get("SUF") or (f"-tilt{abs(TILT):g}" if TILT else "")   # SUF=-strong: a candidate beside the sent file
 names = sys.argv[1:] or ["grandpa", "grandma", "dad", "girl", "mom", "boy"]
 for nm in names:
     z = np.load(H / "parts" / f"{nm}.npz")

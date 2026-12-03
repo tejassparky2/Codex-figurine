@@ -66,7 +66,7 @@ keeps old commands and imports working. `scripts/` is the one source: do not cop
 **Verified offline** — six selftests, no keys, no network, no credits (counts on
 2026-12-02): `selftest.py` 25, `selftest_p2.py` 105, `selftest_gate.py` 17,
 `selftest_pipeline.py` 98 (GPU cases skip without a GL context),
-`selftest_build.py` 49, `selftest_consolidate.py` 25, `selftest_fragile.py` 29 (2026-12-03, incl. `--front-hidden`; its slice cases skip without Orca). `selftest.py` covers the 3MF round trip in both encodings, GLB
+`selftest_build.py` 49, `selftest_consolidate.py` 25, `selftest_fragile.py` 32 (2026-12-03, incl. `--front-hidden` and the deep-rim sheet skeleton; its slice cases skip without Orca). `selftest.py` covers the 3MF round trip in both encodings, GLB
 parsing and texture sampling, the whole Stage 4 colour path, `--black-chroma`
 taking black from 41.5% → 14.6% on a fixture built to reproduce the
 ambient-occlusion defect, `--open` removing thin bands while keeping thick ones,

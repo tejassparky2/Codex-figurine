@@ -218,3 +218,21 @@ Fragile gate (`scripts/fragile_gate.py <part>.3mf --slice`, OrcaSlicer 2.4.2, tr
 - Assembly re-checked on the new parts (`assembly_search.py parts steps`): girl into dad 0.65 mm over 0.1 mm², dad+girl
   into grandma 0.93 mm over 0.3 mm² (the speck at her gold cuff, as before), boy into mom 0.12 mm over 0.0 mm²: all slide in.
 - Backups of the 12-02 parts: `color/parts_prelintel/`, `models/parts/old/*.before-lintel.*`.
+
+## Stronger glasses candidates (2026-12-03 night, owner: "i want glasses to be strongest so it survives support remove and shipping")
+Grandpa is already printing, so only grandma and the boy. Files BESIDE the sent ones (owner OK on the renders first):
+`Family70-Grandma-U1-strong.3mf` and `Family70-Boy-U1-strong.3mf`. Same orientation, same pauses, same blockers
+(grandma straight, 2 stops; boy about 45 deg, 1 stop). Only change: the rims are 2.6 mm deep instead of 1.6 mm, added
+straight behind each rim's own front outline, so the level front view is the same and grandma's brow gap stays.
+
+| part | weakest rim section | longest free rim stretch | support touches on the glasses (owner's settings) | gates |
+|---|---|---|---|---|
+| Grandma sent (r17) | 1.68 mm² | 10.0 mm | 48, 0 free, 0 trapped | print PASS, verify 1 body |
+| Grandma strong | **2.58 mm²** (about 1.9x stronger in bending) | **6.0 mm** | 48, 0 free, 0 trapped, bridge 7.3 mm | print PASS, verify watertight 1 body, glasses PASS |
+| Boy sent | 1.95 mm² | 0 (100 % joined) | 0 at 45 deg | PASS |
+| Boy strong | **3.6 mm²** (about 2.5x) | 0 | 0 at 45 deg | print PASS, verify watertight 1 body, fragile PASS |
+
+Grandma's fragile gate still flags the kurta fold at her right wrist glue joint (1.05 mm², 0 support touches): not
+the glasses, same in the sent file. Not printed. Pictures: `color/glasses_strong/grandma_deep_sheet.jpg`,
+`color/glasses_strong/boy_deep_sheet.jpg` (front, from below, from above, both 3/4). Chains:
+`color/glasses_strong/chain_strong.sh`, `chain_strong_boy.sh`.

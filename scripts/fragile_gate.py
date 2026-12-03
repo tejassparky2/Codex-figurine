@@ -162,6 +162,43 @@ def _edt(mask, vx):
 OFF13 = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1) if (dx, dy, dz) > (0, 0, 0)]
 
 
+def _curve_skeleton(si, free, vx, r=1.0, iters=3, width=0.6):
+    """Collapse sheet-like stretches of a voxel skeleton onto their centre curve.
+
+    A rim deeper than it is wide (deepen_frame.py: 1.1 x 2.6 mm) skeletonises to a narrow SHEET, not a line, and
+    summing neighbour pairs over a sheet counts its area as length (grandma 70th: centre line 68 -> 544 mm, free span
+    5 -> 76 mm for a rim that only gained material). Each point whose neighbourhood (radius r mm) spreads more than
+    `width` voxels across its main direction moves to the local centre, across the direction only, never along it.
+    A line skeleton is left as it is. Returns (points, free) with points as int voxel coords, deduplicated; a merged
+    point is free when at least half of the points that landed on it were free."""
+    P = si.astype(np.float64)
+    moved = False
+    for _ in range(iters):
+        T = cKDTree(P)
+        nb = T.query_ball_point(P, r / vx)
+        Q = P.copy()
+        for i, n in enumerate(nb):
+            if len(n) < 6:
+                continue
+            X = P[n]
+            m = X.mean(0)
+            w, v = np.linalg.eigh(np.cov((X - m).T))
+            if np.sqrt(max(w[1], 0.0)) < width:
+                continue                                   # already a line here
+            t = v[:, 2]
+            d = m - P[i]
+            Q[i] = P[i] + d - (d @ t) * t
+            moved = True
+        P = Q
+    if not moved:
+        return si, free
+    R = np.round(P).astype(np.int64)
+    U, inv = np.unique(R, axis=0, return_inverse=True)
+    inv = inv.ravel()
+    fr = np.bincount(inv, weights=free.astype(float), minlength=len(U)) / np.bincount(inv, minlength=len(U))
+    return U, fr >= 0.5
+
+
 def analyse(V, F, L, vx=0.2, core_r=1.75, stick=1.0, join=6.0, min_vol=1.5, log=print, box=None):
     """Find thin features and measure them.  Returns (features, ctx); ctx carries the voxel fields for the slice step."""
     from skimage.morphology import skeletonize
@@ -247,6 +284,7 @@ def analyse(V, F, L, vx=0.2, core_r=1.75, stick=1.0, join=6.0, min_vol=1.5, log=
         if len(si) >= 2:
             sg = g_thin[np.searchsorted(tidx, np.ravel_multi_index((si + o2).T, shp))]
             free = ~(sg <= join)
+            si, free = _curve_skeleton(si, free, vx)
             pairs = cKDTree(si).query_pairs(1.75, output_type="ndarray")
             plen = np.linalg.norm((si[pairs[:, 0]] - si[pairs[:, 1]]).astype(float), axis=1) * vx if len(pairs) else np.zeros(0)
             total = float(plen.sum()) or len(si) * vx
@@ -265,7 +303,7 @@ def analyse(V, F, L, vx=0.2, core_r=1.75, stick=1.0, join=6.0, min_vol=1.5, log=
             sktree = cKDTree(si * vx)
             step = max(1, int(round(0.6 / vx)))
             order = np.arange(0, len(si), step)
-            secs, sfree = [], []
+            secs, sfree, sq = [], [], []
             for q in order:
                 c0 = si[q] * vx
                 nbr = sktree.query_ball_point(c0, 1.5)
@@ -299,8 +337,13 @@ def analyse(V, F, L, vx=0.2, core_r=1.75, stick=1.0, join=6.0, min_vol=1.5, log=
                 rr = np.hypot(*(np.argwhere(selc) - R_).T).max() * vx
                 if rr > 2.7:
                     area = max(area, 12.0)                     # runs into the body: not a thin section
-                secs.append(min(area, 12.0)); sfree.append(bool(free[q]))
+                secs.append(min(area, 12.0)); sfree.append(bool(free[q])); sq.append(q)
             secs = np.array(secs); sfree = np.array(sfree, bool)
+            # where to reinforce: the thinnest sections and the free centre line, in model mm
+            xyz = lambda q_: [round(float(c), 2) for c in org + (si[q_] + o2 + 0.5) * vx]
+            f["weak_points"] = [xyz(sq[i]) + [round(float(secs[i]), 2), bool(sfree[i])] for i in np.argsort(secs)[:8]]
+            fq = np.flatnonzero(free)
+            f["free_xyz"] = [xyz(q_) for q_ in fq[:: max(1, len(fq) // 60)]]
             f.update({"centre_line_mm": round(total, 1), "joined_pct": round(100 * (1 - free_len / total), 0),
                       "free_span_mm": round(span, 1), "free_len_mm": round(free_len, 1)})
             if len(secs):

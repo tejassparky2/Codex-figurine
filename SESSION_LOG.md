@@ -1164,3 +1164,24 @@ the shared board.
   RULES, memory updated). Grandma: still no plan at 45 deg; 2 stops at every tilt 0..-15 (stop-2 window 3.41 mm upright,
   2.14 at -8, 1.69 at -10, 1.04 at -12, 0.05 at -15; none from -16). Asked the owner whether to keep her straight or
   tilt ~10 deg.
+
+### 2026-12-03 night (Opus): stronger glasses for grandma and the boy (grandpa already printing)
+- Owner: "staring and again glasses it should be very strong it should survive support removal and shipping", then
+  "i want glasses to be strongest so it survives support remove and shipping grandpa already in printimg".
+- NEW `color/tools_ac/deepen_frame.py`: rims deeper straight behind their own front outline (level view axis), 0.3 mm
+  off what is behind; voxel fill + manifold union, frame label. Grandma 1.59 -> 2.60 mm deep over 32.7 mm², boy 1.57
+  -> 2.60 over 17.5 mm². Level front view unchanged; brow gap kept.
+- FINDING + FIX: the fragile gate read the deeper rims as WORSE (grandma centre line 68 -> 544 mm, free span 5 -> 76
+  mm, FAIL) though material was only added and the reach did not change: a deep rim's skeleton is part sheet / spur
+  comb and pair-summing counted area as length. `fragile_gate._curve_skeleton` pulls sheet-like stretches onto the
+  centre curve. Old r17 numbers shift a little (#7 88.1 -> 52.9 mm, free span 9.3 -> 10.0). New selftest case
+  "deep stepped blade" (summed 48.5 / 37.5 mm, fixed 32 / 19.8, true 24 / 18).
+- Measured (fixed gate): grandma weakest rim 1.76 / 1.68 -> 2.70 / 2.58 mm², free stretch 5.5 / 10.0 -> 1.2 / 6.0 mm;
+  boy 1.95 -> 3.6 mm², rest of the rim reads joined to the face.
+- Exported beside the sent files (`SUF=-strong export_parts.py`, new env): `Family70-Grandma-U1-strong.3mf` (same 3
+  swaps / 2 stops, blockers + hinge box; print_gate PASS, verify watertight 1 body; glasses at the owner's settings 48
+  touches, 0 free, 0 trapped, bridge 7.3 mm, PASS) and `Family70-Boy-U1-strong.3mf` (same 1 pause; print_gate PASS,
+  verify 1 body; fragile at -45 with owner settings PASS, 0 touches). parts/grandma.npz and parts/boy.npz are back to
+  the sent versions; strong parts in `color/glasses_strong/*_strong_parts.npz`.
+- Sent the owner the before/after sheets for OK. Not printed. Next: owner OK -> rename -strong files over the sent ones
+  (old ones to models/parts/old/) and update reference_models print copies + ACCEPTANCE.

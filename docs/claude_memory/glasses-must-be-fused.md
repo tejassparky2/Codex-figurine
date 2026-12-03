@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
-  modified: 2026-12-02T19:29:31.320Z
+  modified: 2026-12-03T08:59:05.339Z
 ---
 
 Owner, 2026-12-02: family #00025 v11-neon broke at the glasses while the tree supports were removed, losing a 26-hour
@@ -69,6 +69,12 @@ that was printed face down.
   (`--gcode-dir`: plate_1.gcode + their saved project as sliced.3mf). Grandpa (their G-code) and boy (-45): 0 touches on
   glasses. Grandma straight: 6 free touches under the left arm at the hinge, found via `slice.bad_touch_xyz`, fixed with
   `color/tools_ac/blocker_box.py` (blockers on a straight stretch anchored at both ends) -> 0 free.
+- **2026-12-03 night, "strongest" (owner: "i want glasses to be strongest so it survives support remove and
+  shipping"):** make rims DEEPER, not wider: `color/tools_ac/deepen_frame.py` adds frame straight behind each rim's
+  own front outline (1.6 -> 2.6 mm deep), so the level front view and grandma's brow gap do not change. Grandma's
+  weakest rim 1.7 -> 2.6 mm², boy 2.0 -> 3.6 mm². Gate a deep rim only with the fixed `fragile_gate.py`
+  (`_curve_skeleton`): before, its sheet-like skeleton read as a 76 mm free span and FAILED a stronger part.
+  Delivered as `-strong` files beside the sent ones until the owner OKs the renders.
 - The v4 separate pair passed the Bambu CLI check and still printed as SPAGHETTI on the A1: a slicer check does not
   prove a small standing part prints on a bed-slinger.
 - In manifold3d booleans, build the model with an explicit `face_id`. `as_original()` scrambles the colours.

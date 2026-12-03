@@ -46,6 +46,7 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
 | 12-02 | Wide arm joins on the boy | **bug**: a blue bar across each eye. Fix: clip any arm join that projects into the lens opening. |
 | 12-02 | Fable: flat "lintel" under each upper rim + support blockers (`paint_supports`) on the lens tops | grandpa: 99 % of touches on joined frame, 0 inside the lenses, lens tops print as bridges up to 11.3 mm anchored at both ends. Front unchanged; darker lens tops from below. Not printed yet. |
 | 12-02 | Blockers alone, without the lintel | **FAILED** in G-code: 73 mm of overhang wall in the air, 19 loose ends. |
+| 12-03 | `deepen_frame.py`: rims 1.6 -> 2.6 mm deep, only straight behind their own front outline | grandma weakest rim 1.7 -> 2.6 mm², boy 2.0 -> 3.6 mm²; level front unchanged, brow gap kept. Gates PASS. Not printed. Gate needed the sheet-skeleton fix first. |
 
 ## Numbers to remember
 | model | rim width x depth | section | joined | longest free span | outcome |
@@ -146,6 +147,32 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
   gate a clean export instead, or use `--gcode-dir` with their G-code.
 - The owner saved that project OVER our `models/parts/Family70-Grandpa-U1.3mf` (13:05). The clean export is in
   `reference_models/family_70th_birthday/print/`. Never write to an owner-saved file; re-export under a new name.
+
+### Deeper rims, hidden from the front (2026-12-03 night, owner: "i want glasses to be strongest so it survives support remove and shipping")
+- **Method: `color/tools_ac/deepen_frame.py`.** Rays straight back along the level front view; where the first hit is
+  the frame, the frame is thinner than 3 mm along the ray (a free rim, not a join or an arm) and there is air behind,
+  the rim is extended backward to 2.6 mm total, keeping 0.3 mm off whatever is behind (skin, lashes, brows). Only
+  inside the rim's own front outline (eroded 0.1 mm), so the level front view cannot change and the brow gap stays.
+  Voxel fill, marching cubes, manifold union with face ids; new faces take the frame label. Then the usual chain.
+- **Why depth and not width:** the owner wants slim rims from the front (rule 10). A rim's in-plane bending strength
+  grows with its depth, its out-of-plane strength with depth squared; section^1.5 is the gate's middle estimate.
+- Results (static gate, sheet fix below; slices with the owner's settings: tree supports anywhere, 0.16 mm):
+  | part | rim depth | weakest rim section | longest free stretch | joined | support touches at the print angle |
+  |---|---|---|---|---|---|
+  | Grandma r17 (straight) | 1.59 mm | 1.76 / 1.68 mm² | 5.5 / 10.0 mm | 88 / 81 % | 48, 0 free (with the hinge blocker) |
+  | Grandma deeper | 2.60 mm | **2.70 / 2.58 mm²** (+54 %, ~1.9x bending) | **1.2 / 6.0 mm** | 97 / 89 % | 48, **0 free, 0 trapped**, bridge 7.3 mm (same as r17) |
+  | Boy fix 3 (45 deg) | 1.57 mm | 1.95 / 1.98 mm² | 0 (100 % joined) | 100 % | 0 |
+  | Boy deeper | 2.60 mm | **3.6 / 3.68 mm²** (rest of the rim reads as joined to the face) | 0 | 100 % | 0 |
+- Looks: level front unchanged on both; from below and at 3/4 the rims read deeper (grandma's lower rims, the boy's
+  inner rim walls). The boy's head is turned ~14 deg, so his face-axis view shows a sliver more inner rim.
+- Same pause plans as the sent files (grandma 3 swaps in 2 stops, boy 1). Written as `-strong` files beside them;
+  owner OK on renders before they replace anything. Not printed.
+- **Gate fix needed for this:** a rim deeper than it is wide skeletonises to a narrow SHEET (or a spur comb on the
+  voxel-fill steps), and summing neighbour pairs counted that area as length: grandma's deepened rims read centre line
+  68 -> 544 mm, free span 5 -> 76 mm, joined 92 -> 86 % although material was only added and the reach (furthest
+  point from the head) did not change. `fragile_gate._curve_skeleton` now pulls sheet-like stretches onto their centre
+  curve before measuring (a line skeleton is left alone). Side effect on old numbers: r17 #7 reads 52.9 mm / free span
+  10.0 mm (was 88.1 / 9.3). Selftest case "deep stepped blade": summed 48.5 mm / span 37.5, fixed 32 / 19.8 (true 24 / 18).
 3. **Then the usual chain**: topology repair, export, `print_gate.py --slice`, `verify_3mf.py`, pause plan, and the
    fragile gate again with supports.
 4. **Pass thresholds** (Fable, from the measurements above):

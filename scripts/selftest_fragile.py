@@ -8,6 +8,7 @@ thickness-only check had passed them.  Each fixture below is a small synthetic m
 right, plus the controls that must pass:
   thick body                 PASS  (nothing thin)
   thin cantilever rod        FAIL  (1.2 x 1.2 mm, 24 mm long: free span, joined %, section)
+  deep stepped blade         FAIL  (1.2 x 2.4-3.2 mm, 24 mm: its skeleton is part sheet; length and span stay true)
   free glasses ring          FAIL  (rims 1.2 x 1.6 mm standing 2.5 mm off a face, held at the nose and the arm ends:
                                     the r3 / v11 construction)
   the same ring on the face  PASS  (rims fused flat to the face)
@@ -116,6 +117,20 @@ def main():
     check("CLI exit code 1 on FAIL", rc == 1, f"rc {rc}")
     rc, _ = run(HERE / "fragile_gate.py", tmp / "thick.npz", "-o", tmp / "thick_cli")
     check("CLI exit code 0 on PASS", rc == 0, f"rc {rc}")
+
+    print("2b. deep stepped blade (a rim deepened by a voxel fill): its skeleton grows spurs and sheets")
+    m = box(0, 30, 0, 20, 0, 40)
+    for i in range(40):                      # 1.2 mm wide, 2.4 / 3.2 mm deep in 0.6 mm steps, 24 mm long
+        m = m + box(30 + 0.6 * i, 30.6 + 0.6 * i, 9.4, 10.6, 20, 22.4 if i % 2 == 0 else 23.2)
+    save(m, tmp / "blade.npz")
+    rep = FG.run(tmp / "blade.npz", tmp / "blade", log=quiet)
+    fb = max(rep["features"], key=lambda f: f.get("centre_line_mm", 0), default={})
+    check("blade 24 mm: centre line < 40 mm (summed sheet: 48.5)", 0 < fb.get("centre_line_mm", 0) < 40,
+          f"{fb.get('centre_line_mm')} mm")
+    check("blade: free span 14.5-22 mm, like the rod (summed: 37.5)", 14.5 <= fb.get("free_span_mm", 0) <= 22.0,
+          f"{fb.get('free_span_mm')} mm")
+    check("blade: section about 3.4 mm2, still FAIL on span", 2.6 <= fb.get("section_median_mm2", 0) <= 4.4 and fb.get("fail"),
+          f"{fb.get('section_median_mm2')} mm2")
 
     print("3. glasses: free ring fails, ring on the face passes")
     save(glasses(2.5), tmp / "ring.npz", frame_side)

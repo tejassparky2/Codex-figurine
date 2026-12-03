@@ -77,3 +77,9 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "2 stops: tilt" (answer to "if a tilted print needs exactly 2 stops, tilt or straight?") -> rule is now: tilt with
   0, 1 or 2 printer stops; 3 or more -> straight. JOB.yaml `printer.max_tilt_pauses` default 2. Grandma still has no
   plan at 45 deg; she has 2 stops at any tilt from 0 to 15 deg (second stop window 1.04 mm at 12, 1.69 mm at 10).
+- "staring and again glasses it should be very strong it should survive support removal and shipping", then
+  "i want glasses to be strongest so it survives support remove and shipping grandpa already in printimg" -> grandpa
+  cannot change (printing). Grandma and the boy: rims made DEEPER straight behind their own front outline
+  (`color/tools_ac/deepen_frame.py`, 1.6 -> 2.6 mm deep; the level front view does not change, grandma's brow gap
+  kept). Written beside the sent files as `Family70-Grandma-U1-strong.3mf` and `Family70-Boy-U1-strong.3mf`, same
+  pause plans; sent for the owner's OK on renders first (experimental, as every glasses change).
