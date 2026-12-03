@@ -1208,3 +1208,5 @@ the shared board.
 - Two fal edits off the pristine input (`edit_render.py -q medium`): v1 beard came out much fuller than the stubble and
   the watch vanished; v2 asks for a thin beard on the stubble outline and keeps the watch -> closer likeness. Sent both.
 - Waiting for: owner to pick v1/v2 and approve the Tripo spend; hair veni rule (bride) not applied, asked.
+- Owner: "Yes, model v2", then OK'd 70 credits (Studio HD Model now shows 70; I had quoted 35). Tripo task
+  `a3d743ee-9e54-4036-8b9f-e5d0b915cfcf` started, 1050 -> 980. Recorded in `models/tasks.json`.
