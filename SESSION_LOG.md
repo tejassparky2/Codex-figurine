@@ -1302,3 +1302,10 @@ the shared board.
   the pauses given (--pause Z:HEAD), drops the template's pauses/thumbnails. Sent
   `models/parts/print_ready/Family70-Dad-U1-tilt45-READY.3mf` (0 pauses). Not sliced by us (owner asked not to); not
   opened in the GUI by us. Desktop control was switched on but its tools did not load in this session (needs a new one).
+- 2026-12-03 ~19:15, CORRECTION to the pocket-hand note above: owner photo again, grandpa's head missing above the
+  collar (only strings with skin-coloured blobs) while the silver hair keeps printing. Heights in the owner's G-code:
+  free left hand (skin) plate z 34.4-48.8 = printed; pocket hand 51.5-59.5 = missing; neck/face 75-119 = missing.
+  So head 2 (Apricot Skin) stopped extruding between about 49 and 51.5 mm (run-out, tangle, snapped filament or a
+  clog), and the printer carried on. Not a model or slice fault, and not cuff sag. The skin is in the file and the
+  G-code. Told the owner: stop the print, fix head 2 (also needed for Dad), reprint grandpa from their own project.
+  Note: the 12:55 G-code we hold has no M600 in its body (the 92.84 mm pause is only in the 13:05 project).
