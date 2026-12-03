@@ -45,3 +45,14 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "Give family of 6 i didn't started it let me start" -> sent all six U1 parts (grandpa, grandma, boy with glasses
   fix 3; dad, girl, mom unchanged from 12-02), the base and PRINT_NOTES. Same files as reference_models/ (md5 match).
   Brow-gap version not exported; fix 3 is what was sent.
+- "first going with grandpa colors to load and pause" -> grandpa heads: T0 black, T1 skin, T2 light blue, T3 silver;
+  one swap on T2 (light blue -> white for the eyes).
+- "please free the disk delete old already printed unwanted models" -> survey done (C: 5.1 GB free of 454 GB). Delete
+  list proposed in groups, nothing deleted before the owner's OK (Tripo GLBs, `_tasks.json`, approved art, delivered
+  3MFs kept).
+- "i tilt so support wont grow on face its ok for all model there still pause possible?" and "g.code is in download
+  check and say me where to pause" -> grandpa sliced tilted (801 layers, 128.20 mm, 9h22m; height matches a tilt of
+  about -45 deg at scale 1). From the G-code: head 3 (T2) prints no model from 81.64 to 103.72 mm, so pause at layer
+  580 (92.84 mm), any layer 511-648 works; swap light blue -> white. The exported G-code had no pause yet.
+- "right?" (Orca screenshot: Pause at layer 580, 92.84 mm, 6h33m) -> yes; re-export or send from Device, because the
+  G-code in Downloads was exported before the pause was added.

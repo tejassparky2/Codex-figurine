@@ -1089,3 +1089,33 @@ the shared board.
   `docs/FRAGILE_PARTS.md` has the new section.
 - Risks: front is now a top surface (about 8 layer steps, line pattern); rough back from supports; three pieces to
   glue per pair; arms are the most slender thing on the plate (height/width 2.0).
+
+## 2026-12-03 afternoon: grandpa tilted pause, grandma r17 (brow gap + cuff leak + tilt), disk survey
+- Grandpa: the owner sliced tilted (801 layers, 128.20 mm, 9h22m). Height matches about -45 deg (pause_plan sign) at
+  scale 1. From the G-code, T2 prints no model from 81.64 to 103.72 mm: pause at layer 580 (92.84 mm), light blue ->
+  white; the owner set exactly that in Orca. The exported G-code had no pause yet (told to re-export).
+- FINDING: `pause_plan.py` on this job's exported 3MFs is blind to swaps (paint slots = heads, first spool only);
+  it reported "no pauses" for grandma at -45. Check tilts from `color/parts/<p>.npz` labels instead.
+- Tilt check from labels, 0.2 mm bands, 0.3 mm margin: grandma has 5 colours at one height beyond -15.5 deg
+  (-20: 84.8-86.2 mm, shoulder: hand on her shoulder, white sleeve behind her neck, hair, collar, red;
+  -45: 12-71 mm, whole body). Boy max 4 at -45 (tan -> black pause window 42.3-52.6 mm at -45). Dad, girl, mom
+  have 4 colours on 4 heads: no pause at any tilt.
+- Owner: "for grandma fix glass touching eyebrows fix color leaks in hair and hands". Hair: no real leak (only
+  eye/glasses islands + 1 face); Orca shows the hair gold because T3 starts gold and swaps to silver. Hands: real,
+  the left cuff's gold spilled onto the kurta beside it (Tripo fused cuff and hip).
+- Grandma r17 (`color/grandma_r17/`): base = brow-gap glasses (`fragile_trial/grandma_browgap/grandma_fixed.npz`,
+  fragile_fix --front-hidden); `cuff_fix.py` (45 deg crease split, keep the ring 163.9 mm2 = clean right cuff
+  165 mm2; 60.9 mm2 gold -> red), `cuff_open.py 0.5` + `cuff_restore.py 0.6` (dot in the fold and sliver, 30.8 mm2;
+  keeps the clean band edge; opening at 0.9 alone made a sawtooth top edge, rejected), `cuff_drip.py` (30 deg, 8.7
+  mm2 hidden piece). Left: a 2-3 mm2 gold tab at the back of the cuff where it meets the hip (grandpa side).
+  Two failed ideas: cylinder fit of the cuff (axis came out vertical) and a top-edge plane fit (fit the band).
+- `export_parts.py` now takes `TILT=-15` (plan at that tilt, file `-tilt15`). Chain `grandma_r17/chain_r17.sh`
+  (backups: `color/parts_fix3/grandma.npz`, `models/parts/old/*.fix3`). Upright: 5 pauses as before. Tilt -15:
+  T0 silver>skin | T1 skin>red>white | T2 white>black | T3 gold>silver (5 pauses).
+- Fable hit its limit (resets 2026-12-08 18:30 IST) during family #00025 v7 one-piece glasses: scripts
+  `new_frames/*7.py` exist, no output folder yet. v7 not done.
+- Disk: C: 5.1 GB free of 454 GB. Proposed (not deleted, waiting for the owner): crash dumps + old temp 3.0 GB;
+  70th old rounds (color_r14/out, maps, r12-r14 npz, parts_r15/A/prejoin/prefuse, unchosen fragile trials,
+  models/check) 5.9 GB; regenerable npz/npy/obj/mtl/blend1/gcode/log in jobs untouched since before 11-25 13.2 GB.
+  Not proposed: Tripo GLBs, `_tasks.json`, approved art, delivered 3MFs, renders. Separately ~35 GB of voice/video
+  AI models in `~/.cache/huggingface` (not figurines; the owner's call).

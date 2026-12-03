@@ -3,11 +3,15 @@
 Per part: 4-head plan upright (pause_plan.assign_heads_segments) -> --to-slot / --swap -> scripts/export_paint.py,
 then scripts/print_gate.py --base --tilt-x 0 and pause notes (scripts/pause_plan.py).
 usage: python export_parts.py [name ...]      out: ../models/parts/Family70-<Name>-U1.3mf (+ .plan.json, .gate.json)
+TILT=-15 python export_parts.py grandma -> plan at that tilt (pause_plan convention, negative = face up), file
+Family70-<Name>-U1-tilt15.3mf (owner 2026-12-03 tilts every part face up so supports miss the face)
 """
 import json
 import subprocess
 import sys
 from pathlib import Path
+
+import os
 
 import numpy as np
 
@@ -23,16 +27,18 @@ SPOOL = ["Apricot Skin", "Black", "Pure White", "Light blue", "Simply Silver", "
 PY = sys.executable
 OUT = H.parent / "models" / "parts"
 OUT.mkdir(parents=True, exist_ok=True)
+TILT = float(os.environ.get("TILT", "0"))
+SUF = f"-tilt{abs(TILT):g}" if TILT else ""
 names = sys.argv[1:] or ["grandpa", "grandma", "dad", "girl", "mom", "boy"]
 for nm in names:
     z = np.load(H / "parts" / f"{nm}.npz")
     V, F, L = z["v"].astype(float), z["f"].astype(np.int64), z["l"].astype(int)
-    Vt = pp.tilt(V, 0.0)
+    Vt = pp.tilt(V, TILT)
     r, lo, hi = pp.slot_ranges(Vt, F, L + 1)
     slots, present = pp.band_counts(lo, hi, L + 1, 0.2, 0.3, float(Vt[:, 2].max()))
     if present.sum(1).max() > 4:
         j = int(present.sum(1).argmax())
-        print(f"{nm}: NO 4-HEAD PLAN upright: " + ", ".join(NAMES[slots[i] - 1] for i in np.flatnonzero(present[j])))
+        print(f"{nm}: NO 4-HEAD PLAN at tilt {TILT:g}: " + ", ".join(NAMES[slots[i] - 1] for i in np.flatnonzero(present[j])))
         continue
     plan = pp.assign_heads_segments(r, 4, 0.3, 1.0)
     to_slot = [0] * len(NAMES); swaps, cur = [], {}
@@ -50,15 +56,15 @@ for nm in names:
                                "pause_at_mm": round((h1 + l2) / 2, 2)})
     pal = [HEX[segs[0][2] - 1] for segs in plan]
     nice = nm.capitalize()
-    three = OUT / f"Family70-{nice}-U1.3mf"
-    info = {"part": nm, "print": "upright (straight), owner 2026-12-01",
+    three = OUT / f"Family70-{nice}-U1{SUF}.3mf"
+    info = {"part": nm, "print": f"tilted {TILT:g} deg about X (face up)" if TILT else "upright (straight), owner 2026-12-01", "tilt_x": TILT,
             "size_mm": [round(float(x), 2) for x in np.ptp(V, 0)],
             "heads": [{"tool": f"T{h}", "spools": [SPOOL[k - 1] for _, _, k in segs]} for h, segs in enumerate(plan)],
             "pauses": pauses, "to_slot": to_slot, "swaps": swaps,
             "glue_faces": int(np.asarray(z["cap"]).sum())}
-    (OUT / f"Family70-{nice}-U1.plan.json").write_text(json.dumps(info, indent=1))
+    (OUT / f"Family70-{nice}-U1{SUF}.plan.json").write_text(json.dumps(info, indent=1))
     cmd = [PY, str(ROOT / "scripts" / "export_paint.py"), str(H / "parts" / f"{nm}.npz"), str(three), "--palette",
-           ",".join(pal), "--to-slot", ",".join(map(str, to_slot)), "--tilt-x", "0", "--name", f"Family70-{nice}", "--no-gate"]
+           ",".join(pal), "--to-slot", ",".join(map(str, to_slot)), "--tilt-x", str(TILT), "--name", f"Family70-{nice}", "--no-gate"]
     for s in swaps:
         cmd += ["--swap", s]
     r_ = subprocess.run(cmd, capture_output=True, text=True)
