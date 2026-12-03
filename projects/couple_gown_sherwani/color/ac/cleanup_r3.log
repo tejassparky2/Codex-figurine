@@ -1,0 +1,12 @@
+protected: 764,791 faces in 4 boxes
+move groom neck strip between beard and collar -> black (art: the beard reaches the collar): 49.8 mm2 (27466 faces)
+redraw groom beard + moustache + chin patch, front: 704,702 front faces, 19,612 changed
+redraw bride teeth: one smooth white crescent: 3,664 front faces, 527 changed
+redraw bride L eye outer corner: skin arc under the lash -> black, skin strips in the opening -> white crescent: 32,772 front faces, 8,118 changed
+smooth groom beard sides + under the jaw (front redraw locked): 21.6 mm2 changed
+catchlight bride left eye: 2.65 mm2 white->black, 0.26 mm2 black->white
+specks pass 1: 211 patches, 3.35 mm2
+specks pass 2: 30 patches, 0.37 mm2
+specks pass 3: 7 patches, 0.01 mm2
+specks pass 4: 6 patches, 0.00 mm2
+wrote ac/r3b.npz: 86.3 mm2 changed; per label (mm2): {0: 5717, 1: 16533, 2: 86, 3: 24069, 4: 9810}

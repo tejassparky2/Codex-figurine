@@ -1310,3 +1310,4 @@ the shared board.
   G-code. Told the owner: stop the print, fix head 2 (also needed for Dad), reprint grandpa from their own project.
   Note: the 12:55 G-code we hold has no M600 in its body (the 92.84 mm pause is only in the 13:05 project).
 - Owner confirmed (2026-12-03): the skin filament TANGLED and the U1 printed on without any warning. A tangle keeps filament in the sensor, so a run-out sensor does not trip; check spools before night prints.
+- 2026-12-03 ~19:30 HANDOFF (account limit near): open work written at the top of CLAUDE.md (family 70th print state + couple round 3). Couple side session stopped mid round 3; its colour_cleanup.py keys (redraw, smooth_after, catchlights) and color/ac/cleanup_r3.json + log committed as unverified WIP. Transcripts too large to export (619 MB): local jsonl only.

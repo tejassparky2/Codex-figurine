@@ -21,6 +21,53 @@
 >   including every Tripo GLB, so nobody pays for a model twice.
 > - Log what failed as well as what worked, with numbers.
 
+## HANDOFF: open work on 2026-12-03 night (read first if you are a new account)
+
+The account was about to hit its limit. Everything below is committed and pushed; models live only on this PC.
+Raw chat transcripts are local only (too large to export, 619 MB):
+`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jsonl`. The memory folder next to them
+(`memory/`, copy in `docs/claude_memory/`) carries over on this PC. Owner's words: `docs/OWNER_REQUESTS.md`.
+Latest detail: the last entries of `SESSION_LOG.md`.
+
+**1. Family 70th birthday** (`projects/family_70th_birthday/`, print notes `models/parts/PRINT_NOTES.md`)
+- Six parts on a Snapmaker U1 (4 heads), glued on a base. Owner prints them one by one.
+- **Grandpa:** the first print FAILED. The skin filament (head 2) tangled at about 50 mm on the plate, and the
+  printer did not warn. The pocket hand and the whole face/neck came out missing; the file is fine.
+  - Owner is reprinting from their OWN project `models/parts/Family70-Grandpa-U1.3mf`, which they saved at 13:05:
+    tilt about -44 deg X / 11 deg Y, 0.16 mm, tree supports.
+  - It has one pause at layer 580 (92.84 mm), about 6 h 35 min in: head 3 Light blue -> Pure White. Total 9 h 23 min.
+  - The G-code they printed first (`Downloads/Family70-Grandpa_PLA_9h22m.gcode`, 12:55) had NO pause in it.
+- **Dad:** sent `models/parts/print_ready/Family70-Dad-U1-tilt45-READY.3mf`, ready to slice.
+  - Made by `color/tools_ac/tilt_project.py`: the owner's own settings, -45 deg face up, 0 pauses.
+  - Owner sliced it: 7 h 34 min, 93 g. Gate PASS; fragile gate at -45 deg PASS.
+  - The flat patch on his shorts is the girl's glue face.
+- **Grandma:** sent `Family70-Grandma-U1.3mf` (stronger glasses). Prints STRAIGHT with 2 stops:
+  - ~16.8 mm: T0 Silver -> Red;
+  - ~90.5 mm: T0 -> Silver and T3 Gold -> Black.
+- **Not printed yet:** girl (0 stops), mom (0), boy (1 stop at 44-52 mm when tilted 45 deg), the base.
+- **Owner preferences:** files must open in Snapmaker Orca READY TO SLICE (tilt + settings + pauses done). Use
+  `tilt_project.py part.3mf <owner project>.3mf out.3mf --tilt-x -45 [--pause Z:HEAD]`. Do not send G-code unless
+  asked. At night they want 0-1 swaps.
+- Desktop control: it was switched on, but its tools only load in a NEW session.
+
+**2. Couple gown + sherwani** (`projects/couple_gown_sherwani/`, prints at 130 mm; job notes `color/cleanup.json`)
+- Round 2 files exist (`models/parts_r2b/`) but were NOT sent as print files.
+  - Gate: bride PASS. Groom FAIL: a black island = his designed watch; declare it in objects.json.
+  - Autocheck findings remain.
+- Owner's latest ask: "fix his beard and her eyes and theeth". Round 3 was started by a side session and STOPPED
+  before checking (the app was restarted):
+  - `color/ac/cleanup_r3.json` -> `color/ac/r3b.npz` (beard + moustache redrawn from the front, neck strip to the
+    collar black, teeth one crescent, her left eye outer corner, catchlight).
+  - `scripts/colour_cleanup.py` got `redraw` / `smooth_after` / `catchlights` for this. It compiles; there is NO
+    selftest for these keys yet.
+- **Next:**
+  1. Render r3b close-ups (`color/render_lab.py`) and compare them with the art (`color/ac/art_*.png`).
+  2. If good, merge `cleanup_r3.json` into `cleanup.json`.
+  3. `relabel_parts.py whole/<new>.npz parts130_r2 parts130_r3`.
+  4. `fig.py export`, `fig.py gate --slice` (autocheck included), `verify_3mf`, `preview_sheets`.
+  5. Send front + turnaround renders to the owner.
+- Never fix autocheck "strands" on buttons: they are false positives, see `cleanup.json` `_removed`.
+
 Photo → Pixar render → 3D model → coloured multi-filament 3MF for printing.
 
 Built from a pipeline specification (the "document"). `README.md` is the full

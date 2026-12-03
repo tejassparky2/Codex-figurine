@@ -1,0 +1,35 @@
+{
+ "_doc": "round 3 increment on whole/final_r2v.npz (owner 2026-12-03: 'fix his beard and her eyes and theeth'); merged into cleanup.json after it worked",
+ "n_labels": 5,
+ "protect_win_file": "../views/face_args.txt",
+ "protect_win_count": 4,
+ "moves": [
+  {"name": "groom neck strip between beard and collar -> black (art: the beard reaches the collar)", "person": 1,
+   "from": [0], "to": 1, "box": [34, 53, -16, -2, 98.5, 105.5]}
+ ],
+ "redraw": [
+  {"name": "groom beard + moustache + chin patch, front", "person": 1, "box": [16.5, 51.5, 98.0, 114.0],
+   "labels": [0, 1], "sigma_mm": 0.6, "ppm": 20,
+   "zones": [{"box": [22.0, 41.0, 107.6, 113.6], "sigma_mm": 0.22},
+             {"box": [28.6, 33.4, 103.9, 106.5], "sigma_mm": 0.25}],
+   "strokes": [{"fill": true, "label": 1, "pts": [[29.9, 105.0], [31.8, 105.0], [31.35, 102.8], [30.35, 102.8]]}],
+   "hole_mm2": 1.5, "min_mm2": 0.8},
+  {"name": "bride teeth: one smooth white crescent", "person": 0, "box": [-12.4, -4.6, 96.2, 99.7],
+   "labels": [0, 2], "sigma_mm": 0.3, "ppm": 40, "keep_largest": {"2": 1}, "hole_mm2": 0.6, "min_mm2": 0.2},
+  {"name": "bride L eye outer corner: skin arc under the lash -> black, skin strips in the opening -> white crescent",
+   "person": 0, "box": [0.4, 3.7, 104.4, 109.1], "labels": [0, 1, 2], "sigma_mm": 0.08, "ppm": 40,
+   "ny_max": 0.0, "unprotect": true, "hole_mm2": 0, "min_mm2": 0,
+   "strokes": [
+    {"fill": true, "label": 1, "pts": [[0.7, 108.85], [1.35, 108.75], [2.1, 108.25], [2.45, 107.75], [2.25, 107.6], [1.9, 107.85], [1.2, 108.45], [0.7, 108.6]]},
+    {"fill": true, "label": 2, "pts": [[2.35, 107.7], [2.8, 107.7], [3.35, 107.55], [3.45, 106.5], [3.4, 105.6], [3.1, 105.05], [2.75, 104.8], [2.45, 105.0], [2.35, 105.5], [2.35, 106.6]]}
+   ]}
+ ],
+ "smooth_after": [
+  {"name": "groom beard sides + under the jaw (front redraw locked)", "person": 1, "box": [14, 56, 94, 111.5],
+   "labels": [0, 1], "radii": [1.6, 0.8, 0.4], "protect_redrawn": true}
+ ],
+ "catchlights": [
+  {"name": "bride left eye", "person": 0, "centre_xz": [1.03, 107.45], "r": 0.75, "within": 2.2}
+ ],
+ "specks": {"mm2": 0.6}
+}
