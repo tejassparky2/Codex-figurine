@@ -1215,3 +1215,17 @@ the shared board.
   `fig.py measure`: soles 44 % on the floor (plane-cut 0.3 mm reaches 80 %), texture 39 % shadow-dark, bride's eyes
   not auto-detected (needs overrides), groom yaw -13.5 deg. Clay: likeness kept, sockets for eyes, bride shows teeth,
   beard sculpted with fine grooves (paint it solid), hands closed. Sent clay + texture turnaround to the owner.
+- Owner: "Color it". Chain in `projects/couple_gown_sherwani/color/` (job code, from the family 70th chain):
+  `prep.py` (2.4 M faces; the bride's 2 dangling earrings were separate shells 0.27 / 0.50 mm off the lobes ->
+  0.6 mm pegs, now 1 body) -> `segment_people.py` (graph cut, seam 62 mm at the held hands + hem/shoe) -> `label.py`
+  (Lab graph cut + per-person rules; skin and gown have the SAME texture tone (gown 71/13/35, groom skin 80/13/36),
+  so the bodice/arms are decided by position rules) -> `beard.py` (collar all purple, hair sliver) -> `eyes_pixar.py`
+  -> `beard2d.py` -> `whole_model.py` (mode filter, contour split, decal_refine).
+- Eyes: texture opening detection merged her thick lashes (iris too big); excluding L<14 split the pupil off. Fix:
+  opening = sclera (C<17, L>52) + brown iris (L 12-58, C 8-32), closed + holes filled, convex hull. Where a lid
+  shadow clips a corner, the eye is MIRRORED from its twin (`MIRROR`, scaled to its own width on a turned head) and
+  the iris takes the twin's relative gaze.
+- Beard FAILED from sculpt roughness (beard 0.076 vs skin 0.063: patchy, black mouth line). WORKED as a 2-D design:
+  texture L < 45 (gaussian 0.15 mm), lips (Lab a > 24) kept skin, pieces/holes < 0.8 mm2 cleaned, edge 0.25 mm.
+- Palette: skin Apricot, black, white, gold (Yellow/silk gold: gown + jewellery + his buttons), purple. Bride 4 colours,
+  groom 5 (gold buttons z 52-98 vs white eyes z 115+: one swap expected).
