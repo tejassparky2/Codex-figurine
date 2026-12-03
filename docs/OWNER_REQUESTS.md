@@ -39,3 +39,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   face up with separate arms). Photo kept locally: `output_r2/new_glasses_v5/print_photo/` (not pushed).
 - v6 glasses sent (front face up on supports under the hidden back + 2 arms glued at the hinge block; 3 pieces per
   pair instead of one). Passes the new overhang check that v5 fails. Not printed yet. Waiting for the owner's print.
+- "I want one piece let the tree support build but frame should be strong to survive removal" -> v7 under way
+  (Fable): one piece, Bambu tree supports, no touches on the visible front or inside the lenses, rims >= 3.5 mm²,
+  thickened only on the hidden back. v6 (3 pieces) not wanted.
