@@ -83,3 +83,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   (`color/tools_ac/deepen_frame.py`, 1.6 -> 2.6 mm deep; the level front view does not change, grandma's brow gap
   kept). Written beside the sent files as `Family70-Grandma-U1-strong.3mf` and `Family70-Boy-U1-strong.3mf`, same
   pause plans; sent for the owner's OK on renders first (experimental, as every glasses change).
+- "Yes, use strong" (answer to "use the stronger glasses files for grandma and the boy?") -> the `-strong` files are now
+  `Family70-Grandma-U1.3mf` and `Family70-Boy-U1.3mf` (sent ones moved to `models/parts/old/*.r17-2stop-sent`,
+  `*.fix3-sent`); parts npz, reference_models print copies and ACCEPTANCE updated.

@@ -63,6 +63,20 @@ The 12 deg file (5 pauses) was withdrawn by the owner's rule (tilt only with 0-1
 
 Renders: `renders/grandma_r17_turnaround.png`, `renders/grandma_r17_face.png`. Not printed yet.
 
+## Stronger glasses, grandma and boy (2026-12-03 night, owner approved: "Yes, use strong")
+Owner: "i want glasses to be strongest so it survives support remove and shipping grandpa already in printimg".
+Rims made 2.6 mm deep instead of 1.6 mm, only straight behind each rim's own front outline
+(`color/tools_ac/deepen_frame.py`): the level front view is unchanged and grandma's brow gap stays. Same pause plans.
+`print/Family70-Grandma-U1.3mf` and `print/Family70-Boy-U1.3mf` are now these files; the sent ones are in
+`projects/family_70th_birthday/models/parts/old/*.r17-2stop-sent` / `*.fix3-sent`.
+
+| part | weakest rim section | longest free rim stretch | supports at the owner's settings | gates |
+|---|---|---|---|---|
+| Grandma (straight, 2 stops) | 1.68 -> **2.58 mm²** | 10.0 -> **6.0 mm** | 48 touches, 0 free, 0 trapped, bridge 7.3 mm | print PASS, verify 1 body, glasses PASS (cuff-fold flag as before) |
+| Boy (45 deg, 1 pause) | 1.95 -> **3.6 mm²** | 0 -> 0 | 0 touches | print PASS, verify 1 body, fragile PASS |
+
+Before/after pictures: `projects/family_70th_birthday/color/glasses_strong/*_deep_sheet.jpg`. Not printed yet.
+
 Assembled vs art: group IoU 0.92, adults 0.89-0.97. Glue: dad-girl 667, grandma-girl 361, grandma-dad 277,
 mom-boy 138 mm².
 

@@ -15,7 +15,7 @@ one in Snapmaker Orca with **Add pause** at the height given (layer at or just a
 filament on the head named. Heights hold only for the orientation named: send the G-code and they are checked
 against it. Orca's preview colours each head with its FIRST spool (e.g. grandma's glasses show gold).
 Grandpa, grandma and the boy carry **support blockers painted on their glasses** in the file: keep them (do not
-clear the support painting). See "Glasses fix 3" and "Glasses at the real print settings" at the end.
+clear the support painting). See "Glasses fix 3", "Glasses at the real print settings" and "Stronger glasses" at the end.
 
 ## Grandpa - `models/parts/Family70-Grandpa-U1.3mf` (glasses fix 3, 2026-12-03)
 - Size W x D x H: 47.9 x 50.7 x 148.8 mm; 2,157,604 faces; with supports (tree, build plate only): 5h 36m, 94.0 g
@@ -30,7 +30,7 @@ clear the support painting). See "Glasses fix 3" and "Glasses at the real print 
 - Glasses at the owner's own slice (their G-code, supports anywhere, 0.16 mm): **0 support touches on the glasses**;
   every support touch on a thin part lands on ears and hands, which are joined.
 
-## Grandma - `models/parts/Family70-Grandma-U1.3mf` (r17, STRAIGHT, 2 stops; re-exported 2026-12-03 evening)
+## Grandma - `models/parts/Family70-Grandma-U1.3mf` (r17, STRAIGHT, 2 stops; STRONGER GLASSES 2026-12-03 night)
 - Owner: "Na let this print straight". Same r17 model as the afternoon (brow-gap glasses, left-cuff gold spill painted
   red); only the head plan changed: a planner that looks for the fewest swaps found 3 swaps instead of 5, and two of
   them share one stop. The 12 deg file and the old 5-pause file are in `models/parts/old/` (not to be printed).
@@ -73,7 +73,7 @@ clear the support painting). See "Glasses fix 3" and "Glasses at the real print 
   - no pauses
 - Gate (`print_gate.py --base --tilt-x 0 --slice`, OrcaSlicer 2.4.2 CLI): **FAIL: 11 enclosed islands >= 15.0 mm2 whose border is mostly NOT on a sculpted crease: likely paint leaks (list in json); soles: flat contact 259 of 324 mm2 (80 %) < 80 %: plane-cut the bottom 1-1.5 mm**; wrong-tool outer wall 1.17 %; watertight, 1 body
 
-## Boy - `models/parts/Family70-Boy-U1.3mf` (glasses fix 3, 2026-12-03)
+## Boy - `models/parts/Family70-Boy-U1.3mf` (glasses fix 3 + STRONGER GLASSES, 2026-12-03 night)
 - Size W x D x H: 32.3 x 32.5 x 97.0 mm; 1,051,788 faces; with supports (tree, build plate only): 2h 49m, 38.5 g
 - Filaments (5, share of surface area): Pure White #F4F4F2 33.1 %, Apricot Skin #DEA485 23.4 %, Tan #C49A6C 21.9 %, Black #141414 19.1 %, Light blue #7FB2E5 2.6 %
 - Heads: T0: Pure White | T1: Tan > Black | T2: Apricot Skin | T3: Light blue
@@ -219,18 +219,19 @@ Fragile gate (`scripts/fragile_gate.py <part>.3mf --slice`, OrcaSlicer 2.4.2, tr
   into grandma 0.93 mm over 0.3 mm² (the speck at her gold cuff, as before), boy into mom 0.12 mm over 0.0 mm²: all slide in.
 - Backups of the 12-02 parts: `color/parts_prelintel/`, `models/parts/old/*.before-lintel.*`.
 
-## Stronger glasses candidates (2026-12-03 night, owner: "i want glasses to be strongest so it survives support remove and shipping")
-Grandpa is already printing, so only grandma and the boy. Files BESIDE the sent ones (owner OK on the renders first):
-`Family70-Grandma-U1-strong.3mf` and `Family70-Boy-U1-strong.3mf`. Same orientation, same pauses, same blockers
+## Stronger glasses (2026-12-03 night, owner: "i want glasses to be strongest so it survives support remove and shipping"; approved: "Yes, use strong")
+Grandpa is already printing, so only grandma and the boy. **`Family70-Grandma-U1.3mf` and `Family70-Boy-U1.3mf` are now
+the stronger files** (the earlier ones are in `old/` as `*.r17-2stop-sent` and `*.fix3-sent`; if you already opened an
+old one in Orca, load the file again). Same orientation, same pauses, same blockers
 (grandma straight, 2 stops; boy about 45 deg, 1 stop). Only change: the rims are 2.6 mm deep instead of 1.6 mm, added
 straight behind each rim's own front outline, so the level front view is the same and grandma's brow gap stays.
 
 | part | weakest rim section | longest free rim stretch | support touches on the glasses (owner's settings) | gates |
 |---|---|---|---|---|
-| Grandma sent (r17) | 1.68 mm² | 10.0 mm | 48, 0 free, 0 trapped | print PASS, verify 1 body |
-| Grandma strong | **2.58 mm²** (about 1.9x stronger in bending) | **6.0 mm** | 48, 0 free, 0 trapped, bridge 7.3 mm | print PASS, verify watertight 1 body, glasses PASS |
-| Boy sent | 1.95 mm² | 0 (100 % joined) | 0 at 45 deg | PASS |
-| Boy strong | **3.6 mm²** (about 2.5x) | 0 | 0 at 45 deg | print PASS, verify watertight 1 body, fragile PASS |
+| Grandma before | 1.68 mm² | 10.0 mm | 48, 0 free, 0 trapped | print PASS, verify 1 body |
+| **Grandma now** | **2.58 mm²** (about 1.9x stronger in bending) | **6.0 mm** | 48, 0 free, 0 trapped, bridge 7.3 mm | print PASS, verify watertight 1 body, glasses PASS |
+| Boy before | 1.95 mm² | 0 (100 % joined) | 0 at 45 deg | PASS |
+| **Boy now** | **3.6 mm²** (about 2.5x) | 0 | 0 at 45 deg | print PASS, verify watertight 1 body, fragile PASS |
 
 Grandma's fragile gate still flags the kurta fold at her right wrist glue joint (1.05 mm², 0 support touches): not
 the glasses, same in the sent file. Not printed. Pictures: `color/glasses_strong/grandma_deep_sheet.jpg`,

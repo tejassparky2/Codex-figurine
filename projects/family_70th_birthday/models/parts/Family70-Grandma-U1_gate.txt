@@ -1,24 +1,24 @@
-  tilting +0.0 deg about X -> Family70-Grandma-U1_tilt+0.0.3mf
-  "C:\Program Files\OrcaSlicer\orca-slicer.exe" --slice 0 --outputdir C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1_slice --export-3mf sliced.3mf --load-settings C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1_slice\profiles\machine.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1_slice\profiles\process.json --load-filaments C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1_slice\profiles\filament.json C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1_slice\Family70-Grandma-U1_tilt+0.0.3mf
-  exit 0 after 25.5 s; G-code: plate_1.gcode
+  tilting +0.0 deg about X -> Family70-Grandma-U1-strong_tilt+0.0.3mf
+  "C:\Program Files\OrcaSlicer\orca-slicer.exe" --slice 0 --outputdir C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1-strong_slice --export-3mf sliced.3mf --load-settings C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1-strong_slice\profiles\machine.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1-strong_slice\profiles\process.json --load-filaments C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1-strong_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1-strong_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1-strong_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1-strong_slice\profiles\filament.json C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Grandma-U1-strong_slice\Family70-Grandma-U1-strong_tilt+0.0.3mf
+  exit 0 after 32.1 s; G-code: plate_1.gcode
 plate_1.gcode: 580 tool changes, 0 pauses
   T0: model extrusion z    0.25 -  132.05 mm,    7.84 m filament
   T1: model extrusion z    5.05 -  122.65 mm,    2.35 m filament
   T2: model extrusion z    8.25 -  109.45 mm,    1.29 m filament
-  T3: model extrusion z   19.45 -  114.85 mm,    1.21 m filament
+  T3: model extrusion z   19.45 -  114.85 mm,    1.22 m filament
   mesh at tilt +0.0 deg, scale 1.001:
     ok  slot 1 #A0A0A0         mesh z    0.00- 132.05   T0 z    0.25- 132.05
     ok  slot 2 #DEA485         mesh z    4.82- 122.44   T1 z    5.05- 122.65
     ok  slot 3 #F4F4F2         mesh z    7.97- 109.42   T2 z    8.25- 109.45
     ok  slot 4 #D9A520         mesh z   19.26- 114.83   T3 z   19.45- 114.85
   paint check alignment: placement from sliced.3mf; median distance 0.232 mm
-  paint check: 53342 outer-wall samples on the surface, 768 on the wrong tool (1.44 %)
-    worst heights: z~94 mm (77), z~110 mm (66), z~86 mm (63), z~108 mm (54), z~84 mm (50), z~6 mm (35)
+  paint check: 53519 outer-wall samples on the surface, 775 on the wrong tool (1.45 %)
+    worst heights: z~94 mm (77), z~110 mm (66), z~86 mm (62), z~84 mm (54), z~108 mm (52), z~6 mm (35)
 RESULT: PASS
-Family70-Grandma-U1.3mf: 1,768,248 faces, [44.74, 42.18, 131.97] mm
+Family70-Grandma-U1-strong.3mf: 1,888,592 faces, [44.74, 42.18, 131.97] mm
   warn  64 specks < 0.3 mm2 (0.79 mm2 total)
   warn  10 enclosed islands to review in the close-ups
-        island slot 4 #D9A520 inside slot 2 #DEA485: 743.28 mm2, border 97 % on crease, at [133.1, 119.3, 108.2]
+        island slot 4 #D9A520 inside slot 2 #DEA485: 851.8 mm2, border 97 % on crease, at [133.0, 119.3, 108.1]
         island slot 1 #A0A0A0 inside slot 2 #DEA485: 605.35 mm2, border 100 % on crease, at [125.9, 132.1, 2.4]
         island slot 1 #A0A0A0 inside slot 2 #DEA485: 581.99 mm2, border 100 % on crease, at [140.4, 133.8, 2.3]
         island slot 4 #D9A520 inside slot 1 #A0A0A0: 165.28 mm2, border 99 % on crease, at [131.5, 117.8, 52.4]
@@ -26,4 +26,4 @@ Family70-Grandma-U1.3mf: 1,768,248 faces, [44.74, 42.18, 131.97] mm
         island slot 4 #D9A520 inside slot 3 #F4F4F2: 15.31 mm2, border 85 % on crease, at [139.1, 120.7, 106.8]
         island slot 4 #D9A520 inside slot 3 #F4F4F2: 15.2 mm2, border 79 % on crease, at [127.2, 120.3, 106.1]
         island slot 3 #F4F4F2 inside slot 4 #D9A520: 1.52 mm2, border 55 % on crease, at [128.1, 120.1, 107.1]
-RESULT: PASS   (Family70-Grandma-U1_gate.json)
+RESULT: PASS   (Family70-Grandma-U1-strong_gate.json)

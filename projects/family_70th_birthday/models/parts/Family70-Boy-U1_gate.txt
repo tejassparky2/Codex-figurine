@@ -1,6 +1,6 @@
-  tilting +0.0 deg about X -> Family70-Boy-U1_tilt+0.0.3mf
-  "C:\Program Files\OrcaSlicer\orca-slicer.exe" --slice 0 --outputdir C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice --export-3mf sliced.3mf --load-settings C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\machine.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\process.json --load-filaments C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\profiles\filament.json C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1_slice\Family70-Boy-U1_tilt+0.0.3mf
-  exit 0 after 14.7 s; G-code: plate_1.gcode
+  tilting +0.0 deg about X -> Family70-Boy-U1-strong_tilt+0.0.3mf
+  "C:\Program Files\OrcaSlicer\orca-slicer.exe" --slice 0 --outputdir C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1-strong_slice --export-3mf sliced.3mf --load-settings C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1-strong_slice\profiles\machine.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1-strong_slice\profiles\process.json --load-filaments C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1-strong_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1-strong_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1-strong_slice\profiles\filament.json;C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1-strong_slice\profiles\filament.json C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\models\parts\Family70-Boy-U1-strong_slice\Family70-Boy-U1-strong_tilt+0.0.3mf
+  exit 0 after 24.0 s; G-code: plate_1.gcode
 plate_1.gcode: 295 tool changes, 0 pauses
   T0: model extrusion z    0.25 -   78.65 mm,    1.45 m filament
   T1: model extrusion z    7.65 -   97.05 mm,    2.10 m filament
@@ -12,11 +12,11 @@ plate_1.gcode: 295 tool changes, 0 pauses
     ok  slot 3 #DEA485         mesh z   29.46-  86.22   T2 z   29.65-  86.05
     ok  slot 4 #7FB2E5         mesh z   72.66-  80.57   T3 z   72.85-  80.65
   paint check alignment: placement from sliced.3mf; median distance 0.231 mm
-  paint check: 30190 outer-wall samples on the surface, 444 on the wrong tool (1.47 %)
-    worst heights: z~78 mm (67), z~74 mm (42), z~64 mm (42), z~76 mm (41), z~62 mm (30), z~80 mm (28)
+  paint check: 30245 outer-wall samples on the surface, 456 on the wrong tool (1.51 %)
+    worst heights: z~78 mm (69), z~76 mm (46), z~74 mm (44), z~64 mm (42), z~80 mm (30), z~62 mm (30)
 RESULT: PASS
-Family70-Boy-U1.3mf: 1,051,788 faces, [32.26, 32.52, 97.04] mm
-  warn  23 specks < 0.3 mm2 (0.45 mm2 total)
+Family70-Boy-U1-strong.3mf: 1,101,086 faces, [32.26, 32.52, 97.04] mm
+  warn  24 specks < 0.3 mm2 (0.35 mm2 total)
   warn  11 enclosed islands to review in the close-ups
   warn  1 colour islands narrower than one 0.4 mm line everywhere (may vanish; lash lines often are, by design)
         island slot 2 #C49A6C inside slot 3 #DEA485: 1715.21 mm2, border 76 % on crease, at [133.5, 138.7, 87.9]
@@ -27,4 +27,4 @@ Family70-Boy-U1.3mf: 1,051,788 faces, [32.26, 32.52, 97.04] mm
         island slot 2 #C49A6C inside slot 3 #DEA485: 31.45 mm2, border 86 % on crease, at [136.4, 125.4, 81.6]
         island slot 2 #C49A6C inside slot 3 #DEA485: 21.19 mm2, border 100 % on crease, at [125.0, 128.1, 81.8]
         island slot 2 #C49A6C inside slot 1 #F4F4F2: 10.35 mm2, border 63 % on crease, at [135.1, 126.4, 76.4]
-RESULT: PASS   (Family70-Boy-U1_gate.json)
+RESULT: PASS   (Family70-Boy-U1-strong_gate.json)

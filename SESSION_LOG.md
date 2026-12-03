@@ -1185,3 +1185,10 @@ the shared board.
   the sent versions; strong parts in `color/glasses_strong/*_strong_parts.npz`.
 - Sent the owner the before/after sheets for OK. Not printed. Next: owner OK -> rename -strong files over the sent ones
   (old ones to models/parts/old/) and update reference_models print copies + ACCEPTANCE.
+- Owner: "Yes, use strong". Swapped in: `models/parts/Family70-Grandma-U1.3mf` (md5 b8edca39...) and
+  `Family70-Boy-U1.3mf` (3bef9dc1...) are the deeper-rim files; the sent ones (unchanged by the owner, md5 matched our
+  reference copies) are in `models/parts/old/` as `*.r17-2stop-sent` / `*.fix3-sent`, slice folders too.
+  `color/parts/grandma.npz` and `boy.npz` = the strong parts (old: `color/glasses_strong/grandma_r17_parts.npz`,
+  `boy_parts_now.npz`). reference_models print copies + ACCEPTANCE updated. verify_3mf on the final paths: both
+  watertight, 1 body (grandma 44.74 x 42.18 x 131.97, boy 32.26 x 32.52 x 97.04). Turnarounds in finish colours:
+  `renders/glasses_strong/{grandma,boy}/turnaround.png` (local). Not printed.

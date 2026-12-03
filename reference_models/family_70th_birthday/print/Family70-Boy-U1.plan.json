@@ -1,6 +1,7 @@
 {
  "part": "boy",
  "print": "upright (straight), owner 2026-12-01",
+ "tilt_x": 0.0,
  "size_mm": [
   32.26,
   32.52,
