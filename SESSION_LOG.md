@@ -1201,3 +1201,10 @@ the shared board.
 - Learnt: enforcers right up to the lenses grow trees THROUGH the rings (630-1200 mm trapped); blocker volumes
   (`--plugs`) had no effect in the Bambu CLI slice. Files: `output_r2/new_glasses_v7/`. Not printed.
 - Owner: "Why you taking hours for single task" -> deliver the best measured option fast; stop exploring.
+
+### 2026-12-03 night (Opus): new couple job `projects/couple_gown_sherwani` (gown + sherwani, holding hands)
+- Owner sent a Pixar couple render: "Now model for this". Art checked against ART_CHECKLIST before any Tripo spend:
+  failed on tilak, stubble, gown sparkle texture, sherwani embroidery/brooch, mehndi, chest dot.
+- Two fal edits off the pristine input (`edit_render.py -q medium`): v1 beard came out much fuller than the stubble and
+  the watch vanished; v2 asks for a thin beard on the stubble outline and keeps the watch -> closer likeness. Sent both.
+- Waiting for: owner to pick v1/v2 and approve the Tripo spend; hair veni rule (bride) not applied, asked.
