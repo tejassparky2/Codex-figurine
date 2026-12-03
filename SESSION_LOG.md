@@ -1210,3 +1210,8 @@ the shared board.
 - Waiting for: owner to pick v1/v2 and approve the Tripo spend; hair veni rule (bride) not applied, asked.
 - Owner: "Yes, model v2", then OK'd 70 credits (Studio HD Model now shows 70; I had quoted 35). Tripo task
   `a3d743ee-9e54-4036-8b9f-e5d0b915cfcf` started, 1050 -> 980. Recorded in `models/tasks.json`.
+- Tripo done in under 10 min: 4,821,038 faces, 110.2 x 78.6 x 150 mm, 0 open edges, 0 non-manifold, 3 bodies (main
+  + two ~6.9k-face pieces, likely the earrings). GLB 145 MB at `models/couple_v2_textured.glb` (local).
+  `fig.py measure`: soles 44 % on the floor (plane-cut 0.3 mm reaches 80 %), texture 39 % shadow-dark, bride's eyes
+  not auto-detected (needs overrides), groom yaw -13.5 deg. Clay: likeness kept, sockets for eyes, bride shows teeth,
+  beard sculpted with fine grooves (paint it solid), hands closed. Sent clay + texture turnaround to the owner.
