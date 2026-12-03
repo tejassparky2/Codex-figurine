@@ -100,3 +100,9 @@ dial navy -> black; ear stud removed in the art edit; lips skin.
   0.557). Iris size, lash and white unchanged.
 - Run: `bash color/tools/run_r3.sh` (chain -> export -45 deg -> gate --slice -> verify -> READY -> previews renders/r3).
   r2 outputs moved to `models/old_r2/`.
+
+## 2026-12-04: owner "We using this for skin because his photo is dark skin" (spool photo) -> skin Tan
+- JOB.yaml palette skin: Apricot -> Tan (#976E52, pipeline/rules.py SHELF). Labels unchanged; re-export only:
+  `bash color/tools/run_r4_skin.sh` (export -45 deg -> gate --slice -> verify -> READY -> previews renders/r4).
+  r3 outputs moved to `models/old_r3/`.
+- "Can you lower his beard": asked which change (cheek line lower / shorter under the chin / both / longer); open.

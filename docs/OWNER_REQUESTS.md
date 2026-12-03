@@ -123,3 +123,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   turned 1.75 deg toward +x); irises mirror-symmetric about that plane at the front of the eyeball (gaze fraction
   0.554 / 0.557; r2 had 0.58 for both, 0.18 / 0.14 mm further to one side). Rule for every job: iris gaze follows the
   measured head direction unless the art clearly looks elsewhere AND the owner wants that.
+- 2026-12-04 (bust): "Can you lower his beard" -> asked which: cheek line lower / shorter under the chin / both /
+  longer (not answered yet; nothing changed).
+- 2026-12-04 (bust): spool photo + "We using this for skin because his photo is dark skin" -> skin = the Tan
+  (light milk-brown) spool, slicer hex Numakers Tan #976E52 (photo: shadowed L ~40 next to Bahama Yellow L 77, which
+  fits Tan). Rule: dark-skinned clients print skin in Tan, not Apricot.

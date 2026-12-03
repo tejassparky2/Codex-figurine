@@ -1370,3 +1370,9 @@ the shared board.
   print_gate --slice PASS), verify PASS on export + READY (1,870,540 faces, watertight, 1 body), pause still 67.72 mm
   head 4 Yellow -> Pure White. Renders renders/r3 (+ eyes_before_after.png) and READY sent. Rule added: RULES 4.10
   "Gaze = the head's direction". Next: owner OK -> print; then the couple redo (family-70th method).
+- 2026-12-04 bust: owner "Can you lower his beard" -> asked which change (cheek line lower / shorter under the chin /
+  both / longer); no answer yet, beard unchanged. Owner sent a spool photo: "We using this for skin because his photo
+  is dark skin" -> skin = Tan #976E52 (JOB.yaml). Re-export only (`color/tools/run_r4_skin.sh`): gate r8 PASS
+  (autocheck 217 findings, 0 leaks, 9 declared; print_gate --slice PASS), verify PASS on export + READY, filaments
+  #4B5320 #0E0E10 #976E52 #FFCC33, pause 67.72 mm head 4 Yellow -> Pure White. Renders renders/r4 + READY sent.
+  Learnt: dark-skinned clients print skin in Tan (memory filament-stock). Next: owner's beard choice.

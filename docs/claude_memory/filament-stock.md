@@ -94,3 +94,7 @@ Print palette for figurines by default:
 (Superseded) **Imperial Red (maroon) is NOT on the shelf.** On 2026-11-17 the user said "Maroon to red only use what filament colors we have". Maroon clothing (turban, shawl, sherwani) goes to Nuclear Red #BB1E10. The official list above is for naming hexes only; choose colours from the shelf list at the top. Pink and Grass Green are on the shelf.
 
 **Hair and beard are BLACK by default** (user, 2026-11-17: "for hair and beard black not brown"). Use Numakers black (~#0E0E10) for hair, beard, eyebrows and lash lines unless the client's hair is clearly brown. The user's own printed figurines all use black hair.
+
+**UPDATE 2026-12-04 (teal bust):** owner sent a spool photo: "We using this for skin because his photo is dark skin".
+Dark-skinned clients print skin in the **Tan** spool (light milk-brown, Numakers Tan #976E52), not Apricot. Previews
+use the Tan hex directly (SKIN_PREVIEW_HEX only replaces Apricot).
