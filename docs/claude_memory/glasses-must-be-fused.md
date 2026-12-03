@@ -63,6 +63,12 @@ that was printed face down.
   Touches inside the lenses 200/128/19 -> 0/0/0; grandpa still fails narrowly at one hinge. After any re-export,
   re-paint the blockers with `color/tools_ac/paint_blockers.py` (the export drops them), then run the fragile gate
   on the exported 3MF.
+- **2026-12-03 evening, measure at the OWNER'S settings:** the owner slices with tree supports ANYWHERE (not plate
+  only), 0.16 mm, and tilts ~44 deg about X + 11 deg about Y. Gate with `fragile_gate.py --slice-set
+  process.support_on_build_plate_only=0 --slice-set process.layer_height=0.16`, or best with their own G-code
+  (`--gcode-dir`: plate_1.gcode + their saved project as sliced.3mf). Grandpa (their G-code) and boy (-45): 0 touches on
+  glasses. Grandma straight: 6 free touches under the left arm at the hinge, found via `slice.bad_touch_xyz`, fixed with
+  `color/tools_ac/blocker_box.py` (blockers on a straight stretch anchored at both ends) -> 0 free.
 - The v4 separate pair passed the Bambu CLI check and still printed as SPAGHETTI on the A1: a slicer check does not
   prove a small standing part prints on a bed-slinger.
 - In manifold3d booleans, build the model with an explicit `face_id`. `as_original()` scrambles the colours.

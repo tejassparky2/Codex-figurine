@@ -120,6 +120,32 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
     sheets `fragile_trial/{grandpa,grandma}_browgap_sheet.jpg` (approved | fix 3 | brow gap). Not run through the
     chain (topology repair, export_parts, print_gate, verify_3mf); not printed.
 - Still not done: a real print of the lintel bridge.
+
+### Measured at the owner's REAL print settings (2026-12-03 evening, owner: "make glasses for all strongest ... survive support remove and shipping")
+- **The owner's settings differ from the gate's.** Grandpa's saved Orca project: tree (auto) supports **anywhere**
+  (`support_on_build_plate_only = 0`), 0.16 mm layers, threshold 30 deg, and a rotation of **-43.6 deg about X plus
+  11.0 deg about Y** at scale 1.0084 (not a pure X tilt). The gate slices "build plate only" by default; match the owner
+  with `--slice-set process.support_on_build_plate_only=0 --slice-set process.layer_height=0.16` (new option).
+- **Best evidence is the owner's own G-code:** put it in a folder as `plate_1.gcode` with their saved project as
+  `sliced.3mf` (its item transform maps the G-code back) and run
+  `fragile_gate.py clean_export.3mf -o out --gcode-dir folder --frame-labels 1`. Check: at the owner's rotation
+  grandpa's light blue ends at 81.64 mm, exactly where the G-code's head 3 stops printing model.
+- Results:
+  | part | how printed | support touches on glasses | gate |
+  |---|---|---|---|
+  | Grandpa (fix 3, being printed) | owner's G-code, ~44 deg + 11 deg | **0**; all 2,046 thin-feature touches on ears and hands (joined) | FAIL only on free span 13.8 mm at the right hinge end (no touches there) |
+  | Boy (fix 3) | -45 deg, owner settings | **0** (no touch on any thin feature) | PASS |
+  | Grandma r17 straight | upright, owner settings | 95 on the left rim, **6 free**, all in one spot under the left arm at the hinge | FAIL (93 % < 95 %) |
+- Grandma's 6 free touches: the left arm is free for ~3 mm, from the hinge (part y -13) to where it rests on the
+  temple (y -10); section 12 mm² there. Fix: `color/tools_ac/blocker_box.py` paints blockers on the down-facing faces
+  under that stretch (a 3.5 mm bridge anchored at both ends). Re-sliced with the owner's settings: 48 touches on that
+  rim, **0 free, 0 trapped, 100 % on joined frame**, longest bridge 7.3 mm: glasses PASS (file re-exported straight with
+  2 stops, `color/grandma_r17/chain_r17_3p.sh`). Not printed yet.
+- The gate now writes where the bad touches are: `fragile.json` -> `slice.bad_touch_xyz` (plate mm + feature id).
+- The Orca CLI refuses an owner-saved project as input (`raft_first_layer_expansion: -1 not in range`, exit -18):
+  gate a clean export instead, or use `--gcode-dir` with their G-code.
+- The owner saved that project OVER our `models/parts/Family70-Grandpa-U1.3mf` (13:05). The clean export is in
+  `reference_models/family_70th_birthday/print/`. Never write to an owner-saved file; re-export under a new name.
 3. **Then the usual chain**: topology repair, export, `print_gate.py --slice`, `verify_3mf.py`, pause plan, and the
    fragile gate again with supports.
 4. **Pass thresholds** (Fable, from the measurements above):

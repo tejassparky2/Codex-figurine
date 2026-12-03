@@ -215,6 +215,86 @@ def assign_heads_segments(ranges, heads, margin, min_gap=1.0, pin=()):
     return plan
 
 
+def count_pauses(plan):
+    """Filament swaps in a head plan: a head changing colour between two of its segments."""
+    return sum(1 for segs in plan for a, b in zip(segs[:-1], segs[1:]) if a[2] != b[2])
+
+
+def count_stops(plan, margin=0.3):
+    """Printer STOPS, not swaps: swaps whose height windows overlap are done at one stop (grandma 2026-12-03: three
+    swaps, two stops).  Minimum number of heights hitting every swap window (interval stabbing, greedy by window end).
+    Returns (n, [(lo, hi, [swap index, ...]), ...]) with each stop's common window."""
+    wins = sorted((a[1] + margin, b[0] - margin, i) for i, (a, b) in
+                  enumerate((a, b) for segs in plan for a, b in zip(segs[:-1], segs[1:]) if a[2] != b[2]))
+    stops = []
+    for lo, hi, i in sorted(wins, key=lambda w: w[1]):
+        if stops and lo <= stops[-1][1]:
+            s = stops[-1]
+            stops[-1] = (max(s[0], lo), s[1], s[2] + [i])
+        else:
+            stops.append((lo, hi, [i]))
+    return len(stops), stops
+
+
+def assign_heads_min_pauses(ranges, heads, margin, min_gap=1.0, pin=(), node_cap=200_000):
+    """Same plan shape as assign_heads_segments, but searched (branch and bound) for the FEWEST pauses;
+    ties go to the plan whose narrowest pause gap is widest.  The owner tilts only when the tilted print
+    needs 0-1 pause (2026-12-03), so the count must not be inflated by the greedy order: on the family 70th
+    boy at -45 deg the greedy plan had 2 pauses where 1 is enough.  Returns None if no plan exists; after
+    node_cap nodes it returns the best plan found so far (never worse than the greedy one)."""
+    greedy = assign_heads_segments(ranges, heads, margin, min_gap, pin)
+    if greedy is None:
+        return None
+    segs_all = segments_of({k: r for k, r in ranges.items() if k not in pin}, min_gap)
+    plan = [[] for _ in range(heads)]
+    ends = [-math.inf] * heads
+    for i, k in enumerate(pin):
+        ends[i] = math.inf
+        plan[i].extend(segments_of({k: ranges[k]}, min_gap))
+
+    def narrowest(p):
+        g = [b[0] - a[1] for segs in p for a, b in zip(segs[:-1], segs[1:]) if a[2] != b[2]]
+        return min(g) if g else math.inf
+
+    best = {"plan": greedy, "key": (count_pauses(greedy), -narrowest(greedy))}
+    nodes = [0]
+
+    def rec(i, pauses, gmin):
+        nodes[0] += 1
+        if nodes[0] > node_cap:
+            return
+        if (pauses, -gmin) >= best["key"]:
+            return
+        if i == len(segs_all):
+            best["plan"] = [list(s) for s in plan]
+            best["key"] = (pauses, -gmin)
+            return
+        lo, hi, k = segs_all[i]
+        cand, seen_empty = [], False
+        for h in range(len(pin), heads):
+            if ends[h] > lo - margin:
+                continue
+            if not plan[h]:
+                if seen_empty:          # empty heads are interchangeable
+                    continue
+                seen_empty = True
+                cand.append((1, h, 0, gmin))
+            elif plan[h][-1][2] == k:
+                cand.append((0, h, 0, gmin))
+            else:
+                cand.append((2, h, 1, min(gmin, lo - plan[h][-1][1])))
+        for _, h, add, g in sorted(cand, key=lambda c: (c[0], -c[3])):
+            old = ends[h]
+            plan[h].append((lo, hi, k))
+            ends[h] = hi + margin
+            rec(i + 1, pauses + add, g)
+            plan[h].pop()
+            ends[h] = old
+
+    rec(0, 0, math.inf)
+    return best["plan"]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -286,7 +366,7 @@ def main(argv=None) -> int:
               "loaded at that height; (b) a smaller tilt; (c) upright with face "
               "supports blocked.  Re-run with --tilt-x to compare.")
     else:
-        plan = assign_heads_segments(ranges, a.heads, a.margin, a.min_gap, tuple(a.pin))
+        plan = assign_heads_min_pauses(ranges, a.heads, a.margin, a.min_gap, tuple(a.pin))
         if plan is None:
             result["feasible"] = False
             print("  no assignment found with these pins")

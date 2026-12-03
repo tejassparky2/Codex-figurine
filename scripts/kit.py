@@ -242,7 +242,7 @@ def plan_part(V, F, L, tilt, heads=R.HEADS, margin=R.COUNT_MARGIN_MM, min_gap=R.
         out.update(ok=False, collide=[int(slots[i]) - 1 for i in np.flatnonzero(present[j])],
                    collide_z_mm=[round(float(over.min() * band), 1), round(float((over.max() + 1) * band), 1)])
         return out
-    plan = pp.assign_heads_segments(r, heads, margin, min_gap)
+    plan = pp.assign_heads_min_pauses(r, heads, margin, min_gap)
     if plan is None:
         out.update(ok=False, collide=[], collide_z_mm=None)
         return out
@@ -307,9 +307,18 @@ def cmd_export(a):
             src = out / f"{nm}.merged.npz"
             np.savez(src, v=V, f=F, l=L.astype(np.int16))
         tries = [plan_part(V, F, L, t, heads) for t in order]
+        cap = int(pr.get("max_tilt_pauses", R.MAX_TILT_PAUSES))
+        for t in tries:              # owner 2026-12-03: tilt only when the tilted print needs <= cap STOPS (RULES 5.2a);
+            if t["ok"] and t["tilt"] != 0:   # swaps whose windows overlap share one stop
+                n_stop = pp.count_stops(t["plan"], R.COUNT_MARGIN_MM)[0]
+                if n_stop > cap:
+                    t["ok"], t["too_many_pauses"] = False, n_stop
         good = next((t for t in tries if t["ok"]), None)
+        if good is None:             # no upright plan either: the tilted plan is still better than none
+            good = next((t for t in tries if t.get("too_many_pauses")), None)
         info = {"part": nm, "source": str(f), "size_mm": [round(float(x), 2) for x in np.ptp(V, 0)],
-                "tried": [{"tilt": t["tilt"], "ok": t["ok"],
+                "tried": [{"tilt": t["tilt"], "ok": t["ok"], "swaps": (pp.count_pauses(t["plan"]) if t.get("plan") else None),
+                           "stops": (pp.count_stops(t["plan"], R.COUNT_MARGIN_MM)[0] if t.get("plan") else None),
                            "collide": [pal[k][0] for k in t.get("collide", [])], "collide_z_mm": t.get("collide_z_mm")}
                           for t in tries],
                 "merged": {pal[k][0]: pal[v][0] for k, v in merge.items()}, "hand_paint_mm2": 0.0}
@@ -339,9 +348,13 @@ def cmd_export(a):
         info.update({
             "file": str(three), "tilt_deg": t_used,
             "print": "upright (straight)" if t_used == 0 else f"tilted {t_used} deg about X, face up",
-            "why": ("planned at the print tilt" if t_used == order[0] else
-                    f"no {heads}-head plan at {order[0]} deg ({', '.join(info['tried'][0]['collide']) or 'interleaved'}"
-                    f"), so upright (owner rule 2026-12-01)"),
+            "why": (("planned at the print tilt" if not good.get("too_many_pauses") else
+                     f"{good['too_many_pauses']} stops at the tilt (owner tilts only with <= {cap}) but no upright plan")
+                    if t_used == order[0] else
+                    (f"{tries[0]['too_many_pauses']} stops at {order[0]} deg, more than {cap}, so upright "
+                     f"(owner rule 2026-12-03)" if tries[0].get("too_many_pauses") else
+                     f"no {heads}-head plan at {order[0]} deg ({', '.join(info['tried'][0]['collide']) or 'interleaved'}"
+                     f"), so upright (owner rule 2026-12-01)")),
             "height_at_tilt_mm": good["height_mm"],
             "heads": [{"tool": f"T{h + 1}", "hex": hexes[h], "spools": _runs([pal[k][1] for _, _, k in segs]),
                        "colours": _runs([pal[k][0] for _, _, k in segs])} for h, segs in enumerate(plan)],

@@ -1133,3 +1133,30 @@ the shared board.
   trials, models/check), old jobs' npz/npy/obj/mtl/blend1/gcode/log 12.60 GB (611 files; kept 21 meshes converted
   from Tripo/Meshy models, and every GLB, `_tasks.json`, input/approved, 3MF, render). C: 4.9 -> 25 GB free. Full list
   of deleted paths: `archive/cleanup_2026-12-03.json` (local). `~/.cache/huggingface` (35 GB, not figurines) untouched.
+
+### 2026-12-03 evening (Opus): tilt rule by stops, fewest-pause planner, glasses measured at the real print settings
+- Owner rule: "Na let this print straight note this 1 to no pause let's tilt so support won't grow on face more then
+  2 pause let it print straight". Recorded in CLAUDE.md, RULES 5.2a, memory print-tilt-face-up, OWNER_REQUESTS.
+  Tilt only with 0-1 printer STOP; more -> straight; exactly 2 asked (straight until answered). `kit.py export` applies
+  it (JOB.yaml `printer.max_tilt_pauses`, default 1, `pipeline/rules.MAX_TILT_PAUSES`).
+- NEW `pause_plan.assign_heads_min_pauses` (branch and bound, fewest swaps, ties -> widest window) and
+  `pause_plan.count_stops` (swaps with overlapping windows = one stop). The greedy planner over-counted: boy at -45
+  gave 2 swaps where 1 is enough; grandma upright 5 swaps -> 3 swaps in 2 stops. Used by pause_plan.py, kit.py and the
+  70th export_parts.py. selftest_gate 19/19 (2 new cases), selftest_build 49/49.
+- Pauses at 45 deg, family 70th: grandpa 1, boy 1, dad/mom/girl 0 -> tilted; grandma no 4-head plan -> STRAIGHT.
+  12 deg grandma file withdrawn to `models/parts/old/`.
+- FINDING: the owner saved their Orca project OVER `models/parts/Family70-Grandpa-U1.3mf` (13:05). Their print: rotation
+  -43.6 deg about X + 11.0 deg about Y, scale 1.0084, tree supports ANYWHERE (not plate only), 0.16 mm, pause layer 580.
+  Clean export: reference_models/.../print/. The Orca CLI refuses that saved project (`raft_first_layer_expansion -1`).
+- Glasses gate at the REAL settings (new `fragile_gate.py --slice-set`, and `--gcode-dir` with the owner's G-code):
+  grandpa 0 touches on the glasses (2,046 thin-feature touches all on ears/hands, joined); boy at -45 0 touches, PASS;
+  grandma straight 95 touches on the left rim, 6 free, all under the left arm at the hinge (free ~3 mm, y -13..-10).
+  Gate now writes `slice.bad_touch_xyz`. New `color/tools_ac/blocker_box.py` blocked that underside (6.4 mm2).
+- Grandma re-exported straight (chain `color/grandma_r17/chain_r17_3p.sh`): heads T0 silver>red>silver, T1 skin,
+  T2 white, T3 gold>black; stops ~16.8 mm (T0 silver->red) and ~90.5 mm (T0 red->silver + T3 gold->black).
+  print_gate PASS 1.44 %, verify watertight 1 body.
+- Grandma straight, glasses gate with the owner's settings after the arm blocker: 48 touches on the left rim, 0 free,
+  0 trapped, 100 % on joined frame, bridge 7.3 mm -> glasses PASS. Part still flags the kurta fold at the right wrist
+  glue joint (1.2 mm2, 0 touches; same since fix 3). reference_models print/ updated (tilt12 removed).
+- Next: owner to confirm the 2-stop case; boy's G-code when sliced (pause 44.4-52.3 mm); grandpa's right hinge end
+  free span 13.8 mm (no supports touch it) is the one glasses number still over the 13 mm guide.

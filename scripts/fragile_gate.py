@@ -376,12 +376,14 @@ def gcode_to_model(slice_dir, V):
     return lambda G: (np.asarray(G, float) - T) @ Ri + off
 
 
-def slice_check(model3mf, V, feats, ctx, out, tilt=0.0, log=print):
+def slice_check(model3mf, V, feats, ctx, out, tilt=0.0, log=print, slice_set=()):
     sd = Path(out) / "slice"
     cmd = [sys.executable, str(HERE / "slice_cli.py"), str(model3mf), "-o", str(sd),
            "--set", "process.enable_support=1", "--set", "process.support_type=tree(auto)",
            "--set", "process.support_on_build_plate_only=1", "--set", "process.support_threshold_angle=30",
            "--label", "fragile"]
+    for s in slice_set:                 # e.g. the owner's own settings: process.support_on_build_plate_only=0
+        cmd += ["--set", s]
     if tilt:
         cmd += ["--tilt-x", str(tilt)]
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -462,6 +464,10 @@ def contacts_check(gcode, slice_dir, V, feats, ctx, log=print):
             m = f_here == fi
             byf[int(fi)].update({"touches": int(m.sum()), "touches_free": int((m & free).sum()),
                                  "touches_trapped": int((m & trapped).sum())})
+        # where the bad touches are, in model mm (voxel centres): fragile_fix / a blocker patch can aim at them
+        bad = on & (free | trapped)
+        res["bad_touch_xyz"] = [[round(float(c), 2) for c in org + (np.r_[i_, j_, k_] + 0.5) * vx] + [int(fi_)]
+                                for (i_, j_), k_, fi_ in zip(hi[bad, :2], hk[bad], f_here[bad])][:500]
     # bridges printed on thin features
     longest = 0.0
     stree = cKDTree(P) if len(P) else None
@@ -592,7 +598,7 @@ def picture(feats, ctx, hexes, out_png):
 
 # ---------------------------------------------------------------- main
 def run(model, out, slice_=False, tilt=0.0, frame_labels=(), print_3mf=None, vox=0.2, core=1.75, stick=1.0, join=6.0,
-        log=print, gcode_dir=None, box=None):
+        log=print, gcode_dir=None, box=None, slice_set=()):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     V, F, L, hexes = load_model(model)
     feats, ctx = analyse(V, F, L, vox, core, stick, join, log=log, box=box)
@@ -605,7 +611,7 @@ def run(model, out, slice_=False, tilt=0.0, frame_labels=(), print_3mf=None, vox
     elif slice_:
         if three is None:
             raise SystemExit("--slice needs the print 3MF: pass a .3mf, or --print-3mf with an .npz")
-        sres = slice_check(three, V, feats, ctx, out, tilt, log)
+        sres = slice_check(three, V, feats, ctx, out, tilt, log, slice_set)
     bad = [f for f in feats if f["fail"]]
     rep = {"model": str(model), "pass": not bad and not (sres or {}).get("error"), "thresholds": TH,
            "settings": {"vox": vox, "core": core, "stick": stick, "join": join, "tilt_x": tilt, "sliced": sres is not None},
@@ -646,13 +652,16 @@ def main(argv=None):
                     "(marks them for fragile_fix.py; the gate itself checks every colour)")
     ap.add_argument("--box", type=float, nargs=6, metavar=("X0", "X1", "Y0", "Y1", "Z0", "Z1"),
                     help="check only this region (a big group model: one head at full detail)")
+    ap.add_argument("--slice-set", action="append", default=[], metavar="KIND.KEY=VALUE",
+                    help="extra slicer setting for --slice, after the gate's own (repeatable). The owner's projects use "
+                    "process.support_on_build_plate_only=0 and process.layer_height=0.16 (grandpa, 2026-12-03)")
     ap.add_argument("--vox", type=float, default=0.2, help="voxel size, mm")
     ap.add_argument("--core", type=float, default=1.75, help="body = solid opened with this radius, mm")
     ap.add_argument("--stick", type=float, default=1.0, help="a feature stands at least this far off the body, mm")
     ap.add_argument("--join", type=float, default=6.0, help="path to the body up to this length counts as joined, mm")
     a = ap.parse_args(argv)
     rep = run(a.model, a.out, a.slice, a.tilt_x, a.frame_labels, a.print_3mf, a.vox, a.core, a.stick, a.join,
-              gcode_dir=a.gcode_dir, box=a.box)
+              gcode_dir=a.gcode_dir, box=a.box, slice_set=a.slice_set)
     return 0 if rep["pass"] else 1
 
 

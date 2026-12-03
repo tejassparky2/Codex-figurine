@@ -180,6 +180,20 @@ def main():
     # tilt changes the answer: bands are separable upright but not at 60 deg
     rc, out = run(HERE / "pause_plan.py", p5, "--tilt-x", "-60", "-o", tmp / "plan5t.json")
     check("pause plan: same bands collide when tilted -60", rc == 2)
+    # min-pause search (2026-12-03): the greedy order gave the family-70th boy 2 pauses at -45 deg where 1 fits,
+    # and the owner tilts only when the tilted print needs 0-1 pause, so an inflated count sends a part upright
+    import pause_plan as PP
+    boy = {1: {"z": (0.0, 70.19), "gaps": [(22.29, 29.38), (55.82, 65.73)]}, 2: {"z": (6.23, 42.26), "gaps": []},
+           3: {"z": (21.3, 75.74), "gaps": []}, 4: {"z": (52.65, 79.96), "gaps": []},
+           5: {"z": (63.0, 73.39), "gaps": []}}
+    g_ = PP.count_pauses(PP.assign_heads_segments(boy, 4, 0.3, 1.0))
+    m_ = PP.count_pauses(PP.assign_heads_min_pauses(boy, 4, 0.3, 1.0))
+    check("pause plan: min-pause search beats the greedy order (boy at -45: 2 -> 1)", g_ == 2 and m_ == 1,
+          f"greedy {g_}, search {m_}")
+    # the owner counts STOPS: two swaps with overlapping windows are one stop
+    n_st, st = PP.count_stops(PP.assign_heads_segments(boy, 4, 0.3, 1.0), 0.3)
+    check("pause plan: 2 swaps with overlapping windows = 1 stop", n_st == 1 and len(st[0][2]) == 2,
+          f"{n_st} stop(s), window {st[0][0]:.2f}-{st[0][1]:.2f}")
 
     # 9. slicer round trip (skips without OrcaSlicer) -----------------------------------
     import slice_cli

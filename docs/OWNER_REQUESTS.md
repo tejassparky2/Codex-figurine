@@ -62,3 +62,15 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "and can gradma be tilted and printed like grandpa?" -> not at grandpa's ~45 deg (5 colours at the same heights,
   12-71 mm). Sent `Family70-Grandma-U1-tilt12.3mf` for a 12 deg tilt (15.5 is the limit; at 15 one pause window is
   0.05 mm). Glasses get 0 support touches at 12 deg. Upright file kept as the fallback.
+- "So the glasses are still strong as grandpa right?" -> measured, not compared: grandma r17 (brow gap) upper rims are
+  held less than fix 3 (weakest rim: free span 9.3 mm, lever 1.6 N; fix 3: 2.5 mm, 29.4 N); 0 support touches on
+  free frame either way.
+- "yes delete unwanted things" -> 21.5 GB of regenerable intermediates deleted (list in local
+  `archive/cleanup_2026-12-03.json`); every Tripo GLB, `_tasks.json`, approved art and delivered 3MF kept.
+- "please make glasses for all strongeest that thet should survive support remove and shipping it is imp" -> under
+  way: grandpa, grandma and boy glasses measured at the angle each part prints at, then strengthened.
+- **Rule, 2026-12-03 evening:** "Na let this print straight note this 1 to no pause let's tilt so support won't grow
+  on face more then 2 pause let it print straight" -> grandma prints STRAIGHT (upright file, 5 pauses; the 12 deg
+  file is withdrawn). Rule for every part: tilt (about 45 deg, face up) when the tilted print needs 0 or 1 pause;
+  print straight when it needs more. Exactly 2 pauses: asked the owner (default straight until answered).
+  At 45 deg: grandpa 1 pause, boy 1 pause, dad / mom / girl none -> tilt; grandma 5 -> straight.

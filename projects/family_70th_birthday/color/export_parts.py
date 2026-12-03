@@ -1,6 +1,6 @@
 """Family 70th: one U1 paint_color 3MF per person part, printed STRAIGHT (owner 2026-12-01), from parts/<name>.npz
 (build_parts.py run on the finished model whole/final_cut.npz, so the parts carry exactly the rendered colours).
-Per part: 4-head plan upright (pause_plan.assign_heads_segments) -> --to-slot / --swap -> scripts/export_paint.py,
+Per part: 4-head plan upright (pause_plan.assign_heads_min_pauses: fewest pauses) -> --to-slot / --swap -> scripts/export_paint.py,
 then scripts/print_gate.py --base --tilt-x 0 and pause notes (scripts/pause_plan.py).
 usage: python export_parts.py [name ...]      out: ../models/parts/Family70-<Name>-U1.3mf (+ .plan.json, .gate.json)
 TILT=-15 python export_parts.py grandma -> plan at that tilt (pause_plan convention, negative = face up), file
@@ -40,7 +40,7 @@ for nm in names:
         j = int(present.sum(1).argmax())
         print(f"{nm}: NO 4-HEAD PLAN at tilt {TILT:g}: " + ", ".join(NAMES[slots[i] - 1] for i in np.flatnonzero(present[j])))
         continue
-    plan = pp.assign_heads_segments(r, 4, 0.3, 1.0)
+    plan = pp.assign_heads_min_pauses(r, 4, 0.3, 1.0)   # fewest pauses (2026-12-03: grandma upright 5 -> 3)
     to_slot = [0] * len(NAMES); swaps, cur = [], {}
     for s_lo, h, k in sorted((s_lo, h, k) for h, segs in enumerate(plan) for (s_lo, s_hi, k) in segs):
         if k - 1 not in cur:

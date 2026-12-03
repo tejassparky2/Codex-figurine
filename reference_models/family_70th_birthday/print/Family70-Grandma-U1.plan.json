@@ -12,8 +12,8 @@
    "tool": "T0",
    "spools": [
     "Simply Silver",
-    "Pure White",
-    "Black"
+    "Red",
+    "Simply Silver"
    ]
   },
   {
@@ -27,7 +27,7 @@
    "tool": "T2",
    "spools": [
     "Pure White",
-    "Red",
+    "Pure White",
     "Pure White"
    ]
   },
@@ -37,7 +37,7 @@
     "Yellow/gold",
     "Yellow/gold",
     "Yellow/gold",
-    "Simply Silver"
+    "Black"
    ]
   }
  ],
@@ -45,70 +45,46 @@
   {
    "head": "T0",
    "from": "Simply Silver",
-   "to": "Pure White",
+   "to": "Red",
    "pause_between_mm": [
     9.55,
-    81.97
+    24.13
    ],
-   "pause_at_mm": 45.76
+   "pause_at_mm": 16.84
   },
   {
    "head": "T0",
-   "from": "Pure White",
-   "to": "Black",
-   "pause_between_mm": [
-    99.6,
-    100.71
-   ],
-   "pause_at_mm": 100.16
-  },
-  {
-   "head": "T2",
-   "from": "Pure White",
-   "to": "Red",
-   "pause_between_mm": [
-    21.75,
-    24.13
-   ],
-   "pause_at_mm": 22.94
-  },
-  {
-   "head": "T2",
    "from": "Red",
-   "to": "Pure White",
+   "to": "Simply Silver",
    "pause_between_mm": [
     88.6,
-    103.49
+    92.2
    ],
-   "pause_at_mm": 96.05
+   "pause_at_mm": 90.4
   },
   {
    "head": "T3",
    "from": "Yellow/gold",
-   "to": "Simply Silver",
+   "to": "Black",
    "pause_between_mm": [
     88.79,
-    92.2
+    100.71
    ],
-   "pause_at_mm": 90.5
+   "pause_at_mm": 94.75
   }
  ],
  "to_slot": [
   1,
-  0,
+  3,
   2,
   0,
   0,
   0,
-  2,
+  0,
   3,
   0,
   0
  ],
- "swaps": [
-  "2:0@81.97",
-  "4:3@92.20",
-  "2:2@103.49"
- ],
+ "swaps": [],
  "glue_faces": 49178
 }

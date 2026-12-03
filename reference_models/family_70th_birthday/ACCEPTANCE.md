@@ -56,8 +56,10 @@ At grandpa's tilt (about 45 deg) grandma has 5 colours at one height: no plan. 1
 
 | file | tilt | pauses | gate | fragile gate with supports |
 |---|---|---|---|---|
-| `print/Family70-Grandma-U1-tilt12.3mf` | 12 deg face up | 5 (16.44 / 44.73 / 88.95 / 97.02 / 100.05 mm) | PASS 1.60 % | glasses 0 support touches; cuff-lip flag (no touches) |
-| `print/Family70-Grandma-U1.3mf` | upright | 5 (22.94 / 45.76 / 90.50 / 96.05 / 100.16 mm) | PASS 1.42 % | glasses 155 touches, all on joined frame; same flag |
+| `print/Family70-Grandma-U1.3mf` (evening re-export) | **upright (owner: "let this print straight")** | 3 swaps in **2 stops** (~16.8 mm T0 silver->red; ~90.5 mm T0 red->silver + T3 gold->black) | PASS 1.44 % | with the owner's supports (anywhere, 0.16 mm): glasses 48 touches, 0 free, 0 trapped, bridge 7.3 mm; cuff-fold flag (no touches) |
+
+The 12 deg file (5 pauses) was withdrawn by the owner's rule (tilt only with 0-1 stop). Fewer stops came from
+`pause_plan.assign_heads_min_pauses` + `count_stops`; the blocker under the left arm hinge from `tools_ac/blocker_box.py`.
 
 Renders: `renders/grandma_r17_turnaround.png`, `renders/grandma_r17_face.png`. Not printed yet.
 

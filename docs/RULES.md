@@ -89,6 +89,7 @@ How to read it:
 |---|---|---|
 | 5.1 | Default tilt -34.5 deg about X, face to the sky, so supports never touch a face. | MEM/print-tilt-face-up |
 | 5.2 | If no 4-head pause plan exists at the tilt, print upright and say so in the print notes. | CLAUDE.md (2026-12-01) |
+| 5.2a | Tilt (owner now ~45 deg) only when the tilted print needs 0 or 1 pause; more pauses = print straight. 2 pauses: ask, straight until answered. Count printer STOPS (overlapping swap windows = one stop, `pause_plan.count_stops`) on the swap-minimising plan (`assign_heads_min_pauses`). JOB.yaml `printer.max_tilt_pauses` (default 1). | Owner 2026-12-03; MEM/print-tilt-face-up |
 | 5.3 | Every pause and head plan is computed at the print tilt. | CLAUDE.md "Print orientation" |
 | 5.4 | Count colours at every height with a 0.3 mm margin. More than 4 at one height = no plan at that tilt; name the colliding colours and offer merge / smaller tilt / upright. | CLAUDE.md |
 | 5.5 | Quote hand-paint area upright vs tilted side by side when both leave paint. | MEM/print-tilt-face-up (2026-11-28) |
@@ -230,7 +231,9 @@ proportion fix to "about 40 %" (`website/yourideas3d/lib/ai/render.ts` L61, L65,
 - When he sends a G-code: `verify_gcode.py --model ... --detect --expect-pause ...` and report any missing pause.
 
 ### 9.9 Tilt vs upright
-Try -34.5 deg first. If no 4-head plan exists there, plan upright and say so (rule 5.2, newest). The hiker
+Try the tilt first. If no 4-head plan exists there, or the plan needs more than one pause (rule 5.2a, owner
+2026-12-03, newest), plan upright and say so. The "largest tilt with ~1 mm windows" offer (grandma 12 deg, 5 pauses)
+was rejected by that rule. The hiker
 "I want it tilted" (2026-11-27) is superseded by the 2026-12-01 rule. Upright prints need support blockers on
 faces or "on build plate only" supports (CLAUDE.md option c).
 
