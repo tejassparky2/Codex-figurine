@@ -234,3 +234,9 @@ Day-by-day detail: `SESSION_LOG.md` (search "glasses"). Owner rules in memory: `
   `gcode_overhang.py` (overhang and standing check), `export6.py` + `slice6.sh` (v6: flat pieces, the exact slicer
   settings), `compare_v6.py` (one-piece candidates), `preview_v6.py`).
 - (all paths under `projects/family_70th_birthday/` unless they say otherwise)
+
+## 2026-12-03: family #00025 glasses v7 PRINTED and survived support removal (owner)
+One piece, tilt 60 face up, tree supports, blockers on the front and lens walls, enforcers on the hidden back kept
+>= 3 mm from the lens openings (`new_frames/export7.py --enf-margin 3`), rims 3.76 / 3.97 mm2, Bambu A1 at 0.16 mm
+layers with top Z distance 0.20 mm. Owner: "removed all support carefully it's intact". First separate pair to
+survive (v3 and v4 broke / printed as spaghetti). Gluing to the figure not yet reported.

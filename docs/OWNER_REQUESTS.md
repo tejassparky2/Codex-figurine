@@ -87,3 +87,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   `Family70-Grandma-U1.3mf` and `Family70-Boy-U1.3mf` (sent ones moved to `models/parts/old/*.r17-2stop-sent`,
   `*.fix3-sent`); parts npz, reference_models print copies and ACCEPTANCE updated.
 - "What about family of 3 glass ... one piece and ok with support" -> v7 finished and sent (tilt 60, tree supports, `output_r2/new_glasses_v7/`). "Why you taking hours for single task" -> stop long searches, deliver.
+- 2026-12-03: "The family of 3 specs completed print and i removed all support carefully it's intact will try to glue"
+  -> FIRST glasses that survived support removal on the A1: v7 one piece, tilt 60 face up, blockers on front + lens
+  walls, enforcers >= 3 mm from the lenses (`export7.py --enf-margin 3`), Bambu 0.16 mm, top Z 0.20 mm. Gluing next.
+- 2026-12-03: "The purple and yellow couple are 130mm" -> couple_gown_sherwani prints at 130 mm tall (was 150).

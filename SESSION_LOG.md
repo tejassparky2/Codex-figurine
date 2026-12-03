@@ -1229,3 +1229,5 @@ the shared board.
   texture L < 45 (gaussian 0.15 mm), lips (Lab a > 24) kept skin, pieces/holes < 0.8 mm2 cleaned, edge 0.25 mm.
 - Palette: skin Apricot, black, white, gold (Yellow/silk gold: gown + jewellery + his buttons), purple. Bride 4 colours,
   groom 5 (gold buttons z 52-98 vs white eyes z 115+: one swap expected).
+- Owner: family #00025 glasses v7 PRINTED, supports removed, intact (first separate pair that survived); gluing next.
+  Logged in docs/FRAGILE_PARTS.md. Owner: couple_gown_sherwani is 130 mm tall (not 150): parts are scaled 130/150.
