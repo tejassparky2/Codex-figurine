@@ -1,5 +1,5 @@
 """Round 2 check: what leakfix.py changed (mm2 per colour move) and before | after close-ups of the owner's circles.
-in: whole/final.npz, whole/final_r2s.npz -> ac/cmp_heads.jpg, ac/cmp_torso.jpg, ac/cmp_feet.jpg
+in: whole/final.npz, whole/final_r2v.npz -> ac/cmp_heads.jpg, ac/cmp_torso.jpg, ac/cmp_feet.jpg
 """
 import subprocess
 import sys
@@ -13,7 +13,7 @@ sys.path.insert(0, str(H.parents[2] / "scripts"))
 import meshops  # noqa: E402
 
 NAMES = ["skin", "black", "white", "gold", "purple"]
-a, b = np.load(H / "whole" / "final.npz"), np.load(H / "whole" / "final_r2s.npz")
+a, b = np.load(H / "whole" / "final.npz"), np.load(H / "whole" / "final_r2v.npz")
 V, F = a["v"].astype(float), a["f"].astype(np.int64)
 la, lb = np.asarray(a["l"]).astype(int), np.asarray(b["l"]).astype(int)
 _, area = meshops.face_normals_areas(V, F)
@@ -28,7 +28,7 @@ VIEWS = {"heads": ([-32, 52, 92, 132], 22), "torso": ([-36, 60, 35, 95], 12), "f
 PY = sys.executable
 for nm, (bx, ppm) in VIEWS.items():
     outs = []
-    for tag, mesh in (("before", "final.npz"), ("after", "final_r2s.npz")):
+    for tag, mesh in (("before", "final.npz"), ("after", "final_r2v.npz")):
         o = H / "ac" / f"{nm}_{tag}.png"
         subprocess.run([PY, str(H / "render_lab.py"), str(H / "whole" / mesh), "-", str(o), "--box", *map(str, bx),
                         "--ppm", str(ppm)], check=True, capture_output=True)

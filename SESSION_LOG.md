@@ -1251,3 +1251,20 @@ the shared board.
   them: lining 4.4 mm median, same as an arm); gold patch by his hand 21.5 mm2 -> purple; shoe toe 22.1 mm2 -> groom
   black; temple skin groove 33 mm2 -> black. Not solved yet: beard edge raggedness (texture strands), his upper lash
   line strands (autocheck 1 -> 0 at z 122.5).
+- Round 2 continued (couple): `colour_cleanup.py` got `spots` (fix one autocheck finding in place) and `grow` (thicken a
+  thin designed line: his upper lash). Findings >= 0.5 mm2: 36 -> 20 -> 14. TWO MISTAKES caught on the front render
+  before sending: a "purple strand by his hand" spot painted a 2.8 mm2 skin patch on his SLEEVE, and a "gold thread
+  by the placket" fix turned two BUTTONS half purple (the strands were the button edges seen at an angle). Both
+  reverted, both recorded in `cleanup.json` `_removed`. Rule: autocheck strands on designed round features are false
+  positives; never apply a spot without rendering it. Her mirrored left eye had a white arc from the catchlight down
+  through the iris: catchlight trimmed to a round 0.75 mm dot (job code, `cleanup.json` `catchlights`).
+- Colours copied onto the already-split 130 mm parts by exact face match (`color/relabel_parts.py`; the sole cut
+  lowers the model 1.0 mm at 150) instead of re-running soles + parts.
+- Couple r2 files (NOT sent as print files yet): `projects/couple_gown_sherwani/models/parts_r2b/` bride 71.6 x 68.1 x
+  117.6 mm (Yellow #FFCC33, Black #0E0E10, Apricot #E6BAA8, White #FFFFFF; 0 pauses at -45 deg) and groom 43.9 x 37.6
+  x 129.1 mm (Black, Yellow -> Pure White at 76.39 mm, Purple #854C83, Apricot; 1 pause at -45 deg). verify_3mf both
+  watertight, 1 body (trimesh second opinion 0 faces, as always for paint_color). Gate with the new guard: spec PASS,
+  readback PASS x2, print_gate --slice bride PASS / groom FAIL (27.7 mm2 black inside purple, 28 % on a crease = his
+  designed watch), autocheck FAIL (bride 4, groom 18 findings >= 0.5 mm2: button edges, eye slivers, neck/beard
+  threads), circles.json / objects.json missing (FAIL). Renders of the exported files: `renders/r2/` (hero_front,
+  turnaround, before_after_circles). Asked the owner: print these, or keep going until the gate is green.

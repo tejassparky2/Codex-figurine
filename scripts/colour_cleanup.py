@@ -8,6 +8,12 @@ Steps, in this order (each one optional, from the job file):
   1. moves         forced label / person moves in boxes (a gold patch on a trouser, a shoe toe given to the wrong
                    person).  {"box": [x0,x1,y0,y1,z0,z1], "person": p, "from": [labels], "to": label,
                    "to_person": q, "tex_below": L (texture mean < L only)}
+  1b. spots        one autocheck finding fixed in place: faces of `from` within r mm of `at` take `to`.
+                   {"at": [x, y, z], "from", "to", "person", "r" (0.8)}.  RENDER FIRST: strands on small designed
+                   round features (buttons seen at an angle) are false positives (couple r2: buttons went half purple),
+                   and a finding's point can sit on a neighbouring object (a sleeve above a hand went skin).
+  1c. grow         thicken a thin designed line: faces of `into` within mm of `label`, in the box, take `label`
+                   (the Pixar thick upper lash).  {"box", "person", "label", "into": [..], "mm"}
   2. crease_cuts   two-label graph cut whose boundary prefers sculpted creases: where two objects share a texture
                    tone (skin arm on a skin-tone gown), the colour edge moves onto the concave crease between them.
                    Unary = area of a face that changes, pairwise = lam * edge length * crease weight (concave
@@ -214,6 +220,30 @@ def main(argv=None):
             m = sel & (comp == comp[idx[j]])
             L[m] = pc["to"]
             print(f"pieces {pc.get('name', '')}: seed {s} -> {area[m].sum():.1f} mm2 to label {pc['to']}")
+
+    for sp_ in cfg.get("spots", []):
+        # one autocheck finding fixed where it is: faces of `from` within r mm of `at` take `to` (the finding says
+        # which colour is the strand / island and which surrounds it).
+        sel = (np.linalg.norm(c - np.asarray(sp_["at"]), axis=1) < sp_.get("r", 0.8)) & (L == sp_["from"]) & ~prot
+        if "person" in sp_:
+            sel &= P == sp_["person"]
+        L[sel] = sp_["to"]
+        print(f"spot {sp_.get('name', sp_['at'])}: {area[sel].sum():.2f} mm2")
+
+    for gr in cfg.get("grow", []):
+        # thicken a thin designed line (the Pixar upper lash, RULES 4.9 "thick upper lash"): faces of `into` within
+        # `mm` of a `label` face, in the box, take `label`.  Couple r2: his upper lash read as strands at 0.5 mm2.
+        from scipy.spatial import cKDTree
+        zone = in_box(c, gr["box"])
+        if "person" in gr:
+            zone &= P == gr["person"]
+        src = zone & (L == gr["label"])
+        cand = zone & np.isin(L, gr["into"])
+        if src.any() and cand.any():
+            d, _ = cKDTree(c[src]).query(c[cand], distance_upper_bound=gr["mm"])
+            hit = np.flatnonzero(cand)[np.isfinite(d)]
+            L[hit] = gr["label"]
+            print(f"grow {gr.get('name', '')}: {area[hit].sum():.2f} mm2")
 
     C = {}
     for sm in cfg.get("smooth", []):

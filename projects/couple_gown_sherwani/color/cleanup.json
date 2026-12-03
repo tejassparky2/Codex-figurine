@@ -50,6 +50,54 @@
     116,
     129.5
    ]
+  },
+  {
+   "name": "groom trouser: gold thread at her hem -> purple",
+   "person": 1,
+   "from": [
+    3
+   ],
+   "to": 4,
+   "box": [
+    14.5,
+    16.2,
+    -4,
+    -1.5,
+    19.8,
+    22.2
+   ]
+  },
+  {
+   "name": "bride neckline: gold thread -> skin",
+   "person": 0,
+   "from": [
+    3
+   ],
+   "to": 0,
+   "box": [
+    -4.6,
+    -3.3,
+    -5.4,
+    -3.8,
+    83.8,
+    85.0
+   ]
+  },
+  {
+   "name": "bride left cheek by the hair: skin threads -> black",
+   "person": 0,
+   "from": [
+    0
+   ],
+   "to": 1,
+   "box": [
+    9.4,
+    11.0,
+    -5.8,
+    -2.4,
+    109.0,
+    112.3
+   ]
   }
  ],
  "crease_cuts": [
@@ -259,6 +307,74 @@
     0.4
    ],
    "protect_design": true
+  },
+  {
+   "name": "bride R eye window: white slivers through the iris (catchlight survives 0.3 mm)",
+   "box": [
+    -20.4,
+    -6.8,
+    103.0,
+    114.2
+   ],
+   "labels": [
+    1,
+    2
+   ],
+   "radii": [
+    0.3
+   ],
+   "unprotect": true
+  },
+  {
+   "name": "bride L eye window: white slivers through the iris (catchlight survives 0.3 mm)",
+   "box": [
+    -5.8,
+    6.2,
+    101.0,
+    112.2
+   ],
+   "labels": [
+    1,
+    2
+   ],
+   "radii": [
+    0.3
+   ],
+   "unprotect": true
+  },
+  {
+   "name": "groom L eye window: white slivers through the iris (catchlight survives 0.3 mm)",
+   "box": [
+    30.7,
+    43.1,
+    115.1,
+    124.7
+   ],
+   "labels": [
+    1,
+    2
+   ],
+   "radii": [
+    0.3
+   ],
+   "unprotect": true
+  },
+  {
+   "name": "groom R eye window: white slivers through the iris (catchlight survives 0.3 mm)",
+   "box": [
+    17.1,
+    28.7,
+    113.1,
+    122.7
+   ],
+   "labels": [
+    1,
+    2
+   ],
+   "radii": [
+    0.3
+   ],
+   "unprotect": true
   }
  ],
  "specks": {
@@ -316,5 +432,192 @@
    40.0
   ],
   "_doc": "eyes_pixar camera; face_cls = drawn eyes + beard2d (-1 = not drawn)"
- }
+ },
+ "grow": [
+  {
+   "name": "groom L upper lash thicker",
+   "person": 1,
+   "label": 1,
+   "into": [
+    0
+   ],
+   "mm": 0.25,
+   "box": [
+    31.4,
+    42.6,
+    -30,
+    -10,
+    122.3,
+    124.6
+   ]
+  },
+  {
+   "name": "groom R upper lash thicker",
+   "person": 1,
+   "label": 1,
+   "into": [
+    0
+   ],
+   "mm": 0.25,
+   "box": [
+    17.8,
+    28.2,
+    -30,
+    -10,
+    120.3,
+    122.6
+   ]
+  }
+ ],
+ "spots": [
+  {
+   "name": "groom left beard side: black strand by the ear",
+   "at": [
+    45.24,
+    -7.71,
+    108.77
+   ],
+   "from": 1,
+   "to": 0,
+   "person": 1,
+   "r": 1.0
+  },
+  {
+   "name": "groom right sideburn front: black strand",
+   "at": [
+    17.81,
+    -3.69,
+    114.36
+   ],
+   "from": 1,
+   "to": 0,
+   "person": 1,
+   "r": 0.8
+  },
+  {
+   "name": "groom right sideburn front: black strand 2",
+   "at": [
+    17.74,
+    -3.47,
+    114.76
+   ],
+   "from": 1,
+   "to": 0,
+   "person": 1,
+   "r": 0.8
+  },
+  {
+   "name": "groom right sideburn front: black strand 3",
+   "at": [
+    16.99,
+    -2.62,
+    117.63
+   ],
+   "from": 1,
+   "to": 0,
+   "person": 1,
+   "r": 0.8
+  },
+  {
+   "name": "groom temple: skin bit in the hair",
+   "at": [
+    16.86,
+    -10.3,
+    122.99
+   ],
+   "from": 0,
+   "to": 1,
+   "person": 1,
+   "r": 0.8
+  },
+  {
+   "name": "groom beard back right: skin strand",
+   "at": [
+    24.06,
+    0.98,
+    106.36
+   ],
+   "from": 0,
+   "to": 1,
+   "person": 1,
+   "r": 0.8
+  },
+  {
+   "name": "groom beard back right: skin strand 2",
+   "at": [
+    22.94,
+    2.24,
+    108.24
+   ],
+   "from": 0,
+   "to": 1,
+   "person": 1,
+   "r": 0.8
+  },
+  {
+   "name": "groom beard edge: black strand",
+   "at": [
+    42.85,
+    -16.3,
+    110.67
+   ],
+   "from": 1,
+   "to": 0,
+   "person": 1,
+   "r": 0.8
+  },
+  {
+   "name": "bride cheek by the hair (back view): skin bit",
+   "at": [
+    10.9,
+    -0.6,
+    107.4
+   ],
+   "from": 0,
+   "to": 1,
+   "person": 0,
+   "r": 0.8
+  },
+  {
+   "name": "bride right eye outer corner: white sliver",
+   "at": [
+    -10.65,
+    -17.15,
+    106.93
+   ],
+   "from": 2,
+   "to": 0,
+   "person": 0,
+   "r": 0.6
+  },
+  {
+   "name": "bride left eye: white arc through the iris",
+   "at": [
+    0.5,
+    -11.6,
+    104.8
+   ],
+   "from": 2,
+   "to": 1,
+   "person": 0,
+   "r": 1.2
+  }
+ ],
+ "_removed": [
+  "groom right hand: purple sliver -> skin, box [42.6,44,-23,-20.5,66,67.8]: it painted a 2.8 mm2 skin patch on his SLEEVE above the watch (front render); never do it again",
+  "sherwani gold thread box [26.6,28,-12,-9,74.8,82] + spot (26.59,-9.32,81.39): the 'strands' were the EDGES of two round buttons seen at an angle; the fix made the buttons half purple. Autocheck strands on small designed round features are false positives: never fix them blind, render first"
+ ],
+ "catchlights": [
+  {
+   "name": "bride left eye",
+   "person": 0,
+   "centre_xz": [
+    1.03,
+    107.45
+   ],
+   "r": 0.75,
+   "within": 2.2,
+   "_doc": "white within `within` mm of the catchlight centre but outside r -> black (the mirrored eye left a white arc running from the dot down through the iris). Applied in job code on 2026-12-03; colour_cleanup.py does not run this key yet"
+  }
+ ]
 }
