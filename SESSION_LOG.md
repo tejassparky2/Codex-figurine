@@ -1338,3 +1338,5 @@ the shared board.
   (980 -> 910). Shirt spool: Grass Green or Light Blue (pick in colouring). Art edits through ChatGPT in Chrome, NOT fal.
 - 2026-12-03 ~21:50 bust model done (bb7caf77, 4.9 M faces, watertight, 3 buttons as separate shells); intake run,
   model views sent. Waiting: owner OK + shirt spool (Grass Green or Light Blue). Details: projects/teal_shirt_bust/README.md.
+- 2026-12-03 ~22:00 bust: owner asked "Free retry" -> retry 1 done (0 cr, 4.84 M faces, 1 body, eyes more open 2.7-2.9 mm);
+  first vs retry sheet sent; waiting for the pick + shirt spool. Note: Studio's free retry keeps the same task id.
