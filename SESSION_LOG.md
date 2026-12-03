@@ -1128,3 +1128,8 @@ the shared board.
   4h27m 66.1 g. Sent tilt12 3MF + PRINT_NOTES. The -15 export is in `models/parts/old/`.
 - FINDING: the fragile gate's `--frame-labels` is a paint SLOT; it changes with the head plan (glasses on T0 upright,
   T2 at -12). Read the plan before passing it.
+- Disk cleanup done (owner: "yes delete unwanted things"): crash dumps + old temp 3.02 GB, 70th old rounds 5.88 GB
+  (color_r14/out+maps, r14/r14b, whole/final_cut_r12-r14 + r13_final, parts_r15/A/prejoin/prefuse, unchosen fragile
+  trials, models/check), old jobs' npz/npy/obj/mtl/blend1/gcode/log 12.60 GB (611 files; kept 21 meshes converted
+  from Tripo/Meshy models, and every GLB, `_tasks.json`, input/approved, 3MF, render). C: 4.9 -> 25 GB free. Full list
+  of deleted paths: `archive/cleanup_2026-12-03.json` (local). `~/.cache/huggingface` (35 GB, not figurines) untouched.
