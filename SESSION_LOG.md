@@ -1529,3 +1529,9 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   MIN 0.2 (0.1 left a 0.13 mm2 island) -> parts130_r5e: teeth check PASS. Rerun of run_r5.sh on r5e in progress.
 - Bust base (owner: "Give bust base let me print"): sent TealBust-base-U1.3mf. Slice OK (1 h 47, 73 g, 0 pauses);
   print_gate's "enclosed islands" FAIL = the plaque letters and their counters (not applicable to text).
+- r5e GATE PASS (spec, objects/teeth, readback x2, autocheck bride 0 / groom 0 + 7 declared, print_gate --slice x2),
+  verify_3mf watertight, bodies=1 on both. -45 deg: bride 0 pauses; groom 1 pause at 76.17 mm (window 69.87-82.48)
+  T2 Yellow -> Pure White. Files models/parts_r5/*.3mf (not READY yet). Sent to owner: renders/r5/compare_art_r3_r4_r5.jpg
+  + hero_front.png. Waiting for the owner's OK on the look before tilt_project READY files.
+  Deviations from the art: black irises (rule, never brown); moustache-to-beard joins are straight 0.8 mm strokes
+  (art: a thin curve); bride brows kept from r4 (her sculpt brow trace leaked into the hair).
