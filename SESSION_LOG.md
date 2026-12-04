@@ -1463,4 +1463,19 @@ the shared board.
   3. **FIXED.** `MD.readback` (pipeline/model.py) now also compares vertex positions after the placement sidecar
      offset (the tilt is in the build transform, not the vertices); no sidecar = mean translation removed and
      reported; tolerance 0.01 mm. New selftest_pipeline case: a vertex moved 0.75 mm FAILS (99/99; build 49/49).
-  4. OPEN: `fig.py gate` can PASS without `--slice` (we always pass it; make "not sliced" a FAIL for release).
+  4. **FIXED.** `fig.py gate` without `--slice` = FAIL ("not sliced"). All 7 selftests pass (99, 19, 49, 25, 32, 105, 25).
+  Still open from Dot: point 2 (hard 3-D feature-boundary checks); fragile gate is still opt-in (`--fragile`).
+
+## 2026-12-04 ~19:30 — Couple round 4: leak hunt (numbers; quick check = r4/check_parts.sh, same autocheck call as the gate)
+| run | what | groom leaks | bride leaks |
+|---|---|---|---|
+| r3 (refused look) | | 14 | 4 |
+| r4a | head-camera repaint, levels 0 | 26 | 5 |
+| r4b | + grazing faces (cos<0.45) back to r2 | 24 | 6 (beard edge WORSE: 5 new) |
+| r4c | `r4/fill_hidden.py`: in feature boxes, unseen/grazing faces take the NEAREST seen face (<=0.8 mm); outside, back to r2 | 18 (5 = button false positives) | 3 |
+| r4d | + eye/brow hidden faces take the design at their front position | 21 | 5 -> DROPPED |
+| r4e | design fix `r4/clean_design.py` 0.22: white thinner than 0.44 mm in the eye boxes -> nearest non-white | (running) | |
+- Finding: the remaining eye strands were IN THE DESIGN: a round iris clipped by the lash leaves thin white wedges at
+  its upper corners (and a thin rim along the lower lid). Unprintable; the leak check flags them. Opening at 0.3 mm
+  removed too much (whites became wedges, a dent in the bride's iris); 0.22 mm keeps the side whites (owner's printed
+  Pixar eye: iris meets lash and lower lid, white wedges at the sides).

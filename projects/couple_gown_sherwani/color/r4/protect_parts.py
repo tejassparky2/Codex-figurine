@@ -4,6 +4,7 @@ size, and it took the parts to 6.4 M / 5.9 M faces.  usage: protect_parts.py par
 import json, sys, numpy as np
 from pathlib import Path
 S = 130 / 150; pin, pout, DZ = Path(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3])
+pout.mkdir(exist_ok=True)
 D = json.load(open('r4/design.json'))
 for nm in ('groom', 'bride'):
     z = dict(np.load(pin / ('%s.npz' % nm))); V = z['v'].astype(float); F = z['f']
