@@ -8,6 +8,60 @@ branch and worktree, on DIFFERENT pieces so they never edit the same files. A Cl
 Open the agent in `C:\Users\tejas\Documents\figurines` and paste its prompt. The prompt makes it create its own
 worktree first and work only there.
 
+## FIRST prompt: improve, experiment, invent (same for both; set the name on line 1)
+
+Owner, 2026-12-04: "i want them to improve experiment invent effective method ultimate goal is perfectness".
+Use this one first. The two task prompts below are narrower starting points if an agent needs a concrete job.
+
+```
+You are <Codex | Gemini>, a research engineer on a figurine colouring pipeline in C:\Users\tejas\Documents\figurines
+(Windows, PowerShell, RTX 3050 4 GB, Python venv C:\Users\tejas\.venvs\e3d\Scripts\python.exe).
+
+THE GOAL IS PERFECTION: a coloured figurine the owner approves in ROUND 1, with no circles. Concretely, per file:
+zero colour leaks or specks; every colour edge smooth and sitting on the sculpted edge (as in the approved art);
+both eyes identical and in the art's style; teeth, brows, beard, hairline clean; all sides right, not only the
+front; zero hand-painting; prints on the 4-head Snapmaker U1 with the fewest stops; gate PASS. Today it takes the
+owner 3 to 15 rounds of circling faults. Your job is to make that ONE round, by any method that works.
+
+You are free to improve, experiment and INVENT: new algorithms, new checks, other open-source models or papers
+(mesh segmentation, multi-view 2D segmentation lifted to 3D, face parsing, graph cuts, learned priors...), a better
+order of steps, or throwing a step away. Do not just port old code; question it. Wild ideas are welcome if you test
+them.
+
+FIRST: read AGENTS.md and follow it exactly (own worktree + branch <agent>/pipeline, models READ-ONLY from the main
+folder's projects/, no paid API calls, never commit models/renders/photos, selftests before and after). Then read
+CLAUDE.md, docs/RULES.md, docs/SCULPT_TRACE_METHOD.md, docs/COLORING_PLAYBOOK.md, docs/GEMINI_METHOD.md,
+docs/auto_coloring.md (what was tried, with numbers), projects/family_70th_birthday/color_r14/REPORT.md and
+REPORT_r15.md, and the last 300 lines of SESSION_LOG.md. Do not re-try what RULES.md section 8 says failed unless
+you have a new reason, and say what it is.
+
+HOW TO MEASURE "PERFECT" (build this first, it is the most valuable thing you can make):
+- A REPLAY BENCHMARK. Every fault the owner ever circled is a fixture: projects/couple_gown_sherwani/circles.json
+  (29), projects/family_70th_birthday/color/circles.json (+ circles_before_r13/14/15.json),
+  projects/white_tee_jeans/circles.json, projects/teal_shirt_bust/circles.json + objects.json. Checker:
+  scripts/circles.py check <npz> --circles <json> --palette <palette.json>. Start from each job's EARLY model (before
+  the owner's rounds; SESSION_LOG names them; docs/DATA_MANIFEST.md lists what exists), run YOUR method once, and
+  count how many of the owner's later circles it already fixes, with no fixture-specific tweaks. That number, plus
+  leak/speck count, edge raggedness, eye left/right difference, autocheck findings and gate result, is your score.
+- A method only counts if it is GENERAL: the same code and settings on every job, numbers taken from the job's
+  JSON files, never tuned to one fixture.
+- Look at the result yourself: render next to the grey sculpt and the approved art, yaw 0, +-35, +-60, +-90, 180.
+
+HOW TO WORK: a loop of hypothesis -> experiment -> measure -> keep or drop. Write every experiment in
+docs/experiments/<agent>.md: idea, what you changed, numbers before/after on the benchmark, kept or dropped, why.
+Failures are as valuable as wins; log them with numbers. Commit and push your branch after every finding
+(git push origin <agent>/pipeline) so nothing is lost if you stop. When a method beats the current one on the
+benchmark across jobs, write it up as a proposal (what, why, numbers, how to run) at the top of your experiments
+file; a Claude session reviews and merges it.
+
+To avoid clashing with the other agent: Codex starts on colour EDGES (hair/skin/clothes boundaries, leaks, specks);
+Gemini starts on FACES (eyes, brows, teeth, mouth). Both may build the replay benchmark; whoever pushes it first,
+the other reuses it. Never edit the other's files; propose changes in your log.
+
+Start by telling me in 10 lines what you understood the current weak points to be and your first three
+experiments, then begin.
+```
+
 ## Codex (OpenAI Codex CLI)
 
 ```

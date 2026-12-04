@@ -1677,3 +1677,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   cut.py as one shared tool); Gemini -> `scripts/face_trace.py` (family eyes/brows/teeth tracing as one shared tool).
   Both prove it on read-only copies of couple r5u and family r15. A Claude session reviews and merges their branches.
 - Seen: `git fetch origin` hung here (>2 min, no output) and was stopped; local master already matched origin/figurines.
+- ~23:45 Added the FIRST (open research) prompt to `docs/AGENT_PROMPTS.md`: perfection = owner OK in round 1; replay
+  benchmark = start from each job's early model, run the method once, count the owner's later circles already fixed
+  (couple 29 fixtures, family circles.json + before_r13/14/15, white_tee_jeans 3, teal bust); experiments logged in
+  `docs/experiments/<agent>.md`.
