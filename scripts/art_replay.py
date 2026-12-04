@@ -43,11 +43,10 @@ def views(mesh, lo, hi, rgb):
     return output
 
 
-def crops(found, early, target, out, yaw):
+def crops(found, early, target, out, yaw, names=("Grey sculpt", "Early paint", "Archived design")):
     """Tile a close-up of every newly failing patch visible in this yaw."""
     if not found:
         return
-    names = ("Grey sculpt", "Early paint", "Archived design")
     h, w = early[0].shape
     for page in range(0, len(found), 6):
         shown = found[page:page + 6]

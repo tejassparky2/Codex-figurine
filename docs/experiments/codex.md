@@ -2,6 +2,8 @@
 
 ## Proposal for review
 
+Offer the protected crease cut as an opt-in first boundary pass at 0.40 mm, with a job-provided protection mask for eyes, lashes, teeth and designed details. It raised the couple from 15/43 to 17/43 and made no previously passing circle fail across 173 scored fixtures. Boundary wiggle fell on all five mesh parts. Keep the usual speck review because the groom gained two small islands. Leave the 0.65 mm trial out of the shared workflow because it failed the clasped-hands cuff check.
+
 Use target-only tolerance for registered artwork and painted design comparisons. The corrected band caught a 0.779 mm² blue streak inside the boy's glasses with the clean version still passing. Retain the camera and palette confidence checks before labelling raw-art discrepancies as leaks.
 
 Offer weld_safe.py as an explicit, fail-closed post-pass for isolated slicer-weld slivers. It repaired the early family archive with zero surviving weld defects, no circle or object regression, and exact paint readback. Keep the late-family stress case as a blocker for applying it automatically to large weld clusters.
@@ -184,3 +186,30 @@ The designed comparison uses world-aligned early and later checkpoints and compa
 Archive checkpoint differences include design revisions and cannot all be called leaks. Registration and material confidence still control raw-art gate verdicts. The bridge uses the separate clone's matcher as a read-only dependency and changes its band in memory. Run `scripts/approved_match.py --checker <legacy-script> ...` or run `scripts/art_replay.py --projects <main-projects> --baseline <early-replay> --out <worktree-folder>` against the painted checkpoints.
 
 The existing nine suites passed after the weld experiment, 387 checks. They held their counts after this experiment, with four additional standard art assertions and two optional archived-lens assertions.
+
+
+## Round 2 · Experiment 3 · Shared protected crease cut
+
+**Hypothesis.** A geodesic band whose two materials are already established on the mesh can follow a sculpted crease when the new cut gains concave edge support. Run the same cut, thresholds and one-nozzle band on all four early jobs. Reserve eyes, brows, lashes, teeth and mouths with the saved head frames and carry through the job's explicit designed-feature and cap masks. For the family group, use saved person IDs to lock inter-person contact and require both colours to have support on that person. Small connected details stay protected.
+
+| Job or part | Circles, early → 0.40 mm | Autocheck findings, early → 0.40 mm | Wiggle, early → 0.40 mm | Surface islands, early → 0.40 mm |
+| --- | ---: | ---: | ---: | ---: |
+| Couple, bride | 15/43 → 17/43 combined | 357 → 327 | 0.288 → 0.254 | 7 → 7 |
+| Couple, groom | Included in combined score | 465 → 421 | 0.255 → 0.238 | 5 → 7 |
+| Family | 34/127 → 34/127 | 1,899 → 1,837 | 0.289 → 0.275 | 136 → 134 |
+| White tee | 0/3 → 0/3 | 169 → 155 | 0.211 → 0.184 | 4 → 4 |
+| Teal bust | 0 scored circles | 264 → 219 | 0.166 → 0.156 | 3 → 3 |
+
+The groom's ear/hair border and thin ear/sideburn line moved from FAIL to PASS. The couple's object check stayed at 0/1 failures and the family's stayed at 6/7. Thirteen family circles still lack a scored expectation. The family leak_score body-island count fell from 148 to 146, area fell from 14.92 to 14.89 mm², and the face raggedness sum fell from 43.3 to 42.9. Disallowed colour area stayed at 4.50 mm² and face-island count stayed at 109. Across four jobs, autocheck findings fell from 3,154 to 2,959. The groom gained two surface islands, with their total area increasing from 3.81 to 3.98 mm². All five candidates retained geometry, protected labels and every non-label NPZ array. The archived couple's full sliced gate stayed FAIL on unresolved circles and leaks. The groom's print subgate stayed PASS, and the bride's still reported three enclosed paint islands of at least 15 mm². Both parts retained zero post-weld degenerates and nonmanifold edges, with exact paint readback. Both printed slices verified with zero pause commands. Tool changes were 586 → 583 on the bride and 596 → 596 on the groom. At the gate's 0.5 mm² threshold the undeclared leak counts fell from 7 to 6 on the bride and 21 to 19 on the groom.
+
+**Dropped 0.65 mm.** The original width also fixed both ear checks but removed the 0.082 mm² purple cuff patch that the clasped-hands check expects. The couple scored 16/43, with one PASS-to-FAIL. Family, white tee and teal fixture results stayed at their early scores. The 0.40 mm version was chosen as one U1 nozzle width and applied across all four jobs. No circle coordinates enter the cutter or the protect masks.
+
+**Review.** Local galleries under codex-results/round2/crease-nozzle and crease contain grey sculpt, early paint and candidate paint at 0, ±35, ±60, ±90 and 180 degrees. There are separate crops for each visible group of changed pixels and tighter eight-angle views for both improved groom ears. At this render resolution the views resolved 7,120 of 88,719 changed rows. Other changed rows were occluded or subpixel at those cameras. The close-ups still show some roughness in the early ear and beard borders and paint defects outside the winning circles.
+
+For a single job use `scripts/crease_cut.py early.npz cut.npz --protect designed_features.npy`. The mask is one boolean per face. The command also reads embedded protection and caps, and accepts a matching `--person` file for a group model. The default band is 0.40 mm. To reproduce all jobs, first freeze and score the early archive with the normal replay command above, then run
+
+```powershell
+& $py scripts/crease_replay.py --projects $jobs --baseline projects/replay_early --out codex-results/crease-review --autocheck --render
+```
+
+Selftests before and after held at 391 checks across ten suites. Counts for selftest, p2, gate, pipeline, build, consolidate, fragile, face trace, weld safe and art agreement were 25, 105, 19, 99, 49, 25, 32, 29, 4 and 4. The final default CLI matched the measured groom NPZ array for array and refused to overwrite the target.
