@@ -41,3 +41,34 @@ teeth, eye whites), Royal Blue jeans (owner to confirm vs Light Blue). 4 colours
   with the skin gap under the lip and chin tuft, full moustache. Texture puts a skin patch on the shirt back at the
   waist (bleed): colour from geometry.
 - Sent intake/front-clay.png + intake/sides-texture.png. Next: owner OK -> colouring (figurine-colorize).
+
+## 2026-12-04: owner "Kk color" -> colouring round 1
+Working dir `color/` (teal_shirt_bust tool chain, adapted). Labels 0 skin Apricot #E6BAA8, 1 Black #0E0E10,
+2 Pure White #FFFFFF, 3 Royal Blue #01387B. 4 colours = 4 heads, no swap.
+1. `tools/make_printable.py` -> printable.npz (1,499,996 faces, 43.51 x 46.61 x 120 mm, watertight, 1 body);
+   `tools/sample_texture.py` -> face_rgb.npy; `tools/facecam.py` (whole figure 8 px/mm, face window x -22..22,
+   z 66..112 at 80 px/mm -> r2/face_id.npy); `tools/texcam.py out.png X0 X1 Z0 Z1 PPM STEP [--back]` = any texture window.
+2. `tools/label_fig.py`: crease-aware alpha-expansion graph cut (bust energy), prototypes = fixed hexes + texture
+   medians; region limits: black only z > 64 or the watch strap box (x 7-14, z 41-47; a first box from x 10 left the
+   strap half blue/white), skin z > 35, white z < 69 or the eye/mouth windows, blue z 4-45. The jeans rips print WHITE
+   (owner "Let that patch be in pant"). Result: skin 2342, black 6457, white 2769, blue 1695 mm2.
+3. `bash tools/chain.sh`: `design_fig.py` (front camera, Pixar eyes RULES 4.9 + teeth) -> contour_split --t-iter 10 ->
+   decal_refine (eye + teeth windows, 2 levels, clean-everywhere 0.15 mm2) -> `protect_fig.py` -> final/white_tee_jeans.npz.
+   - Eyes: opening = the texture eye region (white + iris + lash), one component per eye: R x -11.3..-3.5, z 85.6..90.7;
+     L x 3.3..11.5, z 85.2..90.4. Black upper lash 0.45 mm measured across the lid (vertical band x sec(slope)),
+     tapering to the inner corner and dropped where < 0.25 mm (a hairline down the steep inner edge does not print);
+     outer flick kept. Iris r 0.52 x opening (2.41 / 2.46 mm), centred between the lids so it touches both; gaze
+     symmetric about the head midline (x -0.05) with the art's mean inward offset 0.43 mm: iris x -6.68 / 6.58.
+     Catchlight r 0.3 x iris, upper right (+x) on both eyes. Tried first: a lash by edge distance (EDT from the upper
+     edge) -> black blobs at the outer lower corners; a plain vertical band -> a hairline along the steep inner edge.
+   - Teeth: one crescent fitted (deg 4, corners pinned) to the texture teeth: x -5.98..4.72, 13.95 mm2, 1.65 mm high.
+4. `bash tools/run_r1.sh`: export -45 deg -> gate --slice -> verify -> READY (owner's Grandpa project as settings) -> previews r1.
+Deviations from the art: brown irises printed black (rule 4.9); dark-brown hair/beard print black; the jeans' rip
+threads print white; skin Apricot.
+- Round 1 result: gate r1 GATE PASS (spec, circles, objects, readback, autocheck 160 findings / 0 leaks >= 0.5 mm2 with
+  no declared regions, print_gate --slice at -45 deg). verify_3mf PASS on the export and on the READY file (trimesh
+  loads the READY file; the bare export gets the usual no-second-opinion warning): watertight, 1 body,
+  43.51 x 46.61 x 120.00 mm, 2,047,208 faces; Black 51.8 %, White 21.1 %, Apricot 20.4 %, Royal Blue 6.7 % of faces.
+  Tilt -45 deg, 0 pauses, hand paint 0 mm2. READY `models/print_ready/WhiteTeeJeans-U1-tilt45-READY.3mf` (owner's
+  Grandpa project settings). Not opened in the Snapmaker Orca GUI. Fragile gate not run (no glasses or free thin parts:
+  hands are in the pockets). Previews `renders/r1/`. Sent to the owner 2026-12-04.

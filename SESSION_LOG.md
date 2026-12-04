@@ -1406,3 +1406,11 @@ the shared board.
   sources by connected skin component, never by a height cut alone.
 - Owner: "Na revet bust it was good before". Restored r4 (gate PASS) with skin display Matte Beige #C9AE8F; sent READY + hero.
 - Next: colour the white_tee_jeans figure (owner "Kk color").
+
+## 2026-12-04 white_tee_jeans coloured (round 1) and sent
+- Bust chain adapted (label_fig.py graph cut with region limits; design_fig.py Pixar eyes + teeth on the front camera;
+  contour_split; decal_refine; protect). Gate PASS on the first export: 0 leaks, sliced at -45 deg, 0 pauses, 4 colours.
+- Learnt: a lash band drawn per column turns into a hairline on the steep inner corner; scale the band by the lid slope
+  (perpendicular thickness) and drop it below 0.25 mm. An edge-distance lash puts blobs on the outer lower corners.
+- Learnt: check region-limit boxes against a texture window (`texcam.py`): the first watch box cut the strap in half.
+- Next: owner review of the jeans figure; later the couple redo with the family-70th method.
