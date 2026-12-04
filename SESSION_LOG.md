@@ -1535,3 +1535,30 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   + hero_front.png. Waiting for the owner's OK on the look before tilt_project READY files.
   Deviations from the art: black irises (rule, never brown); moustache-to-beard joins are straight 0.8 mm strokes
   (art: a thin curve); bride brows kept from r4 (her sculpt brow trace leaked into the hair).
+
+## 2026-12-04 ~20:30 couple r5 owner circles -> r5m (owner: "Why gate not catching the common ones too so many")
+- WHY the r5e gate passed: circles.json had 0 fixtures; autocheck only flags leak SHAPES >= 0.5 mm2 (skin bangles,
+  skin necklace, purple fingers, black on a collar are clean solid regions, not leaks); jagged hairlines and dotted
+  lines CONNECTED to the hair are not islands; protect windows are exempt (a 0.3 x 3 mm skin streak in the bride's hair
+  sat in her eye window). New RULES 4.8b.
+- Tool `color/r5/fix_ops.py parts_in parts_out ops.json` (ops in the whole 150 mm frame, applied to the 130 mm parts):
+  paint (box, y, nx/ny, disk, not_disk, poly, relief, cyl), flood (crease-bounded, seeds), restore, front_smooth,
+  smooth (sparse diffusion), specks. Op files ops_r5g/h/i/j/k/l/m*.json = the exact history.
+- What WORKED: bangles = crease-bounded flood from 3 seeds on the bangle front (25 deg, 7 mm sphere, caps excluded:
+  87 mm2, stable 7 vs 9 mm) or the wrist-cylinder rule (right wrist: wrist r 2.7, bangles r 3.5 over 3.9 mm);
+  bodice side = skin faces with nx < -0.4 (wall faces the arm); fingers = purple with y < -15.5 (front) + side faces
+  nx > 0.2; necklace = relief (blur 0.8 mm, > 0.12 mm) inside a polygon whose top follows the top bead row;
+  hairlines = front-view smoothing (front_smooth sigma 0.3-0.5) on visible faces only; wrist inside the cuff = lining.
+- What FAILED (numbers): relief for bangles (caught the forearm); Tripo texture (gold and skin same tone there);
+  free cylinder fit / normal-eigen axis on the left wrist (the fist dominates; eig 0.23/0.35/0.42); flood for the
+  earring (184 mm2 into the lobe) and necklace (676 mm2 into the neck); radius-ball majority smoothing at R 0.6
+  (9 GB, killed); surface diffusion smoothing near the ear (hidden ear-back skin won: 30 mm2 of skin into the hair);
+  diffusion smoothing in the necklace (grew a flat gold band on the neck: 6 strands at the gate). Relief y cut-off
+  -14.8 for fingers (trouser front is at -14.85..-14.95).
+- FINDING: the clasped hands and the bride's LEFT bangles are in the GROOM part (the bride part has hidden copies).
+- Gate r5k: circles 16/16, objects, readback, slices PASS; autocheck FAIL (bride 6 necklace strands, groom 5) ->
+  r5l/r5m fixes -> local autocheck bride 0, groom 7 declared only. Full gate on r5m: see below.
+- Fixtures (color/r5/make_fixtures.py, 16): 14 FAIL on r5e and PASS on r5k; G2 cheek line and G7 cuff do not
+  discriminate (their circle does not land on the old defect). Before/after sheets: renders/r5_circles_*_before_after.jpg.
+- Still visible, small: spikes along the groom's hand bottom edge at the cuff, a thumb-tip spike, one tiny black fleck
+  on the ear side, small skin gaps in the bride's hair seen at 45 deg (not circled).
