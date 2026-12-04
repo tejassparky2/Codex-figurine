@@ -1968,3 +1968,16 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   15.1 GB (16 profiles, 0.4-2 GB each) + DriveFS 6.5 GB (Google Drive for desktop's local copy). Not touched.
 - npm cache cleared; uv cache clean waits for a running uv.exe (pid 19208, a uvx tool) to release the lock; C: 148.7 GB free.
 - Restore: the built-in browser is not signed in to studio.tripo3d.ai; waiting for the owner to sign in there.
+
+## 2026-12-05 ~10:30 white tee READY re-sent; restore progress
+- Owner asked for the white tee + jeans print file: re-sent models/print_ready/WhiteTeeJeans-130mm-U1-tilt45-READY.3mf
+  (kept by the clean-up). T1 #FFFFFF Pure White, T2 #01387B Royal Blue, T3 #E6BAA8 Apricot, T4 #0E0E10 Black; no pauses.
+- White tee GLB restored exactly: the owner's original download was still in Downloads (sha1 b92f423b20132594 = the
+  JOB.lock hash) -> models/white_tee_jeans_43542960_textured.glb. A fresh Studio re-export of the same task gives a
+  DIFFERENT file (sha1 4923ae130e346ef9), so prefer original downloads. Teal (bb7caf77 retry1, lock sha1
+  dbc7fde0625be7e7): Studio export started; owner turned off "Ask where to save downloads" in the app.
+- Second clean-up (owner approved): Ming-3.0-tts 7.4 GB, Voicebox backends 5.0, .hf_home 1.7, .rembg 0.5, global
+  Python torch/torchaudio/torchvision/nautilus/xgboost/kaleido/vtk, Roo Code history 6.2, NVIDIA App ota-artifacts
+  (621.24 installer kept at Documents\nvidia_621.24_keep.exe), uv cache --force (only the running mcp-reddit exe stayed).
+- F1 agent finished: commit 3ed1faf pushed (docs/F1.md Results). r6 worker: right sideburn strand cannot be widened
+  (the visible strip is already all black); decision pending.
