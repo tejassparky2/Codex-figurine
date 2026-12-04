@@ -1,0 +1,12 @@
+{"_why": "second pass on the groom: the r5g surface diffusion pushed ear-back skin into the hair (G4 30 mm2); restore the hairline boxes from r5e and smooth them in the front view instead; neck skin sits at y -4..-2",
+ "groom": [
+  {"id": "restore G3-G5", "op": "restore", "box": [38, 49, 103, 128], "src": "parts130_r5e"},
+  {"id": "G5 jaw dot", "op": "paint", "box": [42, 45, 109.5, 112.5], "disk": [43.6, 111.0, 0.9], "y": [-40, -5], "from": [0], "to": 1},
+  {"id": "G6 neck", "op": "paint", "box": [39.5, 44.5, 102.3, 106.8], "y": [-30, 2], "ny": [-1.01, 0.2], "from": [0], "to": 1},
+  {"id": "G6 collar top", "op": "paint", "box": [39.5, 43, 101.5, 103.8], "y": [-12, -1], "ny": [-1.01, -0.5], "from": [1], "to": 4},
+  {"id": "G3 temple", "op": "front_smooth", "box": [42.5, 48, 115, 128], "labels": [0, 1], "sigma": 0.3},
+  {"id": "G4 ear", "op": "front_smooth", "box": [44.5, 49, 107, 121], "labels": [0, 1], "sigma": 0.3},
+  {"id": "G5 jaw", "op": "front_smooth", "box": [38, 47, 103, 114], "labels": [0, 1], "sigma": 0.25},
+  {"id": "G7 cuff", "op": "front_smooth", "box": [17.5, 21.5, 72.5, 76], "labels": [0, 4], "sigma": 0.3},
+  {"id": "G9 thumb spike", "op": "paint", "box": [33.2, 34.4, 51.8, 53.4], "from": [0], "to": 4}
+ ]}

@@ -1,0 +1,8 @@
+{"_why": "second pass on the owner's bride circles after r5g renders: hair-side skin streaks the eye protect window hid from autocheck",
+ "bride": [
+  {"id": "B1 eye-corner streak", "op": "paint", "box": [-19.5, -15.5, 110.2, 114.3], "from": [0], "to": 1,
+   "poly": [[-18.95, 110.65], [-18.35, 110.6], [-15.9, 113.4], [-15.95, 114.0], [-16.5, 113.9]]},
+  {"id": "B2 temple tongue", "op": "paint", "box": [4.2, 5.8, 106.8, 111.9], "from": [0], "to": 1,
+   "poly": [[4.3, 110.8], [5.7, 111.8], [5.7, 106.8], [4.3, 106.8]]},
+  {"id": "B2 temple dot", "op": "paint", "box": [5.8, 6.9, 107.2, 108.2], "disk": [6.35, 107.7, 0.35], "from": [0], "to": 1}
+ ]}

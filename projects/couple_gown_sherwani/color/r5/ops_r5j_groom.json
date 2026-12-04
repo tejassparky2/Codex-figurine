@@ -1,0 +1,6 @@
+{"_why": "groom cuff: the wrist seen inside the cuff opening had a triangle-sawtooth skin/purple edge; it becomes cuff lining up to the crease under the hand",
+ "groom": [
+  {"id": "G7 cuff restore", "op": "restore", "box": [17.5, 21.5, 72.5, 76], "src": "parts130_r5e"},
+  {"id": "G7 wrist lining", "op": "paint", "box": [16.8, 21.3, 71.8, 75.0], "from": [0], "to": 4,
+   "poly": [[17.0, 74.95], [20.0, 73.98], [20.45, 74.95], [21.2, 74.95], [21.2, 72.0], [17.0, 72.0]]}
+ ]}

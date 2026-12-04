@@ -1,0 +1,272 @@
+{
+ "_why": "owner circles on the r5e hero render, 2026-12-04 ('Why gate not catching the common ones too so many'). Whole 150 mm frame; labels 0 skin 1 black 2 white 3 gold 4 purple. NOTE: the clasped hands and the bride's LEFT bangles are in the GROOM part.",
+ "groom": [
+  {
+   "id": "G9 fingers",
+   "op": "paint",
+   "box": [
+    33.5,
+    42.5,
+    47.0,
+    52.5
+   ],
+   "y": [
+    -30,
+    -15.5
+   ],
+   "from": [
+    4
+   ],
+   "to": 0
+  },
+  {
+   "id": "G6 collar",
+   "op": "paint",
+   "box": [
+    30,
+    42,
+    98.5,
+    103.0
+   ],
+   "y": [
+    -12,
+    -1
+   ],
+   "from": [
+    1
+   ],
+   "to": 4
+  },
+  {
+   "id": "G6 neck",
+   "op": "paint",
+   "box": [
+    38.5,
+    42.5,
+    102.5,
+    106.8
+   ],
+   "y": [
+    -30,
+    -5
+   ],
+   "ny": [
+    -1.01,
+    0.2
+   ],
+   "from": [
+    0
+   ],
+   "to": 1
+  },
+  {
+   "id": "G1 brow",
+   "op": "paint",
+   "box": [
+    22.8,
+    25.2,
+    123.2,
+    127.2
+   ],
+   "from": [
+    0
+   ],
+   "to": 1,
+   "relief": [
+    0.1,
+    5
+   ],
+   "rsig": 1.2,
+   "poly": [
+    [
+     23.0,
+     123.4
+    ],
+    [
+     24.9,
+     123.6
+    ],
+    [
+     25.1,
+     126.8
+    ],
+    [
+     23.6,
+     127.1
+    ],
+    [
+     23.0,
+     125.5
+    ]
+   ]
+  },
+  {
+   "id": "G1 brow sm",
+   "op": "smooth",
+   "box": [
+    22.5,
+    25.5,
+    123,
+    127.5
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "R": 0.35,
+   "N": 2
+  },
+  {
+   "id": "G2 cheek",
+   "op": "paint",
+   "box": [
+    16.0,
+    18.2,
+    109.5,
+    116.8
+   ],
+   "y": [
+    -40,
+    -5
+   ],
+   "from": [
+    1
+   ],
+   "to": 0
+  },
+  {
+   "id": "G3 temple",
+   "op": "smooth",
+   "box": [
+    42.5,
+    48,
+    115,
+    128
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "R": 0.6,
+   "N": 2
+  },
+  {
+   "id": "G4 ear",
+   "op": "smooth",
+   "box": [
+    44.5,
+    49,
+    107,
+    121
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "R": 0.6,
+   "N": 2
+  },
+  {
+   "id": "G5 jaw dot",
+   "op": "paint",
+   "box": [
+    42,
+    45,
+    109.5,
+    112.5
+   ],
+   "disk": [
+    43.6,
+    111.0,
+    0.9
+   ],
+   "y": [
+    -40,
+    -5
+   ],
+   "from": [
+    0
+   ],
+   "to": 1
+  },
+  {
+   "id": "G5 jaw sm",
+   "op": "smooth",
+   "box": [
+    38,
+    47,
+    103,
+    114
+   ],
+   "labels": [
+    0,
+    1
+   ],
+   "R": 0.45,
+   "N": 2
+  },
+  {
+   "id": "G7 cuff",
+   "op": "smooth",
+   "box": [
+    17.5,
+    21.5,
+    72.5,
+    76
+   ],
+   "labels": [
+    0,
+    4
+   ],
+   "R": 0.7,
+   "N": 2
+  },
+  {
+   "id": "G8 watch sp",
+   "op": "specks",
+   "box": [
+    35,
+    47,
+    55,
+    64
+   ],
+   "labels": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "A": 0.6
+  },
+  {
+   "id": "B5 L bangles",
+   "op": "flood",
+   "box": [
+    0,
+    14,
+    66,
+    82
+   ],
+   "seeds": [
+    [
+     7.0,
+     74.2
+    ],
+    [
+     6.0,
+     75.5
+    ],
+    [
+     8.5,
+     72.8
+    ]
+   ],
+   "ang": 25,
+   "R": 7,
+   "from": [
+    0
+   ],
+   "to": 3
+  }
+ ]
+}

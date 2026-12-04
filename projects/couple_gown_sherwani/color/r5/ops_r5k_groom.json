@@ -1,0 +1,2 @@
+{"_why": "groom temple hairline still ragged after sigma 0.3 (circle check wiggle 0.18 rad/mm): front smoothing sigma 0.5",
+ "groom": [{"id": "G3 temple", "op": "front_smooth", "box": [42.5, 48, 115, 128], "labels": [0, 1], "sigma": 0.5}]}

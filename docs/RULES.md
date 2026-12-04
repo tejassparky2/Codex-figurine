@@ -63,6 +63,7 @@ How to read it:
 | 4.6 | Colour edges are smooth like the art: cut triangles along the boundary, never ship triangle sawtooth. | MEM/clean-edges-contour-split |
 | 4.7 | Colour from geometry and the approved art; the Tripo texture is evidence only. Hidden walls and undersides take the colour of the object they belong to. | reports/Leak free figurine colouring methods.md; CF neon works/g_hiker/METHOD.md L10-18 |
 | 4.8 | Measure every round before sending (leak score, circled spots re-rendered). Circles become `corrections.json` lines and regression fixtures. | MEM/measure-colour-rounds |
+| 4.8b | The gate checks printability, not match to the art. Before sending, every job's circles.json must hold a fixture for every owner circle so far (an EMPTY fixture list passed the couple r5e gate while 15 owner-visible faults were in it, 2026-12-04: "Why gate not catching the common ones too so many"). What the gate cannot see: wrong-colour whole objects (skin bangles / necklace, purple fingers, black on a collar: clean solid regions, not leaks), jagged hairlines and dotted lines CONNECTED to the hair (not islands), anything under 0.5 mm2, and anything inside protect or declared windows (an eye protect window hid a 0.3 x 3 mm skin streak in the bride's hair). So also compare each jewellery / clothing object against the art by eye on close-ups before sending. | owner 2026-12-04; SESSION_LOG couple r5f-r5h |
 
 ### 4.9 Eyes, Pixar (every Pixar job)
 - White almond = the sculpted opening. Never a fitted ellipse, never a texture blob.
