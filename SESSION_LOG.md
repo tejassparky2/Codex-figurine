@@ -1788,3 +1788,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   - Owner on Orca: no colour-then-simplify arm ("no point in doing after coloring"); F1 only simplifies before
     colouring. Orca / Snapmaker Orca / PrusaSlicer are all AGPL-3.0; the simplify is QuadricEdgeCollapse.cpp,
     re-implemented, not copied.
+- 2026-12-05 ~03:35 correction (owner: "Recently the colors preserve future was bambu studio one not snapmaker"): the
+  Simplify dialog with Detail level + "Keep all painting" in the owner's photos is Bambu Studio (recent version), not
+  Snapmaker Orca; the entries above that say Orca mean Bambu Studio. Bambu Studio is AGPL-3.0 too
+  (bambulab/BambuStudio: src/slic3r/GUI/Gizmos/GLGizmoSimplify.cpp, src/libslic3r/QuadricEdgeCollapse.cpp). F1 told.
