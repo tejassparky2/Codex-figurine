@@ -1523,3 +1523,9 @@ Code: `projects/couple_gown_sherwani/color/r5/` (copies of family `color_r14` sc
 - `teeth_r3.py`: bride mouth box takes the r3 part labels (face-level copy of the r3 sub-triangle teeth).
 Leaks (r4/check_parts.sh): r5b groom 13 / bride 1 -> after spots r5c: groom 7 = 3 buttons + brow tip (all declared),
 bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/compare_r5.jpg.
+- Gate on r5d: FAIL only on bride.teeth|lips: wiggle 0.50 rad/mm (> 0.475), rms 0.041, 1 island 0.03 mm2 (face-level
+  copy of the r3 sub-triangle teeth). Everything else PASS (0 leaks both, 7 declared on the groom, readback, both
+  slices). Fix `color/r5/teeth_smooth.py` (white share within 0.15 mm, 2 passes: 251 + 132 faces) + r4/teeth_specks.py
+  MIN 0.2 (0.1 left a 0.13 mm2 island) -> parts130_r5e: teeth check PASS. Rerun of run_r5.sh on r5e in progress.
+- Bust base (owner: "Give bust base let me print"): sent TealBust-base-U1.3mf. Slice OK (1 h 47, 73 g, 0 pauses);
+  print_gate's "enclosed islands" FAIL = the plaque letters and their counters (not applicable to text).
