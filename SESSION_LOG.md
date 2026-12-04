@@ -1773,3 +1773,18 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   zigzag at low density), fast automatic pass + Gemini geometric locks, scored on the 43 couple fixtures, autocheck,
   gate --slice vs r5u, timed per stage. The r6 worker was killed again by the owner's interrupt (interrupting the main
   turn stops background agents) and resumed.
+- 2026-12-05 ~03:20 couple r6 eyes group checkpointed (worker): 39/43 fixtures (was 38), 0 open / 0 non-manifold edges.
+  - Bride protect shrunk to the designed eye only (color_r6/eyeprot.py: sclera + catchlight + lash band within 1.4 mm
+    of the opening + sculpted lash spikes + teeth), 326.8 -> 96.2 mm2.
+  - r6.B1 wiggle 0.66 -> 0.22, still FAIL at limit 0.12: a U-turn round the protected lower-lid flick tip.
+  - Skin streak on her right lock -> black.
+  - r6.B4 re-picked onto the real teeth (2.9,-7.3,90.25): FAIL -> PASS.
+  - Eye guard: worst view 6 px changed, all r5 eye fixtures pass.
+  - Crops: the group runs in 4.9 s, one spot try 0.3-1.3 s (whole part was 1-3 min); all 43 fixtures on crops 9.6 s
+    (fxq.py).
+  - Decision G4 (coordinator): fixture-safe collar line. The sculpt-true roll line broke r5.G6 collar ("beard black
+    painted onto the collar") and r5.S3 (flap must be black, art beard to the collar): the owner's earlier circles
+    win over the sculpt. Then one short designed curve to remove the notch, with all four collar fixtures guarded.
+  - Owner on Orca: no colour-then-simplify arm ("no point in doing after coloring"); F1 only simplifies before
+    colouring. Orca / Snapmaker Orca / PrusaSlicer are all AGPL-3.0; the simplify is QuadricEdgeCollapse.cpp,
+    re-implemented, not copied.
