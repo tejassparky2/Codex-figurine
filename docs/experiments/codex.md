@@ -213,3 +213,21 @@ For a single job use `scripts/crease_cut.py early.npz cut.npz --protect designed
 ```
 
 Selftests before and after held at 391 checks across ten suites. Counts for selftest, p2, gate, pipeline, build, consolidate, fragile, face trace, weld safe and art agreement were 25, 105, 19, 99, 49, 25, 32, 29, 4 and 4. The final default CLI matched the measured groom NPZ array for array and refused to overwrite the target.
+
+
+## Round 3 · Shared fast-pass integration
+
+Synced to origin/figurines, including restore 9420054. The fast runner reads b0 and d800 arms from the main archive. It keeps the face stages unchanged, freezes the F1 43-circle snapshot, and runs the protected 0.40 mm crease cut and weld verification on the final scaled parts. Each stage uses the CPU, wall, and shared-load columns of bench.py. The gate runs one check at a time on this shared PC.
+
+| Run | Full gate | Fixtures /43 | Undeclared leaks bride / groom | Stage wall / CPU seconds |
+| --- | --- | ---: | ---: | ---: |
+| F1 fast_b0 reference | FAIL, bride weld 4 | 14 | 2 / 1 | 723.4 / 954.4 |
+| Initial copy b0 | Stopped at eyes, missing scratch render directory | — | — | 15.7 / 16.0 before stopping |
+| b0 control, original cleanup | Stopped in cleanup on a 378 MiB allocation | — | — | 119.8 / 135.9 before stopping |
+| b0 compiled vote, basic crease and weld | FAIL, both sliced print subgates PASS | 14 | 1 / 1 | 400.0 / 627.7 |
+
+The initial runner copied the original face scripts but omitted their scratch renders directory. Restoring that directory resolved the file error. The original cleanup then ran out of memory at a dense ball vote. The bounded compiled tree traversal finished at 93.3 CPU s and 25.8 wall s, with 57% other load. All 1,766,874 cleanup labels matched the archived b0 exactly. The archived original cleanup recorded 321.7 CPU s and 242.9 wall s at 37% other load. This cold compiled path still exceeds 60 CPU s.
+
+The bride's indexed/model/plate audit went from 4 welded degenerates to 0, with no open or nonmanifold edges. Both paint readbacks and both independent 3MF checks passed. The crease improved the groom ear/hair check r5.G4 and regressed the bride forehead r6.B3, leaving the score at 14. The output therefore remains a research candidate. The original triangle split added 39,716 faces and the decal stage added 778,506, from 948,652 to 988,368 to 1,766,874. After part split and scale, the bride has 728,092 faces and the groom has 1,037,746.
+
+Initial b0 timings are in the local runner's times.tsv. Crease bride/groom wall, CPU, and other load were 5.4/3.2/22% and 4.7/4.6/20%. Weld was 5.8/5.6/22% and 4.8/4.6/20%. Gate was 208.8/389.0/28%. These are shared-host observations. The runner's first benchmark completed its gate and independent verification, then reported a shell EOF because the next experiment's script was edited during the run. The before/after gates and timing rows were already complete. The current script passed bash syntax validation.
