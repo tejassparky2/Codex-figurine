@@ -153,3 +153,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-04 (white_tee_jeans): "130 mm" -> re-made at 130 mm and sent (0 stops, support on soles, 0.20/0.16).
 - 2026-12-04: "All order ready to print? ... update on that couple one" -> status table (CLAUDE.md HANDOFF); "Go for couple" -> couple round 4 started (head-frame camera + designed beard/eyes/teeth, the jeans method).
 - 2026-12-04: "limit might be hitting soon so I want to continue with 2nd account please push all a-z" -> full handoff in CLAUDE.md + SESSION_LOG, pushed.
+
+- 2026-12-04 ~18:55, couple round 4 preview (hero + head crops sent): "Literally made worst then before". Compared r3 vs r4 heads: r4 eyes lost the white around the iris (clean_design opening turned whites into side wedges: eyes read as big black blobs), moustache too thick vs the art's thin one, bride teeth smaller, skin dot in his left brow. Asked the owner which of these (or what else).
