@@ -4,6 +4,10 @@ Owner, 2026-12-04 (moving to the other account): "please write how we solved fam
 replace opus extra effort with fable because fable take all usage at once but that method worked so why not use by
 just replacing model".
 
+Owner, same evening: "Not only fable sessio opus or agent opus anyon can make model related code if it helps".
+**Anyone may write model-specific code** for a live job when it helps the output: the main session, an Opus agent,
+a Fable agent. It is not reserved for the worker.
+
 So: keep the method and the way the work was split. Run the colouring worker as **Opus 5.5 at extra-high effort**
 (`Agent` with `model: "opus"`, `effort: "xhigh"`), not Fable. Fable used the whole usage allowance in one go; the
 method is what worked, not the model.

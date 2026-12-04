@@ -44,7 +44,7 @@
 - [Shared session log](shared-session-log.md) — read SESSION_LOG.md first; update + commit it after every step (parallel sessions)
 - [No hand-painting (minimum)](minimize-hand-painting.md) — design for 0 mm² hand-paint: split parts, pause swaps, re-plan tilt; paint only leftovers, with area
 - [Measure colour rounds](measure-colour-rounds.md) — leak_score + re-render circled spots before sending; circles -> corrections.json; log experiments
-- [Fable improves, Opus runs](fable-improves-opus-runs.md) — family method worked; since 2026-12-04 run its worker as Opus xhigh effort instead of Fable (usage); docs/SCULPT_TRACE_METHOD.md
+- [Fable improves, Opus runs](fable-improves-opus-runs.md) — family method worked; worker now Opus xhigh instead of Fable (usage); ANY session or agent may write model-specific code if it helps (2026-12-04); docs/SCULPT_TRACE_METHOD.md
 - [Auto-check before sending](auto-check-before-sending.md) — owner goal: no leaks out in 1-2 tries; ALWAYS scripts/colour_cleanup.py (what worked, job cleanup.json) + autocheck; fig.py gate fails without it; save what works as a shared tool
 - [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py, GMAX_ARM/LOW/UP joins where supports touch; no skin fins); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
 - [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file

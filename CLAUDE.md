@@ -25,7 +25,7 @@
 
 **NEW ACCOUNT, START HERE (2026-12-04 late):** the method that fixed the family 70th (trace every feature to the
 sculpt + cut along it; a coordinator + ONE worker on the live model) is written in **`docs/SCULPT_TRACE_METHOD.md`**.
-Owner: run that worker as **Opus at extra-high effort** (`Agent model: "opus", effort: "xhigh"`) instead of Fable,
+Any session or agent may write model-specific code when it helps (owner). Owner: run that worker as **Opus at extra-high effort** (`Agent model: "opus", effort: "xhigh"`) instead of Fable,
 because Fable uses all the usage at once. The sections below the table are the older round-4 notes.
 
 The owner moved to a second account (weekly limit 93 %). Everything is committed and pushed; models live only on this
