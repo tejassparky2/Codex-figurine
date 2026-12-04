@@ -1,0 +1,139 @@
+# Codex colour-edge experiments
+
+## Proposal for review
+
+Run the enclosed-island pass with matching-rim protection after the designed features and their protection masks are in place. Use the same settings on each job. Keep the owner-circle replay and the zoomed all-sides review in the approval path.
+
+The guarded pass improved island counts on the early couple (12 → 8) and family (136 → 115) with every scored circle unchanged over all four early jobs. On the archived 130 mm bust it removed four neck marks totalling 0.640 mm² and preserved all 310 faces of the gold watch hand. Its sliced gate passed with four loaded heads, one stop at 73.37 mm, zero hand-painting and zero undeclared findings at the 0.5 mm² gate threshold. It remains a cleanup step. Region ownership, major boundary placement, and facial design still require their own paint passes.
+
+Run it through the replay with `--method scripts/edge_cleanup_trial.py --method-arg=--protect-rims`. For a single already-coloured mesh, use `scripts/edge_cleanup_trial.py early.npz candidate.npz --protect-rims`.
+
+
+## Replay benchmark
+
+Run from the isolated worktree with the project's e3d interpreter. This example scores and renders the unchanged early models.
+
+```powershell
+$py = 'C:/Users/tejas/.venvs/e3d/Scripts/python.exe'
+$jobs = 'C:/Users/tejas/Documents/figurines/projects'
+& $py scripts/replay_colouring.py --projects $jobs --out projects/replay_early --autocheck --render
+& $py scripts/replay_colouring.py --projects $jobs --out projects/replay_late --stage reference --metadata-from projects/replay_early/metadata
+```
+
+A candidate script takes an input NPZ and an output NPZ. Pass it with `--method` and compare against `--against projects/replay_early/summary.json`. The same script and arguments run on each selected model. `--gate` exports and slices copies in the result directory for jobs with a JOB.yaml and a saved print plan. `--jobs` accepts job directory names for a smaller run.
+
+The replay uses the same fixture checker as `circles.py check`. It freezes job JSON and YAML files before measuring, then verifies the fixture metadata and early-model hashes when comparing runs. The report keeps historical fixture snapshots. The combined score counts each circle ID once, using the primary document and filling unsigned expectations with the archived judgments when available. The 13 unresolved family circles remain visible. A job with zero circles has zero circle coverage. The surface measurements count connected patches and measure boundary wiggle and RMS in millimetres, and the family also runs its original leak_score. The eye measurements compare visible black and white areas inside the saved sculpt openings where registered frames exist.
+
+### 2026-12-04 · Experiment 1 · Keep the replay benchmark
+
+**Hypothesis.** A blind replay can distinguish repairs that fix owner-visible defects from a quieter general leak counter.
+
+| Job | Early | Later checkpoint | Early autocheck findings | Object checks, early → later |
+| --- | ---: | ---: | ---: | ---: |
+| Couple gown and sherwani | 15/43 | 32/43 | 822 | 1/1 → 1/1 |
+| Family 70th | 34/127 | 56/127 | 1,899 | 1/7 → 3/7 |
+| White tee and jeans | 0/3 | 3/3 | 169 | 0 checks |
+| Teal bust | 0 circles | 0 circles | 264 | 0 checks |
+
+The couple's first 29 circles pass 11/29 on the round-one 130 mm parts and 29/29 on r5u. Fourteen more appeared during the run. On those newer circles, early passes 4/14 and r5u passes 3/14. The retained family early input is the original printable mesh with the saved early broad labels. The file named final_cut now holds r15. Family leak_score on the early and r15 files reports 148 → 2 body islands, 14.92 → 2.60 mm² body-island area, 4.50 → 0 mm² of disallowed colours and face raggedness 43.3 → 23.8. The white-tee checkpoint fixes all three circles with the same four counted surface islands. This is why the fixture and surface measurements both appear in the report.
+
+The archived early white tee is scaled from 120 mm to the 130 mm fixture frame, as is the early bust. The approved art is a front reference. The seven side and back angles pair paint with the grey sculpt at identical yaw. The old white tee shows both the sculpted and painted denim rips, which survive in the source art although the job spec called for plain jeans. The early white-tee eye windows show absolute left/right differences of 1.16 mm² black and 1.08 mm² white.
+
+**Next.** Test fully enclosed paint islands on smooth surface patches, then a narrow geodesic cut that requires measurable crease support. Use model-specific code for geometry or art decisions that shared methods leave unresolved and record the affected checks.
+
+### 2026-12-05 · Experiment 2 · Enclosed surface islands
+
+**Hypothesis.** A small patch surrounded by one large connected piece on smooth sculpt is a stronger speck signal than a local colour vote. Require a closed mesh neighbourhood, one surrounding component at least four times its area, and little sharp boundary. Keep protected paint and cut caps intact. This is a single conservative pass on complete components.
+
+| Metric | Early | Islands only |
+| --- | ---: | ---: |
+| Couple circles | 15/43 | 15/43 |
+| Couple surface islands, bride and groom | 12 | 4 |
+| Couple autocheck findings | 822 | 757 |
+| Family circles | 34/127 | 34/127 |
+| Family leak_score body islands | 148 | 128 |
+| Family leak_score wrong-colour area | 4.50 mm² | 2.98 mm² |
+| Family autocheck findings | 1,899 | 1,815 |
+| Teal bust surface islands | 3 | 2 |
+| Teal bust autocheck findings | 264 | 254 |
+| White tee circles / autocheck findings | 0/3, 169 | 0/3, 169 |
+
+Family leak_score body island area fell 14.92 → 10.97 mm² and face raggedness stayed at 43.3. The early teal bust kept its one-stop plan and sliced, with paint readback matching. Its release gate still failed on 18 undeclared autocheck findings. Keep the trial as an optional cleanup candidate. It reduced measured specks without flipping a scored owner circle, while the early meshes still require larger feature repairs.
+
+### 2026-12-05 · Experiment 3 · Narrow crease cut
+
+**Hypothesis.** Move an established material edge only if a cut inside a narrow geodesic band follows more of the concave sculpt. Use 0.65 mm on every print-scale mesh, charge for flipped area, lock junctions and protected paint, and charge the edge against fixed neighbours. Accept a pair's cut only when its length-weighted crease affinity increases by more than 0.05. This tests a global cut with bounded movement and measured crease evidence, following the family sculpt-trace direction. The disallowed E2 experiment expanded independent dihedral patches.
+
+| Metric | Early | Islands and crease |
+| --- | ---: | ---: |
+| Couple circles | 15/43 | 17/43 |
+| Couple autocheck findings | 822 | 539 |
+| Couple wiggle, bride / groom | 0.288 / 0.255 | 0.247 / 0.212 |
+| Family circles | 34/127 | 36/127 |
+| Family wiggle | 0.289 | 0.248 |
+| Family autocheck findings | 1,899 | 1,578 |
+| Family leak_score body islands | 148 | 166 |
+| Family leak_score wrong-colour area | 4.50 mm² | 5.97 mm² |
+| White tee circles / autocheck findings | 0/3, 169 | 0/3, 150 |
+| Teal bust autocheck findings | 264 | 192 |
+
+The couple fixed the ear/hair border and the line at the groom's right ear with no scored loss. The family fixed three and lost r12-dad-5 when the black paint moved out of its test circle. The overall family edge became smoother while its leak_score found more body islands and wrong-colour area. Drop as a universal pipeline step. Keep the runnable trial and its evidence. A targeted version would need verified person/material ownership and an edge-width or component-preservation check near facial details. Fine sawtooth on coarse triangles still needs an actual contour split.
+
+Run the two shared trials with `--method scripts/edge_cleanup_trial.py`. Add `--method-arg=--crease` for Experiment 3. Both use the archived early inputs, the frozen baseline and identical settings on all jobs.
+
+### 2026-12-05 · Experiment 4 · Restore the shoe colour from the archived sculpt
+
+**Hypothesis.** The archived black component touching the floor identifies the shape of each shoe. Repaint gold only when the current triangle's three positions match an archived black shoe triangle. The shoe decision comes from the approved art and matching geometry. The evaluator still uses the existing circles.
+
+Using r5s as the geometric reference and r5u as the starting paint, the trial restored exactly 2,590 faces / 38.952 mm². The shared replay score went from 32/43 to 31/43. The old hem fixture r5.S7 moved from 0 to 0.258 mm² of black in its circle and failed. The newer r6.G8 still failed. The front crop shows a consistent black shoe separated visually from the gold hem. The physical shoe can be coloured as the art shows, while the old fixture's no-black expectation preserves a different front silhouette. Drop the variant for release and retain both expectations and their measured results for review. This experiment did not enter the full gate after its fixture regression.
+
+The command is `scripts/grounded_restore_trial.py current.npz archive.npz result.npz --palette palette.json --job JOB.yaml --object-colour black --overpaint gold`. Compare the combined parts in the frozen current circles. The scratch renders compare grey, original paint, restored paint and approved artwork.
+
+### 2026-12-05 · Experiment 5 · Preserve a small detail inside a matching rim
+
+**Hypothesis.** A tiny colour feature inside an established, same-colour rim may be intentional. The unguided island rule erased 310 faces (0.864 mm²) of the archived teal bust's gold watch hand, which the grey sculpt and approved art both show. Detect the matching rim around the candidate via the shared surrounding colour component and require at least 270 degrees of local angular coverage. The first 1 mm normal-depth check saw a 132.9-degree gap and removed the hand. A 2 mm depth covered the raised rim with a 4.8-degree gap. The open collar borders next to the stray green paint still left gaps over 180 degrees.
+
+The same guarded settings preserved the 310 watch faces exactly and removed four green marks totalling 0.640 mm² from the archived bust's neck. Surface islands fell from 7 to 3, or 3.84 to 3.20 mm². No vertex or triangle changed. Close-ups compare the sculpt, archived paint, unguarded cleanup and guarded cleanup. Its export uses the same one-stop toolhead plan as the checkpoint and passed the sliced gate.
+
+| Early job | Circles before → guarded | Surface islands before → guarded |
+| --- | ---: | ---: |
+| Couple | 15/43 → 15/43 | 12 → 8 |
+| Family | 34/127 → 34/127 | 136 → 115 |
+| White tee | 0/3 → 0/3 | 4 → 4 |
+| Teal bust | 0 circles | 3 → 3 |
+
+The family leak_score body islands fell 148 → 131 and wrong-colour area fell 4.50 → 2.98 mm². The guard kept three candidates on the bride and the early teal watch detail, so they earned no speck-count improvement. The family object check still had six failures, and autocheck fell from 1,899 to 1,848. Couple autocheck fell from 822 to 769. The guarded variant supersedes the unguarded version as the cleanup candidate. It leaves larger colour regions to the object-specific paint stages.
+
+Use the replay command with `--method scripts/edge_cleanup_trial.py --method-arg=--protect-rims`. The arguments and geometry tolerances were identical on all four early jobs.
+
+## Sliced gate results
+
+| Scratch input | Owner circles | Paint readback | Undeclared autocheck leaks | Stops | Full gate |
+| --- | ---: | --- | ---: | ---: | --- |
+| Early white tee | 0/3 | Pass | 0 | 0 | Fail |
+| Early teal, islands only | 0 circles | Pass | 18 | 1 | Fail |
+| Early couple | 15/43 | Pass both | 28 total | 0 bride, 1 groom | Fail |
+| Early couple, narrow crease cut | 17/43 | Pass both | 16 total | 0 bride, 1 groom | Fail |
+| Archived late teal, before cleanup | 0 circles | Pass | 0 | 1 | Pass |
+| Archived late teal, islands only | 0 circles | Pass | 0 | 1 | Pass |
+| Archived late teal, islands with matching-rim protection | 0 circles | Pass | 0 | 1 | Pass |
+
+The white-tee and teal print subgates sliced successfully in upstream OrcaSlicer. Both couple groom variants passed the print subgate. Both bride variants failed the print subgate on enclosed paint regions. The family replay operates on the archived whole mesh and has no JOB.yaml for a combined sliced gate.
+
+The archived late teal autocheck recorded 230 findings. The unguarded pass had 218 and visually erased an intentional detail. The guarded pass had 228, including the same ten declared findings at the gate threshold. The guarded export measured 101.38 × 67.20 × 130.00 mm, with a watertight single body and four paint codes. The independent trimesh reader could not follow the 3MF component paths. Paint readback and the upstream Orca CLI slice both succeeded.
+
+## Selftests
+
+All seven passed before the research changes and after crash recovery on the final code. The gate and fragile suites ran their slicer cases.
+
+| Selftest | Before | Final |
+| --- | ---: | ---: |
+| selftest | 25 | 25 |
+| selftest_p2 | 105 | 105 |
+| selftest_gate | 19 | 19 |
+| selftest_pipeline | 99 | 99 |
+| selftest_build | 49 | 49 |
+| selftest_consolidate | 25 | 25 |
+| selftest_fragile | 32 | 32 |
+
+Eye paint balance was measured in archived registered opening windows for the white tee and teal bust. The couple and family reports still need complete head-frame coverage for a comparable painted-eye score. The benchmark keeps the thirteen unresolved family expectations visible.

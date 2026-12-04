@@ -1836,3 +1836,27 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   all-43 fixture check 7-11 s (whole-part stages were 1-3 min per run).
   Export models/parts_r6 (34.9 s): bride 0 pauses, groom 1 pause 76.17 mm T2 Yellow -> Pure White (same as r5u),
   hand-paint 0. Gate --slice --jobs 2 running (models/parts_r6/gate_r6.log).
+
+## 2026-12-04 Codex | colour-edge replay
+- Built scripts/replay_colouring.py with archived early inputs from all four jobs, frozen fixtures, like-for-like candidate scoring, surface and object measurements, eight views, and a scratch export/slice option.
+- Early vs later circle passes: couple 15/43 vs 32/43 (original 29: 11 vs 29), family 34/127 vs 56/127 with 13 pending, jeans 0/3 vs 3/3, bust no circles or objects in the supplied manifests.
+- Family early leak_score: 148 body islands / 14.92 mm2, 4.50 mm2 disallowed, face raggedness 43.3. Later r15: 2 / 2.60 mm2, 0, 23.8.
+- Before edits the seven selftests passed 25, 105, 19, 99, 49, 25, 32. The later full-model gates and edge trials are logged as they finish. Round-one approval is still open.
+
+## 2026-12-05 Codex | edge experiments
+- Enclosed-island pass: no scored fixture changes across four jobs. Couple islands 12 to 4 and autocheck 822 to 757. Family leak_score body islands 148 to 128, disallowed area 4.50 to 2.98 mm2. Early bust islands 3 to 2, autocheck 264 to 254, one stop, print_gate slice PASS, overall gate FAIL on 18 undeclared findings.
+- Narrow crease pass: couple 15 to 17 of 43, autocheck 822 to 539. Family 34 to 36 of 127 with one fixture regression and disallowed area 4.50 to 5.97 mm2. Keep both scripts as trials. Drop the crease variant as an unrestricted production pass.
+- Benchmark selftests before and after 25/105/19/99/49/25/32. Eight yaw views stored locally and reviewed against sculpt and art. Benchmark mistakenly reached figurines via Git's upstream configuration. Verified corrective revert 4521cf3 restored the original tree, and a31fdb0 placed the benchmark on the explicit codex/pipeline ref.
+
+## 2026-12-05 Codex | model-specific shoe restore
+- Tested a read-only replay from r5u using aligned r5s grounded shoe triangles. Restored 2,590 paint faces / 38.952 mm2 to black, 32/43 to 31/43. The black toe is visually consistent with the art, but the original no-black circle regressed and the newer hem circle still failed. Dropped for release. Archived the trial script and eight-view evidence in the Codex worktree.
+
+## 2026-12-05 Codex | matching-rim guard
+- PC crash interrupted scratch slices, autocheck and the final selftest rerun. Verified the three research commits on codex/pipeline. Restarted the unfinished verification using intact scratch exports.
+- The unguarded island rule erased a visible 0.864 mm2 gold watch hand in the archive. A matching-rim guard preserved all 310 original watch faces and removed four neck specks (0.640 mm2), keeping the one-stop U1 plan.
+- With the same guard on every early mesh: circles held at 15/43 couple, 34/127 family and 0/3 jeans. Surface islands fell 12 to 8 on the couple and 136 to 115 on the family. The late-bust sliced gate and remaining regression checks are pending.
+
+## 2026-12-05 Codex | completed verification and proposal
+- Proposed the optional matching-rim cleanup in docs/experiments/codex.md. Archived late teal: 7 to 3 islands (3.84 to 3.20 mm2), exact 310-face watch detail retained, autocheck 230 to 228 with zero undeclared >=0.5 mm2, full sliced gate PASS at -45 with one stop at 73.37 mm and no hand-painting. verify_3mf internal checks pass, one watertight body; its independent reader cannot resolve component references, while Orca slices them.
+- Completed interrupted checks. Couple crease: 15/43 to 17/43, undeclared autocheck 28 to 16, same zero/one stops, overall gate FAIL with bride enclosed islands. Family crease: autocheck 1899 to 1578, circle count 34 to 36 with one regression and extra wrong-colour area. Keep the unrestricted cut out of production.
+- The seven selftests before and after passed 25/105/19/99/49/25/32, 354 total with zero failures. Next is region ownership and sub-triangle tracing for the remaining visible boundaries, with model-specific repairs for conflicting art and sculpt. Round-one owner approval has not been established.

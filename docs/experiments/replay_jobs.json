@@ -1,0 +1,108 @@
+{
+  "couple_gown_sherwani": {
+    "early": {
+      "bride": {
+        "mesh": "color/parts130/bride.npz"
+      },
+      "groom": {
+        "mesh": "color/parts130/groom.npz"
+      }
+    },
+    "reference": {
+      "bride": {
+        "mesh": "color/parts130_r5u/bride.npz"
+      },
+      "groom": {
+        "mesh": "color/parts130_r5u/groom.npz"
+      }
+    },
+    "palette": "color/palette.json",
+    "circles": [
+      "circles.json"
+    ],
+    "objects": "objects.json",
+    "art": "approved/couple_v2.png",
+    "job": "JOB.yaml",
+    "print_plan": "models/parts_r5u/couple_gown_sherwani-groom.plan.json"
+  },
+  "family_70th_birthday": {
+    "early": {
+      "whole": {
+        "mesh": "color/printable.npz",
+        "labels": "color/labels_final.npy"
+      }
+    },
+    "reference": {
+      "whole": {
+        "mesh": "color_r14/final_r15.npz",
+        "protect": "color_r14/protect_r15.npy"
+      }
+    },
+    "palette": "color/palette.json",
+    "circles": [
+      "color/circles.json",
+      "color/circles_before_r13.json",
+      "color/circles_before_r14.json",
+      "color/circles_before_r15.json",
+      "color_r14/circles.json"
+    ],
+    "objects": "color/objects.json",
+    "art": "approved/family70_nobase_v1.png",
+    "leak_score": "color/leak_score.py"
+  },
+  "white_tee_jeans": {
+    "early": {
+      "figure": {
+        "mesh": "color/r1keep/white_tee_jeans.npz",
+        "scale_to": "JOB.yaml"
+      }
+    },
+    "reference": {
+      "figure": {
+        "mesh": "color/final/white_tee_jeans_130.npz"
+      }
+    },
+    "palette_names": [
+      "skin",
+      "black",
+      "white",
+      "jeans"
+    ],
+    "circles": [
+      "circles.json"
+    ],
+    "objects": "objects.json",
+    "art": "approved/white_tee_jeans_front.png",
+    "job": "JOB.yaml",
+    "print_plan": "models/print/white_tee_jeans-white_tee_jeans_130.plan.json",
+    "measure": "intake/measure.json"
+  },
+  "teal_shirt_bust": {
+    "early": {
+      "bust": {
+        "mesh": "color/dr.npz",
+        "scale_to": "JOB.yaml"
+      }
+    },
+    "reference": {
+      "bust": {
+        "mesh": "color/final/teal_shirt_bust_130.npz"
+      }
+    },
+    "palette_names": [
+      "skin",
+      "black",
+      "white",
+      "shirt",
+      "gold"
+    ],
+    "circles": [
+      "circles.json"
+    ],
+    "objects": "objects.json",
+    "art": "approved/teal_shirt_bust_front.png",
+    "job": "JOB.yaml",
+    "print_plan": "models/print/teal_shirt_bust-teal_shirt_bust_130.plan.json",
+    "measure": "intake/measure.json"
+  }
+}
