@@ -1962,3 +1962,9 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   colour chain from its README. Codex's replay hash check will flag the regenerated files as new. The family 70th
   replay still works. Neon works lost its reference 3MFs (scripts kept).
 - Pipeline itself unaffected: scripts, e3d venv, Orca, selftests (no projects/ paths), couple r6, F1, family 70th.
+
+## 2026-12-05 ~10:00 restore white tee + teal (owner: "Yes"), Google folder explained
+- Owner will delete Documents\shorts research himself. Hugging Face cache now 0.01 GB. AppData\Local\Google = Chrome
+  15.1 GB (16 profiles, 0.4-2 GB each) + DriveFS 6.5 GB (Google Drive for desktop's local copy). Not touched.
+- npm cache cleared; uv cache clean waits for a running uv.exe (pid 19208, a uvx tool) to release the lock; C: 148.7 GB free.
+- Restore: the built-in browser is not signed in to studio.tripo3d.ai; waiting for the owner to sign in there.
