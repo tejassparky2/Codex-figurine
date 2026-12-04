@@ -81,6 +81,12 @@ local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jso
   2 `relabel_parts.py whole/final_r4a.npz parts130_r2 parts130_r4a` (prints the z shift DZ) ->
   3 `r4/part_decal.py parts130_r4a parts130_r4 DZ` (eyes + teeth at --levels 2 per part, protect mask) ->
   4 export / gate / verify / tilt_project (+ `--fine-from`, support base) / preview_sheets.
+  ACTUAL run: step 3 (part_decal, --levels 2) was DROPPED: face triangles are already 0.035 mm median at print size and
+  it made 6.4 M / 5.9 M-face parts; `r4/protect_parts.py` adds the protect mask instead. Gate r4a FAILED: groom 26
+  leaks / bride 5 (r3: 14 / 4), mostly strands on sideburns, ear rims and eye corners seen at 40-90 deg (the camera
+  smears the design on grazing faces) + 3 button islands (false positives). Fix in test: `r4/revert_grazing.py`
+  (grazing faces cos < 0.45 back to r2 labels) -> final_r4b -> parts130_r4b -> parts130_r4 -> `r4/run_r4.sh`
+  (log color/r4/run_r4b.log). Bride teeth boundary check (objects.json) also FAILED: wiggle 0.37 rad/mm, 1 island.
 - Dot (owner's assistant) finding, NOT fixed: an art-vs-model agreement checker ignores mismatches within 0.35 mm of
   ANY edge, including edges made by the bad paint itself, so a streak thinner than ~0.7 mm escapes. Fix: build the
   tolerance band from the target (art) edges only; add the boy's blue streak behind the glasses as a fixture (clean

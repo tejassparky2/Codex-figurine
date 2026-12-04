@@ -13,13 +13,15 @@ S = 130.0 / 150.0
 pin, pout, DZ = Path(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3])
 pout.mkdir(exist_ok=True)
 D = json.load(open('r4/design.json'))
-wpar = np.load('whole/final_r2v.npz')['parent']
+W_ = np.load('whole/final_r4a.npz'); wpar = W_['parent']
+WT = cKDTree(((W_['v'].astype(float) * S) + [0, 0, DZ])[W_['f']].mean(1))     # 'src' is not a final_r2v index: match
 for name in ('groom', 'bride'):
     z = dict(np.load(pin / ('%s.npz' % name)))
     fr = json.load(open('r4/%s/frame.json' % name)); o = np.array(fr['origin']); M = np.array(fr['M'])
     X0, X1, Z0, Z1 = fr['win']; PPM = fr['ppm']
     V = z['v'].astype(float); F = z['f'].astype(np.int64); src = z['src'].astype(np.int64)
-    par = np.where(src >= 0, wpar[np.clip(src, 0, None)], -1)
+    dm, jm = WT.query(V[F].mean(1))
+    par = np.where(dm < 0.005, wpar[jm], -1)
     par = np.where(par >= 0, par, len(wpar) + 10**7)            # caps: an id no camera pixel has
     Q = ((V - [0, 0, DZ]) / S - o) @ M.T + [0, 0, 100.]
     tmp = 'r4/_p_%s_in.npz' % name
