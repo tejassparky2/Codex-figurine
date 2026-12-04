@@ -1396,3 +1396,6 @@ the shared board.
   drawn as clean bold patches; beard solid (skin crescent under the lip again, flagged). Sent compare. Waiting: OK + spend.
 - 2026-12-04 white_tee_jeans: owner "Ok 3d model" -> art v2 approved; Tripo Studio HD task
   43542960-91af-475d-9a08-3e3b6bbb2658 started, 70 cr (910 -> 840). Id in projects/white_tee_jeans/models/tasks.json + README.
+- 2026-12-04 white_tee_jeans: model 43542960 downloaded (145 MB, 4.87 M faces), intake: 43.5 x 46.6 x 120 mm, 0 open
+  edges, 1 non-manifold (mesh_fix -> 0; leaves an 8-face speck), soles 88 %. Intake eye openings = iris domes only
+  (trace on clay). Clay + texture views sent. Next: owner OK -> colour (Apricot, Black, Pure White, Royal Blue).

@@ -28,3 +28,16 @@ teeth, eye whites), Royal Blue jeans (owner to confirm vs Light Blue). 4 colours
 - `approved/white_tee_jeans_front.png` = art/front_chatgpt_v2.png.
 - Tripo Studio HD Model (Ultra mesh, 4K, Remove Lighting, PBR, 5M), task 43542960-91af-475d-9a08-3e3b6bbb2658,
   70 credits (910 -> 840). models/tasks.json (local; copy here).
+
+## 2026-12-04: model (task 43542960)
+- GLB `models/white_tee_jeans_43542960_textured.glb`: 145 MB, 4,874,702 faces, 4K texture (sha256 in models/glb.sha256).
+- Intake (`fig.py measure`): 43.51 x 46.61 x 120.0 mm; 0 open edges, 1 non-manifold edge, 1 body; soles 88 % on the
+  floor; texture 48 % shadow-dark (hair/beard), 10 % blown out.
+- `mesh_fix.py intake/mesh.npz intake/mesh_fixed.npz`: 0 open, 0 non-manifold, 2 bodies = main + an 8-face 0.05 mm
+  speck at the back of the hair (drop at specks).
+- Face: eyes 14.3 mm apart; intake's "openings" 2.8 x 2.6 mm are the IRIS domes, not the eye whites (Pixar eyes are
+  far bigger): trace the openings on the clay before designing. Teeth sculpted (opening 10.5 x 1.5 mm).
+- Sculpt matches the art: patches are raised bars on the jeans, pockets with hands, watch, sneakers, beard textured
+  with the skin gap under the lip and chin tuft, full moustache. Texture puts a skin patch on the shirt back at the
+  waist (bleed): colour from geometry.
+- Sent intake/front-clay.png + intake/sides-texture.png. Next: owner OK -> colouring (figurine-colorize).
