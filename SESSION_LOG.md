@@ -1447,3 +1447,19 @@ the shared board.
 
 ## 2026-12-04 ~17:30: HANDOFF to the owner second account (weekly limit 93 %)
 - Owner: "Go for couple" (couple round 4 before the family READY files). Started projects/couple_gown_sherwani/color/r4/headcam.py + r4/frames.json (head-frame front camera for turned heads); groom rendered to color/r4/groom/. No colour changed yet. Full state, order table and the round-4 recipe: CLAUDE.md "HANDOFF ... 2026-12-04".
+
+## 2026-12-04 ~18:40 — Dot's pipeline audit: gate stale-report hole FIXED; 3 points logged
+- Dot (owner's assistant) audit, 4 release blockers. Checked each against the code:
+  1. **REAL, FIXED.** `fig.py gate` read `<part>_autocheck.json` whenever the file existed, without checking that
+     the scan just finished: a crashed autocheck with an old clean report on disk gave GATE PASS (Dot reproduced it
+     with a 1-entry protect mask). Now: the old report is deleted before the scan; rc not 0/1, a traceback, a missing
+     or unreadable report = FAIL "crashed or no report"; a protect mask whose length != face count = FAIL before
+     launch. selftest_gate 19/19, selftest_build 49/49 still pass; the stale-report case itself is not in a selftest yet.
+  2. OPEN (agree): known feature boundaries (glasses/cheek, teeth/lip, brow/hair, moustache/skin, lash) as HARD 3D
+     checks on the delivered 3MF ("colour X required on the feature, forbidden on its neighbour", circles.py /
+     object_score.py). Protect masks stop autocheck flagging designed parts but must not exempt them from checks.
+     Dot's controls: a 0.20 mm streak CONNECTED to the right colour (1.65 mm2) passes both the art check and the
+     gate; only a focused "no blue on this skin patch" fixture caught it. Do not fix by changing 0.35 mm.
+  3. OPEN: `circles.py readback` compares faces + labels only; a vertex moved 0.75 mm still reads OK. Add vertex
+     positions after the declared tilt/translation, winding, slot mapping.
+  4. OPEN: `fig.py gate` can PASS without `--slice` (we always pass it; make "not sliced" a FAIL for release).

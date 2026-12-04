@@ -171,17 +171,31 @@ def cmd_gate(a):
                 rep = Path(m).with_name(Path(m).stem + "_autocheck.json")
                 sheet = Path(m).with_name(Path(m).stem + "_autocheck")
                 extra = []
+                bad = None
                 with np.load(zf) as zz:          # designed windows (drawn eyes, lashes, teeth crescent) saved with the
                     if "protect" in zz.files:    # working file as a bool per face: autocheck never flags them (2026-12-04)
+                        pr = np.asarray(zz["protect"], bool).ravel()
+                        if len(pr) != len(zz["f"]):
+                            bad = f"protect has {len(pr)} entries for {len(zz['f'])} faces"
                         pp = Path(td) / (Path(zf).stem + "_protect.npy")
-                        np.save(pp, np.asarray(zz["protect"], bool))
+                        np.save(pp, pr)
                         extra = ["--protect", pp]
+                if bad:
+                    results.append((f"autocheck {Path(m).name}", False, "not run: " + bad))
+                    continue
+                # a report left by an earlier run must never stand in for this one (Dot audit 2026-12-04: a crashed
+                # scan with an old clean report on disk gave GATE PASS). Exit 1 = findings left; a traceback = crash.
+                rep.unlink(missing_ok=True)
                 rc, txt = run(HERE / "autocheck.py", zf, "--palette", pal, "--report", rep, "--sheet", sheet,
                               "--kinds", "island,strand,jaggy,contact", *extra)
-                if not rep.is_file():
-                    results.append((f"autocheck {Path(m).name}", False, "did not run: " + txt[-200:]))
+                if rc not in (0, 1) or "Traceback (most recent call last)" in txt or not rep.is_file():
+                    results.append((f"autocheck {Path(m).name}", False, f"crashed or no report (rc {rc}): " + txt[-200:]))
                     continue
-                found = json.loads(rep.read_text())["rounds"][0]
+                try:
+                    found = json.loads(rep.read_text())["rounds"][0]
+                except (ValueError, KeyError, IndexError) as e:
+                    results.append((f"autocheck {Path(m).name}", False, f"report unreadable: {e!r}"))
+                    continue
                 big = [f for f in found if f["kind"] in AUTOCHECK_FAIL_KINDS and f["area_mm2"] >= fail_mm2]
                 # declared.json regions (same file print_gate reads): a finding inside one, of a kind it lists, was
                 # measured on the mesh and is designed (teal bust 2026-12-04: a 4 mm jaw band seen edge-on reads as a
