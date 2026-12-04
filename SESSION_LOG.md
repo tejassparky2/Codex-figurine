@@ -1714,3 +1714,11 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   whole-model sweep this round), quick wins first (shoe toe, buttons, watch, necklace, brows, hairlines, beard/collar,
   cuff), checkpoint out/*.npz after every group (crash-safe, coordinator reviews in parallel), one all-sides sheet per
   group instead of per try, no command over ~10 min.
+- 2026-12-05 ~00:25 owner: "use gpu to speed up or any effetive methods". FOUND: every moderngl render ran on the
+  Intel UHD iGPU (GL_RENDERER), not the RTX 3050. Windows per-app GPU preference (registry UserGpuPreferences) did not
+  change it for OpenGL (tried, removed). WORKS: SHIM_MCCOMPAT=0x800000001, set in the e3d venv's sitecustomize.py
+  (runs before any script): GL_RENDERER = NVIDIA GeForce RTX 3050; groom scene 0.2 s, 8 close-ups 0.8 s. MISTAKE:
+  that sitecustomize.py already held the Codex EGL shim and was overwritten; restored word for word from the
+  2026-11-18 transcript and the GPU line added on top; both context calls (plain and backend='egl') -> NVIDIA.
+  Memory gpu-render-nvidia. Worker told: renders cheap now; crop to a local submesh and cache topology (no torch/cupy
+  in the venv, so numpy stays on the CPU).

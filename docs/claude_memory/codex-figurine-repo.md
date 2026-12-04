@@ -16,7 +16,7 @@ metadata:
   - Added: opencv-contrib-python 5.1.0.95, reportlab 4.4.9, pymeshlab 2025.7.post1, pymeshfix 0.18.1.
   - Later the same day, after the user freed disk space (21 GB free), installed the FULL `reviewed/requirements.txt` (which includes `requirements.lock`): mediapipe, onnxruntime, fal_client, pymupdf and the rest. pip check is clean.
   - GOTCHA: the lock lists both opencv-python and opencv-contrib-python. Installing opencv-python second overwrote cv2 and left `cv2.ml` without RTrees_create, which `reviewed/paint.py` needs. Fix: `pip install --force-reinstall --no-deps opencv-contrib-python==5.1.0.95`. Re-run it after any reinstall of the lock.
-- **Windows shim:** the repo calls `moderngl.create_standalone_context(backend='egl')`, which is Linux-only. `site-packages/sitecustomize.py` in the e3d venv drops that argument on win32, and the context then works on Intel UHD.
+- **Windows shim:** the repo calls `moderngl.create_standalone_context(backend='egl')`, which is Linux-only. `site-packages/sitecustomize.py` in the e3d venv drops that argument on win32. Since 2026-12-05 the same file also forces the NVIDIA RTX 3050 ([[gpu-render-nvidia]]); never overwrite it without reading it.
 - **PyMeshLab:** 8 plugins fail to load (booleans, alpha wrap, 3MF I/O…). Decimation, the only thing `repair.py` uses, works.
 - **Verified:** `scripts/layer_colors.py` reproduced the README's 1,875 bands on the wedding guide.
 - **What it is:** colouring and inspection tools on an EXISTING textured mesh (graph cut, random forest, GrabCut on contacts, depth-buffered masks, 10-view PDF, leak audit, Orca paint diff). It does not fix face geometry. Masks and cameras are wedding-specific and must be re-traced for each new model.
