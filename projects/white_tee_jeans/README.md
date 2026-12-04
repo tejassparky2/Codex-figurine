@@ -23,3 +23,8 @@ teeth, eye whites), Royal Blue jeans (owner to confirm vs Light Blue). 4 colours
 - Print plan for the patches: Pure White on the Royal Blue jeans (no cream spool): white bars with blue between them.
 - ChatGPT again opened a skin crescent under the lower lip above a chin tuft, though the prompt asked to keep it
   filled. Flagged to the owner. v1 (plain jeans) kept in art/.
+
+## 2026-12-04: owner "Ok 3d model" -> art v2 APPROVED + Tripo spend
+- `approved/white_tee_jeans_front.png` = art/front_chatgpt_v2.png.
+- Tripo Studio HD Model (Ultra mesh, 4K, Remove Lighting, PBR, 5M), task 43542960-91af-475d-9a08-3e3b6bbb2658,
+  70 credits (910 -> 840). models/tasks.json (local; copy here).
