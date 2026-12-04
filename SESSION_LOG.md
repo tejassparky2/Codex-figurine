@@ -2014,3 +2014,16 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   weakness" --name WhiteTeeJeans-base --render`. Result identical to 2026-12-04: 9,950 faces, base 125 x 82.8 x 22,
   plaque 98.7 x 22.2, foot contact 204.0 mm2, offset [0.07, 7.38, 21.0]; verify_3mf pass. T1 Black, T2 White, no
   pauses, no supports, flat. Old fit/base json kept as *_2026-12-04.json.
+
+## 2026-12-05 ~12:10 family 70th: girl READY sent (owner: "give next family member to print dad and grandpa done")
+- `tilt_project.py models/parts/Family70-Girl-U1.3mf models/parts/Family70-Grandpa-U1.3mf
+  models/print_ready/Family70-Girl-U1-tilt45-READY.3mf --tilt-x -45 --fine-from 40` (support base default 2 mm:
+  3,295 faces, 274.2 mm2). Face start: head skin above 0.6 H sits at tilted z ~42 (facez.py), fine from 40 for margin.
+- verify_3mf pass incl. the new layer check ("body 0.2 mm (kept by the GUI)"). Headless Snapmaker Orca slice 25 s:
+  396 layers = 200 x 0.20 to 40 mm + 196 x 0.16 to 71.36, no M600 in the moves (0 pauses), 4 h 50, 53.0 g
+  (11.4 / 12.5 / 15.4 / 13.8). Heads T1 Pure White #F4F4F2, T2 Pink #F08CAA, T3 Black #141414, T4 Apricot Skin #DEA485.
+- Family left: mom (gate FAIL: soles 80 %, islands), boy (1 pause to recompute at -45), grandma (straight, 2 stops,
+  pauses to embed with `--tilt-x 0 --pause`), base done.
+- Couple r6 export + gate (`color_r6/export_gate.sh`, gate 342 s): GATE FAIL, 42/43 fixtures; only r6.B1 bride R
+  temple hair edge (wiggle 0.22 rad/mm, 1 fragment over 4.4 mm). All other checks PASS (autocheck 0 leaks both,
+  print_gate --slice PASS both, readback, objects). Not sent; next: smooth that hairline and re-gate.
