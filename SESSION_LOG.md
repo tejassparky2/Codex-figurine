@@ -1765,3 +1765,11 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   spikes, white, iris, catchlight), fix the released wedge/slivers at both outer corners, rebuild protect, r5 eye
   fixtures must still pass; (2) then G3 beard, G4 collar specks, G5 cuff; (3) speed rules: crop/splice per spot,
   GPU face geometry, Numba loops, pmap (2-3 GPU workers), rerun only changed stages, timing per try in REPORT.md.
+- 2026-12-05 ~02:40 F1 started (owner: "So let's try this improvements name it F1 if quality drops we will revert";
+  then "bambu and snapmaker slicers always says to simplify model maybe we are doing so much polycounts which not
+  necessary"). Spec docs/F1.md, RULES 8.7, revert tag `pre-F1` (pushed). F1 agent (Opus xhigh) works only in
+  projects/couple_gown_sherwani/f1/ + scripts/f1/: decimate the 4.82 M GLB before painting with UVs, arms ~1.5 M /
+  ~0.8 M / ~0.4 M (nozzle bead, EXP-052), conforming cuts for the colour edges (hypothesis: they remove the EXP-066
+  zigzag at low density), fast automatic pass + Gemini geometric locks, scored on the 43 couple fixtures, autocheck,
+  gate --slice vs r5u, timed per stage. The r6 worker was killed again by the owner's interrupt (interrupting the main
+  turn stops background agents) and resumed.
