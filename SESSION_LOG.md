@@ -1492,3 +1492,34 @@ the shared board.
   its upper corners (and a thin rim along the lower lid). Unprintable; the leak check flags them. Opening at 0.3 mm
   removed too much (whites became wedges, a dent in the bride's iris); 0.22 mm keeps the side whites (owner's printed
   Pixar eye: iris meets lash and lower lid, white wedges at the sides).
+
+## 2026-12-04 ~19:00-20:30 — Couple round 5: family r14/r15 sculpt-traced method ported (owner: "Please fix couple make it match art use what we used for family which worked")
+Owner on round 4: "Literally made worst then before". Regressions vs r3: eye whites gone (clean_design 0.22 ate the
+white round the iris), moustache painted over the whole sculpted moustache up to the nose, bride's right-hand teeth
+under skin, a skin dot cut into the groom's brow (spots.py "fixed" a false-positive brow-tip island).
+Code: `projects/couple_gown_sherwani/color/r5/` (copies of family `color_r14` scripts + couple adapters).
+- `geo.py`: couple adapter. Family mm thresholds work on the couple mesh scaled by 1/SC, SC = 1.3 (couple eyes
+  ~1.3x family). Person 0 = bride, 1 = groom (whole/person_final.npy == color/person.npy[parent], 100 % agree).
+  Start = whole/final_r4g.npz (solid beard). Art parameters measured on approved/couple_v2.png crops:
+  IRIS_K 0.50 (iris diameter = opening height), GAZE bride -0.08 / groom +0.10 of the opening width (+ = screen
+  right), CATCH_X -1 (catchlight UPPER LEFT, owner r4), LASH bride 1.0 / groom 0.75 mm (scaled).
+- `eye_pos.py` -> `eyemap.py` (sphere fit r 3.8-4.5 scaled) -> `eye_trace.py` -> `pupil_fit.py` -> `s1_eyes.py`.
+  Changes vs family, each from a render: HEAD_N (both eyes framed along the r4 head-frame normal; the per-eyeball gaze
+  normals differed 30 deg between the two eyes of one turned head); MIRROR off (mirror-averaging the outlines put
+  the bride's left iris on her lower lid); LASH_CLEAN (801/408/744 old white faces in the lash flicks -> black/skin);
+  O_HULL (a wide lid bump notched the bottom of the bride's left iris; closing 0.5 and 1.0 mm did NOT remove it,
+  the convex hull of the opening did).
+- Brows: family `brow_trace.py` found no seed: both people's brows are joined to the hair through black paint, so the
+  hair mask (black comps > 150 mm2) swallowed them (`brow_unkeep.py` frees a brow box). Groom traces clean, bride
+  traces leak into the hair (hairline removed from the height map). `s2_brows.py` on the groom painted black blobs on
+  the forehead -> DROPPED; r4g brows kept for both (they were clean; the r4 dot came later from spots).
+- `moustache.py`: r3 thin moustache band (owner refused r3 for the chin, not the moustache) by nearest face from
+  parts130_r3 (part -> whole = (v + [0,0,0.8667]) / (130/150), match 0.0000 mm), r4g solid beard kept, each tip joined
+  down to the chin beard by a round stroke W 0.8 mm (art: moustache ends turn down into the beard). NOT protected.
+- `to_parts.py`: r5 labels -> parts130_r5a (= relabel_parts r4g onto parts130_r2) by nearest face centroid (the eye
+  cut splits triangles, so relabel_parts' exact match cannot be used). protect = r5 eye prot, forward faces only.
+- `spots_r5.py` = r4/spots.py that SKIPS declared.json regions. New declared: groom.brow_L_end (one connected
+  13.1 mm2 brow, seen edge-on from a+90). `spots_view.py` renders every finding first (rule from r4f).
+- `teeth_r3.py`: bride mouth box takes the r3 part labels (face-level copy of the r3 sub-triangle teeth).
+Leaks (r4/check_parts.sh): r5b groom 13 / bride 1 -> after spots r5c: groom 7 = 3 buttons + brow tip (all declared),
+bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/compare_r5.jpg.

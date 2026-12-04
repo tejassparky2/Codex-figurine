@@ -51,6 +51,20 @@
     "strand"
    ],
    "_why": "gold sherwani button seen edge-on from the a-40 view: autocheck reads its rim as a gold strand/island on purple (r4g render color/r4/check_r4g/groom_autocheck/a-40_0_1.jpg; false positive since r2, cleanup.json _removed: 'never fix strands on buttons')"
+  },
+  {
+   "id": "groom.brow_L_end",
+   "at": [
+    27.17,
+    -18.04,
+    109.01
+   ],
+   "radius": 1.0,
+   "kinds": [
+    "island",
+    "strand"
+   ],
+   "_why": "inner end of the groom's left brow seen from the a+90 side view: autocheck reads the brow tip as a black island on skin, but it is one connected 13.1 mm2 brow component (r5 check, color/r5/base/spots_groom.png). r4h's spots.py 'fixed' it and cut a skin dot into the brow, which the owner saw (round 4 regression)."
   }
  ]
 }
