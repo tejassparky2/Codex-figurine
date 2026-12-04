@@ -1656,3 +1656,15 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - DATA_MANIFEST regenerated: 23.2 GB left under projects/ + archive/. C: free stays 10.6 GB until the bin is emptied.
   File list: local archive/cleanup_2026-12-04_printed.json.
 - Next: unchanged (couple r5u waits for the owner's OK; family girl/mom/boy READY files).
+
+## 2026-12-04 ~23:20 New account session started (start prompt from docs/START_PROMPT.md)
+- origin/figurines = local master = ee5cf8e: nothing to merge. A plain `git fetch origin` hung (git-remote-https
+  waiting on a credential prompt); `GIT_TERMINAL_PROMPT=0 git -c credential.interactive=never ls-remote` answered at
+  once. Use that form (or fetch the same way) when a fetch sits silent.
+- Skills already in .claude/skills; docs/claude_memory/* identical to the memory folder (54 files): nothing copied.
+- Checked on disk: couple r5u parts + gate_r5u.log + renders/r5u_* present; family print_ready holds only the Dad
+  READY files; Girl / Mom / Boy READY files not made. Boy plan.json is still the UPRIGHT plan (pause 58.00 mm, window
+  41.65-74.34): the -45 deg pause has to be recomputed. Mom gate: FAIL (11 enclosed islands = designed stripes to
+  declare; soles 259/324 mm2 = 79.9 % < 80 %).
+- Next: wait for the owner's word on couple r5u; make the family Girl (0 stops), Mom (0), Boy (1) READY files with
+  tilt_project.py (-45, support base, --fine-from face Z), slice-check headless, gate + verify each.
