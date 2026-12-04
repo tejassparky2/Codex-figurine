@@ -1926,3 +1926,10 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Owner wants Claude + Codex + Gemini to find the best fast + good method: docs/SPEED_QUALITY_CHALLENGE.md (baseline,
   rules, scoring, lanes, both prompts). F1 agent told its lane (mesh, runner, speed, body fixtures G9/B5/B1).
 - Snapshot of F1 code committed so the other worktrees can merge it (scripts/f1/*.py, f1/*.py, *.sh, chain).
+
+## 2026-12-05 ~08:00 fair timing on a shared PC: scripts/bench.py
+- Owner worried wall times mean nothing with 3 agents on one PC. New `scripts/bench.py --name S --tsv T [--lock] -- cmd`:
+  wall_s, cpu_s (whole child tree, psutil polling), others_pct, gpu_pct, lock wait. Tested: a child + grandchild each
+  burning 2 s CPU -> cpu 4.2 s, wall 2.3 s; second --lock run waited 2.0 s for the first. At test time others_pct was
+  80-100 % and GPU 76 % (agents running): exactly why wall time is not comparable now.
+- Rules in docs/SPEED_QUALITY_CHALLENGE.md "Compute and fair timing"; F1 agent told; Codex/Gemini prompts updated.

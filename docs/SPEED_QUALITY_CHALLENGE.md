@@ -72,10 +72,26 @@ What the fast pass still gets wrong, by fixture:
   - Model-specific code is allowed (owner 2026-12-04), but it goes in a job config file and is reported as such.
   - Every winner is re-run on the other replay jobs (white tee, teal bust, family 70th) with Codex's
     `scripts/replay_colouring.py`, so a method that only fits the couple is caught.
-- **Compute.** One PC runs every team, plus the couple r6 worker.
-  - Start heavy steps with `scripts/f1/waitfor.py --ram 3` (and `--orca` before slicing).
-  - Report wall seconds AND say what else was running.
-  - Final times are re-measured by Claude alone on an idle machine.
+- **Compute and fair timing.** One PC runs every team, plus the couple r6 worker, so wall-clock seconds are inflated
+  by whoever else is busy. Owner, 2026-12-05: "how we gonna know the real compare between before and after speed when
+  all sharing". Three layers:
+  1. **Quality numbers do not depend on load.** Fixtures, leaks and the gate verdict are the same on a busy or an idle
+     PC, so the teams can compare quality while sharing.
+  2. **While sharing, compare `cpu_s`, not wall time.** Wrap every timed stage in `scripts/bench.py`:
+     `python scripts/bench.py --name STAGE --tsv times.tsv -- <command>`. It records, per stage:
+     - `wall_s`;
+     - `cpu_s`: CPU seconds of the command and all its children, which sharing barely changes;
+     - `others_pct`: the rest of the machine's CPU load during the run;
+     - `gpu_pct`: whole-GPU load.
+
+     A row with `others_pct` above ~20 is not a clean wall time. Caveats on `cpu_s`:
+     - GPU work is not in `cpu_s`. Report GPU stages by wall time from the idle run (layer 3).
+     - A method that uses more cores shows more `cpu_s` but less wall time. Report both.
+  3. **The final before/after is timed alone.** Claude stops the other agents, then runs each finalist with
+     `bench.py --lock` (a machine-wide lock: one timed run at a time). That is the old chain, the r5u-style
+     method, and the winners, each 3 times; the median counts. Only these numbers go to the owner as "speed".
+  - Start heavy steps with `scripts/f1/waitfor.py --ram 3` (and `--orca` before slicing), so runs do not crash
+    each other for memory.
 - **Checking.** 8-yaw close-ups of every changed area (yaw 0, +-35, +-60, +-90, 180) next to the grey sculpt and the
   approved art. Selftests before and after, with counts.
 - **Repo and cost**
