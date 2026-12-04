@@ -402,3 +402,74 @@ a "front: depth jumps > 0.5 mm" tile per side).
 - (d) A geometry edit (fill the step) is outside the colour job.
 Tools: `sideburn.py` (widen, front_widths), `work/sb_bound.py`, `work/sb_section.py`, `work/sb_cmp.py`,
 `work/sb_sheet.py`, `work/try_sb.py`.
+
+## (k) r6.B1, her right temple / outer eye corner: one designed line (coordinator 2026-12-05) - PASS
+Stage `s_b1k.py work/st_acfix work/st_b1k` (in `run_chain.sh`), bride only, on a 5 mm crop (`crop.on_crop`); the groom
+is copied byte-identical. Output was checked in `out_b1/` first, then promoted to `out/` (old out kept locally in
+`out_r6b_prev/`).
+### What was wrong (measured on out/)
+- The judged skin|black chain is 4.44 mm, from S (the corner where the hanging strand's edge meets the big lock) to E
+  (the base of the black lower-lid flick). Turning about its mean normal n = (-0.522, -0.852, 0.029) (the temple faces
+  Look yaw ~+31): +0.44 rad hidden under the lock (a W notch at S), -0.49 rad along the visible temple, +0.32 rad at the
+  flick. Excess 0.99 rad = wiggle 0.223 rad/mm (limit 0.12), rms 0.018 mm, 1 fragment.
+- Seen along n the chain is a gentle S, at most 0.21 mm off the straight chord S -> E, plus black teeth (< 0.14 mm) under
+  the protected lash end at E and one 0.03 x 0.3 mm skin sliver between the lash end and the black lower-lid strip.
+- Not sculpt: in the grey rows of `report/K_B1.jpg` this edge crosses smooth temple skin between the strand and the
+  lash wing (the black wedge is design A from (f2): hair-black joining the strand to the wing); no crease there asks
+  for the S. Nothing declared; fixture point, radius and limits untouched.
+### What was done
+- L1 line: the plane through S and E that contains n, so seen from n the edge is straight (zero turning about n).
+  Faces within 0.45 mm of the old chain, unprotected skin / black: black on the eye side, skin on the other, conforming
+  cut along the plane. 223 faces cut, +412 faces; 0.247 mm2 skin -> black, 0.128 mm2 black -> skin; the edge moved at
+  most 0.21 mm.
+- L2 flick end, seen along n, window r 0.55 mm: black teeth opened (0.07 mm), skin slivers closed (0.05 mm), blur
+  0.04 mm, cut along the mask (`relief.paint_h`); 0.009 mm2 changed in view, +358 faces.
+- L3 the skin sliver, seen from the front, window r 0.3 mm, closing 0.04 mm only; 0.009 mm2, +54 faces.
+- L4 crumbs: the first export's print_gate counted 3 more specks than before (islands 178 -> 181, specks 157 -> 160).
+  They were 3 pieces of 1.8e-5 .. 8.2e-5 mm2 that the L2 / L3 projected cuts left on faces hidden from their view
+  (1 black in skin, 2 skin in black, all unprotected). L4 flips same-label pieces < 0.001 mm2 within 0.9 mm of the
+  L2 / L3 windows to their skin / black neighbour: exactly those 3 (4 faces), geometry identical.
+- Protected faces (designed eye) and white never change: protected area per label identical; protected face count
+  126,778 -> 126,785 (children of split faces).
+- The skin temple wedge between the eye wing and the hair stays skin (the art has skin there). Its sharp tip at yaw -35
+  / -50 is the foreshortened ~90 deg corner of the wedge (the temple is seen 66-81 deg off its normal there).
+### Numbers
+- r6.B1: FAIL (wiggle 0.223, rms 0.018, 1 fragment, 4.44 mm) -> PASS "clean" (wiggle 0.002, rms 0.002, 0 fragments,
+  4.03 mm). Fixtures 42 / 43 -> 43 / 43 (`fxq.py out_b1 all`, 7-8 s), no other verdict changed.
+- Bride faces 1,786,902 -> 1,787,726 (+824); edges (0, 0); weld-degenerate 0, non-manifold 0 (`work/weldgate.py`),
+  shortest edge 2.8e-4 mm.
+- Label areas: skin -0.150 mm2, black +0.150 mm2; white, gold unchanged.
+- `work/acgate.py` bride: 353 -> 349 findings, 0 leaks >= 0.5 mm2, 1 declared (bride.strap_foot); 67 s.
+- `eyeguard.py out out_b1`: her right eye worst 22 px at yaw -35 (12 at yaw 0, 2 at +35, 2 at -60, 0 elsewhere), her
+  left eye 0. Every changed pixel is on the outer edge of the black wing, i.e. the new temple line beside the lash;
+  white, iris and catchlight untouched. Sheet `report/K_eyeguard.jpg`.
+- Stage time 2.3 s (crop 1.8 s); the whole spot work used crops of 63 k faces.
+### Tried and dropped
+- L1 alone (variant a): straight line but black teeth left under the lash end and the skin sliver at E
+  (`work/b1k/teeth_a.jpg`, `flick_a.jpg`).
+- L3 with an opening (like L2): it ate the thin black lower-lid strip beside the white (a square skin notch at yaw
+  -20 / -35). L3 now closes only.
+- L3 centred on the front-most face at the sliver's (x, z): that face lies 0.4 mm in front of the sliver, so the 3D
+  window missed it. Centre picked from the front-view face ids instead ([-15.376, -15.421, 92.985]).
+- Option d (NOT applied, for the coordinator): move S 1.0 mm down the strand edge, so the line starts lower and the
+  wedge tip seen at yaw -35 / -50 is gone. Fixture PASS, but +1.33 mm2 black and, from the front, more black at the eye
+  corner than the art. With 1.6 mm it FAILS (a 0.09 mm2 skin island). Sheet `report/K_option_d.jpg`
+  (out | chosen | d 1.0 | d 1.6).
+### Sheets
+- `report/K_B1.jpg`: two spots (3 mm and 1.6 mm half-width), grey | before | after at yaw 0, +35, -35, +60, -60.
+- `report/K_face.jpg`: front face close-up, grey | before | after.
+### Export + gate (models/parts_r6 from out_b1; the r6b export moved to models/parts_r6b_prev)
+- `SRC=color_r6/out_b1 LOG=gate_r6c.log bash projects/couple_gown_sherwani/color_r6/export_gate.sh` (the script now
+  takes SRC / LOG; defaults as before). Log `models/parts_r6/gate_r6c.log`: **GATE PASS**.
+  - circles 43 of 43 (r6b: 42 of 43); objects PASS; readback paint == labels both parts.
+  - autocheck bride 349 findings (r6b 353), 0 leaks >= 0.5 mm2, 1 declared; groom 504, 0 leaks, 8 declared (unchanged).
+  - print_gate --slice PASS both. Bride islands 178, specks 157 / 2.06 mm2: the same as r6b.
+  - verify_3mf passed both: bride 1,787,726 faces, 71.62 x 68.08 x 117.59 mm, watertight, 1 body, 4 paint codes;
+    groom 3,387,224 faces, unchanged.
+  - Times: export 29 s, gate 266 s, verify 29 s + 66 s.
+- Groom: every member of the groom 3MF has the same md5 as in `models/parts_r6b_prev` (only the zip time stamps
+  differ); groom npz md5 identical to r6b.
+- First export (before L4; Claude Code crashed while its verify step ran): it finished GATE PASS too, but with 3 more
+  specks. Its gate log, gate json and verify logs are kept in `models/parts_r6_b1k_v1/`. That gate log also shows a
+  `bench.py` monitor-thread error, "paging file is too small" (RAM was short around the crash). Its gate checks still
+  all ran.
