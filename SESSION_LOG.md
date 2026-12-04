@@ -1748,3 +1748,20 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
     output on both couple parts, bride 2.3 -> 0.9 s, groom 4.0 -> 2.2 s. Export total was 42.6 s (25 s writing the two
     part files one after the other).
   - selftests: gate 19/19, build 49/49, pipeline 99/99, p2 105/105, selftest 25/25, consolidate 25/25.
+- 2026-12-05 ~02:00 Forma: owner asked whether "forma 3d engine" speeds us up and added it as an MCP server. It is
+  github.com/wrong-nebula/forma (npm `forma-3d`; the name `forma-3d-mcp` in the owner's command is NOT on npm: a 404,
+  and `npx -y` would run whoever registers it later). Installed user-scope, pinned:
+  `claude mcp add-json -s user forma '{"type":"stdio","command":"cmd","args":["/c","npx","-y","-p","forma-3d@0.4.5","forma-3d-mcp"]}'`
+  (status Connected; scripts read first: no network, writes only exports). The 2.1.123 CLI rejected `--transport` /
+  `--scope` before `--` from both shells; add-json worked. Verdict: a CAD/CSG engine (boxes, booleans, bevels, text,
+  fast CPU preview, wall-thickness `inspect`); no per-face labels, no paint_color, so it does not speed up colour
+  rounds. Possible uses: base text/CSG, a second-opinion wall thickness for fragile parts (untested on 3 M faces).
+- 2026-12-05 ~02:05 Tripo polycount (owner screenshot, 5 M): advice = generate at ~2 M (Ultra Mesh, 4K, Remove
+  Lighting kept). Evidence EXP-066: 1.4 M @ 0.18 mm edge cleanest; 0.83 M worse; 0.21 M ragged eyes/hairline. 5 M vs
+  2 M never measured; every local step scales with faces (couple whole 4.1 M, groom part 3.4 M). Not below ~1.5 M.
+- 2026-12-05 ~02:10 couple r6 worker (aa22c7c00bf2aee67) had been killed by the app mid group (f); checkpoint
+  color_r6/out 01:31 (groups G8, G6, G7, B5/B6, brows, hairlines B3/G1/G2 done; B1/B4 blocked by the eye protect
+  window). Resumed with: (1) decision: shrink the bride's eye protect to the designed eye components only (lash band,
+  spikes, white, iris, catchlight), fix the released wedge/slivers at both outer corners, rebuild protect, r5 eye
+  fixtures must still pass; (2) then G3 beard, G4 collar specks, G5 cuff; (3) speed rules: crop/splice per spot,
+  GPU face geometry, Numba loops, pmap (2-3 GPU workers), rerun only changed stages, timing per try in REPORT.md.
