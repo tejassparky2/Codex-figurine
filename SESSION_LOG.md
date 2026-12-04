@@ -1811,3 +1811,17 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   faces. G3 serrations smoothed (beard area 18.852 -> 18.856 mm2), G4 fixture-safe line + one Hermite curve over the
   notch (0.145 mm2; r5.G6 collar/neck, r5.S3, r5.S2, r6.G4 pass). Left: two 0.1 mm sculpted purple fins. Group 13 s
   (crops 456k / 729k faces). Next G5 cuff.
+- 2026-12-05 ~04:30 review of the Codex + Gemini improvement branches (owner: "see if they made anything useful").
+  Worktrees ../figurines-codex [codex/pipeline 94c8a76] and ../figurines-gemini [gemini/pipeline c905339]; logs
+  docs/experiments/{codex,gemini}.md there. NOT merged yet.
+  - Codex: replay benchmark scripts/replay_colouring.py (scores any method on the early models of 4 jobs against
+    their owner circles); guarded speck cleanup scripts/edge_cleanup_trial.py --protect-rims. Results: couple islands
+    12 -> 8, family 136 -> 115, circles unchanged; kept the teal watch hand (310 faces) and removed 0.64 mm2 of neck
+    marks; sliced gate PASS on the late teal. Narrow crease cut dropped (family lost a circle, more islands); shoe
+    restore dropped (broke r5.S7). Verdict: benchmark useful; cleanup a small optional gain.
+  - Gemini: scripts/face_trace.py (automatic heads 10/10, eyes / catchlight / lash / teeth / brows, no per-job
+    coordinates, about 40-50 s), face_bench.py, selftest_face_trace 29/29. Claims: white tee 0/3 -> 3/3 from the early
+    model, couple face fixtures 3/4, eye L/R area difference 52 % -> 1.4 % on the family. Not sliced or gated. My look
+    at its couple head sheets: eyes and teeth good; the groom's brows are jagged blobs, the beard and hair edges are
+    unchanged (out of its scope). Verdict: eyes + teeth are a strong candidate for F1's automatic first pass; brows not
+    ready. F1 asked to try it on eyes + teeth (read-only from the worktree).
