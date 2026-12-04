@@ -2006,3 +2006,11 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   683 layers, 7 h 07, 630 changes, 85.1 g): 56 min saved. Saved for the future: verify_3mf.py now FAILS a file whose
   layer_height differs from its preset name without being listed in different_settings_to_system (tested: old file
   FAIL, v2 pass; selftest 25/25); RULES 5.13 + memory print-tilt-face-up updated.
+
+## 2026-12-05 ~11:50 tee jeans base re-sent (rebuilt after the clean-up)
+- The clean-up had deleted base/WhiteTeeJeans-base-U1.3mf (3MF rule kept only READY files: lesson, bases are print
+  files too). Rebuilt: upright figure recovered from READY-v2 (trimesh, untilt +45 deg, 47.14 x 50.5 x 130 = original
+  bounds) -> `fig.py base ... --text "ANJAN — EST. 1998" "Gym is life. Business is the dream." "Sneakers are the
+  weakness" --name WhiteTeeJeans-base --render`. Result identical to 2026-12-04: 9,950 faces, base 125 x 82.8 x 22,
+  plaque 98.7 x 22.2, foot contact 204.0 mm2, offset [0.07, 7.38, 21.0]; verify_3mf pass. T1 Black, T2 White, no
+  pauses, no supports, flat. Old fit/base json kept as *_2026-12-04.json.
