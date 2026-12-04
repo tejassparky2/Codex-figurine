@@ -2027,3 +2027,9 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Couple r6 export + gate (`color_r6/export_gate.sh`, gate 342 s): GATE FAIL, 42/43 fixtures; only r6.B1 bride R
   temple hair edge (wiggle 0.22 rad/mm, 1 fragment over 4.4 mm). All other checks PASS (autocheck 0 leaks both,
   print_gate --slice PASS both, readback, objects). Not sent; next: smooth that hairline and re-gate.
+
+## 2026-12-05 ~12:40 couple r6: last fixture r6.B1 handed to a new Opus xhigh worker
+- Owner asked why the couple is still not fixed. State: 42/43 fixtures, every other gate check PASS; r6.B1 (bride
+  right temple / outer eye corner hairline, wiggle 0.22 > 0.12 rad/mm) was left by the previous worker. New worker:
+  designed smooth hairline traced on the sculpt, eye protect kept, outputs in color_r6/out_b1, re-export + gate,
+  REPORT.md section (k). Renders go to the owner only on GATE PASS; READY files only after the owner's OK.
