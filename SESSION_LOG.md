@@ -1392,3 +1392,5 @@ the shared board.
   of this". JOB.yaml (120 mm; Apricot, Black, Pure White, Royal Blue: 4 heads), art checklist (fail: ripped jeans,
   fuzzy beard), ChatGPT edit in Chrome -> `art/front_chatgpt_v1.png` (plain jeans, solid beard; new small skin gap
   under the lip). Sent with a side-by-side. Waiting: owner OK on the art + Tripo spend. Bust beard choice still open.
+- 2026-12-04 white_tee_jeans: owner "Let that patch be in pant" -> art v2 (ChatGPT, off the pristine input): rips kept,
+  drawn as clean bold patches; beard solid (skin crescent under the lip again, flagged). Sent compare. Waiting: OK + spend.

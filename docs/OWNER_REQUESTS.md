@@ -140,3 +140,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   give one a loud display colour and tell the owner which spool it stands for.
 - 2026-12-04 (new job white_tee_jeans): Pixar art + "Make 3 mode of this" -> read as "make a 3D model". Art cleaned in
   ChatGPT (plain jeans, solid beard); waiting for approval of the art + Tripo spend.
+- 2026-12-04 (white_tee_jeans): "Let that patch be in pant" -> keep the ripped patches on the jeans; art v2 made with the
+  rips drawn as clean bold patches (print white on blue); beard solid. Waiting for approval + Tripo spend.

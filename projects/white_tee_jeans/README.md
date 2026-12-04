@@ -15,3 +15,11 @@ teeth, eye whites), Royal Blue jeans (owner to confirm vs Light Blue). 4 colours
 - Result `art/front_chatgpt_v1.png` (1265x1244), compare `art/compare_chatgpt_v1.jpg`: jeans plain; beard solid.
   Change to flag: a small skin gap now separates the lower lip from a small chin tuft (was one full beard).
 - Waiting: owner approval of this file + the Tripo spend (HD ~70 cr as on the bust). Nothing spent.
+
+## 2026-12-04: owner "Let that patch be in pant" -> keep the jean rips
+- New ChatGPT edit off the pristine input (chat "Edit Image Details"): rips kept in the same places and size, drawn as
+  clean bold patches (light patch + 3-4 thick white threads, no frayed fibres); beard solid black.
+  `art/front_chatgpt_v2.png` (1254²), compare `art/compare_chatgpt_v2.jpg`.
+- Print plan for the patches: Pure White on the Royal Blue jeans (no cream spool): white bars with blue between them.
+- ChatGPT again opened a skin crescent under the lower lip above a chin tuft, though the prompt asked to keep it
+  filled. Flagged to the owner. v1 (plain jeans) kept in art/.
