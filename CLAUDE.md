@@ -67,6 +67,25 @@ local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jso
 - Never fix autocheck "strands" on buttons (false positives, `cleanup.json` `_removed`). autocheck --fix with a protect
   mask wrecked both eyes in r3 (discarded).
 
+### Couple round 4 progress (2026-12-04 ~18:00, owner: "they looks so jagged and both pupil white dot should be looking same side as art"; circled the chin skin patches: "art has hair here but model don't")
+- Catchlight on the art's side: UPPER LEFT on both eyes of both people (`catch_side: -1` in `color/r4/design.json`).
+- DONE designs (`color/r4/design_head.py NAME`, params `r4/design.json`, output `r4/NAME/cls.npy`, `design_grid.png`):
+  groom = solid beard over the whole chin (lips = two designed arcs, RULES 4.3), brows re-smoothed, eyes RULES 4.9;
+  bride frame computed from her irises + face normal (`r4/frames.json` bride), eyes traced from the texture sclera in an
+  ellipse round each iris (`eye_from_tex`, `eye_ellipse`, `lid_smooth`), irises at the texture iris (`iris_at_tex`),
+  teeth crescent. Tried and FAILED on the bride: label-component openings (white wings in the lash flicks); lips by
+  pinkness (G-B) on the groom (lips too thin, beard climbed the cheeks); a 1.2 mm closing at 80 px/mm (minutes: now
+  done at 20 px/mm); smoothing inside a box (cut rectangles into the hair: smooth on the whole image, apply in the box).
+- Paint order (decal_refine cannot run on the whole mesh before relabel_parts: relabel needs identical triangles):
+  1 `r4/apply.py whole/final_r2v.npz whole/final_r4a.npz` (levels 0 repaint per head) ->
+  2 `relabel_parts.py whole/final_r4a.npz parts130_r2 parts130_r4a` (prints the z shift DZ) ->
+  3 `r4/part_decal.py parts130_r4a parts130_r4 DZ` (eyes + teeth at --levels 2 per part, protect mask) ->
+  4 export / gate / verify / tilt_project (+ `--fine-from`, support base) / preview_sheets.
+- Dot (owner's assistant) finding, NOT fixed: an art-vs-model agreement checker ignores mismatches within 0.35 mm of
+  ANY edge, including edges made by the bad paint itself, so a streak thinner than ~0.7 mm escapes. Fix: build the
+  tolerance band from the target (art) edges only; add the boy's blue streak behind the glasses as a fixture (clean
+  passes, streaked fails). Find the script with `grep -rn edge_tol_mm` (not in scripts/; likely Codex-figurine).
+
 ### New owner rules on 2026-12-04 (all in docs/RULES.md)
 - Sizes 130 / 150 / 180 mm only, never 120 (9.12). `fig.py export` does not scale: scale the npz, circles.json and
   declared.json first. Areas grow x1.17 from 120 to 130: islands just under 0.5 mm2 cross the gate limit; declare them
