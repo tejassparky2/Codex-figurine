@@ -1993,3 +1993,12 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   widen: 0.342 -> 0.342 mm, ragged). Coordinator decision: declared `groom.sideburn_R` (reason in declared.json).
   Left sideburn fine (1.76 mm). Re-export to models/parts_r6 (old in parts_r6_prev) + gate --slice --jobs 2 + verify:
   color_r6/export_gate.sh (timed with bench.py).
+
+## 2026-12-05 ~11:20 READY files sliced all-0.16 in the Orca GUI: fixed
+- Owner's GUI slice of WhiteTeeJeans READY: 683 layers to 109.32 mm = all 0.16 (first 0.20), 7 h 07; the preset box
+  showed "* 0.16mm Standard". Cause: tilt_project.py set layer_height 0.2 in project_settings but did not list it in
+  different_settings_to_system[0], so the GUI reset it to the 0.16 preset (the CLI slice reads the value: 6 h 18).
+  The 65-110.35 mm range at 0.16 was then a no-op. Fix in tilt_project.py (adds layer_height to the list);
+  WhiteTeeJeans-...-READY-v2.3mf patched the same way (verify_3mf pass). Expected in the GUI: about 602 layers
+  (325 at 0.20 to 65 mm + ~277 at 0.16). NOT yet confirmed in the GUI by the owner. Teal and family READY files have
+  the same issue if opened in the GUI.

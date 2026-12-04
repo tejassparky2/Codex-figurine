@@ -101,7 +101,15 @@ cg = ('<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate
 lcr = None
 if a.fine_from is not None:
     cfg["layer_height"] = f"{a.coarse:g}"
-    top = float(Q[:, 2].max() - Q[:, 2].min()) + 1.0
+    # Orca's GUI keeps only the keys listed in different_settings_to_system[0] as changes to the named print preset
+    # and resets every other key to the preset value. Without this the "0.16mm Standard" preset put the whole body
+    # back to 0.16 (owner's GUI slice 2026-12-05: 683 layers, 7 h 07). The CLI reads layer_height directly.
+    dif = cfg.get("different_settings_to_system")
+    if isinstance(dif, list) and dif:
+        keys = [k for k in dif[0].split(";") if k]
+        if "layer_height" not in keys:
+            dif[0] = ";".join(sorted(keys + ["layer_height"]))
+    top =float(Q[:, 2].max() - Q[:, 2].min()) + 1.0
     oid = a.range_id or "1"   # 1-based object index; the model id (2) was ignored by Snapmaker Orca (tested 2026-12-04)
     lcr = (f'<?xml version="1.0" encoding="utf-8"?>\n<objects>\n <object id="{oid}">\n'
            f'  <range min_z="{a.fine_from:.4f}" max_z="{top:.4f}">\n'
