@@ -1591,3 +1591,14 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - 6 new fixtures (side views, make_fixtures yaw specs): r5m 16/22, r5n 22/22.
 - Watch kept: black strap + black dial (art: black strap, silver rim, dark dial; silver/white not loadable below the
   76 mm pause). Edges smoothed only.
+- 2026-12-04 ~23:00 DISK CLEANUP (owner: "Please delete all unwanted files old models", then "delete if don't effects our
+  script or pipeline"). C: had 0 MB free (the r5n render failed). Deleted ~13 GB, only what no script / ops file reads:
+  couple parts130_r2v, r4, r4a-g, r4*_raw, r4g_p, r5a-d, r5f-l, r5n + t1-t11 tests; whole/final_r2t, final_r4b-e, r4e_a,
+  r5f-l/r5k/r5n merges, t*.npz; r4/_*.npz, r5/base/*.npz; models old_r4a/b, parts_r2b/r3/r4/r5/r5k; white_tee_jeans
+  models/old_r1, old_r2_120, old_r2a, old_r3a_130_nodecl; teal_shirt_bust models/old_r2-r6_120. KEPT because something
+  reads them: parts130_r2/r2u (relabel), r3 (moustache.py, teeth_r3.py), r4h (run_r4.sh), r5e (restore ops),
+  final.npz/final_r2*/final_r2v/final_r4a/final_r4g/cs*.npz, family models/parts/old (grandma chain_r17_3p.sh),
+  couple_garland print_maroon_old (art_warp.py), family_portrait_compare glasses candidates (fragile-glasses evidence).
+  All Tripo GLBs, tasks.json, approved/, input/, sent and printed files kept. Free: 0 -> 13 GB. DATA_MANIFEST regenerated.
+- Gate r5r (r5n + nape flecks, beard back edge declared): GATE PASS, 22/22 fixtures. r5s = r5r + right temple hairline
+  side_decal (yaw 60, sigma 0.6): gate running.

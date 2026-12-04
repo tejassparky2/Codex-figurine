@@ -65,6 +65,19 @@
     "strand"
    ],
    "_why": "inner end of the groom's left brow seen from the a+90 side view: autocheck reads the brow tip as a black island on skin, but it is one connected 13.1 mm2 brow component (r5 check, color/r5/base/spots_groom.png). r4h's spots.py 'fixed' it and cut a skin dot into the brow, which the owner saw (round 4 regression)."
+  },
+  {
+   "id": "groom.beard_back_edge",
+   "at": [
+    38.63,
+    -6.51,
+    92.63
+   ],
+   "radius": 1.2,
+   "kinds": [
+    "strand"
+   ],
+   "_why": "left jaw beard back edge seen edge-on from behind (autocheck a+180 view): the beard rim on the jaw reads as a 1 mm2 black strand along the neck silhouette. Real geometry, not a leak: removing it (backward-facing beard faces -> skin, r5q) put skin stripes between the sculpted beard tufts; two sub-triangle cuts from yaw -150/180 did not change it (grazing faces). couple r5r, 2026-12-04"
   }
  ]
 }
