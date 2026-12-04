@@ -223,3 +223,65 @@ is not comparable). Then:
 - update "PROPOSAL FOR MERGE";
 - commit specific paths only; push gemini/pipeline.
 ```
+
+## Codex round 3 (2026-12-05, after Codex round 2)
+
+Round 2 result (docs/experiments/codex.md in `codex/pipeline`, commits 4ead906, ef527ef, ae896f7):
+- `weld_safe.py`: early family 2 -> 0 post-weld degenerates, paint kept exactly; late family r15 withheld (3,678 -> 692).
+- Target-only tolerance: the boy's glasses streak 0.0000 -> 0.7792 mm2 (now fails as it should).
+- Protected crease cut 0.40 mm: couple 15 -> 17/43, autocheck 3,154 -> 2,959 over four jobs, 0 regressions; bride
+  print subgate still FAIL (3 enclosed islands >= 15 mm2), groom +2 small islands.
+- Not done: the branch never merged the challenge (2d39023, F1 3ed1faf, restore 9420054), so nothing ran in the F1
+  fast runner, no bench.py times, and lane task 1 (leaks to 0 in seconds) was not started.
+
+```
+Codex round 3. Your round 2 was good: weld_safe.py, target-only tolerance (the boy's streak now fails) and the
+0.40 mm protected crease cut (couple 15 -> 17/43, 0 regressions). Now put them into the fast pass and make it clean
+and fast.
+
+Start:
+- git fetch origin; git merge origin/figurines. You are behind: the challenge (docs/SPEED_QUALITY_CHALLENGE.md),
+  F1 results (docs/F1.md) and the white tee + teal restore (9420054) are not in your branch yet.
+- Read docs/SPEED_QUALITY_CHALLENGE.md (shared rules, scoring, your lane), docs/F1.md (Results + Recommendation),
+  your docs/experiments/codex.md.
+- Work only in C:\Users\tejas\Documents\figurines-codex on codex/pipeline.
+- Memory: this PC crashed twice today with all teams running (commit memory nearly full). Start every heavy step with
+  scripts/f1/waitfor.py --ram 3 (and --orca before slicing). One heavy run of yours at a time.
+
+1. Run in the shared benchmark, timed.
+   - Copy projects/couple_gown_sherwani/f1/run_fast.sh to run_fast_codex.sh in your worktree. Arms (meshes) only on
+     this PC: C:\Users\tejas\Documents\figurines\projects\couple_gown_sherwani\f1\arms\. Use b0 (Bambu level 0,
+     0.95 M) and d800 (0.81 M): F1 recommends these densities. Read them, never commit them.
+   - Swap in ONLY your stages: crease_cut.py (0.40 mm, protect mask) and weld_safe.py after cleanup. Leave the face
+     stage as it is (Gemini's lane).
+   - Wrap every stage in scripts/bench.py (--tsv times.tsv); report cpu_s, wall_s and others_pct.
+   - Baseline to beat (F1, fast_b0): 14/43, leaks 2 / 1, bride print_gate FAIL on 4 micro-edge triangles after the
+     weld, groom part 1,037,746 triangles (over 1 M = slicer simplify prompt), cleanup cpu 322 s.
+
+2. Leaks to 0, in seconds (lane task 1, not started yet).
+   - The fast pass must end with 0 undeclared autocheck leaks >= 0.5 mm2 on both parts and no enclosed paint island
+     >= 15 mm2 off a crease (the bride print subgate failure).
+   - Must not flip any passing fixture and must not erase designed small features (keep the matching-rim guard).
+   - Target: cleanup <= 60 s cpu at 0.95 M (it is 322 s; 908 s at 2.4 M). scripts/speed.py has CuPy, Numba,
+     crop/splice.
+
+3. Stay under 1 M triangles per part.
+   - The chain's contour split + decal_refine doubles the faces (b0: 948,652 -> 1,766,874 whole). Find where the
+     extra faces come from and keep each exported part under 1,000,000 triangles without losing labels or fixtures
+     (merge coplanar same-label slivers, or refine only where a boundary crosses a face).
+
+4. weld_safe on clusters.
+   - Late family r15 was withheld (3,678 -> 692 degenerates, 41 non-manifold). Make the repair handle interacting
+     weld groups, or prove it cannot and say what the cut stage must stop producing instead (fix at the source).
+
+5. Replay comparisons after the restore.
+   - The white tee and teal inputs were rebuilt (100.000 % paint agreement with the READY files, new sha256), so
+     replay_colouring.py --against an old summary refuses (hash mismatch). Add a content check: accept a changed
+     input when face labels agree within a tolerance, record old + new hashes in the summary.
+   - Then re-run your best version on all replay jobs (couple, family, white tee, teal).
+
+Report each run in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks, seconds incl. cpu_s) and
+what failed, plus 8-yaw close-ups (0, +-35, +-60, +-90, 180) next to the grey sculpt for every changed area.
+Selftests before and after with counts. Update "Proposal for review". Commit specific paths only (never meshes,
+npz/npy, renders); push codex/pipeline.
+```

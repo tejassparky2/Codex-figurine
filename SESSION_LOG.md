@@ -2065,3 +2065,14 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   (e.g. an --allow-input-change flag that records old/new hashes, or matching by content within a label tolerance).
 - Selftests: selftest 25, p2 105, gate 19, pipeline 99/99, build 49/49, consolidate 25/25, fragile 32/32 (slices ran),
   face_trace 29/29, all pass (selftest_build_gaps is a group of selftest_build, no own output).
+
+## 2026-12-05 ~13:20 page file raised; Codex round 3 prompt
+- Claude Code crashed twice today. No crash event in the Windows logs; commit memory was 3.3 GB free of ~28 GB
+  (15.7 GB RAM + 12.5 GB page file, peak 7.4 GB): Gemini face_trace 4.7 GB, Claude windows ~5.5 GB, couple gate/Orca.
+  Owner OK ("Yes do the 1"): page file set to 16384-32768 MB on C: (was system-managed), via an elevated script
+  (UAC); active after the next restart.
+- r6.B1 worker: had cut the hairline (color_r6/out_b1, L1-L3, 1,787,726 faces, edges 0/0) and started the gate when
+  Claude Code crashed; resumed, gate re-running in the background.
+- Codex round 2 read (weld_safe, target-only tolerance, crease cut 15 -> 17/43); it never merged the challenge, so
+  no fast-runner times and lane task 1 not started. Round 3 prompt in docs/SPEED_QUALITY_CHALLENGE.md
+  ("Codex round 3"). Gemini still in its last phase (face_trace running on the couple).
