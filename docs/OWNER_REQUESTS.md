@@ -133,3 +133,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   Tan = Dad's khaki shorts (turnaround sent). "tab is pla mate beinge?" -> yes: the shelf "Tan" spool is PLA Matte
   Beige (the same spool as the bust skin). SHELF hex Tan/Matte Beige #C9AE8F (estimate; was Numakers Tan #976E52, too
   dark). The hex only changes the slicer display; the printer prints whatever is on the head.
+- 2026-12-04 (family 70th): "which has more gram skin or matte beige" -> skin 25.83 g vs beige 15.86 g (owner's slice).
+  "for dad one i am confused which is beige and which is skin so make beige pink i will select begine for pink when i
+  let it print" -> `Family70-Dad-U1-tilt45-READY-pink.3mf`: only the display colour of filament 3 changed
+  #C49A6C -> #FF4FA3 (pink); geometry, paint, settings, tilt identical. Rule: when two spools look alike on screen,
+  give one a loud display colour and tell the owner which spool it stands for.
