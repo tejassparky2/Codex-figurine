@@ -178,3 +178,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 ~03:45: "Then take that tool from opensouce and use them why build which already there and working" -> rule for F1 (and in general): use existing open-source tools as they are (Bambu Studio's simplify, built unchanged; pymeshlab as fallback) and write only glue code.
 - 2026-12-05 ~03:50: "Don't build from scratch which is already there openso" -> use ready-made installed tools (pymeshlab, prebuilt wheels) as they are; no compiling, no rewriting; only glue code.
 - 2026-12-05 ~04:00: "And yes alsp reduce the polycount in tripo while generating" -> rule: Tripo at ~2 M polycount (not 5 M), never below ~1.5 M; further reduction locally before colouring (F1). RULES 8.7, memory tripo-h35-preview.
+- 2026-12-05 ~04:10: "Yeah use bambu opensouce tools for detailing level simplify" -> F1 uses Bambu Studio's own simplify code, compiled unchanged, with its 5 detail levels.

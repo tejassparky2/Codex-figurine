@@ -1802,3 +1802,12 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - 2026-12-05 ~04:00 owner decision: Tripo polycount ~2 M from now on (was the 5 M default), never < ~1.5 M; Ultra Mesh,
   4K, Remove Lighting stay on. RULES 8.7, memory tripo-h35-preview (+ MEMORY.md line, copied to docs/claude_memory).
   Lower only locally before colouring, by F1's numbers.
+- 2026-12-05 ~04:10 owner: "Yeah use bambu opensouce tools for detailing level simplify" -> final: F1 compiles Bambu's
+  QuadricEdgeCollapse.cpp UNCHANGED (MSVC Build Tools 2022 is installed: C:\Program Files (x86)\Microsoft Visual
+  Studio\2022\BuildTools; Bambu Studio CLI has no simplify) into tools/bambu_simplify/ (AGPL headers + LICENSE), the 5
+  detail levels from GLGizmoSimplify.cpp as they are; texture by closest point on the original (glue). Sanity check:
+  teal bust level 2/5 = 1,870,540 -> 178,542 in the owner's screenshot. Fallback pymeshlab if blocked > 45 min.
+- 2026-12-05 ~04:10 couple r6 beard group checkpointed: 41/43 fixtures (fails r5.S6, r6.B1), edges 0/0, groom 3.39 M
+  faces. G3 serrations smoothed (beard area 18.852 -> 18.856 mm2), G4 fixture-safe line + one Hermite curve over the
+  notch (0.145 mm2; r5.G6 collar/neck, r5.S3, r5.S2, r6.G4 pass). Left: two 0.1 mm sculpted purple fins. Group 13 s
+  (crops 456k / 729k faces). Next G5 cuff.
