@@ -263,3 +263,86 @@ Still failing: r5.S6 watch rim (coordinator decision in group G7: the gold rim w
 old point is no longer gold) and r6.B1 (her right temple / cheek hair edge: wiggle 0.64 -> 0.22 rad/mm, 7 fragments
 over 11.3 mm -> 1 over 4.4 mm; what is left is the U-turn round the protected lower-lid flick tip plus a 0.3 mm step).
 Full tables: `work/fx_r5u_final.txt`, `work/fx_out_final.txt`.
+
+## (i) Gate fixes after the r6 export (coordinator 2026-12-05: gate FAIL)
+Gate log `../models/parts_r6/gate_r6.log`.
+### 1. Degenerate triangles after the slicer-style weld (print_gate: bride 2, groom 90; r5u 0)
+- Reproduced on the npz with `work/weldgate.py`, which does print_gate's own weld (np.round(V, 4)) in the gate's frame.
+  The npz -> 3MF transform (tilt -45 + plate offset) was fitted from the r6 export, max error 5e-7 mm. v1 out gave
+  bride 2 / groom 94 degenerate faces. Frame-free: 18 / 464 faces with an edge < 1.8e-4 mm (min 4.5e-5 / 1.05e-5 mm);
+  9 / 276 vertex pairs closer than 1.8e-4 mm.
+- Where they came from (edges < 1e-4 mm per stage):
+  - Bride: r5u 0, B5/B6 necklace 4, hairlines 10, then 10 to the end.
+  - Groom: r5u 0, G7 watch 24, hairlines 30, brows 30, G4 beard 229 (800 smoothing steps + the notch cut), cuff 229.
+  - Every stage cuts through the one routine `cut.split`. It clipped the cut point only RELATIVELY (t in
+    [0.03, 0.97]), so on short edges, including edges made short by an earlier cut, the new vertex landed
+    0.01-0.1 um from an end.
+- Fix at the source, `cut.py`:
+  - A cut point within 1 um of an end of its edge snaps onto that vertex: no new vertex, and the contour passes through
+    the vertex.
+  - No new edge may be shorter than 2.5e-4 mm (the weld can merge two points closer than sqrt(3) * 1e-4 = 1.73e-4 mm).
+    A face that would get one is not split: its crossings snap to their nearer ends, iterated until clean.
+  - New triangulation cases: cut along an edge, chord vertex -> point, face kept whole. Orientation is kept.
+  - The old version is in `work/cut_r6v1.py`.
+  - Test (`work/test_cut.py`, 4 wiggly fields on the 210 k-face G4 crop of r5u):
+    - old: 14-80 new edges < 2.5e-4 and up to 4 weld-degenerate faces in 4 random frames;
+    - new: 0 and 0;
+    - both: area on each side within 1.5e-4 mm2, the same border edges, 0.02-0.04 s.
+- Whole chain re-run from r5u: 3 min 45 s.
+  - Label area per colour vs the old cut: at most 0.006 mm2 per part.
+  - Fixtures identical.
+  - Gate frame: degenerate after weld 0 / 0, non-manifold after weld 0 / 0.
+  - Frame-free: min edge 2.84e-4 / 1.86e-4 mm (the groom's value is r5u's own), 0 vertex pairs < 1.8e-4 mm.
+### 2. Autocheck leaks >= 0.5 mm2 (bride 5 strands, groom 1 strand + 1 island)
+`work/acgate.py` runs the gate's own autocheck call on the npz with the same declared.json logic. It reproduced the
+gate: bride 454 findings / 5 leaks, groom 504 / 2. `acspot.py` uses the gate's cameras (autocheck.tiles + analyse) at
+one spot and gives each finding's faces and its mesh measurements.
+- Bride N1 / N2, the necklace ends (5 strands):
+  - The B5/B6 bead band (cut from the front and from 45 deg to her left) reached her right side and the back of the
+    neck only at grazing angles. There it was gold beads with skin slivers between them: gold strands in skin, and one
+    skin strand in gold.
+  - Fix, stage `s_acfix.py` (2.3 s): a mode filter (gold | skin, 3 rounds), then smooth3d (gold vs skin, hair held,
+    150 steps) in a 2 mm ball on a crop.
+  - The ends are now solid gold. Each stops ~0.3-0.5 mm short of the hair lock, with skin between.
+  - Bride autocheck: 353 findings, 0 leaks, 1 declared (strap_foot). Sheet `report/N_necklace_ends.jpg`.
+  - r6.B5 / r6.B6 still PASS.
+- NOT changed, designed geometry for the coordinator to decide (`report/GATE_G1t_sideburn.jpg`,
+  `report/GATE_autocheck_tiles_r6.jpg`):
+  - Groom right sideburn (strand at [15.02, -2.39, 100.08], view a+0, 0.542 mm2, 2.6 mm long):
+    - The strand's faces lie inside the solid sculpted sideburn band, near its cheek-side edge.
+    - Around them the band is 0.88 / 0.86 / 0.84 / 0.80 / 0.74 mm wide seen from a+30 / 50 / 60 / 70 / 80 (median;
+      up to 2 mm).
+    - From the front (a+0) the same band is 0.38 mm wide (median; 0.25-0.47): its faces are turned ~52 deg away
+      (|cos| median 0.67), above autocheck's 0.35 edge-on limit.
+    - Caveat: the owner's r6 circle G1 was 'thin black line in the face-ear crease', seen from the front.
+    - Off-sculpt option: widen the band 0.1-0.15 mm onto the cheek along those faces (~0.3 mm2) so it measures
+      >= 0.44 mm from the front.
+  - Groom button 4 (island at [22.95, -8.48, 63.71], view a+90, 0.531 mm2, gold in purple):
+    - It is the sculpted dome traced in G6: gold component 6.29 mm2, centre [23.23, -8.64, 64.47]. r5u had 6.21 mm2,
+      shifted off the dome.
+    - Seen from his right side past his right hand, its mesh faces measure 1.09 mm2 (|cos| median 0.56).
+    - It reads as an island rather than a round dot because the hand cuts it off.
+    - Same kind as the declared groom.button1-3 (a-40).
+- Tried and dropped: the face-level change autocheck itself makes (`acspot.py --fix`: apply_change, 5 views,
+  3 rounds). The views fought each other:
+  - N1 / N2: 6,212 / 18,289 face changes; groom G1t: 18,980 changes for 6,342 net.
+  - Result: a ragged, broken sideburn and black / skin chaos at the necklace end.
+### 3. r5.S6 watch rim
+- The coordinator's point [36.34, -19.826, 52.614] read 89.7 % gold. Seen from the fixture's camera it sits on the
+  rim's outer edge by the strap tip (0.03 mm from purple).
+- Re-picked in circles.json only (note kept): [36.184, -20.248, 52.329], 0.53 mm away.
+  - This is the visible gold face with the largest in-view margin within 1.2 mm: 0.22 mm to non-gold on each side, so
+    the middle of a ~0.45 mm rim.
+  - Its 0.15 mm disc (view_dir [-0.5, 0.866, 0]) is 100.0 % gold. `work/pick_s6b.py`, `report/S6_repick.jpg`.
+- Careful: the documented regeneration (`cp circles_r6/circles_before_r6.json circles.json && make_fixtures_r6.py`)
+  would reset r5.S6 to the old dial point. `make_fixtures_r6.py` keeps every r5.* entry of the current circles.json, so
+  run it alone.
+### 4. r6.B1: left as it is (wiggle 0.22).
+### State after (i)
+- Faces: bride 1,778,938 -> 1,786,902 (x1.0045), groom 3,366,554 -> 3,387,224 (x1.0061).
+- Edges (0, 0). Weld-degenerate 0 / 0.
+- Fixtures 42 / 43; r6.B1 fails.
+- Autocheck: bride 0 leaks; groom 2 findings for the coordinator, above.
+- Timing:
+  - chain re-run 3 min 45 s; s_acfix 2.3 s;
+  - weld check 4-8 s per part; full autocheck 79-83 s per part; acspot 10-20 s per spot; fixtures 10-14 s.

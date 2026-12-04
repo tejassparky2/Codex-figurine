@@ -1933,3 +1933,16 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   burning 2 s CPU -> cpu 4.2 s, wall 2.3 s; second --lock run waited 2.0 s for the first. At test time others_pct was
   80-100 % and GPU 76 % (agents running): exactly why wall time is not comparable now.
 - Rules in docs/SPEED_QUALITY_CHALLENGE.md "Compute and fair timing"; F1 agent told; Codex/Gemini prompts updated.
+
+## 2026-12-05 ~09:10 disk nearly full; r6 worker fixed the weld + bride leaks
+- C: had 0.7 GB free (agents nearly crashed). Owner emptied the Recycle Bin -> 21.6 GB free. Biggest folders:
+  Documents\shorts research 78.8 GB, figurines 39.4 GB (couple 21.4: color 8.0, color_r6 6.7, f1 3.3, models 3.3;
+  family 6.9), .cache\huggingface 36.2 GB (voice/TTS models: CosyVoice 8.4, MuseTalk 4.2, chatterbox 3.8, ...),
+  AppData\Local\uv cache 29.3 GB, Google 21.6, Codex-figurine 15.2, website 8.7 (4 Next.js sites: .next build
+  caches 0.5-0.9 GB each + node_modules 0.5-0.6 GB each; 314 k small files), Temp 7.5, npm-cache 3.6. Nothing deleted.
+- r6 worker report (color_r6/REPORT.md section i): degenerates after the weld fixed at the source (cut.py snaps cut
+  points within 1 um of an end, no new edge < 2.5e-4 mm): 0/0 in the gate frame; bride 5 strands fixed (s_acfix.py,
+  necklace ends): 0 leaks; fixtures 42/43 (r6.B1 wiggle 0.22 left); r5.S6 re-picked to the rim centre (100 % gold).
+  Groom: button4 = designed dome, declared by me (declared.json groom.button4); right sideburn strand: NOT declared,
+  worker widens the band 0.1-0.15 mm onto the cheek (owner circled the crease line before) and matches the left.
+  Next: worker reports -> export, full gate --slice, verify, sheets -> owner only on PASS.
