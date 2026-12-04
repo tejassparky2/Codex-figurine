@@ -1894,3 +1894,14 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   2/3 fixtures, eye area L/R 11.8 %, iris 14 %, eyes drawn small with skin sockets (worse than the claimed 3/3,
   3.2 %, 0.0 %). Gemini's own run passed --rgb color/face_rgb.npy (found in its scratch run_exp_g4b.py); re-running
   with it.
+- 2026-12-05 ~06:30 Gemini face_trace RE-VERIFIED on the white tee early model with Gemini's exact args (incl. `--rgb
+  color/face_rgb.npy`, which its log's run line omits: without it the eyes came out small with skin sockets, 2/3):
+  3/3 fixtures, eye area L/R 3.2 %, iris 0.0 %, inner white 1.38 mm, catchlight 1/1, 64 s; selftest_face_trace 29/29
+  on merged master. ALWAYS pass --rgb (per-face texture colour) to face_trace.py. Codex's trials are merged as
+  additive scripts (not re-run here; its numbers are in docs/experiments/codex.md). Merge pushed.
+- 2026-12-05 ~06:30 owner: "Install those opensouce if useful" -> Printproof (SamiSalah221/3mf-to-glb, MIT) built at
+  C:\Users\tejas\tools\printproof (not on npm; clone 1c71fda, npm ci --ignore-scripts, build:lib; no network/shell
+  calls in src/lib, src/cli). Test: r5u bride 3MF -> GLB in 24 s, 1,778,938 faces, per-colour area identical to our
+  labels (gold 65.527 %, black 26.328 %, skin 8.028 %, white 0.117 %). Use: independent paint check, G-code ->
+  as-printed GLB, AR previews. DitherForge NOT installed (dithering = speckle on figurines). Memory
+  printproof-3mf-decoder.

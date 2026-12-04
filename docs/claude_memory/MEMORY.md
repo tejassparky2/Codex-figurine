@@ -52,3 +52,4 @@
 - [Sizes 130/150/180 only](sizes-130-150-180.md) — never deliver 120 mm; ask which of the three; export does not rescale
 - [Check the sides, not only the front](check-sides-not-only-front.md) — close-ups at yaw 0/±35/±60/±90 of every head + hand before sending; front-only missed side faults (RULES 4.8c)
 - [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap, crop/splice); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)
+- [Printproof 3MF decoder](printproof-3mf-decoder.md) — installed C:\Users\tejas\tools\printproof: independent 3MF paint -> GLB check (matched our labels exactly) + G-code as-printed GLB; DitherForge rejected (dithers)
