@@ -1668,3 +1668,12 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   declare; soles 259/324 mm2 = 79.9 % < 80 %).
 - Next: wait for the owner's word on couple r5u; make the family Girl (0 stops), Mom (0), Boy (1) READY files with
   tilt_project.py (-45, support base, --fine-from face Z), slice-check headless, gate + verify each.
+
+## 2026-12-04 ~23:30 Prompts for Codex and Gemini (owner request)
+- New: `AGENTS.md` (rules for any coding agent: own git worktree `C:\Users\tejas\Documents\figurines-<agent>` on branch
+  `<agent>/pipeline`, models read-only from the main folder, selftests before/after, no paid calls, no models in git),
+  `GEMINI.md` (points to AGENTS.md), `docs/AGENT_PROMPTS.md` (paste-ready prompts).
+- Split so they never touch the same files: Codex -> `scripts/colour_cut.py` (the family s4_hair/s5_skin min-cut +
+  cut.py as one shared tool); Gemini -> `scripts/face_trace.py` (family eyes/brows/teeth tracing as one shared tool).
+  Both prove it on read-only copies of couple r5u and family r15. A Claude session reviews and merges their branches.
+- Seen: `git fetch origin` hung here (>2 min, no output) and was stopped; local master already matched origin/figurines.
