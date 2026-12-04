@@ -1729,3 +1729,10 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   -> Numba 12 threads 0.028 s (x9); KD-tree 1.56 s build, 20 k queries 0.066 s with workers=-1. NEW scripts/speed.py
   (xp, face_geometry, crop/splice, pmap, njit_parallel; numpy fallback; selftest 5/5). RULES 8.6, memory
   gpu-render-nvidia. Worker told to use it where its steps are slow.
+- 2026-12-05 01:10 r6 progress (worker checkpoint out/ 01:07): G8 shoe/hem 00:14, G6 buttons + pocket square 00:26,
+  G7 watch 00:45, B5/B6 necklace + strap 00:55, brows 01:07 done; now hairlines (B1...), then beard G3 + collar G4,
+  cuff G5. Before the crash: 19 min, nothing saved; after the resume with the faster order: 5 groups in 57 min.
+  Render benchmark (groom, 8 close-ups): Intel UHD 1.06 s / 3.87 s (700 / 1400 px) vs RTX 3050 0.82 s / 3.31 s =
+  only x1.2-1.3: renders were never the bottleneck (read-back + Python). CuPy x49 / Numba x9 are real but the
+  worker's scripts do not use speed.py yet. A "Label brow faces" shell shown as running 62 min is the pre-crash
+  task: no process from that time exists.
