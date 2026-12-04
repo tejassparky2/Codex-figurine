@@ -1981,3 +1981,15 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   (621.24 installer kept at Documents\nvidia_621.24_keep.exe), uv cache --force (only the running mcp-reddit exe stayed).
 - F1 agent finished: commit 3ed1faf pushed (docs/F1.md Results). r6 worker: right sideburn strand cannot be widened
   (the visible strip is already all black); decision pending.
+
+## 2026-12-05 ~11:00 teal GLB restored, Tripo Studio MCP added, r6 sideburn declared, r6 gate re-running
+- Teal: Studio re-export saved by the owner (143,392,368 B, sha1 9f2bd606ad49d27b; lock dbc7fde0625be7e7; faces
+  4,836,048 = lock) -> models/teal_shirt_bust_bb7caf77_retry1_textured.glb. An agent (Opus xhigh) is rebuilding the
+  white tee + teal benchmark inputs from the restored GLBs (never touching print_ready).
+- Tripo Studio MCP: plugin tripo-studio-mcp@tripo-studio (v0.1.5, user) + `claude mcp add --transport http --scope
+  user tripo https://msapi.tripo3d.ai/mcp`; status "needs authentication" (`claude mcp login` does not exist in CLI
+  2.1.123: sign in via /mcp). Uses the Studio credits; no free retries/trials via MCP; own-model export free.
+- r6: worker showed the right sideburn cannot be widened in front view (visible strip already all black; g=0.15 mm
+  widen: 0.342 -> 0.342 mm, ragged). Coordinator decision: declared `groom.sideburn_R` (reason in declared.json).
+  Left sideburn fine (1.76 mm). Re-export to models/parts_r6 (old in parts_r6_prev) + gate --slice --jobs 2 + verify:
+  color_r6/export_gate.sh (timed with bench.py).

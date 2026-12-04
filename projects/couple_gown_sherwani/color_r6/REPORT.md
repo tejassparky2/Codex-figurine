@@ -346,3 +346,59 @@ one spot and gives each finding's faces and its mesh measurements.
 - Timing:
   - chain re-run 3 min 45 s; s_acfix 2.3 s;
   - weld check 4-8 s per part; full autocheck 79-83 s per part; acspot 10-20 s per spot; fixtures 10-14 s.
+
+## (j) Right sideburn: widening onto the cheek (coordinator 2026-12-05) - NOT possible with paint; out/ unchanged
+Asked: widen his right sideburn 0.1-0.15 mm onto the cheek so it measures >= 0.44 mm from the front (no declaration);
+the same on the left if it is close; re-run weld / acgate / fixtures; 8-yaw close-up of both next to the art.
+Sheet: `report/SIDEBURNS_8yaw.jpg` (art | grey sculpt | out | on-surface trial, yaws 0 +-35 +-60 +-90 180, groom alone;
+a "front: depth jumps > 0.5 mm" tile per side).
+### Why the front view cannot show more
+- Sections (`work/sb_section.py`): the sideburn sits on a step where the hair mass stands ~0.3-0.6 mm out from the cheek (sections at z 99.1 / 100.1).
+  The cheek in front of it runs straight forward for ~3.6 mm, edge-on to the front camera (x 15.3-15.45 from
+  y -2.7 to -6.5), then turns to face the front.
+- Seen from the front (`work/sb_bound.py`, 120 px/mm, rows z 98.3-101.9), the band is the sliver between the ear (a
+  2.6-3.6 mm depth jump behind it, or background below z 100.1) and the forward cheek (a 1-3 mm jump in front of it).
+- Per row, the band's black already fills the depth-continuous surface segment between those two jumps: black median
+  0.342 mm vs segment 0.358 mm; 0.00-0.07 mm of skin is left in it.
+  - z 98.3-100.2: black 0.04-0.37 mm = the whole segment.
+  - z 100.4-101.9: black 0.40-0.62 mm, segment 0.43-0.69 mm.
+  - Rows under 0.44 mm: 71 %; in 85 % of those the segment itself is under 0.44 mm.
+- So no paint joined to the band can widen it from the front below z ~100.4. The only pixels beside it belong to the
+  forward cheek, 1-3 mm nearer the camera.
+- The art shows the same thing: his head is turned, his right sideburn reads as a thin strip in front of the ear, and
+  his left one is wide and joins the beard.
+### Tried
+1. Grow the band in a FRONT-VIEW mask and cut that mask into the mesh (first `sideburn.py`). FAILED.
+   - The mask landed on the forward cheek: 3.2 mm2 on the mesh for 0.86 mm2 in view.
+   - From yaw 20-35 it reads as a separate black patch with straight cut ends.
+   - Also found: the groom's protect is the r5u eye WINDOW, and it reaches back over the cheek by this sideburn.
+     That cheek is protected skin 6.4 mm from the nearest designed eye face.
+   - `sideburn.py` now lets protected SKIN faces more than 2 mm from every protected non-skin face change. The groom's
+     eye design is untouched.
+2. Grow ON THE SURFACE (`sideburn.widen`). Geodesic distance over skin from the band's border; cheek side only; zone
+   z seed -1.8..+1.8 mm with smooth ends; conforming cut at g. Run at g = 0.15 mm (`work/try_sb.py`):
+   - Change: 2,824 faces / 0.399 mm2 turned black, 0 of them protected; 0.8 s on a 6.5 mm crop.
+   - Front width: median 0.342 -> 0.342 mm; rows under 0.44 mm 71 % -> 63 %.
+   - Strand: 0.542 -> 0.518 mm2, still >= 0.5.
+   - From yaw 20-60 the cheek-side edge gains small ragged teeth.
+   - NOT applied: it does not pass, and it makes the edge worse.
+### Left sideburn: not close, no change
+- Front width (`sb_bound.py` at [40.5, -7.5, 99.0]): black 1.29-1.88 mm (median 1.76); no row under 0.44 mm; it
+  reaches the silhouette.
+- Nearest autocheck item: a+40 strand at [37.22, -14.12, 95.21], 0.468 mm2 (under 0.5), on the left cheek's beard edge
+  at the silhouette.
+### Checks (out/ is byte-identical to work/st_acfix, md5)
+- Weld-degenerate 0 / 0 and fixtures 42 / 43 (r6.B1) stand, as measured on these same files in (i).
+- `work/acgate.py out/groom.npz`, with the coordinator's groom.button4 now in declared.json: 504 findings; 7
+  declared (watch_rim x5, button4, beard_back_edge); 1 undeclared leak, the right-sideburn strand (a+0, 0.542 mm2,
+  2.6 mm long); 50 s.
+### Options for the coordinator (I changed nothing)
+- (a) Declare the right-sideburn strand. The measurement supports it: the black fills the visible segment; the band
+  is solid and 0.74-0.88 mm wide face-on; it matches the art. Same kind as groom.beard_back_edge.
+- (b) Make the front-visible lower tip skin (z < ~99.3, where the sliver is 0.04-0.27 mm). That shortens the strand
+  under 0.5 mm2 but cuts ~1 mm off the sideburn's tip in every view. A design change: not recommended.
+- (c) Paint the forward cheek, 2-4 mm of it, so the front sees black next to the band. That makes a much wider
+  sideburn than the art. Not recommended.
+- (d) A geometry edit (fill the step) is outside the colour job.
+Tools: `sideburn.py` (widen, front_widths), `work/sb_bound.py`, `work/sb_section.py`, `work/sb_cmp.py`,
+`work/sb_sheet.py`, `work/try_sb.py`.
