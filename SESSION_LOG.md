@@ -1602,3 +1602,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   All Tripo GLBs, tasks.json, approved/, input/, sent and printed files kept. Free: 0 -> 13 GB. DATA_MANIFEST regenerated.
 - Gate r5r (r5n + nape flecks, beard back edge declared): GATE PASS, 22/22 fixtures. r5s = r5r + right temple hairline
   side_decal (yaw 60, sigma 0.6): gate running.
+- r5s FULL GATE PASS (models/parts_r5s/gate_r5s.log): circles 22/22, autocheck bride 0 / groom 0 + 6 declared,
+  print_gate --slice x2, verify 2/2 watertight bodies 1. Groom 1 pause 76.17 mm (69.87-82.48) T2 Yellow -> Pure White,
+  bride 0. Sheets renders/r5s_sides_before_after.jpg, r5s_vs_art_vs_r5m.jpg. Sent for the owner's OK.
+  NEXT after OK: tilt_project.py READY files from models/parts_r5s.
