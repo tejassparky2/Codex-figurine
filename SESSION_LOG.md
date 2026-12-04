@@ -1883,3 +1883,14 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Selftests (post-final-edit, **383/383 passed, 0 failed**): `selftest` 25/25, `selftest_p2` 105/105, `selftest_gate` 19/19, `selftest_pipeline` 99/99, `selftest_build` 49/49, `selftest_consolidate` 25/25, `selftest_fragile` 32/32, `selftest_face_trace` 29/29.
 - Not done: not sliced in Orca or run through full body/hair edge cut + export gate (body/hair edges are Codex's parallel branch).
 - Next: Claude review & merge of `gemini/pipeline` into `figurines`; compose `face_trace.py` after Codex's body/hair edge cuts and run full end-to-end `fig.py export` + `print_gate --slice` on a real early model.
+- 2026-12-05 ~06:00 r6 GATE FAIL (models/parts_r6/gate_r6.log, 350 s wall at --jobs 2): circles 41/43 (r5.S6 89.7 %
+  gold after the move, r6.B1), objects PASS, readback PASS x2, autocheck bride 5 strands / groom 1 strand + 1 island
+  (r5u 0/0), print_gate FAIL x2 = degenerate triangles after slicer welding (bride 2, groom 90; r5u 0) from the r6
+  conforming cuts. verify_3mf bride PASS, groom ran out of RAM (gate + F1 at once): redo. Not sent. Worker resumed
+  with the four items. Before/after sheets made: renders/r6_circles_before_after_{1,2}.jpg, r6_hero_art_before_after.jpg.
+- 2026-12-05 ~06:00 owner: "If those helps then let's merge with results" -> codex/pipeline and gemini/pipeline merged
+  into local master (2 merge commits; only new files + their log sections; SESSION_LOG conflict kept both sides).
+  NOT pushed yet. Re-check of Gemini's face_trace on the white tee early model with the documented args (no --rgb):
+  2/3 fixtures, eye area L/R 11.8 %, iris 14 %, eyes drawn small with skin sockets (worse than the claimed 3/3,
+  3.2 %, 0.0 %). Gemini's own run passed --rgb color/face_rgb.npy (found in its scratch run_exp_g4b.py); re-running
+  with it.
