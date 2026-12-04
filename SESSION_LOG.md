@@ -1646,3 +1646,13 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   with Fable (sculpt trace + cut, coordinator/worker split, rules learnt) and how to run the same with an Opus worker at
   effort xhigh instead of Fable (owner: Fable burns all usage at once); brief template; couple status and what the
   method would still add there (hair/beard/skin-clothes min-cut on creases, s4_hair/s5_skin). CLAUDE.md HANDOFF points to it.
+
+## 2026-12-04 ~23:10 Cleanup of old printed jobs (owner request)
+- Owner: delete Tripo and READY models of old printed jobs; keep the family of 7 (family_70th_birthday) and this week's
+  jobs (couple_gown_sherwani, teal_shirt_bust, white_tee_jeans). style_reference kept too.
+- Sent to the Recycle Bin (recoverable until emptied, not a permanent delete): 1,081 model files (glb, 3mf, gcode, npz,
+  npy, stl, obj, blend, ply, fbx, mtl), 21.2 GB, from 36 old job folders. Kept in those folders: tasks.json, approved/,
+  input/, renders, notes. Checked first: no script in scripts/ or pipeline/ reads those files (only comments name them).
+- DATA_MANIFEST regenerated: 23.2 GB left under projects/ + archive/. C: free stays 10.6 GB until the bin is emptied.
+  File list: local archive/cleanup_2026-12-04_printed.json.
+- Next: unchanged (couple r5u waits for the owner's OK; family girl/mom/boy READY files).
