@@ -1946,3 +1946,19 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   Groom: button4 = designed dome, declared by me (declared.json groom.button4); right sideburn strand: NOT declared,
   worker widens the band 0.1-0.15 mm onto the cheek (owner circled the crease line before) and matches the left.
   Next: worker reports -> export, full gate --slice, verify, sheets -> owner only on PASS.
+
+## 2026-12-05 ~09:40 disk clean-up (owner approved each group, permanent delete)
+- Deleted 21.82 GB / 17,441 heavy files (glb, npz, npy, obj, stl, png/jpg renders, trial 3mf, gcode, zip) from old or
+  printed jobs: Codex-figurine `claude works` 9.24 + `neon works` 5.27, figurines `codex-results` 1.72 + `codex works`
+  1.38, projects couple_standing_v2, couple_garland_bust3, tripo_body_join, separate_couple_generation, couple_likeness,
+  couple_army_doctor, barista, man_black_polo, teal_shirt_bust 1.29, white_tee_jeans 1.37. KEPT: code, notes, json
+  (incl. *_tasks.json), approved/, input/, print_ready/ and READY 3MFs. Family 70th and the couple NOT touched.
+- Caches cleared: uv (29.3 GB), npm (3.6), pip, torch hub (2.2); Hugging Face hub models (36 GB voice/TTS/whisper,
+  none used by figurine code: grep) and AppData\Local\Arduino15 (7.9). C: free 0.7 -> 138 GB.
+- MISTAKE, logged: white_tee_jeans and teal_shirt_bust were still replay-benchmark inputs (docs/experiments/
+  replay_jobs.json, scripts/face_bench.py: color/printable.npz, final npz, r1keep, materials.npy, clean.npy). They are
+  gone; the replays of those two jobs cannot run until restored. Restore = re-download the Tripo GLBs from the Tripo
+  Studio account (no credits: teal bb7caf77 + retry1, white tee 43542960, see DATA_MANIFEST) and re-run each job's
+  colour chain from its README. Codex's replay hash check will flag the regenerated files as new. The family 70th
+  replay still works. Neon works lost its reference 3MFs (scripts kept).
+- Pipeline itself unaffected: scripts, e3d venv, Orca, selftests (no projects/ paths), couple r6, F1, family 70th.

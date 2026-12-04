@@ -70,7 +70,8 @@ What the fast pass still gets wrong, by fixture:
 - **Holdout.** The 43 fixtures are a TEST, never an input.
   - No coordinate from `circles.json` may appear in colouring code.
   - Model-specific code is allowed (owner 2026-12-04), but it goes in a job config file and is reported as such.
-  - Every winner is re-run on the other replay jobs (white tee, teal bust, family 70th) with Codex's
+  - Every winner is re-run on the other replay jobs (family 70th now; white tee and teal bust only after their models
+    are restored: their npz/GLB files were deleted in the 2026-12-05 disk clean-up, see SESSION_LOG) with Codex's
     `scripts/replay_colouring.py`, so a method that only fits the couple is caught.
 - **Compute and fair timing.** One PC runs every team, plus the couple r6 worker, so wall-clock seconds are inflated
   by whoever else is busy. Owner, 2026-12-05: "how we gonna know the real compare between before and after speed when
