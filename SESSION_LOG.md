@@ -2002,3 +2002,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   WhiteTeeJeans-...-READY-v2.3mf patched the same way (verify_3mf pass). Expected in the GUI: about 602 layers
   (325 at 0.20 to 65 mm + ~277 at 0.16). NOT yet confirmed in the GUI by the owner. Teal and family READY files have
   the same issue if opened in the GUI.
+- 2026-12-05 ~11:35 CONFIRMED by the owner in Orca: v2 = 602 layers, 6 h 11, 558 filament changes, 78.6 g (old file:
+  683 layers, 7 h 07, 630 changes, 85.1 g): 56 min saved. Saved for the future: verify_3mf.py now FAILS a file whose
+  layer_height differs from its preset name without being listed in different_settings_to_system (tested: old file
+  FAIL, v2 pass; selftest 25/25); RULES 5.13 + memory print-tilt-face-up updated.

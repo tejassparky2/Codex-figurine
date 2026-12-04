@@ -48,3 +48,8 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
   (4 colours on most layers) + 743 layers at 0.16 + a big solid bust; answer with those numbers.
 - **Confirmed 2026-12-05:** the teal bust 130 mm printed this way (tilt 45, 1 stop at 73.3 mm, 0.16 mm from the face up,
   enforcer on the flat bottom). Owner: "The bust model coloring came out quick and good". Keep this recipe for busts.
+- **Owner 2026-12-05: "save it for future so you delever right files".** A READY file must list `layer_height` in
+  `different_settings_to_system[0]`, or the Orca GUI resets the body to the "0.16mm Standard" preset and the 0.16
+  height range does nothing. Measured in the owner's Orca on the white tee: old file 683 layers / 7 h 07 / 630 changes
+  / 85.1 g; fixed v2 602 layers / 6 h 11 / 558 changes / 78.6 g (56 min saved). `tilt_project.py` now writes it and
+  `verify_3mf.py` FAILS a file that misses it. The headless CLI slice cannot catch this (it reads the value directly).
