@@ -1562,3 +1562,9 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   discriminate (their circle does not land on the old defect). Before/after sheets: renders/r5_circles_*_before_after.jpg.
 - Still visible, small: spikes along the groom's hand bottom edge at the cuff, a thumb-tip spike, one tiny black fleck
   on the ear side, small skin gaps in the bride's hair seen at 45 deg (not circled).
+- r5m FULL GATE PASS (models/parts_r5m/gate_r5m.log): spec, circles 16/16, objects, readback x2, autocheck bride 0
+  leaks / groom 0 leaks + 7 declared (buttons, brow_L_end), print_gate --slice x2 PASS. verify_3mf 2/2: watertight,
+  bodies 1. Bride 71.6 x 68.1 x 117.6 mm, 0 pauses (#FFCC33 #0E0E10 #E6BAA8 #FFFFFF); groom 43.9 x 37.6 x 129.1 mm,
+  1 pause 76.17 mm (window 69.87-82.48) T2 Yellow -> Pure White (#0E0E10 #FFCC33 #854C83 #E6BAA8 + white). Both at
+  -45 deg. Sheets: renders/r5m_vs_art_vs_r5e.jpg, renders/r5m_faces_vs_r5e.jpg. Sent for the owner's OK.
+  NEXT after OK: tilt_project.py READY files (-45, support base, --fine-from face Z, groom --pause 76.17).
