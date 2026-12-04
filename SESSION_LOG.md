@@ -1444,3 +1444,6 @@ the shared board.
   island that crossed 0.5 mm2 only because of the scale. Sent.
 - Bust: owner printing their OWN painted 130 mm file ("dont rebuild which i alrady made"); pause layer 458 = 73.3 mm at
   0.16. 11 h because of 697 head changes + 743 layers. My support-painted test copy is in models/r7_support_test/.
+
+## 2026-12-04 ~17:30: HANDOFF to the owner second account (weekly limit 93 %)
+- Owner: "Go for couple" (couple round 4 before the family READY files). Started projects/couple_gown_sherwani/color/r4/headcam.py + r4/frames.json (head-frame front camera for turned heads); groom rendered to color/r4/groom/. No colour changed yet. Full state, order table and the round-4 recipe: CLAUDE.md "HANDOFF ... 2026-12-04".

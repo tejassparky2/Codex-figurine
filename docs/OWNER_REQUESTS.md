@@ -151,3 +151,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-04: "dont rebuild which i alrady made and starting print" -> bust printed from the owner's own file; not rebuilt.
 - 2026-12-04: "now to keep 0.20mm for all and 0.16mm only for face?" + "compare time" -> tilt_project --fine-from (RULES 5.13); jeans 7h25 -> 6h18.
 - 2026-12-04 (white_tee_jeans): "130 mm" -> re-made at 130 mm and sent (0 stops, support on soles, 0.20/0.16).
+- 2026-12-04: "All order ready to print? ... update on that couple one" -> status table (CLAUDE.md HANDOFF); "Go for couple" -> couple round 4 started (head-frame camera + designed beard/eyes/teeth, the jeans method).
+- 2026-12-04: "limit might be hitting soon so I want to continue with 2nd account please push all a-z" -> full handoff in CLAUDE.md + SESSION_LOG, pushed.
