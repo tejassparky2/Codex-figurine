@@ -46,3 +46,5 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
   the face up (`tilt_project.py --fine-from Z`, Z = tilted height where the front of the face starts). Jeans 130 mm:
   all 0.16 = 7 h 25, split = 6 h 18, all 0.20 = 5 h 53. Owner asked why the 130 mm bust took 11 h: 697 head changes
   (4 colours on most layers) + 743 layers at 0.16 + a big solid bust; answer with those numbers.
+- **Confirmed 2026-12-05:** the teal bust 130 mm printed this way (tilt 45, 1 stop at 73.3 mm, 0.16 mm from the face up,
+  enforcer on the flat bottom). Owner: "The bust model coloring came out quick and good". Keep this recipe for busts.

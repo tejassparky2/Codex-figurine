@@ -1913,3 +1913,8 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   TailWag (photo -> multi-colour relief). Owner: "Leave currently". Nothing installed.
 - Still running: r6 worker (fixing the r6 gate FAIL: degenerates, autocheck leaks, S6) and the F1 agent (density +
   Bambu simplify arms, transfers at d800). Next: re-export + gate r6, send only on PASS; fill docs/F1.md.
+
+## 2026-12-05 ~07:20 teal bust printed: owner happy
+- Owner: "The bust model coloring came out quick and good" (teal bust 130 mm, owner's own painted project: tilt 45,
+  1 stop at 73.3 mm head 4 Yellow -> Pure White, 0.20 body / 0.16 from the face up, support enforcer on the bottom).
+  Recipe confirmed for busts (memory print-tilt-face-up). CLAUDE.md order table: printed.

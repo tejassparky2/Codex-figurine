@@ -35,7 +35,7 @@ local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jso
 ### Order status (owner asked "All order ready to print?")
 | Order | State |
 |---|---|
-| Teal bust 130 mm (`projects/teal_shirt_bust`) | PRINTING from the owner's OWN painted project (1 stop, layer 458 = 73.3 mm at 0.16: head 4 Yellow -> Pure White, ~8 h 11 in). Do NOT rebuild it. |
+| Teal bust 130 mm (`projects/teal_shirt_bust`) | PRINTED, owner 2026-12-05: "came out quick and good". Was printed from the owner's OWN painted project (1 stop, layer 458 = 73.3 mm at 0.16: head 4 Yellow -> Pure White, ~8 h 11 in). Do NOT rebuild it. |
 | White tee + jeans 130 mm (`projects/white_tee_jeans`) | SENT `models/print_ready/WhiteTeeJeans-130mm-U1-tilt45-READY.3mf`: 0 stops, support enforcer on the soles, 0.20/0.16 layers (6 h 18). Gate PASS. Owner approved the look (round 2). |
 | Family 70th: grandpa, dad | printed |
 | Family 70th: grandma | file sent (`models/parts/Family70-Grandma-U1.3mf`), STRAIGHT, 2 stops; pauses NOT in the file (heights in `models/parts/PRINT_NOTES.md`). Can be re-made READY: `tilt_project.py ... --tilt-x 0 --pause Z:HEAD ...`. |
