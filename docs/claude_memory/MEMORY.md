@@ -35,7 +35,7 @@
 - [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
 - [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
 - [Fit geometry per model](fit-geometry-per-model.md) — re-fit glass radius/head pose on every new mesh; decal_refine for irises and teeth
-- [Tripo H3.5 Preview](tripo-h35-preview.md) — sharper busts, ~140 MB GLB, 20-75 min, can silently fail + refund; compare vs H3.1 on couples
+- [Tripo H3.5 Preview](tripo-h35-preview.md) — sharper busts, ~140 MB GLB, 20-75 min, can silently fail + refund; GENERATE AT ~2 M POLYCOUNT (owner 2026-12-05), never < 1.5 M; reduce further locally before colouring (F1)
 - [Base: no heart unless asked](base-no-heart-unless-asked.md) — quote/name plaques text only; heart or ornaments only on request
 - [Learn from Gemini (neon)](learn-from-gemini-neon.md) — owner rates Gemini's colouring higher; study neon works/g_* scripts+3MFs and docs/GEMINI_METHOD.md before colouring
 - [Renders: no props](renders-no-props.md) — product renders on a plain light studio sweep, never a wooden desk (owner thinks props are product)

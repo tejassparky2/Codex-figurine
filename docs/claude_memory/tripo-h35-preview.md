@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 7166c202-1431-4dab-a0f5-0d545907a58d
-  modified: 2026-11-25T16:06:55.289Z
+  modified: 2026-12-04T20:40:34.674Z
 ---
 
 Tripo Studio added **H3.5 Preview** in the model dropdown (Nov 2026): 60 credits on the web account vs 55 for H3.1, default polycount 5 M.
@@ -15,5 +15,7 @@ Tripo Studio added **H3.5 Preview** in the model dropdown (Nov 2026): 60 credits
 - **Time:** 20 min to more than 75 min. Tripo's countdown runs slow and sticks at "1s".
 - **Failure mode:** the first cap-bust run vanished after about 75 min (task URL empty, no asset) and the 60 credits were refunded. The retry worked.
 - **GLB size:** about 140 MB (4.8 M faces, 4K texture). The owner allows Tripo downloads of any size ([[downloads-under-100mb-ok]]).
+
+- **Polycount (owner decision 2026-12-05, "also reduce the polycount in tripo while generating"):** generate at about **2 M**, not the 5 M default. Keep Ultra Mesh Quality, 4K texture and Remove Lighting on. Never go below about 1.5 M in Tripo (EXP-066: 1.4 M at a 0.18 mm edge was the cleanest; coarser meshes gave ragged eyes and hairlines). Any further reduction happens locally, before colouring (F1, docs/F1.md: adaptive simplify that keeps the texture). If F1 shows lower is safe, update this number.
 
 **How to apply:** offer H3.5 for busts and faces. On busy multi-figure scenes, compare H3.1 vs H3.5 (texture and plain-grey sculpt, same camera) before colouring. Record every task id on disk at once, and check the credit balance afterwards: a refund means the task failed. Related: [[figurines-live-api-status]], [[glb-often-printable-skip-convert]].
