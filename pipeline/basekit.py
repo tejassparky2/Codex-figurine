@@ -213,8 +213,9 @@ def build(fit, spec=None, log=print):
         raise BaseError(f"unknown base setting(s): {', '.join(unknown)}; known: {', '.join(sorted(DEFAULTS))}")
     p.update({k: v for k, v in (spec or {}).items() if v is not None})
     lines = [str(s) for s in ([p["text"]] if isinstance(p["text"], str) else p["text"]) if str(s).strip()]
-    if not lines:
-        raise BaseError("base: no text lines (JOB.yaml base.text)")
+    # no text = a PLAIN base (owner 2026-12-04, couple: "no note just plain base"): wedge + locating pocket, no plaque
+    # recess, no plaque, one black object
+    plain = not lines
     Hh, SB, CR = float(p["height_mm"]), float(p["setback_mm"]), float(p["corner_r_mm"])
     flat_top = bool(p["flat_top"])
     SL = float(np.hypot(SB, Hh))
@@ -229,17 +230,17 @@ def build(fit, spec=None, log=print):
     # ---- text at em size 1, one common ink band for all lines
     outl = [line_polygons(L, p["font"], p["shaped_font"], p["ordinal_superscript"]) for L in lines]
     ext = [(np.vstack(q).min(0), np.vstack(q).max(0)) for q, _ in outl]
-    y0 = min(e[0][1] for e in ext)
-    allh = max(e[1][1] for e in ext) - y0
-    wmax = max(e[1][0] - e[0][0] for e in ext)
+    y0 = min(e[0][1] for e in ext) if ext else 0.0
+    allh = (max(e[1][1] for e in ext) - y0) if ext else 1.0
+    wmax = max(e[1][0] - e[0][0] for e in ext) if ext else 0.0
     ph_ = SL - 2 * REC_TB - 2 * REC_CHAMFER - 2 * PLAQUE_CLEAR                     # plaque height on the slope
-    k0 = (ph_ - 2 * LINE_MARGIN - (len(lines) - 1) * LINE_GAP) / len(lines) / allh
+    k0 = (ph_ - 2 * LINE_MARGIN - (len(lines) - 1) * LINE_GAP) / max(len(lines), 1) / allh
     k0 = min(k0, float(p["ink_height_mm"]) / allh)
     heart_w, heart_h, heart_gap = 9.0, 7.6, 3.2
-    extra = (heart_gap + heart_w) if p["heart"] else 0.0
+    extra = (heart_gap + heart_w) if p["heart"] and not plain else 0.0
     sil = np.concatenate([np.array(q) for q in fit["silhouette"]])
     smin, smax = sil.min(0), sil.max(0)
-    need_text = wmax * k0 + extra + 2 * TEXT_SIDE + 2 * (CR + REC_SIDE + REC_CHAMFER + PLAQUE_CLEAR)
+    need_text = 0.0 if plain else wmax * k0 + extra + 2 * TEXT_SIDE + 2 * (CR + REC_SIDE + REC_CHAMFER + PLAQUE_CLEAR)
     need_fig = (smax[0] - smin[0]) + 12.0
     step = float(p["width_step_mm"])
     BW = float(p["width_mm"]) if p["width_mm"] else float(np.ceil(max(need_text, need_fig) / step) * step)
@@ -265,12 +266,13 @@ def build(fit, spec=None, log=print):
     flat_w = BW - 2 * CR
     rec_w, rec_h = flat_w - 2 * REC_SIDE, SL - 2 * REC_TB
     in_w, in_h, in_r = rec_w - 2 * REC_CHAMFER, rec_h - 2 * REC_CHAMFER, REC_R - REC_CHAMFER
-    if in_w < 20 or in_h < 6:
+    if not plain and (in_w < 20 or in_h < 6):
         raise BaseError(f"plaque pocket {in_w:.1f} x {in_h:.1f} mm is too small; raise width_mm / height_mm")
     cut = m3.Manifold.batch_hull([slab(rrect(rec_w, rec_h, REC_R), 0, 0.1),
                                   slab(rrect(in_w, in_h, in_r), -REC_CHAMFER - 0.02, -REC_CHAMFER)])
     cut = cut + slab(rrect(in_w, in_h, in_r), -REC_DEPTH, -REC_CHAMFER + 0.01)
-    base = base - cut.transform(face_mat())
+    if not plain:
+        base = base - cut.transform(face_mat())
     pocket_depth = 0.0 if flat_top else float(p["pocket_depth_mm"])
     if not flat_top:
         feet = [np.array(q, float) for q in fit["feet1p5"]]
@@ -282,6 +284,28 @@ def build(fit, spec=None, log=print):
         if not (cb[0, 1] >= y_top_front + 1.5 and cb[1, 1] <= y_back - 1.5 and np.abs(cb[:, 0]).max() <= BW / 2 - 1.5):
             raise BaseError("the locating pocket runs off the top; raise top_margin_mm or width_mm")
         base = base - slab(contact, Hh - pocket_depth, Hh + 1)
+
+    if plain:
+        Vb, Fb, Lb = _mesh(base)
+        checks = {"base": {"faces": int(len(Fb)), "open_edges": meshops.open_edge_count(Fb, len(Vb)),
+                           "bodies": meshops.body_count(Fb, len(Vb)), "size_mm": np.round(np.ptp(Vb, 0), 2).tolist()}}
+        bed = p["bed"]
+        if BD > bed[1] - 4 or BW > bed[0] - 4:
+            raise BaseError(f"base {BW:.0f} x {BD:.1f} mm does not fit the {bed[0]:.0f} x {bed[1]:.0f} mm bed")
+        info = {"lines": [], "plain": True, "text_engine": [], "flat_top": flat_top, "heart": False,
+                "base_mm": [round(BW, 1), round(BD, 1), round(Hh, 1)], "top_depth_mm": round(top_depth, 1),
+                "slope_deg": round(float(np.degrees(np.arctan2(Hh, SB))), 1), "plaque_mm": None, "text_mm": None,
+                "ink_height_mm": None, "min_stroke_mm": None, "pocket_depth_mm": pocket_depth,
+                "figure_offset_mm": [round(fig_dx, 2), round(fig_dy, 2), round(Hh - pocket_depth, 2)],
+                "colours": [R.SHELF.get(p["colours"][0], p["colours"][0])], "checks": checks, "problems": []}
+        c = checks["base"]
+        if c["open_edges"] or c["bodies"] != 1:
+            info["problems"].append(f"base: {c['open_edges']} open edges, {c['bodies']} bodies")
+        info["ok"] = not info["problems"]
+        log(f"PLAIN base {BW:.0f} x {BD:.1f} x {Hh:.0f} mm, {'flat top' if flat_top else f'pocket {pocket_depth} mm'}; "
+            f"no plaque")
+        return {"base": (Vb, Fb, Lb), "plaque": None, "plaque_installed": None, "info": info,
+                "offsets": [(bed[0] / 2, bed[1] / 2)]}
 
     # ---- plaque (flat: z = 0 bottom, text on top)
     pw, phh, pr = in_w - 2 * PLAQUE_CLEAR, in_h - 2 * PLAQUE_CLEAR, in_r - PLAQUE_CLEAR
@@ -348,6 +372,13 @@ def build(fit, spec=None, log=print):
 
 def notes(info, name="figure"):
     c = info["colours"]
+    if info.get("plain"):
+        return (f"Snapmaker U1: PLAIN display base for {name} (no text, no plaque).\n"
+                f"One object: base {info['base_mm'][0]:.0f} x {info['base_mm'][1]:.1f} x {info['base_mm'][2]:.0f} mm.\n"
+                f"T1 Black {c[0]}. No pauses, no supports, upright (0 deg tilt).\n"
+                + ("Figure: plain flat top (no socket): glue the flat soles on, centred.\n" if info["flat_top"] else
+                   f"Figure: glue the feet into the {info['pocket_depth_mm']} mm pocket on top (it is shaped like the "
+                   f"feet: each part drops in at its own place).\n"))
     return (f"Snapmaker U1: display base for {name}, text \"{' / '.join(info['lines'])}\".\n"
             f"Two objects, print together, flat as laid out: base {info['base_mm'][0]:.0f} x {info['base_mm'][1]:.1f} x "
             f"{info['base_mm'][2]:.0f} mm and plaque {info['plaque_mm'][0]:.1f} x {info['plaque_mm'][1]:.1f} mm.\n"
@@ -365,6 +396,8 @@ def write_3mf(path, built, name="base"):
     import pause_plan
     objs, labs = [], []
     for key in ("base", "plaque"):
+        if built.get(key) is None:
+            continue
         V, F, L = built[key]
         V = V.copy()
         V[:, 2] -= V[:, 2].min()
@@ -388,9 +421,12 @@ def render(built, out_dir, figure=None, prefix="base"):
     from .render import Renderer
     info = built["info"]
     Vb, Fb, Lb = built["base"]
-    Vp, Fp, Lp = built["plaque"]
     hexes = list(info["colours"])
-    Vs, Fs, Ls = [Vb, built["plaque_installed"]], [Fb, Fp + len(Vb)], [Lb, Lp]
+    if built.get("plaque") is None:
+        Vp = np.zeros((0, 3)); Vs, Fs, Ls = [Vb], [Fb], [Lb]
+    else:
+        Vp, Fp, Lp = built["plaque"]
+        Vs, Fs, Ls = [Vb, built["plaque_installed"]], [Fb, Fp + len(Vb)], [Lb, Lp]
     if figure is not None:
         fv, ff, fl, fh = figure
         off = len(Vb) + len(Vp)
@@ -405,6 +441,7 @@ def render(built, out_dir, figure=None, prefix="base"):
     r = Renderer(m)
     paths = [r.save(Camera.framed(m.V, 0.0, W=1400, H=1000, name="front"), out_dir / f"{prefix}_front.png")]
     w = info["base_mm"][0] / 2 + 4
-    paths.append(r.save(Camera.framed(m.V, 0.0, box=(-w, w, -2, info["base_mm"][2] + 6), W=1800, H=600,
-                                      name="plaque"), out_dir / f"{prefix}_plaque.png"))
+    if built.get("plaque") is not None:
+        paths.append(r.save(Camera.framed(m.V, 0.0, box=(-w, w, -2, info["base_mm"][2] + 6), W=1800, H=600,
+                                          name="plaque"), out_dir / f"{prefix}_plaque.png"))
     return [str(p) for p in paths]

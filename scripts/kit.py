@@ -218,8 +218,11 @@ def cmd_base(a):
         info["ok"] = False
     txt = BK.notes(info, job.get("job", "figure"))
     (out / f"{name}.print-notes.txt").write_text(txt, encoding="utf-8")
-    np.savez(out / "assembled.npz", bv=built["base"][0], bf=built["base"][1], pv=built["plaque_installed"],
-             pf=built["plaque"][1], pl=built["plaque"][2], fig_off=np.array(info["figure_offset_mm"]))
+    if built["plaque"] is None:                                  # plain base (no text)
+        np.savez(out / "assembled.npz", bv=built["base"][0], bf=built["base"][1], fig_off=np.array(info["figure_offset_mm"]))
+    else:
+        np.savez(out / "assembled.npz", bv=built["base"][0], bf=built["base"][1], pv=built["plaque_installed"],
+                 pf=built["plaque"][1], pl=built["plaque"][2], fig_off=np.array(info["figure_offset_mm"]))
     if a.render:
         try:
             info["renders"] = BK.render(built, out, prefix=name)
