@@ -1736,3 +1736,15 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   only x1.2-1.3: renders were never the bottleneck (read-back + Python). CuPy x49 / Numba x9 are real but the
   worker's scripts do not use speed.py yet. A "Label brow faces" shell shown as running 62 min is the pre-crash
   task: no process from that time exists.
+- 2026-12-05 ~01:30 owner: "Just use both cpu and gpu efficiency to speed up i don't want to keep waiting hours for a
+  single model". DONE:
+  - `fig.py gate` runs its independent checks side by side (`--jobs`, default 3; slices first) and prints each
+    check's wall time. Measured on a copy of r5u: checks add up to 683 s, wall 232 s (x2.9): autocheck bride 76 s /
+    groom 52 s, circles 58 s, objects 28 s, readback 10 / 18 s, print_gate --slice 211 / 230 s (the Orca slices are
+    now the floor). Same verdicts as gate_r5u.log for every check (circles now 30/43 because the 13 new r6 fixtures
+    fail on r5u, as they must). A readback FAIL in the test copy was the test's own fault: readback needs the
+    `<prefix>-<part>.plan.json` and `.finish.npy` next to the 3MF (copied -> PASS 0 mismatches).
+  - `pause_plan.slot_ranges` gap search vectorised (running max instead of a Python loop over every face): identical
+    output on both couple parts, bride 2.3 -> 0.9 s, groom 4.0 -> 2.2 s. Export total was 42.6 s (25 s writing the two
+    part files one after the other).
+  - selftests: gate 19/19, build 49/49, pipeline 99/99, p2 105/105, selftest 25/25, consolidate 25/25.

@@ -134,40 +134,64 @@ def cmd_plan(a):
 
 
 def cmd_gate(a):
+    """Every check is a separate process and none needs another's result, so they run side by side
+    (owner 2026-12-05: "use both cpu and gpu efficiency to speed up"; RULES 8.6).  --jobs N (default 3: 16 GB RAM
+    holds two 3 M-face autochecks + an Orca slice); --jobs 1 = the old one-after-another run.  Results are listed
+    in the same fixed order whatever finishes first, and each check prints its own wall time."""
+    import time
+    from concurrent.futures import ThreadPoolExecutor
     d = JB.load(a.job)
     root = Path(d["_path"]).parent
     files = d.get("files") or {}
-    results = []
     err, _ = JB.validate(d)
-    results.append(("spec", not err, f"{len(err)} error(s)"))
+    tasks = []                       # (name, fn -> list of (check, pass, note)); fn may print FAIL lines
+
+    def timed(name, fn):
+        def go():
+            t = time.time()
+            out = fn()
+            dt = time.time() - t
+            print(f"  [{dt:7.1f} s] {name}", flush=True)
+            return out
+        return go
+
     for key, tool in (("circles", "circles.py"), ("objects", "object_score.py")):
         f = root / files.get(key, f"{key}.json")
         if not f.is_file():
-            results.append((key, False, f"{f.name} not found: no {key} were checked"))
+            tasks.append((key, lambda f=f, key=key: [(key, False, f"{f.name} not found: no {key} were checked")]))
             continue
-        flag = "--circles" if key == "circles" else "--objects"
-        rc, txt = run(HERE / tool, "check", *a.models, flag, f)
-        results.append((key, rc == 0, txt.splitlines()[-1] if txt else ""))
-        if rc and not a.quiet:
-            print("\n".join(ln for ln in txt.splitlines() if ln.startswith("FAIL"))[:4000])
+
+        def chk(key=key, tool=tool, f=f):
+            flag = "--circles" if key == "circles" else "--objects"
+            rc, txt = run(HERE / tool, "check", *a.models, flag, f)
+            if rc and not a.quiet:
+                print("\n".join(ln for ln in txt.splitlines() if ln.startswith("FAIL"))[:4000])
+            return [(key, rc == 0, txt.splitlines()[-1] if txt else "")]
+        tasks.append((key, chk))
     if a.npz:
         if len(a.npz) != len(a.models):
             raise SystemExit("--npz needs one working file per model, in the same order")
         for m, z in zip(a.models, a.npz):
-            rc, txt = run(HERE / "circles.py", "readback", m, "--npz", z)
-            results.append((f"readback {Path(m).name}", rc == 0, "paint == labels" if rc == 0 else txt[-200:]))
+            def rb(m=m, z=z):
+                rc, txt = run(HERE / "circles.py", "readback", m, "--npz", z)
+                return [(f"readback {Path(m).name}", rc == 0, "paint == labels" if rc == 0 else txt[-200:])]
+            tasks.append((f"readback {Path(m).name}", rb))
     else:
-        results.append(("readback", False, "not run: pass --npz with the working files"))
+        tasks.append(("readback", lambda: [("readback", False, "not run: pass --npz with the working files")]))
     # the leak guard (owner 2026-12-03: "our auto check guard didn't run?"): autocheck.py on every part, six views.
     # It is part of the gate, so it cannot be forgotten; a missing --npz is a FAIL, not a skip.
+    td_obj = tempfile.TemporaryDirectory()
+    td = td_obj.name
     if a.npz:
         import kit
         import numpy as np
-        fail_mm2 =float((d.get("checks") or {}).get("autocheck_fail_mm2", AUTOCHECK_FAIL_MM2))
-        with tempfile.TemporaryDirectory() as td:
-            pal = Path(td) / "palette.json"
-            pal.write_text(json.dumps({"palette": [hx for _, _, hx in kit._palette(d)]}))
-            for m, zf in zip(a.models, a.npz):
+        fail_mm2 = float((d.get("checks") or {}).get("autocheck_fail_mm2", AUTOCHECK_FAIL_MM2))
+        pal = Path(td) / "palette.json"
+        pal.write_text(json.dumps({"palette": [hx for _, _, hx in kit._palette(d)]}))
+        decl_f = root / files.get("declared", "declared.json")
+        regs = json.loads(decl_f.read_text()).get("designed", []) if decl_f.is_file() else []
+        for k_m, (m, zf) in enumerate(zip(a.models, a.npz)):
+            def ac(m=m, zf=zf, k_m=k_m):
                 rep = Path(m).with_name(Path(m).stem + "_autocheck.json")
                 sheet = Path(m).with_name(Path(m).stem + "_autocheck")
                 extra = []
@@ -177,31 +201,26 @@ def cmd_gate(a):
                         pr = np.asarray(zz["protect"], bool).ravel()
                         if len(pr) != len(zz["f"]):
                             bad = f"protect has {len(pr)} entries for {len(zz['f'])} faces"
-                        pp = Path(td) / (Path(zf).stem + "_protect.npy")
+                        pp = Path(td) / (Path(zf).stem + f"_{k_m}_protect.npy")
                         np.save(pp, pr)
                         extra = ["--protect", pp]
                 if bad:
-                    results.append((f"autocheck {Path(m).name}", False, "not run: " + bad))
-                    continue
+                    return [(f"autocheck {Path(m).name}", False, "not run: " + bad)]
                 # a report left by an earlier run must never stand in for this one (Dot audit 2026-12-04: a crashed
                 # scan with an old clean report on disk gave GATE PASS). Exit 1 = findings left; a traceback = crash.
                 rep.unlink(missing_ok=True)
                 rc, txt = run(HERE / "autocheck.py", zf, "--palette", pal, "--report", rep, "--sheet", sheet,
                               "--kinds", "island,strand,jaggy,contact", *extra)
                 if rc not in (0, 1) or "Traceback (most recent call last)" in txt or not rep.is_file():
-                    results.append((f"autocheck {Path(m).name}", False, f"crashed or no report (rc {rc}): " + txt[-200:]))
-                    continue
+                    return [(f"autocheck {Path(m).name}", False, f"crashed or no report (rc {rc}): " + txt[-200:])]
                 try:
                     found = json.loads(rep.read_text())["rounds"][0]
                 except (ValueError, KeyError, IndexError) as e:
-                    results.append((f"autocheck {Path(m).name}", False, f"report unreadable: {e!r}"))
-                    continue
+                    return [(f"autocheck {Path(m).name}", False, f"report unreadable: {e!r}")]
                 big = [f for f in found if f["kind"] in AUTOCHECK_FAIL_KINDS and f["area_mm2"] >= fail_mm2]
                 # declared.json regions (same file print_gate reads): a finding inside one, of a kind it lists, was
                 # measured on the mesh and is designed (teal bust 2026-12-04: a 4 mm jaw band seen edge-on reads as a
                 # strand). Each entry must say what was measured ("_why"); entries without "kinds" cover islands only.
-                decl_f = root / files.get("declared", "declared.json")
-                regs = json.loads(decl_f.read_text()).get("designed", []) if decl_f.is_file() else []
                 dec = []
                 for f in big:
                     for rg in regs:
@@ -214,32 +233,56 @@ def cmd_gate(a):
                 by = {}
                 for f in big:
                     by[f["kind"]] = by.get(f["kind"], 0) + 1
-                results.append((f"autocheck {Path(m).name}", not big,
-                                f"{len(found)} findings, {len(big)} leaks >= {fail_mm2} mm2 {by or ''}"
-                                + (f", {len(dec)} declared ({', '.join(sorted(set(dec)))})" if dec else "")
-                                + f"; marked views in {sheet.name}/"))
+                return [(f"autocheck {Path(m).name}", not big,
+                         f"{len(found)} findings, {len(big)} leaks >= {fail_mm2} mm2 {by or ''}"
+                         + (f", {len(dec)} declared ({', '.join(sorted(set(dec)))})" if dec else "")
+                         + f"; marked views in {sheet.name}/")]
+            tasks.append((f"autocheck {Path(m).name}", ac))
     else:
-        results.append(("autocheck", False, "not run: pass --npz with the working files"))
+        tasks.append(("autocheck", lambda: [("autocheck", False, "not run: pass --npz with the working files")]))
     tilt = float((d.get("printer") or {}).get("tilt_deg", R.TILT_DEG))
     for m in a.models:
-        args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else tilt]
-        if a.slice:
-            args.append("--slice")
-        decl = root / files.get("declared", "declared.json")      # designed islands (a watch, buttons): same file as export
-        if decl.is_file():
-            args += ["--declared", decl]
-        rc, txt = run(*args)
-        results.append((f"print_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
-                        txt.splitlines()[-1][:120] if txt else ""))
-    if getattr(a, "fragile", False):               # opt-in: thin features that snap at support removal or in shipping
-        for m in a.models:
-            fo = Path(m).with_name(Path(m).stem + "_fragile")
-            args = [HERE / "fragile_gate.py", m, "-o", fo, "--tilt-x", a.tilt if a.tilt is not None else tilt]
+        def pg(m=m):
+            args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else tilt]
             if a.slice:
                 args.append("--slice")
+            decl = root / files.get("declared", "declared.json")      # designed islands (a watch, buttons): same file as export
+            if decl.is_file():
+                args += ["--declared", decl]
             rc, txt = run(*args)
-            results.append((f"fragile_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
-                            txt.splitlines()[-1][:120] if txt else ""))
+            return [(f"print_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
+                     txt.splitlines()[-1][:120] if txt else "")]
+        tasks.append((f"print_gate {Path(m).name}", pg))
+    if getattr(a, "fragile", False):               # opt-in: thin features that snap at support removal or in shipping
+        for m in a.models:
+            def fg(m=m):
+                fo = Path(m).with_name(Path(m).stem + "_fragile")
+                args = [HERE / "fragile_gate.py", m, "-o", fo, "--tilt-x", a.tilt if a.tilt is not None else tilt]
+                if a.slice:
+                    args.append("--slice")
+                rc, txt = run(*args)
+                return [(f"fragile_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
+                         txt.splitlines()[-1][:120] if txt else "")]
+            tasks.append((f"fragile_gate {Path(m).name}", fg))
+    # longest first (slices, then autochecks), so the pool never ends waiting on one late start
+    def rank(n):
+        return 0 if n.startswith(("print_gate", "fragile")) else 1 if n.startswith("autocheck") else 2
+    order = sorted(range(len(tasks)), key=lambda i: (rank(tasks[i][0]), i))
+    jobs = max(1, int(getattr(a, "jobs", 3) or 3))
+    t0 = time.time()
+    outs = {}
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        futs = {i: ex.submit(timed(tasks[i][0], tasks[i][1])) for i in order}
+        for i, fu in futs.items():
+            try:
+                outs[i] = fu.result()
+            except Exception as e:  # noqa: BLE001  a crashed check is a FAIL, never a skip
+                outs[i] = [(tasks[i][0], False, f"crashed: {e!r}")]
+    td_obj.cleanup()
+    print(f"  checks: {len(tasks)} in {time.time() - t0:.1f} s wall, {jobs} at a time")
+    results = [("spec", not err, f"{len(err)} error(s)")]
+    for i in range(len(tasks)):
+        results += outs[i]
     # a release needs the real slice (Dot audit 2026-12-04: the gate could PASS without slicing). A draft run without
     # --slice still prints every other check, but the verdict is FAIL.
     if not a.slice:
@@ -269,6 +312,7 @@ def main(argv=None):
     p = sub.add_parser("gate"); p.add_argument("job"); p.add_argument("models", nargs="+")
     p.add_argument("--npz", nargs="*"); p.add_argument("--slice", action="store_true"); p.add_argument("--tilt", type=float)
     p.add_argument("--report"); p.add_argument("--quiet", action="store_true")
+    p.add_argument("--jobs", type=int, default=3, help="checks run side by side (default 3; 1 = one after another)")
     p.add_argument("--fragile", action="store_true", help="also run scripts/fragile_gate.py on every model (thin "
                    "features that break at support removal or in shipping); fix with scripts/fragile_fix.py")
     p.set_defaults(fn=cmd_gate)

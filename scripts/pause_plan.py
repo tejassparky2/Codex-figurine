@@ -125,11 +125,11 @@ def slot_ranges(V, F, S, core_frac=0.998):
         # can swap filament there (bindi above the clothes, gold->black ...)
         ivs = np.stack([lo[idx], hi[idx]], 1)
         ivs = ivs[np.argsort(ivs[:, 0])]
-        gaps, reach = [], ivs[0, 1]
-        for s0, s1 in ivs[1:]:
-            if s0 > reach:
-                gaps.append([round(float(reach), 2), round(float(s0), 2)])
-            reach = max(reach, s1)
+        # reach before face i = running max of the tops of faces 0..i-1 (vectorised 2026-12-05: the Python loop
+        # took 10.9 s of a 42 s couple export; same gaps, same order)
+        reach = np.maximum.accumulate(ivs[:, 1])[:-1]
+        g = np.flatnonzero(ivs[1:, 0] > reach)
+        gaps = [[round(float(reach[i]), 2), round(float(ivs[i + 1, 0]), 2)] for i in g]
         gaps = [g for g in gaps if g[1] - g[0] >= 1.0]
         out[int(k)] = {"area_mm2": round(float(a.sum()), 1), "faces": int(len(idx)),
                        "z": [round(full_lo, 2), round(full_hi, 2)],
