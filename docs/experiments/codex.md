@@ -70,3 +70,11 @@ Family leak_score body island area fell 14.92 → 10.97 mm² and face raggedness
 The couple fixed the ear/hair border and the line at the groom's right ear with no scored loss. The family fixed three and lost r12-dad-5 when the black paint moved out of its test circle. The overall family edge became smoother while its leak_score found more body islands and wrong-colour area. Drop as a universal pipeline step. Keep the runnable trial and its evidence. A targeted version would need verified person/material ownership and an edge-width or component-preservation check near facial details. Fine sawtooth on coarse triangles still needs an actual contour split.
 
 Run the two shared trials with `--method scripts/edge_cleanup_trial.py`. Add `--method-arg=--crease` for Experiment 3. Both use the archived early inputs, the frozen baseline and identical settings on all jobs.
+
+### 2026-12-05 · Experiment 4 · Restore the shoe colour from the archived sculpt
+
+**Hypothesis.** The archived black component touching the floor identifies the shape of each shoe. Repaint gold only when the current triangle's three positions match an archived black shoe triangle. The shoe decision comes from the approved art and matching geometry. The evaluator still uses the existing circles.
+
+Using r5s as the geometric reference and r5u as the starting paint, the trial restored exactly 2,590 faces / 38.952 mm². The shared replay score went from 32/43 to 31/43. The old hem fixture r5.S7 moved from 0 to 0.258 mm² of black in its circle and failed. The newer r6.G8 still failed. The front crop shows a consistent black shoe separated visually from the gold hem. The physical shoe can be coloured as the art shows, while the old fixture's no-black expectation preserves a different front silhouette. Drop the variant for release and retain both expectations and their measured results for review. This experiment did not enter the full gate after its fixture regression.
+
+The command is `scripts/grounded_restore_trial.py current.npz archive.npz result.npz --palette palette.json --job JOB.yaml --object-colour black --overpaint gold`. Compare the combined parts in the frozen current circles. The scratch renders compare grey, original paint, restored paint and approved artwork.
