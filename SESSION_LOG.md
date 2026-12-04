@@ -1466,7 +1466,7 @@ the shared board.
   4. **FIXED.** `fig.py gate` without `--slice` = FAIL ("not sliced"). All 7 selftests pass (99, 19, 49, 25, 32, 105, 25).
   Still open from Dot: point 2 (hard 3-D feature-boundary checks); fragile gate is still opt-in (`--fragile`).
 
-## 2026-12-04 ~19:30 — Couple round 4: leak hunt (numbers; quick check = r4/check_parts.sh, same autocheck call as the gate)
+## 2026-12-04 ~18:00-18:50 — Couple round 4: leak hunt (numbers; quick check = r4/check_parts.sh, same autocheck call as the gate)
 | run | what | groom leaks | bride leaks |
 |---|---|---|---|
 | r3 (refused look) | | 14 | 4 |
@@ -1476,7 +1476,12 @@ the shared board.
 | r4d | + eye/brow hidden faces take the design at their front position | 21 | 5 -> DROPPED |
 | r4e | design fix `r4/clean_design.py` 0.22: white thinner than 0.44 mm in the eye boxes -> nearest non-white | 16 (5 buttons) | 3 |
 | r4f | `r4/spots.py` (colour_cleanup 'spots' rule, r 0.6) on the r4e findings | 7 (6 buttons) | 0 |
-| r4g | teeth box OUT of the fill (r4c fill: 12 teeth islands, wiggle 0.82); spots skip `protect`; teeth specks merged | (running) | |
+| r4g | teeth box OUT of the fill (r4c fill: 12 teeth islands, wiggle 0.82); spots skip `protect`; teeth specks merged | 5 (all buttons) | 0 |
+| r4h | bride teeth window only: `part_decal.py ... bride teeth 1 whole/final_r4g.npz` (sub-triangle, 1.768 -> 1.787 M faces) | 5 (buttons, declared) | 0; teeth edge PASS |
+- Second mistake: my comment edit in protect_parts.py swallowed the `np.savez` on the same line: it PRINTED the new
+  protect count but saved nothing, so the next step ran on old files. Check the SAVED file, not the print.
+- Buttons declared in declared.json (groom.button1-3, r 1.5 mm, island+strand, rendered edge-on gold buttons).
+- part_decal.py now takes NAMES WHAT LEVELS WHOLE; its own protect mask has the old y<0 bug: run protect_parts.py after it.
 - MISTAKE caught on render (r4f): the groom's catchlight was flagged "white island in black" and the spot fix blackened
   its centre (a white ring). Cause: `r4/protect_parts.py` protected eye faces only at head-frame y < 0, but the eye
   surface sits at y -7..+8: only 34-44 % of the eye faces were protected all along (also why autocheck flagged eyes).

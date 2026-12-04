@@ -1,4 +1,56 @@
-{"_doc": "designed islands, part (model) mm of the 130 mm parts. Groom's watch: black band on the purple sleeve, kept in the art (owner 2026-12-03: 'model v2 (thin beard, watch kept)'); render color/ac/groom_watch.png",
+{
+ "_doc": "designed islands, part (model) mm of the 130 mm parts. Groom's watch: black band on the purple sleeve, kept in the art (owner 2026-12-03: 'model v2 (thin beard, watch kept)'); render color/ac/groom_watch.png",
  "designed": [
-  {"id": "groom.watch", "at": [40.6, -2.7, 47.6], "radius": 4.0}
- ]}
+  {
+   "id": "groom.watch",
+   "at": [
+    40.6,
+    -2.7,
+    47.6
+   ],
+   "radius": 4.0
+  },
+  {
+   "id": "groom.button1",
+   "at": [
+    23.81,
+    -8.98,
+    69.59
+   ],
+   "radius": 1.5,
+   "kinds": [
+    "island",
+    "strand"
+   ],
+   "_why": "gold sherwani button seen edge-on from the a-40 view: autocheck reads its rim as a gold strand/island on purple (r4g render color/r4/check_r4g/groom_autocheck/a-40_0_1.jpg; false positive since r2, cleanup.json _removed: 'never fix strands on buttons')"
+  },
+  {
+   "id": "groom.button2",
+   "at": [
+    23.24,
+    -9.21,
+    59.57
+   ],
+   "radius": 1.5,
+   "kinds": [
+    "island",
+    "strand"
+   ],
+   "_why": "gold sherwani button seen edge-on from the a-40 view: autocheck reads its rim as a gold strand/island on purple (r4g render color/r4/check_r4g/groom_autocheck/a-40_0_1.jpg; false positive since r2, cleanup.json _removed: 'never fix strands on buttons')"
+  },
+  {
+   "id": "groom.button3",
+   "at": [
+    23.24,
+    -9.54,
+    55.09
+   ],
+   "radius": 1.5,
+   "kinds": [
+    "island",
+    "strand"
+   ],
+   "_why": "gold sherwani button seen edge-on from the a-40 view: autocheck reads its rim as a gold strand/island on purple (r4g render color/r4/check_r4g/groom_autocheck/a-40_0_1.jpg; false positive since r2, cleanup.json _removed: 'never fix strands on buttons')"
+  }
+ ]
+}

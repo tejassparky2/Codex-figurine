@@ -15,5 +15,6 @@ for nm in ('groom', 'bride'):
     p = np.zeros(len(F), bool)
     for x0, x1, z0, z1 in wins:
         p |= (c[:, 0] >= x0) & (c[:, 0] <= x1) & (c[:, 2] >= z0) & (c[:, 2] <= z1)
-    z['protect'] = p & front & (c[:, 1] < 10)   # was y < 0: the eye surface sits at y -7..+8, only 34-44 % was protected; np.savez(pout / ('%s.npz' % nm), **z)
+    # was y < 0: the eye surface sits at y -7..+8 in the head frame, so only 34-44 % of the eye faces were protected
+    z['protect'] = p & front & (c[:, 1] < 10); np.savez(pout / ('%s.npz' % nm), **z)
     print(nm, 'faces', len(F), 'protect', int(z['protect'].sum()))
