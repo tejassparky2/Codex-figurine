@@ -1431,3 +1431,16 @@ the shared board.
 - Teal bust re-made at 130 mm (scaled npz + declared.json): pause 73.37 mm, gate PASS after declaring the lip corner
   (an island that crossed 0.5 mm2 only because areas grow with scale). Sent.
 - white_tee_jeans is still 120 mm: needs the owner's size before it is final.
+
+## 2026-12-04 evening: two owner rules for tilted READY files; jeans at 130 mm sent
+- "for tilted models always paint support like this so it prints right being tilted" (bust base painted green in
+  Orca): `tilt_project.py` now paints a support ENFORCER (paint_supports="4") on the base by default (faces pointing
+  down within 2 mm of the bottom). Proved by CLI slice: +27-67 % support in the first 15 mm of the jeans figure.
+  RULES 5.12, CLAUDE.md, memory print-tilt-face-up.
+- "keep 0.20mm for all and 0.16mm only for face": `tilt_project.py --fine-from Z` writes
+  Metadata/layer_config_ranges.xml. FAILED first with object id 2 (the model id): the slicer ignored it, all 0.20.
+  Works with id 1 (1-based object index): 318 layers 0.20 below, 271 at 0.16 above. RULES 5.13.
+- Jeans 130 mm: 7 h 25 (all 0.16) -> 6 h 18 (split) vs 5 h 53 (all 0.20). Gate PASS after declaring a forearm-gap
+  island that crossed 0.5 mm2 only because of the scale. Sent.
+- Bust: owner printing their OWN painted 130 mm file ("dont rebuild which i alrady made"); pause layer 458 = 73.3 mm at
+  0.16. 11 h because of 697 head changes + 743 layers. My support-painted test copy is in models/r7_support_test/.

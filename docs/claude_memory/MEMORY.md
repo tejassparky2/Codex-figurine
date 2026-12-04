@@ -31,7 +31,7 @@
 - [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot upper-right + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Normal previews, not shadow](previews-normal-not-shadow.md) — send flat-lit front/hero renders; make features read without AO (e.g. dark inside a mouth cut)
-- [Print tilted face-up](print-tilt-face-up.md) — tilt ~45° face up only if the tilted print needs 0-2 stops, else STRAIGHT (owner 2026-12-03); count pauses with a minimising planner; multi-person: split + glue
+- [Print tilted face-up](print-tilt-face-up.md) — tilt ~45° face up only if 0-2 stops, else STRAIGHT; count pauses with a minimising planner; multi-person: split + glue; ALWAYS paint a support enforcer on the base of tilted files; 0.20 body + 0.16 from the face up (owner 2026-12-04)
 - [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
 - [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
 - [Fit geometry per model](fit-geometry-per-model.md) — re-fit glass radius/head pose on every new mesh; decal_refine for irises and teeth

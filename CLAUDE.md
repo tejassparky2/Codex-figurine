@@ -236,6 +236,9 @@ including saying plainly if the file has not been opened in a slicer.
   share one stop: `pause_plan.count_stops`), from a planner that minimises swaps (`assign_heads_min_pauses`; the
   greedy one over-counts: boy at 45° showed 2 swaps where 1 is enough). Family 70th: grandma straight (5 pauses),
   the other five tilted.
+- **Tilted files get a support enforcer painted on the base** (owner rule, 2026-12-04: "for tilted models always paint
+  support like this so it prints right being tilted", with the bust's flat bottom painted green in Orca). Tilted, the
+  flat bottom or the soles face the plate at 45 deg. `tilt_project.py` paints it by default (`--support-base 2.0`).
 - **Several people in one model: split per person and glue on the base** (owner rule, 2026-12-01). Use whichever split is better: our local per-person segmentation, or Tripo mesh segmentation (the owner allows it when ours does not work well).
 - **Every pause and head-swap plan is computed at the tilted Z.** Rotate the mesh by the tilt, recompute each colour's Z range, then assign heads and pause heights. Upright pause heights are wrong once the model is tilted: leaning back raises the front and lowers the back.
 - **Feasibility check before promising a plan:**

@@ -103,6 +103,8 @@ How to read it:
 | 5.9 | Deliver `paint_color` only. Never colorgroup, never basematerials (Snapmaker Orca imports them blank). | CLAUDE.md; P/barista/README.md |
 | 5.10 | During a pause any head can be unloaded and loaded; which head is mounted does not matter. | MEM/tilt-breaks-height-swaps (owner 2026-11-18) |
 | 5.11 | After a U1 firmware update, gaps in prints are a per-toolhead z-offset problem, not the model. | MEM/u1-per-toolhead-zoffset |
+| 5.12 | Every TILTED print file gets a support ENFORCER painted on the model's base (the flat bottom of a bust, the soles of a figure): tilted, that face is a 45 deg overhang over the plate. `tilt_project.py` does it by default (`--support-base 2.0`: faces pointing down within 2 mm of the lowest point, Orca `paint_supports="4"`; 0 = off). | Owner 2026-12-04 (screenshot of the bust base painted green): "for tilted models always paint support like this so it prints right being tilted" |
+| 5.13 | Layers: 0.20 mm for the body, 0.16 mm only from the face up (tilted Z where the front of the face starts). `tilt_project.py --fine-from Z` writes an Orca height-range modifier (`Metadata/layer_config_ranges.xml`, object id = 1-based object index: id 2 was ignored). Jeans figure 130 mm at -45 deg: all 0.16 = 7 h 25 min, 0.20/0.16 = 6 h 18 min, all 0.20 = 5 h 53 min (Snapmaker Orca CLI, owner settings). | Owner 2026-12-04: "now to keep 0.20mm for all and 0.16mm only for face?" |
 
 ## 6. Delivery
 

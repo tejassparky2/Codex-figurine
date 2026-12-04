@@ -147,3 +147,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-04 (white_tee_jeans): owner "Ok" to round 1 -> approved for printing (READY file as sent).
 - 2026-12-04 (white_tee_jeans): "Few edges not colored it will be visible skin from upside downside" (circled brow tips, moustache corner) -> round 2 sent.
 - 2026-12-04: "We don't do 120mm our options are 130 150 180 and this one is 13cm 130" -> rule: sizes 130/150/180 only; bust re-made at 130 mm and sent.
+- 2026-12-04: "for tilted models always paint support like this so it prints right being tilted" -> tilt_project paints a support enforcer on the base by default (RULES 5.12).
+- 2026-12-04: "dont rebuild which i alrady made and starting print" -> bust printed from the owner's own file; not rebuilt.
+- 2026-12-04: "now to keep 0.20mm for all and 0.16mm only for face?" + "compare time" -> tilt_project --fine-from (RULES 5.13); jeans 7h25 -> 6h18.
+- 2026-12-04 (white_tee_jeans): "130 mm" -> re-made at 130 mm and sent (0 stops, support on soles, 0.20/0.16).

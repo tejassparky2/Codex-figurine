@@ -37,3 +37,12 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
   - Count the pauses with a planner that MINIMISES them. The greedy `pause_plan.assign_heads_segments` gave the boy
     2 pauses at 45 deg where 1 is enough (T1 tan -> black at 42.6-52.4 mm), which would have sent him straight wrongly.
   - Upright prints put supports on the glasses: blockers + joined frames matter most there (see [[glasses-must-be-fused]]).
+- **OWNER RULE 2026-12-04: "for tilted models always paint support like this so it prints right being tilted"**
+  (screenshot: the 130 mm bust's flat bottom painted with a green support enforcer in Snapmaker Orca). Every tilted
+  READY file gets a support enforcer on the base (bust bottom, figure soles). `tilt_project.py` does it by default
+  (`--support-base 2.0`, Orca `paint_supports="4"`; blockers are "8"). Do NOT rebuild a file the owner has already
+  painted and started ("dont rebuild which i alrady made and starting print").
+- **Owner 2026-12-04: "keep 0.20mm for all and 0.16mm only for face"**: READY files use 0.20 mm layers and 0.16 mm from
+  the face up (`tilt_project.py --fine-from Z`, Z = tilted height where the front of the face starts). Jeans 130 mm:
+  all 0.16 = 7 h 25, split = 6 h 18, all 0.20 = 5 h 53. Owner asked why the 130 mm bust took 11 h: 697 head changes
+  (4 colours on most layers) + 743 layers at 0.16 + a big solid bust; answer with those numbers.

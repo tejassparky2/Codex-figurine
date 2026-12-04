@@ -5,6 +5,15 @@ usage: tilt_project.py part.3mf owner_template.3mf out.3mf [--tilt-x -45] [--pau
   owner_template  a project the owner saved in Snapmaker Orca (machine / process / filament presets are copied)
   --tilt-x        rotation about X in degrees; negative = face (front, -Y) to the sky
   --pause         Z:HEAD (1-based head), written as Orca "Add pause" (M600 on the U1); none by default
+  --support-base  MM: paint a support ENFORCER (Orca paint_supports="4") on the model's base: every face whose upright
+                  normal points down (z < -0.5) within MM of the lowest point.  Default 2.0 when the part is tilted,
+                  0 = off.  Owner rule 2026-12-04 ("for tilted models always paint support like this so it prints
+                  right being tilted"): tilted, the flat bottom / soles become a 45 deg overhang facing the plate.
+  --fine-from Z   0.20 mm layers below Z (tilted, on the plate) and 0.16 mm from Z to the top: the face fine, the
+                  body fast.  Written as an Orca height-range modifier (Metadata/layer_config_ranges.xml).  Owner
+                  2026-12-04: "keep 0.20mm for all and 0.16mm only for face".  --coarse / --fine set the two heights.
+  --range-id      object id in layer_config_ranges.xml: the 1-based object index (default 1; id 2 = the model id was
+                  ignored by Snapmaker Orca, tested 2026-12-04)
 The template's own pauses, thumbnails and slice results are dropped."""
 import argparse
 import json
@@ -22,6 +31,11 @@ ap = argparse.ArgumentParser()
 ap.add_argument("part"); ap.add_argument("template"); ap.add_argument("out")
 ap.add_argument("--tilt-x", type=float, default=-45.0)
 ap.add_argument("--pause", nargs="*", default=[])
+ap.add_argument("--support-base", type=float, default=None)
+ap.add_argument("--fine-from", type=float, default=None)
+ap.add_argument("--coarse", type=float, default=0.20)
+ap.add_argument("--fine", type=float, default=0.16)
+ap.add_argument("--range-id", default=None)
 a = ap.parse_args()
 
 part = zipfile.ZipFile(a.part)
@@ -61,13 +75,40 @@ for k, v in zip(("x", "y", "z"), t):
     ms = re.sub(rf'(key="source_offset_{k}" value=")[^"]+(")', rf'\g<1>{v:.6f}\g<2>', ms)
 ms = "\n".join(ln for ln in ms.splitlines() if not re.search(r'key="(thumbnail_file|thumbnail_no_light_file|top_file|pick_file)"', ln))
 cfg["filament_colour"] = pal
+sb = a.support_base if a.support_base is not None else (2.0 if abs(a.tilt_x) > 1e-6 else 0.0)
+if sb > 0:
+    i0, i1 = pxml.index("<vertices>"), pxml.index("</vertices>")
+    vs = np.array(re.findall(r'x="([^"]+)" y="([^"]+)" z="([^"]+)"', pxml[i0:i1]), float)
+    head, rest = pxml[:i1], pxml[i1:].split("<triangle ")
+    tri = np.array([re.match(r'v1="(\d+)" v2="(\d+)" v3="(\d+)"', q).groups() for q in rest[1:]], np.int64)
+    T = vs[tri]
+    nrm = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    ar = np.linalg.norm(nrm, axis=1)
+    nz = nrm[:, 2] / np.maximum(ar, 1e-12)
+    pick = (nz < -0.5) & (T[:, :, 2].max(1) <= vs[:, 2].min() + sb)
+    for k in np.nonzero(pick)[0]:
+        q = re.sub(r' paint_supports="[^"]*"', "", rest[k + 1])
+        rest[k + 1] = 'paint_supports="4" ' + q
+    pxml = head + "<triangle ".join(rest)
+    print(f"support enforcer painted on the base: {int(pick.sum()):,} faces, {ar[pick].sum() / 2:.1f} mm2 "
+          f"(within {sb} mm of the bottom, facing down)")
 pauses = []
 for p in a.pause:
     z, h = p.split(":")
     pauses.append(f'<layer top_z="{float(z):.6f}" type="1" extruder="{int(h)}" color="" extra="" gcode="M600"/>')
 cg = ('<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n<plate_info id="1"/>\n'
       + "\n".join(pauses) + ('\n' if pauses else '') + '<mode value="MultiAsSingle"/>\n</plate>\n</custom_gcodes_per_layer>\n')
-drop = re.compile(r"Metadata/(plate_\d+\.png|plate_\d+_small\.png|plate_no_light_\d+\.png|top_\d+\.png|pick_\d+\.png|plate_\d+\.json|slice_info\.config)$")
+lcr = None
+if a.fine_from is not None:
+    cfg["layer_height"] = f"{a.coarse:g}"
+    top = float(Q[:, 2].max() - Q[:, 2].min()) + 1.0
+    oid = a.range_id or "1"   # 1-based object index; the model id (2) was ignored by Snapmaker Orca (tested 2026-12-04)
+    lcr = (f'<?xml version="1.0" encoding="utf-8"?>\n<objects>\n <object id="{oid}">\n'
+           f'  <range min_z="{a.fine_from:.4f}" max_z="{top:.4f}">\n'
+           f'   <option opt_key="extruder">0</option>\n   <option opt_key="layer_height">{a.fine:g}</option>\n'
+           '  </range>\n </object>\n</objects>\n')
+    print(f"layers: {a.coarse:g} mm to {a.fine_from:.2f} mm, {a.fine:g} mm from there to the top (object id {oid})")
+drop = re.compile(r"Metadata/(layer_config_ranges\.xml|plate_\d+\.png|plate_\d+_small\.png|plate_no_light_\d+\.png|top_\d+\.png|pick_\d+\.png|plate_\d+\.json|slice_info\.config)$")
 with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as zo:
     for n in tpl.namelist():
         if drop.match(n) or n.startswith("3D/Objects/"):
@@ -85,4 +126,6 @@ with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as zo:
         else:
             zo.writestr(n, tpl.read(n))
     zo.writestr(obj_path, pxml)
+    if lcr:
+        zo.writestr("Metadata/layer_config_ranges.xml", lcr)
 print("wrote", a.out, "filaments", pal, "pauses", a.pause or "none")

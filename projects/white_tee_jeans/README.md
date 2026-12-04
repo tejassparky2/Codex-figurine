@@ -94,3 +94,17 @@ repaints front-facing faces, so pad walls and the moustache underside kept skin.
   files: watertight, 1 body, 43.51 x 46.61 x 120 mm; Black 52.2 %, White 21.1 %, Apricot 20.0 %, Royal Blue 6.7 %.
   0 pauses. Previews renders/r2/, above/below views color/renders/c_above.png, c_below.png (working file dr.npz).
   r1 files in models/old_r1/, the first r2 try in models/old_r2a/.
+
+## 2026-12-04: 130 mm (owner: "130 mm"; sizes are 130 / 150 / 180 only)
+- `color/final/white_tee_jeans_130.npz` = round 2 labels x130/120; circles.json fixtures scaled (120 copy
+  circles_120.json); JOB.yaml height 130 (120 copy JOB_120.yaml). `bash color/tools/run_130.sh`.
+- Gate r3 FAIL first: one island 0.56 mm2 at (-9.87, 1.31, 47.28) = the figure-right inner forearm seen from the back
+  through the arm/tee gap (0.48 mm2 at 120 mm, areas x1.17 at 130). Real arm skin: declared in declared.json. Gate
+  PASS after (circles 3/3, autocheck 166 findings / 0 leaks / 1 declared, sliced -45 deg). verify PASS both files.
+- 47.14 x 50.50 x 130.00 mm, 109.4 mm on the plate at -45 deg, 0 pauses. T1 Pure White #FFFFFF, T2 Royal Blue
+  #01387B, T3 Apricot #E6BAA8, T4 Black #0E0E10. Faces: black 52.2 %, white 21.1 %, apricot 20.0 %, blue 6.7 %.
+- READY `models/print_ready/WhiteTeeJeans-130mm-U1-tilt45-READY.3mf`: support enforcer on the soles (owner rule,
+  287 mm2) and 0.20 mm layers below 65 mm, 0.16 mm above (front of the face starts at 66.6 mm tilted). Sliced by the
+  Snapmaker Orca CLI: 318 layers at 0.20 below 64, 271 at 0.16 above 66; 6 h 18 min (all 0.16: 7 h 25; all 0.20:
+  5 h 53). With the enforcer the slice has +27 to +67 % support in the first 15 mm (+0.9 g, +5 min).
+- Previews renders/r3_130. Not opened in the Orca GUI. 120 mm files in models/old_r2_120/.
