@@ -31,7 +31,7 @@
 - [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot upper-right + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Normal previews, not shadow](previews-normal-not-shadow.md) — send flat-lit front/hero renders; make features read without AO (e.g. dark inside a mouth cut)
-- [Print tilted face-up](print-tilt-face-up.md) — tilted (-34.5°) by default; if the tilt makes the pause plan impossible, print STRAIGHT (2026-12-01); multi-person: split per person + glue
+- [Print tilted face-up](print-tilt-face-up.md) — tilt ~45° face up only if the tilted print needs 0-2 stops, else STRAIGHT (owner 2026-12-03); count pauses with a minimising planner; multi-person: split + glue
 - [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
 - [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
 - [Fit geometry per model](fit-geometry-per-model.md) — re-fit glass radius/head pose on every new mesh; decal_refine for irises and teeth
@@ -45,7 +45,8 @@
 - [No hand-painting (minimum)](minimize-hand-painting.md) — design for 0 mm² hand-paint: split parts, pause swaps, re-plan tilt; paint only leftovers, with area
 - [Measure colour rounds](measure-colour-rounds.md) — leak_score + re-render circled spots before sending; circles -> corrections.json; log experiments
 - [Fable improves, Opus runs](fable-improves-opus-runs.md) — Fable improves the pipeline; may make model-specific tools for a live job if that gives a perfect output (2026-12-02); Opus verifies/exports
-- [Auto-check before sending](auto-check-before-sending.md) — owner goal: GLB+art in, no leaks out in 1-2 tries; run scripts/autocheck.py all views + fix before any render; owner must not circle
+- [Auto-check before sending](auto-check-before-sending.md) — owner goal: no leaks out in 1-2 tries; ALWAYS scripts/colour_cleanup.py (what worked, job cleanup.json) + autocheck; fig.py gate fails without it; save what works as a shared tool
 - [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py, GMAX_ARM/LOW/UP joins where supports touch; no skin fins); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
 - [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file
 - [Push everything useful to GitHub](push-everything-to-github.md) — after EVERY step push code, what worked, findings, fixes, rules, gates, pipelines, owner chat decisions (docs/OWNER_REQUESTS.md) so another account can continue to tejassparky2/Codex-figurine (master -> branch `figurines`); NEVER models, Tripo files, meshes, renders, photos
+- [Sizes 130/150/180 only](sizes-130-150-180.md) — never deliver 120 mm; ask which of the three; export does not rescale

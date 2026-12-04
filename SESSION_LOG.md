@@ -1424,3 +1424,10 @@ the shared board.
   face orientation (walls for brows, down-facing underside for the moustache corners). Orientation limits worked where
   relief and crease limits failed (details + numbers in the job README). Gate PASS, fixtures 3/3, sent.
 - Worth a shared tool later: "pad cover" (front depth opening + oriented grow) for every Pixar job with sculpted brows.
+
+## 2026-12-04 NEW OWNER RULE: sizes 130 / 150 / 180 mm only, never 120
+- Owner: "We don't do 120mm our options are 130 150 180 and this one is 13cm 130". Written into RULES 9.12, CLAUDE.md
+  Conventions, figurine-colorize skill, memory sizes-130-150-180 (copied to docs/claude_memory).
+- Teal bust re-made at 130 mm (scaled npz + declared.json): pause 73.37 mm, gate PASS after declaring the lip corner
+  (an island that crossed 0.5 mm2 only because areas grow with scale). Sent.
+- white_tee_jeans is still 120 mm: needs the owner's size before it is final.

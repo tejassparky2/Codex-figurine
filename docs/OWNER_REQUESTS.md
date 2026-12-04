@@ -146,3 +146,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-04 (white_tee_jeans): "Kk color" -> coloured, round 1 sent (READY file, 0 pauses, tilt -45).
 - 2026-12-04 (white_tee_jeans): owner "Ok" to round 1 -> approved for printing (READY file as sent).
 - 2026-12-04 (white_tee_jeans): "Few edges not colored it will be visible skin from upside downside" (circled brow tips, moustache corner) -> round 2 sent.
+- 2026-12-04: "We don't do 120mm our options are 130 150 180 and this one is 13cm 130" -> rule: sizes 130/150/180 only; bust re-made at 130 mm and sent.

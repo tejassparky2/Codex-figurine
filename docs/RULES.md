@@ -265,6 +265,10 @@ and separate generation plus joining cost about 730 credits with nothing accepte
 group is generated as ONE mesh at the ordered height (150 mm unless the job says otherwise) and split per person
 afterwards (rule 5.6). Single figures and busts default to 120 mm.** OWNER CONFIRM (retires the 120/110 line).
 
+**Sizes on sale: 130, 150 or 180 mm only (owner 2026-12-04: "We don't do 120mm our options are 130 150 180").**
+Never deliver 120 mm. Ask which size when the job does not say; the teal bust is 130. `JOB.yaml height_mm` must be one
+of the three. `fig.py export` does NOT scale: scale the final npz (and declared.json regions) to the height first.
+
 ### 9.13 Tripo segmentation v1
 Treat v1 as retired and pin `--seg-model v2.0-20260430`. SESSION_LOG.md (round 7 research facts) says v1 was
 retired on 2026-12-01; CLAUDE.md says the date was unconfirmed on 2026-11-30. It could not be tested here (API

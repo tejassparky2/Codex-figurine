@@ -117,3 +117,14 @@ dial navy -> black; ear stud removed in the art edit; lips skin.
   `models/old_r4/` (gate r8 PASS, 0 leaks, 9 declared), r5 kept in `models/old_r5/`. Only change vs r4: the skin's
   display colour in Orca `filament_colour` (and the sidecars placement/plan/print-notes) #976E52 -> #C9AE8F Matte Beige.
   verify_3mf PASS on both. Previews `renders/r6/`. Paint and geometry identical to r4 (gate r8 stands).
+
+## 2026-12-04: owner "We don't do 120mm our options are 130 150 180 and this one is 13cm 130" -> 130 mm
+- `fig.py export` does not scale. Round 4 final npz scaled x130/120 -> `color/final/teal_shirt_bust_130.npz`;
+  declared.json regions scaled with it (120 copy `declared_120.json`); JOB.yaml height_mm 130. `bash color/tools/run_130.sh`.
+- 101.38 x 67.20 x 130.00 mm, tilted -45 deg, ONE pause at 73.37 mm (layer 367; window 57.52-89.22): T4 Yellow -> Pure White.
+  T1 Army Green, T2 Black, T3 Matte Beige #C9AE8F.
+- Gate r10 FAIL: one island 0.58 mm2 at the figure-left mouth corner = the lip-corner skin seen between the moustache end
+  and the goatee bar (0.50 mm2 at 120 mm, just under the 0.5 limit; areas grow x1.17 at 130). In 3D it joins the lip skin
+  (28 mm2), lips stay skin (RULES 4.3): declared in declared.json. Gate r11 PASS (0 leaks, 10 declared, sliced -45 deg).
+- verify_3mf PASS on the export and on `models/print_ready/TealBust-130mm-U1-tilt45-READY.3mf` (watertight, 1 body).
+  Previews renders/r7_130. Not opened in the Snapmaker Orca GUI. 120 mm files in models/old_r6_120/.

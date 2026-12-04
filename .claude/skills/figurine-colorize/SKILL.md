@@ -119,7 +119,8 @@ grow / proud / cut, `--stage post` holds primitive / refit.
 - **Flat soles**, at least 80 % of the footprint (5.7). **paint_color only**, never colorgroup or basematerials (5.9).
 - **Previews** (section 7): filament colours and designed eyes, never the Tripo texture; flat-lit; hero = straight
   front; always the 4-side turnaround; plain studio sweep, no props.
-- **Heights**: default 120 mm; couples man 120, woman 110, run separately (CLAUDE.md; RULES 9.12 for the open point).
+- **Heights**: ONLY 130, 150 or 180 mm, never 120 (owner 2026-12-04); ask which when the job does not say. Export does
+  not scale: scale the final npz and declared.json to the height first (RULES 9.12).
 
 ## Never retry (measured; the table with evidence is RULES section 8)
 
