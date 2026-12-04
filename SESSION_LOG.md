@@ -1388,3 +1388,7 @@ the shared board.
 - 2026-12-04 family 70th: Dad READY copy with filament 3 (Matte Beige shorts) displayed pink #FF4FA3 so it does not
   look like skin in Orca (owner asked). Only project_settings.config filament_colour changed (2 entries); verify PASS.
   Sent `models/parts/print_ready/Family70-Dad-U1-tilt45-READY-pink.3mf`.
+- 2026-12-04 NEW job `projects/white_tee_jeans` (Pixar figure, white tee, jeans, hands in pockets): owner "Make 3 mode
+  of this". JOB.yaml (120 mm; Apricot, Black, Pure White, Royal Blue: 4 heads), art checklist (fail: ripped jeans,
+  fuzzy beard), ChatGPT edit in Chrome -> `art/front_chatgpt_v1.png` (plain jeans, solid beard; new small skin gap
+  under the lip). Sent with a side-by-side. Waiting: owner OK on the art + Tripo spend. Bust beard choice still open.

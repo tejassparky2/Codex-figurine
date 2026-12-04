@@ -1,0 +1,17 @@
+# white_tee_jeans: Pixar figure, white T-shirt + jeans (2026-12-04)
+
+Owner sent Pixar art with "Make 3 mode of this" (read as: make a 3D model). Input: `input/front_owner.jpg` (local only).
+JOB.yaml: figure, pixar, 120 mm; palette Apricot skin, Black (hair, beard, brows, watch), Pure White (T-shirt, shoes,
+teeth, eye whites), Royal Blue jeans (owner to confirm vs Light Blue). 4 colours = 4 heads, no swaps expected.
+
+## Art checklist (docs/ART_CHECKLIST.md) on the owner's art
+- Fingers: both hands in pockets (thumbs/fingers at the pocket edge); no free hand to count. OK as a pocket pose.
+- No bindi / mole. Hair a solid mass (textured top). Whole figure in frame. Pixar chibi: yes.
+- FAIL: ripped jeans with white threads (RULES 3.2 plain clothes). Beard edge fuzzy (RULES 3.3).
+
+## Art edit (ChatGPT in Chrome, owner's account, chat "Edit image clothing beard"), one edit off the pristine input
+- Prompt: jeans plain solid blue, no rips/holes/threads, same cuffs; beard + moustache one solid black shape with a
+  smooth outline; everything else exactly the same.
+- Result `art/front_chatgpt_v1.png` (1265x1244), compare `art/compare_chatgpt_v1.jpg`: jeans plain; beard solid.
+  Change to flag: a small skin gap now separates the lower lip from a small chin tuft (was one full beard).
+- Waiting: owner approval of this file + the Tripo spend (HD ~70 cr as on the bust). Nothing spent.

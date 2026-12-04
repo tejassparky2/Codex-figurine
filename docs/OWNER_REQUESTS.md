@@ -138,3 +138,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   let it print" -> `Family70-Dad-U1-tilt45-READY-pink.3mf`: only the display colour of filament 3 changed
   #C49A6C -> #FF4FA3 (pink); geometry, paint, settings, tilt identical. Rule: when two spools look alike on screen,
   give one a loud display colour and tell the owner which spool it stands for.
+- 2026-12-04 (new job white_tee_jeans): Pixar art + "Make 3 mode of this" -> read as "make a 3D model". Art cleaned in
+  ChatGPT (plain jeans, solid beard); waiting for approval of the art + Tripo spend.
