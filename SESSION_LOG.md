@@ -1686,3 +1686,26 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   session); couple r5u is NOT approved, no READY files. Sent the r5u renders (hero_front, turnaround, face_person3,
   eyes, r5u_vs_art_vs_r5s). Waiting for the owner's circles -> fixtures -> sculpt-trace worker (Opus xhigh) on
   color/whole/r5u.npz (docs/SCULPT_TRACE_METHOD.md section 3).
+
+## 2026-12-04 ~23:50 couple r5u owner circles (14, hero screenshot) -> round r6 (sculpt-trace worker, Opus xhigh)
+- Owner: circled screenshot + "Use coordinator agent and you can make product specific code to make it perfect".
+- Mapping: NEW circles_r6/register.py: phone screenshot -> renders/r5u/hero_front.png by multi-scale template match
+  (red pen masked; match 0.85, scale 1.03) -> preview_sheets ortho frame (lo/hi of the parts as pipeline.model.load
+  gives them = part npz frame; raw mesh3mf vertices are in PLATE coords, +109/+137 mm: do not use them) -> part (x, z).
+  circles_r6/closeups.py: lit / flat / side close-ups per circle (cu_0..3.jpg).
+- Diagnosis: bride hairlines spiky/sawtooth at both temples and the left cheek (B1, B3, B4); brow paint above the
+  sculpted brow, skin rim below (B2); necklace beads half skin (B5, B6) + notch in the hair block on her neck; groom
+  black line in the right face/ear crease (G1), spiky left temple (G2), sawtooth beard edge by the left ear (G3),
+  black specks / jagged beard-collar edge (G4), skin spikes into the right cuff (G5), gold button discs shifted off
+  the sculpted buttons (G6), watch rim ragged + off the sculpted rim + drip (G7, 3rd time), gold sliver on the shoe
+  toe from the r5u toe paint (G8: the r5u "hidden toe gold" trick reads as a leak -> undo it cleanly).
+- Fixtures: circles_r6/make_fixtures_r6.py -> 14 r6.* in circles.json (centre snapped to the nearest VISIBLE face on
+  the named colour boundary inside the drawn circle; a centre off the boundary failed with "colour not present" for
+  the wrong reason). On r5u: 10 of 14 fail as they should; r6.B2/G5/G6 pass and r6.B4/G8 fail for the wrong reason
+  -> the worker re-picks those five from the sculpt. Old 29 still pass on r5u.
+- Worker (one, Opus effort xhigh, docs/SCULPT_TRACE_METHOD.md section 2): input color/parts130_r5u, output
+  color_r6/out/{bride,groom}.npz + REPORT.md + run_chain.sh; hair/beard/collar/cuff/neckline min-cut over the whole
+  model, brows on their plateau, necklace/buttons/watch on their relief. Running.
+- Next (coordinator): independent check of the worker npz (fixtures, leak/autocheck, all-sides turnaround), then
+  fig.py export -45 -> gate --slice -> verify_3mf -> preview sheets + before/after next to the art -> send. No READY
+  files until the owner approves (owner: "no dont print ready it yet").
