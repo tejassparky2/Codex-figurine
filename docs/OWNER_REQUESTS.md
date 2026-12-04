@@ -190,3 +190,9 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 ~07:45: "Yeah let's experiment with you codex gemini all and figure out best and efftive way speed and quality together" -> docs/SPEED_QUALITY_CHALLENGE.md: shared benchmark (run_fast.sh, 43 fixtures, gate, leaks, seconds), lanes Claude=mesh/runner/body, Codex=cleanup/weld-safe/scoring fix, Gemini=face; prompts for Codex and Gemini inside. Supersedes AGENT_PROMPTS_2026-12-05.md.
 - 2026-12-05 ~08:00: "gemini and Codex are sharing cpu gpu ... how we gonna know the real compare between before and after speed when all sharing" -> scripts/bench.py (cpu_s of the process tree + others' load + GPU load + machine-wide --lock); quality compared while sharing, cpu_s for speed while sharing, final before/after timed alone with --lock, 3 runs, median.
 - 2026-12-05 ~11:35: (Orca screenshot of READY-v2: 602 layers, 6 h 11) "save it for future so you delever right files" -> tilt_project.py fix + verify_3mf.py layer check + RULES 5.13 + memory.
+- 2026-12-05 ~13:10 "Yes do the 1" (raise the Windows page file after two Claude Code crashes) -> set 16-32 GB.
+- 2026-12-05 ~13:20 "Codex finished round 2 if any round 3 give the prompt and gemini in last phrase" -> Codex round 3
+  prompt in docs/SPEED_QUALITY_CHALLENGE.md.
+- 2026-12-05 ~14:00 couple r6 renders (gate PASS 43/43): "Ok" -> READY files.
+- 2026-12-05 ~14:10 "Save the lesson" -> docs/SCULPT_TRACE_METHOD.md (designed line where no crease; section 4 PC
+  memory/crash lessons) + memory pc-memory-crashes.
