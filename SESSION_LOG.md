@@ -1460,6 +1460,7 @@ the shared board.
      object_score.py). Protect masks stop autocheck flagging designed parts but must not exempt them from checks.
      Dot's controls: a 0.20 mm streak CONNECTED to the right colour (1.65 mm2) passes both the art check and the
      gate; only a focused "no blue on this skin patch" fixture caught it. Do not fix by changing 0.35 mm.
-  3. OPEN: `circles.py readback` compares faces + labels only; a vertex moved 0.75 mm still reads OK. Add vertex
-     positions after the declared tilt/translation, winding, slot mapping.
+  3. **FIXED.** `MD.readback` (pipeline/model.py) now also compares vertex positions after the placement sidecar
+     offset (the tilt is in the build transform, not the vertices); no sidecar = mean translation removed and
+     reported; tolerance 0.01 mm. New selftest_pipeline case: a vertex moved 0.75 mm FAILS (99/99; build 49/49).
   4. OPEN: `fig.py gate` can PASS without `--slice` (we always pass it; make "not sliced" a FAIL for release).

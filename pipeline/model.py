@@ -221,6 +221,24 @@ def readback(model_3mf, npz_path, to_slot=None):
     want = L if to_slot is None else np.asarray(to_slot, np.int16)[L]
     partial = int((model_3mf.share < 0.999).sum()) if model_3mf.share is not None else 0
     wrong = int((want != model_3mf.L).sum())
-    out.update(ok=same_tri and wrong == 0 and partial == 0, triangle_order_identical=same_tri,
-               label_mismatches=wrong, partly_painted_triangles=partial)
+    # geometry too (Dot audit 2026-12-04: a vertex moved 0.75 mm with unchanged indices still read OK). load() has
+    # already undone the placement offset (sidecar); the tilt lives in the build transform, not in the vertices.
+    # Without a sidecar the plate offset is unknown: remove the mean translation and say so.
+    V = np.asarray(z["v"], np.float64)
+    geo_ok, moved = True, None
+    if V.shape == model_3mf.V.shape:
+        d = model_3mf.V.astype(np.float64) - V
+        if "model mm via placement sidecar" not in (model_3mf.source or ""):
+            out["translation_removed"] = [round(float(x), 4) for x in d.mean(0)]
+            d = d - d.mean(0)
+        moved = float(np.linalg.norm(d, axis=1).max())
+        geo_ok = moved <= VERTEX_TOL_MM
+    else:
+        geo_ok = False
+    out.update(ok=same_tri and wrong == 0 and partial == 0 and geo_ok, triangle_order_identical=same_tri,
+               label_mismatches=wrong, partly_painted_triangles=partial,
+               max_vertex_move_mm=None if moved is None else round(moved, 5), vertices_match=geo_ok)
     return out
+
+
+VERTEX_TOL_MM = 0.01      # float32 storage + offset round trip stays far below this (selftest_build_gaps: < 1e-3)

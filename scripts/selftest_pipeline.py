@@ -113,6 +113,11 @@ def test_circles(tmp):
     rb2 = MD.readback(MD.load(files["speck"]), tmp / "clean.npz")
     check("readback: a changed label is caught", not rb2["ok"] and rb2["label_mismatches"] > 0,
           f"{rb2['label_mismatches']} mismatches")
+    Vm = V.copy(); Vm[int(F[0, 0])] += [0.75, 0.0, 0.0]          # Dot audit: one vertex moved, indices unchanged
+    np.savez(tmp / "moved.npz", v=Vm, f=F, l=L_clean.astype(np.uint8))
+    rb3 = MD.readback(MD.load(files["clean"]), tmp / "moved.npz")
+    check("readback: a vertex moved 0.75 mm is caught", not rb3["ok"] and not rb3["vertices_match"],
+          f"max move {rb3['max_vertex_move_mm']} mm")
 
     fb = fixture("edge", front, 4.0, {"kind": "clean_boundary", "colours": ["skin", "black"], "max_islands": 0})
     r = FX.check_one(MD.load(files["clean"]), fb, NAMES)
