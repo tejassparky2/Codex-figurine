@@ -1,0 +1,4 @@
+{"bride": [
+ {"id": "B7 R elbow-side bangles", "op": "paint", "box": [-24, -6, 50, 72], "cyl": "r5/bangle_-13.5_58.3.npy", "t": [53.18, 54.4], "r": [2.9, 4.5], "from": [0], "to": 3},
+ {"id": "B7 bangle grooves", "op": "paint", "box": [-24, -6, 50, 72], "cyl": "r5/bangle_-13.5_58.3.npy", "t": [53.35, 57.2], "r": [2.6, 4.5], "from": [0], "to": 3}
+]}

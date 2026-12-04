@@ -1,0 +1,3 @@
+{"groom": [
+ {"id": "toe_under_gown", "op": "paint", "box": [14, 20.25, 0.5, 2.7], "from": [1], "to": 3, "force": true}
+]}

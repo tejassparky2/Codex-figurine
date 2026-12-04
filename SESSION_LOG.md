@@ -1606,3 +1606,39 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   print_gate --slice x2, verify 2/2 watertight bodies 1. Groom 1 pause 76.17 mm (69.87-82.48) T2 Yellow -> Pure White,
   bride 0. Sheets renders/r5s_sides_before_after.jpg, r5s_vs_art_vs_r5m.jpg. Sent for the owner's OK.
   NEXT after OK: tilt_project.py READY files from models/parts_r5s.
+
+## 2026-12-04 ~late: couple r5s owner circles (hero, no text) -> r5t / r5u
+- Circles: groom right temple hairline, groom collar under the beard on his left, bride left shoulder by the necklace/
+  cape, groom watch (2nd time), black at the gown hem by the groom's shoe. Seen too: black flecks on the jacket.
+- Diagnosis (renders at 28-100 px/mm, never guessed):
+  temple = forehead skin seen through a gap under a hair lock (x 12.5-16.5, z ~131); collar = an EARLIER box paint
+  turned r2 neck skin purple below z 104 (straight top edge inside the beard) + a black block with a straight edge on
+  the collar tip + black in the collar seam groove; bride = skin wedge between the V-neck and the cape (art: gown strap);
+  watch = all black (art: black strap, light rim, dark dial); hem = the groom's shoe toe runs under the bride's raised
+  hem (z 1-2) and shows black through the gap (art: gown to the floor).
+- FIXES (color/parts130_r5u): temple recess skin->black (932 faces, 6.5 mm2) + side_decal yaw 20; jacket flecks specks
+  A 0.5; NEW r5/ref_fix.py (relabel by the r2 label of the nearest face inside a box: r2 neck -> black 40 k faces,
+  r2 collar -> purple 12.9 k faces); bride strap = designed polygon boundary continuing the V edge to the neck
+  (skin->gold 765 faces, gold->skin 129) + side_decal yaw -20 sigma 0.5; NEW r5/watch_ring.py (gold rim ring picked
+  in the near face-on yaw -30 view, annulus 70-98 px = 0.5 mm wide at print, 5.6 mm2; white is not loaded below the
+  76 mm pause, gold is) + side_decal sigma 0.25; toe under the gown black->gold (box x<20.25, z<2.7, 39 mm2 incl. the
+  sole) so the gown reads floor-length from the front; all-sides check found 2 skin bangle rings on her right wrist
+  (the r5n forearm flood had reverted them) -> cyl paint t 53.18-54.4 + grooves (r5/ops_r5u.json).
+- FAILED: polygon-only strap paint (blotchy, spilled on the chest); relief-selected strap (patches); side_decal on the
+  collar edge (no change: the ragged line is the beard's mesh silhouette, not paint); flood from a collar seed
+  (ang 30, R 3.5) leaked over the whole beard underside (13 mm2 purple) -> discarded; watch ring from a 3D plane/circle
+  fit (crescent, then broken ring: the rim is not planar) -> image-space annulus works; first ring 0.35 mm wide (below
+  the 0.4 nozzle) -> widened to 0.5 mm; bangle range on the wrong end of the axis (painted 62 wrist faces) -> redone.
+- 7 new fixtures r5.S1-S7 (all fail on r5s, pass on r5u; S3/S6 points re-picked from data after the first try did
+  not discriminate). circles 29/29.
+- Gate r5t: circles 29/29, print_gate x2 PASS, autocheck FAIL: groom 6 strands = the new gold watch ring (declared
+  now: declared.json groom.watch_rim, with the reason), bride 1 strand at the strap foot (r5u smoothed it). r5u gate running.
+- r5u FINAL GATE PASS (models/parts_r5u/gate_r5u.log): circles 29/29, autocheck bride 0 (+ bride.strap_foot declared:
+  front 1.5 mm wide strap seen edge-on from a+40; turning those faces skin bit a visible notch, tried and discarded),
+  groom 0 (+ groom.watch_rim declared), print_gate --slice x2, verify 2/2 watertight bodies 1.
+  Bride 71.62 x 68.08 x 117.59 mm, 0 pauses (#FFCC33 #0E0E10 #E6BAA8 #FFFFFF); groom 43.9 x 37.59 x 129.13 mm,
+  1 pause 76.17 mm (69.87-82.48) T2 Yellow -> Pure White (#0E0E10 #FFCC33 #854C83 #E6BAA8); tilt -45; hand-paint 0.
+  Sheets: renders/r5u_vs_art_vs_r5s.jpg, r5u_vs_r5s_circles.jpg, r5u_hem_front.jpg, r5u/turnaround.png. Sent for OK.
+  Deviations stated: watch rim gold (art light/silver), toe under the gown printed gold (hidden from the sides).
+  NEXT after OK: tilt_project.py READY files from models/parts_r5u (-45, support base, --fine-from face Z, groom
+  --pause 76.17).

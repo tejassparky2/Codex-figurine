@@ -28,6 +28,14 @@ SPECS = [
  ["r5.N5 bride R forearm", "bride", 0, 0, 0.5, "not:gold", "gown gold painted on the inner right forearm", -30, [-19.8, -13.05, 66.0]],
  ["r5.N6 groom L thumb", "groom", 0, 0, 0.5, "not:purple", "left thumb was purple", 45, [38.9, -15.9, 53.9]],
  ["r5.N7 trouser by L hand", "groom", 0, 0, 0.6, "not:skin", "skin spikes on the trousers below the left hand", -45, [43.1, -15.9, 52.8]],
+ # round r5s circles (hero screenshot, no text, 2026-12-04)
+ ["r5.S1 groom R temple sliver", "groom", 14.0, 131.2, 0.25, "not:skin", "skin sliver in the hair at his right temple (skin under a hair lock)"],
+ ["r5.S2 groom collar tip", "groom", 43.3, 103.2, 0.25, "not:black", "black block with a straight edge on the collar tip under the beard"],
+ ["r5.S3 groom neck flap", "groom", 41.2, 103.3, 0.2, "colour:black", "purple flap with a straight top edge inside the beard (r2 neck skin; art: beard down to the collar)"],
+ ["r5.S4 bride L strap", "bride", -3.6, 87.8, 0.35, "colour:gold", "skin wedge between the neckline and the cape on her left shoulder (art: gown strap)"],
+ ["r5.S5 jacket flecks", "groom", 28.6, 60.4, 0.6, "not:black", "black flecks on the jacket below the buttons"],
+ ["r5.S6 watch rim", "groom", 0, 0, 0.15, "colour:gold", "all-black watch; art: dark dial, light rim (gold: white is not loaded at that height)", -30, [42.4, -23.1, 61.15]],
+ ["r5.S7 hem toe", "groom", 17.5, 1.6, 0.3, "not:black", "groom shoe toe seen black under the raised gown hem (art: gown to the floor)"],
 ]
 pdir, rnd, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 C = json.load(open(out)); fx = [f for f in C["fixtures"] if not f["id"].startswith("r5.")]

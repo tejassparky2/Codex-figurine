@@ -1,0 +1,11 @@
+PASS  spec                                     0 error(s)
+PASS  circles                                  29 of 29 fixtures pass on couple_gown_sherwani-bride-U1.3mf, couple_gown_sherwani-groom-U1.3mf
+PASS  objects                                  object_fail = 0 of 1 checks (0 objects, 0 pairs, 1 boundaries)  (--all lists the passes)
+PASS  readback couple_gown_sherwani-bride-U1.3mf paint == labels
+PASS  readback couple_gown_sherwani-groom-U1.3mf paint == labels
+PASS  autocheck couple_gown_sherwani-bride-U1.3mf 366 findings, 0 leaks >= 0.5 mm2 , 1 declared (bride.strap_foot); marked views in couple_gown_sherwani-bride-U1_autocheck/
+PASS  autocheck couple_gown_sherwani-groom-U1.3mf 615 findings, 0 leaks >= 0.5 mm2 , 12 declared (groom.beard_back_edge, groom.brow_L_end, groom.button1, groom.button2, groom.watch_rim); marked views in couple_gown_sherwani-groom-U1_autocheck/
+PASS  print_gate couple_gown_sherwani-bride-U1.3mf --slice RESULT: PASS   (couple_gown_sherwani-bride-U1_gate.json)
+PASS  print_gate couple_gown_sherwani-groom-U1.3mf --slice RESULT: PASS   (couple_gown_sherwani-groom-U1_gate.json)
+
+GATE PASS

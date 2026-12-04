@@ -1,0 +1,4 @@
+{"groom": [
+ {"id": "temple_R_recess", "op": "paint", "box": [11, 16.35, 129.8, 132.6], "from": [0], "to": 1, "force": true},
+ {"id": "jacket_flecks", "op": "specks", "box": [25, 32, 57, 63], "y": [-30, -10], "labels": [1], "A": 0.5}
+]}

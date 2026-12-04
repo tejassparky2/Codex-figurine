@@ -500,6 +500,160 @@
     "colour": "skin",
     "max_mm2": 0.05
    }
+  },
+  {
+   "id": "r5.S1 groom R temple sliver",
+   "round": "5",
+   "note": "skin sliver in the hair at his right temple (skin under a hair lock)",
+   "part": "groom",
+   "at": [
+    12.234,
+    -8.512,
+    112.92
+   ],
+   "radius": 0.25,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "not",
+    "colour": "skin",
+    "max_mm2": 0.05
+   }
+  },
+  {
+   "id": "r5.S2 groom collar tip",
+   "round": "5",
+   "note": "black block with a straight edge on the collar tip under the beard",
+   "part": "groom",
+   "at": [
+    37.412,
+    -4.666,
+    88.456
+   ],
+   "radius": 0.25,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "not",
+    "colour": "black",
+    "max_mm2": 0.05
+   }
+  },
+  {
+   "id": "r5.S3 groom neck flap",
+   "round": "5",
+   "note": "purple flap with a straight top edge inside the beard (r2 neck skin; art: beard down to the collar)",
+   "part": "groom",
+   "at": [
+    35.588,
+    -6.067,
+    88.541
+   ],
+   "radius": 0.2,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "colour",
+    "colour": "black",
+    "min_share": 0.95
+   }
+  },
+  {
+   "id": "r5.S4 bride L strap",
+   "round": "5",
+   "note": "skin wedge between the neckline and the cape on her left shoulder (art: gown strap)",
+   "part": "bride",
+   "at": [
+    -3.074,
+    0.884,
+    75.112
+   ],
+   "radius": 0.35,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "colour",
+    "colour": "gold",
+    "min_share": 0.95
+   }
+  },
+  {
+   "id": "r5.S5 jacket flecks",
+   "round": "5",
+   "note": "black flecks on the jacket below the buttons",
+   "part": "groom",
+   "at": [
+    24.829,
+    -10.208,
+    51.6
+   ],
+   "radius": 0.6,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "not",
+    "colour": "black",
+    "max_mm2": 0.05
+   }
+  },
+  {
+   "id": "r5.S6 watch rim",
+   "round": "5",
+   "note": "all-black watch; art: dark dial, light rim (gold: white is not loaded at that height)",
+   "part": "groom",
+   "at": [
+    36.851,
+    -20.005,
+    52.065
+   ],
+   "radius": 0.15,
+   "view_dir": [
+    -0.5,
+    0.866,
+    0.0
+   ],
+   "expect": {
+    "kind": "colour",
+    "colour": "gold",
+    "min_share": 0.95
+   }
+  },
+  {
+   "id": "r5.S7 hem toe",
+   "round": "5",
+   "note": "groom shoe toe seen black under the raised gown hem (art: gown to the floor)",
+   "part": "groom",
+   "at": [
+    15.28,
+    -2.474,
+    0.407
+   ],
+   "radius": 0.3,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "not",
+    "colour": "black",
+    "max_mm2": 0.05
+   }
   }
  ]
 }
