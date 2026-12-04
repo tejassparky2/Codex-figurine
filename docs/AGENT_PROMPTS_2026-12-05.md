@@ -1,5 +1,7 @@
 # Next experiment prompts for Codex and Gemini (2026-12-05)
 
+> **Superseded 2026-12-05 ~07:45 by `docs/SPEED_QUALITY_CHALLENGE.md`** (same items, now as lanes of a 3-team challenge).
+
 The owner pastes these into Codex and into Antigravity (Gemini). They were picked so that they do not touch what is
 running on master today: the couple r6 fix (`projects/couple_gown_sherwani/color_r6/`, `models/parts_r6/`) and the
 F1 speed trial (`projects/couple_gown_sherwani/f1/`, `scripts/f1/`, `docs/F1.md`).

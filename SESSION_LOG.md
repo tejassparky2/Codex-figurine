@@ -1918,3 +1918,11 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Owner: "The bust model coloring came out quick and good" (teal bust 130 mm, owner's own painted project: tilt 45,
   1 stop at 73.3 mm head 4 Yellow -> Pure White, 0.20 body / 0.16 from the face up, support enforcer on the bottom).
   Recipe confirmed for busts (memory print-tilt-face-up). CLAUDE.md order table: printed.
+
+## 2026-12-05 ~07:45 three-team speed + quality challenge
+- F1 numbers so far: fast automatic pass (b1 Bambu-simplify mesh) = 3.6 min colour to gate (colour 24 s, cleanup 50 s,
+  gate 106 s) but 16/43 fixtures, 13 undeclared leaks, gate FAIL. d800 mesh + r5u colours transferred = 32/43
+  (r5u itself 28/43).
+- Owner wants Claude + Codex + Gemini to find the best fast + good method: docs/SPEED_QUALITY_CHALLENGE.md (baseline,
+  rules, scoring, lanes, both prompts). F1 agent told its lane (mesh, runner, speed, body fixtures G9/B5/B1).
+- Snapshot of F1 code committed so the other worktrees can merge it (scripts/f1/*.py, f1/*.py, *.sh, chain).
