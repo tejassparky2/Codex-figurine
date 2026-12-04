@@ -1568,3 +1568,26 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   1 pause 76.17 mm (window 69.87-82.48) T2 Yellow -> Pure White (#0E0E10 #FFCC33 #854C83 #E6BAA8 + white). Both at
   -45 deg. Sheets: renders/r5m_vs_art_vs_r5e.jpg, renders/r5m_faces_vs_r5e.jpg. Sent for the owner's OK.
   NEXT after OK: tilt_project.py READY files (-45, support base, --fine-from face Z, groom --pause 76.17).
+
+## 2026-12-04 ~22:00 couple r5m owner circles -> r5n (owner: "Why you did good on family and bust model why struggling for this?")
+- WHY this job struggled where family/bust went in 1-2 rounds (measured, not guessed): (1) both heads are TURNED
+  (groom normal -0.225/-0.937/-0.268) and the colour designs are drawn on a front/head camera; faces > 40 deg from that
+  camera get smeared design (groom right cheek: skin gap between sideburn and beard = 44.7 mm2 at print; left jaw
+  sawtooth). Family heads faced the camera. (2) Big Tripo triangles on the sides (0.3-1 mm teeth): relabelling whole
+  triangles cannot make a smooth edge there. (3) I compared only FRONT renders before sending (RULES 4.8c now).
+  (4) Two people in one GLB: the groom part carries her bangles and the clasped hands; hidden duplicate faces.
+- NEW tools: r5/cylmap.py (head-cylinder label map, theta x h, outermost face per pixel); fix_ops ops cyl_mirror
+  (copy the good side to the bad side at (-theta, h)) and cyl_smooth; r5/side_decal.py (decal_refine from any yaw,
+  Gaussian-smoothed a/b boundary, only faces within 1.2 sigma of the edge refined: 2.25 M -> 3.10 M groom faces in total;
+  refining the whole window was +800 k for one window).
+- WHAT WORKED: cyl_mirror R side [-78,-25] deg x [-22,14] mm excluding the eye box (17.9 k faces, 44.7 mm2);
+  side_decal sigma 0.9 (0.35 changed nothing visible: the teeth are ~1 mm); hand flood (ang 30, R 9) purple->skin +
+  inverse flood skin->purple on the trousers; hidden jacket-hem underside black->purple (37 mm2); bride hair-gap
+  specks A 12.5 mm2 in the left side box (2 hair gaps 9.8 + 1.5 mm2, temple sliver 11.9 mm2); forearm flood gold->skin
+  (65.6 mm2 of gown gold on the arm).
+- FAILED: first cyl run used -normal as the front (map showed the back of the head); side_decal at sigma 0.35 (no change);
+  fixture points guessed by eye (3 of 6 did not discriminate: N1 wrong spot, N7 not on a spike) -> picked from the data
+  (faces that changed, deepest point inside the new region).
+- 6 new fixtures (side views, make_fixtures yaw specs): r5m 16/22, r5n 22/22.
+- Watch kept: black strap + black dial (art: black strap, silver rim, dark dial; silver/white not loadable below the
+  76 mm pause). Edges smoothed only.

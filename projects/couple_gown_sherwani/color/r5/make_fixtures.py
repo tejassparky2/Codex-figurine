@@ -21,20 +21,35 @@ SPECS = [
  ["r5.B3 necklace pendant", "bride", -8.85, 86.3, 0.22, "colour:gold", "necklace partly skin; art gold"],
  ["r5.B4 bodice side", "bride", -16.8, 76.0, 0.5, "colour:gold", "bodice side wall beside the right arm was skin"],
  ["r5.B6 right bangles", "bride", -15.5, 57.0, 0.4, "colour:gold", "lower right bangles were skin; art gold"],
+ # round r5m circles (front + right-side screenshots, 2026-12-04): [.., yaw, [x, y, z]] = seen from rt.cam_at(yaw)
+ ["r5.N1 groom R cheek beard", "groom", 0, 0, 0.2, "colour:black", "skin gap between sideburn and beard on his right cheek (art: solid beard)", 35, [23.45, -14.51, 109.63]],
+ ["r5.N2 groom L jaw beard edge", "groom", 0, 0, 0.8, "clean_boundary:skin,black", "sawtooth beard edge and specks below his left ear (side view)", -90, [45.27, -7.8, 108.39]],
+ ["r5.N4 bride L hair gap", "bride", 0, 0, 0.6, "not:skin", "skin patches in the hair on her left side", -90, [11.1, -2.0, 107.2]],
+ ["r5.N5 bride R forearm", "bride", 0, 0, 0.5, "not:gold", "gown gold painted on the inner right forearm", -30, [-19.8, -13.05, 66.0]],
+ ["r5.N6 groom L thumb", "groom", 0, 0, 0.5, "not:purple", "left thumb was purple", 45, [38.9, -15.9, 53.9]],
+ ["r5.N7 trouser by L hand", "groom", 0, 0, 0.6, "not:skin", "skin spikes on the trousers below the left hand", -45, [43.1, -15.9, 52.8]],
 ]
 pdir, rnd, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 C = json.load(open(out)); fx = [f for f in C["fixtures"] if not f["id"].startswith("r5.")]
 cache = {}
-for fid, part, x, zz, r, exp, note in SPECS:
+import math
+for sp in SPECS:
+    fid, part, x, zz, r, exp, note = sp[:7]
     if part not in cache:
         z = np.load(pdir / (part + ".npz")); cache[part] = z["v"][z["f"]].mean(1)
-    c = cache[part]; xp, zp = x * S, zz * S + DZ
-    col = np.flatnonzero((np.abs(c[:, 0] - xp) < 0.12) & (np.abs(c[:, 2] - zp) < 0.12))
-    at = c[col[np.argmin(c[col, 1])]]
+    c = cache[part]
+    if len(sp) > 7:     # side view: nearest surface to the camera along d through the given whole-frame point
+        a = math.radians(sp[7]); d = np.array([math.sin(a), math.cos(a), 0.0]); q = np.array(sp[8], float) * S + [0, 0, DZ]
+        w = c - q; perp = np.linalg.norm(w - np.outer(w @ d, d), axis=1); col = np.flatnonzero(perp < 0.12)
+        at = c[col[np.argmin(c[col] @ d)]]; vd = [round(float(t), 4) for t in d]
+    else:
+        xp, zp = x * S, zz * S + DZ; vd = [0, 1, 0]
+        col = np.flatnonzero((np.abs(c[:, 0] - xp) < 0.12) & (np.abs(c[:, 2] - zp) < 0.12))
+        at = c[col[np.argmin(c[col, 1])]]
     kind, _, rest = exp.partition(":")
     e = {"kind": "colour", "colour": rest, "min_share": 0.95} if kind == "colour" else \
         {"kind": "not", "colour": rest, "max_mm2": 0.05} if kind == "not" else \
         {"kind": "clean_boundary", "colours": rest.split(","), "max_islands": 0}
     fx.append({"id": fid, "round": rnd, "note": note, "part": part, "at": [round(float(a), 3) for a in at], "radius": r,
-               "view_dir": [0, 1, 0], "expect": e})
+               "view_dir": vd, "expect": e})
 C["fixtures"] = fx; out.write_text(json.dumps(C, indent=1)); print(len(fx), "fixtures written")

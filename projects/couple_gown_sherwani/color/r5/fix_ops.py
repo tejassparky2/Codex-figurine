@@ -117,6 +117,33 @@ for name in ("bride", "groom"):
                 go = best[cc] >= 0
                 if not go.any(): break
                 l = l.copy(); l[go] = best[cc][go]; L[sel] = l
+        elif o["op"] in ("cyl_mirror", "cyl_smooth"):   # head-cylinder map (cylmap.py): sides of the face, where
+            # front cameras smear. theta deg (0 = face front, + = person's left), h mm along the head 'up'; per pixel the
+            # outermost face; only faces within "tol" mm of it change. cyl_mirror: copy the label at (-theta, h).
+            fr = json.load(open("r4/frames.json"))[o.get("frame", name)]; ctr = np.array(fr["origin"]) - o.get("D", 12.0) * np.array(fr["normal"])
+            P = c - ctr; X = P @ np.array(fr["right"]); Y = P @ np.array(fr["normal"]); Hh = P @ np.array(fr["up"])
+            rad = np.hypot(X, Y); th = np.degrees(np.arctan2(X, Y)); PPD, PPM = 3.0, 8.0; TH = 180.0; H1 = 30.0
+            near = m & (rad < 26) & (Hh > -40) & (Hh < H1)
+            Wd = int(2 * TH * PPD); Hd = int((H1 + 40) * PPM)
+            ix = ((th + TH) * PPD).astype(int).clip(0, Wd - 1); iy = ((H1 - Hh) * PPM).astype(int).clip(0, Hd - 1)
+            idx = np.flatnonzero(near); key = iy[idx] * Wd + ix[idx]; od = np.lexsort((rad[idx], key)); kk = key[od]
+            last = np.r_[kk[1:] != kk[:-1], True]; Im = np.full(Hd * Wd, -1, np.int64); Im[kk[last]] = idx[od][last]
+            Im = Im.reshape(Hd, Wd); dd, (jr, jc) = ndi.distance_transform_edt(Im < 0, return_indices=True); Im = np.where(dd <= 3, Im[jr, jc], -1)
+            Lim = np.where(Im >= 0, L[np.maximum(Im, 0)], -1); Rim = np.where(Im >= 0, rad[np.maximum(Im, 0)], 0)
+            t0, t1 = o["th"]; h0, h1 = o["h"]
+            win = (th > t0) & (th < t1) & (Hh > h0) & (Hh < h1) & near & (rad > Rim[iy, ix] - o.get("tol", 0.8))
+            for ex in o.get("exclude", []):
+                win &= ~((th > ex[0]) & (th < ex[1]) & (Hh > ex[2]) & (Hh < ex[3]))
+            labs = o.get("labels", [0, 1]); win &= np.isin(L, labs) & (~prot | bool(o.get("force")))
+            if o["op"] == "cyl_mirror":
+                mx = ((-th + TH) * PPD).astype(int).clip(0, Wd - 1); tgt = Lim[iy, mx]
+                ok = win & np.isin(tgt, labs); L[ok] = tgt[ok]
+            else:
+                a_, b_ = labs; sg = o.get("sigma", 0.4); pxmm = PPD * 180 / (np.pi * o.get("R", 14.0))
+                Lim = np.where(Im >= 0, L[np.maximum(Im, 0)], -1); inab = np.isin(Lim, [a_, b_])
+                num = ndi.gaussian_filter(((Lim == b_) & inab).astype(float), (sg * PPM, sg * pxmm))
+                den = ndi.gaussian_filter(inab.astype(float), (sg * PPM, sg * pxmm))
+                nb_ = num / np.maximum(den, 1e-6) > 0.5; L[win] = np.where(nb_[iy[win], ix[win]], b_, a_)
         ch = int((L != before).sum())
         print("%s %-18s %-6s changed %6d faces (%.2f mm2 at print)" % (name, o["id"], o["op"], ch, Ap[L != before].sum()))
     z["l"] = L.astype(z["l"].dtype); np.savez(pout / (name + ".npz"), **z)

@@ -1,0 +1,5 @@
+{"bride": [
+ {"id": "hair_gaps_L", "op": "specks", "box": [-1, 12, 98, 125], "y": [-14, 30], "labels": [0], "A": 12.5},
+ {"id": "hairline_L", "op": "front_smooth", "box": [0, 10, 112, 124], "labels": [0, 1], "sigma": 0.3},
+ {"id": "forearm_R", "op": "flood", "box": [-30, -10, 55, 80], "seeds": [[-20.1, 66.0], [-22.2, 69.6], [-18.0, 61.5]], "ang": 25, "R": 9, "from": [3], "to": 0}
+]}

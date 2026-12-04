@@ -1,0 +1,8 @@
+{"groom": [
+ {"id": "R_side_mirror", "op": "cyl_mirror", "box": [5, 55, 92, 145], "th": [-78, -25], "h": [-22, 14], "labels": [0, 1], "force": true,
+  "exclude": [[-58, 0, -4, 16]]},
+ {"id": "R_side_smooth", "op": "cyl_smooth", "box": [5, 55, 92, 145], "th": [-125, -25], "h": [-24, 14], "labels": [0, 1], "sigma": 0.45, "force": true,
+  "exclude": [[-58, 0, -4, 16]]},
+ {"id": "L_side_smooth", "op": "cyl_smooth", "box": [5, 55, 92, 145], "th": [25, 125], "h": [-24, 14], "labels": [0, 1], "sigma": 0.45, "force": true,
+  "exclude": [[0, 58, -4, 16]]}
+]}
