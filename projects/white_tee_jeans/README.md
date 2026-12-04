@@ -108,3 +108,24 @@ repaints front-facing faces, so pad walls and the moustache underside kept skin.
   Snapmaker Orca CLI: 318 layers at 0.20 below 64, 271 at 0.16 above 66; 6 h 18 min (all 0.16: 7 h 25; all 0.20:
   5 h 53). With the enforcer the slice has +27 to +67 % support in the first 15 mm (+0.9 g, +5 min).
 - Previews renders/r3_130. Not opened in the Orca GUI. 120 mm files in models/old_r2_120/.
+
+## 2026-12-05: benchmark inputs restored (disk clean-up had deleted them)
+- GLB = the owner's ORIGINAL download (sha1 b92f423b20132594 = JOB.lock.yaml). `bash color/tools/restore_inputs.sh`
+  (steps intake, printable, label, r1, r2, s130; ~11 min wall on a shared PC) rebuilt: color/printable.npz
+  (1,499,996 faces / 749,756 verts), face_rgb.npy, r2/face_id.npy, materials.npy (graph-cut log identical: skin 2342.2,
+  black 6456.5, white 2768.5, blue 1695.2 mm2), color/r1keep/white_tee_jeans.npz (round 1 = design_fig.py from commit
+  32ac097, no grow: 2,047,158 faces, original 2,047,208), color/final/white_tee_jeans.npz (round 2: 2,047,718 faces,
+  original 2,047,768) and color/final/white_tee_jeans_130.npz (x130/120).
+- Intake re-run WITHOUT --job into intake_restore/ (JOB.lock.yaml and intake/measure.json untouched): same sha1,
+  faces, size, open edges 0, non-manifold 1, soles 204.9/233.9 mm2; the face detector now gives interocular 14.29 mm
+  (14.32 on 12-04) on the same bytes = intake code drift, not data.
+- Fidelity: printable vertices = the original within float32 rounding (7.6e-6 mm, vs Codex's archived scaled copy
+  figurines-codex/projects/replay_round2_baseline/white_tee_jeans/figure.input.npz). r1keep vs that copy: label
+  agreement 100.0000 % by area, 10 faces / 0.002 mm2 differ at the right eye's inner corner. final_130 vs the paint
+  decoded from models/print_ready/WhiteTeeJeans-130mm-U1-tilt45-READY.3mf: per-head area identical to 0.001 %
+  (White 20.900, Royal Blue 12.774, Apricot 17.460, Black 48.867 %), 100.000 % nearest-face agreement, 10 faces
+  < 0.01 mm2 differ. NOT byte-identical: the design vote differs by 1-2 faces (pre.npy 3783 vs 3785 changed in r1,
+  4571 vs 4572 in r2; face_cls 49210 vs 49211 px), so decal_refine makes 50 fewer sub-faces; most likely the GPU
+  raster of r2/face_id.npy (not proven). New sha256: r1keep 4d885376fbb7645e..., final_130 b57402e30e459b4a...
+- Checks: circles.json on final_130 3/3 PASS (skin 0.009 / 0.001 / 0.000 mm2); circles_120.json on final 3/3
+  (0.010 / 0.003 / 0.000 = the round 2 numbers above); r1keep 0/3 (as Codex's baseline). Benchmarks: SESSION_LOG.

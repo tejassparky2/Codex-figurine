@@ -2033,3 +2033,35 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   right temple / outer eye corner hairline, wiggle 0.22 > 0.12 rad/mm) was left by the previous worker. New worker:
   designed smooth hairline traced on the sculpt, eye protect kept, outputs in color_r6/out_b1, re-export + gate,
   REPORT.md section (k). Renders go to the owner only on GATE PASS; READY files only after the owner's OK.
+
+## 2026-12-05 ~04:30 white tee + teal benchmark inputs restored (agent, Opus)
+- Rebuilt every file the two benchmarks read (docs/experiments/replay_jobs.json, scripts/face_bench.py) from the
+  restored GLBs with each job's documented chain: `bash projects/<job>/color/tools/restore_inputs.sh` (new; white tee
+  ~11 min, teal ~10 min wall; make_printable is 6-8 min of it). print_ready/, JOB.lock*.yaml and intake/measure.json
+  untouched (intake re-run WITHOUT --job into intake_restore/).
+  - white tee: printable 1,499,996 f, materials (graph-cut log identical), r1keep 2,047,158 f (orig 2,047,208; round 1 =
+    design_fig.py from 32ac097), final 2,047,718 f (orig 2,047,768), final_130.
+  - teal: GLB re-export 9f2bd606ad49d27b has the SAME geometry as the lock dbc7fde0625be7e7 (faces, size, soles; the
+    1,499,844-face printable equals the original to 7.6e-6 mm, all 1,868,758 dr.npz face rows identical). printable,
+    materials, clean (clean_bust log identical), dr 1,868,758 f (= orig), final 1,870,540 f (= orig), final_130.
+- Fidelity: vs Codex's archived scaled copies of the originals (figurines-codex/projects/replay_round2_baseline/*/
+  *.input.npz): label agreement 100.0000 % by area; 10 faces / 0.002 mm2 (white r1keep) and 16 faces / 0.002 mm2 (teal
+  dr) differ, at one eye corner. vs the paint decoded from the READY 3MFs (mesh3mf.read_3mf): per-head area identical
+  to 0.001 % (white 20.900 / 12.774 / 17.460 / 48.867 %; teal 72.266 / 14.276 / 12.708 / 0.749 %), 100.000 % face
+  agreement, teal gold/white split at the 73.37 mm pause 100 % consistent. Not byte-identical: the face design vote
+  differs by 1-2 faces (pre.npy 3783 vs 3785, 5313 vs 5314 changed), likely the GPU raster of r2/face_id.npy.
+- Fixtures: white final_130 3/3 (circles.json), final 3/3 (circles_120, skin 0.010/0.003/0.000 = README r2), r1keep
+  0/3; teal has 0 fixtures / 0 objects.
+- face_bench (projects/bench/restore_20261205): white early 0/3, isl_u 1, f_wig 0.176, eyeA 11.7 %; r1 0/3; ref 3/3,
+  isl_u 0, f_wig 0.222, eyeA 1.3 %, irisR 6.1 %, in_wh 0.45, catch 1/1. teal early isl_u 4, f_wig 0.207, eyeA 16.5 %;
+  clean isl_u 2; ref isl_u 11, f_wig 0.171, eyeA 13.1 %, irisR 1.8 %, in_wh 1.85, catch 1/1. Same as Gemini's 00:00
+  run except white catchlight (now found: 1/1) and white early irisR 2.5 % (0.4): face_bench changed after that run.
+- replay_colouring (run from figurines-codex, the only place --out can live): early white 0/3, islands 4 / 3.68 mm2,
+  autocheck 169 (88/74/7), eye balance identical to Codex's baseline; teal islands 3 / 3.20, autocheck 265 (baseline
+  264). Reference: white 3/3, autocheck 166 (= gate r3), teal autocheck 230 (= Codex's archived late teal).
+  `--against` an old summary REFUSES: "white_tee_jeans: comparison used different archived inputs" (sha256 check).
+  No code change made. Use the new runs as baselines (figurines-codex/projects/replay_restore_{early,reference}_20261205/
+  summary.json); comparing with pre-clean-up summaries would need replay_colouring.py to accept a changed input
+  (e.g. an --allow-input-change flag that records old/new hashes, or matching by content within a label tolerance).
+- Selftests: selftest 25, p2 105, gate 19, pipeline 99/99, build 49/49, consolidate 25/25, fragile 32/32 (slices ran),
+  face_trace 29/29, all pass (selftest_build_gaps is a group of selftest_build, no own output).

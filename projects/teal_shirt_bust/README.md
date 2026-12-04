@@ -128,3 +128,24 @@ dial navy -> black; ear stud removed in the art edit; lips skin.
   (28 mm2), lips stay skin (RULES 4.3): declared in declared.json. Gate r11 PASS (0 leaks, 10 declared, sliced -45 deg).
 - verify_3mf PASS on the export and on `models/print_ready/TealBust-130mm-U1-tilt45-READY.3mf` (watertight, 1 body).
   Previews renders/r7_130. Not opened in the Snapmaker Orca GUI. 120 mm files in models/old_r6_120/.
+
+## 2026-12-05: benchmark inputs restored (disk clean-up had deleted them)
+- GLB = a fresh Studio re-export of task bb7caf77 retry1 (no credits): 143,392,368 B, sha1 9f2bd606ad49d27b
+  (sha256 e941e3735e567ead...); the original download was dbc7fde0625be7e7 (JOB.lock.yaml, left as it was).
+  Geometry is the same: intake (re-run WITHOUT --job into intake_restore/) 4,836,048 faces, 93.58 x 62.04 x 120.0 mm,
+  0 open, 0 non-manifold, 1 body, soles 3055.2/3135.4 mm2 = the lock; printable.npz 1,499,844 faces / 749,912 verts
+  equal to the original within float32 rounding (7.6e-6 mm) and every one of the 1,868,758 dr.npz face rows and its
+  parent array identical. Face measurements differ slightly (interocular 12.72 vs 12.75 mm, mouth opening) = intake
+  code drift (the white tee shows the same on identical bytes).
+- `bash color/tools/restore_inputs.sh` (steps intake, printable, label, chain, s130; ~10 min) rebuilt color/printable.npz,
+  face_rgb.npy, r2/face_id.npy, materials.npy, clean.npy (clean_bust log identical to chain_revert.log: nape 145.74,
+  collar 77.7, skin 3816.1, black 4262.0 mm2), dr.npz (1,868,758 faces = original), dr2.npz, final/teal_shirt_bust.npz
+  (1,870,540 = original) and final/teal_shirt_bust_130.npz (x130/120). beard_trim stays off (owner revert).
+- Fidelity: dr.npz vs Codex's archived scaled copy of the original (figurines-codex/projects/replay_round2_baseline/
+  teal_shirt_bust/bust.input.npz): 100.0000 % label agreement by area, 16 faces / 0.002 mm2 differ at the right eye
+  (pre.npy 5313 vs 5314 changed). final_130 vs the paint decoded from models/print_ready/TealBust-130mm-U1-tilt45-READY.3mf:
+  per-head area identical (Army Green 72.266, Black 14.276, Matte Beige 12.708, T4 0.749 %), 100.000 % index-wise and
+  nearest-face agreement; T4 gold below / white above the 73.37 mm pause consistent on 100 % of 262.54 mm2.
+  New sha256: dr.npz 63cf3e2853f83e52... (original 450792d9608bfeca...), final_130 32bf08d6ac242647... (original
+  not recorded).
+- circles.json / objects.json hold 0 fixtures / 0 objects: nothing to check. Benchmarks: SESSION_LOG.
