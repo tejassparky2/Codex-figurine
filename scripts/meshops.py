@@ -89,6 +89,13 @@ def weld(V, F, decimals=5, attrs=()):
     return V[first], inv[np.asarray(F)], inv, [np.asarray(a)[first] for a in attrs]
 
 
+def slicer_weld(vertices, faces):
+    """Gate vertex IDs at 0.1 micrometre precision and faces collapsed by the weld."""
+    _, ids = np.unique(np.round(np.asarray(vertices, np.float64), 4), axis=0, return_inverse=True)
+    ids = ids.ravel()
+    a, b, c = ids[faces].T
+    return ids, (a == b) | (b == c) | (c == a)
+
 def drop_degenerate(F):
     """-> (faces with three different vertices, how many were dropped)."""
     keep = (F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])

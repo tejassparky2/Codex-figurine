@@ -2,6 +2,8 @@
 
 ## Proposal for review
 
+Offer weld_safe.py as an explicit, fail-closed post-pass for isolated slicer-weld slivers. It repaired the early family archive with zero surviving weld defects, no circle or object regression, and exact paint readback. Keep the late-family stress case as a blocker for applying it automatically to large weld clusters.
+
 Run the enclosed-island pass with matching-rim protection after the designed features and their protection masks are in place. Use the same settings on each job. Keep the owner-circle replay and the zoomed all-sides review in the approval path.
 
 The guarded pass improved island counts on the early couple (12 → 8) and family (136 → 115) with every scored circle unchanged over all four early jobs. On the archived 130 mm bust it removed four neck marks totalling 0.640 mm² and preserved all 310 faces of the gold watch hand. Its sliced gate passed with four loaded heads, one stop at 73.37 mm, zero hand-painting and zero undeclared findings at the 0.5 mm² gate threshold. It remains a cleanup step. Region ownership, major boundary placement, and facial design still require their own paint passes.
@@ -137,3 +139,22 @@ All seven passed before the research changes and after crash recovery on the fin
 | selftest_fragile | 32 | 32 |
 
 Eye paint balance was measured in archived registered opening windows for the white tee and teal bust. The couple and family reports still need complete head-frame coverage for a comparable painted-eye score. The benchmark keeps the thirteen unresolved family expectations visible.
+
+## Round 2 · Experiment 1 · Repair slivers before slicer welding
+
+**Hypothesis.** A local edge collapse followed by a conforming split can repair a short edge while retaining every face row and its attributes. Check both model-space welding and the six-decimal plate placement used for export. Require the edge link condition and a local per-colour area bound. The output is withheld if any indexed, model-welded or plate-welded edge audit fails.
+
+| Archive or fixture | Post-weld degenerates before → trial | Open / nonmanifold after | Circles before → after | Object failures before → after |
+| --- | ---: | ---: | ---: | ---: |
+| Early couple, both parts | 0 → 0 | 0 / 0 | 15/43 → 15/43 | 0/1 → 0/1 |
+| Early family | 2 → 0 | 0 / 0 | 34/127 → 34/127 | 6/7 → 6/7 |
+| Late family r15, plate space | 3,678 → 692 | 0 / 41 | Output withheld | Output withheld |
+| Synthetic two-colour short edge | 2 → 0 | 0 / 0 | 4/4 regression checks | — |
+
+The early-family repair retained 2,633,602 face rows and changed four triangles, all white. Maximum movement was 0.000305 mm. The net white area change was −9.2×10⁻¹⁰ mm², with 0.000506 mm² redistributed across the four triangle rows. All other material areas stayed identical. Its leak_score held at 148 body islands, 14.92 mm² of island area, 4.50 mm² wrong-colour area and 43.3 face raggedness. Paint readback passed triangle-for-triangle on both couple parts and the family finish guide. The early family has eight close-ups around the repaired patch next to its grey sculpt. The early couple required no local mesh edits.
+
+The first, flip-only trial changed 2 degenerates to 0 and introduced 2 post-weld nonmanifold edges. Its endpoints still welded across the new diagonal. It was dropped. Late r15 remained ambiguous even after 1,895 successful local collapses in the stress trial. Its model-space weld went from 3,634 degenerates and 57 nonmanifold edges to 646 and 49, respectively. It requires a wider repair around interacting weld groups. This trial used archived models outside the live r6 folders.
+
+Run with `scripts/weld_safe.py source.npz repaired.npz --report weld.json`. The shared gate and the post-pass use the same weld kernel. The post-pass records signed and absolute per-row area changes by label.
+
+Selftests before and after respectively, using the repository suites in the order selftest, p2, gate, pipeline, build, consolidate, fragile and face trace: 25/105/19/99/49/25/32/29 passed both times. The new weld suite adds 4/4 checks.

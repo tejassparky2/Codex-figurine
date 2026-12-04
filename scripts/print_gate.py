@@ -253,12 +253,9 @@ def main(argv=None) -> int:
     # geometry ---------------------------------------------------------------
     _, _, cnt, _ = edge_faces(F, nv)
     nm_index = int((cnt != 2).sum())
-    q = np.round(V, 4)                                   # slicer-style welding
-    _, inv = np.unique(q, axis=0, return_inverse=True)
-    inv = inv.ravel()
-    Fw = inv[F]
-    degenerate = (Fw[:, 0] == Fw[:, 1]) | (Fw[:, 1] == Fw[:, 2]) | (Fw[:, 0] == Fw[:, 2])
-    _, _, cntw, _ = edge_faces(Fw[~degenerate], int(inv.max()) + 1)
+    from meshops import slicer_weld
+    inv, degenerate = slicer_weld(V, F)
+    _, _, cntw, _ = edge_faces(inv[F[~degenerate]], int(inv.max()) + 1)
     nm_weld = int((cntw != 2).sum())
     info["geometry"] = {"nonmanifold_edges_by_index": nm_index,
                         "nonmanifold_edges_after_weld_0.1um": nm_weld,

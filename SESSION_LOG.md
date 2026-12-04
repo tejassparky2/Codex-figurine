@@ -1913,3 +1913,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   TailWag (photo -> multi-colour relief). Owner: "Leave currently". Nothing installed.
 - Still running: r6 worker (fixing the r6 gate FAIL: degenerates, autocheck leaks, S6) and the F1 agent (density +
   Bambu simplify arms, transfers at d800). Next: re-export + gate r6, send only on PASS; fill docs/F1.md.
+
+## 2026-12-05 Codex | round 2 weld safety
+- Synced codex/pipeline to origin/figurines and built the row-preserving weld post-pass. The mixed-colour synthetic fixture passed 4/4. Early family 2 -> 0 degenerates, 0 open/nonmanifold, 34/127 and 6/7 object failures unchanged. Early couple already had zero and stayed 15/43. Readback passed for all three outputs. All eight existing suites kept their counts (383 checks), plus 4 new checks.
+- Flip-only created 2 nonmanifold edges on the early family and was discarded. Late r15 plate weld remained 692 degenerates / 41 nonmanifold after trial, so output was withheld. Next: target-only art edge tolerance and the boy's blue-streak regression.
