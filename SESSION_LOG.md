@@ -2076,3 +2076,19 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Codex round 2 read (weld_safe, target-only tolerance, crease cut 15 -> 17/43); it never merged the challenge, so
   no fast-runner times and lane task 1 not started. Round 3 prompt in docs/SPEED_QUALITY_CHALLENGE.md
   ("Codex round 3"). Gemini still in its last phase (face_trace running on the couple).
+
+## 2026-12-05 ~13:45 couple r6 GATE PASS, renders sent (no READY files)
+- r6.B1 worker (commit 8eb645e): `color_r6/s_b1k.py` (5 mm crop, 2.3 s): L1 straight skin|black line through the
+  edge ends along the temple's mean normal (max shift 0.21 mm; the sculpt has no crease there), L2 flick-end teeth,
+  L3 one 0.03 x 0.3 mm sliver, L4 three < 1e-4 mm2 crumbs. r6.B1 wiggle 0.223 -> 0.002, rms 0.018 -> 0.002.
+  Eye protect identical; groom 3MF entries md5-identical to r6b. color_r6/out = new; old in out_r6b_prev.
+- Gate `models/parts_r6/gate_r6c.log`: GATE PASS. circles 43/43, objects PASS, readback x2, autocheck 0 leaks
+  (bride 349 findings / 1 declared, groom 504 / 8 declared), print_gate --slice PASS x2, verify_3mf PASS x2.
+  The crash run had already passed at 04:47 (logged to gate_r6c.log, not r6b) but with 3 crumb specks: rerun after L4.
+- Worker option d (not applied, owner's call): start the temple line 1.0 mm lower to remove the skin tip seen at
+  yaw -35/-50; +1.33 mm2 black, more black at the eye corner than the art.
+- Renders (local): renders/r6c/ (preview_sheets + 15 spot_*.jpg before r5u / after), r6c_hero_art_before_after.jpg,
+  r6c_face_bride.jpg, r6c_face_groom.jpg (color_r6/sheet.py), color_r6/report/K_B1.jpg. preview_sheets eyes.png missed
+  the eyes (measure.json eye points do not match the part frame): not sent. Sent hero + both faces + K_B1.
+- Next: owner OK -> tilt_project.py READY files (-45, support base, --fine-from face Z, groom --pause 76.17 T2 Yellow
+  -> Pure White; check the pause at the tilt), verify incl. the layer check, slice.
