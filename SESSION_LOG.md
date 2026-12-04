@@ -1414,3 +1414,6 @@ the shared board.
   (perpendicular thickness) and drop it below 0.25 mm. An edge-distance lash puts blobs on the outer lower corners.
 - Learnt: check region-limit boxes against a texture window (`texcam.py`): the first watch box cut the strap in half.
 - Next: owner review of the jeans figure; later the couple redo with the family-70th method.
+
+## 2026-12-04 white_tee_jeans round 1 approved by the owner ("Ok")
+- Next open item: the couple redo with the family-70th method (owner, earlier).

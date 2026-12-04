@@ -72,3 +72,4 @@ threads print white; skin Apricot.
   Tilt -45 deg, 0 pauses, hand paint 0 mm2. READY `models/print_ready/WhiteTeeJeans-U1-tilt45-READY.3mf` (owner's
   Grandpa project settings). Not opened in the Snapmaker Orca GUI. Fragile gate not run (no glasses or free thin parts:
   hands are in the pockets). Previews `renders/r1/`. Sent to the owner 2026-12-04.
+- 2026-12-04 owner "Ok": round 1 approved for printing.
