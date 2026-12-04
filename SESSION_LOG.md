@@ -1399,3 +1399,10 @@ the shared board.
 - 2026-12-04 white_tee_jeans: model 43542960 downloaded (145 MB, 4.87 M faces), intake: 43.5 x 46.6 x 120 mm, 0 open
   edges, 1 non-manifold (mesh_fix -> 0; leaves an 8-face speck), soles 88 %. Intake eye openings = iris domes only
   (trace on clay). Clay + texture views sent. Next: owner OK -> colour (Apricot, Black, Pure White, Royal Blue).
+
+## 2026-12-04 bust: smaller beard tried (r5) and reverted by the owner
+- r5 beard_trim.py (geodesic erosion from cheek/neck skin boundaries) failed the gate (3 leaks) and opened the chin:
+  the neck sources were "skin below z 76", which included skin pockets enclosed by the beard. Lesson: pick erosion
+  sources by connected skin component, never by a height cut alone.
+- Owner: "Na revet bust it was good before". Restored r4 (gate PASS) with skin display Matte Beige #C9AE8F; sent READY + hero.
+- Next: colour the white_tee_jeans figure (owner "Kk color").

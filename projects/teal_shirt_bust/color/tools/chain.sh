@@ -3,6 +3,7 @@ set -e
 P=/c/Users/tejas/.venvs/e3d/Scripts/python.exe
 cd /c/Users/tejas/Documents/figurines/projects/teal_shirt_bust/color
 $P tools/clean_bust.py
+# $P tools/beard_trim.py   # owner 2026-12-04 r5 "smaller beard" REVERTED: "Na revet bust it was good before"
 $P tools/design_bust.py
 $P /c/Users/tejas/Documents/Codex-figurine/wedding-u1-skill/coloring/contour_split.py printable.npz pre.npy cs.npz --t-iter 10
 $P tools/decal_refine.py cs.npz r2/face_cls.npy r2/face_id.npy dr.npz --cam -24 112 80 --win -10 -1.2 90.6 94 --win 2.2 10.4 90.9 94.3 --win -5 6 79.6 82 --levels 2 --clean-everywhere --min-mm2 0.15

@@ -106,3 +106,14 @@ dial navy -> black; ear stud removed in the art edit; lips skin.
   `bash color/tools/run_r4_skin.sh` (export -45 deg -> gate --slice -> verify -> READY -> previews renders/r4).
   r3 outputs moved to `models/old_r3/`.
 - "Can you lower his beard": asked which change (cheek line lower / shorter under the chin / both / longer); open.
+
+## 2026-12-04: owner "for bust smaller beard" -> r5, then "Na revet bust it was good before" -> back to r4
+- r5: `color/tools/beard_trim.py` (geodesic erosion of the beard from skin boundaries: cheek 2.5 mm at |theta| 40-78 deg,
+  neck 4 mm below z 76) in chain.sh after clean_bust. Black 4262 -> 4074 mm2. Gate r9 FAIL (3 leaks: left goatee bar
+  strand 0.63 mm2, base island 0.55 mm2) and a real defect: the "neck" sources included the two chin skin pockets beside
+  the tuft (they dip below z 76), so 4 mm of beard round them turned skin (lobes with sculpted beard texture).
+  A fix (neck = the skin component connected to the low neck) was half-built when the owner reverted.
+- Revert: chain.sh line commented out, `color/clean.npy` = `clean_before_trim.npy`, r4 export + READY restored from
+  `models/old_r4/` (gate r8 PASS, 0 leaks, 9 declared), r5 kept in `models/old_r5/`. Only change vs r4: the skin's
+  display colour in Orca `filament_colour` (and the sidecars placement/plan/print-notes) #976E52 -> #C9AE8F Matte Beige.
+  verify_3mf PASS on both. Previews `renders/r6/`. Paint and geometry identical to r4 (gate r8 stands).

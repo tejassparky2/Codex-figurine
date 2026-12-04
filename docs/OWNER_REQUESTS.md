@@ -142,3 +142,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   ChatGPT (plain jeans, solid beard); waiting for approval of the art + Tripo spend.
 - 2026-12-04 (white_tee_jeans): "Let that patch be in pant" -> keep the ripped patches on the jeans; art v2 made with the
   rips drawn as clean bold patches (print white on blue); beard solid. Waiting for approval + Tripo spend.
+- 2026-12-04 (bust): "Na revet bust it was good before" -> smaller-beard r5 dropped, r4 beard restored (skin shown Matte Beige).
