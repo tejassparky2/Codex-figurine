@@ -2092,3 +2092,16 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   the eyes (measure.json eye points do not match the part frame): not sent. Sent hero + both faces + K_B1.
 - Next: owner OK -> tilt_project.py READY files (-45, support base, --fine-from face Z, groom --pause 76.17 T2 Yellow
   -> Pure White; check the pause at the tilt), verify incl. the layer check, slice.
+
+## 2026-12-05 ~14:20 couple READY files sent (owner "Ok" on the r6 renders)
+- `tilt_project.py models/parts_r6/<part>-U1.3mf <Grandpa template> models/print_ready/Couple-{Bride,Groom}-130mm-U1-
+  tilt45-READY.3mf --tilt-x -45` (support base 2 mm default: bride gown hem 32,995 faces / 3,409.9 mm2, groom soles
+  6,130 / 287.6 mm2). Face start (scratchpad facez.py): bride chin ~0.68 H -> tilted 78.2, `--fine-from 74`; groom
+  skin from 0.55 H -> 64.8 (beard below), `--fine-from 60`. Groom `--pause 76.17:2` (export plan window 69.87-82.48).
+- verify_3mf PASS both incl. layer check. Headless Snapmaker Orca slice:
+  - Bride: 370 x 0.20 + 259 x 0.16 (fine from 74, top 115.44), 8 h 09, 118.5 g (Yellow 71.0, Black 27.0, Apricot
+    19.1, White 1.3), no M600.
+  - Groom: 300 x 0.20 + 287 x 0.16 (fine from 60, top 105.92), 6 h 11, 74.3 g (Black 23.8, Yellow/White 6.2, Purple
+    28.9, Apricot 15.3), one M600 at layer Z 76.16 (T2 Yellow -> Pure White).
+- Groom READY is 49.6 MB: over the 30 MB Remote Control upload limit (desktop app only). The F1 lighter mesh
+  (~0.8-0.95 M) would make it 7-8 MB.
