@@ -8,9 +8,9 @@ PY=/c/Users/tejas/.venvs/e3d/Scripts/python.exe
 J=projects/couple_gown_sherwani
 A=$1; D=$J/f1/xfer_$A; OUT=$J/models/parts_f1_$A
 mkdir -p $D
-T=$D/times.tsv; : > $T
-step() { local name=$1; shift; local t0=$(date +%s.%N); "$@"; local t1=$(date +%s.%N); \
-         awk -v n="$name" -v a="$t0" -v b="$t1" 'BEGIN{printf "%s\t%.1f\n", n, b-a}' | tee -a $T; }
+T=$D/times.tsv; rm -f $T
+# every stage through scripts/bench.py (coordinator 2026-12-05): wall_s, cpu_s (+children), others_pct, gpu_pct, exit
+step() { local name=$1; shift; $PY scripts/bench.py --name "$name" --tsv $T -- "$@"; }
 step wait_ram $PY scripts/f1/waitfor.py --ram 3
 step transfer $PY scripts/f1/transfer_cut.py $J/f1/arms/$A.npz $D/whole.npz \
      --src $J/color/parts130_r5u/bride.npz $J/color/parts130_r5u/groom.npz --src-scale 1.1538461538 --src-offset 0 0 1.0

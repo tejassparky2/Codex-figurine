@@ -5,6 +5,7 @@
 #   -> beard2d [-> relief locks, f1/locks.json, when LOCKS=1] -> whole_model (mode filter, contour split, decal_refine) -> finalize -> colour_cleanup (cleanup.json)
 #   -> soles 1.0 -> parts -> 130 mm -> fixtures -> export -45 -> gate
 # usage: bash projects/couple_gown_sherwani/f1/run_fast.sh ARM [TAG] [--no-gate]     (ARM = f1/arms/ARM.npz)
+#        env LOCKS=1 runs the relief locks, LOCKCFG=path picks their config (default f1/locks.json)
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 PY=/c/Users/tejas/.venvs/e3d/Scripts/python.exe
@@ -14,9 +15,9 @@ A=$1; TAG=${2:-fast}; W=$J/f1/${TAG}_$A; OUT=$J/models/parts_f1_${TAG}_$A
 mkdir -p $W/views $J/f1/renders
 cp $J/f1/chain/*.py $J/f1/chain/cleanup.json $J/f1/chain/palette.json $W/
 cp $J/f1/arms/$A.npz $W/printable.npz
-T=$ROOT/$W/times.tsv; : > $T
-step() { local name=$1; shift; local t0=$(date +%s.%N); "$@"; local t1=$(date +%s.%N); \
-         awk -v n="$name" -v a="$t0" -v b="$t1" 'BEGIN{printf "%s\t%.1f\n", n, b-a}' | tee -a $T; }
+T=$ROOT/$W/times.tsv; rm -f $T
+# every stage through scripts/bench.py (coordinator 2026-12-05): wall_s, cpu_s (+children), others_pct, gpu_pct, exit
+step() { local name=$1; shift; $PY $ROOT/scripts/bench.py --name "$name" --tsv $T -- "$@"; }
 step wait_ram $PY scripts/f1/waitfor.py --ram 3
 cd $W
 step segment $PY segment_people.py
@@ -26,7 +27,7 @@ step eyes $PY eyes_pixar.py
 step beard2d $PY beard2d.py
 LB=labels_b.npy
 if [ "${LOCKS:-0}" = "1" ]; then      # relief locks on the face labels, before the contour split (scripts/f1/relief_lock.py)
-  step locks $PY $ROOT/scripts/f1/relief_lock.py printable.npz labels_b.npy labels_lk.npy --config $ROOT/$J/f1/locks.json --person person.npy
+  step locks $PY $ROOT/scripts/f1/relief_lock.py printable.npz labels_b.npy labels_lk.npy --config ${LOCKCFG:-$ROOT/$J/f1/locks.json} --person person.npy
   LB=labels_lk.npy
 fi
 step whole_model $PY whole_model.py $LB
