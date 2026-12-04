@@ -89,6 +89,30 @@ mouth_clear = MB & np.isin(cls, [2]) & ~teeth
 cls[mouth_clear] = 0; cls[teeth] = 2
 print('teeth crescent x %.2f..%.2f, %.2f mm2 (texture teeth %.2f mm2), max height %.2f mm; %.2f mm2 stray white -> skin' % (
       xa, xb, teeth.sum()/PPM**2, tw.sum()/PPM**2, (np.polyval(cu, xs) - np.polyval(cl, xs)).max(), mouth_clear.sum()/PPM**2))
+# round 2 (owner circles: brow tips skin "visible from upside downside"): the brows are raised pads and the texture
+# brow ends short of the pad at the inner tips. Pad = height above a grey opening (disk r 2 mm) of the front depth
+# map > PAD_MIN, connected to the brow black, plus its steep rim (slope > RIM_GRAD); union smoothed -> black.
+PAD_MIN, PAD_REACH, RIM_GRAD = 0.30, 1.0, 1.5      # renders/pad_tips.png: pads 0.35-0.5 mm, the skin between the brows ~0.25
+_z = np.load('printable.npz'); _cy = _z['v'][_z['f']][:, :, 1].mean(1); del _z
+Hd = np.where(ids >= 0, -_cy[np.clip(ids, 0, None)], np.nan); Hd = np.nan_to_num(Hd, nan=np.nanmin(Hd))
+sm4 = Hd[::4, ::4]; fp = np.hypot(*np.mgrid[-40:41, -40:41]) <= 40
+res = np.repeat(np.repeat(sm4 - ndi.grey_opening(sm4, footprint=fp), 4, 0), 4, 1)[:H, :W]
+gz, gx = np.gradient(ndi.gaussian_filter(Hd, 2)); grad = np.hypot(gx, gz)*PPM
+for bx in [(-13.5, -1.0, 90.8, 97.0), (1.0, 13.5, 90.8, 97.0)]:
+    wb = box(*bx); blk = wb & (cls == 1)
+    reach = ndi.distance_transform_edt(~blk)/PPM < PAD_REACH
+    pad = wb & reach & (res > PAD_MIN)
+    lbp, _ = ndi.label(pad | ndi.binary_dilation(blk, iterations=2)); pad &= np.isin(lbp, np.unique(lbp[blk]))
+    rim = wb & reach & (grad > RIM_GRAD) & ndi.binary_dilation(pad, iterations=int(0.12*PPM))
+    shape = ndi.gaussian_filter((blk | pad | rim).astype('f4'), 0.06*PPM) > 0.5
+    add = shape & wb & (cls == 0) & reach
+    cls[add] = 1
+    # round 2b: sculpted strand ends sticking out under the pad's lower inner corner (fixtures r2-brow-*-tip failed with
+    # 0.09-0.14 mm2 skin): close the brow shape (disk CLOSE_MM) on raised pixels only (res > CLOSE_RES)
+    blk2 = wb & (cls == 1); dk = np.hypot(*np.mgrid[-28:29, -28:29]) <= 28            # 0.35 mm at 80 px/mm
+    clo = ndi.binary_closing(np.pad(blk2, 30), structure=dk)[30:-30, 30:-30]
+    add2 = clo & wb & (cls == 0) & (res > 0.15); cls[add2] = 1
+    print('brow pad %s: %.2f mm2 skin -> black (+ %.2f mm2 closing)' % ('R' if bx[0] < 0 else 'L', add.sum()/PPM**2, add2.sum()/PPM**2))
 np.save('r2/face_cls.npy', cls.astype('i1'))
 PAL = np.array([[222, 164, 133], [14, 14, 16], [245, 245, 240], [40, 70, 160], [255, 255, 255]], 'u1')
 Image.fromarray(PAL[np.where(cls >= 0, cls, 4)]).save('r2/face-design.png')

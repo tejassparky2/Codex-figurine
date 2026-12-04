@@ -1417,3 +1417,10 @@ the shared board.
 
 ## 2026-12-04 white_tee_jeans round 1 approved by the owner ("Ok")
 - Next open item: the couple redo with the family-70th method (owner, earlier).
+
+## 2026-12-04 white_tee_jeans round 2 (owner circles: brow tips + moustache corner skin)
+- Raised pads (brows, moustache) keep skin on their walls/tips when the face design only repaints front-facing faces.
+  Fix that worked: pad = front-depth height above a 2 mm grey opening > 0.30 mm (+ rim), and a 3D grow limited by
+  face orientation (walls for brows, down-facing underside for the moustache corners). Orientation limits worked where
+  relief and crease limits failed (details + numbers in the job README). Gate PASS, fixtures 3/3, sent.
+- Worth a shared tool later: "pad cover" (front depth opening + oriented grow) for every Pixar job with sculpted brows.

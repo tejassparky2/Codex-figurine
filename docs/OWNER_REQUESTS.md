@@ -145,3 +145,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-04 (bust): "Na revet bust it was good before" -> smaller-beard r5 dropped, r4 beard restored (skin shown Matte Beige).
 - 2026-12-04 (white_tee_jeans): "Kk color" -> coloured, round 1 sent (READY file, 0 pauses, tilt -45).
 - 2026-12-04 (white_tee_jeans): owner "Ok" to round 1 -> approved for printing (READY file as sent).
+- 2026-12-04 (white_tee_jeans): "Few edges not colored it will be visible skin from upside downside" (circled brow tips, moustache corner) -> round 2 sent.

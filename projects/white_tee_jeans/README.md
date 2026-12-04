@@ -73,3 +73,24 @@ threads print white; skin Apricot.
   Grandpa project settings). Not opened in the Snapmaker Orca GUI. Fragile gate not run (no glasses or free thin parts:
   hands are in the pockets). Previews `renders/r1/`. Sent to the owner 2026-12-04.
 - 2026-12-04 owner "Ok": round 1 approved for printing.
+
+## 2026-12-04: owner circles round 1 "Few edges not colored it will be visible skin from upside downside" -> round 2
+Circled: the inner tips of both brows and the moustache's end at the figure's left mouth corner. Cause: the brows and
+moustache are RAISED PADS; the texture paint ends short of the pad at the brow tips, and the front-camera design only
+repaints front-facing faces, so pad walls and the moustache underside kept skin.
+- `design_fig.py`: brow pad rule on the front camera: height above a grey opening (disk r 2 mm) of the depth map
+  > 0.30 mm, connected to the brow, plus its steep rim (slope > 1.5), union smoothed -> black (R 1.11, L 0.86 mm2).
+  Threshold from `renders/pad_tips.png`: pads 0.35-0.5 mm, the skin between the brows ~0.25 mm (0.12 painted ragged
+  black onto it).
+- `grow_features.py` (after design, on pre.npy; also writes the grown faces into r2/face_cls.npy so decal_refine keeps
+  them): brows: wall faces only (normal y > -0.6), never across a concave crease > 30 deg, 10 rings; inner-tip zones
+  (|x| 1-4.2): 3 rings across any edge onto down-facing skin (sculpted strand ends under the tips); moustache: only
+  the UNDERSIDE (normal z < -0.15) in the corner zones |x| 3-7.5, tapering in (no step).
+  Failed first: relief-from-smoothing grow (spread onto the brow-ridge skin); moustache grow over the whole width
+  (covered the upper-lip skin strip with ragged black); corner zone with a hard x edge (a visible step).
+- Owner circles saved as fixtures in circles.json (r2-brow-R-tip, r2-brow-L-tip, r2-moustache-corner-L, not:skin
+  r 0.3 mm): 3/3 PASS on the export and the READY file (skin 0.010 / 0.003 / 0.000 mm2).
+- Gate r2: GATE PASS (circles 3/3, autocheck 159 findings / 0 leaks, sliced at -45 deg). verify_3mf PASS on both
+  files: watertight, 1 body, 43.51 x 46.61 x 120 mm; Black 52.2 %, White 21.1 %, Apricot 20.0 %, Royal Blue 6.7 %.
+  0 pauses. Previews renders/r2/, above/below views color/renders/c_above.png, c_below.png (working file dr.npz).
+  r1 files in models/old_r1/, the first r2 try in models/old_r2a/.
