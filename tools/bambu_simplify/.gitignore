@@ -1,0 +1,6 @@
+# build outputs and the Eigen download (README "Not in git")
+*.exe
+*.obj
+*.pdb
+*.ilk
+third_party/

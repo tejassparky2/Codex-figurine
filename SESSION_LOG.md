@@ -1914,6 +1914,169 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Still running: r6 worker (fixing the r6 gate FAIL: degenerates, autocheck leaks, S6) and the F1 agent (density +
   Bambu simplify arms, transfers at d800). Next: re-export + gate r6, send only on PASS; fill docs/F1.md.
 
+## 2026-12-05 ~07:20 teal bust printed: owner happy
+- Owner: "The bust model coloring came out quick and good" (teal bust 130 mm, owner's own painted project: tilt 45,
+  1 stop at 73.3 mm head 4 Yellow -> Pure White, 0.20 body / 0.16 from the face up, support enforcer on the bottom).
+  Recipe confirmed for busts (memory print-tilt-face-up). CLAUDE.md order table: printed.
+
+## 2026-12-05 ~07:45 three-team speed + quality challenge
+- F1 numbers so far: fast automatic pass (b1 Bambu-simplify mesh) = 3.6 min colour to gate (colour 24 s, cleanup 50 s,
+  gate 106 s) but 16/43 fixtures, 13 undeclared leaks, gate FAIL. d800 mesh + r5u colours transferred = 32/43
+  (r5u itself 28/43).
+- Owner wants Claude + Codex + Gemini to find the best fast + good method: docs/SPEED_QUALITY_CHALLENGE.md (baseline,
+  rules, scoring, lanes, both prompts). F1 agent told its lane (mesh, runner, speed, body fixtures G9/B5/B1).
+- Snapshot of F1 code committed so the other worktrees can merge it (scripts/f1/*.py, f1/*.py, *.sh, chain).
+
+## 2026-12-05 ~08:00 fair timing on a shared PC: scripts/bench.py
+- Owner worried wall times mean nothing with 3 agents on one PC. New `scripts/bench.py --name S --tsv T [--lock] -- cmd`:
+  wall_s, cpu_s (whole child tree, psutil polling), others_pct, gpu_pct, lock wait. Tested: a child + grandchild each
+  burning 2 s CPU -> cpu 4.2 s, wall 2.3 s; second --lock run waited 2.0 s for the first. At test time others_pct was
+  80-100 % and GPU 76 % (agents running): exactly why wall time is not comparable now.
+- Rules in docs/SPEED_QUALITY_CHALLENGE.md "Compute and fair timing"; F1 agent told; Codex/Gemini prompts updated.
+
+## 2026-12-05 ~09:10 disk nearly full; r6 worker fixed the weld + bride leaks
+- C: had 0.7 GB free (agents nearly crashed). Owner emptied the Recycle Bin -> 21.6 GB free. Biggest folders:
+  Documents\shorts research 78.8 GB, figurines 39.4 GB (couple 21.4: color 8.0, color_r6 6.7, f1 3.3, models 3.3;
+  family 6.9), .cache\huggingface 36.2 GB (voice/TTS models: CosyVoice 8.4, MuseTalk 4.2, chatterbox 3.8, ...),
+  AppData\Local\uv cache 29.3 GB, Google 21.6, Codex-figurine 15.2, website 8.7 (4 Next.js sites: .next build
+  caches 0.5-0.9 GB each + node_modules 0.5-0.6 GB each; 314 k small files), Temp 7.5, npm-cache 3.6. Nothing deleted.
+- r6 worker report (color_r6/REPORT.md section i): degenerates after the weld fixed at the source (cut.py snaps cut
+  points within 1 um of an end, no new edge < 2.5e-4 mm): 0/0 in the gate frame; bride 5 strands fixed (s_acfix.py,
+  necklace ends): 0 leaks; fixtures 42/43 (r6.B1 wiggle 0.22 left); r5.S6 re-picked to the rim centre (100 % gold).
+  Groom: button4 = designed dome, declared by me (declared.json groom.button4); right sideburn strand: NOT declared,
+  worker widens the band 0.1-0.15 mm onto the cheek (owner circled the crease line before) and matches the left.
+  Next: worker reports -> export, full gate --slice, verify, sheets -> owner only on PASS.
+
+## 2026-12-05 ~09:40 disk clean-up (owner approved each group, permanent delete)
+- Deleted 21.82 GB / 17,441 heavy files (glb, npz, npy, obj, stl, png/jpg renders, trial 3mf, gcode, zip) from old or
+  printed jobs: Codex-figurine `claude works` 9.24 + `neon works` 5.27, figurines `codex-results` 1.72 + `codex works`
+  1.38, projects couple_standing_v2, couple_garland_bust3, tripo_body_join, separate_couple_generation, couple_likeness,
+  couple_army_doctor, barista, man_black_polo, teal_shirt_bust 1.29, white_tee_jeans 1.37. KEPT: code, notes, json
+  (incl. *_tasks.json), approved/, input/, print_ready/ and READY 3MFs. Family 70th and the couple NOT touched.
+- Caches cleared: uv (29.3 GB), npm (3.6), pip, torch hub (2.2); Hugging Face hub models (36 GB voice/TTS/whisper,
+  none used by figurine code: grep) and AppData\Local\Arduino15 (7.9). C: free 0.7 -> 138 GB.
+- MISTAKE, logged: white_tee_jeans and teal_shirt_bust were still replay-benchmark inputs (docs/experiments/
+  replay_jobs.json, scripts/face_bench.py: color/printable.npz, final npz, r1keep, materials.npy, clean.npy). They are
+  gone; the replays of those two jobs cannot run until restored. Restore = re-download the Tripo GLBs from the Tripo
+  Studio account (no credits: teal bb7caf77 + retry1, white tee 43542960, see DATA_MANIFEST) and re-run each job's
+  colour chain from its README. Codex's replay hash check will flag the regenerated files as new. The family 70th
+  replay still works. Neon works lost its reference 3MFs (scripts kept).
+- Pipeline itself unaffected: scripts, e3d venv, Orca, selftests (no projects/ paths), couple r6, F1, family 70th.
+
+## 2026-12-05 ~10:00 restore white tee + teal (owner: "Yes"), Google folder explained
+- Owner will delete Documents\shorts research himself. Hugging Face cache now 0.01 GB. AppData\Local\Google = Chrome
+  15.1 GB (16 profiles, 0.4-2 GB each) + DriveFS 6.5 GB (Google Drive for desktop's local copy). Not touched.
+- npm cache cleared; uv cache clean waits for a running uv.exe (pid 19208, a uvx tool) to release the lock; C: 148.7 GB free.
+- Restore: the built-in browser is not signed in to studio.tripo3d.ai; waiting for the owner to sign in there.
+
+## 2026-12-05 ~10:30 white tee READY re-sent; restore progress
+- Owner asked for the white tee + jeans print file: re-sent models/print_ready/WhiteTeeJeans-130mm-U1-tilt45-READY.3mf
+  (kept by the clean-up). T1 #FFFFFF Pure White, T2 #01387B Royal Blue, T3 #E6BAA8 Apricot, T4 #0E0E10 Black; no pauses.
+- White tee GLB restored exactly: the owner's original download was still in Downloads (sha1 b92f423b20132594 = the
+  JOB.lock hash) -> models/white_tee_jeans_43542960_textured.glb. A fresh Studio re-export of the same task gives a
+  DIFFERENT file (sha1 4923ae130e346ef9), so prefer original downloads. Teal (bb7caf77 retry1, lock sha1
+  dbc7fde0625be7e7): Studio export started; owner turned off "Ask where to save downloads" in the app.
+- Second clean-up (owner approved): Ming-3.0-tts 7.4 GB, Voicebox backends 5.0, .hf_home 1.7, .rembg 0.5, global
+  Python torch/torchaudio/torchvision/nautilus/xgboost/kaleido/vtk, Roo Code history 6.2, NVIDIA App ota-artifacts
+  (621.24 installer kept at Documents\nvidia_621.24_keep.exe), uv cache --force (only the running mcp-reddit exe stayed).
+- F1 agent finished: commit 3ed1faf pushed (docs/F1.md Results). r6 worker: right sideburn strand cannot be widened
+  (the visible strip is already all black); decision pending.
+
+## 2026-12-05 ~11:00 teal GLB restored, Tripo Studio MCP added, r6 sideburn declared, r6 gate re-running
+- Teal: Studio re-export saved by the owner (143,392,368 B, sha1 9f2bd606ad49d27b; lock dbc7fde0625be7e7; faces
+  4,836,048 = lock) -> models/teal_shirt_bust_bb7caf77_retry1_textured.glb. An agent (Opus xhigh) is rebuilding the
+  white tee + teal benchmark inputs from the restored GLBs (never touching print_ready).
+- Tripo Studio MCP: plugin tripo-studio-mcp@tripo-studio (v0.1.5, user) + `claude mcp add --transport http --scope
+  user tripo https://msapi.tripo3d.ai/mcp`; status "needs authentication" (`claude mcp login` does not exist in CLI
+  2.1.123: sign in via /mcp). Uses the Studio credits; no free retries/trials via MCP; own-model export free.
+- r6: worker showed the right sideburn cannot be widened in front view (visible strip already all black; g=0.15 mm
+  widen: 0.342 -> 0.342 mm, ragged). Coordinator decision: declared `groom.sideburn_R` (reason in declared.json).
+  Left sideburn fine (1.76 mm). Re-export to models/parts_r6 (old in parts_r6_prev) + gate --slice --jobs 2 + verify:
+  color_r6/export_gate.sh (timed with bench.py).
+
+## 2026-12-05 ~11:20 READY files sliced all-0.16 in the Orca GUI: fixed
+- Owner's GUI slice of WhiteTeeJeans READY: 683 layers to 109.32 mm = all 0.16 (first 0.20), 7 h 07; the preset box
+  showed "* 0.16mm Standard". Cause: tilt_project.py set layer_height 0.2 in project_settings but did not list it in
+  different_settings_to_system[0], so the GUI reset it to the 0.16 preset (the CLI slice reads the value: 6 h 18).
+  The 65-110.35 mm range at 0.16 was then a no-op. Fix in tilt_project.py (adds layer_height to the list);
+  WhiteTeeJeans-...-READY-v2.3mf patched the same way (verify_3mf pass). Expected in the GUI: about 602 layers
+  (325 at 0.20 to 65 mm + ~277 at 0.16). NOT yet confirmed in the GUI by the owner. Teal and family READY files have
+  the same issue if opened in the GUI.
+- 2026-12-05 ~11:35 CONFIRMED by the owner in Orca: v2 = 602 layers, 6 h 11, 558 filament changes, 78.6 g (old file:
+  683 layers, 7 h 07, 630 changes, 85.1 g): 56 min saved. Saved for the future: verify_3mf.py now FAILS a file whose
+  layer_height differs from its preset name without being listed in different_settings_to_system (tested: old file
+  FAIL, v2 pass; selftest 25/25); RULES 5.13 + memory print-tilt-face-up updated.
+
+## 2026-12-05 ~11:50 tee jeans base re-sent (rebuilt after the clean-up)
+- The clean-up had deleted base/WhiteTeeJeans-base-U1.3mf (3MF rule kept only READY files: lesson, bases are print
+  files too). Rebuilt: upright figure recovered from READY-v2 (trimesh, untilt +45 deg, 47.14 x 50.5 x 130 = original
+  bounds) -> `fig.py base ... --text "ANJAN — EST. 1998" "Gym is life. Business is the dream." "Sneakers are the
+  weakness" --name WhiteTeeJeans-base --render`. Result identical to 2026-12-04: 9,950 faces, base 125 x 82.8 x 22,
+  plaque 98.7 x 22.2, foot contact 204.0 mm2, offset [0.07, 7.38, 21.0]; verify_3mf pass. T1 Black, T2 White, no
+  pauses, no supports, flat. Old fit/base json kept as *_2026-12-04.json.
+
+## 2026-12-05 ~12:10 family 70th: girl READY sent (owner: "give next family member to print dad and grandpa done")
+- `tilt_project.py models/parts/Family70-Girl-U1.3mf models/parts/Family70-Grandpa-U1.3mf
+  models/print_ready/Family70-Girl-U1-tilt45-READY.3mf --tilt-x -45 --fine-from 40` (support base default 2 mm:
+  3,295 faces, 274.2 mm2). Face start: head skin above 0.6 H sits at tilted z ~42 (facez.py), fine from 40 for margin.
+- verify_3mf pass incl. the new layer check ("body 0.2 mm (kept by the GUI)"). Headless Snapmaker Orca slice 25 s:
+  396 layers = 200 x 0.20 to 40 mm + 196 x 0.16 to 71.36, no M600 in the moves (0 pauses), 4 h 50, 53.0 g
+  (11.4 / 12.5 / 15.4 / 13.8). Heads T1 Pure White #F4F4F2, T2 Pink #F08CAA, T3 Black #141414, T4 Apricot Skin #DEA485.
+- Family left: mom (gate FAIL: soles 80 %, islands), boy (1 pause to recompute at -45), grandma (straight, 2 stops,
+  pauses to embed with `--tilt-x 0 --pause`), base done.
+- Couple r6 export + gate (`color_r6/export_gate.sh`, gate 342 s): GATE FAIL, 42/43 fixtures; only r6.B1 bride R
+  temple hair edge (wiggle 0.22 rad/mm, 1 fragment over 4.4 mm). All other checks PASS (autocheck 0 leaks both,
+  print_gate --slice PASS both, readback, objects). Not sent; next: smooth that hairline and re-gate.
+
+## 2026-12-05 ~12:40 couple r6: last fixture r6.B1 handed to a new Opus xhigh worker
+- Owner asked why the couple is still not fixed. State: 42/43 fixtures, every other gate check PASS; r6.B1 (bride
+  right temple / outer eye corner hairline, wiggle 0.22 > 0.12 rad/mm) was left by the previous worker. New worker:
+  designed smooth hairline traced on the sculpt, eye protect kept, outputs in color_r6/out_b1, re-export + gate,
+  REPORT.md section (k). Renders go to the owner only on GATE PASS; READY files only after the owner's OK.
+
+## 2026-12-05 ~04:30 white tee + teal benchmark inputs restored (agent, Opus)
+- Rebuilt every file the two benchmarks read (docs/experiments/replay_jobs.json, scripts/face_bench.py) from the
+  restored GLBs with each job's documented chain: `bash projects/<job>/color/tools/restore_inputs.sh` (new; white tee
+  ~11 min, teal ~10 min wall; make_printable is 6-8 min of it). print_ready/, JOB.lock*.yaml and intake/measure.json
+  untouched (intake re-run WITHOUT --job into intake_restore/).
+  - white tee: printable 1,499,996 f, materials (graph-cut log identical), r1keep 2,047,158 f (orig 2,047,208; round 1 =
+    design_fig.py from 32ac097), final 2,047,718 f (orig 2,047,768), final_130.
+  - teal: GLB re-export 9f2bd606ad49d27b has the SAME geometry as the lock dbc7fde0625be7e7 (faces, size, soles; the
+    1,499,844-face printable equals the original to 7.6e-6 mm, all 1,868,758 dr.npz face rows identical). printable,
+    materials, clean (clean_bust log identical), dr 1,868,758 f (= orig), final 1,870,540 f (= orig), final_130.
+- Fidelity: vs Codex's archived scaled copies of the originals (figurines-codex/projects/replay_round2_baseline/*/
+  *.input.npz): label agreement 100.0000 % by area; 10 faces / 0.002 mm2 (white r1keep) and 16 faces / 0.002 mm2 (teal
+  dr) differ, at one eye corner. vs the paint decoded from the READY 3MFs (mesh3mf.read_3mf): per-head area identical
+  to 0.001 % (white 20.900 / 12.774 / 17.460 / 48.867 %; teal 72.266 / 14.276 / 12.708 / 0.749 %), 100.000 % face
+  agreement, teal gold/white split at the 73.37 mm pause 100 % consistent. Not byte-identical: the face design vote
+  differs by 1-2 faces (pre.npy 3783 vs 3785, 5313 vs 5314 changed), likely the GPU raster of r2/face_id.npy.
+- Fixtures: white final_130 3/3 (circles.json), final 3/3 (circles_120, skin 0.010/0.003/0.000 = README r2), r1keep
+  0/3; teal has 0 fixtures / 0 objects.
+- face_bench (projects/bench/restore_20261205): white early 0/3, isl_u 1, f_wig 0.176, eyeA 11.7 %; r1 0/3; ref 3/3,
+  isl_u 0, f_wig 0.222, eyeA 1.3 %, irisR 6.1 %, in_wh 0.45, catch 1/1. teal early isl_u 4, f_wig 0.207, eyeA 16.5 %;
+  clean isl_u 2; ref isl_u 11, f_wig 0.171, eyeA 13.1 %, irisR 1.8 %, in_wh 1.85, catch 1/1. Same as Gemini's 00:00
+  run except white catchlight (now found: 1/1) and white early irisR 2.5 % (0.4): face_bench changed after that run.
+- replay_colouring (run from figurines-codex, the only place --out can live): early white 0/3, islands 4 / 3.68 mm2,
+  autocheck 169 (88/74/7), eye balance identical to Codex's baseline; teal islands 3 / 3.20, autocheck 265 (baseline
+  264). Reference: white 3/3, autocheck 166 (= gate r3), teal autocheck 230 (= Codex's archived late teal).
+  `--against` an old summary REFUSES: "white_tee_jeans: comparison used different archived inputs" (sha256 check).
+  No code change made. Use the new runs as baselines (figurines-codex/projects/replay_restore_{early,reference}_20261205/
+  summary.json); comparing with pre-clean-up summaries would need replay_colouring.py to accept a changed input
+  (e.g. an --allow-input-change flag that records old/new hashes, or matching by content within a label tolerance).
+- Selftests: selftest 25, p2 105, gate 19, pipeline 99/99, build 49/49, consolidate 25/25, fragile 32/32 (slices ran),
+  face_trace 29/29, all pass (selftest_build_gaps is a group of selftest_build, no own output).
+
+## 2026-12-05 ~13:20 page file raised; Codex round 3 prompt
+- Claude Code crashed twice today. No crash event in the Windows logs; commit memory was 3.3 GB free of ~28 GB
+  (15.7 GB RAM + 12.5 GB page file, peak 7.4 GB): Gemini face_trace 4.7 GB, Claude windows ~5.5 GB, couple gate/Orca.
+  Owner OK ("Yes do the 1"): page file set to 16384-32768 MB on C: (was system-managed), via an elevated script
+  (UAC); active after the next restart.
+- r6.B1 worker: had cut the hairline (color_r6/out_b1, L1-L3, 1,787,726 faces, edges 0/0) and started the gate when
+  Claude Code crashed; resumed, gate re-running in the background.
+- Codex round 2 read (weld_safe, target-only tolerance, crease cut 15 -> 17/43); it never merged the challenge, so
+  no fast-runner times and lane task 1 not started. Round 3 prompt in docs/SPEED_QUALITY_CHALLENGE.md
+  ("Codex round 3"). Gemini still in its last phase (face_trace running on the couple).
+
 ## 2026-12-05 Codex | round 2 weld safety
 - Synced codex/pipeline to origin/figurines and built the row-preserving weld post-pass. The mixed-colour synthetic fixture passed 4/4. Early family 2 -> 0 degenerates, 0 open/nonmanifold, 34/127 and 6/7 object failures unchanged. Early couple already had zero and stayed 15/43. Readback passed for all three outputs. All eight existing suites kept their counts (383 checks), plus 4 new checks.
 - Flip-only created 2 nonmanifold edges on the early family and was discarded. Late r15 plate weld remained 692 degenerates / 41 nonmanifold after trial, so output was withheld. Next: target-only art edge tolerance and the boy's blue-streak regression.

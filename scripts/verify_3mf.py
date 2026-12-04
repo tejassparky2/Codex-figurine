@@ -40,6 +40,42 @@ BAD = "  FAIL"
 WARN = "  warn"
 
 
+def layer_settings_problem(path: Path) -> bool:
+    """True (and prints FAIL) when the Orca GUI would not slice the layers the file asks for.
+
+    Orca's GUI keeps only the keys listed in different_settings_to_system[0] as changes to the named print preset and
+    resets the others to the preset. A READY file with layer_height 0.2 on the "0.16mm Standard" preset that does
+    not list layer_height sliced ALL at 0.16 in the owner's GUI (2026-12-05: 683 layers, 7 h 07 instead of 602
+    layers, 6 h 11). The headless CLI reads the value directly, so the slice check alone cannot catch this.
+    """
+    import json
+    import re
+    import zipfile
+    try:
+        with zipfile.ZipFile(path) as z:
+            if "Metadata/project_settings.config" not in z.namelist():
+                return False
+            cfg = json.loads(z.read("Metadata/project_settings.config"))
+            ranges = "Metadata/layer_config_ranges.xml" in z.namelist()
+    except (zipfile.BadZipFile, ValueError, KeyError):
+        return False
+    lh = cfg.get("layer_height")
+    preset = str(cfg.get("print_settings_id") or "")
+    dif = cfg.get("different_settings_to_system") or [""]
+    listed = "layer_height" in str(dif[0]).split(";")
+    m = re.match(r"\s*([0-9.]+)\s*mm", preset)
+    if lh is None or not m:
+        return False
+    if abs(float(lh) - float(m.group(1))) > 1e-6 and not listed:
+        print(f"{BAD} layer_height {lh} differs from the preset '{preset}' but is not in "
+              f"different_settings_to_system: the Orca GUI will slice at {m.group(1)} mm"
+              + (" (the height-range modifier then does nothing)" if ranges else ""))
+        return True
+    if ranges:
+        print(f"{OK} layers: body {lh} mm (kept by the GUI), height-range modifier present")
+    return False
+
+
 def check(path: Path, expect_height: float | None = None) -> bool:
     print(f"\n=== {path}")
     if not path.exists():
@@ -208,6 +244,9 @@ def check(path: Path, expect_height: float | None = None) -> bool:
         print(f"{WARN} basematerials encoding: shows NO colour in Bambu Studio")
     else:
         print(f"      single colour (no colour resource)")
+
+    if layer_settings_problem(path):
+        hard_fail = True
 
     print(f"\n      => {'FAILED' if hard_fail else 'passed'}")
     return not hard_fail

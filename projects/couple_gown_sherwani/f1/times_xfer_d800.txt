@@ -1,0 +1,13 @@
+wait_ram	0.3
+transfer	33.5
+prep_person	0.5
+soles	7.0
+person_npy	0.3
+parts	15.5
+scale	0.4
+protect	6.9
+fixtures_npz	2.4
+export	5.5
+wait_orca	0.2
+gate	143.5
+verify	10.2

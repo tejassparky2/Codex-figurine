@@ -105,6 +105,33 @@
     "strand"
    ],
    "_why": "designed gold gown strap on her left shoulder (owner circled the skin wedge there in r5s; art = strap). Its foot is 1.5 mm wide from the front (411 of 431 gold faces within 0.6 mm are front-visible) but autocheck sees it edge-on from a+40 and reads 0.63 mm2 / 2.2 mm as a strand (r5t, r5u). Making those faces skin bit a visible notch into the strap (tried, discarded)."
+  },
+  {
+   "id": "groom.button4",
+   "at": [
+    23.23,
+    -8.64,
+    64.47
+   ],
+   "radius": 1.5,
+   "kinds": [
+    "island",
+    "strand"
+   ],
+   "_why": "r6 2026-12-05: the sculpted gold button dome traced in G6 (6.29 mm2 gold, centre [23.23,-8.64,64.47]); seen from the a+90 view his right hand cuts it off, so autocheck reads 0.531 mm2 of it as an island. Same kind as button1-3 (color_r6/report/GATE_autocheck_tiles_r6.jpg)."
+  },
+  {
+   "id": "groom.sideburn_R",
+   "at": [
+    15.02,
+    -2.39,
+    100.08
+   ],
+   "radius": 1.0,
+   "kinds": [
+    "strand"
+   ],
+   "_why": "r6 2026-12-05: his right sideburn is a solid sculpted band 0.74-0.88 mm wide seen face-on; from the front camera it sits in a 0.36 mm visible strip between ear and cheek (head turned, cheek edge-on), and black already fills that whole strip (color_r6/work/sb_bound.py: median black 0.342 of 0.358 mm). Widening on the surface did not change the front width (0.342 -> 0.342) and made ragged teeth; matches the art (thin right sideburn, head turned). Same kind as groom.beard_back_edge. Sheet color_r6/report/SIDEBURNS_8yaw.jpg."
   }
  ]
 }
