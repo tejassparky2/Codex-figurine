@@ -240,6 +240,10 @@ def cmd_gate(a):
             rc, txt = run(*args)
             results.append((f"fragile_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
                             txt.splitlines()[-1][:120] if txt else ""))
+    # a release needs the real slice (Dot audit 2026-12-04: the gate could PASS without slicing). A draft run without
+    # --slice still prints every other check, but the verdict is FAIL.
+    if not a.slice:
+        results.append(("slice", False, "not sliced: a release gate needs --slice (Snapmaker Orca / OrcaSlicer CLI)"))
     ok = all(r[1] for r in results)
     for name, good, note in results:
         print(f"{'PASS' if good else 'FAIL'}  {name:<40s} {note}")
