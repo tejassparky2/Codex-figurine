@@ -1796,3 +1796,6 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   working" -> F1 uses Bambu Studio's own QuadricEdgeCollapse.cpp + GLGizmoSimplify detail levels, built unchanged
   as a small exe in tools/bambu_simplify/ (AGPL headers + LICENSE kept, local use; our Python only calls it). If no
   compiler or > ~45 min, fallback pymeshlab quadric-with-texture (installed). Only glue code is ours.
+- 2026-12-05 ~03:50 owner: "Don't build from scratch which is already there openso" -> no compiling of Bambu's code
+  either: F1 uses ready-made pymeshlab quadric-with-texture (installed; same method as Bambu's simplify), prebuilt
+  pip wheels as second choice; Bambu's GLGizmoSimplify.cpp is read only for its 5 detail-level numbers.
