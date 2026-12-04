@@ -155,8 +155,9 @@ Your lane: the cleanup stage and the colour boundaries. The automatic fast pass 
    - Try it as a shared boundary smoother after cleanup. Measure the wiggle on G4 and the other clean_boundary
      fixtures, but do not take the face stage (Gemini's lane).
 
-Report each run in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks, seconds), what else was
-running at the time, and what failed. Then:
+Report each run in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks, seconds) and what failed.
+Time every stage with scripts/bench.py and report cpu_s, wall_s and others_pct (the PC is shared, so wall time alone
+is not comparable). Then:
 - re-run your best version on the replay jobs (scripts/replay_colouring.py);
 - update "Proposal for review" with what to merge;
 - commit specific paths only; push codex/pipeline.
@@ -213,7 +214,9 @@ Your lane: the face stage of the automatic fast pass. Today the runner uses eyes
 4. Brows (G1): full black to the sculpted end, both sides mirrored in the head frame.
 
 The face stage must stay under ~15 s on the couple. Report each run in docs/experiments/gemini.md with the 4 scores
-(gate, fixtures/43, leaks, seconds), what else was running at the time, and what failed. Then:
+(gate, fixtures/43, leaks, seconds) and what failed.
+Time every stage with scripts/bench.py and report cpu_s, wall_s and others_pct (the PC is shared, so wall time alone
+is not comparable). Then:
 - re-run your best version with face_bench.py on all 4 early jobs (the family dad and grandpa have beards and
   glasses);
 - update "PROPOSAL FOR MERGE";
