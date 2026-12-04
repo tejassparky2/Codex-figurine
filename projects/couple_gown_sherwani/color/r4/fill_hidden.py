@@ -34,8 +34,8 @@ for name in ('groom', 'bride'):
     trusted = seen & (cos >= COS)
     d = D[name]
     boxes = list(d['eyes'].values()) + d.get('brows', [])
-    for k in ('beard_box', 'teeth_box'):
-        if k in d:
+    for k in ('beard_box',):            # NOT teeth_box: r4c filled hidden faces inside the mouth -> 12 islands on the
+        if k in d:                          # teeth edge (wiggle 0.82); there the r4b rule (back to r2) measured 0.27
             boxes.append(d[k])
     inbox = np.zeros(len(f), bool)
     for x0, x1, z0, z1 in boxes:

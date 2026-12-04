@@ -1474,7 +1474,15 @@ the shared board.
 | r4b | + grazing faces (cos<0.45) back to r2 | 24 | 6 (beard edge WORSE: 5 new) |
 | r4c | `r4/fill_hidden.py`: in feature boxes, unseen/grazing faces take the NEAREST seen face (<=0.8 mm); outside, back to r2 | 18 (5 = button false positives) | 3 |
 | r4d | + eye/brow hidden faces take the design at their front position | 21 | 5 -> DROPPED |
-| r4e | design fix `r4/clean_design.py` 0.22: white thinner than 0.44 mm in the eye boxes -> nearest non-white | (running) | |
+| r4e | design fix `r4/clean_design.py` 0.22: white thinner than 0.44 mm in the eye boxes -> nearest non-white | 16 (5 buttons) | 3 |
+| r4f | `r4/spots.py` (colour_cleanup 'spots' rule, r 0.6) on the r4e findings | 7 (6 buttons) | 0 |
+| r4g | teeth box OUT of the fill (r4c fill: 12 teeth islands, wiggle 0.82); spots skip `protect`; teeth specks merged | (running) | |
+- MISTAKE caught on render (r4f): the groom's catchlight was flagged "white island in black" and the spot fix blackened
+  its centre (a white ring). Cause: `r4/protect_parts.py` protected eye faces only at head-frame y < 0, but the eye
+  surface sits at y -7..+8: only 34-44 % of the eye faces were protected all along (also why autocheck flagged eyes).
+  Fixed: y < 10, and spots.py skips protect (as colour_cleanup.py does). Rule: RENDER every spot before fixing it.
+- Teeth edge (objects.json) after specks: 0 islands, 0 fragments, wiggle 0.27 (limit 0.475), rms 0.049 mm vs 0.045:
+  the crescent is drawn on whole faces now (r3 cut sub-triangles, rms 0.035).
 - Finding: the remaining eye strands were IN THE DESIGN: a round iris clipped by the lash leaves thin white wedges at
   its upper corners (and a thin rim along the lower lid). Unprintable; the leak check flags them. Opening at 0.3 mm
   removed too much (whites became wedges, a dent in the bride's iris); 0.22 mm keeps the side whites (owner's printed
