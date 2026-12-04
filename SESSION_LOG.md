@@ -1709,9 +1709,3 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Next (coordinator): independent check of the worker npz (fixtures, leak/autocheck, all-sides turnaround), then
   fig.py export -45 -> gate --slice -> verify_3mf -> preview sheets + before/after next to the art -> send. No READY
   files until the owner approves (owner: "no dont print ready it yet").
-
-## 2026-12-04 Codex | colour-edge replay
-- Built scripts/replay_colouring.py with archived early inputs from all four jobs, frozen fixtures, like-for-like candidate scoring, surface and object measurements, eight views, and a scratch export/slice option.
-- Early vs later circle passes: couple 15/43 vs 32/43 (original 29: 11 vs 29), family 34/127 vs 56/127 with 13 pending, jeans 0/3 vs 3/3, bust no circles or objects in the supplied manifests.
-- Family early leak_score: 148 body islands / 14.92 mm2, 4.50 mm2 disallowed, face raggedness 43.3. Later r15: 2 / 2.60 mm2, 0, 23.8.
-- Before edits the seven selftests passed 25, 105, 19, 99, 49, 25, 32. The later full-model gates and edge trials are logged as they finish. Round-one approval is still open.
