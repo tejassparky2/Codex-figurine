@@ -23,6 +23,11 @@
 
 ## HANDOFF: open work on 2026-12-04 ~17:30 (read first if you are a new account)
 
+**NEW ACCOUNT, START HERE (2026-12-04 late):** the method that fixed the family 70th (trace every feature to the
+sculpt + cut along it; a coordinator + ONE worker on the live model) is written in **`docs/SCULPT_TRACE_METHOD.md`**.
+Owner: run that worker as **Opus at extra-high effort** (`Agent model: "opus", effort: "xhigh"`) instead of Fable,
+because Fable uses all the usage at once. The sections below the table are the older round-4 notes.
+
 The owner moved to a second account (weekly limit 93 %). Everything is committed and pushed; models live only on this
 PC. Owner's words: `docs/OWNER_REQUESTS.md`. Detail: the last entries of `SESSION_LOG.md`. Raw chat transcripts stay
 local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jsonl`).
@@ -36,7 +41,7 @@ local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jso
 | Family 70th: grandma | file sent (`models/parts/Family70-Grandma-U1.3mf`), STRAIGHT, 2 stops; pauses NOT in the file (heights in `models/parts/PRINT_NOTES.md`). Can be re-made READY: `tilt_project.py ... --tilt-x 0 --pause Z:HEAD ...`. |
 | Family 70th: girl (0 stops), mom (0), boy (1) | NO READY files yet. Make them with `tilt_project.py` (-45, support base, `--fine-from` = tilted Z where the face starts). Mom: gate FAIL (soles 79.9 % < 80 %: plane-cut ~1 mm; designed stripes to declare). Boy: recompute the 1 pause at -45 (PRINT_NOTES says 58.00 mm, SESSION_LOG says window 42.3-52.6 at -45). |
 | Family 70th: base | `base/out/Family70-base-U1.3mf`, flat, verify PASS. |
-| Couple gown + sherwani 130 mm | ROUND 4 IN PROGRESS (owner chose "Go for couple" over the family files). See below. |
+| Couple gown + sherwani 130 mm | ROUND r5u SENT 2026-12-04 late, waiting for the owner's OK (gate PASS, 29/29 fixtures, `models/parts_r5u/`, sheets `renders/r5u_*`). After OK: `tilt_project.py` READY files (-45, support base, `--fine-from` face Z, groom `--pause 76.17` T2 Yellow -> Pure White). Round history r4 -> r5u: SESSION_LOG. If more circles: docs/SCULPT_TRACE_METHOD.md section 3. |
 
 ### Couple round 4 (`projects/couple_gown_sherwani`; owner: "fix his beard and her eyes and theeth", then round 3 refused: "still not fixed ... do what you did for family of 7")
 - Method = the one that worked on white_tee_jeans this week (owner OK in 1-2 rounds): designed features on a FRONT

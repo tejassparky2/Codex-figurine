@@ -1642,3 +1642,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   Deviations stated: watch rim gold (art light/silver), toe under the gown printed gold (hidden from the sides).
   NEXT after OK: tilt_project.py READY files from models/parts_r5u (-45, support base, --fine-from face Z, groom
   --pause 76.17).
+- 2026-12-04 late, owner moving to the other account: wrote docs/SCULPT_TRACE_METHOD.md = how the family 70th was solved
+  with Fable (sculpt trace + cut, coordinator/worker split, rules learnt) and how to run the same with an Opus worker at
+  effort xhigh instead of Fable (owner: Fable burns all usage at once); brief template; couple status and what the
+  method would still add there (hair/beard/skin-clothes min-cut on creases, s4_hair/s5_skin). CLAUDE.md HANDOFF points to it.

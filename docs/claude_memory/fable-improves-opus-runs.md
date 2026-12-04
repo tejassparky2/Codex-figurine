@@ -1,6 +1,6 @@
 ---
 name: fable-improves-opus-runs
-description: "Roles: Fable improves the pipeline; Opus runs jobs. Since 2026-12-02 Fable may also make model-specific tools for a live job when that gives a perfect output (owner: output perfection first)"
+description: "Roles: Fable improves, Opus runs; since 2026-12-04 the colouring worker is Opus at xhigh effort instead of Fable (Fable burns all usage at once), same family-70th sculpt-trace method (docs/SCULPT_TRACE_METHOD.md)"
 metadata:
   node_type: memory
   type: feedback
@@ -22,3 +22,5 @@ Owner (2026-12-02): "I want fable to improve pipeline not work on it, working is
 **Why:** a job-scoped brief makes Fable patch one model; the owner wants every future model coloured right first time.
 
 **How to apply:** when briefing Fable, scope it to the pipeline, not the current job. Pass the live job's circles only as test cases among others. Design doc: docs/WORKFLOW_V2.md, docs/RULES.md. Tools so far: scripts/circles.py (owner circles → fixtures on the exported 3MF), scripts/object_score.py. Related: [[measure-colour-rounds]], [[keep-improving-coloring]].
+
+**Update (owner, 2026-12-04, moving to the other account):** "replace opus extra effort with fable because fable take all usage at once but that method worked". Keep the family-70th method and split (coordinator + one worker on the live model, own folder, model-specific tools, REPORT.md, coordinator verifies/exports), but run the worker as **Opus at extra-high effort** (`Agent model: "opus", effort: "xhigh"`), not Fable. Method + brief template: docs/SCULPT_TRACE_METHOD.md.
