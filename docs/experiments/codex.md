@@ -78,3 +78,20 @@ Run the two shared trials with `--method scripts/edge_cleanup_trial.py`. Add `--
 Using r5s as the geometric reference and r5u as the starting paint, the trial restored exactly 2,590 faces / 38.952 mm². The shared replay score went from 32/43 to 31/43. The old hem fixture r5.S7 moved from 0 to 0.258 mm² of black in its circle and failed. The newer r6.G8 still failed. The front crop shows a consistent black shoe separated visually from the gold hem. The physical shoe can be coloured as the art shows, while the old fixture's no-black expectation preserves a different front silhouette. Drop the variant for release and retain both expectations and their measured results for review. This experiment did not enter the full gate after its fixture regression.
 
 The command is `scripts/grounded_restore_trial.py current.npz archive.npz result.npz --palette palette.json --job JOB.yaml --object-colour black --overpaint gold`. Compare the combined parts in the frozen current circles. The scratch renders compare grey, original paint, restored paint and approved artwork.
+
+### 2026-12-05 · Experiment 5 · Preserve a small detail inside a matching rim
+
+**Hypothesis.** A tiny colour feature inside an established, same-colour rim may be intentional. The unguided island rule erased 310 faces (0.864 mm²) of the archived teal bust's gold watch hand, which the grey sculpt and approved art both show. Detect the matching rim around the candidate via the shared surrounding colour component and require at least 270 degrees of local angular coverage. The first 1 mm normal-depth check saw a 132.9-degree gap and removed the hand. A 2 mm depth covered the raised rim with a 4.8-degree gap. The open collar borders next to the stray green paint still left gaps over 180 degrees.
+
+The same guarded settings preserved the 310 watch faces exactly and removed four green marks totalling 0.640 mm² from the archived bust's neck. Surface islands fell from 7 to 3, or 3.84 to 3.20 mm². No vertex or triangle changed. Close-ups compare the sculpt, archived paint, unguarded cleanup and guarded cleanup. Its export uses the same one-stop toolhead plan as the checkpoint. The sliced gate is recorded below after the run completes.
+
+| Early job | Circles before → guarded | Surface islands before → guarded |
+| --- | ---: | ---: |
+| Couple | 15/43 → 15/43 | 12 → 8 |
+| Family | 34/127 → 34/127 | 136 → 115 |
+| White tee | 0/3 → 0/3 | 4 → 4 |
+| Teal bust | 0 circles | 3 → 3 |
+
+The family leak_score body islands fell 148 → 131 and wrong-colour area fell 4.50 → 2.98 mm². The guard kept three candidates on the bride and the early teal watch detail, so they earned no speck-count improvement. The family object's failing checks stayed at six. The guarded variant supersedes the unguarded version as the cleanup candidate. It leaves larger colour regions to the object-specific paint stages.
+
+Use the replay command with `--method scripts/edge_cleanup_trial.py --method-arg=--protect-rims`. The arguments and geometry tolerances were identical on all four early jobs.

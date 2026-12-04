@@ -9,10 +9,37 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline import boundary as B  # noqa: E402
-from pipeline import fixtures  # noqa: E402
+from pipeline import fixtures, rules  # noqa: E402
 
 
-def enclosed_islands(topo, labels, protected):
+def has_matching_rim(topo, components, colours, areas, patch, surround, border_a, border_b, midpoints):
+    """Check whether an established same-colour border wraps a central paint detail."""
+    first = (border_a == surround) & (colours[border_b] == colours[patch]) & (areas[border_b] >= fixtures.ISLAND_MM2)
+    second = (border_b == surround) & (colours[border_a] == colours[patch]) & (areas[border_a] >= fixtures.ISLAND_MM2)
+    if np.count_nonzero(first | second) < 4:
+        return False
+    inside = components == patch
+    centre = np.average(topo.cen[inside], weights=topo.area[inside], axis=0)
+    normal = np.average(topo.normal[inside], weights=topo.area[inside], axis=0)
+    norm = np.linalg.norm(normal)
+    if norm < 1e-6:
+        return False
+    normal /= norm
+    delta = midpoints[first | second] - centre
+    nozzle = rules.NOZZLE_MM
+    close = (np.linalg.norm(delta, axis=1) <= 12.5 * nozzle) & (np.abs(delta @ normal) <= 5.0 * nozzle)
+    if np.count_nonzero(close) < 4:
+        return False
+    axis = np.eye(3)[np.argmin(np.abs(normal))]
+    u = np.cross(normal, axis)
+    u /= np.linalg.norm(u)
+    v = np.cross(normal, u)
+    angle = np.sort(np.arctan2(delta[close] @ v, delta[close] @ u))
+    gap = np.diff(np.r_[angle, angle[0] + 2 * np.pi]).max()
+    return bool(gap <= np.pi / 2)
+
+
+def enclosed_islands(topo, labels, protected, protect_rims=False):
     """Fill a small, unprotected patch enclosed by a single large piece on smooth sculpt."""
     components, area, colour = B.components(topo, labels)
     count = len(area)
@@ -38,6 +65,14 @@ def enclosed_islands(topo, labels, protected):
     candidates = np.flatnonzero(small & (first == last) & (perimeter > 0) & (crease < 0.10 * perimeter))
     keep = (area[first[candidates]] >= fixtures.ISLAND_MM2) & (area[first[candidates]] >= 4 * area[candidates])
     change = candidates[keep]
+    if protect_rims and len(change):
+        boundary = components[topo.fa] != components[topo.fb]
+        sa, sb = components[topo.fa[boundary]], components[topo.fb[boundary]]
+        midpoints = topo.V[topo.ev[boundary]].mean(axis=1)
+        rimmed = np.array([has_matching_rim(topo, components, colour, area, c, first[c], sa, sb, midpoints)
+                           for c in change], dtype=bool)
+        print(f"enclosed patches protected by a matching rim: {int(rimmed.sum())}")
+        change = change[~rimmed]
     colour[change] = colour[first[change]]
     print(f"enclosed smooth patches removed: {len(change)}, {area[change].sum():.3f} mm2")
     return colour[components].astype(labels.dtype)
@@ -138,6 +173,7 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("target", type=Path)
     parser.add_argument("--crease", action="store_true", help="also try a narrow sculpt-guided cut")
+    parser.add_argument("--protect-rims", action="store_true", help="preserve enclosed details inside a matching rim")
     args = parser.parse_args()
     if args.target.exists():
         parser.error("target already exists")
@@ -147,7 +183,7 @@ def main():
     protected = np.array(arrays.get("protect", np.zeros(len(labels), dtype=bool)), dtype=bool, copy=True)
     protected |= np.asarray(arrays.get("cap", np.zeros(len(labels), dtype=bool)), dtype=bool)
     topo = B.Topo(arrays["v"], arrays["f"])
-    cleaned = enclosed_islands(topo, labels, protected)
+    cleaned = enclosed_islands(topo, labels, protected, protect_rims=args.protect_rims)
     if args.crease:
         cleaned = near_crease(topo, cleaned, protected)
     if not np.array_equal(labels[protected], cleaned[protected]):

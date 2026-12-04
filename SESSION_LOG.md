@@ -1723,3 +1723,8 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 
 ## 2026-12-05 Codex | model-specific shoe restore
 - Tested a read-only replay from r5u using aligned r5s grounded shoe triangles. Restored 2,590 paint faces / 38.952 mm2 to black, 32/43 to 31/43. The black toe is visually consistent with the art, but the original no-black circle regressed and the newer hem circle still failed. Dropped for release. Archived the trial script and eight-view evidence in the Codex worktree.
+
+## 2026-12-05 Codex | matching-rim guard
+- PC crash interrupted scratch slices, autocheck and the final selftest rerun. Verified the three research commits on codex/pipeline. Restarted the unfinished verification using intact scratch exports.
+- The unguarded island rule erased a visible 0.864 mm2 gold watch hand in the archive. A matching-rim guard preserved all 310 original watch faces and removed four neck specks (0.640 mm2), keeping the one-stop U1 plan.
+- With the same guard on every early mesh: circles held at 15/43 couple, 34/127 family and 0/3 jeans. Surface islands fell 12 to 8 on the couple and 136 to 115 on the family. The late-bust sliced gate and remaining regression checks are pending.
