@@ -2,6 +2,8 @@
 
 ## Proposal for review
 
+Use target-only tolerance for registered artwork and painted design comparisons. The corrected band caught a 0.779 mm² blue streak inside the boy's glasses with the clean version still passing. Retain the camera and palette confidence checks before labelling raw-art discrepancies as leaks.
+
 Offer weld_safe.py as an explicit, fail-closed post-pass for isolated slicer-weld slivers. It repaired the early family archive with zero surviving weld defects, no circle or object regression, and exact paint readback. Keep the late-family stress case as a blocker for applying it automatically to large weld clusters.
 
 Run the enclosed-island pass with matching-rim protection after the designed features and their protection masks are in place. Use the same settings on each job. Keep the owner-circle replay and the zoomed all-sides review in the approval path.
@@ -151,10 +153,34 @@ Eye paint balance was measured in archived registered opening windows for the wh
 | Late family r15, plate space | 3,678 → 692 | 0 / 41 | Output withheld | Output withheld |
 | Synthetic two-colour short edge | 2 → 0 | 0 / 0 | 4/4 regression checks | — |
 
-The early-family repair retained 2,633,602 face rows and changed four triangles, all white. Maximum movement was 0.000305 mm. The net white area change was −9.2×10⁻¹⁰ mm², with 0.000506 mm² redistributed across the four triangle rows. All other material areas stayed identical. Its leak_score held at 148 body islands, 14.92 mm² of island area, 4.50 mm² wrong-colour area and 43.3 face raggedness. Paint readback passed triangle-for-triangle on both couple parts and the family finish guide. The early family has eight close-ups around the repaired patch next to its grey sculpt. The early couple required no local mesh edits.
+The early-family repair retained 2,633,602 face rows and changed four triangles, all white. Maximum movement was 0.000305 mm. The net white area change was −9.2×10⁻¹⁰ mm², with 0.000506 mm² redistributed across the four triangle rows. All other material areas stayed identical. Its leak_score held at 148 body islands, 14.92 mm² of island area, 4.50 mm² wrong-colour area and 43.3 face raggedness. Autocheck held at 1,899 findings. Paint readback passed triangle-for-triangle on both couple parts and the family finish guide. The early family has eight close-ups around the repaired patch next to its grey sculpt. The early couple required no local mesh edits.
 
 The first, flip-only trial changed 2 degenerates to 0 and introduced 2 post-weld nonmanifold edges. Its endpoints still welded across the new diagonal. It was dropped. Late r15 remained ambiguous even after 1,895 successful local collapses in the stress trial. Its model-space weld went from 3,634 degenerates and 57 nonmanifold edges to 646 and 49, respectively. It requires a wider repair around interacting weld groups. This trial used archived models outside the live r6 folders.
 
 Run with `scripts/weld_safe.py source.npz repaired.npz --report weld.json`. The shared gate and the post-pass use the same weld kernel. The post-pass records signed and absolute per-row area changes by label.
 
 Selftests before and after respectively, using the repository suites in the order selftest, p2, gate, pipeline, build, consolidate, fragile and face trace: 25/105/19/99/49/25/32/29 passed both times. The new weld suite adds 4/4 checks.
+
+## Round 2 · Experiment 2 · Measure tolerance from the approved target
+
+**Hypothesis.** The candidate's own paint edges could hide a thin streak. The Codex-figurine matcher in wedding-u1-skill/coloring/approved_match.py dilated the union of target and candidate edges. The corrected matcher dilates the target edge map. For the A/B comparison it uses the same camera, palette, foreground and close-call pixels for both masks.
+
+The clean family boy lens passed. Injecting a 2.75 × 0.283 mm blue band across the printed iris behind the actual archived glasses gave **0.0000 mm²** hard error with the legacy band and **0.7792 mm²** with target-only tolerance. The existing 0.6 mm² patch criterion therefore rejects it. The archive-based regression can be generated with `scripts/selftest_art_agreement.py --family <family-job>`. It generates the streak in the real registered eye frame. The archived geometry remains the source in both cases.
+
+| Early job | Raw art hard pixels, legacy → target only | Newly failing raw art patches | Raw art confidence | New front patches against aligned painted design | Eight-yaw occurrences |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Couple | 88,775 → 98,712 | 27 | Cannot judge, IoU 0.916 | 13 | 46 |
+| Family | 110,150 → 128,124 | 60 | Cannot judge, 10.7% ambiguous | 29 | 143 |
+| White tee | 9,216 → 14,476 | 10 | Cannot judge, IoU 0.840 | 2 | 2 |
+| Teal bust | 462,311 → 470,446 | 14 | Fail | 0 | 0 |
+
+The designed comparison uses world-aligned early and later checkpoints and compares surfaces within 0.15 mm in depth. It writes close-ups against the grey sculpt at 0, ±35, ±60, ±90 and 180 degrees. Counts across views are occurrences, so one physical spot can recur. Front close-ups confirmed these previously weak or hidden patches:
+
+- **Couple** — groom's gold-painted fingers (2.26 mm²), exposed skin wedge under the beard at the collar (2.00 mm²), and skin over a gold bangle (1.85 mm²).
+- **Family** — black paint on the boy's cheek beside his glasses (2.20 mm²), red paint in the girl's hair (2.16 mm²), and black paint on the blue collar (1.96 mm²).
+- **White tee** — two eyebrow tips where early paint left skin (0.80 and 0.68 mm²).
+- **Teal bust** — the raw-art flags need visual confirmation. The aligned painted checkpoint introduced zero newly failing patches.
+
+Archive checkpoint differences include design revisions and cannot all be called leaks. Registration and material confidence still control raw-art gate verdicts. The bridge uses the separate clone's matcher as a read-only dependency and changes its band in memory. Run `scripts/approved_match.py --checker <legacy-script> ...` or run `scripts/art_replay.py --projects <main-projects> --baseline <early-replay> --out <worktree-folder>` against the painted checkpoints.
+
+The existing nine suites passed after the weld experiment, 387 checks. They held their counts after this experiment, with four additional standard art assertions and two optional archived-lens assertions.

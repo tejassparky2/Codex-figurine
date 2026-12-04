@@ -1917,3 +1917,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 ## 2026-12-05 Codex | round 2 weld safety
 - Synced codex/pipeline to origin/figurines and built the row-preserving weld post-pass. The mixed-colour synthetic fixture passed 4/4. Early family 2 -> 0 degenerates, 0 open/nonmanifold, 34/127 and 6/7 object failures unchanged. Early couple already had zero and stayed 15/43. Readback passed for all three outputs. All eight existing suites kept their counts (383 checks), plus 4 new checks.
 - Flip-only created 2 nonmanifold edges on the early family and was discarded. Late r15 plate weld remained 692 degenerates / 41 nonmanifold after trial, so output was withheld. Next: target-only art edge tolerance and the boy's blue-streak regression.
+
+## 2026-12-05 Codex | round 2 target-only art check
+- Fixed the union-of-edges blind spot in a read-only bridge to the Codex-figurine approval checker. Archived boy lens clean PASS, injected 0.7792 mm2 streak legacy PASS / target-only FAIL. Four raw-art runs had 27/60/10/14 new patch candidates; three returned CANNOT_JUDGE. Against aligned painted archives the front counts were 13/29/2/0, with real paint errors verified in the close-ups.
+- Eight-yaw crop reports are local. All nine previous suites passed with the same counts, plus 4 standard art checks and 2 archived-boy checks. Next: independent shared crease cutter with explicit protection masks and source person guards.
