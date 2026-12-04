@@ -1905,3 +1905,11 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   labels (gold 65.527 %, black 26.328 %, skin 8.028 %, white 0.117 %). Use: independent paint check, G-code ->
   as-printed GLB, AR previews. DitherForge NOT installed (dithering = speckle on figurines). Memory
   printproof-3mf-decoder.
+
+## 2026-12-05 ~07:00 github topic 3d-printing-tools (owner: leave for now)
+- Read all 46 repos of github.com/topics/3d-printing-tools. None helps colouring. Candidates for later: Snapmaker
+  Studio (MIT; checks a file against the U1's loaded heads over Moonraker, reads G-code back), Crossprint (AGPL; moves
+  sliced 3MFs U1 <-> Bambu keeping paint, full A1 best-effort), U1 Home Assistant dashboard (phone alert on pause),
+  TailWag (photo -> multi-colour relief). Owner: "Leave currently". Nothing installed.
+- Still running: r6 worker (fixing the r6 gate FAIL: degenerates, autocheck leaks, S6) and the F1 agent (density +
+  Bambu simplify arms, transfers at d800). Next: re-export + gate r6, send only on PASS; fill docs/F1.md.
