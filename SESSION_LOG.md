@@ -1722,3 +1722,10 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   2026-11-18 transcript and the GPU line added on top; both context calls (plain and backend='egl') -> NVIDIA.
   Memory gpu-render-nvidia. Worker told: renders cheap now; crop to a local submesh and cache topology (no torch/cupy
   in the venv, so numpy stays on the CPU).
+- 2026-12-05 ~00:35 owner: "You can install on gpu just use both cpu and gpu effectively always to speedup".
+  Installed in e3d (numpy/scipy pinned with -c, pip check clean): cupy-cuda13x[ctk] 14.2.0 (+ CUDA 13.5 runtime wheels;
+  driver 621.24) and numba 0.68.1 (first try died on a dropped connection; retried with --retries 10). Measured on the
+  couple groom (3.37 M faces): face geometry numpy 0.683 s -> CuPy 0.014 s (x49); colour-boundary faces numpy 0.258 s
+  -> Numba 12 threads 0.028 s (x9); KD-tree 1.56 s build, 20 k queries 0.066 s with workers=-1. NEW scripts/speed.py
+  (xp, face_geometry, crop/splice, pmap, njit_parallel; numpy fallback; selftest 5/5). RULES 8.6, memory
+  gpu-render-nvidia. Worker told to use it where its steps are slow.

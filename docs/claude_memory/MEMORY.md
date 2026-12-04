@@ -51,4 +51,4 @@
 - [Push everything useful to GitHub](push-everything-to-github.md) — after EVERY step push code, what worked, findings, fixes, rules, gates, pipelines, owner chat decisions (docs/OWNER_REQUESTS.md) so another account can continue to tejassparky2/Codex-figurine (master -> branch `figurines`); NEVER models, Tripo files, meshes, renders, photos
 - [Sizes 130/150/180 only](sizes-130-150-180.md) — never deliver 120 mm; ask which of the three; export does not rescale
 - [Check the sides, not only the front](check-sides-not-only-front.md) — close-ups at yaw 0/±35/±60/±90 of every head + hand before sending; front-only missed side faults (RULES 4.8c)
-- [GPU renders on NVIDIA](gpu-render-nvidia.md) — e3d venv sitecustomize.py forces RTX 3050 (SHIM_MCCOMPAT) + holds the EGL shim; read before editing
+- [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap, crop/splice); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)

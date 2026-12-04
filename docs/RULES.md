@@ -137,6 +137,7 @@ How to read it:
 | 8.3 | On Windows a stopped run can leave python children alive; kill them before rerunning. | MEM/taskstop-leaves-children-windows |
 | 8.4 | Re-fit geometry numbers on every new mesh; never reuse another model's millimetres. | MEM/fit-geometry-per-model |
 | 8.5 | One agent owns a job's colouring at a time (new in V2; see WORKFLOW_V2.md section 8). | CF neon works/AUDIT.md; reports internal audit |
+| 8.6 | Always use the GPU AND all CPU threads (`scripts/speed.py`): big array math over faces on the GPU (CuPy, RTX 3050: x49 on 3.4 M faces), per-element loops in Numba `parallel=True` (x9 on 12 threads), independent views / parts / circles in `speed.pmap`, KD-tree queries with `workers=-1`, geometry edits on a local `speed.crop` + `speed.splice`, not the whole 3 M-face part. Renders go to the RTX 3050 through the e3d venv's sitecustomize.py (check `python scripts/speed.py`: OpenGL must say NVIDIA). | Owner 2026-12-05: "use both cpu and gpu effectively always to speedup"; MEM/gpu-render-nvidia |
 
 ### Never retry (measured failures)
 
