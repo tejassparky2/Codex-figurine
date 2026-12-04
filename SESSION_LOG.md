@@ -1792,3 +1792,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   Simplify dialog with Detail level + "Keep all painting" in the owner's photos is Bambu Studio (recent version), not
   Snapmaker Orca; the entries above that say Orca mean Bambu Studio. Bambu Studio is AGPL-3.0 too
   (bambulab/BambuStudio: src/slic3r/GUI/Gizmos/GLGizmoSimplify.cpp, src/libslic3r/QuadricEdgeCollapse.cpp). F1 told.
+- 2026-12-05 ~03:45 owner: "Then take that tool from opensouce and use them why build which already there and
+  working" -> F1 uses Bambu Studio's own QuadricEdgeCollapse.cpp + GLGizmoSimplify detail levels, built unchanged
+  as a small exe in tools/bambu_simplify/ (AGPL headers + LICENSE kept, local use; our Python only calls it). If no
+  compiler or > ~45 min, fallback pymeshlab quadric-with-texture (installed). Only glue code is ours.
