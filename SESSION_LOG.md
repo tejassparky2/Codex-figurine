@@ -1825,3 +1825,14 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
     at its couple head sheets: eyes and teeth good; the groom's brows are jagged blobs, the beard and hair edges are
     unchanged (out of its scope). Verdict: eyes + teeth are a strong candidate for F1's automatic first pass; brows not
     ready. F1 asked to try it on eyes + teeth (read-only from the worktree).
+- 2026-12-05 ~05:20 couple r6 worker DONE: 41/43 fixtures (r5u 29/43). Groups: G8 hem/shoe, G6 buttons + pocket
+  square, G7 watch, B5/B6 necklace + strap, all 4 brows (B2), hairlines B3/G1/G2, bride eye protect shrunk + B1/B4,
+  G3 beard, G4 collar (fixture-safe + one Hermite curve), G5 cuff. Edges (0,0); bride 1,786,266 / groom 3,389,904
+  faces. Fails: r6.B1 (wiggle 0.66 -> 0.22, limit 0.12) and r5.S6 watch rim (its point sat on the flat dial;
+  coordinator moved it 0.77 mm onto the sculpted gold rim, as the owner's r6 G7 circle asked for the rim on the sculpt;
+  backup circles_r6/circles_before_s6move.json). Known small left-overs (color_r6/REPORT.md): two 0.1 mm purple fins at
+  the collar notch, a 0.3 x 0.06 mm skin sliver at the cuff, watch thicker at 7-8 o'clock (case wall), gold|skin edge
+  below the clasped hands from his left (not circled, unchanged from r5u). Timing: crop stages 1.7-13 s per group,
+  all-43 fixture check 7-11 s (whole-part stages were 1-3 min per run).
+  Export models/parts_r6 (34.9 s): bride 0 pauses, groom 1 pause 76.17 mm T2 Yellow -> Pure White (same as r5u),
+  hand-paint 0. Gate --slice --jobs 2 running (models/parts_r6/gate_r6.log).

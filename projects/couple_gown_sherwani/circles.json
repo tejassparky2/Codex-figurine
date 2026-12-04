@@ -614,12 +614,12 @@
   {
    "id": "r5.S6 watch rim",
    "round": "5",
-   "note": "all-black watch; art: dark dial, light rim (gold: white is not loaded at that height)",
+   "note": "all-black watch; art: dark dial, light rim (gold: white is not loaded at that height) | r6: moved 0.77 mm from the flat dial onto the sculpted gold rim (coordinator 2026-12-05: owner r6 circle G7 asked for the rim on the sculpt)",
    "part": "groom",
    "at": [
-    36.851,
-    -20.005,
-    52.065
+    36.34,
+    -19.826,
+    52.614
    ],
    "radius": 0.15,
    "view_dir": [
@@ -652,6 +652,367 @@
    "expect": {
     "kind": "not",
     "colour": "black",
+    "max_mm2": 0.05
+   }
+  },
+  {
+   "id": "r6.B1 bride R temple/cheek hair edge",
+   "round": "6",
+   "note": "bride right temple: spiky hair edge, skin slivers in the hair (art: smooth hairline)",
+   "part": "bride",
+   "at": [
+    -17.027,
+    -14.917,
+    94.084
+   ],
+   "radius": 2.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.B2 bride forehead hairline L",
+   "round": "6",
+   "note": "bride right brow inner end: skin rim of the sculpted brow below the paint (r6: picked from the data, skin on r5u at the foot of the sculpted brow, black when the brow covers its whole plateau)",
+   "part": "bride",
+   "at": [
+    -5.995,
+    -17.983,
+    98.6
+   ],
+   "radius": 0.3,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "colour",
+    "colour": "black",
+    "min_share": 0.95
+   }
+  },
+  {
+   "id": "r6.B3 bride forehead hairline R / parting",
+   "round": "6",
+   "note": "bride left temple hairline: sawtooth notches",
+   "part": "bride",
+   "at": [
+    2.505,
+    -12.245,
+    100.211
+   ],
+   "radius": 2.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.B4 bride L cheek / hair edge",
+   "round": "6",
+   "note": "bride left cheek / hair edge: sawtooth teeth (r6: picked from the data, the teeth and slivers at the lower outer corner of her left eye where the black wing meets the cheek; r5u 2 islands + ragged, released from the old eye protect window)",
+   "part": "bride",
+   "at": [
+    2.9,
+    -7.3,
+    90.25
+   ],
+   "radius": 1.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [
+     "white"
+    ],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.B5 necklace left",
+   "round": "6",
+   "note": "necklace left: upper bead row skin, ragged gold (art: whole necklace gold)",
+   "part": "bride",
+   "at": [
+    -13.283,
+    -5.064,
+    76.635
+   ],
+   "radius": 2.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "gold"
+    ],
+    "allow": [
+     "black"
+    ],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.B6 necklace right / strap",
+   "round": "6",
+   "note": "necklace right / neck: necklace half skin, black hair block with a notch on the neck",
+   "part": "bride",
+   "at": [
+    -4.251,
+    1.463,
+    75.762
+   ],
+   "radius": 2.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "gold"
+    ],
+    "allow": [
+     "black"
+    ],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.G1 groom R side of face by the ear",
+   "round": "6",
+   "note": "groom right ear / sideburn: thin black line in the face-ear crease, ragged hair edge",
+   "part": "groom",
+   "at": [
+    15.053,
+    1.042,
+    101.914
+   ],
+   "radius": 2.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.G2 groom L temple hairline",
+   "round": "6",
+   "note": "groom left temple hairline: spiky edge",
+   "part": "groom",
+   "at": [
+    37.048,
+    -12.576,
+    110.279
+   ],
+   "radius": 2.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.G3 groom L cheek beard edge by the ear",
+   "round": "6",
+   "note": "groom left cheek beard edge by the ear: sawtooth, notch",
+   "part": "groom",
+   "at": [
+    38.724,
+    -13.451,
+    97.184
+   ],
+   "radius": 2.2,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "black"
+    ],
+    "allow": [],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.G4 groom collar under the beard (his L)",
+   "round": "6",
+   "note": "groom collar under the beard (his left): black specks and jagged purple/black edge",
+   "part": "groom",
+   "at": [
+    34.415,
+    -6.896,
+    87.665
+   ],
+   "radius": 2.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "purple"
+    ],
+    "allow": [],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.G5 clasped hands / groom R fingers",
+   "round": "6",
+   "note": "groom right hand at the cuff: skin spikes into the cuff (r6: picked from the data, the fingers' lower edge over the cuff's inside where the spikes were; r5u ragged, wiggle 0.22)",
+   "part": "groom",
+   "at": [
+    14.942,
+    -5.192,
+    63.891
+   ],
+   "radius": 0.8,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "skin",
+     "purple"
+    ],
+    "allow": [],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.G6 jacket below the hands, by the buttons",
+   "round": "6",
+   "note": "buttons: gold paint shifted off the sculpted buttons (r6: picked from the data, r5u gold on the jacket beside the 5th button, off its dome)",
+   "part": "groom",
+   "at": [
+    22.288,
+    -7.45,
+    58.968
+   ],
+   "radius": 0.35,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "not",
+    "colour": "gold",
+    "max_mm2": 0.05
+   }
+  },
+  {
+   "id": "r6.G7 watch and L hand",
+   "round": "6",
+   "note": "watch: gold rim ragged and off the sculpted rim, gold drip; strap edge ragged",
+   "part": "groom",
+   "at": [
+    36.902,
+    -20.304,
+    49.532
+   ],
+   "radius": 2.0,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "clean_boundary",
+    "colours": [
+     "black",
+     "gold"
+    ],
+    "allow": [
+     "skin",
+     "purple"
+    ],
+    "max_islands": 0
+   }
+  },
+  {
+   "id": "r6.G8 gown hem by the groom's shoe",
+   "round": "6",
+   "note": "gown hem by the groom's shoe: the gown pokes through the shoe strap as a gold tongue (r6: picked from the data, gold on r5u, must be gone)",
+   "part": "bride",
+   "at": [
+    20.027,
+    -1.148,
+    3.68
+   ],
+   "radius": 0.4,
+   "view_dir": [
+    0,
+    1,
+    0
+   ],
+   "expect": {
+    "kind": "not",
+    "colour": "gold",
     "max_mm2": 0.05
    }
   }
