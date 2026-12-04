@@ -22,7 +22,7 @@ The replay uses the same fixture checker as `circles.py check`. It freezes job J
 | Job | Early | Later checkpoint | Early autocheck findings | Object checks, early → later |
 | --- | ---: | ---: | ---: | ---: |
 | Couple gown and sherwani | 15/43 | 32/43 | 822 | 1/1 → 1/1 |
-| Family 70th | 34/127 | 56/127 | See the local replay | 3/7 → 3/7 |
+| Family 70th | 34/127 | 56/127 | 1,899 | 1/7 → 3/7 |
 | White tee and jeans | 0/3 | 3/3 | 169 | 0 checks |
 | Teal bust | 0 circles | 0 circles | 264 | 0 checks |
 
@@ -31,3 +31,42 @@ The couple's first 29 circles pass 11/29 on the round-one 130 mm parts and 29/29
 The archived early white tee is scaled from 120 mm to the 130 mm fixture frame, as is the early bust. The approved art is a front reference. The seven side and back angles pair paint with the grey sculpt at identical yaw. The old white tee shows both the sculpted and painted denim rips, which survive in the source art although the job spec called for plain jeans. The early white-tee eye windows show absolute left/right differences of 1.16 mm² black and 1.08 mm² white.
 
 **Next.** Test fully enclosed paint islands on smooth surface patches, then a narrow geodesic cut that requires measurable crease support. Use model-specific code for geometry or art decisions that shared methods leave unresolved and record the affected checks.
+
+### 2026-12-05 · Experiment 2 · Enclosed surface islands
+
+**Hypothesis.** A small patch surrounded by one large connected piece on smooth sculpt is a stronger speck signal than a local colour vote. Require a closed mesh neighbourhood, one surrounding component at least four times its area, and little sharp boundary. Keep protected paint and cut caps intact. This is a single conservative pass on complete components.
+
+| Metric | Early | Islands only |
+| --- | ---: | ---: |
+| Couple circles | 15/43 | 15/43 |
+| Couple surface islands, bride and groom | 12 | 4 |
+| Couple autocheck findings | 822 | 757 |
+| Family circles | 34/127 | 34/127 |
+| Family leak_score body islands | 148 | 128 |
+| Family leak_score wrong-colour area | 4.50 mm² | 2.98 mm² |
+| Family autocheck findings | 1,899 | 1,815 |
+| Teal bust surface islands | 3 | 2 |
+| Teal bust autocheck findings | 264 | 254 |
+| White tee circles / autocheck findings | 0/3, 169 | 0/3, 169 |
+
+Family leak_score body island area fell 14.92 → 10.97 mm² and face raggedness stayed at 43.3. The early teal bust kept its one-stop plan and sliced, with paint readback matching. Its release gate still failed on 18 undeclared autocheck findings. Keep the trial as an optional cleanup candidate. It reduced measured specks without flipping a scored owner circle, while the early meshes still require larger feature repairs.
+
+### 2026-12-05 · Experiment 3 · Narrow crease cut
+
+**Hypothesis.** Move an established material edge only if a cut inside a narrow geodesic band follows more of the concave sculpt. Use 0.65 mm on every print-scale mesh, charge for flipped area, lock junctions and protected paint, and charge the edge against fixed neighbours. Accept a pair's cut only when its length-weighted crease affinity increases by more than 0.05. This tests a global cut with bounded movement and measured crease evidence, following the family sculpt-trace direction. The disallowed E2 experiment expanded independent dihedral patches.
+
+| Metric | Early | Islands and crease |
+| --- | ---: | ---: |
+| Couple circles | 15/43 | 17/43 |
+| Couple autocheck findings | 822 | 539 |
+| Couple wiggle, bride / groom | 0.288 / 0.255 | 0.247 / 0.212 |
+| Family circles | 34/127 | 36/127 |
+| Family wiggle | 0.289 | 0.248 |
+| Family leak_score body islands | 148 | 166 |
+| Family leak_score wrong-colour area | 4.50 mm² | 5.97 mm² |
+| White tee circles / autocheck findings | 0/3, 169 | 0/3, 150 |
+| Teal bust autocheck findings | 264 | 192 |
+
+The couple fixed the ear/hair border and the line at the groom's right ear with no scored loss. The family fixed three and lost r12-dad-5 when the black paint moved out of its test circle. The overall family edge became smoother while its leak_score found more body islands and wrong-colour area. Drop as a universal pipeline step. Keep the runnable trial and its evidence. A targeted version would need verified person/material ownership and an edge-width or component-preservation check near facial details. Fine sawtooth on coarse triangles still needs an actual contour split.
+
+Run the two shared trials with `--method scripts/edge_cleanup_trial.py`. Add `--method-arg=--crease` for Experiment 3. Both use the archived early inputs, the frozen baseline and identical settings on all jobs.

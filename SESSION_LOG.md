@@ -1715,3 +1715,8 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Early vs later circle passes: couple 15/43 vs 32/43 (original 29: 11 vs 29), family 34/127 vs 56/127 with 13 pending, jeans 0/3 vs 3/3, bust no circles or objects in the supplied manifests.
 - Family early leak_score: 148 body islands / 14.92 mm2, 4.50 mm2 disallowed, face raggedness 43.3. Later r15: 2 / 2.60 mm2, 0, 23.8.
 - Before edits the seven selftests passed 25, 105, 19, 99, 49, 25, 32. The later full-model gates and edge trials are logged as they finish. Round-one approval is still open.
+
+## 2026-12-05 Codex | edge experiments
+- Enclosed-island pass: no scored fixture changes across four jobs. Couple islands 12 to 4 and autocheck 822 to 757. Family leak_score body islands 148 to 128, disallowed area 4.50 to 2.98 mm2. Early bust islands 3 to 2, autocheck 264 to 254, one stop, print_gate slice PASS, overall gate FAIL on 18 undeclared findings.
+- Narrow crease pass: couple 15 to 17 of 43, autocheck 822 to 539. Family 34 to 36 of 127 with one fixture regression and disallowed area 4.50 to 5.97 mm2. Keep both scripts as trials. Drop the crease variant as an unrestricted production pass.
+- Benchmark selftests before and after 25/105/19/99/49/25/32. Eight yaw views stored locally and reviewed against sculpt and art. Benchmark mistakenly reached figurines via Git's upstream configuration. Verified corrective revert 4521cf3 restored the original tree, and a31fdb0 placed the benchmark on the explicit codex/pipeline ref.
