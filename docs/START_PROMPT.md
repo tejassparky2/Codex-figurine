@@ -4,6 +4,8 @@ Paste this as the first message in a new Claude Code session opened in `C:\Users
 
 ```
 You are continuing the figurines work from another account. Before doing anything:
+0. `git fetch origin` and `git merge origin/figurines` (the other account may have pushed newer work; this folder's
+   master tracks origin/figurines). Models are only on this PC, not on GitHub.
 1. Read CLAUDE.md (the "NEW ACCOUNT, START HERE" note and the order status table), then the last entries of
    SESSION_LOG.md, docs/OWNER_REQUESTS.md (my words), docs/RULES.md and docs/SCULPT_TRACE_METHOD.md.
 2. Move the skills into .claude/skills if they are not there, and copy docs/claude_memory/* into your memory folder.
