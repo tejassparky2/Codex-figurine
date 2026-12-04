@@ -1709,3 +1709,8 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Next (coordinator): independent check of the worker npz (fixtures, leak/autocheck, all-sides turnaround), then
   fig.py export -45 -> gate --slice -> verify_3mf -> preview sheets + before/after next to the art -> send. No READY
   files until the owner approves (owner: "no dont print ready it yet").
+- 2026-12-05 ~00:10: PC crashed; the r6 worker died at ~00:07 with no output (scripts + brow tries in color_r6/ kept).
+  Resumed the SAME worker (SendMessage) with a faster order (owner: "Can't it be speedup?"): circled spots only (no
+  whole-model sweep this round), quick wins first (shoe toe, buttons, watch, necklace, brows, hairlines, beard/collar,
+  cuff), checkpoint out/*.npz after every group (crash-safe, coordinator reviews in parallel), one all-sides sheet per
+  group instead of per try, no command over ~10 min.
