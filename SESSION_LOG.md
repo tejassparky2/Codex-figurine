@@ -2212,3 +2212,12 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   | Family70 Girl | 446 | 5 h 37 (4 h 50) | 57.0 | 0 |
   | Couple Bride | 722 | 9 h 49 (8 h 09) | 125.5 | 0 |
   | Couple Groom | 662 | 7 h 04 (6 h 11) | 79.0 | 1 at Z 76.2 |
+
+## 2026-12-05 ~17:10 couple: can bride + groom print together on one plate? (owner "cant it be printed with pause and swap?")
+- `projects/couple_gown_sherwani/tools/couple_one_plate.py` (r6 parts, colours merged by hex, pause_plan min-pause
+  planner, margin 0.3). My first answer ("5 colours, no head left") was WRONG at the tilt:
+  - Tilt -45, both on one plate: **1 stop** (swaps 1). Heads: 1 black, 2 gold, 3 purple 4.2-75.2 -> WHITE 90.7-101.7,
+    4 skin. Stop window 75.5-90.4 mm (same stop count as the groom alone; the bride had 0).
+  - Upright (tilt 0): NO 4-head plan (purple to 89.5 overlaps white from 83.0).
+- Not built yet: tilt_project.py takes one part; a two-object plate needs a small change + a slice for time and
+  plate fit. Separate files remain the default (owner rule 2026-12-01: split per person, glue on the base).
