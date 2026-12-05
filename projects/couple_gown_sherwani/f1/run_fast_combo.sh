@@ -5,13 +5,13 @@
 #   segment_people -> label (Lab graph cut + rules) -> beard (collar, earring) -> eyes_pixar (RULES 4.9 design)
 #   -> beard2d [-> relief locks, f1/locks.json, when LOCKS=1] -> whole_model (mode filter, contour split, decal_refine) -> finalize -> colour_cleanup (cleanup.json)
 #   -> soles 1.0 -> parts -> 130 mm -> fixtures -> export -45 -> gate
-# usage: bash projects/couple_gown_sherwani/f1/run_fast_codex.sh ARM [TAG] [--no-gate]
+# usage: bash projects/couple_gown_sherwani/f1/run_fast_combo.sh ARM [TAG] [--no-gate]
 #        LOCKS=1 retains the shared optional relief-lock stage (LOCKCFG selects its JSON).
 #        FAST_SMOOTH=0 uses the original cleanup; COMPACT_PAINT=0 leaves the subdivisions in place.
 #        FOREHEAD_GUARD=0 omits the forehead mask; REPAIR_LEAKS=1 tries projected edits.
 #        REVIEW_DECLARATIONS=1 adds the opt-in F1 earring and top button review.
 #        CHECK_APPROVED=1 audits the approved front with target-only edge tolerance.
-#        ROUND_GARMENT=1 traces small round garment accents after weld repair.
+#        ROUND_GARMENT=0 turns off the b0 round garment accent trace.
 #        FROM_TAG reuses the whole cleanup and its face windows from a prior run on the same arm.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -25,6 +25,9 @@ if [[ ! $A =~ ^[a-zA-Z0-9_-]+$ || ! $TAG =~ ^[a-zA-Z0-9_-]+$ ]]; then exit 2; fi
 W=$J/f1/${TAG}_$A
 OUT=$W/export
 JOB=$W/job/JOB.yaml
+garment_default=0
+if [[ $A == b0 ]]; then garment_default=1; fi
+round_garment=${ROUND_GARMENT:-$garment_default}
 mkdir "$W"
 mkdir -p "$W/views" "$W/job" "$J/f1/renders"
 cp "$J"/f1/chain/*.py "$J/f1/chain/cleanup.json" "$J/f1/chain/palette.json" "$W/"
@@ -39,14 +42,20 @@ if [[ ${REVIEW_DECLARATIONS:-0} == 1 ]]; then
   "$PY" -c '
 import json, sys
 from pathlib import Path
-base, extra = map(Path, sys.argv[1:3])
-job, review = (json.loads(p.read_text(encoding="utf-8")) for p in (base, extra))
-if sys.argv[3] not in review["arms"]:
+base, extra, combo = map(Path, sys.argv[1:4])
+job, review, combo_review = (json.loads(p.read_text(encoding="utf-8")) for p in (base, extra, combo))
+arm = sys.argv[4]
+if arm not in review["arms"]:
     raise SystemExit("the F1 feature review covers b0 and d800 only")
 seen = {entry["id"] for entry in job["designed"]}
-job["designed"].extend(entry for entry in review["designed"] if entry["id"] not in seen)
-Path(sys.argv[4]).write_text(json.dumps(job, indent=2) + "\n", encoding="utf-8")
-' "$W/job/declared.json" "$J/f1/codex_reviewed_declarations.json" "$A" "$CHECK_DECLARED"
+for profile in (review, combo_review):
+    if arm in profile["arms"]:
+        for entry in profile["designed"]:
+            if entry["id"] not in seen:
+                job["designed"].append(entry)
+                seen.add(entry["id"])
+Path(sys.argv[5]).write_text(json.dumps(job, indent=2) + "\n", encoding="utf-8")
+' "$W/job/declared.json" "$J/f1/codex_reviewed_declarations.json" "$J/f1/combo_reviewed_declarations.json" "$A" "$CHECK_DECLARED"
 fi
 T=$ROOT/$W/times.tsv
 # every stage through scripts/bench.py (coordinator 2026-12-05): wall_s, cpu_s (+children), others_pct, gpu_pct, exit
@@ -114,38 +123,38 @@ for p in sorted(glob.glob('$W/parts130/*.npz')):
     z['protect'] = m; np.savez(p, **z); print(p, 'protect', int(m.sum()))"
 # Claude lane (combine 2026-12-05): small parts traced on the sculpt (hands, watch, necklace, strap edge, bare right
 # arm, bangles, earring; f1/claude_parts/small_parts.json) BEFORE the crease cut and weld_safe, so those clean after it.
-rm -rf $W/parts130_pre; mv $W/parts130 $W/parts130_pre
+mv "$W/parts130" "$W/parts130_pre"
 step small_parts $PY $J/f1/claude_parts/small_parts.py $W/parts130_pre $W/parts130 --config $J/f1/claude_parts/small_parts.json
 mkdir -p "$W/creased" "$W/repaired"
 if [[ ${REPAIR_LEAKS:-0} == 1 ]]; then mkdir "$W/cleaned"; fi
 weld_out="$W/repaired"
-if [[ ${ROUND_GARMENT:-0} == 1 ]]; then
+if [[ $round_garment == 1 ]]; then
   weld_out="$W/welded"
   mkdir "$weld_out"
 fi
 for part in bride groom; do
-  crease=()
   if [[ ${FOREHEAD_GUARD:-1} == 1 ]]; then
     step "protect_forehead_${part}" "$PY" scripts/fast_forehead_mask.py "$W/parts130/$part.npz" "$W/views/face_args.txt" \
          "$W/creased/${part}.protect.npy" --scale 0.8666666666666667 --sole-cut 1.0
-    crease+=(--protect "$W/creased/${part}.protect.npy")
   fi
-  # combine: keep the crease cut off the faces the small-parts stage decided (watch rim, necklace, ...)
-  spor=(); if [[ -f "$W/creased/${part}.protect.npy" ]]; then spor=(--or "$W/creased/${part}.protect.npy"); fi
-  step "sp_protect_${part}" "$PY" $J/f1/claude_parts/sp_protect.py "$W/parts130_pre/$part.npz" "$W/parts130/$part.npz"        "$W/creased/${part}.sp_protect.npy" "${spor[@]}"
-  crease=(--protect "$W/creased/${part}.sp_protect.npy")
-  step "crease_${part}" "$PY" scripts/crease_cut.py "$W/parts130/$part.npz" "$W/creased/$part.npz" --band-mm 0.40 "${crease[@]}"
+  spor=()
+  if [[ -f "$W/creased/${part}.protect.npy" ]]; then spor=(--or "$W/creased/${part}.protect.npy"); fi
+  mask="$W/creased/${part}.sp_protect.npy"
+  step "sp_protect_${part}" "$PY" "$J/f1/claude_parts/sp_protect.py" "$W/parts130_pre/$part.npz" \
+       "$W/parts130/$part.npz" "$mask" "${spor[@]}"
+  decided=(--decided "$mask")
+  step "crease_${part}" "$PY" scripts/crease_cut.py "$W/parts130/$part.npz" "$W/creased/$part.npz" --band-mm 0.40 "${decided[@]}"
   part_input="$W/creased/$part.npz"
   if [[ ${REPAIR_LEAKS:-0} == 1 ]]; then
     step "leaks_${part}" "$PY" scripts/guarded_leaks.py "$part_input" "$W/cleaned/$part.npz" \
-       --palette "$MAIN_JOB/color/palette.json" --declared "$CHECK_DECLARED" --report "$W/cleaned/$part.json"
+       --palette "$MAIN_JOB/color/palette.json" --declared "$CHECK_DECLARED" --report "$W/cleaned/$part.json" "${decided[@]}"
     part_input="$W/cleaned/$part.npz"
   fi
   step "weld_${part}" "$PY" scripts/weld_safe.py "$part_input" "$weld_out/$part.npz"
-  if [[ ${ROUND_GARMENT:-0} == 1 ]]; then
+  if [[ $round_garment == 1 ]]; then
     step "garment_${part}" "$PY" scripts/clothes_relief_cut.py "$weld_out/$part.npz" "$W/repaired/$part.npz" \
          --roles docs/experiments/clothes_roles.json --job couple_gown_sherwani \
-         --trace-round --guard-components --require-safe --report "$W/repaired/$part.garment.json" "${crease[@]}"
+         --trace-round --guard-components --require-safe --report "$W/repaired/$part.garment.json" "${decided[@]}"
   fi
 done
 step fixtures_npz "$PY" scripts/circles.py check "$W/repaired/bride.npz" "$W/repaired/groom.npz" --palette "$MAIN_JOB/color/palette.json" \

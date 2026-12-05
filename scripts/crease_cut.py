@@ -129,11 +129,22 @@ def read_mask(values, length):
     return mask
 
 
+def load_decided(path, length):
+    """Load the edit-only input mask in the current mesh's face order."""
+    if path is None:
+        return None
+    mask = np.load(path, allow_pickle=False)
+    if mask.dtype != np.bool_:
+        raise ValueError("the decided-face mask must have boolean dtype")
+    return read_mask(mask, length)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source", type=Path)
     p.add_argument("target", type=Path)
-    p.add_argument("--protect", type=Path, help="per-face boolean NPY combined with NPZ protection")
+    p.add_argument("--decided", "--protect", dest="decided", type=Path,
+                   help="per-face boolean NPY for decisions by earlier stages")
     p.add_argument("--person", type=Path, help="per-face person IDs for a group mesh")
     p.add_argument("--band-mm", type=float, default=rules.NOZZLE_MM)
     a = p.parse_args(argv)
@@ -144,14 +155,15 @@ def main(argv=None):
     with np.load(a.source) as z:
         arrays = {key: z[key] for key in z.files}
     labels = arrays["l"]
-    if not a.protect and "protect" not in arrays:
-        p.error("supply --protect or a protect array in the input NPZ")
+    if not a.decided and "protect" not in arrays:
+        p.error("supply --decided or a protect array in the input NPZ")
     mask = np.zeros(len(labels), dtype=bool)
     for key in ("protect", "cap"):
         if key in arrays:
             mask |= read_mask(arrays[key], len(labels))
-    if a.protect:
-        mask |= read_mask(np.load(a.protect), len(labels))
+    decided = load_decided(a.decided, len(labels))
+    if decided is not None:
+        mask |= decided
     people = np.load(a.person) if a.person else arrays.get("person")
     if people is not None and np.asarray(people).shape != labels.shape:
         p.error("person must contain one ID per face")

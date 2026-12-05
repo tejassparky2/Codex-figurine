@@ -2160,3 +2160,7 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   (White 16.9, Tan/Black 18.0, Apricot 15.2, Light blue 2.35), one M600 at layer Z 48.4. Heads T1 Pure White
   #F4F4F2, T2 Tan #C49A6C -> Black, T3 Apricot Skin #DEA485, T4 Light blue #7FB2E5. Not opened in the GUI yet.
 - Family left: grandma (straight, 2 stops, sent without pauses in the file), mom (gate FAIL: soles 79.9 %, stripes).
+
+## 2026-12-05 Codex round 5 combination checkpoint
+
+Merged origin/combine/f1 b425444. Before suite 369/369. The guarded button trace on the reused b0 prefix took the combined tail 25 to 26/43 with only G6 gained. Both exact readbacks and sliced print subgates passed. Raw 1/2 and reviewed 0/1 using the older review config, combined tail 366.5 wall / 572.5 CPU s, gate 220.5/419.7. Added a scoped combine b0 bangle review and made all three edit stages read the same external decided mask. Contract tests 4/4, including reporting an edit-locked leak. Next are the controlled collar/hem trials and the compacted vs uncompacted watch A/B.

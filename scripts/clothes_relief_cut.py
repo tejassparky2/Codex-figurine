@@ -12,6 +12,7 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline import boundary as B, conforming_cut
 from clothes_edge_cut import count_islands, design_lock
+from crease_cut import load_decided
 from export_paint import DEFAULT_BED
 from weld_safe import _audit
 
@@ -192,6 +193,8 @@ def apply(arrays, profile, external=None, *, guard_components=False, trace_round
     parts_review = {}
     if guard_components:
         result["l"], parts_review = preserve_components(new_topo, result["l"], original, origin, components)
+    if not np.array_equal(result["l"][locked], original[locked]):
+        raise RuntimeError("garment contour tried to edit a locked face")
     return result, {"changed_faces": int(np.count_nonzero(original != result["l"])),
                     "cut_faces": cuts, "traced_patch_area_mm2": chosen, "component_guard": parts_review,
                     "round_relief_radii_mm": traced_radii,
@@ -207,7 +210,8 @@ def main():
     p.add_argument("target", type=Path)
     p.add_argument("--roles", type=Path, required=True)
     p.add_argument("--job", required=True)
-    p.add_argument("--protect", type=Path)
+    p.add_argument("--decided", "--protect", dest="decided", type=Path,
+                   help="per-face boolean NPY for decisions by earlier stages")
     p.add_argument("--report", type=Path, required=True)
     p.add_argument("--guard-components", action="store_true")
     p.add_argument("--trace-round", action="store_true")
@@ -218,7 +222,7 @@ def main():
     roles = json.loads(a.roles.read_text(encoding="utf-8"))[a.job]
     with np.load(a.source) as source:
         old = {key: source[key] for key in source.files}
-    result, report = apply(old, roles, np.load(a.protect) if a.protect else None,
+    result, report = apply(old, roles, load_decided(a.decided, len(old["l"])),
                            guard_components=a.guard_components, trace_round=a.trace_round)
     if "weld" in report:
         unsafe_weld = any(value for frame in report["weld"].values() for value in frame.values())

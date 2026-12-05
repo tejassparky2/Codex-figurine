@@ -2,6 +2,8 @@
 
 ## Proposal for review
 
+Round 5 starts from the combined b0 runner. Keep its button trace on for b0. With the small-parts mask it adds only `r6.G6`, raising 25/43 to 26/43. Both sliced print subgates and both readbacks pass. Use the combined runner's shared `--decided` input for all three downstream edit passes. Keep measuring the decision-mask faces in autocheck. The narrowly scoped bangle end-wall entry belongs only to the combined b0 review profile.
+
 Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Source tests verify the old failure, preservation of face attributes and area, clean welds, and exact 3MF readback. Use the offline expanded incident-ring repair when the pre-cut archive is unavailable. It recovered late-family r15 with a clean weld certificate, exact finish-guide paint readback, and no fixture or object regressions.
 
 Review the optional `ROUND_GARMENT=1` fast-pass flag. It traces the round sculpted foot of supported garment accents and leaves other shapes to the existing paint path. It removed the entire 0.368 mm² gold leak in `r6.G6`, raising b0 from 15/43 to 16/43 with none lost. The early couple also gained G6, and all four holdouts kept every passing fixture, object score, and per-part leak and island count. The complete b0 run took 355.2 s wall, both sliced print subgates passed, and the full fixture gate returned FAIL at 16/43.
@@ -453,3 +455,20 @@ The bride has 705,540 faces and zero stops. The groom has 951,984 faces and one 
 | export | 9.2 | 8.7 | 20% |
 | gate | 193.5 | 381.5 | 28% |
 | verify | 19.3 | 19.0 | 21% |
+
+## 2026-12-05 · Round 5
+
+### Combined b0 button trace
+
+Synced `origin/combine/f1` at `b425444`. The before suite passed 369/369. The first replay reused the byte-identical Round 4 b0 prefix through cleanup and ran the combined tail with `ROUND_GARMENT=1 REVIEW_DECLARATIONS=1 CHECK_APPROVED=0`.
+
+| Run | Gate | Fixtures | Raw leaks, bride / groom | Reviewed leaks, bride / groom | Wall / CPU seconds / other load |
+| --- | --- | ---: | ---: | ---: | --- |
+| Coordinator combo2 control | Both slices pass, full gate fails | 25/43 | 1 / 2 | 0 / 1 | 385.5 s wall for the tail |
+| Guarded button trace on the combined tail | Both slices and readbacks pass, full gate fails | 26/43 | 1 / 2 | 0 / 1 | 366.5 / 572.5 / 37% |
+
+The only fixture difference was `r6.G6` passing. The groom had 953,834 triangles. The garment step took 2.5 / 2.2 s wall/CPU on the bride (32% other load) and 6.7 / 6.4 s on the groom (33%). The groom's unprotected island count was 13 → 13, and crumbs stayed at one. The full gate took 220.5 wall / 419.7 CPU seconds at 38% other load. The 0.855 mm² gold strand at the bangle end wall remained visible in both raw reports. The separate b0 combine profile scopes its review to the observed colour pair, strand kind, location and maximum area.
+
+### Decided-face contract
+
+The combined runner passes the same face-ordered boolean mask to crease, guarded leak repair, and garment. Welding in the combined runner retains the face row assignments. Garment contour children inherit each input row's label and edit lock. The external mask remains outside the embedded design protection used by autocheck. Four focused tests passed, including a synthetic guarded leak that remains visible when its face is locked.
