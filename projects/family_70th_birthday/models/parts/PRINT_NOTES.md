@@ -237,3 +237,13 @@ Grandma's fragile gate still flags the kurta fold at her right wrist glue joint 
 the glasses, same in the sent file. Not printed. Pictures: `color/glasses_strong/grandma_deep_sheet.jpg`,
 `color/glasses_strong/boy_deep_sheet.jpg` (front, from below, from above, both 3/4). Chains:
 `color/glasses_strong/chain_strong.sh`, `chain_strong_boy.sh`.
+
+## READY files 2026-12-05 night (check_ready.py PASS, 0.16 mm every layer)
+- **Mom** `models/print_ready/Family70-Mom-U1-tilt45-READY.3mf`: tilted -45, support enforcer on the base (320 mm2),
+  **0 stops**, 728 layers, 9 h 47, 108.5 g. Load T1 Red #C8202C, T2 Apricot Skin #DEA485, T3 Pure White #F4F4F2,
+  T4 Black #141414. Known: gate soles 79.9 % flat (rule 80 %, no plane cut made); the 11 "islands" are her designed
+  red/white stripes, not leaks. Owner chose her for the night print (fewest swaps).
+- **Grandma** `models/print_ready/Family70-Grandma-U1-straight-READY.3mf`: STRAIGHT, both stops written in the file:
+  M600 at Z 16.84 (0 h 46 in: T1 Simply Silver -> Red) and Z 90.44 (4 h 48 in: T1 Red -> Simply Silver AND T4
+  Yellow/gold -> Black, two spools at the one stop). 824 layers, 7 h 50, 99.7 g. Load T1 Simply Silver, T2 Apricot
+  Skin, T3 Pure White, T4 Yellow/gold. 1 tree-support "lost branch" warning: look at the supports in Orca.

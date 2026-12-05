@@ -2351,3 +2351,8 @@ Verified each claim on the repo before acting. All checked claims TRUE.
   areas -> small parts/face last (Codex: crease cut broke G1/B4); surface-coverage score vs approved finals; F2
   sub-triangle paint instead of cutting (prove on one test file); one slice of the shipped file; STATUS.md + weekly
   log rollover (CLAUDE.md 26 KB + SESSION_LOG 215 KB per session); move the sculpt-trace method into scripts/.
+
+## 2026-12-05 ~20:45 Family: last two READY files (owner: girl, boy, grandpa, dad printed; "night: less swap")
+- Mom READY (tilt -45, 0 stops, 9 h 47, check_ready PASS) SENT for the night print. Soles 79.9 % kept (no cut).
+- Grandma READY straight with both stops IN the file (16.84 / 90.44, check_ready PASS, 7 h 50); not sent yet.
+- Details: projects/family_70th_birthday/models/parts/PRINT_NOTES.md (end).

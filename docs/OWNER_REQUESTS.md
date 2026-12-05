@@ -235,3 +235,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   first). Owner: "No" to setting up the overnight loop. Not set up.
 - 2026-12-05 ~19:10 ChatGPT branch review (not Codex), use only if helpful -> fixed check_ready empty-slice PASS;
   sp_protect fix planned; per-stage no-loss guard for Codex; rest kept for later (SESSION_LOG).
+- 2026-12-05 ~20:15 "Is suggesting from claude chat useful? And give me next family member" -> yes, verified and
+  fixed the stale rules (8ded302); public customer photos branch + default branch = owner decisions. Next family
+  member = grandma (straight, 2 stops written into the READY file), then mom.
+- 2026-12-05 ~20:20 "Girl boy grandpa dad done" -> family left: grandma (READY file in check), mom (gate FAIL).
