@@ -288,6 +288,7 @@ including saying plainly if the file has not been opened in a slicer.
 - **Several people: ONE PIECE exactly as Tripo made it; NEVER split without asking the owner** (owner 2026-12-05: "But who said you to split never split before asking me").
   Couples and the family of 3 were always one piece; only the 6-person family was split. Plan pauses on the whole piece
   (turn about Z x tilt scan if needed: `projects/couple_gown_sherwani/tools/orient_scan.py`); if nothing works, ask.
+  Split only for big models (6-person family) or when no pause plan exists, and only after the owner says yes.
 - RETIRED (needs the owner's OK each time): split per person and glue on the base (2026-12-01). Use whichever split is better: our local per-person segmentation, or Tripo mesh segmentation (the owner allows it when ours does not work well).
 - **Every pause and head-swap plan is computed at the tilted Z.** Rotate the mesh by the tilt, recompute each colour's Z range, then assign heads and pause heights. Upright pause heights are wrong once the model is tilted: leaning back raises the front and lowers the back.
 - **Feasibility check before promising a plan:**

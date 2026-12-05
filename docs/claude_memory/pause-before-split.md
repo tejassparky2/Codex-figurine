@@ -29,3 +29,7 @@ Related: [[minimize-hand-painting]].
   tools/orient_scan.py`) before proposing anything else. Couple r6 one piece: no plan at turn 0 for any tilt -60..+30
   (groom collar purple overlaps the eyes' white); turn 20 deg + tilt -45 = 1 stop (T3 purple -> white, window
   82.7-88.6 mm), both faces still pointing up (up-ness groom 0.49, bride 0.63).
+
+**Owner, 2026-12-05 ~17:50 (final form of the rule):** "Splitting only for big models or impossible to print with pause models only after asking me". Split is allowed ONLY when (a) the model is big (like the
+6-person family 70th) or (b) no pause plan exists at any turn/tilt, AND only after the owner says yes. Benchmark
+split copies inside an agent worktree (never printed) are OK for comparing with historical per-part gates.

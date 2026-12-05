@@ -223,3 +223,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   piece as from Tripo. Couple rebuilt as ONE PIECE (turn 20 + tilt -45, 1 stop T3 purple -> white); the side-by-side
   file was deleted.
 - 2026-12-05 ~18:30 couple ONE PIECE READY sent (turn 20 + tilt 45, 1 pause 85.65 mm T3 Purple -> White, 15 h 25).
+- 2026-12-05 ~17:50 (on Codex's question about benchmark split copies) "Splitting only for big models or impossible to
+  print with pause models only after asking me" -> RULES 5.6, CLAUDE.md, memory pause-before-split. Benchmark split
+  copies inside an agent worktree stay allowed (never printed).
