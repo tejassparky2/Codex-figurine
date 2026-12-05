@@ -226,3 +226,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 ~17:50 (on Codex's question about benchmark split copies) "Splitting only for big models or impossible to
   print with pause models only after asking me" -> RULES 5.6, CLAUDE.md, memory pause-before-split. Benchmark split
   copies inside an agent worktree stay allowed (never printed).
+- 2026-12-05 ~18:20 DeepSeek colour-accuracy (Delta-E) workflow, "only work if useful orelse leave it" -> left out:
+  measures filament shade, our problems are edges and leaks (SESSION_LOG).

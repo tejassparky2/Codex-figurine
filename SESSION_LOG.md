@@ -2276,3 +2276,13 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   normal template -> read back OK.
 - Still open (Dot): print_gate does not compare the sliced M600s with the plan. Until it does, every READY file's
   slice is checked by hand: M600 count and Z against that model's own plan (r7: its own heights, not r6's 85.65).
+
+## 2026-12-05 ~18:20 DeepSeek "per-region Delta-E colour report" proposal: NOT adopted (owner: "only work if useful orelse leave it")
+- It scores rendered colour against target Lab values (CIEDE2000, palette tuning, render rig, sRGB/linear checks).
+  Our colours are fixed filament spools: the label -> spool mapping is exact, so Delta-E would only measure the spool
+  choice, which is made once with the owner from the shelf (memory filament-stock).
+- Our failures are WHERE the colour goes (jagged edges, leaks, specks, wrong region), not which shade. Already in
+  place for that: deterministic ortho check renders with camera files (circles.py render, preview_sheets), labels
+  separate from geometry (palette.json + paint codes), per-spot fixtures with area and colour (circles.py),
+  autocheck, object_score, gate. The real gap (jagged hair outside the circled spots) is Gemini round 4's
+  hair_edge_score.
