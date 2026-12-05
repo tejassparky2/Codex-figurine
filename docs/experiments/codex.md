@@ -2,9 +2,9 @@
 
 ## Proposal for review
 
-Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Source tests verify the old failure, preservation of face attributes and area, clean welds, and exact 3MF readback. The offline archive repair also produced a clean late-family r15 NPZ using the expanded incident-ring solve.
+Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Source tests verify the old failure, preservation of face attributes and area, clean welds, and exact 3MF readback. Use the offline expanded incident-ring repair when the pre-cut archive is unavailable. It recovered late-family r15 with a clean weld certificate, exact finish-guide paint readback, and no fixture or object regressions.
 
-Review the optional `ROUND_GARMENT=1` fast-pass flag. It traces the round sculpted foot of supported garment accents and leaves other shapes to the existing paint path. It removed the entire 0.368 mm² gold leak in `r6.G6`, raising b0 from 15/43 to 16/43 with none lost. The early couple also gained G6, and all four holdouts kept every passing fixture, object score, and per-part leak and island count. The b0 groom remains under the face limit at 951,984 and passes the weld audit. The full sliced timing is a separate check.
+Review the optional `ROUND_GARMENT=1` fast-pass flag. It traces the round sculpted foot of supported garment accents and leaves other shapes to the existing paint path. It removed the entire 0.368 mm² gold leak in `r6.G6`, raising b0 from 15/43 to 16/43 with none lost. The early couple also gained G6, and all four holdouts kept every passing fixture, object score, and per-part leak and island count. The complete b0 run took 355.2 s wall, both sliced print subgates passed, and the full fixture gate returned FAIL at 16/43.
 
 For Round 3 review, merge the exact CUDA cleanup with its compiled CPU fallback, uniform-star compaction, and fail-closed weld audit. On b0 the same cleanup labels took 18.6 CPU seconds instead of 321.7, and the groom dropped from 1,037,746 to 951,624 exported faces. The forehead-protected cut gained one b0 fixture with none lost. Both b0 print subgates pass. The reviewed profile preserves the earring and top button and returns 0/0 undeclared findings. Keep the original shared scores alongside the reviewed projection declarations. The full fixture gate remains FAIL.
 
@@ -315,7 +315,19 @@ The contraction passed the link and material-area constraints for 2,012 edges, r
 
 Pair-specific separation axes resolved another 11 clusters and left two. The largest net material area change was 0.000115 mm². Two of the last edge contractions failed the link condition and the other two would reverse an incident face. The next recovery test lets the residual groups redistribute submicron motion to their incident ring.
 
-The expanded ring solved both residual groups while preserving indexed winding. The before/after rows were 6,834,330 → 6,830,306, with 0.000114396 mm² maximum net material-area change. The written NPZ passed all nine model and plate defect counts including indexed open and nonmanifold edges. Run the offline recovery with `scripts/rebuild_weld_corners.py INPUT.npz OUTPUT.npz --extend-ring --report AUDIT.json`.
+The expanded ring solved both residual groups while preserving indexed winding. The before/after rows were 6,834,330 → 6,830,306, with 0.000114396 mm² maximum net material-area change. The written NPZ passed all model and plate defect counts and both indexed topology checks. Run the offline recovery with `scripts/rebuild_weld_corners.py INPUT.npz OUTPUT.npz --extend-ring --report AUDIT.json`.
+
+| Late r15 verification | Result | Wall / CPU seconds / other load |
+| --- | --- | --- |
+| Archived circles and objects | 56/127 circles, 3/7 objects | 55.2 / 54.4 / 33% |
+| Repaired circles and objects | 57/127, no fixture lost, same 3/7 object passes | 56.1 / 55.1 / 35% |
+| Finish-guide export | 6,830,306 painted triangles | 32.0 / 31.2 / 37% |
+| Exact 3MF readback | Identical triangle order, zero label mismatches or partially painted triangles, 0.000010 mm max export displacement | 33.5 / 33.1 / 24% |
+| Eight-yaw grey-sculpt gallery | No visible label changes at 10 pixels/mm | 9.6 / 9.4 / 22% |
+| Frozen archive autocheck before | 109 raw / 109 reviewed at ≥0.5 mm², 905 total findings | 107.4 / 137.1 / 28% |
+| Frozen archive autocheck after | 109 raw / 109 reviewed at ≥0.5 mm², 905 total findings | 108.6 / 138.0 / 30% |
+
+The only score change was `r10-girl-1` passing on the recovered triangle layout. The frozen scans used the same six angles and detector settings without an external mask. No family projection declarations were applied. The 109 threshold hits matched by kind, position, area, and colour pair. These checks used the recovered late archive because the original r14b cut checkpoint was deleted. The finish guide contains the archive's finish palette. It is for paint readback and silhouette review. The four-head slice measurements below use the separately planned b0 parts.
 
 Before Round 4 the guarded non-slicing suite passed 349/349 across nine scripts. The two slicing suites were deferred while the shared slicer was occupied. After the changes the full guarded suite passed **406/406** including gate 19/19, fragile 32/32, and Round 4 6/6.
 
@@ -391,4 +403,53 @@ The gap cut changed no labels across b0 and the four holdouts. The dominant midd
 | White tee | 0/3 → 0/3 | 0 → 0 | 0 → 0 | 14 → 14 | 1 → 1 | 1.3 / 1.0 / 11% |
 | Teal | 0/0 → 0/0 | 16 → 16 | 16 → 16 | 13 → 13 | 1 → 1 | 1.2 / 1.0 / 8% |
 
-The guarded cut held every individual part's leak, unprotected-island, and crumb count. The new stage alone gained the jacket/button fixture on both versions of the couple. On b0 its gold area fell 0.368 → 0.000 mm², with zero losses. The four other scored wardrobe locations and the neck flap still fail. Both groom meshes passed model and plate weld audits. The galleries record 16 and 18 changed regions over the eight yaws, with the round foot visible from the front and at −35 and −60. The two groom rescans took 22.2 / 28.1 s (12% other load) and 26.0 / 31.3 s (14%).
+The guarded cut held every individual part's leak, unprotected-island, and crumb count. The new stage alone gained the jacket/button fixture on both versions of the couple. On b0 its gold area fell 0.368 → 0.000 mm², with zero losses. The four other scored wardrobe locations and the neck flap still fail. Both groom meshes passed model and plate weld audits. The galleries record 16 and 18 changed regions over the eight yaws, with the round foot visible from the front and at −35 and −60. The two groom rescans took 22.2 / 28.1 s (12% other load) and 26.0 / 31.3 s (14%). The early couple still fails the full fixture and leak requirements. Fresh slicing was done on b0.
+
+| Remaining b0 wardrobe fixture | Measured result |
+| --- | --- |
+| r5.S3 neck flap | 0% black |
+| r5.S4 left strap | 48.3% gold |
+| r5.S7 hem toe | 0.296 mm² black |
+| r6.G4 collar under the left beard | 8.31 mm² of other colours |
+| r6.G8 gown hem by the shoe | 0.985 mm² gold |
+
+### Fresh b0 mesh-to-gate run
+
+Run `projects/couple_gown_sherwani/f1/run_fast_codex.sh b0 round4_garment` from the Codex worktree with `ROUND_GARMENT=1 REVIEW_DECLARATIONS=1 CHECK_APPROVED=0`. This times the mesh through the required sliced gate and independent 3MF verification. The optional front-art audit is outside the timed run. The arm, spec, frozen circle file, and raw declaration file match the Round 3 inputs.
+
+| Gate | Fixtures | Raw leaks, bride / groom | Reviewed leaks, bride / groom | Total wall / CPU seconds / other load |
+| --- | ---: | ---: | ---: | --- |
+| Full gate FAIL, both sliced print subgates PASS | 16/43 | 1 / 1 | 0 / 0 | 355.2 / 539.7 / 24% |
+
+The bride has 705,540 faces and zero stops. The groom has 951,984 faces and one stop at 75.73 mm. Both have exact exported paint readback, zero post-weld degenerates, and zero hand-painting. The object check passed 1/1. The existing job-file review covered the earring rim and the top button. The fresh groom's jacket fixture passed with 0.000 mm² gold in the circle. All 15 b0 control passes were retained.
+
+| b0 stage | Wall seconds | CPU seconds | Other load |
+| --- | ---: | ---: | ---: |
+| segment | 2.1 | 1.9 | 18% |
+| label | 6.8 | 6.6 | 29% |
+| beard collar | 3.4 | 3.8 | 21% |
+| eyes | 2.1 | 1.9 | 13% |
+| beard2d | 1.0 | 0.8 | 9% |
+| whole model | 17.8 | 18.8 | 13% |
+| finalize | 3.4 | 3.3 | 18% |
+| cleanup | 20.6 | 19.1 | 16% |
+| compact | 3.3 | 2.6 | 10% |
+| person whole | 0.3 | 0.0 | 0% |
+| soles | 7.9 | 7.6 | 22% |
+| person npy | 0.6 | 0.0 | 33% |
+| parts | 22.3 | 27.0 | 18% |
+| scale | 0.4 | 0.0 | 42% |
+| capfill | 2.5 | 2.5 | 14% |
+| protect | 0.6 | 0.0 | 25% |
+| protect forehead bride | 0.7 | 0.0 | 42% |
+| crease bride | 3.5 | 2.7 | 19% |
+| weld bride | 6.2 | 5.3 | 20% |
+| garment bride | 2.1 | 2.0 | 25% |
+| protect forehead groom | 0.6 | 0.0 | 0% |
+| crease groom | 4.3 | 4.0 | 22% |
+| weld groom | 4.2 | 4.0 | 14% |
+| garment groom | 5.4 | 5.2 | 13% |
+| fixtures npz | 3.5 | 2.6 | 12% |
+| export | 9.2 | 8.7 | 20% |
+| gate | 193.5 | 381.5 | 28% |
+| verify | 19.3 | 19.0 | 21% |
