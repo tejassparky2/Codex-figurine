@@ -1,0 +1,41 @@
+{
+  "arms": [
+    "b0",
+    "d800"
+  ],
+  "designed": [
+    {
+      "id": "bride.earring_side_rim",
+      "at": [
+        -22.66,
+        -9.7,
+        87.66
+      ],
+      "radius": 0.45,
+      "kinds": [
+        "strand"
+      ],
+      "_why": "Gold edge of the raised drop earring partly occluded by the cheek at yaw -40. The approved front shows the gold pendant. The declaration is limited to the visible rim.",
+      "from": 3,
+      "to": 0,
+      "area_max_mm2": 0.9
+    },
+    {
+      "id": "groom.top_button",
+      "at": [
+        25.52,
+        -7.7,
+        80.13
+      ],
+      "radius": 0.45,
+      "kinds": [
+        "island",
+        "strand"
+      ],
+      "_why": "The raised top gold sherwani button below the collar is edge-on at yaw -40. The approved front shows this button above the pocket square. The two detector kinds can report the same projected pixels.",
+      "from": 3,
+      "to": 4,
+      "area_max_mm2": 0.9
+    }
+  ]
+}

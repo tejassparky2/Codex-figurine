@@ -180,7 +180,7 @@ def mode_counts(Limg, valid, labels, r_px):
     return cnt
 
 
-def analyse(sc: Scene, cam: Camera, kinds=("island", "strand", "jaggy", "contact")):
+def analyse(sc: Scene, cam: Camera, kinds=("island", "strand", "jaggy", "contact"), *, capture=None):
     """-> (findings, change image: new label per pixel or -1, ids)"""
     ids = sc.R.ids(cam)
     valid = ids >= 0
@@ -214,6 +214,8 @@ def analyse(sc: Scene, cam: Camera, kinds=("island", "strand", "jaggy", "contact
         found.append({"kind": kind, "at": [round(float(v), 2) for v in p], "area_mm2": round(n * a_px, 3),
                       "from": int(np.bincount(Limg[ys, xs] + 1).argmax() - 1), "to": int(new), "note": note,
                       "view": cam.view["name"], "px": [int(xs.mean()), int(ys.mean())]})
+        if capture is not None:
+            capture(found[-1], (ys, xs), ids)
         change[mask] = new
 
     border = np.zeros_like(valid)
@@ -469,6 +471,9 @@ def sheet(sc: Scene, cam: Camera, found, path):
     cv2.imwrite(str(path), img, [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 
+SCAN_ANGLES = (0, -40, 40, -90, 90, 180)
+
+
 def run(sc: Scene, angles, fix=False, rounds=3, kinds=("island", "strand", "jaggy", "contact"), log=print,
         sheet_dir=None):
     allf = []
@@ -513,7 +518,7 @@ def main(argv=None):
     ap.add_argument("--palette", required=True)
     ap.add_argument("--protect", type=Path, help="bool per face (or per parent face with --parent)")
     ap.add_argument("--protect-parent", action="store_true", help="--protect is indexed by the npz 'parent' array")
-    ap.add_argument("--angles", type=float, nargs="+", default=[0, -40, 40, -90, 90, 180])
+    ap.add_argument("--angles", type=float, nargs="+", default=SCAN_ANGLES)
     ap.add_argument("--kinds", default="island,strand,jaggy,contact,design")
     ap.add_argument("--design", type=Path, help="front design label image (from the art), see Design")
     ap.add_argument("--design-frame", type=float, nargs=3, metavar=("X0", "Z1", "PPM"), default=(-90, 152, 40))

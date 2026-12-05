@@ -172,7 +172,7 @@ def despeck(V, F, L, min_mm2, protect=None, cache=None, rounds=4, log=print, may
 
 
 def smooth_mm(V, F, L, radius, protect=None, may_change=None, labels_only=None, voters=1.0, rounds=2, cache=None,
-              seed=0, log=print):
+              seed=0, log=print, compiled=False):
     """Majority vote in a 3D ball of `radius` mm (Gaussian weights, sigma = radius/2, area-weighted, same-side faces
     only: normals agreeing within ~80 deg), so it is isotropic in millimetres whatever the triangle sizes: a straight
     boundary stays straight, a bump narrower than ~radius goes.  Only faces within `radius` of a boundary are voted.
@@ -183,7 +183,7 @@ def smooth_mm(V, F, L, radius, protect=None, may_change=None, labels_only=None, 
     cache = {} if cache is None else cache
     if "adj" not in cache:
         regularize(V, F, L, 0.0001, None, np.zeros(len(F), bool), cache=cache, log=lambda *_: None)
-    fa, fb, area, cen, h = cache["fa"], cache["fb"], cache["area"], cache["cen"], cache["h"]
+    fa, fb, area, cen = (cache[key] for key in ("fa", "fb", "area", "cen"))
     if "nrm" not in cache:
         cache["nrm"] = meshops.face_normals_areas(V, F)[0]
     nrm = cache["nrm"]
@@ -201,9 +201,21 @@ def smooth_mm(V, F, L, radius, protect=None, may_change=None, labels_only=None, 
     hi = cen[may].max(0) + radius + 0.1
     box = np.all((cen >= lo) & (cen <= hi), axis=1)
     vid = np.flatnonzero(box & (rng.random(n) < voters))
+    if compiled:
+        from speed import HAVE_NUMBA
+        compiled = HAVE_NUMBA
+    if compiled and labels_only is not None:
+        # The allowed labels are fixed for the pass, so excluded voters can never
+        # gain a valid slot and do not belong in the compiled spatial index.
+        vid = vid[np.isin(L[vid], labels_only)]
     tree = cKDTree(cen[vid])
     wv = area[vid] / voters
     sig2 = (radius / 2) ** 2
+    if compiled:
+        from ball_vote import flatten_tree, gaussian_votes, gpu_votes
+        tree_data = flatten_tree(tree)
+        vote_centres = cen[vid]
+        vote_normals = nrm[vid]
     for rd in range(rounds):
         diff = out[fa] != out[fb]
         bnd = np.zeros(n, bool)
@@ -216,13 +228,32 @@ def smooth_mm(V, F, L, radius, protect=None, may_change=None, labels_only=None, 
         d, _ = bt.query(cen[cand0], k=1, distance_upper_bound=radius)
         near[cand0[np.isfinite(d)]] = True
         q = np.flatnonzero(near)
+        if compiled and len(q):
+            # Without any opposing voter in the radius, the face must keep its paint.
+            possible = np.zeros(len(q), dtype=bool)
+            for current in np.unique(out[q]):
+                same = out[q] == current
+                other = cKDTree(cen[vid[out[vid] != current]])
+                distance, _ = other.query(cen[q[same]], distance_upper_bound=radius + 1e-10)
+                possible[same] = np.isfinite(distance)
+            q = q[possible]
         labs = np.unique(out[vid]) if labels_only is None else np.asarray(labels_only)
-        lidx = np.full(int(out.max()) + 1, -1)
+        lidx = np.full(max(int(out.max()), int(labs.max(initial=0))) + 1, -1)
         lidx[labs] = np.arange(len(labs))
         vl = lidx[out[vid]]
         new = out[q].copy()
         t = time.time()
-        for s0 in range(0, len(q), 20000):
+        backend = "SciPy"
+        if compiled and len(q):
+            vote_args = (cen[q], nrm[q], vote_centres, vote_normals, wv, vl, len(labs), radius, *tree_data)
+            winner = gpu_votes(*vote_args)
+            backend = "CUDA"
+            if winner is None:
+                winner = gaussian_votes(*vote_args)
+                backend = "Numba"
+            found = winner >= 0
+            new[found] = labs[winner[found]]
+        for s0 in range(0, len(q) if not compiled else 0, 20000):
             qq = q[s0:s0 + 20000]
             lists = tree.query_ball_point(cen[qq], radius, workers=-1)
             cnt = np.fromiter((len(x) for x in lists), np.int64, len(lists))
@@ -240,7 +271,7 @@ def smooth_mm(V, F, L, radius, protect=None, may_change=None, labels_only=None, 
         chg = new != out[q]
         out[q[chg]] = new[chg]
         log(f"  smooth_mm r {radius} round {rd}: {len(q):,} faces voted, {int(chg.sum()):,} changed, "
-            f"{time.time() - t:.0f} s")
+            f"{time.time() - t:.1f} s ({backend})")
         if not chg.any():
             break
     return out

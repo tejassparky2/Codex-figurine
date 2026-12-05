@@ -202,7 +202,93 @@ def _normals_with_vertex(vertices, faces, vertex, old):
     return np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
 
 
-def repair(arrays, bed=export_paint.DEFAULT_BED):
+def _separate_weld_groups(arrays, bed):
+    """Try simultaneous sub-micron separation at pinches with valid indexed triangles."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+
+    v = np.asarray(arrays["v"], np.float64).copy()
+    f, labels = arrays["f"], arrays["l"]
+    used = np.bincount(f.ravel(), minlength=len(v)) > 0
+    links = []
+    for frame in _frames(v, bed):
+        ids, _ = meshops.slicer_weld(frame, f)
+        order = np.flatnonzero(used)
+        order = order[np.argsort(ids[order], kind="stable")]
+        same = ids[order[1:]] == ids[order[:-1]]
+        links.append(np.column_stack((order[:-1][same], order[1:][same])))
+    collision = np.concatenate(links)
+    if not len(collision):
+        return arrays, {"groups": 0, "separated": 0, "zero_area_groups": 0, "oversize_groups": 0}
+    active, inv = np.unique(collision, return_inverse=True)
+    pairs = inv.reshape(-1, 2)
+    _, same_position = connected_components(coo_matrix((np.ones(len(pairs)), pairs.T), shape=(len(active),) * 2),
+                                             directed=False)
+    index = np.full(len(v), -1, dtype=np.int64)
+    index[active] = np.arange(len(active))
+    local = index[f]
+    def adjacent(a, b):
+        valid = (local[:, a] >= 0) & (local[:, b] >= 0)
+        return local[valid][:, [a, b]]
+
+    touching = np.concatenate([adjacent(0, 1), adjacent(1, 2), adjacent(2, 0)])
+    patches = np.concatenate((pairs, touching))
+    _, patch = connected_components(coo_matrix((np.ones(len(patches)), patches.T), shape=(len(active),) * 2),
+                                     directed=False)
+    slots = np.flatnonzero(local.ravel() >= 0)
+    order = np.argsort(local.ravel()[slots], kind="stable")
+    local_incident = slots[order] // 3
+    offsets = np.r_[0, np.cumsum(np.bincount(local.ravel()[slots], minlength=len(active)))]
+    report = {"groups": int(patch.max()) + 1, "separated": 0, "zero_area_groups": 0, "oversize_groups": 0}
+    tree = cKDTree(v.copy())
+    packing = np.array([0.26726124, 0.53452248, 0.80178373])
+    for members in np.split(np.argsort(patch, kind="stable"), np.cumsum(np.bincount(patch))[:-1]):
+        if len(members) > 64:
+            report["oversize_groups"] += 1
+            continue
+        changed = active[members]
+        old = v[changed].copy()
+        rows = np.unique(np.concatenate([local_incident[offsets[i]:offsets[i + 1]] for i in members]))
+        adjacent = f[rows]
+        old_n = _normals(v, adjacent)
+        old_a = 0.5 * np.linalg.norm(old_n, axis=1)
+        if (old_a <= MIN_AREA_MM2).any():
+            report["zero_area_groups"] += 1
+            continue
+        known = tree.query_ball_point(old, 0.0015)
+        nearby = np.setdiff1d(np.unique(np.concatenate(known)), changed)
+        nearby = nearby[used[nearby]]
+        for amount in (0.00014, 0.00021, 0.00032):
+            offsets_trial = np.zeros_like(old)
+            for k in np.unique(same_position[members]):
+                ix = np.flatnonzero(same_position[members] == k)
+                centred = old[ix] - old[ix].mean(axis=0)
+                span = np.linalg.norm(centred, axis=1)
+                direction = centred[span.argmax()] / span.max() if span.max() > 1e-12 else packing
+                ix = ix[np.argsort(centred @ direction, kind="stable")]
+                rank = np.arange(len(ix)) - (len(ix) - 1) / 2
+                offsets_trial[ix] = (rank * amount)[:, None] * direction
+            if np.linalg.norm(offsets_trial, axis=1).max() > 0.001:
+                break
+            trial = old + offsets_trial
+            rest = np.r_[trial, v[nearby]]
+            distance = np.max(np.abs(trial[:, None] - rest[None]), axis=2)
+            distance[np.arange(len(trial)), np.arange(len(trial))] = np.inf
+            if np.any(distance <= 0.000101):
+                continue
+            v[changed] = trial
+            nn = _normals(v, adjacent)
+            area_delta = 0.5 * np.linalg.norm(nn, axis=1) - old_a
+            drift = np.bincount(labels[rows], weights=area_delta)
+            if (np.einsum("ij,ij->i", old_n, nn) > 0).all() and np.abs(drift).sum() <= MAX_LOCAL_AREA_DRIFT_MM2:
+                report["separated"] += 1
+                break
+            v[changed] = old
+    return {**arrays, "v": v}, report
+
+
+
+def repair(arrays, bed=export_paint.DEFAULT_BED, clusters=True):
     original = np.asarray(arrays["v"], np.float64)
     faces = arrays["f"]
     report = {"before": _audit(original, faces, bed), "collapses": 0}
@@ -223,6 +309,9 @@ def repair(arrays, bed=export_paint.DEFAULT_BED):
             break
         updated = {**updated, "v": edit.v, "f": edit.f}
     after = _audit(updated["v"], updated["f"], bed)
+    if clusters and any(any(item.values()) for item in after.values()):
+        updated, report["cluster_attempt"] = _separate_weld_groups(updated, bed)
+        after = _audit(updated["v"], updated["f"], bed)
     report["after"] = after
     moved_v = np.any(updated["v"] != original, axis=1)
     changed = np.flatnonzero(np.any(updated["f"] != faces, axis=1) | np.any(moved_v[updated["f"]], axis=1))
@@ -246,13 +335,15 @@ def main(argv=None):
     p.add_argument("target", type=Path)
     p.add_argument("--report", type=Path)
     p.add_argument("--bed", type=float, nargs=2, default=export_paint.DEFAULT_BED)
+    p.add_argument("--clusters", action=argparse.BooleanOptionalAction, default=True,
+                   help="try simultaneous separation when local collapses stall")
     a = p.parse_args(argv)
     path = a.report or a.target.with_suffix(".weld.json")
     if a.target.exists() or path.resolve() in (a.source.resolve(), a.target.resolve()):
         p.error("use a fresh output path")
     with np.load(a.source) as source:
         arrays = {key: source[key] for key in source.files}
-    out, report = repair(arrays, a.bed)
+    out, report = repair(arrays, a.bed, clusters=a.clusters)
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"{a.source.name}: {report['before']} -> {report['after']}")
     if not report["ok"]:

@@ -91,25 +91,44 @@ def run_job(a, name, config, baseline, frame_spec):
     elif "job" in config:
         height = R.job.load(metadata / config["job"])["height_mm"]
 
-    source_specs = {}
+    source_specs, weld_reports = {}, {}
     for part, spec in config["early"].items():
         path = a.baseline / name / f"{part}.input.npz"
         if not path.is_file():
             path = a.projects / name / spec["mesh"]
         target = out / f"{part}.candidate.npz"
         clean_part(path, target, frame_spec, height, shift, people, a.band_mm, out, part)
+        if a.weld:
+            safe = out / f"{part}.welded.npz"
+            report_path = out / f"{part}.weld.json"
+            command = [R.HERE / "weld_safe.py", target, safe, "--report", report_path, "--clusters"]
+            code = R.run_tool(command, out / f"{part}.weld.log")
+            weld_reports[part] = R.read_json(report_path) if report_path.is_file() else {"ok": False}
+            if not code:
+                target = safe
         original.append(path)
         candidate.append(target)
         source_specs[part] = {"mesh": str(target)}
     score_config = {**config, "early": source_specs}
+    can_slice = all(r["ok"] for r in weld_reports.values())
     result = R.score(a.projects / name, metadata, score_config, out,
-                     SimpleNamespace(stage="early", method=None, autocheck=a.autocheck, gate=False, render=False))
+                     SimpleNamespace(stage="early", method=None, autocheck=a.autocheck, gate=a.gate and can_slice,
+                                     gate_jobs=1, render=False))
+    if a.gate and not can_slice:
+        result["gate"] = {"status": "FAIL", "reason": "weld validation withheld printable output"}
     original_fixtures = {r["id"]: r["status"] for r in baseline["circles"]["rows"]}
     latest = {r["id"]: r["status"] for r in result["circles"]["rows"]}
     result["fixed"] = [key for key in latest if latest[key] == "PASS" and original_fixtures[key] != "PASS"]
     result["regressed"] = [key for key in latest if latest[key] != "PASS" and original_fixtures[key] == "PASS"]
+    if weld_reports:
+        result["weld"] = weld_reports
     if a.render:
-        result["coverage"] = gallery(original, candidate, out / "palette.json", out)
+        if a.weld:
+            from edge_gallery import gallery as changed_geometry_gallery
+            result["coverage"] = changed_geometry_gallery(
+                original, candidate, out / "palette.json", a.projects / name / config["art"], out / "review")
+        else:
+            result["coverage"] = gallery(original, candidate, out / "palette.json", out)
     R.write_json(out / "score.json", result)
     print(name, "fixed", result["fixed"], "regressed", result["regressed"], flush=True)
     return result
@@ -121,6 +140,8 @@ def main():
     p.add_argument("--baseline", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--band-mm", type=float, default=rules.NOZZLE_MM)
+    p.add_argument("--weld", action="store_true", help="audit final topology and score unsliced paint if repair withholds")
+    p.add_argument("--gate", action="store_true", help="export and slice sequentially after a successful weld")
     p.add_argument("--autocheck", action="store_true")
     p.add_argument("--render", action="store_true")
     a = p.parse_args()
@@ -132,6 +153,10 @@ def main():
     baseline = R.read_json(a.baseline / "summary.json")
     spec = face_bench.job_specs(a.projects)
     for name, config in R.read_json(R.MANIFEST).items():
+        if a.weld or a.gate:
+            rc = R.run_tool([R.HERE / "f1" / "waitfor.py", "--ram", 3], a.out / f"{name}.wait.log")
+            if rc:
+                raise RuntimeError(f"{name}: resource wait failed")
         combined[name] = run_job(a, name, config, baseline[name], spec[JOB_KEYS.get(name, name)])
         R.write_json(a.out / "summary.json", combined)
 

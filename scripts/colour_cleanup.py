@@ -257,6 +257,7 @@ def main(argv=None):
     ap.add_argument("--rgb", help="npz with per-face `rgb` (the mesh `parent` points into), for tex_below moves")
     ap.add_argument("--person-out", help="write the person map after person moves (same indexing as --person)")
     ap.add_argument("--check", help="palette json: run autocheck.py on the result, report next to it")
+    ap.add_argument("--fast-smooth", action="store_true", help="use a bounded compiled ball vote for smooth passes")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
     z = dict(np.load(a.inp))
@@ -366,7 +367,7 @@ def main(argv=None):
             L[hit] = gr["label"]
             print(f"grow {gr.get('name', '')}: {area[hit].sum():.2f} mm2")
 
-    C = {}
+    C = {"area": area, "fa": fa, "fb": fb, "cen": c, "nrm": nrm, "adj": True} if a.fast_smooth else {}
     drawn = np.zeros(n, bool)
 
     def smooth_pass(L, sm):
@@ -383,7 +384,8 @@ def main(argv=None):
             pr = pr | drawn
         for i, r in enumerate(sm.get("radii", [0.9, 0.3])):
             L = smooth_mm(V, F, L, r, pr, may_change=zone, labels_only=sm["labels"],
-                          voters=sm.get("voters", 0.25) if i == 0 else 1.0, cache=C, log=lambda *_: None)
+                          voters=sm.get("voters", 0.25) if i == 0 else 1.0, cache=C,
+                          log=print if a.fast_smooth else (lambda *_: None), compiled=a.fast_smooth)
         print(f"smooth {sm.get('name', '')}: {area[L != before].sum():.1f} mm2 changed")
         return L
 

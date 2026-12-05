@@ -107,7 +107,7 @@ def scan(path, palette, out, name):
             "report": report.name}
 
 
-def gate(metadata, config, paths, out):
+def gate(metadata, config, paths, out, jobs=None):
     if "job" not in config:
         return {"status": "not run", "reason": "no JOB.yaml for the archived whole-model scan"}
     job_file = metadata / config["job"]
@@ -130,8 +130,14 @@ def gate(metadata, config, paths, out):
     if len(tilts) != 1:
         return {"status": "not run", "reason": "combined gate requires a common part tilt", "plans": plans}
     report = out / "gate.json"
+    extra = []
+    if jobs is not None:
+        extra = ["--jobs", jobs]
+        rc = run_tool([HERE / "f1" / "waitfor.py", "--ram", 3, "--orca"], out / "gate.wait.log")
+        if rc:
+            return {"status": "error", "reason": "resource wait failed", "plans": plans}
     rc = run_tool([HERE / "fig.py", "gate", job_file, *models, "--npz", *named_inputs,
-                   "--tilt", tilts.pop(), "--slice", "--report", report], out / "gate.log")
+                   "--tilt", tilts.pop(), "--slice", "--report", report, *extra], out / "gate.log")
     result = read_json(report)
     if not result:
         return {"status": "error", "reason": "gate produced no report; see gate.log"}
@@ -246,6 +252,41 @@ def file_hash(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def restored_inputs(prior, result, baseline_dir, candidate_dir, job_root):
+    """Verify equivalent original paint using the previous prepared replay evidence."""
+    from pipeline.replay_equivalence import compare
+    if prior["inputs"].keys() != result["inputs"].keys():
+        raise ValueError("restored replay has different parts")
+    reports = {}
+    for part, spec in result["inputs"].items():
+        old_spec = prior["inputs"][part]
+        old_hashes = {k: prior["source_hashes"][old_spec[k]] for k in ("mesh", "labels", "protect") if k in old_spec}
+        new_hashes = {k: result["source_hashes"][spec[k]] for k in ("mesh", "labels", "protect") if k in spec}
+        if old_spec == spec and old_hashes == new_hashes:
+            continue
+        before = prior.get("paint_hashes", {}).get(part)
+        after = result.get("paint_hashes", {}).get(part)
+        if before and before == after:
+            reports[part] = {"method": "same prepared paint hash", "accepted": True,
+                             "paint_sha256": before, "old_source_sha256": old_hashes, "new_source_sha256": new_hashes}
+            continue
+        old = baseline_dir / f"{part}.input.npz"
+        new = candidate_dir / f"{part}.input.npz"
+        if not new.is_file() and set(spec) == {"mesh"}:
+            new = job_root / spec["mesh"]
+        if not old.is_file() or not new.is_file():
+            raise ValueError(f"{part}: changed archive needs both prepared input meshes for paint comparison")
+        digest = file_hash(old)
+        saved = prior.get("prepared_hashes", {}).get(part)
+        if saved is not None and digest != saved:
+            raise ValueError(f"{part}: previous prepared input fails its saved checksum")
+        report = compare(old, new)
+        reports[part] = {**report, "old_source_sha256": old_hashes, "new_source_sha256": new_hashes,
+                         "old_prepared_sha256": digest, "new_prepared_sha256": file_hash(new),
+                         "old_prepared_hash_verified": saved is not None}
+    return reports
+
+
 def score(root, metadata, config, out, args):
     names = model.read_names(metadata / config["job"]) if "job" in config else {}
     if "palette" in config:
@@ -256,9 +297,14 @@ def score(root, metadata, config, out, args):
     palette = out / "palette.json"
     write_json(palette, colours)
     specs = config[args.stage]
-    paths = {}
+    from pipeline.replay_equivalence import paint_hash
+    paths, prepared_hashes, paint_hashes = {}, {}, {}
     for name, spec in specs.items():
-        path = prepare(root, metadata, spec, out / f"{name}.input.npz")
+        prepared = out / f"{name}.input.npz"
+        path = prepare(root, metadata, spec, prepared)
+        if path == prepared:
+            prepared_hashes[name] = file_hash(path)
+        paint_hashes[name] = paint_hash(path)
         if args.method:
             target = out / f"{name}.candidate.npz"
             rc = run_tool([args.method, path, target, *args.method_arg], out / f"{name}.method.log")
@@ -274,7 +320,7 @@ def score(root, metadata, config, out, args):
                      for spec in specs.values() for k in ("mesh", "labels", "protect") if k in spec}
     metadata_hashes = {p.relative_to(metadata).as_posix(): file_hash(p) for p in metadata.rglob("*") if p.is_file()}
     method = {"script": args.method.name, "sha256": file_hash(args.method), "args": args.method_arg} if args.method else None
-    result = {"inputs": specs, "source_hashes": source_hashes, "metadata_hashes": metadata_hashes, "method": method,
+    result = {"inputs": specs, "source_hashes": source_hashes, "metadata_hashes": metadata_hashes, "prepared_hashes": prepared_hashes, "paint_hashes": paint_hashes, "method": method,
               "circles": replay_circles(metadata, config["circles"], models, names)}
     summary = result["circles"]["summary"]
     print(f"  circles: {summary['pass']}/{summary['scored']} scored, {summary['todo']} todo, "
@@ -294,7 +340,7 @@ def score(root, metadata, config, out, args):
         result["family_leak_score"] = read_json(report) if not rc and report.is_file() else {
             "status": "error", "reason": "see family_leak_score.log"}
     result["autocheck"] = {n: scan(p, palette, out, n) for n, p in paths.items()} if args.autocheck else None
-    result["gate"] = gate(metadata, config, paths, out) if args.gate else {"status": "not run"}
+    result["gate"] = gate(metadata, config, paths, out, getattr(args, "gate_jobs", None)) if args.gate else {"status": "not run"}
     if args.render:
         import gc
         gc.collect()
@@ -318,7 +364,7 @@ def main():
     parser.add_argument("--method", type=Path, help="Python script accepting input.npz output.npz with identical settings")
     parser.add_argument("--method-arg", action="append", default=[], help="argument applied to the method on every job")
     parser.add_argument("--metadata-from", type=Path, help="reuse the metadata directory from a previous replay")
-    parser.add_argument("--against", type=Path, help="summary.json from an unchanged run with the same inputs")
+    parser.add_argument("--against", type=Path, help="previous summary.json with the same inputs or verifiably equivalent restored paint")
     parser.add_argument("--autocheck", action="store_true")
     parser.add_argument("--render", action="store_true")
     parser.add_argument("--gate", action="store_true", help="export and slice in the output folder")
@@ -355,10 +401,14 @@ def main():
         result = score(args.projects / name, metadata / name, configs[name], out, args)
         if name in previous:
             prior = previous[name]
-            if prior["inputs"] != result["inputs"] or prior["source_hashes"] != result["source_hashes"]:
-                raise ValueError(f"{name}: comparison used different archived inputs")
             if prior["metadata_hashes"] != result["metadata_hashes"]:
                 raise ValueError(f"{name}: comparison used different scoring or print metadata")
+            if prior["inputs"] != result["inputs"] or prior["source_hashes"] != result["source_hashes"]:
+                equivalent = restored_inputs(prior, result, args.against.parent / name, out, args.projects / name)
+                result["input_equivalence"] = equivalent
+                if not equivalent or not all(part["accepted"] for part in equivalent.values()):
+                    write_json(out / "input_equivalence_failed.json", equivalent)
+                    raise ValueError(f"{name}: restored paint differs; see {out / 'input_equivalence_failed.json'}")
             old_rows = {r["id"]: r for r in prior["circles"]["rows"]}
             new_rows = {r["id"]: r for r in result["circles"]["rows"]}
             if old_rows.keys() != new_rows.keys():
