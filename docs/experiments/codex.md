@@ -2,7 +2,7 @@
 
 ## Proposal for review
 
-For Round 3 review, merge the exact CUDA cleanup with its compiled CPU fallback, uniform-star compaction, and fail-closed weld audit. On b0 the same cleanup labels took 18.6 CPU seconds instead of 321.7, and the groom dropped from 1,037,746 to 951,624 exported faces. The forehead-protected cut gained one b0 fixture with none lost. Both b0 print subgates pass. Keep it an experimental fast runner while the full fixture gate remains FAIL. Keep the original shared scores alongside any optional reviewed projection declarations.
+For Round 3 review, merge the exact CUDA cleanup with its compiled CPU fallback, uniform-star compaction, and fail-closed weld audit. On b0 the same cleanup labels took 18.6 CPU seconds instead of 321.7, and the groom dropped from 1,037,746 to 951,624 exported faces. The forehead-protected cut gained one b0 fixture with none lost. Both b0 print subgates pass. The reviewed profile preserves the earring and top button and returns 0/0 undeclared findings. Keep the original shared scores alongside the reviewed projection declarations. The full fixture gate remains FAIL.
 
 Offer the protected crease cut as an opt-in first boundary pass at 0.40 mm, with a job-provided protection mask for eyes, lashes, teeth and designed details. It raised the couple from 15/43 to 17/43 and made no previously passing circle fail across 173 scored fixtures. Boundary wiggle fell on all five mesh parts. Keep the usual speck review because the groom gained two small islands. Leave the 0.65 mm trial out of the shared workflow because it failed the clasped-hands cuff check.
 
@@ -269,3 +269,34 @@ The remaining indexed surface is closed, and the same vertices still collide at 
 ### Restored replay inputs
 
 The first old-summary replay compared the saved normalized input with the restored one. White tee changed by only 0.0022 mm² of matched paint, but first-hit rays missed 19.16 mm² in both directions over 15,564.91 mm². The run halted at white tee after 47.4 wall / 48.5 CPU seconds (14% other load). A short two-sided ray probe before longer tests handles thin surfaces by checking their nearest intersection in both directions. A synthetic double surface passes this test without weakening either the 0.04 mm coordinate tolerance or the 0.5 mm² paint threshold. The fallback stores both source hashes, both prepared hashes, and whether the old prepared checksum was available before the restoration.
+
+
+### Accepted restore comparisons and four-job holdout
+
+The short paired probes accepted both restored early inputs. At the same 0.04 mm position and 0.5 mm² paint tolerances, the worst direction found 0.002196 mm² different paint and 0.006333 mm² unmatched surface on white tee, and 0.002726 mm² different paint and 0.626994 mm² unmatched surface on teal. Old and new source and prepared hashes are in the respective replay summaries. The legacy prepared copies predate saved checksums, so the report records that provenance. The retry timings were 14.9 wall / 16.7 CPU seconds at 12% other load for white tee, and 13.5 / 14.9 seconds at 13% for teal.
+
+| Early holdout | Circles before → after | Autocheck findings before → after | Undeclared ≥ 0.5 mm² after | Full sliced gate |
+| --- | ---: | ---: | ---: | --- |
+| Couple | 15/43 → 17/43 | 822 → 748 | 6 bride / 19 groom | FAIL. Bride print subgate FAIL and groom PASS |
+| Family | 34/127 → 34/127 | 1,899 → 1,837 | Whole-mesh scan only | No whole-model JOB.yaml |
+| White tee | 0/3 → 0/3 | 169 → 155 | 0 | FAIL on circles. Print subgate PASS |
+| Teal bust | 0 scored circles | 265 → 219 | 16 | FAIL on leaks. Print subgate PASS |
+
+The four holdouts gained two circles with zero regressions across 173 scored fixtures. All five outputs ended with zero post-weld degenerates, and early family went from two to zero. Its leak_score body islands fell from 148 to 146 and disallowed paint remained at 4.50 mm². These are already painted archives, so this replay applies the shared protected crease and weld stages. The F1 face chain and the couple's projection declarations belong to the separate fast benchmark. The fresh baseline took 275.3 wall / 328.7 CPU seconds at 13% other load. The four-job replay including serial slices, leak scans and reviews took 1,058.8 wall / 1,571.2 CPU seconds at 15% other load. Eight-yaw galleries beside the grey sculpt and approved front cover 337, 103, 293 and 258 visible changed regions, respectively.
+
+### Reviewed b0 rerun
+
+Reran the tail from the exact CUDA-painted b0 checkpoint with optional projection declarations and the projected repaint switched off. The 15/43 score kept every original F1 pass. Both autochecks reported **0 / 0 undeclared leaks** and both sliced print subgates passed. The full release gate still failed on the remaining 28 circles. The part counts stayed at 705,540 / 951,624, and coplanar compaction's maximum material-area drift was 1.2×10⁻¹⁰ mm². The plans call for zero bride pauses and one groom pause. The measured suffix including the successful art audit was 275.2 wall / 465.3 CPU seconds, with the gate at 181.5 / 374.6 seconds and 20% other load. The reused prefix through CUDA cleanup had measured 55.8 wall / 52.8 CPU seconds. These were separate timed runs. The local eight-yaw gallery contains 169 visible changed regions in 31 panels.
+
+The first art audit stopped on a missing labels argument after print verification. The runner now supplies the separate face-label file the legacy matcher requires and checks for both diagnostic outputs. The rerun took 6.1 wall / 6.2 CPU seconds at 30% other load. Target-only tolerance produced the audit. The photo comparison returned CANNOT_JUDGE because silhouette IoU was 0.922 against the unchanged 0.95 confidence threshold. The 6,206 newly hard pixels formed 23 patches that need a registered review before assigning a verdict.
+
+From the isolated Windows worktree, run the reviewed b0 profile on a fresh tag:
+
+```powershell
+$env:REVIEW_DECLARATIONS = '1'
+& 'C:/Program Files/Git/bin/bash.exe' projects/couple_gown_sherwani/f1/run_fast_codex.sh b0 reviewed
+```
+
+For the archive holdout, use a fresh baseline from replay_colouring.py on the main projects directory, then run crease_replay.py with that baseline and `--weld --render --autocheck --gate`. Cold, warm, archived input and fixture timings remain separate in the local times.tsv files. The before and after suites held every original count, 25, 105, 19, 99, 49, 25, 32, 29, 4 and 4. Nine additional tests cover the compiled vote, compaction, restored paint and thin-surface matching, scoped declarations and an interacting weld group.
+
+The runner-only labels fix was verified with Bash syntax validation and an actual audit on the same exported parts. The duplicate suite repeated the 25 basic and 105 P2 checks successfully, then waited on an active Snapmaker Orca window. The complete 400-check run had already finished against the final Python code.

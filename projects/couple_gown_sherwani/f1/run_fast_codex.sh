@@ -149,7 +149,8 @@ root, work, palette = map(Path, sys.argv[1:])
 sys.path.insert(0, str(root / "scripts"))
 from edge_gallery import load
 V, F, L = load([work / "repaired/bride.npz", work / "repaired/groom.npz"], palette)
-np.savez(work / "approval_input.npz", v=V, f=F, l=L)
+np.savez(work / "approval_input.npz", v=V, f=F)
+np.save(work / "approval_labels.npy", L)
 ' "$ROOT" "$W" "$MAIN_JOB/color/palette.json"
   ARTPALETTE=$("$PY" -c '
 import sys
@@ -160,6 +161,6 @@ print(",".join(model.read_palette(Path(sys.argv[1]))))
 ' "$MAIN_JOB/color/palette.json")
   step approved_art "$PY" scripts/approved_match.py \
     --checker "$ROOT/../Codex-figurine/wedding-u1-skill/coloring/approved_match.py" "$W/approval_input.npz" "$W/approval" \
-    --approved "$MAIN_JOB/approved/couple_v2.png@0" --palette "$ARTPALETTE" > "$W/approval.log" 2>&1 \
-    || test -s "$W/approval/edge_audit.json"
+    --approved "$MAIN_JOB/approved/couple_v2.png@0" --labels "$W/approval_labels.npy" --palette "$ARTPALETTE" > "$W/approval.log" 2>&1 \
+    || { test -s "$W/approval/gate.txt" && test -s "$W/approval/view1/edge_audit.json"; }
 fi
