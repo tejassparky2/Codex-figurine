@@ -2310,3 +2310,17 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   per-fixture no-loss guard per stage -> for Codex round 7.
 - Kept for later: surface-coverage report (which faces the art really verifies); per-feature slice survival
   (catchlight, bangle, watch in the G-code) + a small physical width test print on the U1 at 0.16 (owner's call).
+
+## 2026-12-05 ~19:40 sp_protect fix written (owner: "If helpe improvement do orelse leave")
+- combine/f1 c126699 (pushed): `sp_protect.py --mode edge` (default; `--mode centroid` = old rule for A/B).
+  decided = changed faces + every small same-label component (<= 60 mm2, mesh-edge connected) that holds one (the
+  already-right rest of a watch rim / earring); grow 0.6 mm by Dijkstra over the VERTEX graph, never across a gap.
+  Did NOT edit the 8 painters (generic rule instead of per-module decided masks: same effect, 1 file).
+- Failed first try: grow over face centroids reached only 0.42 mm for 0.6 asked (zig-zag paths ~1.4x long).
+- tests/test_sp_protect.py: two grids 0.3 mm apart; old rule locks 542 faces on the touching grid, edge 0; 4/4 checks.
+- Real data (combo2_b0): the old rule's cross-gap leak hit 0 faces on other shells for this couple (latent bug, not
+  the cause of any fixture loss here). Edge mode locks bride +10,870 / groom +637 faces more (small gold components:
+  watch 12.9 mm2, earring 30.2, 13.6) and drops 992 / 234. Skipped by the 60 mm2 cap: groom gold 70.4 mm2 at
+  (6.9,-4.7,64.5), 4357 of its faces already changed -> mostly locked anyway.
+- NOT ADOPTED YET: needs a combined b0 run (fixtures, leaks, print subgates) vs b425444 (25/43) after the r7 worker
+  frees the PC; keep only if equal-or-better with nothing lost, else revert to --mode centroid.
