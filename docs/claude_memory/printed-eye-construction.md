@@ -8,7 +8,7 @@ User rejected (2026-11-18, garland maroon job) every eye that followed Tripo's t
 What finally matched the art + printed references (projects/style_reference/printed_eyes_example*.jpg):
 - white = the sculpted eye opening itself (connected white + iris faces, lash band removed); NOT a fitted ellipse (spilled onto lids = goggle look);
 - round solid black iris centred in the opening, radius = opening half-height (fills eye height, white only at the sides);
-- white shine dot upper-right, ~0.26 x iris radius; black outline hugging the socket, 0.9 mm on top for the bride, 0.65 mm groom, 0.2 mm bottom;
+- white shine dot on the ART's side (couple: upper-left; default upper-right only if the art has it there), ~0.26 x iris radius; black outline hugging the socket, 0.9 mm on top for the bride, 0.65 mm groom, 0.2 mm bottom;
 - check in a 3/4 hero, not just front - big white sockets read as startled.
 **SEMI-REALISTIC faces (owner, 2026-11-21: "worst minus points ... refer how we make eyes for semi realistic"):** small pupils in big white sockets read as dots and get rejected. Use the man-with-drink recipe (Codex-figurine `claude works/man-with-drink-r4/tools/detail.py`, realistic branch):
 - the opening is white;
@@ -28,7 +28,7 @@ Code: projects/face_fix.py "socket eye" block. **How to apply:** for every new f
 **PIXAR printed eyes, owner's reference prints (2026-12-01, "This are pixar"):** projects/style_reference/pixar_printed_owner_*.jpg/webp (hiker, single man in white shirt, couple, saree lady). Every Pixar job gets exactly this eye, never texture eyes and never brown irises:
 - white almond socket = the sculpted opening;
 - BIG round BLACK iris, radius ~0.52 x opening height, so it touches both lids; white shows only at the sides;
-- one white catchlight dot at the upper right of the iris (same side on both eyes), radius ~0.3 x iris radius;
+- one white catchlight dot on the side the approved art shows (owner 2026-12-04 "pupil white dot should be looking same side as art"; couple = upper LEFT), same side on both eyes, radius ~0.3 x iris radius;
 - thick black upper lash line (~0.4-0.5 mm at 150 mm figure scale), no lower line; brows a solid shape.
 Tool: projects/family_70th_birthday/color/eyes_pixar.py (design map + decal_refine).
 

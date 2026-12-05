@@ -45,10 +45,11 @@ SLICERS = {
 }
 VENDOR = "Snapmaker"
 DEFAULT_MACHINE = "Snapmaker U1 (0.4 nozzle)"
-# preset names differ between upstream Orca and the Snapmaker fork
+# preset names differ between upstream Orca and the Snapmaker fork; 0.16 mm = what every READY file prints at
+# (RULES 5.13, owner 2026-12-05; was 0.20 until then)
 DEFAULTS = {
-    "orca": ("0.20 Standard @Snapmaker U1 (0.4 nozzle)", "Snapmaker PLA @U1"),
-    "snapmaker": ("0.20mm Standard @Snapmaker U1 (0.4 nozzle)",
+    "orca": ("0.16 Optimal @Snapmaker U1 (0.4 nozzle)", "Snapmaker PLA @U1"),
+    "snapmaker": ("0.16mm Standard @Snapmaker U1 (0.4 nozzle)",
                   "Snapmaker PLA Basic @U1"),
 }
 

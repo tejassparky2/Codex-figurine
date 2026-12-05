@@ -28,7 +28,7 @@
 - [Keep improving colouring](keep-improving-coloring.md) — read docs/COLORING_PLAYBOOK.md before each job, retrospective after; merge ours + Codex + research
 - [Codex-figurine repo](codex-figurine-repo.md) — user's Codex A–Z workflow cloned + skill wedding-figurine-u1; e3d venv + Windows EGL shim
 - [Tilt breaks height swaps](tilt-breaks-height-swaps.md) — −34.5° tilt made red/black overlap 7.7 mm; ≤10° clean; Orca Pause swaps the mounted head
-- [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot upper-right + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
+- [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot on the ART's side (same both eyes) + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Normal previews, not shadow](previews-normal-not-shadow.md) — send flat-lit front/hero renders; make features read without AO (e.g. dark inside a mouth cut)
 - [Print tilted face-up](print-tilt-face-up.md) — tilt ~45° face up only if 0-2 stops, else STRAIGHT; count pauses with a minimising planner; multi-person: ONE PIECE as from Tripo, never split without asking; ALWAYS paint a support enforcer on the base of tilted files; 0.16 mm for the WHOLE print (owner 2026-12-05, replaces the 0.20 body / 0.16 face split); layer_height differing from the preset must be in different_settings_to_system (verify_3mf checks)

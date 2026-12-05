@@ -69,7 +69,8 @@ How to read it:
 ### 4.9 Eyes, Pixar (every Pixar job)
 - White almond = the sculpted opening. Never a fitted ellipse, never a texture blob.
 - Big round BLACK iris, radius 0.52 x opening height, clipped by both lids, so it touches both lids.
-- One white catchlight dot, upper right of the iris, same side on both eyes, radius 0.3 x iris radius.
+- One white catchlight dot on the ART's side (couple r4: upper LEFT, `catch_side: -1`), same side on both eyes,
+  radius 0.3 x iris radius. Read the side from the approved art; upper right only when the art has it there.
 - Thick black upper lash, 0.45-0.5 mm at 150 mm. No lower line.
 - Never brown irises. Never Tripo texture eyes.
 - Source: MEM/printed-eye-construction "PIXAR printed eyes, owner's reference prints (2026-12-01)";
@@ -93,7 +94,7 @@ How to read it:
 
 | # | Rule | Source |
 |---|---|---|
-| 5.1 | Default tilt -34.5 deg about X, face to the sky, so supports never touch a face. | MEM/print-tilt-face-up |
+| 5.1 | Tilt about -45 deg about X (owner now ~45; was -34.5 until 2026-12-03), face to the sky, so supports never touch a face. Only with 0-2 stops (5.2a). | MEM/print-tilt-face-up |
 | 5.2 | If no 4-head pause plan exists at the tilt, print upright and say so in the print notes. | CLAUDE.md (2026-12-01) |
 | 5.2a | Tilt (owner now ~45 deg) only when the tilted print needs 0, 1 or 2 stops; 3 or more = print straight (owner: "2 stops: tilt"). Count printer STOPS (overlapping swap windows = one stop, `pause_plan.count_stops`) on the swap-minimising plan (`assign_heads_min_pauses`). JOB.yaml `printer.max_tilt_pauses` (default 2). | Owner 2026-12-03; MEM/print-tilt-face-up |
 | 5.3 | Every pause and head plan is computed at the print tilt. | CLAUDE.md "Print orientation" |
@@ -241,8 +242,8 @@ proportion fix to "about 40 %" (`website/yourideas3d/lib/ai/render.ts` L61, L65,
 - When he sends a G-code: `verify_gcode.py --model ... --detect --expect-pause ...` and report any missing pause.
 
 ### 9.9 Tilt vs upright
-Try the tilt first. If no 4-head plan exists there, or the plan needs more than one pause (rule 5.2a, owner
-2026-12-03, newest), plan upright and say so. The "largest tilt with ~1 mm windows" offer (grandma 12 deg, 5 pauses)
+Try the tilt first. If no 4-head plan exists there, or the plan needs more than TWO stops (rule 5.2a, owner
+2026-12-03: "2 stops: tilt"), plan upright and say so. The "largest tilt with ~1 mm windows" offer (grandma 12 deg, 5 pauses)
 was rejected by that rule. The hiker
 "I want it tilted" (2026-11-27) is superseded by the 2026-12-01 rule. Upright prints need support blockers on
 faces or "on build plate only" supports (CLAUDE.md option c).
@@ -268,8 +269,8 @@ independent second opinion in `verify_3mf.py`, always with `process=False`.
 CLAUDE.md says "man 120, woman 110, run separately". No job in `projects\` or in Codex-figurine did that; every
 couple is one 150 mm mesh (the one size-keyed pair measured 149.9 / 129.1 mm, P/separate_couple_generation/regen_v2),
 and separate generation plus joining cost about 730 credits with nothing accepted. Settlement: **a couple or
-group is generated as ONE mesh at the ordered height (150 mm unless the job says otherwise) and split per person
-afterwards (rule 5.6). Single figures and busts default to 120 mm.** OWNER CONFIRM (retires the 120/110 line).
+group is generated as ONE mesh at the ordered height (150 mm unless the job says otherwise) and printed as ONE
+piece (rule 5.6, never split without asking). Sizes: 130 / 150 / 180 only, never 120 (next paragraph).**
 
 **Sizes on sale: 130, 150 or 180 mm only (owner 2026-12-04: "We don't do 120mm our options are 130 150 180").**
 Never deliver 120 mm. Ask which size when the job does not say; the teal bust is 130. `JOB.yaml height_mm` must be one

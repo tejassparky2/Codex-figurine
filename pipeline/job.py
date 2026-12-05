@@ -16,7 +16,7 @@ product: {product}          # {products}
 style: {style}              # {styles}  (ask the owner when the job does not say)
 height_mm: {height}
 approved: approved/         # the approved render file; the only input to 3D
-printer: {{heads: 4, nozzle: 0.4, layer: 0.2, tilt_deg: -34.5, allow_upright: true}}
+printer: {{heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}}
 palette:                    # colour name -> spool on the shelf (pipeline/rules.py SHELF); hexes are filled in
   skin: Apricot
   black: Black

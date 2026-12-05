@@ -144,7 +144,7 @@ def main():
     if ins is None:
         ins = idx + 1
     seen_after = False
-    zmove = re.compile(r"^G[01].*Z[-+]?[0-9.]+")
+    zmove = re.compile(r"^G[01]\b.*\bZ[-+]?[0-9.]+")
     while a.tool is None and ins < len(lines):
         t = lines[ins].strip()
         if t.startswith(";AFTER_LAYER_CHANGE"):

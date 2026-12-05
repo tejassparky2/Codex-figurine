@@ -215,7 +215,7 @@ the gap predicts, and the render shows no bleed.
 
 Commands:
 
-    python scripts\gen_textured_for_color.py projects\livetestpproved\input1_silver_v2.png projects\livetest\models
+    python scripts\gen_textured_for_color.py projects\livetest\approved\input1_silver_v2.png projects\livetest\models
     python scripts\colorize_3mf.py models\input1_silver_v2_textured.glb ^
         --geometry models\input1_silver_v2_geometry.3mf ^
         -o models\input1_silver_v2_colored.3mf ^

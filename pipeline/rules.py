@@ -21,7 +21,8 @@ SKIN_PREVIEW_HEX = "#DEA485"    # RULES 9.10 (OWNER TO CONFIRM)
 
 HEADS = 4                       # RULES 9.14
 NOZZLE_MM = 0.4
-TILT_DEG = -34.5                # RULES 5.1
+TILT_DEG = -45.0                # RULES 5.1 (owner ~45 since 2026-12-03; was -34.5)
+LAYER_MM = 0.16                 # RULES 5.13 (owner 2026-12-05: 0.16 mm for the whole print)
 MAX_TILT_PAUSES = 2             # RULES 5.2a (owner 2026-12-03): tilt only with 0-2 printer stops, else straight
 COUNT_MARGIN_MM = 0.3           # RULES 9.3: colour counting at the tilt
 PAUSE_GAP_MIN_MM = 0.5          # RULES 9.3: refuse to export under this

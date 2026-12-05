@@ -43,7 +43,7 @@ Eye size follows the approved render's sculpt, never a recipe. Same iris radius 
 Skin previews use #DEA485 (Apricot as printed).
 
 ## 5. Print plan
-- Orientation: tilted **…°** face-up (owner default −34.5°) · upright (only if the owner says).
+- Orientation: tilted **…°** face-up (owner default about −45°, only with 0-2 stops; else upright) · upright (only if the owner says).
 - Colours per height checked at the tilt (≤ 4 at every height, 0.3 mm margin): yes / no → merge plan: …
 - Pause heights **at this tilt**: …
 - Flat soles cut for gluing: yes (≥ 80 % flat contact at 1.5 mm).

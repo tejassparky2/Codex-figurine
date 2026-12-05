@@ -2324,3 +2324,30 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   (6.9,-4.7,64.5), 4357 of its faces already changed -> mostly locked anyway.
 - NOT ADOPTED YET: needs a combined b0 run (fixtures, leaks, print subgates) vs b425444 (25/43) after the r7 worker
   frees the PC; keep only if equal-or-better with nothing lost, else revert to --mode centroid.
+
+## 2026-12-05 ~20:00 Claude-chat review of all 16 branches (owner forwarded; use only if helpful)
+Verified each claim on the repo before acting. All checked claims TRUE.
+- TRUE, OWNER DECISION: `origin/figurines-data` (pushed 2026-12-02) holds 275 images incl. customer photos
+  (`couple_army_doctor/input/customer_photo.webp`, face_ref*.jpg, `cap_bust/input/customer_render.jpg` ...) in the
+  PUBLIC repo (breaks RULES 1.7). Full fix = make the repo private (owner, GitHub settings); deleting the branch alone
+  can leave copies in forks/caches. Not touched by me.
+- TRUE, OWNER (GitHub setting): default branch is still `main` (November history); new accounts/cloud agents land there.
+- FIXED: skills figurine-split / figurine-colorize still said "split per person", "split first" and tilt -34.5 ->
+  one piece, never split without asking, pause first, ~-45 only with 0-2 stops, 0.16 mm, support enforcer, check_ready.
+- FIXED: `pipeline/rules.py TILT_DEG` -34.5 -> -45 (+ LAYER_MM 0.16); JOB.yaml template layer 0.2/-34.5 ->
+  0.16/-45; `slice_cli.py` default process 0.20 -> 0.16 (orca "0.16 Optimal", snapmaker "0.16mm Standard"), so the
+  gate slice uses the READY layer height. Existing JOB.yaml files keep their own values.
+- FIXED RULES.md: 5.1 (-45), 9.9 (upright only above TWO stops, matches 5.2a), 9.12 (no 120 mm default; one piece),
+  4.9 (catchlight on the ART's side; memory printed-eye-construction + MEMORY.md updated, copied to docs/claude_memory).
+  CLAUDE.md tilt line.
+- FIXED control characters: README `scripts\figurine.py` (form feed), legacy/insert_m600.py regex `\b` (backspace),
+  projects/livetest/README.md `\approved` (bell). CAUSE (reproduced twice while fixing): a doubled backslash sent through the agent
+  tools arrives single, so inside a Python string literal it becomes a control character (b, f, a escapes); plain
+  heredoc text is not affected. Write backslashes via chr(92) in scripts, then grep
+  -P "[\x00-\x08\x0b\x0c\x0e-\x1f]".
+- Kept for later (useful, need measurement): jaggy check as a FAIL with raggedness per ~3 mm stretch (overlaps Gemini
+  r4 hair_edge_score); views from +30 above / -20 below in the gate; per-feature print survival from verify_gcode
+  (lash, catchlight, teeth per fixture); colour at print size (150 -> 130 shrinks 0.40 mm lash to 0.35); order big
+  areas -> small parts/face last (Codex: crease cut broke G1/B4); surface-coverage score vs approved finals; F2
+  sub-triangle paint instead of cutting (prove on one test file); one slice of the shipped file; STATUS.md + weekly
+  log rollover (CLAUDE.md 26 KB + SESSION_LOG 215 KB per session); move the sculpt-trace method into scripts/.

@@ -48,16 +48,22 @@ the owner's options. Do not work around it: take it to the owner.
 
 ## Owner rules for this stage
 
-- **Zero hand-painting** (RULES 4.1). Order of remedies: (1) split into parts that each fit the 4 heads, printed
-  separately and glued on the base; (2) pause swaps at the print tilt; (3) re-plan the tilt or one part's
-  orientation; (4) merge into a shelf colour, only with the owner's OK. Paint only what is left and state its
+- **Zero hand-painting** (RULES 4.1). Order of remedies: (1) pause swaps at the print tilt, on the whole
+  piece; (2) re-plan the turn / tilt of the whole piece; (3) only then ASK the owner (split or merge into a shelf
+  colour, never without his OK). Paint only what is left and state its
   area in mm2 in the print notes.
-- **Print tilted face-up**, default -34.5 deg about X (ask for the angle or detect it from his G-code). Every pause
+- **Print tilted face-up**, about -45 deg about X, ONLY when the tilted print needs 0-2 stops, else straight (5.1-5.2a;
+  detect the angle from his G-code when he sends one). Every pause
   and head plan is computed at the tilted Z. Count colours at every height with a 0.3 mm margin: more than 4 at
   one height means no plan at that tilt; name the colliding colours and offer merge / smaller tilt / upright
   (CLAUDE.md "Print orientation"; RULES 5.1-5.5).
 - **If the tilt makes the pause plan impossible, print upright** and say so in the print notes (5.2).
-- **Several people in one model: split per person and glue on the base** (5.6).
+- **Several people: ONE PIECE exactly as Tripo made it; NEVER split without asking the owner** (5.6, owner
+  2026-12-05: "never split before asking me"). Find the pause plan on the whole piece (turn about Z x tilt scan:
+  `projects/couple_gown_sherwani/tools/orient_scan.py`). Split only for big models (the 6-person family) or when no
+  pause plan exists, and only after the owner says yes.
+- **Layers 0.16 mm for the whole print** (5.13); tilted files get a support enforcer on the base (5.12):
+  `tilt_project.py` does both; `scripts/check_ready.py` on every READY file before sending.
 - **Flat soles**: curved soles print on supports and will not glue (5.7).
 - **Base: text only**; a heart or ornament only when asked (5.8).
 - **paint_color only** (5.9). During a pause any head can be unloaded and loaded (5.10).

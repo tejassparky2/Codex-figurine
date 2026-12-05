@@ -175,7 +175,7 @@ python3 scripts/verify_3mf.py projects/$NAME/models/split/*.3mf
 ## Running a job — the menu driver
 
 ```bash
-python scriptsigurine.py
+python scripts\figurine.py
 ```
 
 One interactive menu that drives the whole pipeline. It picks or creates the
@@ -193,7 +193,7 @@ stage you actually have material for**:
 | 7 | a painted 3MF | split into parts — 30–40 credits |
 
 Shortcuts: `--job <slug>` skips the job picker, `--step N` runs one step and
-exits (`python scriptsigurine.py --job priya --step 4`).
+exits (`python scripts\figurine.py --job priya --step 4`).
 
 Already have a GLB or 3MF from elsewhere? Drop them in
 `projects/<job>/models/` as `<name>_textured.glb` and `<name>_geometry.3mf` and

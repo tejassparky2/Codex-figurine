@@ -53,7 +53,7 @@ $PY scripts/colour_cleanup.py final.npz final_clean.npz --config cleanup.json --
 $PY scripts/object_score.py holes final.npz --palette palette.json --names $J/JOB.yaml --surround black,silver
 $PY scripts/circles.py check final.npz --palette palette.json --circles circles.json
 $PY scripts/object_score.py check final.npz --palette palette.json --objects objects.json
-# 9 soles (one figure)   or   10 parts (several people: cuts soles, splits per person, cleans, checks)
+# 9 soles (one figure, AND several people: one piece). 10 parts = split per person: ONLY after the owner says yes
 $PY scripts/fig.py soles $J/JOB.yaml final.npz final_flat.npz
 $PY scripts/fig.py parts $J/JOB.yaml final.npz parts/ --person person.npy --soles
 # 11 export: 4-head plan at the print tilt, else upright, else exit 2 with the colliding colours and the options
@@ -98,8 +98,8 @@ grow / proud / cut, `--stage post` holds primitive / refit.
 
 ## Owner rules that decide the colouring (full text and sources in RULES.md)
 
-- **Zero hand-painting** (4.1): split into parts that fit 4 heads, then pause swaps at the print tilt, then
-  re-plan the tilt or a part's orientation, then merge a colour only with the owner's OK. State leftover paint in mm2.
+- **Zero hand-painting** (4.1): pause swaps at the print tilt on the whole piece, then re-plan the turn / tilt,
+  then ASK the owner (split or merge a colour only with his OK). State leftover paint in mm2.
 - **Palette only from shelf spools** (4.2). Skin prints pale peach-beige; see RULES 9.10 for the hexes.
 - **Mouth** (4.3): never black inside, no smile lines, teeth = one smooth white crescent pinned at the corners,
   lips stay skin, no pink or grey.
@@ -109,13 +109,17 @@ grow / proud / cut, `--stage post` holds primitive / refit.
 - **Colour from geometry and the approved art**; the Tripo texture is evidence only; hidden walls and undersides
   take the colour of their object (4.7).
 - **Eyes, Pixar** (4.9): white almond = the sculpted opening; big round BLACK iris 0.52 x opening height, clipped
-  by both lids; one white catchlight upper right; thick black upper lash; never brown; never texture eyes.
+  by both lids; one white catchlight on the ART's side, same side on both eyes; thick black upper lash; never brown; never texture eyes.
 - **Eyes, semi-realistic** (4.10): never enlarged; black iris 0.8 x visible opening, clipped by the lids; equal in
   both eyes; thin upper lash; NO catchlight; traced on the grey sculpt; turned heads designed in the face frame.
 - **Bindi, tilak, mole** = flat paint, never a bump (3.6). **5 fingers** on every hand, checked on the mesh (3.4).
-- **Print tilted face-up**, default -34.5 deg; every pause and head plan at the tilted Z; if no 4-head plan exists
-  at the tilt, print upright and say so; several people = split per person and glue on the base (5.1-5.6;
-  CLAUDE.md "Print orientation").
+- **Print tilted face-up** about -45 deg only with 0-2 stops, else straight; every pause and head plan at the
+  tilted Z; 0.16 mm layers for the whole print; support enforcer on the base (5.1-5.13; CLAUDE.md "Print
+  orientation").
+- **Several people: ONE PIECE exactly as Tripo made it; NEVER split without asking the owner** (5.6, owner
+  2026-12-05: "never split before asking me"). Find the pause plan on the whole piece (turn about Z x tilt scan:
+  `projects/couple_gown_sherwani/tools/orient_scan.py`). Split only for big models (the 6-person family) or when no
+  pause plan exists, and only after the owner says yes.
 - **Flat soles**, at least 80 % of the footprint (5.7). **paint_color only**, never colorgroup or basematerials (5.9).
 - **Previews** (section 7): filament colours and designed eyes, never the Tripo texture; flat-lit; hero = straight
   front; always the 4-side turnaround; plain studio sweep, no props.
