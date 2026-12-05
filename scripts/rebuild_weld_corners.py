@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from functools import partial
 import json
 from pathlib import Path
 
@@ -106,18 +107,22 @@ def violation_count(audit):
     return sum(value for part in audit.values() for value in part.values())
 
 
-def recover(arrays, bed=DEFAULT_BED, optimize_clusters=False):
+def recover(arrays, bed=DEFAULT_BED, optimize_clusters=False, extend_ring=False):
     audit = _audit(arrays["v"], arrays["f"], bed)
     result, report = arrays, {"before": audit, "passes": []}
-    fallback = None
+    fallback = expanded = None
     if optimize_clusters:
         from weld_cluster_optimize import optimize
         fallback = optimize
-    for _ in range(3 if optimize_clusters else 1):
+        if extend_ring:
+            expanded = partial(optimize, max_step=8.0)
+    for step in range(3 if optimize_clusters else 1):
         if violation_count(audit) == 0:
             break
         candidate, contractions = contract(result, bed)
-        candidate, separation = _separate_weld_groups(candidate, bed, fallback=fallback)
+        candidate, separation = _separate_weld_groups(
+            candidate, bed, fallback=fallback, expand_fallback=expanded if step > 0 else None
+        )
         tested = _audit(candidate["v"], candidate["f"], bed)
         improving = violation_count(tested) < violation_count(audit)
         report["passes"].append({"contractions": contractions, "separation": separation,
@@ -142,12 +147,13 @@ def main():
     parser.add_argument("target", type=Path)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--optimize", action="store_true")
+    parser.add_argument("--extend-ring", action="store_true")
     args = parser.parse_args()
     if args.target.exists() or args.report.exists():
         parser.error("use fresh output paths")
     with np.load(args.source) as source:
         arrays = {key: source[key] for key in source.files}
-    repaired, report = recover(arrays, optimize_clusters=args.optimize)
+    repaired, report = recover(arrays, optimize_clusters=args.optimize or args.extend_ring, extend_ring=args.extend_ring)
     args.report.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report), flush=True)
     if not report["ok"]:

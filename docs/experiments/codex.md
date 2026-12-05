@@ -2,7 +2,7 @@
 
 ## Proposal for review
 
-Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Source tests verify the old failure, preservation of face attributes and area, clean welds, and exact 3MF readback. The final r15 archive still fails the topology certificate.
+Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Source tests verify the old failure, preservation of face attributes and area, clean welds, and exact 3MF readback. The offline archive repair also produced a clean late-family r15 NPZ using the expanded incident-ring solve.
 
 Review the optional `ROUND_GARMENT=1` fast-pass flag. It traces the round sculpted foot of supported garment accents and leaves other shapes to the existing paint path. It removed the entire 0.368 mm² gold leak in `r6.G6`, raising b0 from 15/43 to 16/43 with none lost. The early couple also gained G6, and all four holdouts kept every passing fixture, object score, and per-part leak and island count. The b0 groom remains under the face limit at 951,984 and passes the weld audit. The full sliced timing is a separate check.
 
@@ -309,12 +309,15 @@ The tracked family contour entry point now calls the shared cut. The two stress 
 | Link-safe corner contraction, greedy separation | 110 / 33 / 0 | 106 / 45 | WITHHELD / unavailable | 72.7 s / 72.2 s / 20% |
 | Contraction with winding-preserving local optimisation | 22 / 20 / 0 | 18 / 21 | WITHHELD / unavailable | 77.1 s / 76.5 s / 25% |
 | Mixed-axis separation with a second contraction pass | 6 / 4 / 0 | 8 / 5 | WITHHELD / unavailable | 91.0 s / 90.6 s / 15% |
+| Mixed axes with expanded incident ring | 0 / 0 / 0 | 0 / 0 | Topology PASS, output written | 91.6 s / 91.4 s / 14% |
 
 The contraction passed the link and material-area constraints for 2,012 edges, removing 4,024 sliver rows. Optimisation resolved 58 additional groups while maintaining zero indexed nonmanifold and open edges. None of the withheld candidates was scored on circles, object checks, or autocheck because no candidate qualified for export.
 
 Pair-specific separation axes resolved another 11 clusters and left two. The largest net material area change was 0.000115 mm². Two of the last edge contractions failed the link condition and the other two would reverse an incident face. The next recovery test lets the residual groups redistribute submicron motion to their incident ring.
 
-Before Round 4 the guarded non-slicing suite passed 349/349 across nine scripts. The two slicing suites were deferred while the shared slicer was occupied.
+The expanded ring solved both residual groups while preserving indexed winding. The before/after rows were 6,834,330 → 6,830,306, with 0.000114396 mm² maximum net material-area change. The written NPZ passed all nine model and plate defect counts including indexed open and nonmanifold edges. Run the offline recovery with `scripts/rebuild_weld_corners.py INPUT.npz OUTPUT.npz --extend-ring --report AUDIT.json`.
+
+Before Round 4 the guarded non-slicing suite passed 349/349 across nine scripts. The two slicing suites were deferred while the shared slicer was occupied. After the changes the full guarded suite passed **406/406** including gate 19/19, fragile 32/32, and Round 4 6/6.
 
 ### Clothes min-cut on b0
 

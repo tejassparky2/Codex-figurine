@@ -13,7 +13,7 @@ CLEARANCE = 1.025
 MAX_PAINT_DELTA_MM2 = 0.0002
 
 
-def optimize(v, changed, nearby, triangles, labels):
+def optimize(v, changed, nearby, triangles, labels, *, max_step=MAX_STEP):
     others = np.setdiff1d(np.union1d(nearby, triangles.ravel()), changed)
     ids = np.r_[changed, others]
     local = {int(key): i for i, key in enumerate(ids)}
@@ -66,7 +66,7 @@ def optimize(v, changed, nearby, triangles, labels):
     constraints = -jac0[linear] / lengths[linear, None]
     bounds_orient = ((orient(baseline) - min_face) / lengths)[linear]
     diff = p[None] - p[:n, None]
-    ij = np.argwhere(np.max(np.abs(diff), axis=2) <= 2 * MAX_STEP + CLEARANCE)
+    ij = np.argwhere(np.max(np.abs(diff), axis=2) <= 2 * max_step + CLEARANCE)
     ij = ij[ij[:, 0] < ij[:, 1]]
     if not len(ij):
         return None
@@ -76,7 +76,7 @@ def optimize(v, changed, nearby, triangles, labels):
     lp_base = np.r_[np.c_[constraints, np.zeros(len(constraints))], limit]
     lp_rhs = np.r_[bounds_orient, np.zeros(2 * width)]
     objective = np.r_[np.zeros(width), 1.]
-    box = [(-MAX_STEP, MAX_STEP)] * width + [(0, MAX_STEP)]
+    box = [(-max_step, max_step)] * width + [(0, max_step)]
 
     def separation(indices, axes, signs):
         left, right = ij[indices].T
@@ -93,7 +93,7 @@ def optimize(v, changed, nearby, triangles, labels):
 
     def certify(x, sep, bound):
         if np.any(orient(x) < min_face * 0.9):
-            lim = Bounds(-MAX_STEP, MAX_STEP)
+            lim = Bounds(-max_step, max_step)
             fold = NonlinearConstraint(lambda u: orient(u) / lengths, min_face / lengths, np.inf,
                                        jac=lambda u: jac(u) / lengths[:, None])
             q = points(x)

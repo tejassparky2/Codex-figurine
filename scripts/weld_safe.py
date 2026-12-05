@@ -202,7 +202,7 @@ def _normals_with_vertex(vertices, faces, vertex, old):
     return np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
 
 
-def _separate_weld_groups(arrays, bed, fallback=None):
+def _separate_weld_groups(arrays, bed, fallback=None, expand_fallback=None):
     """Try simultaneous sub-micron separation at pinches with valid indexed triangles."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
@@ -291,6 +291,21 @@ def _separate_weld_groups(arrays, bed, fallback=None):
                 if trial is not None:
                     v[changed] = trial
                     report["optimized"] = report.get("optimized", 0) + 1
+                    continue
+            if expand_fallback is not None:
+                # Let the last pinches redistribute motion to the incident
+                # ring, including faces on its far side in the constraints.
+                neighbours = np.setdiff1d(np.unique(adjacent), changed)
+                distance = cKDTree(v[changed]).query(v[neighbours])[0]
+                order = np.argsort(distance, kind="stable")
+                expanded = np.r_[changed, neighbours[order[:6]]]
+                enlarged_rows = np.flatnonzero(np.isin(f, expanded).any(axis=1))
+                close = tree.query_ball_point(v[expanded], 0.003)
+                nearby = np.setdiff1d(np.unique(np.concatenate(close)), expanded)
+                trial = expand_fallback(v, expanded, nearby[used[nearby]], f[enlarged_rows], labels[enlarged_rows])
+                if trial is not None:
+                    v[expanded] = trial
+                    report["expanded"] = report.get("expanded", 0) + 1
     return {**arrays, "v": v}, report
 
 
