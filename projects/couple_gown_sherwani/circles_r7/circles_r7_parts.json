@@ -1,0 +1,295 @@
+{
+ "job": "",
+ "palette": {},
+ "fixtures": [
+  {
+   "id": "r7-r7bride-1",
+   "round": 7,
+   "note": " (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+   "at": [
+    4.633,
+    -10.35,
+    96.075
+   ],
+   "radius": 3.12,
+   "view_dir": [
+    0.342,
+    0.9397,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "projects/couple_gown_sherwani/circles_r7/shot_bride.jpg",
+    "pixel": [
+     846.4,
+     288.2
+    ]
+   }
+  },
+  {
+   "id": "r7-r7bride-2",
+   "round": 7,
+   "note": " (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+   "at": [
+    -7.645,
+    -14.971,
+    91.203
+   ],
+   "radius": 3.06,
+   "view_dir": [
+    0.342,
+    0.9397,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "projects/couple_gown_sherwani/circles_r7/shot_bride.jpg",
+    "pixel": [
+     779.3,
+     317.6
+    ]
+   }
+  },
+  {
+   "id": "r7-r7bride-3",
+   "round": 7,
+   "note": " (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+   "at": [
+    -19.847,
+    -11.351,
+    87.456
+   ],
+   "radius": 2.5,
+   "view_dir": [
+    0.342,
+    0.9397,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "projects/couple_gown_sherwani/circles_r7/shot_bride.jpg",
+    "pixel": [
+     692.4,
+     342.9
+    ]
+   }
+  },
+  {
+   "id": "r7-r7bride-4",
+   "round": 7,
+   "note": " (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+   "at": [
+    0.004,
+    -7.182,
+    65.249
+   ],
+   "radius": 1.59,
+   "view_dir": [
+    0.342,
+    0.9397,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "projects/couple_gown_sherwani/circles_r7/shot_bride.jpg",
+    "pixel": [
+     810.0,
+     494.9
+    ]
+   }
+  },
+  {
+   "id": "r7-r7bride-5",
+   "round": 7,
+   "note": " (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+   "at": [
+    -18.142,
+    -4.904,
+    56.117
+   ],
+   "radius": 4.79,
+   "view_dir": [
+    0.342,
+    0.9397,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "projects/couple_gown_sherwani/circles_r7/shot_bride.jpg",
+    "pixel": [
+     689.8,
+     556.5
+    ]
+   }
+  },
+  {
+   "id": "r7-r7groom-1",
+   "round": 7,
+   "note": " (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+   "at": [
+    22.528,
+    -14.464,
+    115.052
+   ],
+   "radius": 2.12,
+   "view_dir": [
+    0.342,
+    0.9397,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "projects/couple_gown_sherwani/circles_r7/shot_groom.jpg",
+    "pixel": [
+     967.8,
+     162.6
+    ]
+   },
+   "more_at": [
+    [
+     28.68,
+     -5.475,
+     115.64
+    ],
+    [
+     23.567,
+     -5.894,
+     114.506
+    ],
+    [
+     31.282,
+     -4.402,
+     116.299
+    ],
+    [
+     21.033,
+     -5.332,
+     114.017
+    ],
+    [
+     18.509,
+     -4.09,
+     113.596
+    ],
+    [
+     33.946,
+     -2.476,
+     117.052
+    ],
+    [
+     16.013,
+     -1.266,
+     113.331
+    ],
+    [
+     36.618,
+     -0.605,
+     117.802
+    ]
+   ]
+  },
+  {
+   "id": "r7-r7groom-2",
+   "round": 7,
+   "note": " (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+   "at": [
+    35.12,
+    -16.08,
+    96.229
+   ],
+   "radius": 1.79,
+   "view_dir": [
+    0.342,
+    0.9397,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "projects/couple_gown_sherwani/circles_r7/shot_groom.jpg",
+    "pixel": [
+     1049.0,
+     289.5
+    ]
+   },
+   "more_at": [
+    [
+     37.644,
+     -2.794,
+     95.369
+    ],
+    [
+     36.776,
+     -2.586,
+     94.5
+    ],
+    [
+     43.879,
+     11.802,
+     101.93
+    ]
+   ]
+  },
+  {
+   "id": "r7-r7groom-3",
+   "round": 7,
+   "note": " (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+   "at": [
+    16.357,
+    -8.312,
+    94.311
+   ],
+   "radius": 1.53,
+   "view_dir": [
+    0.342,
+    0.9397,
+    0.0
+   ],
+   "expect": {
+    "kind": "todo"
+   },
+   "source": {
+    "image": "projects/couple_gown_sherwani/circles_r7/shot_groom.jpg",
+    "pixel": [
+     914.2,
+     302.6
+    ]
+   },
+   "more_at": [
+    [
+     17.529,
+     -1.781,
+     95.806
+    ],
+    [
+     18.922,
+     -1.957,
+     92.86
+    ],
+    [
+     19.64,
+     -1.489,
+     91.42
+    ],
+    [
+     16.862,
+     -0.771,
+     97.345
+    ]
+   ]
+  }
+ ]
+}

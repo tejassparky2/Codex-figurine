@@ -1,6 +1,6 @@
 ---
 name: pause-before-split
-description: "Owner rule 2026-12-05: if a pause/swap plan exists, print the whole model / all people together with pauses; split into separate prints only when no plan exists"
+description: "Owner rule 2026-12-05: NEVER split a model without asking; print couples/families as ONE PIECE exactly as Tripo made it (not even separate objects on one plate); find the pause plan by turning + tilting the whole piece"
 metadata:
   type: feedback
 ---
@@ -20,3 +20,12 @@ together. Split only when no plan exists. Never answer "can't" from a colour cou
 Related: [[minimize-hand-painting]].
 
 **Owner, 2026-12-05 (follow-up):** "Why you split when pause can work we always work on pause right even for family of 3 only splitted family of 6 because there were 6 peoples". Pause and swap is the NORMAL way (family of 3 printed together with pauses); the family 70th was split only because it had 6 people. The couple was split by mistake: I applied the 2026-12-01 "split per person" rule without running the planner on the whole couple first.
+
+**OWNER RULE, 2026-12-05 ~17:05 (strongest):** "no not like this the same way it come from tripo the same way we printed family of 3 why you spliting them even in same place please stop hallucinating"; "i mean oone piece like this not spilitted in plate please see how we manage couples and family before we never did splitting we only did it for family 6"; "But who said you to split never split before asking me".
+- NEVER split a model (into parts, or into separate objects on one plate) without asking the owner first. Couples and
+  the family of 3 were always printed as ONE PIECE, exactly as Tripo made it. Only the 6-person family was split.
+- My mistake: I moved the groom 28 mm aside to get a 1-stop plan; the owner rejected it.
+- When the whole piece has no plan at the default turn/tilt, scan turn about Z x tilt (`projects/couple_gown_sherwani/
+  tools/orient_scan.py`) before proposing anything else. Couple r6 one piece: no plan at turn 0 for any tilt -60..+30
+  (groom collar purple overlaps the eyes' white); turn 20 deg + tilt -45 = 1 stop (T3 purple -> white, window
+  82.7-88.6 mm), both faces still pointing up (up-ness groom 0.49, bride 0.63).

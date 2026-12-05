@@ -2271,3 +2271,34 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   - Leaving legacy face `smooth` entries in run-local `cleanup.json` on `b0` (`gem_b0` got `18/43` and dipped `r5.N2` `rms 0.046 mm`) -> stripping face-only entries restored `21/43` with 0 lost.
 - **Verification:** All 10 head sheets (4 early jobs) + `gem2_b0`/`gem2_d800` 8-yaw close-ups visually inspected; **all 8 selftest suites pass (411/411, 0 failed)**: `selftest` 25/25, `selftest_p2` 105/105, `selftest_gate` 19/19, `selftest_pipeline` 99/99, `selftest_build` 49/49, `selftest_consolidate` 25/25, `selftest_fragile` 32/32, `selftest_face_trace` 57/57.
 - **Next:** Ready for review & integration of `face_trace.py` (all 5 stages) into the combined F1 runner (`run_fast_combo.sh` alongside Claude's `small_parts` and Codex's cleanup/garment passes).
+
+## 2026-12-05 ~18:30 couple ONE PIECE as Tripo made it (owner: never split without asking)
+- Owner rejected the side-by-side one-plate file (groom moved 28 mm): "the same way it come from tripo ... never split
+  before asking me". Deleted it. Rule saved (RULES 5.6, CLAUDE.md, memory pause-before-split).
+- Whole couple unmoved (r6 parts back in place; their only cut is a 70 mm2 face at the gown hem / groom shoe, z ~12):
+  NO 4-head plan at turn 0 for any tilt -60..+30 (groom collar purple overlaps the eyes' white: at -45, 32.7 mm2 of
+  purple reaches 90.72 mm where white starts). `tools/orient_scan.py`: turn about Z 10-40 deg + tilt -30..-60 = 1 stop.
+  Chosen turn 20 + tilt -45: window 82.7-88.6 mm, faces up-ness groom 0.49 / bride 0.63 (turn 0: 0.47 / 0.77).
+- First file failed print_gate (10,680 non-manifold edges: the two glue caps touching). `tools/rejoin_cut.py`: drop
+  14,184 cap faces, weld the cut loops (1,370 exact twins + 6 within 0.175 mm), 6 collapsed faces dropped -> 0 open,
+  0 non-manifold edges, 5,160,760 faces.
+- `one_plate_npz.py --in-place --turn 20` -> `rejoin_cut.py` -> `fig.py export --tilt -45` (T1 Yellow, T2 Black, T3
+  Purple -> Pure White at 85.65 mm, T4 Apricot) -> `tilt_project.py --pause 85.65:3` ->
+  models/print_ready/Couple-OnePiece-130mm-U1-tilt45-READY.3mf (enforcer 35,994 faces / 3,665.5 mm2).
+  verify_3mf PASS; print_gate --slice PASS; Orca CLI 720 layers all 0.16, 1 M600 at Z 85.64 (12 h 37 into the print),
+  15 h 25, 184.1 g (Yellow 76.5, Black 44.9, Purple/White 39.7, Apricot 23.1). 4 "Potentially lost branch" tree-support
+  warnings (bride's own file had 1): owner to look at the supports in Orca.
+- Preview renders/one_piece/hero_front.png: one piece, holding hands, white eyes + teeth on both.
+- Codex round 5 (cf9bbf9) re-checked: 26/43 confirmed with the frozen circles. Gemini round 3 (c4b8bfc) re-checked:
+  21/43 on gem2_b0 and gem2_d800 (parts130 npz). Next: combine Gemini face_trace into combine/f1 (expected union ~32).
+
+## 2026-12-05 ~18:50 couple r7: owner circled 8 spots, "Hairs looks jagged" (on the one-piece hero)
+- Screenshots -> `circles.py from-screenshot` (ref = renders/one_piece/hero_front.png, view = its ortho box) ->
+  `circles_r7/circles_turned.json` -> rotated back by -20 deg about Z -> `circles_r7/circles_r7_parts.json` (parts frame,
+  expect todo). Close-ups: circles_r7/close/montage.png. Spots: bride temple by L eye, R inner eye / nose bridge, R ear +
+  earring, L underarm, R inner arm by the cape; groom whole forehead hairline, L ear + sideburn + mouth-corner beard,
+  R cheek beard edge.
+- Gemini face_trace not applied directly: it runs on the 150 mm whole with parent/rgb, the r6 parts are hand-edited
+  130 mm parts (risk to the 43 fixtures). Opus xhigh worker started on r7 (folder color_r7/, output models/parts_r7),
+  brief: keep 43/43 + the 8 new, SCULPT_TRACE_METHOD, may adapt face_trace stage5_hairline / stage4_beard.
+- Not sent: the one-piece READY file stays r6 colour until r7 passes; it will be rebuilt from r7 (same turn 20 + tilt 45).
