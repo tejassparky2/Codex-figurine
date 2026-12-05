@@ -2406,3 +2406,6 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 - Open: bride B4 skin wedge between necklace and strap is sculpt (art has the cape closer to the neck); B3 pink lobe
   inside the curl = shoulder seen through the hair loop (geometry).
 - Independent check_ready (me, 23:10): PASS, same numbers (1 M600 Z 85.64 at 12 h 32, 720 layers, 15 h 20).
+
+## 2026-12-05 ~23:30 Family: boy printed (owner "boy printed give next fam member") -> Grandma READY SENT
+- Sent models/print_ready/Family70-Grandma-U1-straight-READY.3mf (straight, 2 stops in the file, check_ready PASS). Mom READY was sent earlier for the night.
