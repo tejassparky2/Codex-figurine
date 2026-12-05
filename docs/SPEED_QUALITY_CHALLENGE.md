@@ -509,3 +509,19 @@ the speed items last. Keep a speed change only if every quality number stays equ
 target (Gemini ~15 s face stage, Codex < 6 min run) would cost any quality, miss the time target and report it with
 numbers. See docs/SPEED_QUALITY_CHALLENGE.md "Quality first, then speed".
 ```
+
+## Gemini round 4 and Codex round 6 (2026-12-05 evening)
+Why: the owner circled the couple r6 again, "Hairs looks jagged" (projects/couple_gown_sherwani/circles_r7/): all 43
+fixtures passed, so the gate never saw it. And new owner rules: every print 0.16 mm; NEVER split a model without
+asking (couples and families print as ONE piece, as Tripo made it).
+- Gemini round 4: (1) scripts/hair_edge_score.py, a whole-head skin|black edge check (wiggle, notches, slivers) that
+  must flag the 8 r7 circles + the groom hairline on color_r6/out, with false flags measured on approved prints; in
+  fig.py gate as WARN. (2) face fixtures no lane passes: r5.G1, r5.B2, r5.N1, r5.N4, r6.B1 on b0. (3) face_trace
+  polish-only mode for finished 130 mm parts (src, no parent), tested on a COPY of couple r6.
+- Codex round 6: (1) three-way combine: Gemini face_trace in run_fast_combo.sh, its protect mask in the decided-face
+  mask; target >= 32/43 on b0 and d800, 0 lost, both print subgates PASS. (2) one-piece export for groups: turn x
+  tilt scan in fig.py export (from tools/orient_scan.py + rejoin_cut.py), tilt_project --turn; couple check turn 20 +
+  tilt -45 = 1 stop, window 82.7-88.6. (3) r5.S3, r5.S7, r6.G4, r6.G8 without new unprotected islands.
+- Both: do not touch couple color_r7 / models/parts_r7 (worker running); waitfor.py --ram 3, one heavy job at a time.
+- Owner answer to Codex 2026-12-05 ~17:40 (question: temporary split copies to compare with the historical per-part
+  gates): see OWNER_REQUESTS.md. Benchmark splits stay in the agent's worktree only; every printable output is ONE piece.
