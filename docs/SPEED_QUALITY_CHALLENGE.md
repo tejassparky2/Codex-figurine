@@ -460,6 +460,12 @@ cut at first re-cut the watch rim (88 -> 65 % gold) and the left necklace (clean
 (faces the small-parts stage changed, grown 0.6 mm, OR-ed with your forehead mask) fixed the necklace. Only the
 crease cut reads that mask; the npz `protect` is unchanged, so autocheck still sees those faces.
 
+Owner rule (2026-12-05): quality first, then speed. "Well quality perfection first then speed don't kill quality
+for speed both important but quality first". Do items 1-4 (quality) before item 5 (speed). Keep a speed change only
+if every quality number stays equal or better on every job: fixtures (none lost), undeclared leaks, unprotected
+islands, both print subgates, and the close-ups from all sides. If the time target would cost any quality, miss the
+time target and report it with numbers. See docs/SPEED_QUALITY_CHALLENGE.md "Quality first, then speed".
+
 Start:
 - git fetch origin; git merge origin/combine/f1 (it already contains origin/figurines and your 5f51f6a).
 - From now on work on run_fast_combo.sh, so the scores stack. Read projects/couple_gown_sherwani/f1/claude_parts/
@@ -484,9 +490,10 @@ Start:
    passed on the uncompacted fast_b0. Find out whether compact_paint coarsens the wrist; if so, fix it in
    compact_paint (for example keep subdivisions near thin raised parts), not by moving the circle.
 
-5. Speed: the gate is the biggest stage (193 s wall in your run, 313 s in combo under load, of 6-9 min). Make it
-   faster without dropping a check (parallel slices when RAM allows, reuse work between autocheck and print_gate).
-   Target: the whole combined run under 6 min. Time every stage with scripts/bench.py.
+5. Speed, only after 1-4 and only without losing quality: the gate is the biggest stage (193 s wall in your run,
+   313 s in combo under load, of 6-9 min). Make it faster without dropping a check (parallel slices when RAM allows,
+   reuse work between autocheck and print_gate). Target: the whole combined run under 6 min, but never at the cost
+   of a fixture, a leak, an island or a visible edge. Time every stage with scripts/bench.py.
 
 6. Report in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks raw/reviewed, seconds) per run,
    with numbers and what failed. Update "Proposal for review", commit specific paths only, push codex/pipeline. Never
