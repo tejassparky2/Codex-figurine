@@ -202,3 +202,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   (442 layers, pause layer 245); the hand is mom's hand, printed on the boy on purpose.
 - 2026-12-05 ~15:30 "Well quality perfection first then speed don't kill quality for speed both important but quality
   first" -> rule in docs/SPEED_QUALITY_CHALLENGE.md (goal + scoring), memory quality-first-then-speed.
+- 2026-12-05 ~16:00 "If not useful or making worst don't use them we always go towards improving and perfecting" -> rule added to memory quality-first-then-speed; old-repo tools stay reference only (crease-fraction check kept out).
