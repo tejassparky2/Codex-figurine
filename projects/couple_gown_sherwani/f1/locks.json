@@ -1,0 +1,8 @@
+{"_doc": "F1 relief locks for the couple, WHOLE 150 mm frame (x, y, z boxes; camera looks along +y = front). Boxes from color/r5/ops_r5f.json (B3/B5/B6/G8) and declared.json (buttons x 23-31, z 60-98). Applied by scripts/f1/relief_lock.py to the face labels before the contour split.",
+ "locks": [
+  {"name": "bride L bangles", "box": [2.5, 11.5, -40, 10, 70.5, 78.5], "relief": [0.15, 5], "rsig": 1.0, "from": [0], "to": 3, "person": 0, "min_mm2": 0.5},
+  {"name": "bride R bangles", "box": [-18.5, -9.5, -40, 10, 54.5, 61.5], "relief": [0.15, 5], "rsig": 1.0, "from": [0], "to": 3, "person": 0, "min_mm2": 0.5},
+  {"name": "bride necklace", "box": [-19.5, -0.5, -40, 10, 85.5, 92.5], "relief": [0.12, 5], "rsig": 0.8, "from": [0], "to": 3, "person": 0, "min_mm2": 0.5},
+  {"name": "groom watch dial", "box": [37, 44, -40, 10, 56.5, 63.5], "relief": [0.2, 5], "rsig": 1.0, "from": [1], "to": 3, "person": 1, "hull": true, "min_mm2": 1.0, "max_mm2": 20},
+  {"name": "groom buttons", "box": [23, 31, -40, 10, 60, 98], "relief": [0.2, 5], "rsig": 1.0, "from": [4, 1], "to": 3, "person": 1, "hull": true, "min_mm2": 0.5, "max_mm2": 8}
+ ]}

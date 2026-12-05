@@ -16,6 +16,8 @@ $PY s_brows2.py work/st_hair work/st_hb    # (e) the four brows on their sculpte
 $PY s_spots.py work/st_hb work/st_eye eyes     # bride protect = designed eye only (eyeprot.py); B1 / B1s / B4 eye corners
 $PY s_spots.py work/st_eye work/st_beard beard # (g) G3 beard edge; G4 beard | collar (fixture-safe line + notch curve)
 $PY s_spots.py work/st_beard work/st_cuff cuff   # (h) G5 skin spikes into his right cuff (smooth3d on a crop)
-LAST=work/st_cuff
+$PY s_acfix.py work/st_cuff work/st_acfix   # (i) gate autocheck: necklace ends N1 / N2 filled solid on the mesh
+$PY s_b1k.py work/st_acfix work/st_b1k   # (k) r6.B1 her right temple: one designed straight skin|black line + flick end
+LAST=work/st_b1k
 cp $LAST/bride.npz $LAST/groom.npz out/
 $PY -c "import r6, numpy as np; [print(p, len(np.load('out/%s.npz' % p)['f']), r6.edge_stats(np.load('out/%s.npz' % p)['f'])) for p in ('bride', 'groom')]"

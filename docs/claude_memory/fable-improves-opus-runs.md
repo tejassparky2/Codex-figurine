@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
-  modified: 2026-12-01T19:29:06.604Z
+  modified: 2026-12-04T23:46:43.699Z
 ---
 
 Owner (2026-12-02): "I want fable to improve pipeline not work on it, working is your job, improving is fable's" and
@@ -24,5 +24,7 @@ Owner (2026-12-02): "I want fable to improve pipeline not work on it, working is
 **How to apply:** when briefing Fable, scope it to the pipeline, not the current job. Pass the live job's circles only as test cases among others. Design doc: docs/WORKFLOW_V2.md, docs/RULES.md. Tools so far: scripts/circles.py (owner circles → fixtures on the exported 3MF), scripts/object_score.py. Related: [[measure-colour-rounds]], [[keep-improving-coloring]].
 
 **Update (owner, 2026-12-04, moving to the other account):** "replace opus extra effort with fable because fable take all usage at once but that method worked". Keep the family-70th method and split (coordinator + one worker on the live model, own folder, model-specific tools, REPORT.md, coordinator verifies/exports), but run the worker as **Opus at extra-high effort** (`Agent model: "opus", effort: "xhigh"`), not Fable. Method + brief template: docs/SCULPT_TRACE_METHOD.md.
+
+**Result (2026-12-05):** the Opus xhigh worker took the couple r6 to GATE PASS (43/43). Its last spot (bride temple, no sculpted crease) passed only with a DESIGNED straight line (plane through the edge ends + mean normal), after a day of snapping/smoothing failed; see docs/SCULPT_TRACE_METHOD.md rules.
 
 **Update (owner, 2026-12-04 late):** "Not only fable sessio opus or agent opus anyon can make model related code if it helps". Model-specific code for a live job is allowed for ANY session or agent (main Opus session, Opus agent, Fable) whenever it helps the output; keep it in the job folder and log it.

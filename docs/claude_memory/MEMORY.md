@@ -1,6 +1,6 @@
 - [u1-per-toolhead-zoffset](u1-per-toolhead-zoffset.md) — Snapmaker U1 prints with gaps after a firmware update — the fix is per-toolhead z_offset…
 - [figurines-stage-specific-paths](figurines-stage-specific-paths.md) — In the figurines repo, stage specific paths — never `git add -A`, the user…
-- [figurines-live-api-status](figurines-live-api-status.md) — Tripo API key returns 403; generation goes through the web account in Chrome
+- [figurines-live-api-status](figurines-live-api-status.md) — Tripo API key 403; Studio web account (Chrome auto-downloads; pane shows Save dialog); keep ORIGINAL downloads (re-export = new sha1); Tripo Studio MCP added (same credits, no free retries)
 - [printer-snapmaker-u1](printer-snapmaker-u1.md) — Target printer is a Snapmaker U1 (4 toolheads, up to 5 colours), not a Bambu — but the whole…
 - [tripo-fails-truncated-crops](tripo-fails-truncated-crops.md) — Tripo cannot rebuild a figure the art cuts off; flat relief keychains are built from the image, not Tripo
 - [glb-often-printable-skip-convert](glb-often-printable-skip-convert.md) — Weld Tripo's GLB and count open edges before paying for convert_model; it is often already watertight
@@ -31,7 +31,7 @@
 - [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot upper-right + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Normal previews, not shadow](previews-normal-not-shadow.md) — send flat-lit front/hero renders; make features read without AO (e.g. dark inside a mouth cut)
-- [Print tilted face-up](print-tilt-face-up.md) — tilt ~45° face up only if 0-2 stops, else STRAIGHT; count pauses with a minimising planner; multi-person: split + glue; ALWAYS paint a support enforcer on the base of tilted files; 0.20 body + 0.16 from the face up (owner 2026-12-04)
+- [Print tilted face-up](print-tilt-face-up.md) — tilt ~45° face up only if 0-2 stops, else STRAIGHT; count pauses with a minimising planner; multi-person: split + glue; ALWAYS paint a support enforcer on the base of tilted files; 0.20 body + 0.16 from the face up (owner 2026-12-04); READY files must list layer_height in different_settings_to_system or the Orca GUI slices all 0.16 (verify_3mf checks)
 - [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
 - [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
 - [Fit geometry per model](fit-geometry-per-model.md) — re-fit glass radius/head pose on every new mesh; decal_refine for irises and teeth
@@ -53,3 +53,4 @@
 - [Check the sides, not only the front](check-sides-not-only-front.md) — close-ups at yaw 0/±35/±60/±90 of every head + hand before sending; front-only missed side faults (RULES 4.8c)
 - [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap, crop/splice); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)
 - [Printproof 3MF decoder](printproof-3mf-decoder.md) — installed C:\Users\tejas\tools\printproof: independent 3MF paint -> GLB check (matched our labels exactly) + G-code as-printed GLB; DitherForge rejected (dithers)
+- [PC memory crashes](pc-memory-crashes.md) — 2026-12-05 two Claude Code crashes at ~full commit memory; page file 16-32 GB; waitfor --ram 3, one heavy job each, gates in background, read all logs before re-running

@@ -1,0 +1,10 @@
+name	wall_s	cpu_s	others_pct	gpu_pct	lock_wait_s	exit
+wait_ram	0.4	0.0	100	2	0.0	0
+segment	6.4	5.2	99	8	0.0	0
+label	18.2	17.0	92	0	0.0	0
+beard_collar	7.0	7.6	91	0	0.0	0
+eyes	4.7	4.4	86	0	0.0	0
+beard2d	2.1	1.8	93	18	0.0	0
+whole_model	35.9	35.8	83	1	0.0	0
+finalize	6.7	6.2	84	0	0.0	0
+cleanup	148.6	159.8	86	2	0.0	1

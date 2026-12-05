@@ -263,3 +263,213 @@ Still failing: r5.S6 watch rim (coordinator decision in group G7: the gold rim w
 old point is no longer gold) and r6.B1 (her right temple / cheek hair edge: wiggle 0.64 -> 0.22 rad/mm, 7 fragments
 over 11.3 mm -> 1 over 4.4 mm; what is left is the U-turn round the protected lower-lid flick tip plus a 0.3 mm step).
 Full tables: `work/fx_r5u_final.txt`, `work/fx_out_final.txt`.
+
+## (i) Gate fixes after the r6 export (coordinator 2026-12-05: gate FAIL)
+Gate log `../models/parts_r6/gate_r6.log`.
+### 1. Degenerate triangles after the slicer-style weld (print_gate: bride 2, groom 90; r5u 0)
+- Reproduced on the npz with `work/weldgate.py`, which does print_gate's own weld (np.round(V, 4)) in the gate's frame.
+  The npz -> 3MF transform (tilt -45 + plate offset) was fitted from the r6 export, max error 5e-7 mm. v1 out gave
+  bride 2 / groom 94 degenerate faces. Frame-free: 18 / 464 faces with an edge < 1.8e-4 mm (min 4.5e-5 / 1.05e-5 mm);
+  9 / 276 vertex pairs closer than 1.8e-4 mm.
+- Where they came from (edges < 1e-4 mm per stage):
+  - Bride: r5u 0, B5/B6 necklace 4, hairlines 10, then 10 to the end.
+  - Groom: r5u 0, G7 watch 24, hairlines 30, brows 30, G4 beard 229 (800 smoothing steps + the notch cut), cuff 229.
+  - Every stage cuts through the one routine `cut.split`. It clipped the cut point only RELATIVELY (t in
+    [0.03, 0.97]), so on short edges, including edges made short by an earlier cut, the new vertex landed
+    0.01-0.1 um from an end.
+- Fix at the source, `cut.py`:
+  - A cut point within 1 um of an end of its edge snaps onto that vertex: no new vertex, and the contour passes through
+    the vertex.
+  - No new edge may be shorter than 2.5e-4 mm (the weld can merge two points closer than sqrt(3) * 1e-4 = 1.73e-4 mm).
+    A face that would get one is not split: its crossings snap to their nearer ends, iterated until clean.
+  - New triangulation cases: cut along an edge, chord vertex -> point, face kept whole. Orientation is kept.
+  - The old version is in `work/cut_r6v1.py`.
+  - Test (`work/test_cut.py`, 4 wiggly fields on the 210 k-face G4 crop of r5u):
+    - old: 14-80 new edges < 2.5e-4 and up to 4 weld-degenerate faces in 4 random frames;
+    - new: 0 and 0;
+    - both: area on each side within 1.5e-4 mm2, the same border edges, 0.02-0.04 s.
+- Whole chain re-run from r5u: 3 min 45 s.
+  - Label area per colour vs the old cut: at most 0.006 mm2 per part.
+  - Fixtures identical.
+  - Gate frame: degenerate after weld 0 / 0, non-manifold after weld 0 / 0.
+  - Frame-free: min edge 2.84e-4 / 1.86e-4 mm (the groom's value is r5u's own), 0 vertex pairs < 1.8e-4 mm.
+### 2. Autocheck leaks >= 0.5 mm2 (bride 5 strands, groom 1 strand + 1 island)
+`work/acgate.py` runs the gate's own autocheck call on the npz with the same declared.json logic. It reproduced the
+gate: bride 454 findings / 5 leaks, groom 504 / 2. `acspot.py` uses the gate's cameras (autocheck.tiles + analyse) at
+one spot and gives each finding's faces and its mesh measurements.
+- Bride N1 / N2, the necklace ends (5 strands):
+  - The B5/B6 bead band (cut from the front and from 45 deg to her left) reached her right side and the back of the
+    neck only at grazing angles. There it was gold beads with skin slivers between them: gold strands in skin, and one
+    skin strand in gold.
+  - Fix, stage `s_acfix.py` (2.3 s): a mode filter (gold | skin, 3 rounds), then smooth3d (gold vs skin, hair held,
+    150 steps) in a 2 mm ball on a crop.
+  - The ends are now solid gold. Each stops ~0.3-0.5 mm short of the hair lock, with skin between.
+  - Bride autocheck: 353 findings, 0 leaks, 1 declared (strap_foot). Sheet `report/N_necklace_ends.jpg`.
+  - r6.B5 / r6.B6 still PASS.
+- NOT changed, designed geometry for the coordinator to decide (`report/GATE_G1t_sideburn.jpg`,
+  `report/GATE_autocheck_tiles_r6.jpg`):
+  - Groom right sideburn (strand at [15.02, -2.39, 100.08], view a+0, 0.542 mm2, 2.6 mm long):
+    - The strand's faces lie inside the solid sculpted sideburn band, near its cheek-side edge.
+    - Around them the band is 0.88 / 0.86 / 0.84 / 0.80 / 0.74 mm wide seen from a+30 / 50 / 60 / 70 / 80 (median;
+      up to 2 mm).
+    - From the front (a+0) the same band is 0.38 mm wide (median; 0.25-0.47): its faces are turned ~52 deg away
+      (|cos| median 0.67), above autocheck's 0.35 edge-on limit.
+    - Caveat: the owner's r6 circle G1 was 'thin black line in the face-ear crease', seen from the front.
+    - Off-sculpt option: widen the band 0.1-0.15 mm onto the cheek along those faces (~0.3 mm2) so it measures
+      >= 0.44 mm from the front.
+  - Groom button 4 (island at [22.95, -8.48, 63.71], view a+90, 0.531 mm2, gold in purple):
+    - It is the sculpted dome traced in G6: gold component 6.29 mm2, centre [23.23, -8.64, 64.47]. r5u had 6.21 mm2,
+      shifted off the dome.
+    - Seen from his right side past his right hand, its mesh faces measure 1.09 mm2 (|cos| median 0.56).
+    - It reads as an island rather than a round dot because the hand cuts it off.
+    - Same kind as the declared groom.button1-3 (a-40).
+- Tried and dropped: the face-level change autocheck itself makes (`acspot.py --fix`: apply_change, 5 views,
+  3 rounds). The views fought each other:
+  - N1 / N2: 6,212 / 18,289 face changes; groom G1t: 18,980 changes for 6,342 net.
+  - Result: a ragged, broken sideburn and black / skin chaos at the necklace end.
+### 3. r5.S6 watch rim
+- The coordinator's point [36.34, -19.826, 52.614] read 89.7 % gold. Seen from the fixture's camera it sits on the
+  rim's outer edge by the strap tip (0.03 mm from purple).
+- Re-picked in circles.json only (note kept): [36.184, -20.248, 52.329], 0.53 mm away.
+  - This is the visible gold face with the largest in-view margin within 1.2 mm: 0.22 mm to non-gold on each side, so
+    the middle of a ~0.45 mm rim.
+  - Its 0.15 mm disc (view_dir [-0.5, 0.866, 0]) is 100.0 % gold. `work/pick_s6b.py`, `report/S6_repick.jpg`.
+- Careful: the documented regeneration (`cp circles_r6/circles_before_r6.json circles.json && make_fixtures_r6.py`)
+  would reset r5.S6 to the old dial point. `make_fixtures_r6.py` keeps every r5.* entry of the current circles.json, so
+  run it alone.
+### 4. r6.B1: left as it is (wiggle 0.22).
+### State after (i)
+- Faces: bride 1,778,938 -> 1,786,902 (x1.0045), groom 3,366,554 -> 3,387,224 (x1.0061).
+- Edges (0, 0). Weld-degenerate 0 / 0.
+- Fixtures 42 / 43; r6.B1 fails.
+- Autocheck: bride 0 leaks; groom 2 findings for the coordinator, above.
+- Timing:
+  - chain re-run 3 min 45 s; s_acfix 2.3 s;
+  - weld check 4-8 s per part; full autocheck 79-83 s per part; acspot 10-20 s per spot; fixtures 10-14 s.
+
+## (j) Right sideburn: widening onto the cheek (coordinator 2026-12-05) - NOT possible with paint; out/ unchanged
+Asked: widen his right sideburn 0.1-0.15 mm onto the cheek so it measures >= 0.44 mm from the front (no declaration);
+the same on the left if it is close; re-run weld / acgate / fixtures; 8-yaw close-up of both next to the art.
+Sheet: `report/SIDEBURNS_8yaw.jpg` (art | grey sculpt | out | on-surface trial, yaws 0 +-35 +-60 +-90 180, groom alone;
+a "front: depth jumps > 0.5 mm" tile per side).
+### Why the front view cannot show more
+- Sections (`work/sb_section.py`): the sideburn sits on a step where the hair mass stands ~0.3-0.6 mm out from the cheek (sections at z 99.1 / 100.1).
+  The cheek in front of it runs straight forward for ~3.6 mm, edge-on to the front camera (x 15.3-15.45 from
+  y -2.7 to -6.5), then turns to face the front.
+- Seen from the front (`work/sb_bound.py`, 120 px/mm, rows z 98.3-101.9), the band is the sliver between the ear (a
+  2.6-3.6 mm depth jump behind it, or background below z 100.1) and the forward cheek (a 1-3 mm jump in front of it).
+- Per row, the band's black already fills the depth-continuous surface segment between those two jumps: black median
+  0.342 mm vs segment 0.358 mm; 0.00-0.07 mm of skin is left in it.
+  - z 98.3-100.2: black 0.04-0.37 mm = the whole segment.
+  - z 100.4-101.9: black 0.40-0.62 mm, segment 0.43-0.69 mm.
+  - Rows under 0.44 mm: 71 %; in 85 % of those the segment itself is under 0.44 mm.
+- So no paint joined to the band can widen it from the front below z ~100.4. The only pixels beside it belong to the
+  forward cheek, 1-3 mm nearer the camera.
+- The art shows the same thing: his head is turned, his right sideburn reads as a thin strip in front of the ear, and
+  his left one is wide and joins the beard.
+### Tried
+1. Grow the band in a FRONT-VIEW mask and cut that mask into the mesh (first `sideburn.py`). FAILED.
+   - The mask landed on the forward cheek: 3.2 mm2 on the mesh for 0.86 mm2 in view.
+   - From yaw 20-35 it reads as a separate black patch with straight cut ends.
+   - Also found: the groom's protect is the r5u eye WINDOW, and it reaches back over the cheek by this sideburn.
+     That cheek is protected skin 6.4 mm from the nearest designed eye face.
+   - `sideburn.py` now lets protected SKIN faces more than 2 mm from every protected non-skin face change. The groom's
+     eye design is untouched.
+2. Grow ON THE SURFACE (`sideburn.widen`). Geodesic distance over skin from the band's border; cheek side only; zone
+   z seed -1.8..+1.8 mm with smooth ends; conforming cut at g. Run at g = 0.15 mm (`work/try_sb.py`):
+   - Change: 2,824 faces / 0.399 mm2 turned black, 0 of them protected; 0.8 s on a 6.5 mm crop.
+   - Front width: median 0.342 -> 0.342 mm; rows under 0.44 mm 71 % -> 63 %.
+   - Strand: 0.542 -> 0.518 mm2, still >= 0.5.
+   - From yaw 20-60 the cheek-side edge gains small ragged teeth.
+   - NOT applied: it does not pass, and it makes the edge worse.
+### Left sideburn: not close, no change
+- Front width (`sb_bound.py` at [40.5, -7.5, 99.0]): black 1.29-1.88 mm (median 1.76); no row under 0.44 mm; it
+  reaches the silhouette.
+- Nearest autocheck item: a+40 strand at [37.22, -14.12, 95.21], 0.468 mm2 (under 0.5), on the left cheek's beard edge
+  at the silhouette.
+### Checks (out/ is byte-identical to work/st_acfix, md5)
+- Weld-degenerate 0 / 0 and fixtures 42 / 43 (r6.B1) stand, as measured on these same files in (i).
+- `work/acgate.py out/groom.npz`, with the coordinator's groom.button4 now in declared.json: 504 findings; 7
+  declared (watch_rim x5, button4, beard_back_edge); 1 undeclared leak, the right-sideburn strand (a+0, 0.542 mm2,
+  2.6 mm long); 50 s.
+### Options for the coordinator (I changed nothing)
+- (a) Declare the right-sideburn strand. The measurement supports it: the black fills the visible segment; the band
+  is solid and 0.74-0.88 mm wide face-on; it matches the art. Same kind as groom.beard_back_edge.
+- (b) Make the front-visible lower tip skin (z < ~99.3, where the sliver is 0.04-0.27 mm). That shortens the strand
+  under 0.5 mm2 but cuts ~1 mm off the sideburn's tip in every view. A design change: not recommended.
+- (c) Paint the forward cheek, 2-4 mm of it, so the front sees black next to the band. That makes a much wider
+  sideburn than the art. Not recommended.
+- (d) A geometry edit (fill the step) is outside the colour job.
+Tools: `sideburn.py` (widen, front_widths), `work/sb_bound.py`, `work/sb_section.py`, `work/sb_cmp.py`,
+`work/sb_sheet.py`, `work/try_sb.py`.
+
+## (k) r6.B1, her right temple / outer eye corner: one designed line (coordinator 2026-12-05) - PASS
+Stage `s_b1k.py work/st_acfix work/st_b1k` (in `run_chain.sh`), bride only, on a 5 mm crop (`crop.on_crop`); the groom
+is copied byte-identical. Output was checked in `out_b1/` first, then promoted to `out/` (old out kept locally in
+`out_r6b_prev/`).
+### What was wrong (measured on out/)
+- The judged skin|black chain is 4.44 mm, from S (the corner where the hanging strand's edge meets the big lock) to E
+  (the base of the black lower-lid flick). Turning about its mean normal n = (-0.522, -0.852, 0.029) (the temple faces
+  Look yaw ~+31): +0.44 rad hidden under the lock (a W notch at S), -0.49 rad along the visible temple, +0.32 rad at the
+  flick. Excess 0.99 rad = wiggle 0.223 rad/mm (limit 0.12), rms 0.018 mm, 1 fragment.
+- Seen along n the chain is a gentle S, at most 0.21 mm off the straight chord S -> E, plus black teeth (< 0.14 mm) under
+  the protected lash end at E and one 0.03 x 0.3 mm skin sliver between the lash end and the black lower-lid strip.
+- Not sculpt: in the grey rows of `report/K_B1.jpg` this edge crosses smooth temple skin between the strand and the
+  lash wing (the black wedge is design A from (f2): hair-black joining the strand to the wing); no crease there asks
+  for the S. Nothing declared; fixture point, radius and limits untouched.
+### What was done
+- L1 line: the plane through S and E that contains n, so seen from n the edge is straight (zero turning about n).
+  Faces within 0.45 mm of the old chain, unprotected skin / black: black on the eye side, skin on the other, conforming
+  cut along the plane. 223 faces cut, +412 faces; 0.247 mm2 skin -> black, 0.128 mm2 black -> skin; the edge moved at
+  most 0.21 mm.
+- L2 flick end, seen along n, window r 0.55 mm: black teeth opened (0.07 mm), skin slivers closed (0.05 mm), blur
+  0.04 mm, cut along the mask (`relief.paint_h`); 0.009 mm2 changed in view, +358 faces.
+- L3 the skin sliver, seen from the front, window r 0.3 mm, closing 0.04 mm only; 0.009 mm2, +54 faces.
+- L4 crumbs: the first export's print_gate counted 3 more specks than before (islands 178 -> 181, specks 157 -> 160).
+  They were 3 pieces of 1.8e-5 .. 8.2e-5 mm2 that the L2 / L3 projected cuts left on faces hidden from their view
+  (1 black in skin, 2 skin in black, all unprotected). L4 flips same-label pieces < 0.001 mm2 within 0.9 mm of the
+  L2 / L3 windows to their skin / black neighbour: exactly those 3 (4 faces), geometry identical.
+- Protected faces (designed eye) and white never change: protected area per label identical; protected face count
+  126,778 -> 126,785 (children of split faces).
+- The skin temple wedge between the eye wing and the hair stays skin (the art has skin there). Its sharp tip at yaw -35
+  / -50 is the foreshortened ~90 deg corner of the wedge (the temple is seen 66-81 deg off its normal there).
+### Numbers
+- r6.B1: FAIL (wiggle 0.223, rms 0.018, 1 fragment, 4.44 mm) -> PASS "clean" (wiggle 0.002, rms 0.002, 0 fragments,
+  4.03 mm). Fixtures 42 / 43 -> 43 / 43 (`fxq.py out_b1 all`, 7-8 s), no other verdict changed.
+- Bride faces 1,786,902 -> 1,787,726 (+824); edges (0, 0); weld-degenerate 0, non-manifold 0 (`work/weldgate.py`),
+  shortest edge 2.8e-4 mm.
+- Label areas: skin -0.150 mm2, black +0.150 mm2; white, gold unchanged.
+- `work/acgate.py` bride: 353 -> 349 findings, 0 leaks >= 0.5 mm2, 1 declared (bride.strap_foot); 67 s.
+- `eyeguard.py out out_b1`: her right eye worst 22 px at yaw -35 (12 at yaw 0, 2 at +35, 2 at -60, 0 elsewhere), her
+  left eye 0. Every changed pixel is on the outer edge of the black wing, i.e. the new temple line beside the lash;
+  white, iris and catchlight untouched. Sheet `report/K_eyeguard.jpg`.
+- Stage time 2.3 s (crop 1.8 s); the whole spot work used crops of 63 k faces.
+### Tried and dropped
+- L1 alone (variant a): straight line but black teeth left under the lash end and the skin sliver at E
+  (`work/b1k/teeth_a.jpg`, `flick_a.jpg`).
+- L3 with an opening (like L2): it ate the thin black lower-lid strip beside the white (a square skin notch at yaw
+  -20 / -35). L3 now closes only.
+- L3 centred on the front-most face at the sliver's (x, z): that face lies 0.4 mm in front of the sliver, so the 3D
+  window missed it. Centre picked from the front-view face ids instead ([-15.376, -15.421, 92.985]).
+- Option d (NOT applied, for the coordinator): move S 1.0 mm down the strand edge, so the line starts lower and the
+  wedge tip seen at yaw -35 / -50 is gone. Fixture PASS, but +1.33 mm2 black and, from the front, more black at the eye
+  corner than the art. With 1.6 mm it FAILS (a 0.09 mm2 skin island). Sheet `report/K_option_d.jpg`
+  (out | chosen | d 1.0 | d 1.6).
+### Sheets
+- `report/K_B1.jpg`: two spots (3 mm and 1.6 mm half-width), grey | before | after at yaw 0, +35, -35, +60, -60.
+- `report/K_face.jpg`: front face close-up, grey | before | after.
+### Export + gate (models/parts_r6 from out_b1; the r6b export moved to models/parts_r6b_prev)
+- `SRC=color_r6/out_b1 LOG=gate_r6c.log bash projects/couple_gown_sherwani/color_r6/export_gate.sh` (the script now
+  takes SRC / LOG; defaults as before). Log `models/parts_r6/gate_r6c.log`: **GATE PASS**.
+  - circles 43 of 43 (r6b: 42 of 43); objects PASS; readback paint == labels both parts.
+  - autocheck bride 349 findings (r6b 353), 0 leaks >= 0.5 mm2, 1 declared; groom 504, 0 leaks, 8 declared (unchanged).
+  - print_gate --slice PASS both. Bride islands 178, specks 157 / 2.06 mm2: the same as r6b.
+  - verify_3mf passed both: bride 1,787,726 faces, 71.62 x 68.08 x 117.59 mm, watertight, 1 body, 4 paint codes;
+    groom 3,387,224 faces, unchanged.
+  - Times: export 29 s, gate 266 s, verify 29 s + 66 s.
+- Groom: every member of the groom 3MF has the same md5 as in `models/parts_r6b_prev` (only the zip time stamps
+  differ); groom npz md5 identical to r6b.
+- First export (before L4; Claude Code crashed while its verify step ran): it finished GATE PASS too, but with 3 more
+  specks. Its gate log, gate json and verify logs are kept in `models/parts_r6_b1k_v1/`. That gate log also shows a
+  `bench.py` monitor-thread error, "paging file is too small" (RAM was short around the crash). Its gate checks still
+  all ran.

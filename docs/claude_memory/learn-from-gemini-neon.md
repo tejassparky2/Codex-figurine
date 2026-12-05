@@ -22,3 +22,5 @@ The owner rates Gemini's colouring above Claude's. On the army/doctor couple, th
   - a protected mask in the speck clean-up;
   - a 9× leak-audit sheet and a reference | finished | as-printed face panel.
 - Add each lesson to `docs/COLORING_PLAYBOOK.md`. Related: [[keep-improving-coloring]], [[clean-edges-contour-split]].
+- **2026-12-05:** the heavy files in `neon works` (its 3MFs, meshes, renders) were deleted in a disk clean-up the owner
+  approved; the g_* scripts and notes remain. Study the scripts and docs/GEMINI_METHOD.md, not the 3MFs.
