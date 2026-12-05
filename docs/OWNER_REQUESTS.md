@@ -244,3 +244,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 night "Yes, send the file" (r7 one-piece look approved) -> SENT
   models/print_ready/Couple-OnePiece-r7-130mm-U1-tilt45-READY.3mf (1 stop 85.64 mm T3 Purple -> Pure White, 12 h 32 in).
   Earring-top strand declaration: still not answered (parts gate only; the one-piece print_gate PASSED).
+- 2026-12-05 night: after "Yes, send the file" the owner circled 10 spots on the r7 face close-ups (groom: right eye
+  outer lash end + upper lash, left eye inner corner streak, left ear front line, right cheek line ear->beard, the
+  whole moustache; bride: right eye lower inner sliver, left eye outer white sliver, neckline both sides of the
+  necklace, right mouth corner at the teeth end) -> round 8 worker (Opus xhigh) started; owner told to hold the r7
+  file. Screenshots local in projects/couple_gown_sherwani/circles_r8/.
