@@ -2371,3 +2371,10 @@ Verified each claim on the repo before acting. All checked claims TRUE.
   taper.py for the lash end). Failures with numbers: worker report in this entry's commit message / s7.py docstring.
 - Building the r7 one-piece (color_r7/build_one_piece.sh: turn 20, rejoin, export -45, pause from r7's own plan,
   tilt_project, check_ready, preview) -> owner OK on the renders before any print.
+- r7 one-piece built (color_r7/build_one_piece.sh): rejoin 0 open / 0 non-manifold, 5,198,194 faces; export plan at
+  -45 = 1 stop, T3 Purple -> Pure White at 85.65 (window 82.73-88.57, same as r6). READY
+  models/print_ready/Couple-OnePiece-r7-130mm-U1-tilt45-READY.3mf: verify PASS, check_ready PASS (720 layers all
+  0.16, 1 M600 at Z 85.64 = 12 h 32 in, 15 h 20, 182 g; 3 lost-branch warnings), print_gate --slice on the one-piece
+  model PASS. Hero + face close-ups SENT for the owner's OK (renders/one_piece_r7). preview_sheets eyes.png is framed on
+  the back of a head for the turned model (uses the unturned measure frame) -> crops of hero_front used instead.
+  NOT sent: the READY file (waits for the owner's OK + the earring-strand decision for the parts gate).
