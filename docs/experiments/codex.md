@@ -2,7 +2,7 @@
 
 ## Proposal for review
 
-Round 5 starts from the combined b0 runner. Keep its button trace on for b0. With the small-parts mask it adds only `r6.G6`, raising 25/43 to 26/43. Both sliced print subgates and both readbacks pass. Use the combined runner's shared `--decided` input for all three downstream edit passes. Keep measuring the decision-mask faces in autocheck. The narrowly scoped bangle end-wall entry belongs only to the combined b0 review profile.
+Round 5 starts from the combined b0 runner. Keep its button trace on for b0. With the small-parts mask it adds only `r6.G6`, raising 25/43 to 26/43. Both sliced print subgates and both readbacks pass on the combined button checkpoint. Use the shared `--decided` input for all three downstream edit passes. Keep measuring the decision-mask faces in autocheck. The narrowly scoped bangle end-wall entry belongs only to the combined b0 review profile. Keep compaction because the watch crossover reproduced the same result at each circle on all three meshes.
 
 Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Source tests verify the old failure, preservation of face attributes and area, clean welds, and exact 3MF readback. Use the offline expanded incident-ring repair when the pre-cut archive is unavailable. It recovered late-family r15 with a clean weld certificate, exact finish-guide paint readback, and no fixture or object regressions.
 
@@ -499,3 +499,50 @@ The two pre-compaction NPZ hashes were identical. Re-running the full small-part
 | Historical Claude t7 | 100.0% gold | 88.3% gold |
 
 The historical small-parts check uses the live circle. Its centre is about 0.53 mm from the frozen F1 centre, with a circle radius of 0.15 mm. The frozen S6 failure reproduces on the historical mesh. Keep the frozen benchmark and the current compaction. No review criteria or circle positions changed.
+
+The collar trial also tested coalescing newly created paint fragments up to 0.50 mm² when an existing colour fully surrounds them. The result stayed at 26/43 and 30 unprotected islands. Cut time was 2.7 wall / 2.4 CPU seconds at 14% other load. It was screened out before autocheck or slicing.
+
+### Fresh combined export and speed check
+
+The updated runner rebuilt from the b0 arm with `REVIEW_DECLARATIONS=1 CHECK_APPROVED=0`. The mesh-through-export step took 175.8 wall / 166.0 CPU seconds at 24% other load, with 26/43 fixtures. The bride and groom packages match every uncompressed ZIP entry from the sliced checkpoint. The packages have different ZIP container hashes.
+
+The guarded non-slicing after suite passed 322/322, including all four decided-face checks. The standalone gate and fragile suites that launch slices require Orca to be free. Their before counts were 19/19 and 32/32.
+
+| Fresh export check | Full gate | Fixtures | Raw leaks, bride / groom | Reviewed leaks, bride / groom | Wall / CPU seconds / other load |
+| --- | --- | ---: | ---: | ---: | --- |
+| Serial, non-slicing | FAIL, draft geometry checks pass | 26/43 | 1 / 2 | 0 / 0 | 114.3 / 125.6 / 13% |
+| Two workers, non-slicing | FAIL, draft geometry checks pass | 26/43 | 1 / 2 | 0 / 0 | 70.0 / 145.2 / 33% |
+
+Both checked all export readbacks and returned identical gate JSON, including the reviewed bangle finding. The draft timing saves 44.3 wall seconds and costs 19.6 CPU seconds. The required sliced comparison remains separate. The runner keeps its serial gate pending that result.
+
+| Fresh b0 stage | Wall seconds | CPU seconds | Other load |
+| --- | ---: | ---: | ---: |
+| segment | 2.2 | 2.0 | 19% |
+| label | 6.8 | 6.6 | 17% |
+| beard collar | 3.4 | 3.6 | 28% |
+| eyes | 2.1 | 1.8 | 10% |
+| beard2d | 1.0 | 0.0 | 10% |
+| whole model | 19.7 | 19.9 | 27% |
+| finalize | 3.8 | 3.7 | 30% |
+| cleanup | 21.9 | 20.5 | 26% |
+| compact | 3.7 | 3.2 | 32% |
+| person whole | 0.7 | 0.0 | 80% |
+| soles | 11.6 | 7.9 | 13% |
+| person npy | 0.8 | 0.0 | 44% |
+| parts | 23.8 | 27.9 | 22% |
+| scale | 0.5 | 0.0 | 0% |
+| capfill | 3.5 | 2.5 | 17% |
+| protect | 0.8 | 0.0 | 0% |
+| small parts | 16.4 | 15.5 | 24% |
+| protect forehead bride | 0.7 | 0.0 | 42% |
+| sp protect bride | 1.2 | 1.7 | 18% |
+| crease bride | 3.8 | 3.5 | 26% |
+| weld bride | 6.3 | 6.2 | 38% |
+| garment bride | 2.3 | 2.1 | 25% |
+| protect forehead groom | 0.6 | 0.0 | 0% |
+| sp protect groom | 1.2 | 2.6 | 30% |
+| crease groom | 4.5 | 4.2 | 21% |
+| weld groom | 4.5 | 4.4 | 24% |
+| garment groom | 6.1 | 5.4 | 25% |
+| fixtures npz | 3.8 | 3.6 | 25% |
+| export | 9.3 | 8.9 | 16% |
