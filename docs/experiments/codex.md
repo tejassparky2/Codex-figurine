@@ -2,6 +2,8 @@
 
 ## Proposal for review
 
+Round 6 makes the combined runner's print route an intact group. The face swap is an opt-in experiment. The first split-NPZ comparison reaches 30/43 on b0 and 28/43 on d800, with fixture losses, so it is below the adoption gate. The one-piece planner and legacy rejoin have separate topology and orientation evidence below.
+
 Round 5 starts from the combined b0 runner. Keep its button trace on for b0. With the small-parts mask it adds only `r6.G6`, raising 25/43 to 26/43. Both sliced print subgates and both readbacks pass on the combined button checkpoint. Use the shared `--decided` input for all three downstream edit passes. Keep measuring the decision-mask faces in autocheck. The narrowly scoped bangle end-wall entry belongs only to the combined b0 review profile. Keep compaction because the watch crossover reproduced the same result at each circle on all three meshes.
 
 Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Source tests verify the old failure, preservation of face attributes and area, clean welds, and exact 3MF readback. Use the offline expanded incident-ring repair when the pre-cut archive is unavailable. It recovered late-family r15 with a clean weld certificate, exact finish-guide paint readback, and no fixture or object regressions.
@@ -589,3 +591,22 @@ The fresh full command was `GATE_JOBS=2 REVIEW_DECLARATIONS=1 CHECK_APPROVED=0 b
 | export | 9.8 | 9.7 | 24% |
 | gate | 120.9 | 426.2 | 45% |
 | verify | 21.2 | 20.8 | 32% |
+
+## 2026-12-05 · Round 6
+
+Merged origin/figurines through ee9984e, retaining both session-log histories. The synced challenge file ends at Round 5. The owner supplied Round 6 and authorised split NPZs in this worktree for comparison. The combined runner produces no split comparison 3MF. Its print route sends the untouched group topology through colour work, sole flattening and one-piece export. Before suite passed 358/358 across eight scripts.
+
+### Three-way comparison
+
+Imported the tested c4b8bfc tracer and removed the old face cleanup entries from the run-local copy. Split comparison masks use the explicit source row from the sole mesh. Later edit passes receive the tracer's design locks plus the small-parts decision mask.
+
+| Arm | Before small parts | After small parts | After crease | After garment | Split-export gate | Wall / CPU / other load |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| b0 | 21/43 | 30/43 | 29/43 | 30/43 | NPZ comparison, closed weld audits on both parts | 128.4 / 120.0 s / 22% |
+| d800 | 21/43 | 29/43 | 27/43 | 28/43 | NPZ comparison, closed weld audits on both parts | 107.7 / 102.6 s / 26% |
+
+Against the Round 5 b0 pass set, b0 gained G5 jaw, r6.B1, B2, G2, G3 and lost r6.B6. d800 also gained r6.G1 and lost r5.B5, r6.B5, G5 and G7. The before-small-parts face output has G1 and B4 passing on both arms. The crease step loses both on b0 and loses B4 plus the clasped fingers on d800. On b0 B6 was already failing at the small-parts output, with 0.15 rad/mm wiggle over 4.3 mm. This is independent of the downstream edit-lock regression.
+
+### Archived one-piece planner
+
+The shared rejoin of the read-only legacy in-place pair recovered 5,160,760 faces in one closed body. The owner orientation turn +20 and tilt −45 reproduced one stop, window **82.731–88.574 mm**, at the 0.16 mm layer band. With a common forward normal and the specified stops-first, face-upness-second ranking, the automatic grid selected turn +10 and tilt −60, one stop, window 75.823–78.312 mm. Its forward upness was 0.853 versus 0.664 at the owner orientation. The caller can supply separate face centres and normals from the job to rank the actual lower face. This archive carries no face frames in its NPZ, so the shared-forward comparison is a proxy. The archive rejoin and 63-angle evaluation took 68.9 wall / 68.5 CPU s at 26% other load. Three synthetic tests cover glue-loop rejoin, ranking and exact rotated paint readback.

@@ -370,15 +370,19 @@ def main(argv=None) -> int:
     if a.slice:
         here = Path(__file__).resolve().parent
         sdir = a.model.with_name(a.model.stem + "_slice")
+        placement = json.loads(side_p.read_text()) if side_p.is_file() else {}
+        layer = placement.get("layer_mm", 0.16)
         r = subprocess.run([sys.executable, str(here / "slice_cli.py"), str(a.model),
-                            "-o", str(sdir), "--tilt-x", str(a.tilt_x)])
+                            "-o", str(sdir), "--tilt-x", str(a.tilt_x), "--set", f"process.layer_height={layer}",
+                            "--set", f"process.initial_layer_print_height={layer}"])
         g = sdir / "plate_1.gcode"
         if r.returncode or not g.exists():
             fails.append("command-line slice produced no G-code (see slice_report.json)")
         else:
+            expected = [arg for z, _ in placement.get("pauses", ()) for arg in ("--expect-pause", str(z))]
             r2 = subprocess.run([sys.executable, str(here / "verify_gcode.py"), str(g),
                                  "--model", str(a.model), "--tilt-x", str(a.tilt_x),
-                                 "-o", str(sdir / "verify_gcode.json")])
+                                 "-o", str(sdir / "verify_gcode.json"), *expected])
             info["slice"] = {"dir": str(sdir), "verify_gcode_exit": r2.returncode}
             if r2.returncode:
                 fails.append("verify_gcode.py failed on the sliced G-code")

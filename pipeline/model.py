@@ -159,7 +159,13 @@ def apply_placement(m, path, as_printed=False):
     side = placement(path)
     if side is None or side.get("faces") != m.nf:
         return m
-    m.V = (m.V.astype(np.float64) - np.asarray(side["offset"])).astype(np.float32)
+    planned = m.V.astype(np.float64) - np.asarray(side["offset"])
+    angle = side.get("turn_deg", 0)
+    if angle:
+        from group_orientation import turn
+        m.V = turn(planned, -angle).astype(np.float32)
+    else:
+        m.V = planned.astype(np.float32)
     m.source += " (model mm via placement sidecar)"
     fin = Path(path).with_name(side["finish_labels"]) if side.get("finish_labels") else None
     if as_printed or not fin or not fin.is_file() or not side.get("finish_hexes"):
@@ -168,7 +174,7 @@ def apply_placement(m, path, as_printed=False):
     import export_paint
     if len(lab) != m.nf:
         raise ValueError(f"{path}: the finish labels in its sidecar have another face count; re-export")
-    slot = export_paint.slots_for(m.V.astype(np.float64), m.F.astype(np.int64), lab, side.get("to_slot"),
+    slot = export_paint.slots_for(planned, m.F.astype(np.int64), lab, side.get("to_slot"),
                                   side.get("swaps") or (), side.get("tilt_x", 0.0), quiet=True)
     if not np.array_equal(slot, m.L):
         raise ValueError(f"{path}: the finish labels in its sidecar do not reproduce the slots painted in the file "

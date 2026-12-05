@@ -254,7 +254,9 @@ def cmd_gate(a):
     tilt = float((d.get("printer") or {}).get("tilt_deg", R.TILT_DEG))
     for m in a.models:
         def pg(m=m):
-            args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else tilt]
+            sidecar = Path(str(m) + ".placement.json")
+            planned = json.loads(sidecar.read_text()).get("tilt_x", tilt) if sidecar.is_file() else tilt
+            args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else planned]
             if a.slice:
                 args.append("--slice")
             decl = root / files.get("declared", "declared.json")      # designed islands (a watch, buttons): same file as export

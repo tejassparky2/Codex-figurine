@@ -2276,3 +2276,7 @@ Codex round 5 final: full combined b0 mesh to two-worker sliced gate and verific
   130 mm parts (risk to the 43 fixtures). Opus xhigh worker started on r7 (folder color_r7/, output models/parts_r7),
   brief: keep 43/43 + the 8 new, SCULPT_TRACE_METHOD, may adapt face_trace stage5_hairline / stage4_beard.
 - Not sent: the one-piece READY file stays r6 colour until r7 passes; it will be rebuilt from r7 (same turn 20 + tilt 45).
+
+## 2026-12-05 Codex round 6 comparison checkpoint
+
+Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace with exact propagated design mask. b0 30/43 and d800 28/43 on comparison NPZs; no comparison 3MFs generated. Regression b0 B6 in small parts, and both arms lose one or more face fixtures in crease. The intact print route and 0.16 mm project staging are being tested separately. Read-only r6 inputs: rejoin 5,160,760 faces, one closed body, +20/-45 one stop at 82.731-88.574 mm. Automatic common-front rank chooses +10/-60. Baseline selftests 358/358 and synthetic group tests 3/3.

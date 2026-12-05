@@ -292,7 +292,8 @@ def cmd_export(a):
     job = _job(a.job)
     pr = job["printer"]
     pal = _palette(job, a.names)
-    heads, layer = int(pr.get("heads", R.HEADS)), float(pr.get("layer", 0.2))
+    heads, layer = int(pr.get("heads", R.HEADS)), 0.16
+    whole_group = len(job.get("people") or []) > 1 and len(a.parts) == 1
     tilt = a.tilt if a.tilt is not None else float(pr.get("tilt_deg", R.TILT_DEG))
     order = [0.0] if a.upright else [tilt] + ([0.0] if pr.get("allow_upright", True) and tilt != 0 else [])
     merge = {}
@@ -323,13 +324,24 @@ def cmd_export(a):
                 if n_stop > cap:
                     t["ok"], t["too_many_pauses"] = False, n_stop
         good = next((t for t in tries if t["ok"]), None)
-        if good is None:             # no upright plan either: the tilted plan is still better than none
+        scanned = []
+        if whole_group and not a.upright and not tries[0]["ok"]:
+            from group_orientation import scan
+            candidate, scanned = scan(V, F, L + 1, heads=heads, layer=layer, cap=min(2, cap),
+                                      margin=R.COUNT_MARGIN_MM, gap=R.PAUSE_GAP_TARGET_MM,
+                                      face_normals=pr.get("face_normals", ((0., -1., 0.),)),
+                                      face_centres=pr.get("face_centres"))
+            if candidate:
+                good = {**candidate, "plan": [[(lo, hi, k - 1) for lo, hi, k in seq]
+                                             for seq in candidate["plan"] if seq]}
+        if good is None and not whole_group:  # legacy single-person fallback
             good = next((t for t in tries if t.get("too_many_pauses")), None)
         info = {"part": nm, "source": str(f), "size_mm": [round(float(x), 2) for x in np.ptp(V, 0)],
                 "tried": [{"tilt": t["tilt"], "ok": t["ok"], "swaps": (pp.count_pauses(t["plan"]) if t.get("plan") else None),
                            "stops": (pp.count_stops(t["plan"], R.COUNT_MARGIN_MM)[0] if t.get("plan") else None),
                            "collide": [pal[k][0] for k in t.get("collide", [])], "collide_z_mm": t.get("collide_z_mm")}
                           for t in tries],
+                "orientation_scan": scanned,
                 "merged": {pal[k][0]: pal[v][0] for k, v in merge.items()}, "hand_paint_mm2": 0.0}
         if good is None:
             rc_all = max(rc_all, 2)
@@ -343,21 +355,21 @@ def cmd_export(a):
                     info.setdefault("smallest_colliding", pal[cs[0]][0])
                 else:
                     print(f"  {where}: at most {heads} colours per height, but no head order fits (colours interleave)")
-            print("  owner's options, in his order: split this part further; a smaller tilt (--tilt); merge the "
-                  f"smallest colliding colour into a loaded one (--merge {info.get('smallest_colliding', 'a')}=<colour>, "
-                  "needs his OK). Hand-paint only what is left, with its area.")
+            print("  Ask the owner to choose an orientation or approve a colour change for the intact model.")
             (out / f"{prefix}-{nm}.plan.json").write_text(json.dumps(info, indent=1))
             summary.append((nm, "NO PLAN"))
             continue
         t_used, plan = good["tilt"], good["plan"]
+        turn_used = good.get("turn", 0)
         to_slot, swaps, pauses = _slots_and_swaps(plan, len(pal), R.COUNT_MARGIN_MM)
         thin = [p for p in pauses if p["gap_mm"] < R.PAUSE_GAP_MIN_MM]
         hexes = [pal[segs[0][2]][2] for segs in plan]
         three = out / f"{prefix}-{nm}-U1.3mf"
         info.update({
-            "file": str(three), "tilt_deg": t_used,
-            "print": "upright (straight)" if t_used == 0 else f"tilted {t_used} deg about X, face up",
-            "why": (("planned at the print tilt" if not good.get("too_many_pauses") else
+            "file": str(three), "tilt_deg": t_used, "turn_deg": turn_used, "layer_mm": layer,
+            "print": "upright (straight)" if t_used == 0 else f"turn {turn_used} deg about Z, tilt {t_used} deg about X",
+            "why": ("ranked intact group orientation" if "turn" in good else
+                    ("planned at the print tilt" if not good.get("too_many_pauses") else
                      f"{good['too_many_pauses']} stops at the tilt (owner tilts only with <= {cap}) but no upright plan")
                     if t_used == order[0] else
                     (f"{tries[0]['too_many_pauses']} stops at {order[0]} deg, more than {cap}, so upright "
@@ -370,7 +382,8 @@ def cmd_export(a):
             "pauses": [{"tool": f"T{p['head'] + 1}", "from": pal[p["from"]][1], "to": pal[p["to"]][1],
                         "pause_at_mm": p["pause_at_mm"], "layer": int(math.ceil(p["pause_at_mm"] / layer)),
                         "window_mm": p["window_mm"], "gap_mm": p["gap_mm"]} for p in pauses],
-            "to_slot": to_slot, "swaps": swaps, "glue_faces": int(np.asarray(z["cap"]).sum()) if "cap" in z.files else 0})
+            "to_slot": to_slot, "swaps": swaps,
+            "glue_faces": int(np.asarray(z["cap"]).sum()) if not whole_group and "cap" in z.files else 0})
         if thin:
             rc_all = max(rc_all, 1)
             print(f"{nm}: FAIL: pause gap {min(p['gap_mm'] for p in thin)} mm is under {R.PAUSE_GAP_MIN_MM} mm (RULES 9.3)")
@@ -378,10 +391,15 @@ def cmd_export(a):
             summary.append((nm, "PAUSE GAP TOO THIN"))
             continue
         cmd = [PY, str(HERE / "export_paint.py"), str(src), str(three), "--palette", ",".join(hexes), "--to-slot",
-               ",".join(map(str, to_slot)), "--tilt-x", str(t_used), "--name", f"{prefix}-{nm}",
+               ",".join(map(str, to_slot)), "--tilt-x", str(t_used), "--turn", str(turn_used),
+               "--layer", str(layer), "--name", f"{prefix}-{nm}",
                "--finish-palette", ",".join(h for _, _, h in pal)]
         for s in swaps:
             cmd += ["--swap", s]
+        if whole_group:
+            cmd += ["--intact"]
+            for p in pauses:
+                cmd += ["--pause", f"{p['pause_at_mm']}:{p['head'] + 1}"]
         decl = a.declared or (Path(a.job).with_name((job.get("files") or {}).get("declared", "declared.json")))
         gate_args = (a.gate_args + (" --slice" if a.slice else "")
                      + (f" --declared {decl}" if decl and Path(decl).is_file() else "")).strip()
