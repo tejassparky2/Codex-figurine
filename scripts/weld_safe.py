@@ -202,7 +202,7 @@ def _normals_with_vertex(vertices, faces, vertex, old):
     return np.cross(points[:, 1] - points[:, 0], points[:, 2] - points[:, 0])
 
 
-def _separate_weld_groups(arrays, bed):
+def _separate_weld_groups(arrays, bed, fallback=None):
     """Try simultaneous sub-micron separation at pinches with valid indexed triangles."""
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
@@ -254,7 +254,8 @@ def _separate_weld_groups(arrays, bed):
         old_a = 0.5 * np.linalg.norm(old_n, axis=1)
         if (old_a <= MIN_AREA_MM2).any():
             report["zero_area_groups"] += 1
-            continue
+            if fallback is None:
+                continue
         known = tree.query_ball_point(old, 0.0015)
         nearby = np.setdiff1d(np.unique(np.concatenate(known)), changed)
         nearby = nearby[used[nearby]]
@@ -269,7 +270,7 @@ def _separate_weld_groups(arrays, bed):
                 rank = np.arange(len(ix)) - (len(ix) - 1) / 2
                 offsets_trial[ix] = (rank * amount)[:, None] * direction
             if np.linalg.norm(offsets_trial, axis=1).max() > 0.001:
-                break
+                continue
             trial = old + offsets_trial
             rest = np.r_[trial, v[nearby]]
             distance = np.max(np.abs(trial[:, None] - rest[None]), axis=2)
@@ -284,6 +285,12 @@ def _separate_weld_groups(arrays, bed):
                 report["separated"] += 1
                 break
             v[changed] = old
+        else:
+            if fallback is not None:
+                trial = fallback(v, changed, nearby, adjacent, labels[rows])
+                if trial is not None:
+                    v[changed] = trial
+                    report["optimized"] = report.get("optimized", 0) + 1
     return {**arrays, "v": v}, report
 
 

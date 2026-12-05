@@ -298,7 +298,7 @@ The first art audit stopped on a missing labels argument after print verificatio
 
 **Hypothesis.** Coalesce crossings into shared, indexed edge corners before triangulation. Protect the weld at the model and placed offsets by checking distance against a full weld-cell diagonal. When recreating an archive, preserve the link condition, orientation, and material area on every local collapse.
 
-The tracked family contour entry point now calls the shared cut. The two stress fixtures create a post-weld degenerate when the crossing guard is disabled. Enabling it gives 0 degenerates, 0 open edges and 0 nonmanifold edges for both collisions. An ordinary cut preserves all source-row material and metadata assignments and area per parent. Source tests passed 3/3. The read-only project retains `final_r15.npz` and the mom glasses/face maps. The pre-cut `final_r14b.npz` and intermediate maps requested by `run_r15.sh` were unavailable.
+The tracked family contour entry point now calls the shared cut. The two stress fixtures create a post-weld degenerate when the crossing guard is disabled. Enabling it gives 0 degenerates, 0 open edges and 0 nonmanifold edges for both collisions. An ordinary cut preserves all source-row material and metadata assignments and area per parent. Source tests passed 3/3. The read-only project retains `final_r15.npz` and the mom glasses/face maps. The 2026-12-03 disk cleanup in `SESSION_LOG.md` records deletion of the pre-cut r14/r14b meshes and intermediate maps needed by `run_r15.sh`.
 
 | Archived r15 trial | Plate degenerates / nonmanifold / open | Model degenerates / nonmanifold | Gate / paint readback | Wall / CPU / other load |
 | --- | ---: | ---: | --- | ---: |
@@ -310,6 +310,16 @@ The tracked family contour entry point now calls the shared cut. The two stress 
 The contraction passed the link and material-area constraints for 2,012 edges, removing 4,024 sliver rows. Optimisation resolved 58 additional groups while maintaining zero indexed nonmanifold and open edges. None of the withheld candidates was scored on circles, object checks, or autocheck because no candidate qualified for export.
 
 Before Round 4 the guarded non-slicing suite passed 349/349 across nine scripts. The two slicing suites were deferred while the shared slicer was occupied.
+
+### Clothes min-cut on b0
+
+**Hypothesis.** Relax a local copy of the sculpt to measure broad concavity that individual triangle normals miss. Use that signal in the family-style cut, with a 1.2 mm band, material roles, a per-face change charge in mm², and crease-weighted edge lengths in mm. Existing masks protect caps and face designs. Small components in an accent colour shared by a garment and jewellery remain fixed.
+
+| Stage / job | Fixtures before → after | Raw leaks | Reviewed leaks | Unprotected islands | Crumbs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| b0 crease | 15/43 → 14/43 | 2 → 2 | 0 → 0 | 25 → 25 | 1 → 1 |
+
+**Drop.** None of the six clothes fixtures improved and `r6.G5` lost its 0.030 mm² purple edge at the right fingers. The procedure relabelled 6.071 mm² on the bride and 46.874 mm² on the groom. Its two cuts took 2.7 / 2.5 s wall/CPU (21% other load) and 3.3 / 3.3 s (22%). The two autochecks took 32.1 / 37.3 s (25%) and 25.4 / 31.4 s (25%). The frozen leak check saw one finding on each part. The existing job-file review covers only the raised earring's rim and the top button. The regression disqualified the trial before the print gate.
 
 From the isolated Windows worktree, run the reviewed b0 profile on a fresh tag:
 

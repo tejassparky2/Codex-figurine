@@ -14,7 +14,8 @@ from pipeline import rules  # noqa: E402
 MIN_REGION_MM2 = 8.0
 
 
-def near_crease(topo, labels, protected, *, band=0.65, guard_small=False, groups=None):
+def near_crease(topo, labels, protected, *, band=0.65, guard_small=False, groups=None, seam_mask=None,
+                unary=1.8, crease_floor=0.30, relief=None):
     """Move a substantial two-colour edge only when the cut follows more concave sculpt."""
     import maxflow
     from scipy.sparse import coo_matrix
@@ -32,6 +33,8 @@ def near_crease(topo, labels, protected, *, band=0.65, guard_small=False, groups
         protected[fa[contact]] = True
         protected[fb[contact]] = True
     edge = (labels[fa] != labels[fb]) & (areas[components[fa]] >= MIN_REGION_MM2) & (areas[components[fb]] >= MIN_REGION_MM2)
+    if seam_mask is not None:
+        edge &= seam_mask
     if not edge.any():
         return labels
     size = int(labels.max()) + 1
@@ -81,13 +84,15 @@ def near_crease(topo, labels, protected, *, band=0.65, guard_small=False, groups
         concave = np.einsum("ij,ij->i", topo.cen[bb] - topo.cen[aa], normals[aa]) > 0
         angle = np.arccos(np.clip(turn, -1, 1))
         affinity = np.where(concave, 1 - np.exp(-angle / np.deg2rad(20.0)), 0.0)
-        weight = length * (1 - 0.70 * affinity) + 1e-8
+        if relief is not None:
+            affinity = relief(e, aa, bb, affinity)
+        weight = length * (1 - (1 - crease_floor) * affinity) + 1e-8
         local = np.full(n, -1, dtype=np.int32)
         local[idx] = np.arange(len(idx), dtype=np.int32)
         left, right = local[aa], local[bb]
         interior = (left >= 0) & (right >= 0)
         old_a = labels[idx] == a
-        change_cost = 1.8 * topo.area[idx]
+        change_cost = unary * topo.area[idx]
         # source-side assignment keeps A, sink-side assignment keeps B.
         source = np.where(old_a, change_cost, 0.0)
         sink = np.where(old_a, 0.0, change_cost)

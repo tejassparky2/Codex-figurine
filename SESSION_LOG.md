@@ -2152,3 +2152,5 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 ## 2026-12-05 Codex round 4 source weld checkpoint
 
 Fetched and merged origin/figurines, keeping both SESSION_LOG additions. The family cut now shares a pre-triangulation crossing guard. Source tests 3/3, baseline guarded non-slicing tests 349/349. The late r15 archive still failed its weld certificate, though the best measured archive trial reduced the plate from 3,678 degenerates and 48 nonmanifold edges to 22 and 20 with zero open edges. No r15 candidate was exported. Continue with archive cluster retries and measure protected clothes-edge candidates on b0 and all four replays.
+
+Round 4 crease pilot: b0 15/43 to 14/43, raw leaks 2 to 2 and reviewed 0 to 0, unprotected islands 25 to 25, crumbs 1 to 1. Six lane fixtures unchanged. The 1.2 mm trial removed the passing purple fragment at the groom fingers and is excluded from the fast pass. Local recovery and source tests 5/5. Remaining large scans are behind the 3 GB RAM guard.
