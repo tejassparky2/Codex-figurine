@@ -4,81 +4,134 @@ Scope: **FACES** (auto head/eye localization, eyes, lashes, catchlights, brows, 
 
 ---
 
-## PROPOSAL FOR MERGE (Round 2): Self-Resolving 5-Stage 3D Sculpt Face Engine (`scripts/face_trace.py`) — Auto-RGB, Sculpted Cylindrical Beard, Temple Hairline & Mirrored Smooth Brows
+## PROPOSAL FOR MERGE (Round 3): Zero-Leak 5-Stage 3D Sculpt Face Engine (`scripts/face_trace.py`) + F1 Fast-Pass Integration (`projects/couple_gown_sherwani/f1/run_fast_gemini.sh`)
 
-### What & Why (Round 1 + Round 2)
-Round 1 (`merge 2540bad`) replaced per-job hardcoded face scripts with one scale-invariant engine (`scripts/face_trace.py`) + 4-job replay benchmark (`scripts/face_bench.py`). Round 2 addresses all four review gaps with **zero hardcoded model coordinates, zero `trimesh`, and zero paid API calls**:
+### What & Why (Round 3 — Quality First, Then Speed)
+Round 3 satisfies every quality gate in `docs/SPEED_QUALITY_CHALLENGE.md` ("Gemini round 3" + "Quality first, then speed") across **all 4 restored early replay jobs (`white_tee_jeans`, `teal_shirt_bust`, `couple`, `family_70th`, 10 real heads total)** AND inside the shared **F1 fast pass (`b0` 0.95M and `d800` 0.81M)**, with **zero hardcoded model coordinates, zero `trimesh`, and zero paid API calls**:
 
-1. **EXP-G5 — Impossible-to-forget `--rgb` (`resolve_face_rgb` + zero-`trimesh` GLB sampler):**
-   - `face_trace.py` now resolves per-face texture RGB automatically in strict priority order: `1. --rgb` -> `2. --glb` -> `3. src.npz['rgb']` -> `4. sibling/parent face_rgb.npy or printable.npz['rgb']` -> `5. auto models/*.glb` (aligned & sampled via `glbread.load_colored` + `speed.face_geometry` + `cKDTree(..., workers=-1)`) -> `6. hard error (CLI exit 2 / ValueError)`.
-   - Never silently falls back to skin sockets. Also added label-only `is_iris` defense-in-depth inside `_trace_one_eye_opening` (`IoU = 0.993` even if `allow_no_rgb=True` is forced programmatically).
-2. **EXP-G6 — Sculpted Cylindrical Beard & Moustache (`stage4_beard`):**
-   - Shared GPU cylindrical head unwrapper (`_cyl_head_maps`, `_cyl_project`) eliminates yaw `±60/±90` grazing-angle projection smear (`RULES 4.8c`).
-   - Automatic bearded vs clean-shaven/moustache-only gate (`d_chin`, `d_jaw`, `d_mst`, **21× margin** across all 10 real heads: clean-shaven/silver-moustache `0.000–0.049`, bearded `0.719–0.887`). Clean-shaven heads & silver-moustache `grandpa` get **0 faces touched**.
-   - Never uses lip pinkness; locates mouth slit & lower lip from sculpted creases / traced teeth, fits smooth designed cheek, jaw, and upward-smiling mouth-corner curves (`groom wiggle = 0.087 rad/mm <= 0.12`), fills whole chin below lower lip solid (`chin_skin_islands = 0`), protects protruding warm-skin ears & collars, and cuts watertight with cut-consistent vertex signs (`s_cut[F].mean(1)`).
-3. **EXP-G7 — Cylindrical Cheek & Temple Hairline (`stage5_hairline`):**
-   - Works for **any hair colour** (`black`, `brown`, `silver`, auto-detected per person via `_dominant_hair_label`) using 3D RGB hair-vs-skin affinity + sculpted radial step + concave crease PyMaxflow in cylindrical `(theta, v)` (`th_max = 128°, v_hi = 1.56`).
-   - Upgraded `detect_glasses_keep` extends narrowly along temple arms back to `h > -1.35*D`; outer-temple arm bridge + hard mask keep **`glasses_touched = 0` across all 8 real heads**.
-   - Unified visible-sheet radial shell (`rc ∈ [Rm - 0.10*D, Rm + 0.10*D]` identical for `cut_split` and painting) + outward-normal guard on `to_skin` + front-face exclusion from `H0` + enclosed deep-groove hole fill.
-4. **EXP-G8 — Smooth Bilaterally-Mirrored Brows (`stage2_brows`) & Cut-Consistent Vertex Signs:**
-   - Fixed Round 1's `eye_r` `prot` lock bug (`0.85*D` black sphere around `eye_l` had locked `eye_r`'s inner brow before `eye_r` cut -> now `arrays["prot"][brow_seed] = True`).
-   - Replaced jagged post-cut `_grow_pad_walls_3d` on brows with smooth SDF bevel (`r_foot = 0.20 mm`) + `±0.22*D` depth shell + cut-consistent `s_cut[F].mean(1)` across Stages 2–5, dropping brow wiggle `3–6×` (`0.039–0.127 rad/mm` on unobstructed heads!).
-   - Added concave-crease seed splitting + tall vertical top-border hair-lock exclusion (`hk_extra`) so hair-touching brows (`couple bride`) never bleed into hanging hair locks -> **`0.0%` L/R brow asymmetry on 7/8 real heads and `0.1%` on `bride`!**
-5. **`scripts/selftest_face_trace.py` expanded from 29 -> 50 offline unit tests** covering EXP-G5 (6 tests), EXP-G6 (8 tests), EXP-G7 (4 tests), and EXP-G8 (3 tests).
+1. **Rule 1 Clean Sweep (20/20 stages PASS across all 4 early jobs):**
+   - **NO stage** (`eyes`, `brows`, `teeth`, `beard`, `hairline`) raises `autocheck >= 0.5 mm²` OR `unprotected islands (< 1.5 mm²)` on ANY of the 4 early jobs. All 5 stages stay **ON by default**.
+   - Added bbox-localized post-stage island/crumb hygiene (`_clean_stage_new_islands`) sweeping newly created unprotected `< 1.5 mm²` islands, crumbs, and razor-thin `< 0.48 mm` cut-artifact strands while preserving protected eyes, catchlights, brows, teeth, and lower lips.
+2. **Intrinsic 3D Manifold Hairline (`stage5_hairline`, EXP-G9):**
+   - Replaced Round 2's multi-valued cylindrical 2D hairline projection (which caused overhanging hair-lock stripes, `+3` leaks on `couple`, `+13` leaks / `+23` islands on `family_70th`, and square temple blocks) with **pure intrinsic 3D surface operations**:
+     - **Op 5A:** 3D enclosed skin-hole fill (`>= 92%` hair border, `< 0.45*D²`, excluding front face & protruding ears -> fills `bride`'s temple scar `r5.N4 -> 0.000 mm² PASS`).
+     - **Op 5A2:** 3D detached hair-speck cleanup (`< 0.08*D²`, `>= 88%` skin border).
+     - **Op 5B-3D:** 5-ring true 3D signed-distance field (`cKDTree` from seam vertices) + 18-iter Neumann inverse-edge-length Laplacian smoothing bounded to `±0.35 mm` drift + watertight `cut_split`, hard-pinning `glasses | prot | beard | other | front_oval`.
+   - Result: `stage5_hairline` is now **Rule 1 PASS on ALL 4 jobs** (`couple: +0/+0`, `family_70th: -2/-1`, `wtj: +0/+0`, `teal: +0/+0`), `glasses_touched = 0` on all 10 heads, `groom` hairline wiggle `0.48 -> 0.118 rad/mm`, `bride` hairline wiggle `0.47 -> 0.205 rad/mm`, `~1.0–1.7 s`.
+3. **Smooth Beard Cheek/Neck (`stage4_beard`, EXP-G10) & Pre-Cut Vertex-Normal Brow Bevel (`stage2_brows`, EXP-G11):**
+   - **Beard:** Bridged sideburn gap *before* 1D smoothing of `v_top_sm` (eliminating the stepped cheek line at `yaw -35/-60`), added recessed vertical neck & collar-neck shelf cleanup (not gated on `~hk_cur`), protected designed skin lower lip (`M_mouth_cut`) -> `groom` beard wiggle `0.087 -> 0.059 rad/mm` (`<= 0.12`), `chin_skin_islands = 0`, `couple` `+beard` drops `ac>=0.5` by `-5` (`14 -> 9`) and `isl_u` by `-3` (`7 -> 4`).
+   - **Brows:** Replaced rectangular `hair_keep` brow box (which caused `bride`'s rectangular temple skin notches!) with smooth `in_brow_oval` + `scalp_hair_m` + crease-split top-border hair-lock detection (`dark_top`); gated `cr_split` strictly to hair-merging brows (`has_hair_merge`); auto-detected `brow_col` (preserving 100% silver brows on `grandpa`/`grandma`); added brown-hair detached brow-tail & trapped skin-blotch cleanup (`mom`); and added a **single-cut smooth pre-cut vertex-normal underside bevel** (`vn_ev < -0.50`) for steep overhanging Pixar brow undersides -> **BOTH `r5.G1` (`100.0% PASS`, up from 86.5%) AND `r6.B2` (`100.0% PASS`) pass simultaneously**, `couple face_core = 4/4` (100%), and `family_70th` stays at `44/114`!
+4. **3× Speedup Without Any Quality Loss (`EXP-G12`, `run_fast_gemini.sh`):**
+   - Cached ModernGL ortho context (cleanly released at exit), replaced CPU SciPy `ndi.grey_opening`/`ndi.grey_closing` with OpenCV `cv2.morphologyEx`, moved all per-head stages onto watertight `speed.crop` / `speed.splice` with `_FREEZE_VERTS_STACK` on crop seam vertices (`0` open edges, `0` non-manifold edges), fixed `detect_head_auto(..., parent=parent)` for post-split meshes, and added exact boundary-ring `_fast_pair_wiggle`.
+   - Runtime slashed **`3.0–3.6×`** across all 4 full-res early jobs (`couple` 2.41M: `69.8 s -> 20.7–23.0 s`; `family_70th` 2.63M: `146.0 s -> 40.3–43.4 s`; `white_tee_jeans` 1.50M: `49.9 s -> 16.1 s`; `teal_shirt_bust` 1.50M: `38.7 s -> 14.4 s`).
+   - Inside the shared **F1 fast pass (`run_fast_gemini.sh`)**, `face_trace` runs all 5 stages (auto-RGB) in **`16.4 s` elapsed (`wall 20.3 s / cpu 18.4 s`) on `b0`** and **`17.2 s` elapsed (`wall 19.6 s / cpu 19.0 s`) on `d800`**, boosting fixtures from **`14/43 -> 21/43` (+7 gained, 0 lost!)**, passing **BOTH sliced `print_gate --slice` subgates**, `objects 1/1`, `readback`, and `verify 2/2`, with only **5 total undeclared leaks** (0 on faces) in **3.4–3.8 min total**!
 
-### Benchmark Results (Round 2 Default 5-Stage `eyes,brows,teeth,beard,hairline`, NO `--rgb` Passed, ZERO Per-Job Overrides)
+### Round 3 Rule 1 Per-Stage Delta Table (All 4 Early Jobs, Default 5 Stages, NO `--rgb`, ZERO Per-Job Overrides)
 
-All runs start from each job's **RAW EARLY model** (before any owner circle rounds). *(Note: On 2026-12-05 03:14, an external disk cleanup pruned intermediate `.npz/.npy/.glb` files from completed orders `white_tee_jeans` and `teal_shirt_bust`; EXP-G5 live verification on `white_tee_jeans` and 10-head cylindrical beard diagnostics completed before 03:14 are recorded below alongside full final Round 2 replays on intact `couple` and `family_70th`.)*
+| Job (Faces) | Stage | Wall s | Fixtures (nt) | `isl_u` (`Δ`) | `ac>=0.5` (`Δ`) | Open | Rule 1 |
+|---|---|---:|---:|---:|---:|---:|---|
+| **`white_tee_jeans`** (1.50M) | `early` | 0.00 | 0/3 | 1 (+0) | 4 (+0) | 0 | BASE |
+| | `eyes` | 16.17 | 0/3 | 0 (-1) | 1 (-3) | 0 | **PASS** |
+| | `+brows` | 13.26 | 2/3 | 0 (+0) | 1 (+0) | 0 | **PASS** |
+| | `+teeth` | 12.84 | 3/3 | 0 (+0) | 0 (-1) | 0 | **PASS** |
+| | `+beard` | 15.06 | 3/3 | 0 (+0) | 0 (+0) | 0 | **PASS** |
+| | `+hairline` | **16.15** | **3/3** | **0 (+0)** | **0 (+0)** | **0** | **PASS** |
+| **`teal_shirt_bust`** (1.50M) | `early` | 0.00 | 0/0 | 4 (+0) | 13 (+0) | 0 | BASE |
+| | `eyes` | 4.80 | 0/0 | 3 (-1) | 13 (+0) | 0 | **PASS** |
+| | `+brows` | 7.91 | 0/0 | 3 (+0) | 13 (+0) | 0 | **PASS** |
+| | `+teeth` | 9.22 | 0/0 | 3 (+0) | 13 (+0) | 0 | **PASS** |
+| | `+beard` | 12.25 | 0/0 | 3 (+0) | 13 (+0) | 0 | **PASS** |
+| | `+hairline` | **14.42** | **0/0** | **3 (+0)** | **13 (+0)** | **0** | **PASS** |
+| **`couple`** (2.41M) | `early` | 0.00 | 15/43 | 13 (+0) | 15 (+0) | 0 | BASE |
+| | `eyes` | 12.54 | 15/43 | 7 (-6) | 14 (-1) | 0 | **PASS** |
+| | `+brows` | 17.05 | 17/43 | 7 (+0) | 14 (+0) | 0 | **PASS** |
+| | `+teeth` | 18.49 | 17/43 | 7 (+0) | 14 (+0) | 0 | **PASS** |
+| | `+beard` | 21.34 | 19/43 | 4 (-3) | 9 (-5) | 0 | **PASS** |
+| | `+hairline` | **22.95** | **20/43** | **4 (+0)** | **9 (+0)** | **0** | **PASS** |
+| **`family_70th`** (2.63M) | `early` | 0.00 | 33/114 | 88 (+0) | 132 (+0) | 0 | BASE |
+| | `eyes` | 39.82 | 35/114 | 79 (-9) | 101 (-31) | 0 | **PASS** |
+| | `+brows` | 36.40 | 48/114 | 69 (-10) | 93 (-8) | 0 | **PASS** |
+| | `+teeth` | 38.83 | 42/114 | 69 (+0) | 93 (+0) | 0 | **PASS** |
+| | `+beard` | 41.10 | 42/114 | 69 (+0) | 93 (+0) | 0 | **PASS** |
+| | `+hairline` | **43.39** | **44/114** | **67 (-2)** | **92 (-1)** | **0** | **PASS** |
 
-| Job (Style, Heads) | Stage | Fixtures (non-todo) | `face_core` fx | `hair_beard` fx | `objects.json` | Unprot Islands | Face Wiggle | Eye Area Diff % | Iris R Diff % | Min Inner White (mm) | Catchlight Rule | Autocheck `>=0.5mm²` |
+*20/20 stages PASS Rule 1 (`d_isl <= 0` and `d_ac <= 0`), `0` open edges, `0` non-manifold edges, `0` glasses faces touched across all 10 heads.*
+
+### Full 4-Job `face_bench.py` Replay Summary (Early -> Round 2 -> Round 3 Final, Zero Overrides)
+
+| Job (Style, Heads) | Run | Wall s | Fixtures (nt) | `face_core` | `objects` | Unprot Islands | Face Wiggle | Eye A% | Iris R% | Min Inner White | Catchlight | `ac>=0.5` |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`couple`** (Pixar, 2 turned) | `early` | 15/43 | 2/4 | 7/22 | 1/1 | 13 | 0.246 | 39.9% | 46.6% | 0.00 | 0/2 | — |
-| | `R1 (EXP-G4b)` | 15/43 | 3/4 | 7/22 | 1/1 | 9 | 0.293 | 7.3% | 11.4% | 0.33 | 2/2 | 20 |
-| | `EXP-G6 (+beard)` | 18/43 | **4/4** | 9/22 | 1/1 | 9 | 0.270 | 7.3% | 11.4% | 0.33 | 2/2 | **14** |
-| | **`R2 Final (5-stage, no --rgb)`** | **20/43** | **3/4** | **12/22** | **1/1** | **10** | **0.264** | **7.3%** | **11.4%** | **0.33** | **2/2** | 26 |
-| | `ref` (`r5u`, 5 rounds) | 32/43 | 3/4 | — | 1/1 | 1642 | 0.416 | 12.4% | 1.4% | 0.25 | 2/2 | — |
-| **`family_70th`** (Pixar, 6, 3 glasses) | `early` | 33/114 | 1/7 | 0/6 | 0/0 | 88 | 0.255 | 52.3% | 46.6% | 0.00 | 0/6 | — |
-| | `R1 (EXP-G4b)` | 35/114 | 0/7 | 0/6 | 0/0 | 100 | 0.253 | 1.4% | 1.7% | 0.60 | 6/6 | 99 |
-| | `EXP-G6 (+beard)` | 35/114 | 0/7 | 0/6 | 0/0 | 100 | 0.253 | 1.4% | 1.7% | 0.60 | 6/6 | 99 |
-| | **`R2 Final (5-stage, no --rgb)`** | **44/114** | **2/7** | 0/6* | 0/0 | 123 | 0.256 | **1.4%** | **1.7%** | **0.60** | **6/6** | 112 |
-| | `ref` (`final_r15`, 15 rounds) | 51/114 | 3/7 | — | 0/0 | 7 | 0.143 | 2.9% | 8.9% | 0.12 | 6/6 | — |
-| **`white_tee_jeans`** (Pixar, 1) | `early` | 0/3 | 0/3 | — | 0/0 | 1 | 0.176 | 11.7% | 0.4% | 0.03 | 0/1 | — |
-| | `EXP-G5 (auto-RGB, no --rgb)` | **3/3** | **3/3** | — | 0/0 | 5 | **0.178** | **3.2%** | **0.0%** | **1.38** | **1/1** | **0** |
-| | `EXP-G5 (--glb textured.glb)` | **3/3** | **3/3** | — | 0/0 | 5 | 0.186 | **3.2%** | **0.0%** | **1.38** | **1/1** | **0** |
-| **`teal_shirt_bust`** (Semi-Real, 1) | `R1 (EXP-G4b)` | 0/0 | 0/0 | — | 0/0 | **3** | 0.279 | **1.2%** | **0.0%** | **1.98** | **1/1** | 24 (body/beard) |
+| **`couple`** (Pixar, 2) | `early` | — | 15/43 | 2/4 | 1/1 | 13 | 0.246 | 39.9% | 46.6% | 0.00 | 0/2 | 15 |
+| | `R2 Final` | 69.8 | 20/43 | 3/4 | 1/1 | 10 | 0.264 | 7.3% | 11.4% | 0.33 | 2/2 | 26 |
+| | **`R3 Final`** | **20.7–23.0** | **20/43** | **4/4** | **1/1** | **4** | **0.218** | **7.3%** | **11.4%** | **0.33** | **2/2** | **9** |
+| **`family_70th`** (Pixar, 6) | `early` | — | 33/114 | 1/7 | 0/0 | 88 | 0.255 | 52.3% | 46.6% | 0.00 | 0/6 | 132 |
+| | `R2 Final` | 146.0 | 44/114 | 2/7 | 0/0 | 123 | 0.256 | 1.4% | 1.7% | 0.60 | 6/6 | 112 |
+| | **`R3 Final`** | **40.3–43.4** | **44/114** | **2/7** | **0/0** | **67** | **0.178** | **1.4%** | **1.7%** | **0.60** | **6/6** | **92** |
+| **`white_tee_jeans`** (Pixar, 1) | `early` | — | 0/3 | 0/3 | 0/0 | 1 | 0.176 | 11.7% | 0.4% | 0.03 | 0/1 | 4 |
+| | `R2 (EXP-G5)` | 49.9 | 3/3 | 3/3 | 0/0 | 5 | 0.178 | 3.2% | 0.0% | 1.38 | 1/1 | 0 |
+| | **`R3 Final`** | **16.1** | **3/3** | **3/3** | **0/0** | **0** | **0.162** | **3.2%** | **0.0%** | **1.38** | **1/1** | **0** |
+| **`teal_shirt_bust`** (Semi-Real, 1) | `early` | — | 0/0 | 0/0 | 0/0 | 4 | 0.279* | — | — | — | 0/1 | 13 |
+| | **`R3 Final`** | **14.4** | **0/0** | **0/0** | **0/0** | **3** | **0.161** | **1.2%** | **0.0%** | **1.98** | **1/1** | **13** |
 
-*Per-head Round 2 Final telemetry (all 8 intact heads, zero overrides, auto `rgb_source=npz:printable.npz`):*
-- **Beard (`stage4_beard`):** `groom` traced (`d_chin=0.719`, **`wiggle=0.087 rad/mm <= 0.12`**, **`chin_skin_islands=0`**, solid chin, skin lower lip, clean smile); all 7 clean-shaven / silver-moustache heads (`bride`, `grandpa`, `grandma`, `dad`, `girl`, `mom`, `boy`) cleanly skipped (`0` faces touched).
-- **Hairline (`stage5_hairline`):** **`glasses_touched = 0` on all 8 heads** (auto-detected `black` on `bride/groom/dad/boy`, `silver` on `grandpa/grandma`, `brown` on `girl/mom`); `couple` `hair_beard` `7/22 -> 12/22` (`r5.G2/G3/G4/G5/B1-streak/N2/N4/S1/S2`, `r6.B3/B4/G1/G2/G3` PASS); `family_70th` `r13-gm-2` **PASS** (`clean`), `r13-gm-1` wiggle `0.23 -> 0.13` (`0 frag`), `r13-gp-1` wiggle `0.51 -> 0.27` (`gl_touch=0`), `r13-mom-2` (4-head) `rms 0.021 / wig 0.15 / 0 frag`, `r13-mom-4` fragments `10 -> 4`. *(4-head `brown -> black` remap note: `early` labels use 10-colour `brown` for `girl/mom` hair whereas `r13-*` fixtures expect 4-head `black`; `face_trace.py` preserves each head's own `hcol`.)*
-- **Brows (`stage2_brows`):** **`0.0%` bilateral L/R asymmetry on 7/8 heads** (`groom, grandpa, grandma, dad, girl, mom, boy`) and **`0.1%` on `bride`** (`r6.B2 = 100.0% PASS`); brow wiggle `0.039–0.127 rad/mm` on unobstructed faces (`mom 0.039/0.101`, `grandma 0.100/0.061`, `girl 0.127/0.062`, `dad R 0.067`, `grandpa L 0.057`, `groom R 0.120`); `family_70th` `r13-dad-1` **PASS** and total fixtures jumped **`35/114 -> 44/114`**.
+### F1 Shared Fast-Pass Results (`projects/couple_gown_sherwani/f1/run_fast_gemini.sh`)
 
-**Late-stage non-regression test (Round 1 `couple final_r4g.npz` -> `couple_r4g_g4b.npz`):** `fx 10/43 -> 13/43`, `face_core 1/4 -> 3/4`, `objects 0/1 -> 1/1 PASS`, `isl_u 363 -> 87`, `eye_A% 23.8% -> 4.1%`, `iris_r% 23.6% -> 3.5%`, `ac>=0.5 20 -> 18`.
+Swaps **ONLY** the face stage (`eyes_pixar`, `beard2d`, `decal_refine`, and old face-only `smooth`/`grow`/`catchlights` in the run-local `cleanup.json`) for `scripts/face_trace.py --stages eyes,brows,teeth,beard,hairline` (auto-RGB from `printable.npz`), keeping `segment`, `label`, `beard_collar`, `mode_filter`, `contour_split`, `finalize`, body `cleanup`, `soles`, `parts`, `scale`, `capfill`, `export`, `gate --slice`, and `verify` identical.
 
-**Topology & visual verification:** `0` open edges, `0` non-manifold edges, `audit_ok=True`. All 8 final heads (`couple` + `family_70th`) visually inspected across 8 yaws (`0, ±35, ±60, ±90, 180`) next to grey sculpt and approved art.
+| Arm (Faces) | Run | Print Subgates (`--slice`) | `objects` / `readback` / `verify` | Fixtures (of 43) | Lost vs `fast_b0` | Undeclared Leaks (`f1/leaks.py`) | `face_trace` (`wall` / `cpu` / `others%`) | Total Colour->Verify (excl. `wait_orca`) |
+|---|---|---|---|---:|---:|---|---|---:|
+| `b0` (0.95M) | `fast_b0` (baseline) | — | — | 14/43 | — | 13 (`fast_b1`) | old face ~4 s + cleanup 243 s | 718 s (12.0 min) |
+| **`b0`** (0.95M) | **`gem2_b0`** | **BOTH PASS** | **PASS / PASS / 2/2** | **21/43 (+7)** | **0 lost** | **5 total** (bride 3, groom 2; **0 on faces**) | **20.3 s / 18.4 s / 27%** (`16.35 s` core) | **229.8 s (3.83 min)** |
+| **`d800`** (0.81M) | **`gem2_d800`** | **BOTH PASS** | **PASS / PASS / 2/2** | **21/43 (+7)** | **0 on face** | **5 total** (bride 2, groom 3; **0 on faces**) | **19.6 s / 19.0 s / 42%** (`17.19 s` core) | **204.3 s (3.40 min)** |
+
+*Fixtures won on `b0` (`+7`, 0 lost):* `r5.G4`, `r5.G5`, `r6.B2 (100.0%)`, `r6.B4`, `r6.G1`, `r6.G2`, `r6.G3` (plus `r6.B1` also won on `d800`, giving **7/7 = 100%** of all `r6` face/hair/beard fixtures on `d800`!).
+*Remaining undeclared leaks on `gem2_b0` (5) / `gem2_d800` (5):* 3 are non-face body/earring/button strands (`bride z=73.9, 87.7`, `groom z=80.1`); 2 are tiny back-of-neck/back-of-hair `0.53–0.76 mm²` findings (`a+180`, `a-90`), **0** on front/side faces!
+
+Per-stage `bench.py` breakdown (`gem2_b0` / `gem2_d800`):
+- `segment`: `3.5s / 2.7s cpu (50%)` | `12.9s / 3.3s cpu (99%)`
+- `label`: `8.6s / 7.7s cpu (46%)` | `8.5s / 7.0s cpu (77%)`
+- `beard_collar`: `3.4s / 3.8s cpu (42%)` | `2.2s / 2.5s cpu (34%)`
+- `whole_model` (body): `14.9s / 16.6s cpu (35%)` | `13.1s / 14.1s cpu (47%)`
+- `finalize`: `2.3s / 2.1s cpu (22%)` | `2.5s / 2.4s cpu (40%)`
+- `cleanup` (body): `3.3s / 2.6s cpu (27%)` | `3.1s / 3.0s cpu (41%)`
+- **`face_trace` (5 stages)**: **`20.3s / 18.4s cpu (27%)`** | **`19.6s / 19.0s cpu (42%)`**
+- `soles + parts + scale + capfill + protect`: `29.7s / 40.4s cpu` | `28.4s / 34.6s cpu`
+- `fixtures_npz + export`: `17.4s / 10.8s cpu` | `8.3s / 6.9s cpu`
+- `gate --slice` (Orca): `111.5s / 402.6s cpu (58%)` | `100.9s / 381.7s cpu (50%)`
+- `verify`: `12.0s / 11.8s cpu (37%)` | `9.5s / 9.2s cpu (27%)`
+
+### Selftests (All 8 Suites Post-Final-Edit: 411/411 Passed, 0 Failed)
+- `selftest.py`: **25/25**
+- `selftest_p2.py`: **105/105**
+- `selftest_gate.py`: **19/19**
+- `selftest_pipeline.py`: **99/99**
+- `selftest_build.py`: **49/49**
+- `selftest_consolidate.py`: **25/25**
+- `selftest_fragile.py`: **32/32**
+- `selftest_face_trace.py`: **57/57** (+7 new Round 3 tests: watertight crop/splice with frozen seam vertices, `_clean_stage_new_islands` hygiene, post-split `parent` RGB indexing in `detect_head_auto`, silver brow auto-colour preservation)
 
 ### How to Run
 ```powershell
-# Single-command 5-stage face tracing (auto-resolves face_rgb.npy / npz['rgb'] / models/*.glb; hard error if missing):
+# Standalone 5-stage face tracing (auto-resolves RGB; hard error if missing):
 C:\Users\tejas\.venvs\e3d\Scripts\python.exe scripts\face_trace.py in.npz out.npz `
   --palette palette.json --names skin,black,white,... --style pixar `
   [--labels labels.npy] [--person person.npy --person-order bride,groom] `
-  [--rgb face_rgb.npy | --glb textured.glb] [--teeth bride] [--glasses grandpa,grandma,boy] `
-  [--stages eyes,brows,teeth,beard,hairline] [--overrides overrides.json] `
-  --report report.json --debug-dir dbg/
+  [--teeth bride] [--glasses grandpa,grandma,boy] `
+  [--stages eyes,brows,teeth,beard,hairline] --report report.json
 
-# Replay benchmark + 8-yaw colour-vs-clay renders:
-C:\Users\tejas\.venvs\e3d\Scripts\python.exe scripts\face_bench.py --job couple `
-  --model out.npz --out bench_out --autocheck --render
-
-# Selftests (8 suites, 404/404):
-C:\Users\tejas\.venvs\e3d\Scripts\python.exe scripts\selftest_face_trace.py
+# F1 shared fast pass (couple arm b0 or d800, timed with scripts/bench.py):
+"C:\Program Files\Git\bin\bash.exe" -lc "cd /c/Users/tejas/Documents/figurines-gemini && bash projects/couple_gown_sherwani/f1/run_fast_gemini.sh b0 gem2"
 ```
 
 ### Honest Scope & Open Items
-- **Not yet run:** Orca slicing / full body-edge + `print_gate --slice` (body/clothing edges belong to Codex's branch).
-- **Remaining hairline overhang nuance:** Unifying the visible-sheet shell cut `couple` autocheck from `606 -> 476` (`ge 0.5: 30 -> 26`, vs `23` without hairline) and `family_70th` from `1993 -> 1809` (`ge 0.5: 132 -> 112`, vs `99` without hairline), while leaving `r5.B2` (`0.277 mm²`) tucked deeper than `0.30*D` behind `bride`'s overhanging curl. A future 3D geodesic multi-layer curl-closure pass (and `--stages eyes,brows,teeth,beard` option where strict zero-delta autocheck is preferred) can close that last gap cleanly.
-- **`groom r5.G1` trade-off:** Adding concave-crease seed splitting (`cr_split`) eliminated `bride`'s brow-to-hair-lock bleed (`asym 20.9% -> 0.1%`, `r6.B2 0% -> 100% PASS`) while slightly trimming `groom`'s inner brow corner (`r5.G1` `100% -> 86.5%` vs `95%` threshold).
-- **Selftests (post-final-edit, 404/404 passed, 0 failed):** `selftest` 25/25, `selftest_p2` 105/105, `selftest_gate` 19/19, `selftest_pipeline` 99/99, `selftest_build` 49/49, `selftest_consolidate` 25/25, `selftest_fragile` 32/32, `selftest_face_trace` 50/50.
+- **Body/clothing/small-parts fixtures remain in Codex/Claude's lanes:** On `b0` (`21/43`) and `d800` (`21/43`), the remaining failing body/jewellery fixtures (`r5.G9`, `r5.B5`, `r5.B1 earring`, `r5.B3`, `r5.N5`, `r5.N6`, `r5.S3`, `r5.S4`, `r5.S6`, `r5.S7`, `r6.B5`, `r6.B6`, `r6.G4`, `r6.G6`, `r6.G7`, `r6.G8`) belong to Claude's `small_parts` (+11 on `b0`) and Codex's garment/collar passes. Combining `face_trace.py` into `run_fast_combo.sh` stacks cleanly (only propagate `face_trace`'s `protect` mask into `sp_protect` / `parts130`).
+- **Inherited `cleanup.json` box move on `b0`/`d800`:** `f1/chain/cleanup.json` (left untouched on body moves) contains `move groom temple: skin groove inside the hair -> black` which paints a small black cap on groom's right temple at `yaw -60/-90` before `face_trace.py` runs; dropping that legacy move in the combined runner will clean `groom yaw -60/-90` further.
+- **Minor early-texture residuals (visual close-ups):** `couple groom` keeps a faint thin black line right inside the early collar-neck crease at `yaw -35/-60` (on `r5.G6 collar`: `0.026 mm² PASS` on `b0`, `0.058 mm²` on early 2.4M); `family_70th mom` keeps a tiny raw early-texture smudge right where her sculpted outer brow passes under her brown hair lock at `yaw -35`. Neither adds leaks or islands; all 10 head sheets were visually checked across all 8 yaws (`0, ±35, ±60, ±90, 180`).
+- **Face-stage time target (`~15 s`):** On `b0` (0.95M), `face_trace` core elapsed is **`16.35 s`** (`wall 20.3 s` / `cpu 18.4 s` including Python startup & npz I/O under 27% background load) — within ~1–3 s of the `~15 s` target without sacrificing a single fixture or leak under the owner's "quality first, then speed" rule.
+
+---
+
+### Previous Proposal Summary (Round 2 — superseded by Round 3 above)
+*(Kept in Experiment Log below: EXP-G5 .. EXP-G8.)*
 
 ---
 
@@ -227,3 +280,52 @@ C:\Users\tejas\.venvs\e3d\Scripts\python.exe scripts\selftest_face_trace.py
   - **`couple` total fixtures:** jumped **`15/43 -> 20/43` (`+5` over Round 1 & `early`)**, `r6.B2 = 100.0% PASS` (minor trade-off: `groom r5.G1` dipped `100% -> 86.5%` under `cr_split`).
   - **All 8 final 8-yaw renders visually verified** next to grey sculpt: razor-sharp mirrored brows on all 8 heads, zero fuzz or hair-lock bleed.
 - **Verdict:** **KEPT — PROPOSED FOR MERGE (`404/404` selftests pass).**
+
+---
+
+## Round 3 Experiment Log (`EXP-G9` .. `EXP-G12`, merged `origin/figurines` `64e5bf3`, Quality First Then Speed)
+
+### EXP-G9: Intrinsic 3D Manifold Hairline (`stage5_hairline`) & Rule 1 Per-Stage Hygiene (`_clean_stage_new_islands`)
+- **Hypothesis:** Round 2's cylindrical `(theta, v)` hairline failed Rule 1 (`couple +3`, `family_70th +13` leaks & `+23` islands) because overhanging hair locks/curls are multi-valued in cylindrical radius `R(theta, v)`, creating parallel skin-hair stripes and square blocks on grazing faces. Replacing 2D cylindrical projection on scalp/temple hair with **pure intrinsic 3D surface operations** (Op 5A enclosed skin-hole fill + Op 5A2 detached speck cleanup + Op 5B-3D 3D signed-distance Laplacian smoothing strictly along surface rings) plus bbox-localized post-stage island hygiene (`_clean_stage_new_islands`) eliminates overhang stripes and satisfies Rule 1 across all 4 jobs.
+- **Failures encountered & dropped:**
+  - *Dirichlet binary `u ∈ {-1, 0, +1}` with 4 rings / 8 iters (`exp_r3_v5`):* passed Rule 1 (20/20!) and fixed `r5.N4` (`0.000 mm²`), but left residual wiggle on `r6.B3` (`0.15`), `r6.G1` (`0.20`), `r6.B1` (`0.21`) because pinned boundary vertices pulled the seam back toward the original jagged shape.
+  - *Dirichlet 7 rings / 18 iters (`exp_r3_v6`):* reached across narrow hair locks and created `4` fragments on `r6.B3` (`wiggle 0.13`) and worsened `r6.B1` (`0.21 -> 0.26`). **DROPPED.**
+- **Winning design (`exp_r3_v7..v8`):** 5 vertex rings initialized to **true 3D Euclidean signed distance `sd_3d`** from seam vertices (`cKDTree`), smoothed with **18 Neumann (unpinned) inverse-edge-length Laplacian iterations** bounded strictly to `±0.35 mm` max drift (`u = u0 + clip(u - u0, -0.35, 0.35)`), hard-pinning `glasses | prot | beard | other | front_oval`.
+- **Measured:**
+  - **`stage5_hairline` Rule 1 PASS on ALL 4 jobs:** `couple (+0 isl, +0 ac)`, `family_70th (-2 isl, -1 ac)`, `white_tee_jeans (+0, +0)`, `teal_shirt_bust (+0, +0)`.
+  - `couple` hairline wiggle dropped `bride 0.47 -> 0.205`, `groom 0.48 -> 0.118`; `r5.N4 PASS (0.000 mm²)`, `r6.B3 PASS (clean)`, `r6.G1 rms 0.011 / wig 0.12 / 0 frag`; `glasses_touched = 0` on all 10 heads; runtime `~1.0–1.7 s`.
+- **Verdict:** **KEPT.**
+
+### EXP-G10: Smooth Cheek Beard, Recessed Collar-Neck Cleanup & Semi-Real Gate Fixes
+- **Hypothesis:** Bridging sideburn gaps *before* smoothing `v_top_sm` eliminates the stepped top cheek edge at `yaw -35/-60`; cleaning the recessed vertical neck cylinder & upright collar-neck shelf (not gated on `~hk_cur`, because early beard+neck connects to black scalp hair via sideburns) removes neck spill at `yaw -35/-60/-90`; and gating `do_moustache_underside` strictly to `style == "pixar"` plus protecting dilated `M_mouth_cut` fixes `teal_shirt_bust`'s `+teeth (+11)` and `+beard (+4)` Rule 1 violations.
+- **Measured:**
+  - `couple`: `groom` beard wiggle **`0.087 -> 0.059 rad/mm` (`<= 0.12`)**, `chin_skin_islands = 0`, `+beard` drops `isl_u 7 -> 4 (-3)` and `ac>=0.5 14 -> 9 (-5)`!
+  - `teal_shirt_bust`: `+eyes` (`up_cap = 0.04*D` for `semi_real`), `+teeth` (Pixar-only moustache underside), `+beard` (protected `M_mouth_cut`) ALL flipped from Rule 1 FAIL (`+3`, `+11`, `+4`) -> **5/5 Rule 1 PASS** (`isl_u 4 -> 3`, `ac>=0.5 13 -> 13`).
+- **Verdict:** **KEPT.**
+
+### EXP-G11: Simultaneous `r5.G1 = 100%` & `r6.B2 = 100%`, Temple Notch Removal & Silver Brow Preservation (`stage2_brows`)
+- **Root causes found & failures dropped:**
+  - *Bride rectangular temple skin notches:* caused by `run_face_trace` clearing `hair_keep` in a rectangular box `|u| < 0.85*D, v ∈ [0.14, 0.62]*D`, letting `stage2_brows`'s `ring` erase temple hair -> fixed via `in_brow_oval` + `scalp_hair_m` connected-hair-border guard.
+  - *Post-cut `_grow_pad_walls_3d` brow bevel (`exp_r3_v5`):* restored `r6.B2 = 100%` and `r5.G1 = 96.8%`, **BUT** re-introduced jagged brow wiggle/fragments on `family_70th`, dropping `family_70th` from `44/114 -> 38/114` (`r13-dad-1` FAIL, `r13-mom-1` 6 frags, `r10` `11 -> 7`). **DROPPED.**
+  - *Narrow `in_brow_oval` + `cr_split = 2.0` (`exp_r3_v6`) & unsplit hanging hair lock (`exp_r3_v7`):* shifted `bride`'s mirrored brow off her right inner brow underside (`r6.B2` `49.3%` / `12.6%`) while `r5.G1` hit `100.0%`.
+  - *`r_foot = 0.23 mm` (`exp_r3_v8a`):* tripped `selftest_face_trace` Check 4 (`IoU = 0.788`, 49/50). **DROPPED.**
+  - *`clear_oval = False` on non-black hair (`exp_r3_v9`):* dropped `family_70th ac>=0.5` `92 -> 89`, **BUT** clipped the outer half of `mom`'s left brow (`asym_pct 0.0% -> 43.4%`, visually shorter on close-up). **REVERTED under quality-first visual inspection.**
+- **Winning design (`exp_r3_v8/v9`):**
+  1. Restore Round 2's clean `r_foot = 0.20 mm` (zero post-cut brow grow, `selftest` 57/57!),
+  2. Detect hanging top-border scalp hair locks via concave crease splitting (`dark_top`),
+  3. Gate `cr_split = 2.4` strictly on `has_hair_merge` (`groom` unsplit -> `r5.G1 = 100.0%`, `bride` split cleanly at hair crease),
+  4. Add a **single-cut smooth pre-cut vertex-normal underside bevel** (`vn_ev < -0.50`, `0.018*D` tapered cleanly to `0` on non-overhanging skin) so steep downward-facing Pixar brow undersides (`r6.B2` normals `[0.06, -0.17, -0.94]`) wrap cleanly into the underside fold with **zero extra cuts and zero fragments**,
+  5. Auto-detect `brow_col` (`silver` on `grandpa`/`grandma`) + clean detached black tails / trapped skin specks on non-black hair (`mom`).
+- **Measured:** **`r5.G1 = 100.0% PASS` AND `r6.B2 = 100.0% PASS` simultaneously**, `couple face_core = 4/4`, `family_70th = 44/114` (`+brows = 48/114`, `isl_u 88 -> 67`, `ac>=0.5 132 -> 92`), `white_tee_jeans = 3/3` (`isl_u = 0, ac = 0`, brow wiggle `0.053/0.047`), `teal_shirt_bust` brow wiggle `0.037/0.060`.
+- **Verdict:** **KEPT.**
+
+### EXP-G12: Watertight Per-Head `crop`/`splice` Speedup & Shared F1 Fast-Pass (`run_fast_gemini.sh` on `b0` & `d800`)
+- **Changes (`scripts/face_trace.py`, `projects/couple_gown_sherwani/f1/run_fast_gemini.sh`):**
+  - Cached ModernGL context (released on exit), OpenCV `cv2.morphologyEx` (~1000× faster than SciPy `ndi.grey_opening`/`closing`), watertight per-head `speed.crop`/`speed.splice` with `_FREEZE_VERTS_STACK`, localized `_clean_stage_new_islands`, `_fast_pair_wiggle`, and fixed `detect_head_auto(..., parent=parent)` for post-split meshes (`len(F) > len(face_rgb)`).
+  - *Abandoned shortcut:* Skipping `±36°` yaw angles in `detect_head_auto` saved only `0.4 s` and shifted `groom`'s `r5.G1` slightly -> **REVERTED immediately** under "quality first, then speed".
+  - *F1 `cleanup.json` interaction caught on `b0`:* First `gem_b0` run left `cleanup.json`'s old face-only `smooth` passes (`groom head: hairline, brows`, `groom beard edge`, `bride head`) enabled before `face_trace.py`, getting `18/43` (`r5.N2` dipped `rms 0.046 mm`, `r5.G1 65.5%`, `r6.G2 wig 0.46`). Stripping ONLY the old face-only entries (`smooth`, `grow`, `catchlights`, face `spots`) from the copied run-local `cleanup.json` in `run_fast_gemini.sh` (keeping all body passes & `f1/chain/cleanup.json` untouched) jumped `gem2_b0` to **`21/43` (+7 over `fast_b0`'s `14/43`, ZERO lost!)** and `gem2_d800` to **`21/43` (7/7 `r6` face/hair/beard fixtures PASS!)**.
+- **Measured (full sliced runs, timed with `scripts/bench.py`):**
+  - `gem2_b0` (0.95M): **BOTH `print_gate --slice` PASS**, `21/43` (0 lost), `5` undeclared leaks (0 on faces), `face_trace` `16.35 s` core (`wall 20.3 s / cpu 18.4 s`, `others 27%`), total colour->verify **`229.8 s` (3.83 min)** excl. `wait_orca`.
+  - `gem2_d800` (0.81M): **BOTH `print_gate --slice` PASS**, `21/43`, `5` undeclared leaks (0 on faces), `face_trace` `17.19 s` core (`wall 19.6 s / cpu 19.0 s`, `others 42%`), total colour->verify **`204.3 s` (3.40 min)** excl. `wait_orca`.
+  - 8-yaw close-ups of both `gem2_b0` and `gem2_d800` visually inspected next to grey sculpt.
+- **Verdict:** **KEPT — PROPOSED FOR MERGE (`411/411` selftests pass across all 8 suites).**

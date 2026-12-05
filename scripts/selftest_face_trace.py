@@ -677,6 +677,99 @@ def test_mirrored_smooth_brows():
     check(int((cnt == 1).sum()) == 0 and int((cnt > 2).sum()) == 0, "Mirrored brow cut strictly watertight & manifold")
 
 
+def test_round3_crop_hygiene_parent_and_silver_brows():
+    print("\n11. Round 3 watertight crop/splice, stage hygiene, post-split parent RGB, and silver brow colour")
+    import speed
+    # 11a. Watertight speed.crop + _FREEZE_VERTS_STACK + cut_split + speed.splice
+    V, F, hd, c_cyl = _synth_head_mesh(D=14.0)
+    L = np.zeros(len(F), np.int16)
+    Vs, Fs, fid, vid = speed.crop(V, F, hd["origin"], 12.0)
+    keep_outer = np.ones(len(F), bool)
+    keep_outer[fid] = False
+    used_out = np.zeros(len(V), bool)
+    used_out[F[keep_outer].ravel()] = True
+    crop_bdr_v = np.flatnonzero(used_out[vid])
+    # Scalar plane cutting directly across BOTH interior and crop boundary vertices
+    s = (Vs[:, 0] - hd["origin"][0]).astype(np.float64)
+    Ls = L[fid].copy()
+    FT._FREEZE_VERTS_STACK.append(crop_bdr_v)
+    try:
+        Vs2, Fs2, arr_out, ncut = FT.cut_split(Vs, Fs, s, [Ls], tmin=0.06)
+    finally:
+        FT._FREEZE_VERTS_STACK.pop()
+    V_sp, F_sp, pf_sp = speed.splice(V, F, {"l": L}, fid, vid, Vs2, Fs2, {"l": arr_out[0]})
+    _, _, cnt_sp = meshops.unique_edges(F_sp, len(V_sp))
+    check(ncut > 10, f"Cropped cut_split split interior crossing triangles (ncut={ncut})")
+    check(int((cnt_sp == 1).sum()) == 0 and int((cnt_sp > 2).sum()) == 0,
+          f"Watertight crop/splice with frozen seam vertices (open={int((cnt_sp == 1).sum())}, nm={int((cnt_sp > 2).sum())})")
+
+    # 11b. Stage hygiene (_clean_stage_new_islands): removes newly created unprotected < 1.5 mm2 island, keeps protected!
+    cen_h = V[F].mean(1)
+    L_pre = np.zeros(len(F), np.int16)
+    L_post = L_pre.copy()
+    prot = np.zeros(len(F), bool)
+    gl = np.zeros(len(F), bool)
+    # Create one unprotected ~0.5 mm2 black island & one protected ~0.5 mm2 white catchlight dot inside edited zone
+    d_unprot = np.linalg.norm(cen_h - (hd["origin"] + np.array([2.0, -9.0, 2.0]))[None], axis=1)
+    d_prot = np.linalg.norm(cen_h - (hd["origin"] + np.array([-2.0, -9.0, 2.0]))[None], axis=1)
+    f_unprot = np.argsort(d_unprot)[:6]
+    f_prot = np.argsort(d_prot)[:6]
+    L_post[f_unprot] = 1
+    L_post[f_prot] = 2
+    prot[f_prot] = True
+    n_swept, isl_pre, isl_post, _, _ = FT._clean_stage_new_islands(
+        V, F, L_post, {"_lpre": L_pre, "prot": prot, "glasses": gl}, max_area_mm2=1.5
+    )
+    check(n_swept >= len(f_unprot) and int((L_post[f_unprot] == 0).sum()) == len(f_unprot),
+          f"_clean_stage_new_islands swept unprotected island (swept={n_swept})")
+    check(int((L_post[f_prot] == 2).sum()) == len(f_prot),
+          "_clean_stage_new_islands preserved protected catchlight 100%")
+
+    # 11c. Post-split parent RGB indexing in detect_head_auto (len(F) > len(face_rgb))
+    rgb_base = np.full((len(F) // 2, 3), [225, 165, 120], np.uint8)
+    parent_split = (np.arange(len(F), dtype=np.int32) % len(rgb_base)).astype(np.int32)
+    err_parent = None
+    try:
+        FT.detect_head_auto(V, F, L, rgb_base, np.ones(len(F), bool), 0, 1, 2, style="pixar", parent=parent_split)
+    except Exception as exc:
+        err_parent = exc
+    check(err_parent is None, f"detect_head_auto indexes face_rgb via parent on post-split meshes (err={err_parent})")
+
+    # 11d. Silver brow auto-colour preservation (silver hair + silver brows must NEVER get painted black!)
+    D = 14.0
+
+    def brow_bump(th, v, r_xy, D_):
+        rL = np.sqrt(((th + 24.0) / 14.0) ** 2 + ((v - 0.34 * D_) / (0.075 * D_)) ** 2)
+        rR = np.sqrt(((th - 24.0) / 14.0) ** 2 + ((v - 0.34 * D_) / (0.075 * D_)) ** 2)
+        return 0.75 * np.maximum(np.clip((1.0 - rL) / 0.18, 0.0, 1.0), np.clip((1.0 - rR) / 0.18, 0.0, 1.0))
+
+    Vb, Fb, hdb, cb = _synth_head_mesh(D=D, bump_fn=brow_bump)
+    cenb = Vb[Fb].mean(1)
+    qb = cenb - cb[None]
+    thb = np.degrees(np.arctan2(qb[:, 0], -qb[:, 1]))
+    vvb = qb[:, 2]
+    bL = (((thb + 24.0) / 14.0) ** 2 + ((vvb - 0.34 * D) / (0.075 * D)) ** 2) < 1.0
+    bR = (((thb - 24.0) / 14.0) ** 2 + ((vvb - 0.34 * D) / (0.075 * D)) ** 2) < 1.0
+    top_hair = vvb > 0.70 * D
+    Lb = np.where(bL | bR | top_hair, 3, 0).astype(np.int16)  # label 3 = silver!
+    rgbb = np.full((len(Fb), 3), [225, 165, 120], np.uint8)
+    rgbb[bL | bR | top_hair] = [175, 178, 182]
+    arrb = {
+        "parent": np.arange(len(Fb), dtype=np.int32), "person": None,
+        "prot": np.zeros(len(Fb), bool), "glasses": np.zeros(len(Fb), bool),
+        "hair": top_hair.copy(), "beard": np.zeros(len(Fb), bool),
+    }
+    eib = {
+        "gp": {
+            "eye_l": {"c": hdb["eye_l_3d"], "top_v_world": hdb["eye_l_3d"] + np.array([0.0, 0.0, 0.14 * D]), "ow": 5.0, "oh": 4.0, "lw": 0.5},
+            "eye_r": {"c": hdb["eye_r_3d"], "top_v_world": hdb["eye_r_3d"] + np.array([0.0, 0.0, 0.14 * D]), "ow": 5.0, "oh": 4.0, "lw": 0.5},
+        }
+    }
+    Vb2, Fb2, Lb2, _, _ = FT.stage2_brows(Vb, Fb, Lb.copy(), arrb, {"gp": hdb}, eib, None, rgbb, "pixar", 0, 1)
+    check(int((Lb2 == 1).sum()) == 0, f"Silver-haired head gets 0 black faces on silver brows (black={int((Lb2 == 1).sum())})")
+    check(int((Lb2 == 3).sum()) > int(top_hair.sum()), "Silver brows traced and painted silver (label 3)")
+
+
 def main():
     test_cut_split_watertight()
     test_fit_sphere_behind_surface()
@@ -688,6 +781,7 @@ def main():
     test_beard_and_clean_shaven_stage()
     test_hairline_and_glasses_arm_protection()
     test_mirrored_smooth_brows()
+    test_round3_crop_hygiene_parent_and_silver_brows()
     print(f"\nselftest_face_trace: {PASS}/{PASS + FAIL} passed ({FAIL} failed)")
     return 0 if FAIL == 0 else 1
 

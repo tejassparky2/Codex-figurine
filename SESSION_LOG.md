@@ -2251,3 +2251,23 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Orca "Potentially lost branch!, critical: 1" (tree support): the bride's own file shows the same, not new.
 - Preview renders/one_plate/hero_front.png: white eyes + teeth on both, purple only on the sherwani.
 - The 77 MB file cannot go to the owner's phone (30 MB limit): desktop app only.
+
+## 2026-12-05 ~17:05 Gemini round 3: 20/20 Rule 1 clean sweep, 3x faster, F1 fast-pass b0/d800 21/43 both sliced print subgates PASS (Gemini, gemini/pipeline)
+- **Rule 1 clean sweep (20/20 stages PASS across all 4 early replay jobs, NO `--rgb`, ZERO overrides):**
+  Replaced Round 2's cylindrical hairline (overhang stripes/leaks) with pure intrinsic 3D manifold hairline (`Op 5A` hole fill + `Op 5A2` speck cleanup + `Op 5B-3D` 5-ring true 3D SDF with 18-iter Neumann Laplacian bounded to ±0.35 mm), plus bbox-localized post-stage island hygiene (`_clean_stage_new_islands`), pre-cut smooth vertex-normal underside brow bevel (`vn_ev < -0.50`), crease-split top-border hair lock guard (`dark_top` + `in_brow_oval` + `scalp_hair_m`), silver brow auto-colour preservation, and recessed neck / collar-neck beard cleanup. No stage raises `isl_u` or `ac>=0.5` on any job; all 5 stages stay ON by default:
+  - `white_tee_jeans` (1.50M): **5/5 PASS**, `3/3` fx, `isl_u 1 -> 0`, `ac>=0.5 4 -> 0`, `16.1 s` (was 49.9 s).
+  - `teal_shirt_bust` (1.50M): **5/5 PASS**, `isl_u 4 -> 3`, `ac>=0.5 13 -> 13`, `14.4 s` (was 38.7 s).
+  - `couple` (2.41M): **5/5 PASS**, `20/43` fx (`face_core 4/4`, **BOTH `r5.G1` 100.0% & `r6.B2` 100.0% PASS**, `r6.B3` PASS, `r5.N4` PASS), `isl_u 13 -> 4` (R2 was 10), `ac>=0.5 15 -> 9` (R2 was 26), groom beard wiggle `0.059`, groom hairline wiggle `0.118`, `20.7–23.0 s` (R2 was 69.8 s).
+  - `family_70th` (2.63M): **5/5 PASS**, `44/114` fx, `isl_u 88 -> 67` (R2 was 123), `ac>=0.5 132 -> 92` (R2 was 112), `0` glasses touched on all 6 heads, `40.3–43.4 s` (R2 was 146.0 s).
+- **Speed + F1 shared fast pass (`projects/couple_gown_sherwani/f1/run_fast_gemini.sh`):**
+  Per-head watertight `speed.crop`/`speed.splice` (`_FREEZE_VERTS_STACK`, `0` open / `0` non-manifold edges), OpenCV `cv2.morphologyEx`, cached ModernGL ortho context, and fixed `detect_head_auto(..., parent=parent)` for post-split meshes (`len(F) > len(face_rgb)`). Swapped ONLY the face stage (and run-local face-only `cleanup.json` entries) for `face_trace.py` (all 5 stages, auto-RGB), timed with `scripts/bench.py`:
+  - `b0` (0.95M, `gem2_b0`): **BOTH `print_gate --slice` PASS**, `objects 1/1`, `readback PASS`, `verify 2/2`, **`21/43` fixtures (+7 over `fast_b0`'s `14/43`, 0 lost: won `r5.G4, r5.G5, r6.B2 100%, r6.B4, r6.G1, r6.G2, r6.G3`)**, **`5` undeclared leaks** (bride 3, groom 2; 0 on faces), `face_trace` `16.35 s` core (`wall 20.3 s / cpu 18.4 s`, `others 27%`), total colour->verify **`229.8 s` (3.83 min)** excl. `wait_orca`.
+  - `d800` (0.81M, `gem2_d800`): **BOTH `print_gate --slice` PASS**, `objects 1/1`, `readback PASS`, `verify 2/2`, **`21/43` fixtures (7/7 `r6` face/hair/beard PASS)**, **`5` undeclared leaks** (bride 2, groom 3; 0 on faces), `face_trace` `17.19 s` core (`wall 19.6 s / cpu 19.0 s`, `others 42%`), total colour->verify **`204.3 s` (3.40 min)** excl. `wait_orca`.
+- **What failed / was dropped (logged with numbers in `docs/experiments/gemini.md`):**
+  - Cylindrical hairline overhang projection (`+3`/`+13` leaks) -> replaced by intrinsic 3D manifold SDF.
+  - Dirichlet 7-ring hairline smoothing (`r6.B3` 4 fragments) -> replaced by 5-ring true 3D SDF + 18-iter Neumann Laplacian bounded to `±0.35 mm`.
+  - Post-cut `_grow_pad_walls_3d` brow bevel (`family_70th` dropped `44 -> 38/114`) -> replaced by pre-cut vertex-normal bevel (`vn_ev < -0.50`).
+  - `clear_oval = False` on brown hair (`mom` brow asym `0.0% -> 43.4%`) & `detect_head_auto` yaw skip (`-0.4 s`, shifted `r5.G1`) -> reverted under quality-first rule.
+  - Leaving legacy face `smooth` entries in run-local `cleanup.json` on `b0` (`gem_b0` got `18/43` and dipped `r5.N2` `rms 0.046 mm`) -> stripping face-only entries restored `21/43` with 0 lost.
+- **Verification:** All 10 head sheets (4 early jobs) + `gem2_b0`/`gem2_d800` 8-yaw close-ups visually inspected; **all 8 selftest suites pass (411/411, 0 failed)**: `selftest` 25/25, `selftest_p2` 105/105, `selftest_gate` 19/19, `selftest_pipeline` 99/99, `selftest_build` 49/49, `selftest_consolidate` 25/25, `selftest_fragile` 32/32, `selftest_face_trace` 57/57.
+- **Next:** Ready for review & integration of `face_trace.py` (all 5 stages) into the combined F1 runner (`run_fast_combo.sh` alongside Claude's `small_parts` and Codex's cleanup/garment passes).
