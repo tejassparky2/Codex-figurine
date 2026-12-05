@@ -212,3 +212,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 ~17:20 "If pause possible please always go for pause and swap before split" -> RULES 4.1 + 5.6, CLAUDE.md,
   memory pause-before-split + minimize-hand-painting: the pause planner on everything together comes first; split
   only when no plan exists. Couple: one-plate file being built (1 stop at -45).
+- 2026-12-05 ~17:40 "Why you split when pause can work we always work on pause right even for family of 3 only
+  splitted family of 6 because there were 6 peoples" -> my mistake: the couple was split by the old 2026-12-01 rule
+  without running the planner on the whole couple. Added to RULES 5.6 + memory pause-before-split.
