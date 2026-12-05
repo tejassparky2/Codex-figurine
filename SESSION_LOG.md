@@ -2221,3 +2221,16 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   - Upright (tilt 0): NO 4-head plan (purple to 89.5 overlaps white from 83.0).
 - Not built yet: tilt_project.py takes one part; a two-object plate needs a small change + a slice for time and
   plate fit. Separate files remain the default (owner rule 2026-12-01: split per person, glue on the base).
+
+## 2026-12-05 ~17:50 couple ONE-PLATE READY file (owner: pause and swap before split)
+- `tools/one_plate_npz.py color_r6/out color_r6/one_plate/couple.npz` (groom moved +28.0 mm X for an 8 mm gap and
+  +24.69 mm Y so both have the same lowest point at -45; upright soles both z 0) -> `fig.py export ... --tilt -45
+  --no-gate` -> models/parts_one_plate: 1 pause at 79.0 mm (window 75.53-82.48), T1 Black, T2 Yellow, T3 Purple ->
+  Pure White, T4 Apricot. Labels identical to r6 (gate PASS 43/43); only the white moved from head 2 to head 3.
+- READY: `tilt_project.py ... models/print_ready/Couple-OnePlate-130mm-U1-tilt45-READY.3mf --tilt-x -45 --pause
+  79.0:3` (enforcer 39,125 faces = bride 32,995 + groom 6,130; plate 123.5 x 136.2 mm). verify_3mf PASS,
+  print_gate --slice PASS. Orca CLI: 722 layers all 0.16, 1 M600 at Z 79.08 (12 h 31 into the print), 15 h 59,
+  186.0 g (51.2 / 66.7 / 40.3 / 27.8). Separate files were 9 h 49 + 7 h 04 = 16 h 53 and 204.5 g.
+- Orca "Potentially lost branch!, critical: 1" (tree support): the bride's own file shows the same, not new.
+- Preview renders/one_plate/hero_front.png: white eyes + teeth on both, purple only on the sherwani.
+- The 77 MB file cannot go to the owner's phone (30 MB limit): desktop app only.
