@@ -239,3 +239,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   fixed the stale rules (8ded302); public customer photos branch + default branch = owner decisions. Next family
   member = grandma (straight, 2 stops written into the READY file), then mom.
 - 2026-12-05 ~20:20 "Girl boy grandpa dad done" -> family left: grandma (READY file in check), mom (gate FAIL).
+- 2026-12-05 night "Couple progress" / "I don't see any worker running" -> r7 worker (a helper agent inside the
+  session, not a sidebar session) finished: 55/55 fixtures, one-piece r7 built, renders sent.
+- 2026-12-05 night "Yes, send the file" (r7 one-piece look approved) -> SENT
+  models/print_ready/Couple-OnePiece-r7-130mm-U1-tilt45-READY.3mf (1 stop 85.64 mm T3 Purple -> Pure White, 12 h 32 in).
+  Earring-top strand declaration: still not answered (parts gate only; the one-piece print_gate PASSED).
