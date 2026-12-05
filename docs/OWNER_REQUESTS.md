@@ -230,3 +230,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   measures filament shade, our problems are edges and leaks (SESSION_LOG).
 - 2026-12-05 ~18:35 Copilot workflow recommendations, "work only if useful orelse drop" -> kept the fail-closed idea:
   scripts/check_ready.py on every READY file; the rest already in place or dropped (SESSION_LOG).
+- 2026-12-05 ~18:50 Gemini-search list of "other agents" (autoresearch loop, Cursor, Kilo/Cline, Hermes, Ouro Loop,
+  Vi3W, Blender MCP) -> only the autoresearch keep-if-better loop pattern judged useful (needs the hair-edge score
+  first). Owner: "No" to setting up the overnight loop. Not set up.
