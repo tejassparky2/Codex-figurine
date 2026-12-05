@@ -2148,3 +2148,15 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Open: anchors hand-placed per job in small_parts.json (needs intake/automatic anchors for new models);
   run_fast_claude.sh not run end to end; combine with Codex round 3 (weld_safe fixes the bride slice, compact_paint
   the groom > 1 M); 2 suggested declarations (work/declare_suggest.json).
+
+## 2026-12-05: Family boy READY file (owner: "first give me next print ready file of family after girl")
+- `projects/family_70th_birthday/models/print_ready/Family70-Boy-U1-tilt45-READY.3mf` (14.5 MB, SENT):
+  `tilt_project.py models/parts/Family70-Boy-U1.3mf models/parts/Family70-Grandpa-U1.3mf ... --tilt-x -45
+  --pause 48.4:2 --fine-from 46`. Face start: skin above 0.6 H -> min tilted z 48.62 (facez.py), fine from 46.
+  Pause 48.4 = middle of the -45 window 44.4-52.3 (PRINT_NOTES), head 2 Tan #C49A6C -> Black.
+- Fix: tilt_project.py crashed on the boy because his triangles list `paint_supports="8"` (glasses blockers) BEFORE
+  v1; `re.match` -> `re.search`. Blockers kept: 139,529 faces "8"; base enforcer 4,930 faces / 375.0 mm2 "4".
+- verify PASS incl. layer check. Headless slice: 230 x 0.20 + 212 x 0.16 = 442 layers, top 79.92, 4 h 39, 52.4 g
+  (White 16.9, Tan/Black 18.0, Apricot 15.2, Light blue 2.35), one M600 at layer Z 48.4. Heads T1 Pure White
+  #F4F4F2, T2 Tan #C49A6C -> Black, T3 Apricot Skin #DEA485, T4 Light blue #7FB2E5. Not opened in the GUI yet.
+- Family left: grandma (straight, 2 stops, sent without pauses in the file), mom (gate FAIL: soles 79.9 %, stripes).

@@ -80,7 +80,7 @@ if sb > 0:
     i0, i1 = pxml.index("<vertices>"), pxml.index("</vertices>")
     vs = np.array(re.findall(r'x="([^"]+)" y="([^"]+)" z="([^"]+)"', pxml[i0:i1]), float)
     head, rest = pxml[:i1], pxml[i1:].split("<triangle ")
-    tri = np.array([re.match(r'v1="(\d+)" v2="(\d+)" v3="(\d+)"', q).groups() for q in rest[1:]], np.int64)
+    tri = np.array([re.search(r'v1="(\d+)" v2="(\d+)" v3="(\d+)"', q).groups() for q in rest[1:]], np.int64)
     T = vs[tri]
     nrm = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
     ar = np.linalg.norm(nrm, axis=1)
