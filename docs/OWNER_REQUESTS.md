@@ -209,3 +209,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   unless the owner asks.
 - 2026-12-05 ~16:50 "white tee already printed" -> remade boy, girl, bride, groom READY files at 0.16 mm all the way
   (`*-READY-016.3mf`, old files kept).
+- 2026-12-05 ~17:20 "If pause possible please always go for pause and swap before split" -> RULES 4.1 + 5.6, CLAUDE.md,
+  memory pause-before-split + minimize-hand-painting: the pause planner on everything together comes first; split
+  only when no plan exists. Couple: one-plate file being built (1 stop at -45).

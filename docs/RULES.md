@@ -55,7 +55,7 @@ How to read it:
 
 | # | Rule | Source |
 |---|---|---|
-| 4.1 | Zero hand-painting. Fix order: (1) split into parts that each fit 4 heads, glued on the base; (2) pause swaps at the print tilt; (3) re-plan tilt or a part's orientation; (4) merge a colour, only with the owner's OK. State leftover paint in mm2. | CLAUDE.md "Hand-painting"; MEM/minimize-hand-painting |
+| 4.1 | Zero hand-painting. Fix order (owner 2026-12-05: "If pause possible please always go for pause and swap before split"): (1) pause swaps at the print tilt (0-2 stops tilted, else straight); (2) only if no pause plan exists: split into parts that each fit 4 heads, glued on the base; (3) re-plan tilt or a part's orientation; (4) merge a colour, only with the owner's OK. State leftover paint in mm2. | CLAUDE.md "Hand-painting"; MEM/minimize-hand-painting |
 | 4.2 | Palette only from spools on the shelf (list in MEM/filament-stock). | MEM/filament-stock |
 | 4.3 | Never black inside a mouth. No smile lines or creases (2026-12-01). Teeth = one smooth white crescent pinned at the mouth corners. Lips stay skin (lipstick rejected). No pink or grey in the mouth. | task brief sec. 2; JOB_SPEC_TEMPLATE.md "Why this exists"; P/couple_garland_bust3 leaks |
 | 4.4 | Hair, brows, moustache: solid smooth shapes. Two-tone hair prints one grey and is dry-brushed. | MEM/two-tone-hair-dry-brush |
@@ -99,7 +99,7 @@ How to read it:
 | 5.3 | Every pause and head plan is computed at the print tilt. | CLAUDE.md "Print orientation" |
 | 5.4 | Count colours at every height with a 0.3 mm margin. More than 4 at one height = no plan at that tilt; name the colliding colours and offer merge / smaller tilt / upright. | CLAUDE.md |
 | 5.5 | Quote hand-paint area upright vs tilted side by side when both leave paint. | MEM/print-tilt-face-up (2026-11-28) |
-| 5.6 | Several people: split per person, glue on the base. Local split first; Tripo segmentation allowed if ours is poor (40 credits, needs approval). | CLAUDE.md (2026-12-01) |
+| 5.6 | Several people: FIRST run the min-pause planner on all of them together on one plate at the print tilt (`pause_plan.assign_heads_min_pauses` + `count_stops`). If a plan exists (0-2 stops tilted, or straight per 5.x), print them TOGETHER with pause swaps (owner 2026-12-05: "If pause possible please always go for pause and swap before split"). Split per person into separate prints only when no plan exists. Each person keeps flat soles and is still glued on the base. Couple r6 at -45: together = 1 stop (head 3 purple -> white). Per-person split method: local split first; Tripo segmentation allowed if ours is poor (40 credits, needs approval). | CLAUDE.md (2026-12-01) |
 | 5.7 | Plane-cut soles flat: at least 80 % of the footprint in contact. | MEM/flat-soles-for-gluing; JOB_SPEC_TEMPLATE.md sec. 5 |
 | 5.8 | Base: text only. No heart or ornament unless asked. | MEM/base-no-heart-unless-asked |
 | 5.9 | Deliver `paint_color` only. Never colorgroup, never basematerials (Snapmaker Orca imports them blank). | CLAUDE.md; P/barista/README.md |

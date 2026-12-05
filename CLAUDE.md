@@ -285,7 +285,10 @@ including saying plainly if the file has not been opened in a slicer.
 - **Tilted files get a support enforcer painted on the base** (owner rule, 2026-12-04: "for tilted models always paint
   support like this so it prints right being tilted", with the bust's flat bottom painted green in Orca). Tilted, the
   flat bottom or the soles face the plate at 45 deg. `tilt_project.py` paints it by default (`--support-base 2.0`).
-- **Several people in one model: split per person and glue on the base** (owner rule, 2026-12-01). Use whichever split is better: our local per-person segmentation, or Tripo mesh segmentation (the owner allows it when ours does not work well).
+- **Several people: pause and swap BEFORE split** (owner 2026-12-05: "If pause possible please always go for pause and swap before split"). First plan pauses for all
+  of them together on one plate at the print tilt; if a plan exists within the stop rule, print together. Split into
+  separate prints only when no pause plan exists.
+- Older rule, now second choice: **split per person and glue on the base** (owner rule, 2026-12-01). Use whichever split is better: our local per-person segmentation, or Tripo mesh segmentation (the owner allows it when ours does not work well).
 - **Every pause and head-swap plan is computed at the tilted Z.** Rotate the mesh by the tilt, recompute each colour's Z range, then assign heads and pause heights. Upright pause heights are wrong once the model is tilted: leaning back raises the front and lowers the back.
 - **Feasibility check before promising a plan:**
   - Count the colours present at every height, with a 0.3 mm margin. With 4 heads, more than 4 colours at one height means **no pause plan exists at that tilt**.
@@ -310,8 +313,8 @@ including saying plainly if the file has not been opened in a slicer.
 ## Hand-painting: avoid it (owner rule, 2026-12-01)
 - Design every colour plan for **zero hand-painting**.
 - Before leaving any colour to paint, in this order:
-  1. split into parts that each fit the 4 heads, printed separately and glued on the base;
-  2. add pause swaps at the print tilt (`pause_plan.py`);
+  1. add pause swaps at the print tilt (`pause_plan.py`), for the whole model / all people on one plate (owner 2026-12-05);
+  2. only if no pause plan exists: split into parts that each fit the 4 heads, printed separately and glued on the base;
   3. re-plan the tilt or a part's orientation;
   4. merge into a shelf colour, only with the owner's OK.
 - Paint only what is still left, and state its area in mm² in the print notes.
