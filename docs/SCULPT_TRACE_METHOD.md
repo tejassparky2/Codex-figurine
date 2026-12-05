@@ -48,6 +48,15 @@ clean curve, not a row of triangle teeth. The texture is only a seed.
 - A ridge trace near an ear paints the ear rim: hand-place outlines for wisps beside an ear.
 - **Every local fix was rendered next to the grey sculpt before keeping it**; five attempts were dropped that way.
 - Fixtures for a leak are "not B", not "clean boundary A/B" (the second fails when B leaves the circle).
+- **Where the sculpt has NO crease, design the line instead of snapping or smoothing** (couple r6.B1, 2026-12-05).
+  The bride's temple hair|skin edge crossed smooth skin; snapping to a crease, on-mesh smoothing (r 1.6-3 mm, 120-400
+  steps) and widening all failed for a day (wiggle 0.66 -> 0.22, limit 0.12). What passed in 2.3 s on a 5 mm crop
+  (`color_r6/s_b1k.py`): cut along ONE plane through the two edge end points that contains the patch's mean normal
+  (a straight line seen from the surface; max shift 0.21 mm), then clean the end (flick teeth, one sliver), then flip
+  crumbs < 1e-4 mm2 to their neighbour. Wiggle 0.22 -> 0.002. Check the grey sculpt first: if it shows no crease,
+  go straight to the designed line.
+- **Crumbs from your own cuts:** after any cut, compare the island/speck counts with the previous export; the first
+  B1 export passed the gate but added 3 specks (178 -> 181 islands) from sub-1e-4 mm2 crumbs.
 
 ### How the work was split (this is the part to copy)
 1. **Coordinator (this session, Opus):** turns the owner's circles into fixtures (`circles.json`, ids `rNN-*`), writes
@@ -96,3 +105,24 @@ Brief template (write it fully; the worker knows only this):
   or straight-cut edges. If the owner circles more, run section 2 on `projects/couple_gown_sherwani/color/whole/
   r5u.npz` with the beard edge, hairlines, collar line, cuffs and the bride's neckline/strap/cape through the
   `s4_hair` / `s5_skin` cuts, and keep the r5 fixtures (29) passing.
+
+### Outcome (2026-12-05)
+- Couple r6 GATE PASS: 43/43 fixtures (r5u scored 28 on the r6 set), 0 leaks both parts, print_gate --slice PASS x2.
+  Round history r4 -> r5u -> r6 took about two days; the r6 groups that moved fastest were the ones traced on the
+  sculpt (hairlines, brows, beard | collar line); the slow ones were the spots with no crease (B1) and the weld
+  degenerates from conforming cuts (fixed at the source in `cut.py`). Owner OK on the renders -> READY files.
+
+## 4. Running long jobs on this PC (lessons 2026-12-05)
+- **Claude Code crashed twice** while Gemini face_trace (4.7 GB), Codex, the couple gate (Orca, 4-9 M-face meshes)
+  and several Claude windows ran together: commit memory 3.3 GB free of ~28 GB (no crash event in the Windows logs,
+  so memory is the likely cause, not proven). Fix: page file 16-32 GB (owner OK, set 2026-12-05); start every heavy
+  step with `scripts/f1/waitfor.py --ram 3` (`--orca` before slicing); one heavy job per team at a time; run gates in
+  the background (`run_in_background`) so a crash of the session does not kill them.
+- **After a crash, read every log before re-running**: the "lost" B1 gate had already finished (it logged to
+  `gate_r6c.log`, the script's new name, not `gate_r6b.log`). `ls -t` the parts folder first.
+- `preview_sheets.py` `eyes.png` can miss the eyes when `intake/measure.json` eye points do not match the exported
+  part frame (couple r6: it rendered hair). Do not send it; use `color_r6/sheet.py` face crops (grey | before |
+  after at yaws 0, +-35) instead.
+- READY face start (`--fine-from`): rotate the part by the tilt and take the min tilted z of skin faces above the
+  chin height (girl 0.6 H -> 42, fine from 40; bride chin ~0.68 H -> 78, fine from 74; groom beard from ~0.55 H ->
+  64.8, fine from 60).

@@ -2077,6 +2077,57 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   no fast-runner times and lane task 1 not started. Round 3 prompt in docs/SPEED_QUALITY_CHALLENGE.md
   ("Codex round 3"). Gemini still in its last phase (face_trace running on the couple).
 
+## 2026-12-05 ~13:45 couple r6 GATE PASS, renders sent (no READY files)
+- r6.B1 worker (commit 8eb645e): `color_r6/s_b1k.py` (5 mm crop, 2.3 s): L1 straight skin|black line through the
+  edge ends along the temple's mean normal (max shift 0.21 mm; the sculpt has no crease there), L2 flick-end teeth,
+  L3 one 0.03 x 0.3 mm sliver, L4 three < 1e-4 mm2 crumbs. r6.B1 wiggle 0.223 -> 0.002, rms 0.018 -> 0.002.
+  Eye protect identical; groom 3MF entries md5-identical to r6b. color_r6/out = new; old in out_r6b_prev.
+- Gate `models/parts_r6/gate_r6c.log`: GATE PASS. circles 43/43, objects PASS, readback x2, autocheck 0 leaks
+  (bride 349 findings / 1 declared, groom 504 / 8 declared), print_gate --slice PASS x2, verify_3mf PASS x2.
+  The crash run had already passed at 04:47 (logged to gate_r6c.log, not r6b) but with 3 crumb specks: rerun after L4.
+- Worker option d (not applied, owner's call): start the temple line 1.0 mm lower to remove the skin tip seen at
+  yaw -35/-50; +1.33 mm2 black, more black at the eye corner than the art.
+- Renders (local): renders/r6c/ (preview_sheets + 15 spot_*.jpg before r5u / after), r6c_hero_art_before_after.jpg,
+  r6c_face_bride.jpg, r6c_face_groom.jpg (color_r6/sheet.py), color_r6/report/K_B1.jpg. preview_sheets eyes.png missed
+  the eyes (measure.json eye points do not match the part frame): not sent. Sent hero + both faces + K_B1.
+- Next: owner OK -> tilt_project.py READY files (-45, support base, --fine-from face Z, groom --pause 76.17 T2 Yellow
+  -> Pure White; check the pause at the tilt), verify incl. the layer check, slice.
+
+## 2026-12-05 ~14:20 couple READY files sent (owner "Ok" on the r6 renders)
+- `tilt_project.py models/parts_r6/<part>-U1.3mf <Grandpa template> models/print_ready/Couple-{Bride,Groom}-130mm-U1-
+  tilt45-READY.3mf --tilt-x -45` (support base 2 mm default: bride gown hem 32,995 faces / 3,409.9 mm2, groom soles
+  6,130 / 287.6 mm2). Face start (scratchpad facez.py): bride chin ~0.68 H -> tilted 78.2, `--fine-from 74`; groom
+  skin from 0.55 H -> 64.8 (beard below), `--fine-from 60`. Groom `--pause 76.17:2` (export plan window 69.87-82.48).
+- verify_3mf PASS both incl. layer check. Headless Snapmaker Orca slice:
+  - Bride: 370 x 0.20 + 259 x 0.16 (fine from 74, top 115.44), 8 h 09, 118.5 g (Yellow 71.0, Black 27.0, Apricot
+    19.1, White 1.3), no M600.
+  - Groom: 300 x 0.20 + 287 x 0.16 (fine from 60, top 105.92), 6 h 11, 74.3 g (Black 23.8, Yellow/White 6.2, Purple
+    28.9, Apricot 15.3), one M600 at layer Z 76.16 (T2 Yellow -> Pure White).
+- Groom READY is 49.6 MB: over the 30 MB Remote Control upload limit (desktop app only). The F1 lighter mesh
+  (~0.8-0.95 M) would make it 7-8 MB.
+
+## 2026-12-05: Gemini round 2 reviewed, round 3 prompt (Claude, main session)
+- Owner: "Gemini finished it see if any improvement". Checked ec382bd on gemini/pipeline: pushed, selftest_face_trace
+  50/50 re-run here, summary.json matches its table (couple 20/43, family 44/114, from the raw early models).
+- Better: eyes symmetric, catchlight on the art's side 8/8, brows mirrored 0.0-0.1 %, automatic beard (groom only),
+  no silent skin sockets.
+- Worse: the hairline stage adds autocheck >= 0.5 mm2 (couple 14 -> 26, family 99 -> 112) and family islands
+  100 -> 123. Its head sheets show square black blocks at the bride's temples, a brow tail floating on mom's hair,
+  skin patches in hair, stepped beard top edge and black on the groom's neck. 69.8 s on the couple (budget ~15 s).
+- It worked from AGENT_PROMPTS_2026-12-05.md, not the challenge: no fast-runner run, no bench.py times.
+- Verdict: a better automatic FIRST pass than ours (F1 fast pass 13-16/43), far from production (r6 43/43). Merge
+  candidates: eyes, brows, teeth, beard; hairline stays off until it stops adding leaks.
+- Round 3 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Gemini round 3".
+
+## 2026-12-05: Codex round 3 reviewed, round 4 prompt (Claude, main session)
+- Checked codex/pipeline 6239286: pushed, selftest_round3 9/9 here, f1/round3_tuned_b0/times.tsv cleanup 18.6 cpu s
+  (was 321.7), gate 182 s wall. b0 parts under 1 M, both print subgates PASS, 0/0 undeclared leaks (reviewed profile
+  declares earring rim + top button), 15/43, none lost. Late family weld still withheld (32 nonmanifold).
+- 28 b0 fixtures still fail: 12 face (Gemini), 10 jewellery/hands/watch (Claude lane, not started), 6 clothes edges
+  (given to Codex round 4).
+- Merge candidates once reviewed together: Codex CUDA cleanup + compact_paint + weld_safe; Gemini eyes/brows/teeth/beard.
+- Round 4 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Codex round 4".
+
 ## 2026-12-05 Codex | round 2 weld safety
 - Synced codex/pipeline to origin/figurines and built the row-preserving weld post-pass. The mixed-colour synthetic fixture passed 4/4. Early family 2 -> 0 degenerates, 0 open/nonmanifold, 34/127 and 6/7 object failures unchanged. Early couple already had zero and stayed 15/43. Readback passed for all three outputs. All eight existing suites kept their counts (383 checks), plus 4 new checks.
 - Flip-only created 2 nonmanifold edges on the early family and was discarded. Late r15 plate weld remained 692 degenerates / 41 nonmanifold after trial, so output was withheld. Next: target-only art edge tolerance and the boy's blue-streak regression.
