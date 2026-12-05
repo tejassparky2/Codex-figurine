@@ -97,7 +97,7 @@ Brief template (write it fully; the worker knows only this):
 
 - Couple round **r5u** sent 2026-12-04 (gate PASS, 29/29 fixtures, files `projects/couple_gown_sherwani/models/
   parts_r5u/`, sheets `renders/r5u_*`). Waiting for the owner's OK; after OK: `tilt_project.py` READY files
-  (-45, `--support-base 2`, `--fine-from` face Z, groom `--pause 76.17:...`).
+  (-45, `--support-base 2`, all 0.16 mm layers, groom `--pause 76.17:...`).
 - The couple already uses the family EYE / BROW / TEETH tracing (`color/r5/s1_eyes.py`, `s2_brows.py`, `s3_teeth.py`,
   `cut.py`, `snap.py` copied from `color_r14`). What it did NOT get is the family's **hair / beard / skin-clothes
   min-cut on the sculpt creases** (`s4_hair.py`, `s5_skin.py`): the couple's hairlines, beard edges, collar, strap and
@@ -123,6 +123,6 @@ Brief template (write it fully; the worker knows only this):
 - `preview_sheets.py` `eyes.png` can miss the eyes when `intake/measure.json` eye points do not match the exported
   part frame (couple r6: it rendered hair). Do not send it; use `color_r6/sheet.py` face crops (grey | before |
   after at yaws 0, +-35) instead.
-- READY face start (`--fine-from`): rotate the part by the tilt and take the min tilted z of skin faces above the
+- READY face start (`--fine-from`, RETIRED 2026-12-05: all prints are 0.16 mm now): rotate the part by the tilt and take the min tilted z of skin faces above the
   chin height (girl 0.6 H -> 42, fine from 40; bride chin ~0.68 H -> 78, fine from 74; groom beard from ~0.55 H ->
   64.8, fine from 60).

@@ -2190,3 +2190,16 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   meshes (flags the real buttons, agrees with autocheck on 15/39 groom and 5/46 bride findings, misses strands).
   It does support the bangle end-wall declaration (crease share 0.27-0.64).
 - Left out: old projection/segment colouring, nameplates, piggy banks, keychains, props, another user's AI memory files.
+
+## 2026-12-05 ~16:30: owner rule, all prints 0.16 mm (Claude)
+- Owner: "from now let all print in 0.16 only by saving 1 hours quality getting loss". Replaces the 2026-12-04 split
+  (0.20 body + 0.16 from the face up).
+- `projects/family_70th_birthday/color/tools_ac/tilt_project.py`: new `--layer` (default 0.16) sets layer_height for
+  the whole file (listed in different_settings_to_system only if it differs from the preset); `--fine-from` exits with
+  an error unless `--mixed-layers` is given.
+- Test: boy READY rebuilt in the scratchpad (tilt -45, pause 48.4:2, no --fine-from): verify_3mf PASS; Orca CLI slice
+  498 layers all 0.16, 1 M600, 5 h 22 min, 56.2 g (split file was 442 layers, 4 h 39: +43 min).
+- Updated: docs/RULES.md 5.13, CLAUDE.md, SCULPT_TRACE_METHOD, START_PROMPT, white_tee run_130.sh, memory
+  print-tilt-face-up + MEMORY.md (copied to docs/claude_memory).
+- Open: READY files already sent with the split (white tee jeans, boy, couple bride + groom) are not remade; remake
+  any not yet printed if the owner asks.

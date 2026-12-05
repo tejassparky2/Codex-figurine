@@ -203,3 +203,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 ~15:30 "Well quality perfection first then speed don't kill quality for speed both important but quality
   first" -> rule in docs/SPEED_QUALITY_CHALLENGE.md (goal + scoring), memory quality-first-then-speed.
 - 2026-12-05 ~16:00 "If not useful or making worst don't use them we always go towards improving and perfecting" -> rule added to memory quality-first-then-speed; old-repo tools stay reference only (crease-fraction check kept out).
+- 2026-12-05 ~16:30 "from now let all print in 0.16 only by saving 1 hours quality getting loss" -> RULES 5.13 now
+  0.16 mm for the whole print (replaces 0.20 body / 0.16 face); tilt_project.py default --layer 0.16, --fine-from
+  refused unless --mixed-layers. Files already sent with the split (white tee, boy, couple bride/groom) are not remade
+  unless the owner asks.

@@ -9,9 +9,11 @@ usage: tilt_project.py part.3mf owner_template.3mf out.3mf [--tilt-x -45] [--pau
                   normal points down (z < -0.5) within MM of the lowest point.  Default 2.0 when the part is tilted,
                   0 = off.  Owner rule 2026-12-04 ("for tilted models always paint support like this so it prints
                   right being tilted"): tilted, the flat bottom / soles become a 45 deg overhang facing the plate.
-  --fine-from Z   0.20 mm layers below Z (tilted, on the plate) and 0.16 mm from Z to the top: the face fine, the
-                  body fast.  Written as an Orca height-range modifier (Metadata/layer_config_ranges.xml).  Owner
-                  2026-12-04: "keep 0.20mm for all and 0.16mm only for face".  --coarse / --fine set the two heights.
+  --layer MM      one layer height for the whole file (default 0.16).  Owner rule 2026-12-05: "from now let all
+                  print in 0.16 only by saving 1 hours quality getting loss" -> every READY file is 0.16 top to bottom.
+  --fine-from Z   OLD (2026-12-04 rule, retired 2026-12-05): 0.20 mm below Z, 0.16 mm above, as an Orca height-range
+                  modifier (Metadata/layer_config_ranges.xml).  Refused unless --mixed-layers is also given (only when
+                  the owner asks for it again).  --coarse / --fine set the two heights.
   --range-id      object id in layer_config_ranges.xml: the 1-based object index (default 1; id 2 = the model id was
                   ignored by Snapmaker Orca, tested 2026-12-04)
 The template's own pauses, thumbnails and slice results are dropped."""
@@ -32,11 +34,16 @@ ap.add_argument("part"); ap.add_argument("template"); ap.add_argument("out")
 ap.add_argument("--tilt-x", type=float, default=-45.0)
 ap.add_argument("--pause", nargs="*", default=[])
 ap.add_argument("--support-base", type=float, default=None)
+ap.add_argument("--layer", type=float, default=0.16)
 ap.add_argument("--fine-from", type=float, default=None)
+ap.add_argument("--mixed-layers", action="store_true")
 ap.add_argument("--coarse", type=float, default=0.20)
 ap.add_argument("--fine", type=float, default=0.16)
 ap.add_argument("--range-id", default=None)
 a = ap.parse_args()
+if a.fine_from is not None and not a.mixed_layers:
+    sys.exit("--fine-from refused: owner rule 2026-12-05 = 0.16 mm for the whole print (RULES 5.13). "
+             "Add --mixed-layers only if the owner asks for 0.20/0.16 again.")
 
 part = zipfile.ZipFile(a.part)
 pobj = next(n for n in part.namelist() if n.startswith("3D/Objects/"))
@@ -99,16 +106,27 @@ for p in a.pause:
 cg = ('<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n<plate_info id="1"/>\n'
       + "\n".join(pauses) + ('\n' if pauses else '') + '<mode value="MultiAsSingle"/>\n</plate>\n</custom_gcodes_per_layer>\n')
 lcr = None
-if a.fine_from is not None:
-    cfg["layer_height"] = f"{a.coarse:g}"
+
+
+def list_layer_height(cfg):
     # Orca's GUI keeps only the keys listed in different_settings_to_system[0] as changes to the named print preset
-    # and resets every other key to the preset value. Without this the "0.16mm Standard" preset put the whole body
-    # back to 0.16 (owner's GUI slice 2026-12-05: 683 layers, 7 h 07). The CLI reads layer_height directly.
+    # and resets every other key to the preset value (owner's GUI slice 2026-12-05). The CLI reads layer_height
+    # directly. verify_3mf.py fails a file whose layer_height differs from its preset without this.
     dif = cfg.get("different_settings_to_system")
     if isinstance(dif, list) and dif:
         keys = [k for k in dif[0].split(";") if k]
         if "layer_height" not in keys:
             dif[0] = ";".join(sorted(keys + ["layer_height"]))
+
+
+if a.fine_from is None:
+    cfg["layer_height"] = f"{a.layer:g}"
+    if not re.match(rf"{a.layer:.2f}mm", str(cfg.get("print_settings_id", ""))):
+        list_layer_height(cfg)
+    print(f"layers: {a.layer:g} mm for the whole print (preset {cfg.get('print_settings_id')})")
+else:
+    cfg["layer_height"] = f"{a.coarse:g}"
+    list_layer_height(cfg)
     top =float(Q[:, 2].max() - Q[:, 2].min()) + 1.0
     oid = a.range_id or "1"   # 1-based object index; the model id (2) was ignored by Snapmaker Orca (tested 2026-12-04)
     lcr = (f'<?xml version="1.0" encoding="utf-8"?>\n<objects>\n <object id="{oid}">\n'
