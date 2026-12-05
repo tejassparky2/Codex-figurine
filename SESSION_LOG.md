@@ -2127,3 +2127,10 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   (given to Codex round 4).
 - Merge candidates once reviewed together: Codex CUDA cleanup + compact_paint + weld_safe; Gemini eyes/brows/teeth/beard.
 - Round 4 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Codex round 4".
+
+## 2026-12-05: Claude lane started (jewellery, hands, watch) with one Opus xhigh worker
+- Owner: "You also work on some improvements which helps and matters in subagent coordinator".
+- Worker brief: an automatic small-parts stage on the b0 fast pass (reuses f1/fast_b0), shape fits not front relief
+  (F1 section 4), own folder f1/claude_parts/ + new scripts/f1/ files, no edits to shared scripts or other worktrees.
+  Targets (all FAIL on fast_b0, 14/43): r5.G9 fingers, B5 left bangles, B1 earring top, B3 pendant, N5 forearm,
+  N6 thumb, S6 watch rim, r6.B5/B6 necklace, r6.G7 watch. No fixture lost, no new leaks/islands, <= 20 s, waitfor --ram 3.
