@@ -2,6 +2,8 @@
 
 ## Proposal for review
 
+Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Three source tests verify the old failure, preservation of face attributes and area, and clean welds. The final r15 archive still fails the topology certificate. Keep the Round 3 b0 paint path while the clothes candidates are under replay.
+
 For Round 3 review, merge the exact CUDA cleanup with its compiled CPU fallback, uniform-star compaction, and fail-closed weld audit. On b0 the same cleanup labels took 18.6 CPU seconds instead of 321.7, and the groom dropped from 1,037,746 to 951,624 exported faces. The forehead-protected cut gained one b0 fixture with none lost. Both b0 print subgates pass. The reviewed profile preserves the earring and top button and returns 0/0 undeclared findings. Keep the original shared scores alongside the reviewed projection declarations. The full fixture gate remains FAIL.
 
 Offer the protected crease cut as an opt-in first boundary pass at 0.40 mm, with a job-provided protection mask for eyes, lashes, teeth and designed details. It raised the couple from 15/43 to 17/43 and made no previously passing circle fail across 173 scored fixtures. Boundary wiggle fell on all five mesh parts. Keep the usual speck review because the groom gained two small islands. Leave the 0.65 mm trial out of the shared workflow because it failed the clasped-hands cuff check.
@@ -289,6 +291,25 @@ The four holdouts gained two circles with zero regressions across 173 scored fix
 Reran the tail from the exact CUDA-painted b0 checkpoint with optional projection declarations and the projected repaint switched off. The 15/43 score kept every original F1 pass. Both autochecks reported **0 / 0 undeclared leaks** and both sliced print subgates passed. The full release gate still failed on the remaining 28 circles. The part counts stayed at 705,540 / 951,624, and coplanar compaction's maximum material-area drift was 1.2×10⁻¹⁰ mm². The plans call for zero bride pauses and one groom pause. The measured suffix including the successful art audit was 275.2 wall / 465.3 CPU seconds, with the gate at 181.5 / 374.6 seconds and 20% other load. The reused prefix through CUDA cleanup had measured 55.8 wall / 52.8 CPU seconds. These were separate timed runs. The local eight-yaw gallery contains 169 visible changed regions in 31 panels.
 
 The first art audit stopped on a missing labels argument after print verification. The runner now supplies the separate face-label file the legacy matcher requires and checks for both diagnostic outputs. The rerun took 6.1 wall / 6.2 CPU seconds at 30% other load. Target-only tolerance produced the audit. The photo comparison returned CANNOT_JUDGE because silhouette IoU was 0.922 against the unchanged 0.95 confidence threshold. The 6,206 newly hard pixels formed 23 patches that need a registered review before assigning a verdict.
+
+## 2026-12-05 · Round 4
+
+### Source weld protection and late-family recovery
+
+**Hypothesis.** Coalesce crossings into shared, indexed edge corners before triangulation. Protect the weld at the model and placed offsets by checking distance against a full weld-cell diagonal. When recreating an archive, preserve the link condition, orientation, and material area on every local collapse.
+
+The tracked family contour entry point now calls the shared cut. The two stress fixtures create a post-weld degenerate when the crossing guard is disabled. Enabling it gives 0 degenerates, 0 open edges and 0 nonmanifold edges for both collisions. An ordinary cut preserves all source-row material and metadata assignments and area per parent. Source tests passed 3/3. The read-only project retains `final_r15.npz` and the mom glasses/face maps. The pre-cut `final_r14b.npz` and intermediate maps requested by `run_r15.sh` were unavailable.
+
+| Archived r15 trial | Plate degenerates / nonmanifold / open | Model degenerates / nonmanifold | Gate / paint readback | Wall / CPU / other load |
+| --- | ---: | ---: | --- | ---: |
+| Input | 3,678 / 48 / 0 | 3,634 / 57 | FAIL / unavailable | — |
+| Round 3 row-preserving repair | 338 / 32 / 0 | 322 / 42 | WITHHELD / unavailable | 63.7 s / 63.4 s / 12% |
+| Link-safe corner contraction, greedy separation | 110 / 33 / 0 | 106 / 45 | WITHHELD / unavailable | 72.7 s / 72.2 s / 20% |
+| Contraction with wind-preserving local optimisation | 22 / 20 / 0 | 18 / 21 | WITHHELD / unavailable | 77.1 s / 76.5 s / 25% |
+
+The contraction passed the link and material-area constraints for 2,012 edges, removing 4,024 sliver rows. Optimisation resolved 58 additional groups while maintaining zero indexed nonmanifold and open edges. None of the withheld candidates was scored on circles, object checks, or autocheck because no candidate qualified for export.
+
+Before Round 4 the guarded non-slicing suite passed 349/349 across nine scripts. The two slicing suites were deferred while the shared slicer was occupied.
 
 From the isolated Windows worktree, run the reviewed b0 profile on a fresh tag:
 
