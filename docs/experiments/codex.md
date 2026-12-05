@@ -2,6 +2,8 @@
 
 ## Proposal for review
 
+For Round 3 review, merge the exact CUDA cleanup with its compiled CPU fallback, uniform-star compaction, and fail-closed weld audit. On b0 the same cleanup labels took 18.6 CPU seconds instead of 321.7, and the groom dropped from 1,037,746 to 951,624 exported faces. The forehead-protected cut gained one b0 fixture with none lost. Both b0 print subgates pass. Keep it an experimental fast runner while the full fixture gate remains FAIL. Keep the original shared scores alongside any optional reviewed projection declarations.
+
 Offer the protected crease cut as an opt-in first boundary pass at 0.40 mm, with a job-provided protection mask for eyes, lashes, teeth and designed details. It raised the couple from 15/43 to 17/43 and made no previously passing circle fail across 173 scored fixtures. Boundary wiggle fell on all five mesh parts. Keep the usual speck review because the groom gained two small islands. Leave the 0.65 mm trial out of the shared workflow because it failed the clasped-hands cuff check.
 
 Use target-only tolerance for registered artwork and painted design comparisons. The corrected band caught a 0.779 mm² blue streak inside the boy's glasses with the clean version still passing. Retain the camera and palette confidence checks before labelling raw-art discrepancies as leaks.
@@ -231,3 +233,39 @@ The initial runner copied the original face scripts but omitted their scratch re
 The bride's indexed/model/plate audit went from 4 welded degenerates to 0, with no open or nonmanifold edges. Both paint readbacks and both independent 3MF checks passed. The crease improved the groom ear/hair check r5.G4 and regressed the bride forehead r6.B3, leaving the score at 14. The output therefore remains a research candidate. The original triangle split added 39,716 faces and the decal stage added 778,506, from 948,652 to 988,368 to 1,766,874. After part split and scale, the bride has 728,092 faces and the groom has 1,037,746.
 
 Initial b0 timings are in the local runner's times.tsv. Crease bride/groom wall, CPU, and other load were 5.4/3.2/22% and 4.7/4.6/20%. Weld was 5.8/5.6/22% and 4.8/4.6/20%. Gate was 208.8/389.0/28%. These are shared-host observations. The runner's first benchmark completed its gate and independent verification, then reported a shell EOF because the next experiment's script was edited during the run. The before/after gates and timing rows were already complete. The current script passed bash syntax validation.
+
+
+### Tuned b0 and d800
+
+The bounded ball vote keeps only one histogram per query. On CUDA it uses the same double-precision tree traversal and tie order as the compiled CPU path. The b0 CPU warm path was 20.7 wall / 88.8 CPU seconds (49% other load). The CUDA path was **20.0 wall / 18.6 CPU seconds** (11% other load, 18% sampled GPU utilisation). The archived b0, CPU warm b0, and CUDA b0 cleanup all have exactly the same label at every face. The two follow-up projected-leak scans added 57.1 CPU seconds, so cleanup plus those optional scans used 75.7 CPU seconds. These timings are shared-host measurements.
+
+| Selected arm | Full gate | Fixtures /43 | Frozen undeclared leaks bride / groom | Faces bride / groom | Timed wall / CPU s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| b0 CUDA, compact, forehead guard, projected leak trial | FAIL, both sliced print subgates PASS | 15 | 1 / 1 | 705,540 / 951,624 | 375.9 / 568.6 |
+| d800 compiled CPU, same paint safeguards | FAIL, bride 30.02 mm² enclosed island | 15 | 1 / 2 | 614,090 / 739,306 | 355.2 / 603.3 |
+
+b0 gains r5.G4 at the groom ear and keeps every F1 fast_b0 passing circle, including the bride forehead. d800 gains the ear and two bride hair landmarks relative to F1 b0, while the clasped-hands and right-bangle checks flip. Against its own pre-cut parts, the d800 stage gains two circles and loses the clasped-hands circle, 14/43 → 15/43. Its two groom detections refer to one projected feature. The d800 bride's gold-on-black enclosed region has 28% crease support. Both arms retain exact exported paint readback and both finish with 0 welded degenerates on each part. b0 starts at 1,766,874 faces after decals and compacts to 1,658,200. d800 starts at 1,447,496 and compacts to 1,363,314. Every removed star has one source triangle and identical paint and face attributes on the ring. The retriangulation changes no boundary curve, and validation checks surface area by material and closed connectivity.
+
+| Stage | b0 wall / CPU / other load | d800 wall / CPU / other load |
+| --- | ---: | ---: |
+| Existing cleanup | 20.0 / 18.6 / 11% | 16.1 / 69.9 / 50% |
+| Coplanar compaction | 3.4 / 2.4 / 18% | 2.6 / 2.5 / 21% |
+| Crease bride | 4.0 / 3.8 / 47% | 3.4 / 2.8 / 23% |
+| Crease groom | 4.5 / 4.0 / 15% | 3.6 / 2.6 / 18% |
+| Projected leak scan bride | 26.4 / 31.9 / 14% | 28.1 / 33.5 / 25% |
+| Projected leak scan groom | 21.0 / 25.2 / 18% | 21.1 / 25.9 / 23% |
+| Weld bride | 5.6 / 4.9 / 12% | 3.4 / 2.7 / 26% |
+| Weld groom | 4.2 / 4.0 / 17% | 3.4 / 3.2 / 18% |
+| Sliced gate | 182.5 / 373.8 / 21% | 183.1 / 371.0 / 30% |
+
+Both −40° close-ups show why blind projected repainting stalls here. The bride's gold strip is the visible rim of a raised drop earring behind the cheek. The groom's gold segment is the top sculpted button, above the pocket square in the approved art. A separate opt-in declaration file scopes these to the measured region, current/neighbor paint pair, finding type and 0.90 mm² maximum size. The print subgate still uses the original declarations. Applying the same review to the saved raw findings gives 1/0 genuine undeclared findings on historic F1 b0, and 0/0 on tuned b0 and tuned d800. This is a reclassification of the saved scans. Original counts remain in the table. The eight-yaw local galleries include 215 changed visible regions for the first b0, 169 for tuned b0, and 181 for tuned d800. The projected repaint tried eight bride face changes on b0 and nine on d800, made no groom changes, and left the same flagged feature above the threshold. Omit that repaint when the two observed features are explicitly protected.
+
+### Interacting weld groups
+
+The late-family experiment first applied the established link-safe collapses, then tried simultaneous micro-separation on connected clusters of colliding vertices. It keeps face labels and winding and bounds local material area drift. On late r15 it completed 1,846 collapses and separated 223 of 367 candidate groups. Plate-space degenerates fell from **3,678 to 338** and nonmanifold edges from **48 to 32**, with 0 open edges. Model-space counts fell from 3,634/57 to 322/42. Largest net change for any paint label was 0.000038 mm². It took 63.7 wall / 63.4 CPU seconds (12% other load). The report withheld output, so no late-family print or paint score was assigned.
+
+The remaining indexed surface is closed, and the same vertices still collide at 0.0001 mm export precision. A valid source cut needs to reuse the same split-vertex index on a shared seam and coalesce cut-polygon corners inside a single weld cell before triangulation. Avoid subdividing already-micro edges when both generated endpoints fall into one cell after scaling and placement. The cluster trial gives evidence about the bounded repair. It leaves open whether a wider patch retessellation could repair the remaining archive.
+
+### Restored replay inputs
+
+The first old-summary replay compared the saved normalized input with the restored one. White tee changed by only 0.0022 mm² of matched paint, but first-hit rays missed 19.16 mm² in both directions over 15,564.91 mm². The run halted at white tee after 47.4 wall / 48.5 CPU seconds (14% other load). A short two-sided ray probe before longer tests handles thin surfaces by checking their nearest intersection in both directions. A synthetic double surface passes this test without weakening either the 0.04 mm coordinate tolerance or the 0.5 mm² paint threshold. The fallback stores both source hashes, both prepared hashes, and whether the old prepared checksum was available before the restoration.
