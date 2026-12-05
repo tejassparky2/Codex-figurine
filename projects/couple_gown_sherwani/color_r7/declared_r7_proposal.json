@@ -1,0 +1,12 @@
+{
+ "_doc": "PROPOSAL only (the r7 worker may not edit ../declared.json): one region for the coordinator / owner to review and, if agreed, append to ../declared.json 'designed'.",
+ "designed_add": [
+  {
+   "id": "bride.earring_R_top",
+   "at": [-22.6, -9.77, 87.62],
+   "radius": 1.0,
+   "kinds": ["strand"],
+   "_why": "r7 (bride-3 fix): the top of her right earring is now gold all over its front (relief.paint_h on the crease outline; r6 had it part skin). From autocheck view a-40 (camera at her LEFT front) only a sliver of it shows past her right cheek, so autocheck reads a 0.65 mm2 gold strand (3 -> 0). Measured on the mesh (color_r7/acspot.py work/s7d/bride.npz -22.6,-9.77,87.62 -40): 344 faces, 1.30 mm2, half-width 1.41 mm (not thin), median |cos| 0.65. r6 had the same view finding at 0.32 mm2, under the 0.5 mm2 leak size."
+  }
+ ]
+}

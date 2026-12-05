@@ -2356,3 +2356,18 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 - Mom READY (tilt -45, 0 stops, 9 h 47, check_ready PASS) SENT for the night print. Soles 79.9 % kept (no cut).
 - Grandma READY straight with both stops IN the file (16.84 / 90.44, check_ready PASS, 7 h 50); not sent yet.
 - Details: projects/family_70th_birthday/models/parts/PRINT_NOTES.md (end).
+
+## 2026-12-05 ~19:20 Couple r7 worker done (owner: "Hairs looks jagged", 8 circles)
+- Worker (Opus xhigh) report: 8 circles -> 12 new fixtures (8 fail on r6, all pass on r7); 55/55 on the exported 3MFs
+  (models/parts_r7). spec, circles 43/43, objects, readback, print_gate --slice x2, weld check PASS. Groom autocheck
+  PASS (364 findings vs 504 r6). Bride autocheck FAIL: 1 gold "strand" 0.65 mm2 at (-22.6,-9.77,87.62) = the top of
+  her right earring now fully gold, seen past her cheek from view a-40 (mesh: 1.30 mm2, 1.41 mm half-width, not thin).
+  The worker's declaration was REFUSED by the permission system (weakening a check) -> owner decides:
+  (1) declare it (color_r7/declared_r7_proposal.json) or (2) put the earring top back to r6 (ragged part-skin top).
+- My own look at the before/after sheets (color_r7/renders/r7_*.jpg): groom hairline and beard cheek edges much
+  cleaner; bride temple hairline clean; earring clean gold; ear blot and gown-flank skin patch gone. Still: groom beard
+  bottom fuzzy against the collar (crumpled geometry); bride jaw underside stepped from yaw -60/-90.
+- Chain: color_r7/s7.py (csmooth.py = Gaussian smoothing of each boundary chain along arc length, cut along the curve;
+  taper.py for the lash end). Failures with numbers: worker report in this entry's commit message / s7.py docstring.
+- Building the r7 one-piece (color_r7/build_one_piece.sh: turn 20, rejoin, export -45, pause from r7's own plan,
+  tilt_project, check_ready, preview) -> owner OK on the renders before any print.
