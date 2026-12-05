@@ -13,6 +13,9 @@
     "accent": [
       3
     ],
+    "bridged_borders": [
+      [1, 0, 4]
+    ],
     "relief_pairs": [
       [
         3,

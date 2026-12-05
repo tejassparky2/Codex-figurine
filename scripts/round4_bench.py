@@ -20,6 +20,7 @@ F1 = REPO / "projects/couple_gown_sherwani/f1"
 HOLDOUT = REPO / "codex-results/round3/holdout"
 METADATA = REPO / "projects/replay_round3_restored_fresh/metadata"
 ROLES = REPO / "docs/experiments/clothes_roles.json"
+STAGES = {"crease": "clothes_edge_cut.py", "relief": "clothes_relief_cut.py", "gap": "clothes_border_gap.py"}
 
 
 def wait_for_memory():
@@ -43,7 +44,8 @@ def leaks(report, declared):
 
 
 def compact_score(rows):
-    return {(Path(row["file"]).stem, row["id"]): row["status"] for row in rows}
+    return {(Path(row["file"]).stem, row["id"]): row["status"] for row in rows
+            if row["kind"] != "todo" and row["status"] in ("PASS", "FAIL")}
 
 
 def score_b0(files, destination, palette, fixtures):
@@ -84,7 +86,8 @@ def inputs(case, projects):
         "protect": [prior / f"{part}.design-protect.npy" for part in parts],
         "autocheck": [prior / f"{part}.autocheck.json" for part in parts],
         "raw": declarations(meta / "declared.json"), "reviewed": declarations(meta / "declared.json"),
-        "fixtures": score["circles"]["rows"], "art": projects / case / config["art"], "parts": parts,
+        "fixtures": score["circles"]["rows"], "objects": score["objects"],
+        "art": projects / case / config["art"], "parts": parts,
     }
 
 
@@ -111,12 +114,16 @@ def evaluate(args, case):
     for part, source, protection, before in zip(data["parts"], data["source"], data["protect"], data["autocheck"]):
         target = case_dir / f"{part}.npz"
         diag = case_dir / f"{part}.stage.json"
-        command = [R.HERE / ("clothes_edge_cut.py" if name == "crease" else "clothes_relief_cut.py"), source, target,
+        command = [R.HERE / STAGES[name], source, target,
                    "--roles", ROLES, "--job", data["group"], "--report", diag]
         if protection.is_file():
             command += ["--protect", protection]
         if name == "crease":
             command += ["--band-mm", args.band_mm]
+        if name == "relief" and args.guard_components:
+            command += ["--guard-components"]
+        if name == "relief" and args.trace_round:
+            command += ["--trace-round"]
         if run_stage(f"{case}_{name}_{part}", command, args.out, case_dir / f"{part}.stage.log"):
             raise RuntimeError(f"{case} {part}: the garment stage failed")
         report = R.read_json(diag)
@@ -141,8 +148,10 @@ def evaluate(args, case):
             after = None if was_changed else before
         if after:
             counts.update(raw_after=leaks(after, data["raw"]), reviewed_after=leaks(after, data["reviewed"]))
+        weld_defects = sum(v for audit in report.get("weld", {}).values() for v in audit.values())
         gate_candidate &= (first["unprotected"] >= second["unprotected"]
                            and first["crumbs"] >= second["crumbs"]
+                           and weld_defects == 0
                            and "raw_after" in counts
                            and counts["raw_after"] <= counts["raw_before"]
                            and counts["reviewed_after"] <= counts["reviewed_before"])
@@ -159,6 +168,8 @@ def evaluate(args, case):
                          SimpleNamespace(stage="early", method=None, autocheck=False, gate=False, render=False))
         rows = scored["circles"]["rows"]
         result["objects"] = scored["objects"]
+        old_objects = data["objects"]
+        gate_candidate &= result["objects"].get("failed", 0) <= old_objects.get("failed", 0)
     # Replay summaries use simple part names, while circles.py accepts whole filenames.
     old_status = compact_score(data["fixtures"])
     new_status = compact_score(rows)
@@ -166,7 +177,8 @@ def evaluate(args, case):
         raise ValueError(f"{case}: fixture identity changed")
     result["before_pass"] = sum(v == "PASS" for v in old_status.values())
     result["after_pass"] = sum(v == "PASS" for v in new_status.values())
-    result["scored"] = sum(v in ("PASS", "FAIL") for v in old_status.values())
+    result["scored"] = len(old_status)
+    result["todo"] = sum(row["kind"] == "todo" for row in rows)
     result["regressed"] = [k for k in old_status if old_status[k] == "PASS" and new_status[k] != "PASS"]
     result["fixed"] = [k for k in old_status if old_status[k] != "PASS" and new_status[k] == "PASS"]
     result["status"] = "quick" if args.quick else "scored"
@@ -184,9 +196,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--projects", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--stage", choices=("crease", "relief"), required=True)
+    p.add_argument("--stage", choices=STAGES, required=True)
     p.add_argument("--jobs", nargs="+", default=["b0", *R.read_json(R.MANIFEST)])
     p.add_argument("--band-mm", type=float, default=1.2)
+    p.add_argument("--guard-components", action="store_true")
+    p.add_argument("--trace-round", action="store_true")
     p.add_argument("--quick", action="store_true")
     p.add_argument("--render", action="store_true")
     a = p.parse_args()

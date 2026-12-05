@@ -10,6 +10,7 @@
 #        FOREHEAD_GUARD=0 omits the forehead mask; REPAIR_LEAKS=1 tries projected edits.
 #        REVIEW_DECLARATIONS=1 adds the opt-in F1 earring and top button review.
 #        CHECK_APPROVED=1 audits the approved front with target-only edge tolerance.
+#        ROUND_GARMENT=1 traces small round garment accents after weld repair.
 #        FROM_TAG reuses the whole cleanup and its face windows from a prior run on the same arm.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -112,6 +113,11 @@ for p in sorted(glob.glob('$W/parts130/*.npz')):
     z['protect'] = m; np.savez(p, **z); print(p, 'protect', int(m.sum()))"
 mkdir -p "$W/creased" "$W/repaired"
 if [[ ${REPAIR_LEAKS:-0} == 1 ]]; then mkdir "$W/cleaned"; fi
+weld_out="$W/repaired"
+if [[ ${ROUND_GARMENT:-0} == 1 ]]; then
+  weld_out="$W/welded"
+  mkdir "$weld_out"
+fi
 for part in bride groom; do
   crease=()
   if [[ ${FOREHEAD_GUARD:-1} == 1 ]]; then
@@ -126,7 +132,12 @@ for part in bride groom; do
        --palette "$MAIN_JOB/color/palette.json" --declared "$CHECK_DECLARED" --report "$W/cleaned/$part.json"
     part_input="$W/cleaned/$part.npz"
   fi
-  step "weld_${part}" "$PY" scripts/weld_safe.py "$part_input" "$W/repaired/$part.npz"
+  step "weld_${part}" "$PY" scripts/weld_safe.py "$part_input" "$weld_out/$part.npz"
+  if [[ ${ROUND_GARMENT:-0} == 1 ]]; then
+    step "garment_${part}" "$PY" scripts/clothes_relief_cut.py "$weld_out/$part.npz" "$W/repaired/$part.npz" \
+         --roles docs/experiments/clothes_roles.json --job couple_gown_sherwani \
+         --trace-round --guard-components --require-safe --report "$W/repaired/$part.garment.json" "${crease[@]}"
+  fi
 done
 step fixtures_npz "$PY" scripts/circles.py check "$W/repaired/bride.npz" "$W/repaired/groom.npz" --palette "$MAIN_JOB/color/palette.json" \
      --circles "$W/job/circles.json" --report "$W/circles_npz.json" > "$W/circles_npz.txt" || test -s "$W/circles_npz.json"

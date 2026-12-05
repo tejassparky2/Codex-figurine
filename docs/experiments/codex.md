@@ -2,7 +2,9 @@
 
 ## Proposal for review
 
-Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Three source tests verify the old failure, preservation of face attributes and area, and clean welds. The final r15 archive still fails the topology certificate. Keep the Round 3 b0 paint path while the clothes candidates are under replay.
+Use the shared pre-triangulation weld guard in the next family contour-cut run. A proposed crossing that would share a slicer weld cell is snapped to an existing corner on its own edge, and both incident faces use that decision. Source tests verify the old failure, preservation of face attributes and area, clean welds, and exact 3MF readback. The final r15 archive still fails the topology certificate.
+
+Review the optional `ROUND_GARMENT=1` fast-pass flag. It traces the round sculpted foot of supported garment accents and leaves other shapes to the existing paint path. It removed the entire 0.368 mm² gold leak in `r6.G6`, raising b0 from 15/43 to 16/43 with none lost. The early couple also gained G6, and all four holdouts kept every passing fixture, object score, and per-part leak and island count. The b0 groom remains under the face limit at 951,984 and passes the weld audit. The full sliced timing is a separate check.
 
 For Round 3 review, merge the exact CUDA cleanup with its compiled CPU fallback, uniform-star compaction, and fail-closed weld audit. On b0 the same cleanup labels took 18.6 CPU seconds instead of 321.7, and the groom dropped from 1,037,746 to 951,624 exported faces. The forehead-protected cut gained one b0 fixture with none lost. Both b0 print subgates pass. The reviewed profile preserves the earring and top button and returns 0/0 undeclared findings. Keep the original shared scores alongside the reviewed projection declarations. The full fixture gate remains FAIL.
 
@@ -305,9 +307,12 @@ The tracked family contour entry point now calls the shared cut. The two stress 
 | Input | 3,678 / 48 / 0 | 3,634 / 57 | FAIL / unavailable | — |
 | Round 3 row-preserving repair | 338 / 32 / 0 | 322 / 42 | WITHHELD / unavailable | 63.7 s / 63.4 s / 12% |
 | Link-safe corner contraction, greedy separation | 110 / 33 / 0 | 106 / 45 | WITHHELD / unavailable | 72.7 s / 72.2 s / 20% |
-| Contraction with wind-preserving local optimisation | 22 / 20 / 0 | 18 / 21 | WITHHELD / unavailable | 77.1 s / 76.5 s / 25% |
+| Contraction with winding-preserving local optimisation | 22 / 20 / 0 | 18 / 21 | WITHHELD / unavailable | 77.1 s / 76.5 s / 25% |
+| Mixed-axis separation with a second contraction pass | 6 / 4 / 0 | 8 / 5 | WITHHELD / unavailable | 91.0 s / 90.6 s / 15% |
 
 The contraction passed the link and material-area constraints for 2,012 edges, removing 4,024 sliver rows. Optimisation resolved 58 additional groups while maintaining zero indexed nonmanifold and open edges. None of the withheld candidates was scored on circles, object checks, or autocheck because no candidate qualified for export.
+
+Pair-specific separation axes resolved another 11 clusters and left two. The largest net material area change was 0.000115 mm². Two of the last edge contractions failed the link condition and the other two would reverse an incident face. The next recovery test lets the residual groups redistribute submicron motion to their incident ring.
 
 Before Round 4 the guarded non-slicing suite passed 349/349 across nine scripts. The two slicing suites were deferred while the shared slicer was occupied.
 
@@ -318,8 +323,47 @@ Before Round 4 the guarded non-slicing suite passed 349/349 across nine scripts.
 | Stage / job | Fixtures before → after | Raw leaks | Reviewed leaks | Unprotected islands | Crumbs |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | b0 crease | 15/43 → 14/43 | 2 → 2 | 0 → 0 | 25 → 25 | 1 → 1 |
+| Early couple crease | 17/43 → 18/43 | 25 → 24 | 25 → 24 | 35 → 33 | 4 → 2 |
+| Early family crease | 34/127 → 36/127 | 89 → 91 | 89 → 91 | 168 → 174 | 0 → 0 |
+| White tee crease | 0/3 → 0/3 | 0 → 0 | 0 → 0 | 14 → 15 | 1 → 1 |
+| Teal crease | 0/0 → 0/0 | 16 → 19 | 16 → 19 | 13 → 13 | 1 → 1 |
 
 **Drop.** None of the six clothes fixtures improved and `r6.G5` lost its 0.030 mm² purple edge at the right fingers. The procedure relabelled 6.071 mm² on the bride and 46.874 mm² on the groom. Its two cuts took 2.7 / 2.5 s wall/CPU (21% other load) and 3.3 / 3.3 s (22%). The two autochecks took 32.1 / 37.3 s (25%) and 25.4 / 31.4 s (25%). The frozen leak check saw one finding on each part. The existing job-file review covers only the raised earring's rim and the top button. The regression disqualified the trial before the print gate.
+
+The eight-yaw b0 gallery has 60 visible changed regions. At yaw −60 the material edge moved across the cuff and fingers. The pocket square filled more of its sculpted lip at +35, but its lower edge remained uneven.
+
+The early couple gained the collar and bride's left strap checks, lost the groom fingers check, and added an unprotected island on the groom (20 → 21) despite reducing the combined count. The family gained three circles and lost `r14-mom-3`. The family also had two extra gate-threshold autocheck findings, so the cut fails independently of the fixtures.
+
+| Crease trial | Cut wall / CPU seconds / other load | Autocheck wall / CPU seconds / other load | Changed regions in the eight-yaw gallery | Gate |
+| --- | --- | --- | ---: | --- |
+| b0 | 2.7 / 2.5 / 21% and 3.3 / 3.3 / 22% | 32.1 / 37.3 / 25% and 25.4 / 31.4 / 25% | 60 | Disqualified |
+| Early couple | 5.0 / 4.9 / 16% and 7.3 / 6.9 / 29% | 32.3 / 38.3 / 17% and 28.6 / 33.1 / 27% | 165 | Disqualified |
+| Early family | 8.3 / 8.1 / 24% | 106.8 / 135.7 / 21% | 387 | Disqualified |
+| White tee | 6.4 / 6.2 / 31% | 29.4 / 36.7 / 26% | 120 | Disqualified |
+| Teal | 5.6 / 5.4 / 21% | 45.7 / 56.1 / 25% | 65 | Disqualified |
+
+### Narrow garment detail candidates
+
+The relief test looks only at small contrasting paint components surrounded by one garment material. It fits the unpainted jacket next to a raised accent and trims the existing paint at a subtriangle height contour. The separate collar-gap test requires an intervening thin component bounded by two large, art-specified materials. It closes the gap only when the interior sculpt crease costs substantially less than leaving the original border. The valley/protection fixture passes with the artificial gap on a crease and with one locked face. The settings for each algorithm apply to every job. The role file supplies palette labels and the intended material contacts.
+
+| Floor-height relief trial | Fixtures before → after | Raw leaks | Reviewed leaks | Unprotected islands | Crumbs | Cut wall / CPU seconds / other load |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| b0 | 15/43 → 15/43 | 2 → 2 | 0 → 0 | 25 → 27 | 1 → 1 | 2.3 / 2.1 / 28% and 5.6 / 5.4 / 20% |
+| Early couple | 17/43 → 17/43 | 25 → 25 | 25 → 25 | 35 → 36 | 4 → 4 | 3.7 / 3.5 / 20% and 11.3 / 11.0 / 11% |
+| Early family | 34/127 → 34/127 | 89 → 89 | 89 → 89 | 168 → 168 | 0 → 0 | 1.3 / 1.1 / 9% |
+| White tee | 0/3 → 0/3 | 0 → 0 | 0 → 0 | 14 → 14 | 1 → 1 | 1.2 / 1.1 / 9% |
+| Teal | 0/0 → 0/0 | 16 → 16 | 16 → 16 | 13 → 13 | 1 → 1 | 1.2 / 1.1 / 16% |
+
+**Drop the unguarded relief trial.** The b0 groom and early groom made 194 and 242 crossings on the real meshes. The shared source cut certified both at zero indexed/model/plate weld defects. The b0 groom had 952,012 faces. The b0 and early-couple refits added unprotected islands and were disqualified before print gating. The b0 G6 circle stayed at 0.368 mm² of gold. The side close-ups show cleaner middle buttons, with the lowest visible button still spilling onto the jacket. Both changed groom meshes have eight yaw views, with 12 and 13 visible changed regions respectively. Their autochecks took 24.9 / 31.5 s (25% other load) and 25.8 / 31.3 s (14%).
+
+The next trial samples the actual relief from the dome in forty radial directions. It clips only sufficiently round outlines and discards or restores small paint fragments introduced by the cut. This test addresses the jacket band still attached to the button and the islands the first trial created.
+
+```powershell
+$py = 'C:/Users/tejas/.venvs/e3d/Scripts/python.exe'
+$projects = 'C:/Users/tejas/Documents/figurines/projects'
+& $py scripts/round4_bench.py --projects $projects --out codex-results/round4/relief-retry --stage relief --render
+& $py scripts/round4_bench.py --projects $projects --out codex-results/round4/gap --stage gap --render
+```
 
 From the isolated Windows worktree, run the reviewed b0 profile on a fresh tag:
 
@@ -331,3 +375,17 @@ $env:REVIEW_DECLARATIONS = '1'
 For the archive holdout, use a fresh baseline from replay_colouring.py on the main projects directory, then run crease_replay.py with that baseline and `--weld --render --autocheck --gate`. Cold, warm, archived input and fixture timings remain separate in the local times.tsv files. The before and after suites held every original count, 25, 105, 19, 99, 49, 25, 32, 29, 4 and 4. Nine additional tests cover the compiled vote, compaction, restored paint and thin-surface matching, scoped declarations and an interacting weld group.
 
 The runner-only labels fix was verified with Bash syntax validation and an actual audit on the same exported parts. The duplicate suite repeated the 25 basic and 105 P2 checks successfully, then waited on an active Snapmaker Orca window. The complete 400-check run had already finished against the final Python code.
+
+### Narrow border gap and guarded radial relief results
+
+The gap cut changed no labels across b0 and the four holdouts. The dominant middle colour was connected to a broader region or lacked two supported neighbours and a cheaper interior cut. No circle, leak, island, object or crumb score changed, and no mesh needed a fresh gate or close-ups. Cuts on b0 took 1.9 / 1.6 s and 2.2 / 2.1 s wall/CPU (13% and 10% other load). On the early couple they took 3.6 / 2.7 s and 4.3 / 4.0 s (14% each). The no-op holdout commands took 1.2–1.4 s wall. The sampler missed CPU readings for the short family and white tee commands.
+
+| Guarded radial relief | Fixtures before → after | Raw leaks | Reviewed leaks | Unprotected islands | Crumbs | Cut wall / CPU seconds / other load |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| b0 | 15/43 → 16/43 | 2 → 2 | 0 → 0 | 25 → 25 | 1 → 1 | 2.2 / 1.9 / 26% and 5.6 / 4.9 / 18% |
+| Early couple | 17/43 → 18/43 | 25 → 25 | 25 → 25 | 35 → 35 | 4 → 4 | 3.4 / 3.3 / 15% and 12.1 / 11.7 / 11% |
+| Early family | 34/127 → 34/127 | 89 → 89 | 89 → 89 | 168 → 168 | 0 → 0 | 1.3 / 1.1 / 14% |
+| White tee | 0/3 → 0/3 | 0 → 0 | 0 → 0 | 14 → 14 | 1 → 1 | 1.3 / 1.0 / 11% |
+| Teal | 0/0 → 0/0 | 16 → 16 | 16 → 16 | 13 → 13 | 1 → 1 | 1.2 / 1.0 / 8% |
+
+The guarded cut held every individual part's leak, unprotected-island, and crumb count. The new stage alone gained the jacket/button fixture on both versions of the couple. On b0 its gold area fell 0.368 → 0.000 mm², with zero losses. The four other scored wardrobe locations and the neck flap still fail. Both groom meshes passed model and plate weld audits. The galleries record 16 and 18 changed regions over the eight yaws, with the round foot visible from the front and at −35 and −60. The two groom rescans took 22.2 / 28.1 s (12% other load) and 26.0 / 31.3 s (14%).

@@ -1,16 +1,19 @@
 """Source crossing regression tests for the weld used by the print gate."""
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 import numpy as np
 
+from clothes_border_gap import apply as close_border_gap
+from export_paint import main as export_paint
 from rebuild_weld_corners import recover
 from weld_cluster_optimize import optimize
 from weld_safe import MAX_LOCAL_AREA_DRIFT_MM2, _audit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pipeline import conforming_cut
+from pipeline import conforming_cut, model
 
 
 class ConformingCutTest(unittest.TestCase):
@@ -57,6 +60,13 @@ class ConformingCutTest(unittest.TestCase):
         new_area = np.linalg.norm(np.cross(after[:, 1] - after[:, 0], after[:, 2] - after[:, 0]), axis=1)
         np.testing.assert_allclose(np.bincount(parents_out, weights=new_area), old_area)
         self.assert_clean(v, f)
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "cut.npz"
+            exported = Path(directory) / "cut.3mf"
+            np.savez(source, v=v, f=f, l=labels_out)
+            palette = "#101010,#202020,#303030,#404040,#505050,#606060,#707070,#808080"
+            self.assertEqual(export_paint([str(source), str(exported), "--palette", palette, "--no-gate"]), 0)
+            self.assertTrue(model.readback(model.load(exported), source)["ok"])
 
     def test_archive_contracts_a_same_colour_weld_sliver(self):
         points = np.array([[0, 0, 0], [2, 0, 0], [0, 2, 0], [0, 0, 2]], dtype=float)
@@ -78,6 +88,25 @@ class ConformingCutTest(unittest.TestCase):
         v = points.copy()
         v[:2] = moved
         self.assert_clean(v, self.faces)
+
+
+class BorderGapTest(unittest.TestCase):
+    def test_cut_uses_valley_and_preserves_a_locked_patch(self):
+        vertices = np.array([(x, y, z) for x, z in [(-40, .25), (-.5, .25), (0, 0), (.5, .25), (40, .25)]
+                             for y in (-15, 15)])
+        faces = np.array([(i, i + 2, i + 1) if even else (i + 1, i + 2, i + 3)
+                          for i in range(0, 8, 2) for even in (True, False)])
+        labels = np.repeat([1, 0, 0, 4], 2)
+        arrays = {"v": vertices, "f": faces, "l": labels}
+        profile = {"bridged_borders": [[1, 0, 4]]}
+        result, report = close_border_gap(arrays, profile)
+        self.assertEqual(report["changed_faces"], 4)
+        np.testing.assert_array_equal(result["l"], np.repeat([1, 1, 4, 4], 2))
+        lock = np.zeros(len(labels), dtype=bool)
+        lock[2] = True
+        result, report = close_border_gap(arrays, profile, lock)
+        self.assertEqual(report["changed_faces"], 0)
+        np.testing.assert_array_equal(result["l"], labels)
 
 
 if __name__ == "__main__":

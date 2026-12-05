@@ -12,6 +12,8 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pipeline import boundary as B, conforming_cut
 from clothes_edge_cut import count_islands, design_lock
+from export_paint import DEFAULT_BED
+from weld_safe import _audit
 
 
 def local_fit(topo, patch, cloth, center, radius):
@@ -50,10 +52,79 @@ def local_fit(topo, patch, cloth, center, radius):
         xy, depth = coords(points)
         return depth - xy @ coef
 
-    return raised
+    return raised, frame
 
 
-def apply(arrays, profile, external=None):
+def round_outline(topo, patch, nearby, height, frame):
+    """Trace rays from the relief peak and accept a supported, nearly round foot."""
+    centre_heights = height(topo.cen[patch])
+    high = patch[centre_heights >= max(0.3, np.quantile(centre_heights, 0.83))]
+    if len(high) < 3:
+        return None
+    peak = np.average(topo.cen[high], weights=topo.area[high], axis=0)
+    xy = frame[:, :2]
+    nearby = nearby[(topo.normal[nearby] @ frame[:, 2]) > 0.15]
+    points = topo.V[topo.F[nearby]]
+    centres = (topo.cen[nearby] - peak) @ xy
+    angle = np.linspace(0., 2 * np.pi, 40, endpoint=False)
+    radius = np.arange(0.30, 1.91, 0.04)
+    direction = np.column_stack((np.cos(angle), np.sin(angle)))
+    probes = (direction[:, None, :] * radius[None, :, None]).reshape(-1, 2)
+    if len(points) < 24:
+        return None
+    _, index = cKDTree(centres).query(probes, k=24)
+    local = (points[index] - peak) @ xy
+    ab, ac = local[:, :, 1] - local[:, :, 0], local[:, :, 2] - local[:, :, 0]
+    ap = probes[:, None] - local[:, :, 0]
+
+    def determinant(u, v):
+        return u[..., 0] * v[..., 1] - u[..., 1] * v[..., 0]
+
+    area = determinant(ab, ac)
+    safe = np.where(np.abs(area) > 1e-10, area, 1.)
+    beta, gamma = determinant(ap, ac) / safe, determinant(ab, ap) / safe
+    inside = (np.abs(area) > 1e-10) & (beta >= -1e-8) & (gamma >= -1e-8) & (beta + gamma <= 1 + 1e-8)
+    triangles = points[index]
+    xyz = (triangles[:, :, 0] + beta[:, :, None] * (triangles[:, :, 1] - triangles[:, :, 0])
+           + gamma[:, :, None] * (triangles[:, :, 2] - triangles[:, :, 0]))
+    depth = height(xyz.reshape(-1, 3)).reshape(index.shape)
+    lifted = np.max(np.where(inside, depth, -np.inf), axis=1).reshape(len(angle), -1)
+    foot = (lifted >= -0.25) & (lifted <= 0.115) & (radius >= 0.55)
+    good = foot.any(axis=1) & (lifted[:, :7].max(axis=1) > 0.25)
+    hits = radius[foot.argmax(axis=1)][good]
+    if len(hits) < 30:
+        return None
+    median = float(np.median(hits))
+    if median > 1.45 or np.ptp(np.quantile(hits, [0.15, 0.85])) > 0.40:
+        return None
+    return peak, xy, median
+
+
+def preserve_components(topo, labels, original, origin, candidates):
+    """Undo isolated holes and unstable fragments introduced by a floor trim."""
+    current, area, colour = B.components(topo, labels)
+    old_support = np.bincount(current, weights=(labels == original).astype(float), minlength=len(area)) > 0
+    adjusted = labels.copy()
+    restored = discarded = 0
+    for component, detail, shell in candidates:
+        patch = origin == component
+        kept = np.unique(current[patch & (labels == detail)])
+        largest = kept[area[kept].argmax()] if len(kept) else -1
+        fragments = kept[kept != largest]
+        holes = np.unique(current[patch & (labels == shell)])
+        holes = holes[(colour[holes] == shell) & ~old_support[holes]]
+        unstable = np.r_[fragments, holes]
+        if largest == -1 or (area[unstable] > 0.4).any():
+            adjusted[patch] = detail
+            restored += 1
+            continue
+        adjusted[patch & np.isin(current, holes)] = detail
+        adjusted[patch & np.isin(current, fragments)] = shell
+        discarded += len(fragments)
+    return adjusted, {"patches_restored": restored, "tiny_fragments_removed": discarded}
+
+
+def apply(arrays, profile, external=None, *, guard_components=False, trace_round=False):
     v, f, labels = (arrays[k] for k in ("v", "f", "l"))
     roles = profile.get("relief_pairs", [])
     if not roles:
@@ -68,6 +139,8 @@ def apply(arrays, profile, external=None):
     candidate = np.zeros(len(f), dtype=bool)
     fill = labels.copy()
     chosen = []
+    components = []
+    traced_radii = []
     for detail, shell in roles:
         for i in np.flatnonzero((colours == detail) & (area >= 0.8) & (area <= 15.0)):
             patch = np.flatnonzero(ids == i)
@@ -80,35 +153,52 @@ def apply(arrays, profile, external=None):
             radius = 2.5 + float(np.sqrt(area[i] / np.pi))
             nearby = np.asarray(tree.query_ball_point(center, radius), dtype=np.int64)
             cloth = nearby[(labels[nearby] == shell) & (np.linalg.norm(topo.cen[nearby] - center, axis=1) >= 1.1)]
-            fit = local_fit(topo, patch, cloth, center, radius)
-            if fit is None:
+            fitted = local_fit(topo, patch, cloth, center, radius)
+            if fitted is None:
                 continue
+            fit, frame = fitted
             depth = fit(topo.cen[patch])
             inside = depth >= 0.12
             fraction = topo.area[patch[inside]].sum() / area[i]
-            if not 0.65 <= fraction < 0.995:
+            trace = round_outline(topo, patch, nearby, fit, frame) if trace_round else None
+            if trace is None and not 0.65 <= fraction < 0.995:
                 continue
             corners = np.unique(f[patch])
             if np.isfinite(field[corners]).any():
                 continue
-            field[corners] = fit(v[corners]) - 0.08
+            value = fit(v[corners]) - 0.08
+            if trace is not None:
+                anchor, xy, rim = trace
+                radial = np.linalg.norm((v[corners] - anchor) @ xy, axis=1)
+                value = np.minimum(value, rim - radial)
+                traced_radii.append(rim)
+            field[corners] = value
             candidate[patch] = True
             fill[patch] = shell
             chosen.append(float(area[i]))
+            components.append((int(i), detail, shell))
     if not chosen:
         return arrays, {"changed_faces": 0, "reason": "no supported floor spill"}
     names = [k for k, data in arrays.items() if k not in ("v", "f") and data.shape[:1] == (len(f),)]
     v2, f2, mapped, cuts, diagnostics = conforming_cut.split(
-        v, f, field, [arrays[k] for k in names] + [candidate, fill, protect], return_info=True)
+        v, f, field, [arrays[k] for k in names] + [candidate, fill, protect, ids], return_info=True)
     result = {**arrays, **dict(zip(names, mapped)), "v": v2, "f": f2}
-    trial, target, locked = mapped[-3:]
+    trial, target, locked, origin = mapped[-4:]
     shade = np.r_[field, np.zeros(len(v2) - len(v))][f2[trial]].mean(1)
     changed = np.flatnonzero(trial)[shade < -1e-12]
+    original = result["l"].copy()
     result["l"][changed] = target[changed]
-    return result, {"changed_faces": len(changed), "cut_faces": cuts, "traced_patch_area_mm2": chosen,
+    new_topo = B.Topo(v2, f2)
+    parts_review = {}
+    if guard_components:
+        result["l"], parts_review = preserve_components(new_topo, result["l"], original, origin, components)
+    return result, {"changed_faces": int(np.count_nonzero(original != result["l"])),
+                    "cut_faces": cuts, "traced_patch_area_mm2": chosen, "component_guard": parts_review,
+                    "round_relief_radii_mm": traced_radii,
                     "source_cut": diagnostics, "faces_after": len(f2),
+                    "weld": _audit(v2, f2, DEFAULT_BED),
                     "before": count_islands(topo, labels, protect),
-                    "after": count_islands(B.Topo(v2, f2), result["l"], locked)}
+                    "after": count_islands(new_topo, result["l"], locked)}
 
 
 def main():
@@ -119,13 +209,23 @@ def main():
     p.add_argument("--job", required=True)
     p.add_argument("--protect", type=Path)
     p.add_argument("--report", type=Path, required=True)
+    p.add_argument("--guard-components", action="store_true")
+    p.add_argument("--trace-round", action="store_true")
+    p.add_argument("--require-safe", action="store_true", help="keep the input if weld or island counts fail")
     a = p.parse_args()
     if a.target.exists() or a.report.exists():
         p.error("use fresh output paths")
     roles = json.loads(a.roles.read_text(encoding="utf-8"))[a.job]
     with np.load(a.source) as source:
         old = {key: source[key] for key in source.files}
-    result, report = apply(old, roles, np.load(a.protect) if a.protect else None)
+    result, report = apply(old, roles, np.load(a.protect) if a.protect else None,
+                           guard_components=a.guard_components, trace_round=a.trace_round)
+    if "weld" in report:
+        unsafe_weld = any(value for frame in report["weld"].values() for value in frame.values())
+        extra_islands = any(report["after"][key] > report["before"][key] for key in ("unprotected", "crumbs"))
+        if a.require_safe and (unsafe_weld or extra_islands):
+            result = old
+            report["withheld"] = True
     with a.target.open("xb") as stream:
         np.savez(stream, **result)
     a.report.write_text(json.dumps(report, indent=2), encoding="utf-8")
