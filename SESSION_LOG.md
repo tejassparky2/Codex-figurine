@@ -2179,3 +2179,14 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - "Well quality perfection first then speed don't kill quality for speed both important but quality first".
 - Added to docs/SPEED_QUALITY_CHALLENGE.md (goal + scoring: seconds only compared between runs with equal or better
   quality), an addendum for Gemini round 3 / Codex round 5, memory quality-first-then-speed (+ docs/claude_memory).
+
+## 2026-12-05: Recovered the Nov repo (tejassparky2/Figurine, ccr-1c4b82e1-glr44d, ef6b24e)
+- Owner: "Yes take and use them if useful why not".
+- docs/auto_coloring.md: appended the original EXP-002..015, which were missing (our log was rebuilt from a summary).
+  Whole original log: docs/research/figurine_repo_nov/auto_coloring_original_nov.md.
+- docs/research/figurine_repo_nov/: the research report + 5 notes + README. scripts/legacy/figurine_repo_nov/:
+  leak_fix, photo_match_report, measure_face_match, face_feature_labels, printable_cleanup (reference only).
+- Tested leak_fix's crease-fraction idea on combo2 (numbers in that README): not usable as a leak checker on b0
+  meshes (flags the real buttons, agrees with autocheck on 15/39 groom and 5/46 bride findings, misses strands).
+  It does support the bangle end-wall declaration (crease share 0.27-0.64).
+- Left out: old projection/segment colouring, nameplates, piggy banks, keychains, props, another user's AI memory files.
