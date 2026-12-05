@@ -233,3 +233,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 ~18:50 Gemini-search list of "other agents" (autoresearch loop, Cursor, Kilo/Cline, Hermes, Ouro Loop,
   Vi3W, Blender MCP) -> only the autoresearch keep-if-better loop pattern judged useful (needs the hair-edge score
   first). Owner: "No" to setting up the overnight loop. Not set up.
+- 2026-12-05 ~19:10 ChatGPT branch review (not Codex), use only if helpful -> fixed check_ready empty-slice PASS;
+  sp_protect fix planned; per-stage no-loss guard for Codex; rest kept for later (SESSION_LOG).

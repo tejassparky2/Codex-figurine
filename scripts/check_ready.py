@@ -60,9 +60,13 @@ def main(argv=None):
             print("\n".join(log.strip().splitlines()[-8:]))
             print("FAIL: Orca wrote no G-code")
             return 1
-    zs, m600, cur, total_min, remain = [], [], None, None, None
+    zs, m600, cur, total_min, remain, extr = [], [], None, None, None, 0
     with open(g, encoding="utf-8", errors="replace") as fh:
         for ln in fh:
+            if ln.startswith("G1 ") and " E" in ln and cur is not None:
+                m = re.search(r" E(-?[0-9.]+)", ln)
+                if m and float(m.group(1)) > 0:
+                    extr += 1
             if ln.startswith(";Z:"):
                 cur = float(ln[3:]); zs.append(cur)
             elif ln.startswith("M73 P"):
@@ -77,12 +81,15 @@ def main(argv=None):
                 print(" ", ln.strip("; \n"))
             elif ln.startswith("; filament used [g]"):
                 print(" ", ln.strip("; \n"))
+    # fail closed: an empty or broken slice must never pass (ChatGPT review 2026-12-05: an empty G-code passed)
+    if len(zs) < 10 or extr < 1000:
+        bad.append(f"slice looks empty or broken: {len(zs)} layers, {extr} extruding moves")
     steps = [round(b - a_, 3) for a_, b in zip(zs[:-1], zs[1:])]
     off = [s for s in steps if abs(s - a.layer) > 0.011]
     print(f"  layers {len(zs)}, top {zs[-1] if zs else 0:.2f} mm, not {a.layer} mm after the first: {len(off)}")
     if off:
         bad.append(f"{len(off)} layers are not {a.layer} mm (e.g. {sorted(set(off))[:5]})")
-    print(f"  M600 in the G-code: {len(m600)}")
+    print(f"  extruding moves {extr:,}; M600 in the G-code: {len(m600)}")
     if len(m600) != len(fp):
         bad.append(f"{len(m600)} M600 in the G-code, {len(fp)} pauses in the file")
     for (z, h), (gz, rem) in zip(sorted(fp), sorted(m600, key=lambda t: t[0] or 0)):

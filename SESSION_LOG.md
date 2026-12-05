@@ -2296,3 +2296,17 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   pauses at the right Z and every layer is 0.16 mm; minute of each pause; lost-branch warnings). Tested on existing
   slices: boy 016 PASS (pause 48.36, 3 h 09 in; owner's Orca said 3 h 11), couple one-piece PASS (85.64, 12 h 37 in),
   wrong --expect 50:2 -> FAIL. CLAUDE.md: run it on every READY file before sending.
+
+## 2026-12-05 ~19:10 ChatGPT review of all branches (owner: use only if helpful)
+- CONFIRMED + FIXED: check_ready.py passed an EMPTY G-code for a 0-pause job (0 layers, PASS). Now FAIL unless >= 10
+  layers and >= 1000 extruding moves. Retested: empty -> FAIL (exit 1); girl 016 slice PASS (446 layers, 796,020
+  extruding moves, 0 M600); couple one-piece PASS.
+- CONFIRMED (my code): f1/claude_parts/sp_protect.py grows the lock by straight-line centroid distance (can cross a
+  0.3 mm gap into a touching part: fingers/cloth, necklace/skin) and only locks faces whose colour CHANGED (a feature
+  that was already right gets no lock). Fix planned (Claude lane): each small-part painter returns the faces it
+  DECIDED; grow along mesh edges only. Needs a b0 combined run -> after the r7 worker frees the PC.
+- CONSISTENT with Codex round 6 (6d4c7ba, pushed, report not yet forwarded): three-way trial 30/43 b0, 28/43 d800
+  WITH fixture losses (below the adoption gate). ChatGPT's point 1 (a later step undoes an earlier right detail):
+  per-fixture no-loss guard per stage -> for Codex round 7.
+- Kept for later: surface-coverage report (which faces the art really verifies); per-feature slice survival
+  (catchlight, bangle, watch in the G-code) + a small physical width test print on the U1 at 0.16 (owner's call).
