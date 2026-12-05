@@ -472,3 +472,30 @@ The only fixture difference was `r6.G6` passing. The groom had 953,834 triangles
 ### Decided-face contract
 
 The combined runner passes the same face-ordered boolean mask to crease, guarded leak repair, and garment. Welding in the combined runner retains the face row assignments. Garment contour children inherit each input row's label and edit lock. The external mask remains outside the embedded design protection used by autocheck. Four focused tests passed, including a synthetic guarded leak that remains visible when its face is locked.
+
+The real garment-stage audit found identical triangles and paint on all 143,022 decided bride faces and 96,049 decided groom faces. The eight-yaw review showed 16 visible changed regions at the jacket buttons.
+
+### Collar and hem trials
+
+These independent trials start from the same 25/43 combined checkpoint immediately before the garment trace. They infer the collar strip from the top of the main garment and infer shoe contact and the floor strip from assembled mesh geometry. The settings contain no fixture locations.
+
+| Trial | Fixtures | Raw / reviewed leaks | Gate disposition | Wall / CPU seconds / other load |
+| --- | ---: | --- | --- | --- |
+| Collar, both protection sources | 25/43 | Unchanged input | No-op | 2.7 / 2.4 / 22% |
+| Collar, anatomical strip with edit-only protection | 26/43 | No rescan | Disqualified on islands | 2.7 / 2.6 / 23% |
+| Hem and toe | 25/43 | No rescan | Disqualified on islands | 10.5 / 10.4 / 20% |
+| Hem only, wider contact allowance | 25/43 | No rescan | Disqualified on fixture result | 9.7 / 9.6 / 19% |
+
+The protected collar trial found 6,548 skin faces in reach of both the beard and cloth, all held by an existing design or decision mask. The anatomical trial gained G4, but raised the unprotected island count from 29 to 30 under its edit eligibility. S3 stayed at 0% black. The original hem trial reduced G8 gold from 0.985 to 0.400 mm², retained clean welds, and raised the groom's unprotected islands from 13 to 16. The wider bride-only trial left G8 at 0.400 mm² and increased the area of the bride's existing unprotected paint. S7 stayed at 0.296 mm² black. The trial close-ups show a cleaner shoe overlap and, in the toe trial, a gold strip that spreads beyond the desired line. Keep the combined checkpoint for all four locations.
+
+### Watch crossover
+
+The two pre-compaction NPZ hashes were identical. Re-running the full small-parts stage took 20.0 wall / 15.7 CPU seconds on the compacted input and 16.9 / 15.9 seconds on the uncompacted input. The bezel fits agreed, including the 0.358 / 0.470 mm minimum and median measured width. The three-way crossover holds the model and fixture file independently.
+
+| Small-parts output | Live S6 circle | Frozen S6 circle |
+| --- | ---: | ---: |
+| Compacted A/B | 100.0% gold | 88.3% gold |
+| Uncompacted A/B | 100.0% gold | 88.3% gold |
+| Historical Claude t7 | 100.0% gold | 88.3% gold |
+
+The historical small-parts check uses the live circle. Its centre is about 0.53 mm from the frozen F1 centre, with a circle radius of 0.15 mm. The frozen S6 failure reproduces on the historical mesh. Keep the frozen benchmark and the current compaction. No review criteria or circle positions changed.
