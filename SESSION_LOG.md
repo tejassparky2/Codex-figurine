@@ -2286,3 +2286,13 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   separate from geometry (palette.json + paint codes), per-spot fixtures with area and colour (circles.py),
   autocheck, object_score, gate. The real gap (jagged hair outside the circled spots) is Gemini round 4's
   hair_edge_score.
+
+## 2026-12-05 ~18:35 Copilot recommendations reviewed ("work only if useful orelse drop")
+- Already in place: fixed owner benchmark + regression suite (circles.json fixtures, 4 jobs, 411 selftests), adopt
+  only after the benchmark (owner rule). Dropped: multi-view colour fusion (our labels come from the texture per
+  face, not from views). Useful + already assigned: judges misaligned with the owner's eye (r7 jagged hair passed
+  43/43) -> Gemini round 4 hair_edge_score.
+- Useful + DONE: fail-closed READY check `scripts/check_ready.py` (slices headless; FAIL unless M600s == planned
+  pauses at the right Z and every layer is 0.16 mm; minute of each pause; lost-branch warnings). Tested on existing
+  slices: boy 016 PASS (pause 48.36, 3 h 09 in; owner's Orca said 3 h 11), couple one-piece PASS (85.64, 12 h 37 in),
+  wrong --expect 50:2 -> FAIL. CLAUDE.md: run it on every READY file before sending.

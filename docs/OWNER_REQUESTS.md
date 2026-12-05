@@ -228,3 +228,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   copies inside an agent worktree stay allowed (never printed).
 - 2026-12-05 ~18:20 DeepSeek colour-accuracy (Delta-E) workflow, "only work if useful orelse leave it" -> left out:
   measures filament shade, our problems are edges and leaks (SESSION_LOG).
+- 2026-12-05 ~18:35 Copilot workflow recommendations, "work only if useful orelse drop" -> kept the fail-closed idea:
+  scripts/check_ready.py on every READY file; the rest already in place or dropped (SESSION_LOG).

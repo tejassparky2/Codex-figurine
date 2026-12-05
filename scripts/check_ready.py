@@ -1,0 +1,103 @@
+"""Fail-closed check of a READY print file (Snapmaker Orca project): slice it headless and compare the G-code with what
+the file asks for.  Exit 1 on any mismatch, so a file is never sent on a tool's word alone.
+
+Checks:
+  - every pause in Metadata/custom_gcode_per_layer.xml appears as exactly one M600 in the G-code, at the layer whose
+    top is the first at or above the pause height (within --tol mm); no extra M600s; optional --expect Z:HEAD list
+    must equal the file's pauses (catches a pause that was never written: Dot, 2026-12-05)
+  - every layer is --layer mm (owner 2026-12-05: 0.16 mm for the whole print); the first layer is allowed to differ
+  - reports print time, filament per head, the minute into the print of each pause, and Orca's tree-support
+    "Potentially lost branch" warnings (warn only: the owner checks supports in the GUI)
+
+usage: check_ready.py READY.3mf [--expect 85.65:3 ...] [--layer 0.16] [--gcode plate_1.gcode] [--out DIR]
+"""
+import argparse
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+ORCA = r"C:\Program Files\Snapmaker_Orca\snapmaker-orca.exe"
+
+
+def file_pauses(path):
+    z = zipfile.ZipFile(path)
+    n = "Metadata/custom_gcode_per_layer.xml"
+    if n not in z.namelist():
+        return []
+    xml = z.read(n).decode()
+    return [(float(t), int(h)) for t, h in re.findall(r'<layer top_z="([^"]+)" type="1" extruder="(\d+)"', xml)]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("ready")
+    ap.add_argument("--expect", nargs="*", default=None, help="Z:HEAD pauses the plan asked for")
+    ap.add_argument("--layer", type=float, default=0.16)
+    ap.add_argument("--tol", type=float, default=0.25)
+    ap.add_argument("--gcode", help="use an existing slice instead of slicing")
+    ap.add_argument("--out", help="slice output folder (default: a temp folder)")
+    a = ap.parse_args(argv)
+    bad = []
+    fp = file_pauses(a.ready)
+    print(f"{Path(a.ready).name}: pauses in the file {fp or 'none'}")
+    if a.expect is not None:
+        want = sorted((round(float(z), 2), int(h)) for z, h in (e.split(":") for e in a.expect))
+        if sorted((round(z, 2), h) for z, h in fp) != want:
+            bad.append(f"file pauses {fp} != expected {want}")
+    log = ""
+    if a.gcode:
+        g = Path(a.gcode)
+    else:
+        out = Path(a.out or tempfile.mkdtemp(prefix="check_ready_"))
+        out.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run([ORCA, "--slice", "0", "--outputdir", str(out), a.ready], capture_output=True, text=True)
+        log = (r.stdout or "") + (r.stderr or "")
+        g = out / "plate_1.gcode"
+        if not g.is_file():
+            print("\n".join(log.strip().splitlines()[-8:]))
+            print("FAIL: Orca wrote no G-code")
+            return 1
+    zs, m600, cur, total_min, remain = [], [], None, None, None
+    with open(g, encoding="utf-8", errors="replace") as fh:
+        for ln in fh:
+            if ln.startswith(";Z:"):
+                cur = float(ln[3:]); zs.append(cur)
+            elif ln.startswith("M73 P"):
+                m = re.match(r"M73 P(\d+) R(\d+)", ln)
+                if m:
+                    remain = int(m.group(2))
+                    if total_min is None:
+                        total_min = remain
+            elif ln.startswith("M600"):
+                m600.append((cur, remain))
+            elif ln.startswith("; estimated printing time (normal mode)"):
+                print(" ", ln.strip("; \n"))
+            elif ln.startswith("; filament used [g]"):
+                print(" ", ln.strip("; \n"))
+    steps = [round(b - a_, 3) for a_, b in zip(zs[:-1], zs[1:])]
+    off = [s for s in steps if abs(s - a.layer) > 0.011]
+    print(f"  layers {len(zs)}, top {zs[-1] if zs else 0:.2f} mm, not {a.layer} mm after the first: {len(off)}")
+    if off:
+        bad.append(f"{len(off)} layers are not {a.layer} mm (e.g. {sorted(set(off))[:5]})")
+    print(f"  M600 in the G-code: {len(m600)}")
+    if len(m600) != len(fp):
+        bad.append(f"{len(m600)} M600 in the G-code, {len(fp)} pauses in the file")
+    for (z, h), (gz, rem) in zip(sorted(fp), sorted(m600, key=lambda t: t[0] or 0)):
+        at = f"{(total_min - rem) // 60} h {(total_min - rem) % 60:02d} min into the print" if total_min and rem is not None else "?"
+        print(f"  pause T{h} asked at {z:.2f} mm -> M600 on layer Z {gz:.2f} ({at})")
+        if gz is None or abs(gz - z) > a.tol:
+            bad.append(f"pause at {z} mm sliced at Z {gz}")
+    lost = log.count("Potentially lost branch")
+    if lost:
+        print(f"  WARN {lost} 'Potentially lost branch' tree-support warning(s): look at the supports in Orca")
+    for b in bad:
+        print("FAIL:", b)
+    print("RESULT:", "FAIL" if bad else "PASS")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

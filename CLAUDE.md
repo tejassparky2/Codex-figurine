@@ -113,6 +113,9 @@ local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jso
 [--pause Z:HEAD ...] [--layer 0.16] [--support-base MM]`; owner template = `projects/family_70th_birthday/models/parts/
 Family70-Grandpa-U1.3mf`. Check by slicing headless: `"C:\Program Files\Snapmaker_Orca\snapmaker-orca.exe" --slice 0
 --outputdir OUT file.3mf` (plate_1.gcode with the owner's settings; 2-5 min).
+**Every READY file before sending:** `python scripts/check_ready.py READY.3mf --expect Z:HEAD ...` (slices it; FAILS if the
+M600s do not match the planned pauses or any layer is not 0.16 mm; prints the minute of each pause; warns on lost
+tree-support branches). Added 2026-12-05 after Dot found pauses could vanish silently.
 
 Photo → Pixar render → 3D model → coloured multi-filament 3MF for printing.
 
