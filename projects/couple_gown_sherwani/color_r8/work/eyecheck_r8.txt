@@ -1,0 +1,5 @@
+bride R: ball r 4.36 res 0.030 | iris 25.46 mm2, changed 0.0002 | catchlight 1.999 mm2 (3432 faces), changed 0.0000 | white in 6 mm 11.31 -> 11.10 mm2
+bride L: ball r 5.38 res 0.013 | iris 22.61 mm2, changed 0.0000 | catchlight 1.825 mm2 (1090 faces), changed 0.0000 | white in 6 mm 11.33 -> 10.82 mm2
+groom R: ball r 4.67 res 0.011 | iris 16.46 mm2, changed 0.0000 | catchlight 1.866 mm2 (7963 faces), changed 0.0000 | white in 6 mm 13.38 -> 13.38 mm2
+groom L: ball r 4.33 res 0.056 | iris 17.53 mm2, changed 0.0000 | catchlight 1.641 mm2 (3161 faces), changed 0.0000 | white in 6 mm 10.54 -> 11.08 mm2
+EYECHECK PASS

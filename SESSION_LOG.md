@@ -2378,3 +2378,31 @@ Verified each claim on the repo before acting. All checked claims TRUE.
   model PASS. Hero + face close-ups SENT for the owner's OK (renders/one_piece_r7). preview_sheets eyes.png is framed on
   the back of a head for the turned model (uses the unturned measure frame) -> crops of hero_front used instead.
   NOT sent: the READY file (waits for the owner's OK + the earring-strand decision for the parts gate).
+
+## 2026-12-05 ~23:00 Couple r8 worker done (owner circled 10+1 face spots on the r7 close-ups)
+- Worker (Opus xhigh), chain color_r8/s8.py (g8_spots.py, g8_moustache.py, eyecheck.py, renders_r8.py,
+  work/fxdesign.py). Per circle: G1 right brow grown to the sculpted tail (+2.71 mm2); G2 lash grown to the lash band
+  (+0.74); G3 eye white to the lid groove (+0.56); G4 left sideburn notch filled (+1.35); G5 right sideburn rim painted
+  to its outer foot so it joins the beard (+5.49); G6 designed moustache band 1.45 mm middle / 1.0 mm ends (measured
+  0.82/1.41/1.52), lip black spill 0.479 mm2 -> skin; B1/B2 white off the lower-lid walls (0.215 / 0.516 mm2);
+  B5 teeth continued to the right mouth corner (pinned 0.1 mm short), no black in the mouth; B4 gold edge back into the
+  V-neck groove (8.79 -> 7.17 mm2); B3 cape skin wedge painted gold to the band groove.
+- 20 new fixtures (15 fail on r7 / pass on r8; 5 guards pass on both) -> circles_all.json 75/75 (I re-ran: 75/75).
+  Eye check: iris change <= 0.0002 mm2, catchlights unchanged.
+- FAILED tries (numbers): G5 hard paint edge made fixture r7-groom-3 ragged (wiggle 0.047 -> 0.186); blending the edge
+  everywhere 0.128-0.142 + a skin finger; smoothing out to 5.5 mm 0.057-0.112 but black spikes across the rim. Kept:
+  blend only near the join + smooth the join alone (0.039). B3 first try changed 0.02 mm2 and added a gold speck
+  (edge fragments 5 -> 9): replaced by the wedge fill.
+- Parts gate (models/parts_r8/gate_r8.log): spec, circles 43/43, objects, readback x2, print_gate --slice x2 PASS.
+  autocheck FAIL x2: bride = the r7 earring-top strand (still the owner's call); groom NEW = G5 sideburn band seen
+  edge-on from the front camera (head turned 20 deg): 0.61 mm2 x 4.3 mm at (16.59,-7.17,93.57), 7.6 mm below the
+  declared groom.sideburn_R; face-on from the hero view. Proposal color_r8/declared_r8_proposal.json (NOT applied:
+  owner decides declare vs revert G5, which would leave his G5 circle unfixed).
+- One-piece READY models/print_ready/Couple-OnePiece-r8-130mm-U1-tilt45-READY.3mf (build_one_piece.sh): rejoin
+  0 open / 0 non-manifold, verify PASS, print_gate --slice PASS, check_ready PASS (worker): 1 stop 85.65 T3 Purple ->
+  Pure White, M600 Z 85.64 at 12 h 32, 720 layers all 0.16, 15 h 20, 182.7 g, 3 lost-branch warnings (as r7).
+- My look: renders/one_piece_r8/face_*_r7_vs_r8.jpg + hero_front: moustache even, sideburns join the beard, brows to
+  the tail, bride teeth to the corner, eye-white rims clean. Sending renders + the two strand decisions to the owner.
+- Open: bride B4 skin wedge between necklace and strap is sculpt (art has the cape closer to the neck); B3 pink lobe
+  inside the curl = shoulder seen through the hair loop (geometry).
+- Independent check_ready (me, 23:10): PASS, same numbers (1 M600 Z 85.64 at 12 h 32, 720 layers, 15 h 20).
