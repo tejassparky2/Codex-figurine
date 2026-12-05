@@ -31,6 +31,16 @@ import mesh3mf  # noqa: E402
 import pause_plan  # noqa: E402
 
 
+DEFAULT_BED = (135., 135.)
+
+
+def placed_vertices(vertices, bed=DEFAULT_BED):
+    """Centre native model vertices on the build plate for 3MF export."""
+    placed = np.asarray(vertices, np.float64).copy()
+    placed[:, :2] += np.asarray(bed) - (placed[:, :2].min(0) + placed[:, :2].max(0)) / 2
+    placed[:, 2] -= placed[:, 2].min()
+    return placed
+
 def slots_for(V, F, lab, to_slot=None, swaps=(), tilt_x=0.0, quiet=False):
     """Printer slot per face from finish labels: --to-slot, then every --swap, then the per-slot overlap
     check.  Also used to check an exported file against its plan sidecar (pipeline/model.py)."""
@@ -80,7 +90,7 @@ def main(argv=None):
     ap.add_argument("--to-slot", default="")
     ap.add_argument("--swap", action="append", default=[])
     ap.add_argument("--tilt-x", type=float, default=-34.5)
-    ap.add_argument("--bed", type=float, nargs=2, default=(135.0, 135.0))
+    ap.add_argument("--bed", type=float, nargs=2, default=DEFAULT_BED)
     ap.add_argument("--name", default="figurine")
     ap.add_argument("--finish-palette", default="",
                     help="hex per FINISH label; stored in the sidecar so previews and fixtures of a file with "
@@ -96,9 +106,7 @@ def main(argv=None):
     slot = slots_for(V, F, lab, [int(x) for x in a.to_slot.split(",")] if a.to_slot else None, a.swap, a.tilt_x)
     if slot.max() >= len(pal):
         raise SystemExit(f"labels need {slot.max() + 1} slots, palette has {len(pal)}")
-    V2 = V.copy()
-    V2[:, :2] += np.array(a.bed) - (V2[:, :2].min(0) + V2[:, :2].max(0)) / 2
-    V2[:, 2] -= V2[:, 2].min()
+    V2 = placed_vertices(V, a.bed)
     codes = [mesh3mf.PAINT_CODES[s] if s > 0 else "" for s in slot.tolist()]
     mesh3mf.write_bambu_project(a.out, [(V2, F, codes)], pal, name=a.name)
     # sidecar: where the part was moved to on the plate and how finish labels became slots, so fixtures (model mm)
