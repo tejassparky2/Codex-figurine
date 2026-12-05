@@ -770,6 +770,76 @@ def test_round3_crop_hygiene_parent_and_silver_brows():
     check(int((Lb2 == 3).sum()) > int(top_hair.sum()), "Silver brows traced and painted silver (label 3)")
 
 
+def test_round4_polish_only_130mm_part():
+    import json, tempfile
+    print("\n12. Round 4 --polish-only mode for finished 130 mm parts (src/cap/protect preserved, no RGB needed)")
+    D = 14.0
+    V, F, hd, c_cyl = _synth_head_mesh(D=D)
+    cen = V[F].mean(1)
+    q = cen - c_cyl[None]
+    th = np.degrees(np.arctan2(q[:, 0], -q[:, 1]))
+    vv = q[:, 2]
+
+    # Build a synthetic finished 130 mm part: protected white/black eyes, cap at base, sawtooth hairline + speck!
+    L = np.zeros(len(F), np.int16)
+    eye_l = (np.hypot(th + 24.0, (vv / D) * 55.0) < 12.0)
+    eye_r = (np.hypot(th - 24.0, (vv / D) * 55.0) < 12.0)
+    iris_l = (np.hypot(th + 24.0, (vv / D) * 55.0) < 5.0)
+    iris_r = (np.hypot(th - 24.0, (vv / D) * 55.0) < 5.0)
+    L[eye_l | eye_r] = 2
+    L[iris_l | iris_r] = 1
+    prot = eye_l | eye_r
+    cap = vv < -1.85 * D
+    # Sawtooth forehead/temple hairline + detached black speck on cheek
+    saw = 0.08 * D * np.sin(np.radians(th * 9.0))
+    hair = (vv > 0.58 * D + saw) | ((np.abs(th) > 66.0) & (vv > -0.35 * D + saw))
+    L[hair & (~prot) & (~cap)] = 1
+    speck = (np.abs(th - 45.0) < 2.2) & (np.abs(vv - 0.15 * D) < 0.03 * D) & (~prot)
+    L[speck] = 1
+    src_arr = (np.arange(len(F), dtype=np.int64) * 3 + 7)
+
+    # Measure pre-polish hairline wiggle
+    wig_before = FT._fast_pair_wiggle(V, F, L, np.flatnonzero((vv > 0.35 * D) & (vv < 0.90 * D) & (~prot)), 0, 1)
+
+    with tempfile.TemporaryDirectory() as td:
+        td_p = Path(td)
+        inp = td_p / "part_130.npz"
+        out = td_p / "part_130_pol.npz"
+        rep_p = td_p / "pol_report.json"
+        # Intentionally NO parent, NO rgb!
+        np.savez(inp, v=V.astype(np.float64), f=F.astype(np.int32), l=L.astype(np.int16),
+                 src=src_arr, cap=cap.astype(bool), protect=prot.astype(bool))
+        rc = FT.main([
+            str(inp), str(out),
+            "--palette", "#E6BAA8,#0E0E10,#FFFFFF",
+            "--names", "skin,black,white",
+            "--polish-only", "--stages", "beard,hairline",
+            "--report", str(rep_p),
+        ])
+        check(rc == 0, f"--polish-only CLI succeeds without RGB or parent (rc={rc})")
+        with np.load(out) as z2:
+            z2_files = list(z2.files)
+            V2, F2, L2 = z2["v"].copy(), z2["f"].copy(), z2["l"].copy()
+            prot2 = z2["protect"].copy()
+            cap2 = z2["cap"].copy()
+        rep = json.loads(rep_p.read_text(encoding="utf-8"))
+        check("src" in z2_files and "cap" in z2_files and "protect" in z2_files,
+              f"Output preserves src/cap/protect schema (keys={z2_files})")
+        check("parent" not in z2_files, f"No spurious parent added on src-only part (keys={z2_files})")
+        check(int(prot2.sum()) == int(prot.sum()) and rep.get("protected_faces_changed") == 0,
+              f"Existing protect mask 100% respected (in={int(prot.sum())}, out={int(prot2.sum())}, changed={rep.get('protected_faces_changed')})")
+        check(int(cap2.sum()) == int(cap.sum()),
+              f"Cap face count preserved (in={int(cap.sum())}, out={int(cap2.sum())})")
+        _, _, cnt2 = meshops.unique_edges(F2, len(V2))
+        check(int((cnt2 == 1).sum()) == 0 and int((cnt2 > 2).sum()) == 0,
+              f"Polish-only output strictly watertight & manifold (open={int((cnt2 == 1).sum())}, nm={int((cnt2 > 2).sum())})")
+        cen2 = V2[F2].mean(1)
+        vv2 = (cen2 - c_cyl[None])[:, 2]
+        wig_after = FT._fast_pair_wiggle(V2, F2, L2, np.flatnonzero((vv2 > 0.35 * D) & (vv2 < 0.90 * D) & (~prot2)), 0, 1)
+        check(wig_after < wig_before,
+              f"Polish-only smoothed sawtooth hairline (wiggle {wig_before:.3f} -> {wig_after:.3f})")
+
+
 def main():
     test_cut_split_watertight()
     test_fit_sphere_behind_surface()
@@ -782,6 +852,7 @@ def main():
     test_hairline_and_glasses_arm_protection()
     test_mirrored_smooth_brows()
     test_round3_crop_hygiene_parent_and_silver_brows()
+    test_round4_polish_only_130mm_part()
     print(f"\nselftest_face_trace: {PASS}/{PASS + FAIL} passed ({FAIL} failed)")
     return 0 if FAIL == 0 else 1
 

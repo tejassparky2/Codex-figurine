@@ -238,6 +238,21 @@ def cmd_gate(a):
                          + (f", {len(dec)} declared ({', '.join(sorted(set(dec)))})" if dec else "")
                          + f"; marked views in {sheet.name}/")]
             tasks.append((f"autocheck {Path(m).name}", ac))
+
+            # whole-head hair-edge check (owner couple r7 2026-12-05: "Hairs looks jagged"): WARN only for now
+            def he(m=m, zf=zf):
+                hrep = Path(m).with_name(Path(m).stem + "_hair_edge.json")
+                hsheet = Path(m).with_name(Path(m).stem + "_hair_edge")
+                hrep.unlink(missing_ok=True)
+                rc, txt = run(HERE / "hair_edge_score.py", zf, "--job", a.job,
+                              "--report", hrep, "--sheet", hsheet)
+                last = txt.splitlines()[-1] if txt else ""
+                if rc == 0 and hrep.is_file():
+                    return [(f"hair_edge {Path(m).name}", True, f"{last}; marked views in {hsheet.name}/", False)]
+                if rc == 1 and hrep.is_file():
+                    return [(f"hair_edge {Path(m).name}", True, f"{last}; marked views in {hsheet.name}/", True)]
+                return [(f"hair_edge {Path(m).name}", True, f"check error (rc {rc}): {txt[-180:]}", True)]
+            tasks.append((f"hair_edge {Path(m).name}", he))
     else:
         tasks.append(("autocheck", lambda: [("autocheck", False, "not run: pass --npz with the working files")]))
     tilt = float((d.get("printer") or {}).get("tilt_deg", R.TILT_DEG))
@@ -264,9 +279,9 @@ def cmd_gate(a):
                 return [(f"fragile_gate {Path(m).name}" + (" --slice" if a.slice else " (NOT sliced)"), rc == 0,
                          txt.splitlines()[-1][:120] if txt else "")]
             tasks.append((f"fragile_gate {Path(m).name}", fg))
-    # longest first (slices, then autochecks), so the pool never ends waiting on one late start
+    # longest first (slices, then autochecks/hair_edge), so the pool never ends waiting on one late start
     def rank(n):
-        return 0 if n.startswith(("print_gate", "fragile")) else 1 if n.startswith("autocheck") else 2
+        return 0 if n.startswith(("print_gate", "fragile")) else 1 if n.startswith(("autocheck", "hair_edge")) else 2
     order = sorted(range(len(tasks)), key=lambda i: (rank(tasks[i][0]), i))
     jobs = max(1, int(getattr(a, "jobs", 3) or 3))
     t0 = time.time()
@@ -288,12 +303,19 @@ def cmd_gate(a):
     if not a.slice:
         results.append(("slice", False, "not sliced: a release gate needs --slice (Snapmaker Orca / OrcaSlicer CLI)"))
     ok = all(r[1] for r in results)
-    for name, good, note in results:
-        print(f"{'PASS' if good else 'FAIL'}  {name:<40s} {note}")
+    for item in results:
+        name, good, note = item[0], item[1], item[2]
+        is_warn = bool(item[3]) if len(item) > 3 else False
+        tag = "WARN" if is_warn else ("PASS" if good else "FAIL")
+        print(f"{tag:<4s}  {name:<40s} {note}")
     print("\nGATE " + ("PASS" if ok else "FAIL: do not send"))
     if a.report:
-        Path(a.report).write_text(json.dumps([{"check": n, "pass": g, "note": t} for n, g, t in results], indent=1),
-                                  encoding="utf-8")
+        Path(a.report).write_text(json.dumps([
+            {"check": it[0], "pass": it[1],
+             "status": "WARN" if (len(it) > 3 and it[3]) else ("PASS" if it[1] else "FAIL"),
+             "note": it[2]}
+            for it in results
+        ], indent=1), encoding="utf-8")
     return 0 if ok else 1
 
 

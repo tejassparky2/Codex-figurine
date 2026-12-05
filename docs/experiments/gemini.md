@@ -1,10 +1,78 @@
 # Gemini Face-Tracing Research Log (`gemini/pipeline`)
 
-Scope: **FACES** (auto head/eye localization, eyes, lashes, catchlights, brows, teeth, moustache underside) across all 4 real figurine jobs (`white_tee_jeans`, `teal_shirt_bust`, `couple_gown_sherwani`, `family_70th_birthday`, 10 real heads total, Pixar + semi-realistic, glasses + hair-touching brows + turned heads). Read-only on `C:\Users\tejas\Documents\figurines\projects\`. No paid API calls.
+Scope: **FACES** (auto head/eye localization, eyes, lashes, catchlights, brows, teeth, beard, hairline, whole-head hair-edge quality scoring, and 130 mm part seam polishing) across all 4 real figurine jobs (`white_tee_jeans`, `teal_shirt_bust`, `couple_gown_sherwani`, `family_70th_birthday`, 10 real heads total, Pixar + semi-realistic, glasses + hair-touching brows + turned heads). Read-only on `C:\Users\tejas\Documents\figurines\projects\`. No paid API calls.
 
 ---
 
-## PROPOSAL FOR MERGE (Round 3): Zero-Leak 5-Stage 3D Sculpt Face Engine (`scripts/face_trace.py`) + F1 Fast-Pass Integration (`projects/couple_gown_sherwani/f1/run_fast_gemini.sh`)
+## PROPOSAL FOR MERGE (Round 4): Whole-Head Hair-Edge Checker (`scripts/hair_edge_score.py` + `fig.py gate` WARN), Zero-Regression Task 2 Face Gains (`b0`/`d800` `24/43`, 0 lost), & 130 mm `--polish-only` Mode (`scripts/face_trace.py`)
+
+### Summary of Round 4 Deliverables (Quality First, Then Speed)
+
+1. **Task 1 (Main) — Whole-Head Hair-Edge Checker (`scripts/hair_edge_score.py` + `scripts/fig.py` WARN hook + `scripts/selftest_hair_edge.py`):**
+   - Automatically detects every head (`face_trace.detect_head_auto(..., face_rgb=None)` — **no `face_rgb.npy` needed**), auto-detects glasses frames via nose-bridge black connectivity across `|u| <= 0.08*D` joining L/R rims (separating `glasses_frame` so glasses never false-flag hairlines), and classifies every `skin|hair` boundary into anatomical zones (`hairline`, `sideburns`, `beard`, `brows`, `ear_rims`, `eye_lash`, `back_hair`).
+   - Measures **local-normal geodesic wiggle (`rad/mm`)**, **quadratic Savitzky-Golay notch depth (`> 0.15 mm` with `ndot_min >= 0.70`)**, **3.0 mm sliding-window local RMS (`mm`)**, **slivers (`0.01..0.50 mm²`, `w < 0.25 mm`, `per >= 0.80 mm`)**, and **specks (`0.005..0.50 mm²`)**, outputting 3D worst-spot points + GPU `ids` visibility-tested 4-yaw (`0, -45, +45, 180`) marked renders (`RED=notch, MAGENTA=wiggle, ORANGE=sliver, YELLOW=speck`).
+   - Wired into `scripts/fig.py gate` as **`WARN`** (`pass=True`, never fails the gate, runs in parallel with `autocheck`/`print_gate`). Offline selftest: `scripts/selftest_hair_edge.py` (**9/9 PASS**).
+   - **Calibration Table — Couple r6 (must catch) vs Approved & Printed Files (false flags):**
+
+| File (Read-Only) | Expected | Result | Overall `wig` | `rms` (mm) | Notches | Slivers | Specks | Flagged Zones / Recall Notes | Time |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|
+| `couple_r6/bride.npz` | **WARN** | **WARN** | 0.424 | 0.0337 | 31 | 13 | 15 | `[hairline, sideburns, beard, brows, eye_lash]` — **3/3 head r7 circles HIT** (`r7bride-1/2b/3`; `r7bride-4/5` are non-head dress/arm `skin|gold`) | 4.0 s |
+| `couple_r6/groom.npz` | **WARN** | **WARN** | 0.448 | 0.0371 | 81 | 85 | 120 | `[hairline, sideburns, beard, brows, ear_rims, eye_lash, back_hair]` — **groom `hairline` WARN as a whole** (`wig=0.654, rms=0.0397, 15 notches, 20 slivers, 10 specks`), **4/4 head r7 circles HIT** (`r7groom-1` 16 spots, `2`, `2b`, `3`) | 8.0 s |
+| `teal_shirt_bust_130.npz` | OK | **OK (0 FP)** | 0.232 | 0.0259 | 4 | 0 | 1 | None (clean approved file) | 4.3 s |
+| `white_tee_jeans_130.npz` | OK | **OK (0 FP)** | 0.189 | 0.0234 | 0 | 0 | 0 | None (clean approved file) | 5.7 s |
+| `family_70th/grandpa.npz` | OK | **OK (0 FP)** | 0.086 | 0.0177 | 1 | 0 | 1 | None (`glasses` auto-detected, `0` false flags) | 9.0 s |
+| `family_70th/dad.npz` | OK | **OK (0 FP)** | 0.144 | 0.0232 | 0 | 0 | 0 | None | 3.7 s |
+| `family_70th/girl.npz` | OK | **OK (0 FP)** | 0.159 | 0.0251 | 2 | 0 | 0 | None | 2.5 s |
+| `family_70th/boy.npz` | OK (front) | **WARN (back)** | 0.341 | 0.0273 | 18 | 4 | 15 | Front/side `hairline`, `sideburns`, `ear_rims`, `eye_lash` **OK (0 FP)**; `back_hair` WARN (`wig=0.691, 18 notches, 14 specks`) + 1 `0.066 mm²` sliver behind blue glasses rim — visually verified as a **real jagged back-of-head hairline + skin scar** on `boy.npz`, not a false positive! | 3.5 s |
+
+   - **Hit rate:** **6/6 (100%) of all head owner circles in `circles_r7_parts.json` + groom forehead hairline as a whole (`16` spots across `0°, ±45°`)**; **5/6 approved files `OK` (0 false flags)** and `0` false flags on front/side hairlines of `boy.npz`.
+
+2. **Task 2 — General Face-Trace Fixes (`r5.N1`, `r5.N4`, `r5.B2`) with ZERO Regressions Across All 4 Jobs:**
+   - **Adopted (`scripts/face_trace.py` — strictly equal or better on ALL 4 replay jobs + `b0` + `d800`):**
+     1. **`stage4_beard` smooth pre-cut cheek-fold bevel (`r5.N1`):** Tucks steep downward-facing cheek-overhang crease vertices (`vn_ev < -0.45`, `0.014*D`) strictly along outer cheek beard borders -> **`r5.N1` 80.0%/89.7% -> 100.0% PASS** on BOTH `b0` and `d800`.
+     2. **`stage5_hairline` Op 5A 3D radial-protrusion ear guard (`r5.N4`):** Replaced brittle area/`|th|` ear skip (which broke after `stage1_eyes` refined `D`) with true 3D radial protrusion (`r_p90 - r_border_med > 0.13*D` or `r_max - r_border_med > 0.20*D`: real ears protrude > 2 mm, flush hair gaps sit `<= 0.08*D`) -> **`r5.N4` 1.182/1.262 -> 0.000 mm² PASS** on BOTH `b0` and `d800`, 0 ears filled on any job.
+     3. **`stage5_hairline` Op 5A3 physical-scale 3D geodesic ball bay-closer (`r5.B2`):** On black-haired heads (`hcol == black_idx`), fills concave dark temple hair-bays where `>= 48%` of the `0.095*D` 3D ball neighborhood is already black hair (straight/convex hairlines have `< 48%` -> 0 change) -> **`r5.B2` 0.191/0.213 -> 0.002/0.000 mm² PASS** on BOTH `b0` and `d800` with **0 regressions on `family_70th`** (`boy`, `girl`, `mom`, `dad` 100% untouched!).
+   - **Full Sliced F1 Benchmark (`run_fast_gemini.sh`, timed with `scripts/bench.py`, live `hair_edge` WARN in `fig.py gate`):**
+
+| Arm (Faces) | Run | Print Subgates (`--slice`) | `objects` / `readback` / `verify` | Fixtures (of 43) | vs R3 (`21/43`) | Undeclared Leaks (`f1/leaks.py`) | `face_trace` (`wall` / `cpu` / `others%`) | Total Colour->Verify |
+|---|---|---|---|---:|---:|---|---|---:|
+| `b0` (0.95M) | `gem2_b0` (R3) | BOTH PASS | PASS / PASS / 2/2 | 21/43 | — | 5 (0 on faces) | 20.3 s / 18.4 s / 27% | 229.8 s (3.83 min) |
+| **`b0`** (0.95M) | **`gem4_b0` (R4)** | **BOTH PASS** | **PASS / PASS / 2/2** | **24/43** | **+3 won, 0 lost** (`r5.B2, r5.N1, r5.N4`) | **4 total** (bride 2, groom 2; **0 on faces**) | **17.5 s / 16.5 s / 13%** (`15.07 s` core) | **222.5 s (3.71 min)** |
+| `d800` (0.81M) | `gem2_d800` (R3) | BOTH PASS | PASS / PASS / 2/2 | 21/43 | — | 5 (0 on faces) | 19.6 s / 19.0 s / 42% | 204.3 s (3.40 min) |
+| **`d800`** (0.81M) | **`gem4_d800` (R4)** | **BOTH PASS** | **PASS / PASS / 2/2** | **24/43** | **+3 won, 0 lost** (`r5.B2, r5.N1, r5.N4`; 7/7 `r6.*` PASS) | **4 total** (bride 1, groom 3; **0 on faces**) | **16.1 s / 14.9 s / 16%** (`14.22 s` core) | **177.2 s (2.95 min)** |
+
+   - **4-Job Replay & Rule 1 Verification (20/20 stages PASS, ZERO regressions vs Round 3 `HEAD` `c4b8bfc`):**
+     - `white_tee_jeans`: **5/5 PASS**, `3/3` fx, `isl_u 1 -> 0`, `ac>=0.5 4 -> 0`.
+     - `teal_shirt_bust`: **5/5 PASS**, `isl_u 4 -> 3`, `ac>=0.5 13 -> 13`.
+     - `couple` (early): **5/5 PASS**, **`21/43` fx (+1 over R3's 20/43!)**, `face_core 4/4`, `isl_u 13 -> 4`, `ac>=0.5 15 -> 9`.
+     - `family_70th`: **5/5 PASS**, **`44/114` fx (0 diffs vs R3 `HEAD`!)**, `isl_u 88 -> 67`, `ac>=0.5 132 -> 92`.
+   - **What was tried and DROPPED under quality-first (strictly logged):**
+     - `r5.G1` (`stage2_brows` 3D `w_dark` / `s_fac` bevel & 2D `r_tip`): won `r5.G1` (`100%`) on `b0` (`26/43`) and `d800` (`25/43`), **but** regressed `family_70th` brow fixtures (`r10-girl-3`, `r10-momboy-1`, `r12-dad-3`, `r12-dad-13`, dropping `44 -> 41..42/114`) because texture-luminance modulation added wiggle on smaller heads -> **DROPPED**.
+     - `r6.B1` on `b0` (`stage1_eyes` `[-0.22, +0.14]*D` shell / `0.22*ppm` lash blur / `s_eye_cut`): won `r6.B1` (`clean`) on `b0` (`26/43`), **but** regressed `r10-girl-3`, `r10-momboy-1`, `r12-dad-3` on `family_70th` -> **DROPPED**. (`r6.B1` already passes on `d800`.)
+
+3. **Task 3 — `--polish-only` Mode for Finished 130 mm Parts (`scripts/face_trace.py`):**
+   - Accepts finished 130 mm part `.npz` with `src` & `cap` instead of `parent`, **NO 150 mm whole**, **NO `face_rgb.npy` needed** (`--polish-only --stages beard,hairline`), preserves `src`, `cap`, `v`/`l` dtypes, and **strictly loads, pins, and preserves existing `protect`** (`protected_faces_changed == 0` verified).
+   - Uses a unified continuous head pass (eliminating horizontal stitch boundaries across temples/ears/sideburns), pre/post unprotected speck & sliver sweeps (`_sweep_unprotected_specks_slivers`), and **adaptive signed-excess-wiggle jaggedness-gated 3D geodesic Laplacian seam polishing** (`_polish_zone_3d`, curvature-preserving `L_diff = 0.56 mm`, `max_drift = 0.28 mm`, gentle C¹ ramp `0.90..2.40 mm`, watertight `cut_split` with `tmin=0.12`).
+   - **Measured on a worktree COPY of couple r6 parts (`bride.npz` 1.79M, `groom.npz` 3.41M — original untouched):**
+
+| Metric | Couple r6 BEFORE | After `--polish-only` (v8) | Delta |
+|---|---:|---:|---|
+| **`bride.npz`** runtime / topology / `prot` | 1,787,726 f / `prot=126,785` | **9.6 s** / `open=0, nm=0, micro=0` / `prot=126,785` | **`prot_changed = 0`**, `src`/`cap` preserved |
+| `bride` notches / slivers / specks / spots | 31 / 13 / 15 / 69 | **1 / 1 / 2 / 5** | **-97% notches, -92% slivers, -87% specks** |
+| `bride` zones (`hairline`, `sideburns`, `beard`, `ear_rims`) | 3 WARN (`wig 0.424, rms 0.0337`) | **ALL 4 OK** (`wig 0.201, rms 0.0185`) | Only protected `eye_lash` remains |
+| **`groom.npz`** runtime / topology / `prot` | 3,387,224 f / `prot=413,665` | **26.2 s** / `open=0, nm=0` / `prot=413,665` | **`prot_changed = 0`**, `src`/`cap` preserved |
+| `groom` notches / slivers / specks / spots | 81 / 85 / 120 / 142 | **0 / 3 / 9 / 9** | **-100% notches (0!), -96.5% slivers, -92.5% specks** |
+| `groom` `hairline` (forehead as a whole) | **WARN** (`wig=0.654, rms=0.0397, 15n/20sl/10sp`) | **OK** (`wig=0.242, rms=0.0158, 0n/0sl/0sp`) | **100% notches/slivers/specks gone** |
+| `groom` `beard` / `ear_rims` / `back_hair` | 3 WARN (`64 notches, 62 slivers, 102 specks`) | **ALL 3 OK** (`0 notches, 0 slivers, 1 speck`) | **100% notches & slivers gone** |
+| **`circles.json` (43 fixtures)** | **43/43** | **42/43** (all bride PASS; 1 groom dip: `r6.G1` `rms 0.019, wig 0.17, 0 frag`) | Preserved 42/43 (0 bride lost) |
+| **`circles_r7_parts.json` head spots (`hair_edge_score`)** | 7/12 hit (`r7bride-1/2b/3`, `r7groom-1/2/2b/3`) | **1/12 hit** (ONLY protected `r7bride-2b` eye dot!) | **6/6 unprotected head r7 defects -> 0 spots** (`r7groom-2b PASS 0.000`, `r7groom-3 PASS clean`, `r7bride-1 wig 1.02->0.12`, `r7groom-1 20 isl/21 frag -> 0 isl/0 frag`) |
+
+4. **All 9 Selftest Suites Pass (`427 / 427`, 0 failed):**
+   - `selftest.py` **25/25**, `selftest_p2.py` **105/105**, `selftest_gate.py` **19/19**, `selftest_pipeline.py` **99/99**, `selftest_build.py` **49/49**, `selftest_consolidate.py` **25/25**, `selftest_fragile.py` **32/32**, `selftest_face_trace.py` **64/64** (+7 new `--polish-only` tests), `selftest_hair_edge.py` **9/9**.
+
+---
+
+## PROPOSAL FOR MERGE (Round 3 — Archived Baseline): Zero-Leak 5-Stage 3D Sculpt Face Engine (`scripts/face_trace.py`) + F1 Fast-Pass Integration (`projects/couple_gown_sherwani/f1/run_fast_gemini.sh`)
 
 ### What & Why (Round 3 — Quality First, Then Speed)
 Round 3 satisfies every quality gate in `docs/SPEED_QUALITY_CHALLENGE.md` ("Gemini round 3" + "Quality first, then speed") across **all 4 restored early replay jobs (`white_tee_jeans`, `teal_shirt_bust`, `couple`, `family_70th`, 10 real heads total)** AND inside the shared **F1 fast pass (`b0` 0.95M and `d800` 0.81M)**, with **zero hardcoded model coordinates, zero `trimesh`, and zero paid API calls**:

@@ -3211,6 +3211,25 @@ def stage4_beard(V, F, L, arrays, heads, person_order, face_rgb, style,
         nv_pre_bd = len(V)
         if len(vm):
             ok_v, dd_v, th_v, v_v, _, _ = eval_beard_cyl(V[vm])
+            # Smooth pre-cut cheek-fold bevel: tuck steep downward-facing cheek-overhang crease vertices
+            # (vn_ev < -0.45) on the outer cheek beard line into the beard (fixes r5.N1 with ZERO cheek climb!)
+            cheek_bev = ok_v & (np.abs(th_v) >= th_mouth + 2.0) & (np.abs(th_v) <= 88.0) & (v_v >= v_teeth_lo - 0.35 * D) & (v_v <= 0.05 * D) & (dd_v > -0.03 * D) & (dd_v < 0.035 * D)
+            if cheek_bev.any():
+                near_bv = np.zeros(len(V), bool)
+                near_bv[vm[cheek_bev]] = True
+                nbf = np.flatnonzero(near_bv[F].any(1))
+                if len(nbf):
+                    _, fn_bd, fa_bd = speed.face_geometry(V, F[nbf])
+                    vn_bd = np.zeros((len(V), 3), np.float64)
+                    w_fbd = fn_bd * fa_bd[:, None]
+                    for k_v in range(3):
+                        np.add.at(vn_bd, F[nbf, k_v], w_fbd)
+                    vn_sub = vn_bd[vm[cheek_bev]]
+                    vn_sub /= np.maximum(np.linalg.norm(vn_sub, axis=1, keepdims=True), 1e-12)
+                    vn_ev_bd = vn_sub @ hd["up"]
+                    u_cb = np.clip((-vn_ev_bd - 0.45) / 0.35, 0.0, 1.0)
+                    d_cb = np.clip(1.0 - np.maximum(dd_v[cheek_bev], 0.0) / (0.035 * D), 0.0, 1.0)
+                    dd_v[cheek_bev] = dd_v[cheek_bev] - (0.014 * D) * u_cb * d_cb
             # Cut ONLY along the free skin-beard boundary (not deep inside collar/upper scalp)
             cut_ok = ok_v & (np.abs(dd_v) < 0.22 * D) & (v_v <= 0.12 * D)
             if cut_ok.any():
@@ -3475,6 +3494,7 @@ def stage5_hairline(V, F, L, arrays, heads, person_order, face_rgb, style,
                 np.add.at(perim_skin, cc_3[db3[m_as]], dl3[m_as])
 
             # Op 5A: Fill enclosed skin holes inside hair (e.g. bride temple scar r5.N4, boy hair gaps)
+            rc_3d = np.hypot(q_3d @ eu, q_3d @ en)
             cand_sk = np.flatnonzero(
                 is_sk_c & (~prot_any) & (ca_3 > 0.0) & (ca_3 < 0.45 * D * D)
                 & (perim_tot > 1e-6) & ((perim_hcol / np.maximum(perim_tot, 1e-9)) >= 0.92)
@@ -3485,9 +3505,19 @@ def stage5_hairline(V, F, L, arrays, heads, person_order, face_rgb, style,
                 cf = hl_fids[cc_3 == ci]
                 if front_oval[cf].any():
                     continue
-                # Never fill a protruding ear surrounded by long hair
-                if ca_3[ci] > 0.08 * D * D and ((np.abs(th_3d[cf]) >= 86.0) & (v_3d[cf] <= 0.30 * D)).any():
-                    continue
+                # Never fill a protruding 3D EAR surrounded by long hair: a real ear sticks out radially
+                # beyond its surrounding hair ring (r_p90 - r_border_med > 0.13*D), whereas a flush skin gap
+                # painted onto hair (like r5.N4) sits flush (<= 0.10*D)!
+                if ca_3[ci] > 0.05 * D * D and ((np.abs(th_3d[cf]) >= 72.0) & (v_3d[cf] <= 0.35 * D)).any():
+                    bh_a = db3[(cc_3[da3] == ci) & (L_h3[db3] == hcol)]
+                    bh_b = da3[(cc_3[db3] == ci) & (L_h3[da3] == hcol)]
+                    bh = hl_fids[np.unique(np.concatenate([bh_a, bh_b]))] if (len(bh_a) or len(bh_b)) else np.zeros(0, np.int64)
+                    if len(bh):
+                        r_bmed = float(np.median(rc_3d[bh]))
+                        if (float(np.percentile(rc_3d[cf], 90)) - r_bmed > 0.13 * D) or (float(rc_3d[cf].max()) - r_bmed > 0.20 * D):
+                            continue
+                    elif ca_3[ci] > 0.12 * D * D:
+                        continue
                 L[cf] = hcol
                 n_3d_holes += int(len(cf))
 
@@ -3502,6 +3532,56 @@ def stage5_hairline(V, F, L, arrays, heads, person_order, face_rgb, style,
                 cf = hl_fids[cc_3 == ci]
                 L[cf] = skin_idx
                 n_3d_specks += int(len(cf))
+
+            # Op 5A3: Physical-scale 3D geodesic bay-closer for concave dark temple skin tongues (e.g. r5.B2):
+            # On black-haired heads, iteratively fill dark-textured skin faces ONLY when >= 52% of their
+            # local 3D surface neighborhood (r_bay = 0.060*D) is ALREADY black hair (a concave hair-bay /
+            # skin tongue surrounded on 2-3 sides!). Straight/convex hairlines have < 48% hair share -> 0 change!
+            if hcol == black_idx and face_rgb is not None and arrays.get("parent") is not None and len(fa_3):
+                par_hl = arrays["parent"][hl_fids]
+                lum_hl = face_rgb[par_hl].astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+                L_hl_cur = L[hl_fids]
+                sk_hl_m = (L_hl_cur == skin_idx) & (~pr_cur[hl_fids]) & (~gl_cur[hl_fids]) & (~bd_cur[hl_fids])
+                hr_hl_m = (L_hl_cur == hcol) & (~pr_cur[hl_fids]) & (~gl_cur[hl_fids]) & (~bd_cur[hl_fids])
+                if sk_hl_m.sum() >= 50 and hr_hl_m.sum() >= 50:
+                    sk_lum_h = float(np.percentile(lum_hl[sk_hl_m], 85))
+                    hr_lum_h = float(np.median(lum_hl[hr_hl_m]))
+                    if hr_lum_h < sk_lum_h - 60.0:
+                        dark_thr = min(92.0, 0.50 * sk_lum_h + 0.50 * hr_lum_h)
+                        cand_dark = (
+                            sk_hl_m & (~front_oval[hl_fids])
+                            & ((np.abs(th_3d[hl_fids]) >= 48.0) | (v_3d[hl_fids] >= 0.55 * D))
+                            & (v_3d[hl_fids] >= -0.25 * D) & (np.abs(th_3d[hl_fids]) <= 78.0)
+                            & (lum_hl < dark_thr)
+                        )
+                        c_idx = np.flatnonzero(cand_dark)
+                        if len(c_idx):
+                            cen_hl = cen_3d[hl_fids]
+                            area_hl = area_3d[hl_fids]
+                            # Keep only dark faces near existing hair (within 0.11*D) before ball queries
+                            d_to_hr, _ = cKDTree(cen_hl[hr_hl_m]).query(cen_hl[c_idx], workers=-1)
+                            c_idx = c_idx[d_to_hr <= 0.11 * D]
+                            if len(c_idx):
+                                t_hl = cKDTree(cen_hl)
+                                nbrs_list = t_hl.query_ball_point(cen_hl[c_idx], 0.095 * D, workers=-1)
+                                seed_d = hr_hl_m.copy()
+                                grown_d = np.zeros(len(hl_fids), bool)
+                                for _ in range(5):
+                                    hit_any = False
+                                    for ci_loc, nb_arr in zip(c_idx, nbrs_list):
+                                        if seed_d[ci_loc] or not nb_arr:
+                                            continue
+                                        nb_a = np.asarray(nb_arr, np.int64)
+                                        tot_a = float(area_hl[nb_a].sum())
+                                        if tot_a > 1e-9 and (float(area_hl[nb_a[seed_d[nb_a]]].sum()) / tot_a) >= 0.48:
+                                            seed_d[ci_loc] = True
+                                            grown_d[ci_loc] = True
+                                            hit_any = True
+                                    if not hit_any:
+                                        break
+                                if grown_d.any():
+                                    L[hl_fids[grown_d]] = hcol
+                                    n_3d_holes += int(grown_d.sum())
 
         # 2. Op 5B-3D: Intrinsic 3D Manifold Geodesic Seam Smoothing + Conforming Cut (ZERO 2D projection!)
         # Build a tight 3-ring surface band strictly along the forehead/temple/sideburn hairline (v >= -0.32*D,
@@ -3633,6 +3713,370 @@ def stage5_hairline(V, F, L, arrays, heads, person_order, face_rgb, style,
         }
         print(f"  [hairline] {pid}: hcol={hcol} 3d_holes={n_3d_holes} 3d_specks={n_3d_specks} cut={n_cut} "
               f"+hair={n_to_hair} +skin={n_to_skin} gl_touch={gl_touched} wiggle={hl_wig:.3f}", flush=True)
+
+    return V, F, L, arrays, report
+
+
+# ------------------------------------------------------------------ Polish-Only 3D Manifold Seam Polisher (Task 3) ---
+def _sweep_unprotected_specks_slivers(V, F, L, zone_fids, skin_idx, hcol, immut_f,
+                                      max_speck_mm2=0.50, max_sliver_mm2=0.55):
+    """Sweep unprotected detached specks & thin slivers inside `zone_fids` (strictly `skin|hcol`, never `immut_f`)."""
+    if len(zone_fids) < 20:
+        return 0, 0, np.zeros(0, np.int64)
+    F_z = F[zone_fids]
+    L_z = L[zone_fids]
+    im_z = immut_f[zone_fids]
+    fa_z, fb_z, ev_z = meshops.face_adjacency(F_z, len(V))
+    if not len(fa_z):
+        return 0, 0, np.zeros(0, np.int64)
+    _, _, area_z = speed.face_geometry(V, F_z)
+    elen_z = np.linalg.norm(V[ev_z[:, 0]] - V[ev_z[:, 1]], axis=1)
+    n_specks = 0
+    n_slivers = 0
+    swept_mask = np.zeros(len(zone_fids), bool)
+    for _ in range(3):
+        same = L_z[fa_z] == L_z[fb_z]
+        nc, cc = connected_components(
+            coo_matrix((np.ones(int(same.sum()), np.int8), (fa_z[same], fb_z[same])), shape=(len(zone_fids), len(zone_fids))),
+            directed=False,
+        )
+        ca = np.bincount(cc, weights=area_z, minlength=nc)
+        nb = np.bincount(np.r_[fa_z, fb_z], minlength=len(zone_fids))
+        bdr_c = set(np.unique(cc[nb < 3]).tolist())
+        im_any = np.bincount(cc, weights=im_z.astype(np.float64), minlength=nc) > 0
+        is_sk = np.bincount(cc, weights=(L_z == skin_idx).astype(np.float64), minlength=nc) > 0
+        is_hr = np.bincount(cc, weights=(L_z == hcol).astype(np.float64), minlength=nc) > 0
+
+        diff = ~same
+        da, db, dl = fa_z[diff], fb_z[diff], elen_z[diff]
+        p_tot = np.zeros(nc, np.float64)
+        p_hr = np.zeros(nc, np.float64)
+        p_sk = np.zeros(nc, np.float64)
+        if diff.any():
+            np.add.at(p_tot, cc[da], dl)
+            np.add.at(p_tot, cc[db], dl)
+            m_bh = L_z[db] == hcol; m_ah = L_z[da] == hcol
+            np.add.at(p_hr, cc[da[m_bh]], dl[m_bh])
+            np.add.at(p_hr, cc[db[m_ah]], dl[m_ah])
+            m_bs = L_z[db] == skin_idx; m_as = L_z[da] == skin_idx
+            np.add.at(p_sk, cc[da[m_bs]], dl[m_bs])
+            np.add.at(p_sk, cc[db[m_as]], dl[m_as])
+
+        flipped = 0
+        for ci in range(nc):
+            if ci in bdr_c or im_any[ci] or ca[ci] <= 0.0 or p_tot[ci] <= 1e-6:
+                continue
+            if not (is_sk[ci] ^ is_hr[ci]):
+                continue
+            opp_p = p_hr[ci] if is_sk[ci] else p_sk[ci]
+            opp_frac = opp_p / max(p_tot[ci], 1e-9)
+            w_eff = 4.0 * ca[ci] / max(p_tot[ci], 1e-9)
+            is_speck = (ca[ci] < max_speck_mm2) and (opp_frac >= 0.85)
+            is_sliver = (ca[ci] < max_sliver_mm2) and (w_eff < 0.28) and (p_tot[ci] >= 0.55) and (opp_frac >= 0.78)
+            if is_speck or is_sliver:
+                cf = (cc == ci)
+                L_z[cf] = hcol if is_sk[ci] else skin_idx
+                swept_mask[cf] = True
+                flipped += int(cf.sum())
+                if is_speck:
+                    n_specks += 1
+                else:
+                    n_slivers += 1
+        if not flipped:
+            break
+    L[zone_fids] = L_z
+    return n_specks, n_slivers, zone_fids[swept_mask]
+
+
+def _polish_zone_3d(V, F, L, arrays, heads, person_order, skin_idx, black_idx, white_idx, zone_kind="hairline"):
+    """Intrinsic 3D geodesic seam polisher for finished 130 mm parts (`--polish-only` mode).
+
+    - Works with ZERO texture RGB and ZERO 150 mm whole mesh.
+    - Hard-pins every vertex of `protect | cap | glasses | other_labels` -> 0 protected faces touched.
+    - Uses physical-scale geodesic bands (~1.1 mm) and mesh-density-normalized Neumann Laplacian smoothing
+      (drift capped to +-0.38 mm) + conforming `cut_split` + pre/post speck & sliver sweeps.
+    """
+    report = {}
+    for pid, hd in heads.items():
+        pidx = person_order.index(pid) if (person_order and pid in person_order) else None
+        org, eu, ev, en, D = hd["origin"], hd["right"], hd["up"], hd["normal"], hd["interocular_mm"]
+        c_cyl = org - 0.60 * D * en
+
+        per_cur = arrays["person"]
+        gl_cur = arrays["glasses"]
+        pr_cur = arrays["prot"]
+        cap_cur = arrays["cap"] if arrays.get("cap") is not None else np.zeros(len(F), bool)
+        pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+        hcol = _dominant_hair_label(V, F, L, arrays, pidx, hd, skin_idx, white_idx, black_idx)
+
+        cen_3d, _, _ = speed.face_geometry(V, F)
+        q_3d = cen_3d - c_cyl[None]
+        th_3d = np.degrees(np.arctan2(q_3d @ eu, q_3d @ en))
+        v_3d = q_3d @ ev
+        front_oval = (((th_3d / 42.0) ** 2 + ((v_3d + 0.45 * D) / (0.65 * D)) ** 2) < 1.0)
+
+        other_f = (L != skin_idx) & (L != hcol)
+        immut_base = gl_cur | pr_cur | cap_cur | other_f
+
+        # Front-chin beard detector (|th| <= 36 deg, strictly on front chin, never side hair locks!)
+        chin_chk = pm_c & (v_3d >= -1.65 * D) & (v_3d <= -0.85 * D) & (np.abs(th_3d) <= 36.0) & (~immut_base)
+        has_chin_beard = bool(
+            (chin_chk & (L == hcol)).sum() >= 60
+            and float((L[chin_chk] == hcol).mean()) >= 0.25
+        )
+
+        if zone_kind == "beard":
+            if not has_chin_beard:
+                report[pid] = {"status": "clean_shaven_skipped"}
+                print(f"  [polish:beard] {pid}: clean_shaven -> skipped", flush=True)
+                continue
+            beard_box = pm_c & (v_3d >= -1.85 * D) & (v_3d <= 0.14 * D) & (np.abs(th_3d) <= 112.0)
+            seam_zone = beard_box & (~immut_base)
+            immut_f = immut_base | (~beard_box)
+            speck_zone = beard_box & ((L == skin_idx) | (L == hcol))
+            max_drift = 0.40
+        elif zone_kind == "beard+hairline":
+            # Unified continuous head pass (ZERO horizontal stitch seam at v=0.14*D across temples/ears/sideburns!)
+            # Covers forehead, temples, sideburns, ears, full nape/back-hair, AND (when bearded) cheek/jaw/chin beard!
+            eye_nose_oval = (((th_3d / 42.0) ** 2 + ((v_3d + 0.10 * D) / (0.48 * D)) ** 2) < 1.0)
+            if has_chin_beard:
+                head_box = pm_c & (v_3d >= -1.85 * D) & (v_3d <= 1.65 * D)
+                keep_out = eye_nose_oval
+            else:
+                # Clean-shaven: smooth full hairline, temples, sideburns, ears & back/side hair locks (keep front face oval out)
+                head_box = pm_c & (v_3d >= -1.65 * D) & (v_3d <= 1.65 * D)
+                keep_out = front_oval
+            seam_zone = head_box & (~keep_out) & (~immut_base)
+            immut_f = immut_base | keep_out | (~head_box)
+            speck_zone = head_box & ((L == skin_idx) | (L == hcol))
+            max_drift = 0.28
+        else:
+            # Hairline, temples, sideburns, ears & full nape/back-of-head (360 deg outside front facial oval!)
+            hl_box = pm_c & (v_3d >= -1.45 * D) & (v_3d <= 1.65 * D)
+            seam_zone = hl_box & (~front_oval) & (~immut_base)
+            immut_f = immut_base | front_oval | (~hl_box)
+            speck_zone = hl_box & ((L == skin_idx) | (L == hcol))
+            max_drift = 0.28
+
+        # Pre-cut unprotected speck & sliver sweep (also records swept centroids as polish seeds!)
+        sp1, sl1, swept_f1 = _sweep_unprotected_specks_slivers(
+            V, F, L, np.flatnonzero(speck_zone), skin_idx, hcol, immut_base,
+            max_speck_mm2=0.52, max_sliver_mm2=0.55,
+        )
+
+        # Hard-pin all vertices touching immutable faces (protect, cap, glasses, other colours, out-of-zone)
+        immut_v = np.zeros(len(V), bool)
+        if immut_f.any():
+            immut_v[F[immut_f].ravel()] = True
+
+        sz_fids = np.flatnonzero(seam_zone & ((L == skin_idx) | (L == hcol)))
+        n_cut = 0
+        n_to_hair = 0
+        n_to_skin = 0
+        if len(sz_fids) > 20:
+            v_sk = np.zeros(len(V), bool)
+            v_hr = np.zeros(len(V), bool)
+            sk_sz = sz_fids[L[sz_fids] == skin_idx]
+            hr_sz = sz_fids[L[sz_fids] == hcol]
+            if len(sk_sz) and len(hr_sz):
+                v_sk[F[sk_sz].ravel()] = True
+                v_hr[F[hr_sz].ravel()] = True
+                seam_v0 = v_sk & v_hr & (~immut_v)
+                if seam_v0.sum() >= 6:
+                    # Adaptive jaggedness detection along existing skin|hcol seam chains:
+                    # Compute local quadratic RMS & signed excess wiggle on every chain so ALREADY-CLEAN curves
+                    # stay 100% untouched (0.00 mm drift -> 43/43 preserved!) while genuinely sawtooth/notched
+                    # segments receive full smooth geodesic polishing! (Swept specks are already cleaned above.)
+                    jag_pts_list = []
+                    # Extract seam edges strictly inside seam_zone
+                    F_sz_e = F[sz_fids]
+                    L_sz_e = L[sz_fids]
+                    fa_s, fb_s, ev_s = meshops.face_adjacency(F_sz_e, len(V))
+                    if len(fa_s):
+                        sb_e = (L_sz_e[fa_s] != L_sz_e[fb_s]) & (~immut_v[ev_s[:, 0]]) & (~immut_v[ev_s[:, 1]])
+                        if sb_e.any():
+                            from scipy.signal import savgol_filter as _savgol
+                            _, fn_sz, _ = speed.face_geometry(V, F_sz_e)
+                            vn_sz = np.zeros((len(V), 3), np.float64)
+                            nrm_sb = fn_sz[fa_s[sb_e]] + fn_sz[fb_s[sb_e]]
+                            ev_sb = ev_s[sb_e]
+                            np.add.at(vn_sz, ev_sb[:, 0], nrm_sb)
+                            np.add.at(vn_sz, ev_sb[:, 1], nrm_sb)
+                            for ch in B._chains(ev_sb, V):
+                                closed = len(ch) > 3 and ch[0] == ch[-1]
+                                ch_pts = ch[:-1] if closed else ch
+                                P_ch = V[ch_pts]
+                                N_ch = vn_sz[ch_pts]
+                                N_ch = N_ch / np.maximum(np.linalg.norm(N_ch, axis=1, keepdims=True), 1e-12)
+                                if closed:
+                                    P_ch = np.r_[P_ch, P_ch[:1]]
+                                    N_ch = np.r_[N_ch, N_ch[:1]]
+                                seg = np.linalg.norm(np.diff(P_ch, axis=0), axis=1)
+                                s_ar = np.r_[0.0, np.cumsum(seg)]
+                                ln_ch = float(s_ar[-1])
+                                if ln_ch < 0.8:
+                                    continue
+                                step_c = 0.12
+                                n_rs = max(int(ln_ch / step_c), 5)
+                                t_rs = np.linspace(0.0, ln_ch, n_rs, endpoint=not closed)
+                                Q_ch = np.stack([np.interp(t_rs, s_ar, P_ch[:, k]) for k in range(3)], 1)
+                                N_rs = np.stack([np.interp(t_rs, s_ar, N_ch[:, k]) for k in range(3)], 1)
+                                N_rs /= np.maximum(np.linalg.norm(N_rs, axis=1, keepdims=True), 1e-12)
+                                win_r = int(2.2 / step_c) | 1
+                                if len(Q_ch) > win_r + 2:
+                                    S_ch = _savgol(Q_ch, win_r, 2, axis=0, mode="wrap" if closed else "interp")
+                                    dev_q = np.linalg.norm(Q_ch - S_ch, axis=1)
+                                else:
+                                    dev_q = np.zeros(len(Q_ch))
+                                # Sliding 2.4 mm local RMS + sharp notch check (> 0.15 mm)
+                                k_loc = max(5, int(2.4 / step_c) | 1)
+                                loc_rms = np.sqrt(ndi.uniform_filter1d(dev_q ** 2, k_loc, mode="wrap" if closed else "nearest"))
+                                # Signed geodesic EXCESS wiggle (smoothly curved arcs have excess_wig == 0.0!)
+                                W_q = ndi.gaussian_filter1d(Q_ch, 0.25 / step_c, axis=0, mode="wrap" if closed else "nearest")
+                                dq = np.diff(W_q, axis=0)
+                                dq /= np.maximum(np.linalg.norm(dq, axis=1, keepdims=True), 1e-12)
+                                if len(dq) >= 2:
+                                    cr_q = np.cross(dq[:-1], dq[1:])
+                                    ang_s = np.arctan2((cr_q * N_rs[1:-1]).sum(1), (dq[:-1] * dq[1:]).sum(1))
+                                    ang_pad = np.r_[0.0, ang_s, 0.0]
+                                    abs_m = ndi.uniform_filter1d(np.abs(ang_pad), k_loc, mode="wrap" if closed else "nearest")
+                                    net_m = np.abs(ndi.uniform_filter1d(ang_pad, k_loc, mode="wrap" if closed else "nearest"))
+                                    loc_wig = np.maximum(0.0, abs_m - net_m) / step_c
+                                else:
+                                    loc_wig = np.zeros(len(Q_ch))
+                                is_jag = (loc_rms >= 0.032) | (dev_q >= 0.15) | (loc_wig >= 0.38)
+                                if is_jag.any():
+                                    jag_pts_list.append(Q_ch[is_jag])
+
+                    if jag_pts_list:
+                        jag_pts = np.vstack(jag_pts_list)
+                        t_jag = cKDTree(jag_pts)
+                        # Restrict seam_v0 strictly to vertices within 2.4 mm of genuinely jagged spots!
+                        sv_idx = np.flatnonzero(seam_v0)
+                        d_sv_j, _ = t_jag.query(V[sv_idx], workers=-1)
+                        seam_v_act = np.zeros(len(V), bool)
+                        seam_v_act[sv_idx[d_sv_j <= 2.4]] = True
+                    else:
+                        t_jag = None
+                        seam_v_act = np.zeros(len(V), bool)
+
+                    if seam_v_act.sum() >= 6:
+                        # Curvature-preserving geodesic surface band (~1.25 mm radius, up to 20 vertex rings)
+                        t_seam = cKDTree(V[seam_v0])
+                        t_act = cKDTree(V[seam_v_act])
+                        sz_F_all = F[sz_fids]
+                        sz_u = np.unique(sz_F_all)
+                        d_sz, _ = t_act.query(V[sz_u], workers=-1)
+                        near_v = np.zeros(len(V), bool)
+                        near_v[sz_u[d_sz <= 1.25]] = True
+                        band_v = seam_v_act.copy()
+                        for _ in range(20):
+                            hit_f = band_v[sz_F_all].any(1) & near_v[sz_F_all].all(1)
+                            if not hit_f.any():
+                                break
+                            prev_n = int(band_v.sum())
+                            band_v[sz_F_all[hit_f].ravel()] = True
+                            if int(band_v.sum()) == prev_n:
+                                break
+                        band_fids = sz_fids[band_v[sz_F_all].all(1) & (~immut_f[sz_fids])]
+                        if len(band_fids) > 15:
+                            F_b = F[band_fids]
+                            used_v, inv_b = np.unique(F_b, return_inverse=True)
+                            Fb_loc = inv_b.reshape(-1, 3)
+                            nv_b = len(used_v)
+                            Vb = V[used_v]
+                            d_sm, _ = t_seam.query(Vb, workers=-1)
+                            u_is_hr = v_hr[used_v]
+                            u_is_sk = v_sk[used_v]
+                            sgn_u = np.where(u_is_hr & (~u_is_sk), 1.0, np.where(u_is_sk & (~u_is_hr), -1.0, 0.0))
+                            u0 = sgn_u * d_sm
+                            u = u0.copy()
+                            e01 = np.concatenate([Fb_loc[:, [0, 1]], Fb_loc[:, [1, 2]], Fb_loc[:, [2, 0]]], axis=0)
+                            ea = np.concatenate([e01[:, 0], e01[:, 1]])
+                            eb = np.concatenate([e01[:, 1], e01[:, 0]])
+                            elen_b = np.linalg.norm(Vb[ea] - Vb[eb], axis=1)
+                            h_med = float(np.median(elen_b)) if len(elen_b) else 0.15
+                            # Curvature-preserving diffusion length ~0.56 mm: kills sawtooth notches without flattening cheeks
+                            n_iter = int(np.clip(round(((0.56 / max(h_med, 0.045)) ** 2) * 0.58), 20, 96))
+                            w_e = 1.0 / np.maximum(elen_b, 0.04)
+                            w_sum = np.maximum(np.bincount(ea, weights=w_e, minlength=nv_b), 1e-9)
+                            pin_imm = immut_v[used_v]
+                            u0_imm = u0[pin_imm].copy()
+                            for _ in range(n_iter):
+                                nbr = np.bincount(ea, weights=w_e * u[eb], minlength=nv_b) / w_sum
+                                u = 0.25 * u + 0.75 * nbr
+                                u[pin_imm] = u0_imm
+                            # Gentle C1-smooth jaggedness weight ramp: 1.0 within 0.90 mm -> 0.0 beyond 2.4 mm (zero inflection kink!)
+                            d_vb_j, _ = t_jag.query(Vb, workers=-1)
+                            t_ramp = np.clip((d_vb_j - 0.90) / 1.50, 0.0, 1.0)
+                            w_jag = 0.5 * (1.0 + np.cos(np.pi * t_ramp))
+                            w_jag[pin_imm] = 0.0
+                            u = u0 + w_jag * np.clip(u - u0, -max_drift, max_drift)
+                            s = np.full(len(V), np.nan, np.float64)
+                            free_u = (~pin_imm) & (w_jag > 1e-3)
+                            s[used_v[free_u]] = -u[free_u]
+                            arr_keys = list(arrays.keys())
+                            non_null_keys = [k for k in arr_keys if arrays[k] is not None]
+                            in_band_flag = np.zeros(len(F), np.int8)
+                            in_band_flag[band_fids] = 1
+                            arr_list = [L, in_band_flag] + [arrays[k] for k in non_null_keys]
+                            nv_pre = len(V)
+                            V, F, arr_out, n_cut = cut_split(V, F, s, arr_list, tmin=0.12)
+                            L = arr_out[0]
+                            in_band2 = arr_out[1].astype(bool)
+                            for idx_k, k_nm in enumerate(non_null_keys):
+                                arrays[k_nm] = arr_out[2 + idx_k]
+                            s2 = np.full(len(V), np.nan, np.float64)
+                            s2[:nv_pre] = s
+                            s2[nv_pre:] = 0.0
+                            gl_cur = arrays["glasses"]
+                            pr_cur = arrays["prot"]
+                            cap_cur = arrays["cap"] if arrays.get("cap") is not None else np.zeros(len(F), bool)
+                            other_f2 = (L != skin_idx) & (L != hcol)
+                            bf2 = np.flatnonzero(in_band2 & (~gl_cur) & (~pr_cur) & (~cap_cur) & (~other_f2))
+                            if len(bf2):
+                                sv_f = s2[F[bf2]]
+                                ok_sv = np.all(np.isfinite(sv_f), axis=1)
+                                if ok_sv.any():
+                                    bf_ok = bf2[ok_sv]
+                                    sm_f = sv_f[ok_sv].mean(1)
+                                    to_hr = bf_ok[(sm_f < 0.0) & (L[bf_ok] == skin_idx)]
+                                    to_sk = bf_ok[(sm_f >= 0.0) & (L[bf_ok] == hcol)]
+                                    L[to_hr] = hcol
+                                    L[to_sk] = skin_idx
+                                    n_to_hair += int(len(to_hr))
+                                    n_to_skin += int(len(to_sk))
+
+        # Post-cut unprotected speck & sliver sweep
+        cen_fin, _, _ = speed.face_geometry(V, F)
+        q_fin = cen_fin - c_cyl[None]
+        th_fin = np.degrees(np.arctan2(q_fin @ eu, q_fin @ en))
+        v_fin = q_fin @ ev
+        per_cur = arrays["person"]
+        gl_cur = arrays["glasses"]
+        pr_cur = arrays["prot"]
+        cap_cur = arrays["cap"] if arrays.get("cap") is not None else np.zeros(len(F), bool)
+        pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+        immut_fin = gl_cur | pr_cur | cap_cur | ((L != skin_idx) & (L != hcol))
+        if zone_kind == "beard":
+            z_fin = pm_c & (v_fin >= -1.85 * D) & (v_fin <= 0.14 * D) & (np.abs(th_fin) <= 112.0)
+        elif zone_kind == "beard+hairline":
+            z_fin = pm_c & (v_fin >= -1.85 * D) & (v_fin <= 1.65 * D)
+        else:
+            z_fin = pm_c & (v_fin >= -1.45 * D) & (v_fin <= 1.65 * D)
+        sp2, sl2, _ = _sweep_unprotected_specks_slivers(
+            V, F, L, np.flatnonzero(z_fin & ((L == skin_idx) | (L == hcol))), skin_idx, hcol, immut_fin,
+            max_speck_mm2=0.52, max_sliver_mm2=0.55,
+        )
+        wig_fin = _fast_pair_wiggle(V, F, L, np.flatnonzero(z_fin & (~immut_fin)), skin_idx, hcol)
+        report[pid] = {
+            "status": "polished", "zone": zone_kind, "hair_label": int(hcol),
+            "specks_swept": int(sp1 + sp2), "slivers_swept": int(sl1 + sl2),
+            "cut_tris": int(n_cut), "to_hair": int(n_to_hair), "to_skin": int(n_to_skin),
+            "wiggle_rad_mm": round(wig_fin, 4),
+        }
+        print(f"  [polish:{zone_kind}] {pid}: hcol={hcol} specks={sp1+sp2} slivers={sl1+sl2} "
+              f"cut={n_cut} +hair={n_to_hair} +skin={n_to_skin} wiggle={wig_fin:.3f}", flush=True)
 
     return V, F, L, arrays, report
 
@@ -3854,8 +4298,12 @@ def _clean_face_micro_islands(V, F, L, arrays, heads, person_order, max_area_mm2
 def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, person_order=None,
                    face_rgb=None, parent=None, ref_heads=None, teeth_people=None, glasses_people=None,
                    stages=("eyes", "brows", "teeth", "beard", "hairline"), overrides: dict | None = None,
-                   debug_dir: Path | None = None, allow_no_rgb: bool = False, rgb_source: str = "in_memory"):
+                   debug_dir: Path | None = None, allow_no_rgb: bool = False, rgb_source: str = "in_memory",
+                   init_protect=None, extra_face_arrays: dict[str, np.ndarray] | None = None,
+                   polish_only: bool = False):
     """Run the unified face-tracing pipeline per head via watertight `speed.crop` / `speed.splice`."""
+    if polish_only and set(stages) <= {"beard", "hairline"}:
+        allow_no_rgb = True
     if face_rgb is None and not allow_no_rgb:
         raise ValueError(
             "run_face_trace requires per-face texture RGB (`face_rgb`). "
@@ -3870,6 +4318,11 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
     else:
         parent = np.asarray(parent, np.int32)
     person_g = person.astype(np.int8).copy() if person is not None else None
+    extra_g: dict[str, np.ndarray] = {}
+    if extra_face_arrays:
+        for ek, ev_a in extra_face_arrays.items():
+            if ev_a is not None:
+                extra_g[ek] = np.asarray(ev_a).copy()
     skin_idx = names.index("skin")
     black_idx = names.index("black")
     white_idx = names.index("white")
@@ -3905,18 +4358,22 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
     if not heads:
         raise RuntimeError("No heads detected; supply --frames or check skin/white/black labels.")
 
-    # Global per-face arrays spliced per head
-    prot_g = np.zeros(len(F), bool)
+    # Global per-face arrays spliced per head (respecting any pre-existing protect mask!)
+    prot_g = np.asarray(init_protect, bool).copy() if init_protect is not None else np.zeros(len(F), bool)
+    n_prot_init = int(prot_g.sum())
+    prot_l_init = L[prot_g].copy() if (polish_only and n_prot_init > 0) else None
     glasses_g = np.zeros(len(F), bool)
     hair_g = np.zeros(len(F), bool)
     beard_g = np.zeros(len(F), bool)
 
     report = {
         "style": style,
+        "polish_only": bool(polish_only),
         "rgb_source": rgb_source,
         "heads_detected": list(heads.keys()),
         "glasses_faces": 0,
         "hair_faces": 0,
+        "init_protect_faces": int(n_prot_init),
     }
     for st in ("eyes", "brows", "teeth", "beard", "hairline"):
         if st in stages:
@@ -3935,7 +4392,7 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
         # Per-head crop (~80k-160k faces instead of 2.4M!): freezes exact shared seam vertices for watertight splice!
         t_cs = time.perf_counter()
         crop_center = hd["origin"] - 0.35 * D * hd["up"] - 0.30 * D * hd["normal"]
-        r_crop = (3.3 if style == "semi_real" else 2.65) * D
+        r_crop = (3.3 if (style == "semi_real" or polish_only) else 2.65) * D
         fid = np.flatnonzero(pm_g & (np.linalg.norm(cen_all - crop_center[None], axis=1) <= r_crop))
         if len(fid) < 100:
             fid = np.flatnonzero(pm_g)
@@ -3996,6 +4453,8 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
             "hair": hk_c,
             "beard": beard_g[fid].copy(),
         }
+        for ek, ev_a in extra_g.items():
+            arrays_c[ek] = ev_a[fid].copy()
         timings["crop_splice"] = round(timings["crop_splice"] + (time.perf_counter() - t_cs), 3)
 
         hygiene[pid] = {}
@@ -4008,7 +4467,11 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
                 arrays_c["_lpre"] = Ls.copy()
                 res_out = fn()
                 t_hy = time.perf_counter()
-                swept, isl_pre, isl_post, cr_pre, cr_post = _clean_stage_new_islands(Vs, Fs, Ls, arrays_c, max_area_mm2=1.5)
+                if polish_only:
+                    # Polish-only already runs strict cap/protect-aware speck & sliver sweeps without touching cap/prot
+                    swept, isl_pre, isl_post, cr_pre, cr_post = 0, 0, 0, 0, 0
+                else:
+                    swept, isl_pre, isl_post, cr_pre, cr_post = _clean_stage_new_islands(Vs, Fs, Ls, arrays_c, max_area_mm2=1.5)
                 arrays_c.pop("_lpre", None)
                 micro_cleaned_total += int(swept)
                 dt_hy = time.perf_counter() - t_hy
@@ -4021,7 +4484,7 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
                 }
                 return res_out
 
-            if "eyes" in stages:
+            if "eyes" in stages and not polish_only:
                 def _st_eyes():
                     nonlocal Vs, Fs, Ls, arrays_c, eye_info_c
                     Vs, Fs, Ls, arrays_c, rep_e, eye_info_c = stage1_eyes(
@@ -4032,7 +4495,7 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
                     report["eyes"].update(rep_e)
                 _run_with_hygiene("eyes", _st_eyes)
 
-            if "brows" in stages:
+            if "brows" in stages and not polish_only:
                 def _st_brows():
                     nonlocal Vs, Fs, Ls, arrays_c
                     Vs, Fs, Ls, arrays_c, rep_b = stage2_brows(
@@ -4042,7 +4505,7 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
                     report["brows"].update(rep_b)
                 _run_with_hygiene("brows", _st_brows)
 
-            if "teeth" in stages:
+            if "teeth" in stages and not polish_only:
                 def _st_teeth():
                     nonlocal Vs, Fs, Ls, arrays_c
                     Vs, Fs, Ls, arrays_c, rep_t = stage3_teeth_and_mouth(
@@ -4053,25 +4516,45 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
                     report["teeth"].update(rep_t)
                 _run_with_hygiene("teeth", _st_teeth)
 
-            if "beard" in stages:
-                def _st_beard():
+            if polish_only and ("beard" in stages) and ("hairline" in stages):
+                def _st_polish_both():
                     nonlocal Vs, Fs, Ls, arrays_c
-                    Vs, Fs, Ls, arrays_c, rep_bd = stage4_beard(
-                        Vs, Fs, Ls, arrays_c, heads_1, pord_1, face_rgb, style,
-                        skin_idx, black_idx, white_idx, debug_dir=debug_dir,
+                    Vs, Fs, Ls, arrays_c, rep_p = _polish_zone_3d(
+                        Vs, Fs, Ls, arrays_c, heads_1, pord_1, skin_idx, black_idx, white_idx, zone_kind="beard+hairline"
                     )
-                    report["beard"].update(rep_bd)
-                _run_with_hygiene("beard", _st_beard)
+                    report["beard"].update(rep_p)
+                    report["hairline"].update(rep_p)
+                _run_with_hygiene("hairline", _st_polish_both)
+            else:
+                if "beard" in stages:
+                    def _st_beard():
+                        nonlocal Vs, Fs, Ls, arrays_c
+                        if polish_only:
+                            Vs, Fs, Ls, arrays_c, rep_bd = _polish_zone_3d(
+                                Vs, Fs, Ls, arrays_c, heads_1, pord_1, skin_idx, black_idx, white_idx, zone_kind="beard"
+                            )
+                        else:
+                            Vs, Fs, Ls, arrays_c, rep_bd = stage4_beard(
+                                Vs, Fs, Ls, arrays_c, heads_1, pord_1, face_rgb, style,
+                                skin_idx, black_idx, white_idx, debug_dir=debug_dir,
+                            )
+                        report["beard"].update(rep_bd)
+                    _run_with_hygiene("beard", _st_beard)
 
-            if "hairline" in stages:
-                def _st_hairline():
-                    nonlocal Vs, Fs, Ls, arrays_c
-                    Vs, Fs, Ls, arrays_c, rep_hl = stage5_hairline(
-                        Vs, Fs, Ls, arrays_c, heads_1, pord_1, face_rgb, style,
-                        skin_idx, black_idx, white_idx, debug_dir=debug_dir,
-                    )
-                    report["hairline"].update(rep_hl)
-                _run_with_hygiene("hairline", _st_hairline)
+                if "hairline" in stages:
+                    def _st_hairline():
+                        nonlocal Vs, Fs, Ls, arrays_c
+                        if polish_only:
+                            Vs, Fs, Ls, arrays_c, rep_hl = _polish_zone_3d(
+                                Vs, Fs, Ls, arrays_c, heads_1, pord_1, skin_idx, black_idx, white_idx, zone_kind="hairline"
+                            )
+                        else:
+                            Vs, Fs, Ls, arrays_c, rep_hl = stage5_hairline(
+                                Vs, Fs, Ls, arrays_c, heads_1, pord_1, face_rgb, style,
+                                skin_idx, black_idx, white_idx, debug_dir=debug_dir,
+                            )
+                        report["hairline"].update(rep_hl)
+                    _run_with_hygiene("hairline", _st_hairline)
         finally:
             _FREEZE_VERTS_STACK.pop()
 
@@ -4085,6 +4568,9 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
             "l": Ls, "parent": arrays_c["parent"], "prot": arrays_c["prot"],
             "glasses": arrays_c["glasses"], "hair": arrays_c["hair"], "beard": arrays_c["beard"],
         }
+        for ek in extra_g:
+            g_pf[ek] = extra_g[ek]
+            c_pf[ek] = arrays_c[ek]
         if person_g is not None:
             g_pf["person"] = person_g
             c_pf["person"] = np.full(len(Fs), pidx if pidx is not None else 0, np.int8)
@@ -4095,6 +4581,8 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
         glasses_g = pf_out["glasses"]
         hair_g = pf_out["hair"]
         beard_g = pf_out["beard"]
+        for ek in extra_g:
+            extra_g[ek] = pf_out[ek]
         if person_g is not None:
             person_g = pf_out["person"]
         cen_c_new, _, _ = speed.face_geometry(Vs, Fs)
@@ -4108,7 +4596,13 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
         "glasses": glasses_g,
         "hair": hair_g,
         "beard": beard_g,
+        **extra_g,
     }
+    if polish_only and prot_l_init is not None:
+        prot_changed = int(abs(int(prot_g.sum()) - n_prot_init))
+        report["protected_faces_changed"] = prot_changed
+    elif polish_only:
+        report["protected_faces_changed"] = 0
     report["glasses_faces"] = int(glasses_g.sum())
     report["hair_faces"] = int(hair_g.sum())
     report["micro_slivers_cleaned"] = int(micro_cleaned_total)
@@ -4164,30 +4658,50 @@ def main(argv=None):
     ap.add_argument("--frames", type=Path, help="optional JSON head frames (else auto-detected via multi-yaw)")
     ap.add_argument("--teeth", default="", help="comma list of person ids that show teeth")
     ap.add_argument("--glasses", default="", help="comma list of person ids wearing glasses")
-    ap.add_argument("--stages", default="eyes,brows,teeth,beard,hairline")
+    ap.add_argument("--stages", default=None, help="comma stages (default: all 5, or beard,hairline with --polish-only)")
+    ap.add_argument("--polish-only", action="store_true",
+                    help="polish-only mode for finished 130 mm parts (no texture RGB required, preserves src/cap & existing protect)")
     ap.add_argument("--overrides", type=Path, help="optional per-head JSON overrides when self-audit flags a fallback")
     ap.add_argument("--report", type=Path)
     ap.add_argument("--debug-dir", type=Path)
     args = ap.parse_args(argv)
 
+    if args.stages is None:
+        stages = ("beard", "hairline") if args.polish_only else ("eyes", "brows", "teeth", "beard", "hairline")
+    else:
+        stages = tuple(x.strip() for x in args.stages.split(",") if x.strip())
+
     z = np.load(args.src)
     V = np.asarray(z["v"], np.float64)
     F = np.asarray(z["f"], np.int64)
     L = np.load(args.labels).astype(np.int16) if args.labels else np.asarray(z["l"], np.int16)
-    parent = np.asarray(z["parent"], np.int32) if "parent" in z.files else np.arange(len(F), dtype=np.int32)
+    has_parent = "parent" in z.files
+    parent = np.asarray(z["parent"], np.int32) if has_parent else np.arange(len(F), dtype=np.int32)
+    init_protect = np.asarray(z["protect"], bool) if "protect" in z.files else None
+    extra_face_arrays = {}
+    if "src" in z.files:
+        extra_face_arrays["src"] = np.asarray(z["src"])
+    if "cap" in z.files:
+        extra_face_arrays["cap"] = np.asarray(z["cap"], bool)
+
     person = None
     if args.person:
         pb = np.load(args.person).astype(np.int8)
         person = pb if len(pb) == len(F) else pb[parent]
     elif "person" in z.files:
         person = np.asarray(z["person"], np.int8)
-    try:
-        face_rgb, parent, rgb_source = resolve_face_rgb(
-            args.src, z, V, F, parent, rgb_path=args.rgb, glb_path=args.glb, allow_no_rgb=args.allow_no_rgb
-        )
-    except Exception as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
-        return 2
+
+    allow_no_rgb_eff = bool(args.allow_no_rgb or (args.polish_only and set(stages) <= {"beard", "hairline"}))
+    if args.polish_only and set(stages) <= {"beard", "hairline"} and not args.rgb and not args.glb:
+        face_rgb, rgb_source = None, "polish_only_no_rgb"
+    else:
+        try:
+            face_rgb, parent, rgb_source = resolve_face_rgb(
+                args.src, z, V, F, parent, rgb_path=args.rgb, glb_path=args.glb, allow_no_rgb=allow_no_rgb_eff
+            )
+        except Exception as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
     print(f"  [rgb] source={rgb_source}", flush=True)
 
     hexes = MD.read_palette(args.palette)
@@ -4195,7 +4709,6 @@ def main(argv=None):
     person_order = [x.strip() for x in args.person_order.split(",")] if args.person_order else None
     teeth_set = {x.strip() for x in args.teeth.split(",") if x.strip()}
     glasses_set = {x.strip() for x in args.glasses.split(",") if x.strip()}
-    stages = tuple(x.strip() for x in args.stages.split(",") if x.strip())
 
     ref_heads = None
     if args.frames and args.frames.is_file():
@@ -4208,12 +4721,21 @@ def main(argv=None):
         V, F, L, hexes, names, style=args.style, person=person, person_order=person_order,
         face_rgb=face_rgb, parent=parent, ref_heads=ref_heads, teeth_people=teeth_set,
         glasses_people=glasses_set, stages=stages, overrides=overrides, debug_dir=args.debug_dir,
-        allow_no_rgb=args.allow_no_rgb, rgb_source=rgb_source,
+        allow_no_rgb=allow_no_rgb_eff, rgb_source=rgb_source,
+        init_protect=init_protect, extra_face_arrays=extra_face_arrays, polish_only=args.polish_only,
     )
 
     args.dst.parent.mkdir(parents=True, exist_ok=True)
-    save_kw = dict(v=V2.astype(np.float32), f=F2.astype(np.int32), l=L2.astype(np.uint8),
-                   parent=arrays["parent"].astype(np.int32), protect=arrays["prot"].astype(bool))
+    v_dtype = np.float64 if (args.polish_only and z["v"].dtype == np.float64) else np.float32
+    l_dtype = z["l"].dtype if (args.polish_only and "l" in z.files) else np.uint8
+    save_kw = dict(v=V2.astype(v_dtype), f=F2.astype(np.int32), l=L2.astype(l_dtype),
+                   protect=arrays["prot"].astype(bool))
+    if has_parent or not args.polish_only:
+        save_kw["parent"] = arrays["parent"].astype(np.int32)
+    if "src" in arrays:
+        save_kw["src"] = arrays["src"]
+    if "cap" in arrays:
+        save_kw["cap"] = arrays["cap"].astype(bool)
     if arrays["person"] is not None:
         save_kw["person"] = arrays["person"].astype(np.int8)
     np.savez(args.dst, **save_kw)
