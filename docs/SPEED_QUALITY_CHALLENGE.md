@@ -424,3 +424,63 @@ Start:
    what failed, with numbers. Update "Proposal for review", commit specific paths only, push codex/pipeline. Never
    commit meshes, renders or npz/npy.
 ```
+
+## Codex round 5 (2026-12-05, after Codex round 4 and the first combine)
+
+Round 4 (`codex/pipeline` 5f51f6a), checked by Claude: f1/round4_garment_b0 16/43 (r6.G6 won by tracing the button
+foot), both print subgates PASS, 0/0 reviewed leaks, whole run 347.6 s wall (gate 193.5); late family r15 weld 0/0.
+
+Combine (branch `combine/f1` b425444, runner `f1/run_fast_combo.sh`): origin/figurines + codex 5f51f6a + the Claude
+small-parts stage (f1/claude_parts, 14 -> 25/43 alone on fast_b0).
+- combo (no mask): 24/43, both print subgates PASS, bride 0 leaks, groom 1; whole run 521.7 s wall under load (gate
+  312.7). The crease cut re-cut the watch rim (88 -> 65 %) and the left necklace.
+- combo2 (+ `sp_protect.py`, crease cut kept off the small-part faces): **25/43**, won r6.B5 back, none lost, both
+  print subgates PASS, bride 0 leaks (145 findings), groom 1 undeclared leak = the bride's gold bangle end wall at
+  (8.72, -3.76, 62.45), real geometry; tail 385.5 s wall.
+- Not in combo: ROUND_GARMENT (r6.G6), Gemini's face_trace (round 3 pending).
+
+```
+Codex round 5. Round 4 checked here: b0 16/43 with none lost, both sliced print subgates PASS, 0/0 reviewed leaks,
+347.6 s wall for the whole run, and the late family r15 weld at 0 degenerates / 0 nonmanifold. Good work.
+
+We combined your round 4 with Claude's small-parts stage (hands, watch, necklace, strap edge, bare right arm, bangles,
+earring). Branch combine/f1 (b425444) = origin/figurines + codex/pipeline 5f51f6a + the Claude stage. Runner:
+projects/couple_gown_sherwani/f1/run_fast_combo.sh (your run_fast_codex.sh + `small_parts` after protect +
+`sp_protect` before each crease cut). Result on b0 (run combo2): 25/43, both print subgates PASS, bride 0 leaks,
+groom 1 (the bride's gold bangle end wall that sits on the groom part, real geometry: to be declared). Your crease
+cut at first re-cut the watch rim (88 -> 65 % gold) and the left necklace (clean -> 2 fragments); sp_protect.py
+(faces the small-parts stage changed, grown 0.6 mm, OR-ed with your forehead mask) fixed the necklace. Only the
+crease cut reads that mask; the npz `protect` is unchanged, so autocheck still sees those faces.
+
+Start:
+- git fetch origin; git merge origin/combine/f1 (it already contains origin/figurines and your 5f51f6a).
+- From now on work on run_fast_combo.sh, so the scores stack. Read projects/couple_gown_sherwani/f1/claude_parts/
+  REPORT.md (what the small-parts stage owns) and docs/SPEED_QUALITY_CHALLENGE.md ("Codex round 5").
+- Work only in C:\Users\tejas\Documents\figurines-codex on codex/pipeline. Arm b0.
+- Memory: scripts/f1/waitfor.py --ram 3 (--orca before slicing); one heavy run at a time.
+- Never edit a runner script while a run of it is going: bash reads the file as it runs, and the edit garbles the
+  steps that are still to come (it happened to us today).
+
+1. Turn your round-4 garment pass (ROUND_GARMENT, button foot, r6.G6) on in the combined runner and check that it
+   leaves the small-parts faces alone (give it the same sp_protect mask). Done = combo 26/43 with none lost.
+
+2. The clothes fixtures still failing (yours): r5.S3 groom neck flap, r5.S7 hem toe, r6.G4 collar under the beard
+   (his L), r6.G8 gown hem by the groom's shoe. r5.S4 (bride L strap) is already won by the small-parts strap edge:
+   do not redo it. Same method as before: sculpt creases, designed line where there is no crease, no job coordinates.
+
+3. One "decided faces" contract for every boundary pass after small parts (crease cut, guarded leaks, garment): one
+   mask input, documented in docs/WORKFLOW_V2.md or pipeline/README.md, with a selftest that a decided face is never
+   relabelled. Keep autocheck honest: the mask never hides a finding.
+
+4. Watch rim r5.S6: 88.3 % gold (needs 95 %) right after the small-parts stage on your compacted mesh, while it
+   passed on the uncompacted fast_b0. Find out whether compact_paint coarsens the wrist; if so, fix it in
+   compact_paint (for example keep subdivisions near thin raised parts), not by moving the circle.
+
+5. Speed: the gate is the biggest stage (193 s wall in your run, 313 s in combo under load, of 6-9 min). Make it
+   faster without dropping a check (parallel slices when RAM allows, reuse work between autocheck and print_gate).
+   Target: the whole combined run under 6 min. Time every stage with scripts/bench.py.
+
+6. Report in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks raw/reviewed, seconds) per run,
+   with numbers and what failed. Update "Proposal for review", commit specific paths only, push codex/pipeline. Never
+   commit meshes, renders or npz/npy.
+```

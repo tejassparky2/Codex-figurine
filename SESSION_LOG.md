@@ -2160,3 +2160,17 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   (White 16.9, Tan/Black 18.0, Apricot 15.2, Light blue 2.35), one M600 at layer Z 48.4. Heads T1 Pure White
   #F4F4F2, T2 Tan #C49A6C -> Black, T3 Apricot Skin #DEA485, T4 Light blue #7FB2E5. Not opened in the GUI yet.
 - Family left: grandma (straight, 2 stops, sent without pauses in the file), mom (gate FAIL: soles 79.9 %, stripes).
+
+## 2026-12-05: First combine (Codex round 4 + Claude small parts): b0 25/43, both print subgates PASS
+- Owner: "then yes combine". Worktree C:\Users\tejas\Documents\figurines-combine, branch combine/f1 (pushed, b425444)
+  = master 221e0bb + origin/codex/pipeline 5f51f6a (SESSION_LOG conflict: kept master's).
+- Codex round 4 checked: round4_garment_b0 16/43, both print subgates PASS, 0/0 reviewed leaks, 347.6 s wall.
+- combo_b0 (full run): 24/43, print subgates PASS x2, bride 0 / groom 1 leak, 521.7 s wall under load (gate 312.7).
+  Stage scores: parts130_pre 14 -> small_parts 24 -> crease 24 (crease re-cut S6 watch rim 88 -> 65 % and r6.B5).
+- combo2_b0 (FROM_TAG=combo, + claude_parts/sp_protect.py: faces changed by small parts grown 0.6 mm, OR forehead
+  mask, passed to crease_cut --protect only): 25/43, r6.B5 back, none lost; print subgates PASS x2; bride 0 leaks,
+  groom 1 = the bride's bangle end wall on the groom part (real gold; worker's suggested declaration).
+- S6 watch rim 88.3 % (needs 95 %) already before the crease on the compacted mesh (passed on fast_b0): Codex r5 task.
+- LESSON: editing a running bash runner garbles the steps still to come (combo_b0's post-gate steps broke when
+  run_fast_combo.sh was edited mid-run). Copy to a new file, never edit in place while it runs.
+- Codex round 5 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Codex round 5".
