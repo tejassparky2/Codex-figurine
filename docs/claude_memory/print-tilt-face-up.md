@@ -42,7 +42,10 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
   READY file gets a support enforcer on the base (bust bottom, figure soles). `tilt_project.py` does it by default
   (`--support-base 2.0`, Orca `paint_supports="4"`; blockers are "8"). Do NOT rebuild a file the owner has already
   painted and started ("dont rebuild which i alrady made and starting print").
-- **Owner 2026-12-04: "keep 0.20mm for all and 0.16mm only for face"**: READY files use 0.20 mm layers and 0.16 mm from
+- **OWNER RULE 2026-12-05 (replaces the split below): "from now let all print in 0.16 only by saving 1 hours quality getting loss".** Every READY file is 0.16 mm
+  top to bottom: `tilt_project.py` default `--layer 0.16`; `--fine-from` is refused unless `--mixed-layers`. Costs about
+  1 h per figure (jeans 6 h 18 -> 7 h 25); the owner chose quality.
+- RETIRED 2026-12-05. Owner 2026-12-04: "keep 0.20mm for all and 0.16mm only for face": READY files used 0.20 mm layers and 0.16 mm from
   the face up (`tilt_project.py --fine-from Z`, Z = tilted height where the front of the face starts). Jeans 130 mm:
   all 0.16 = 7 h 25, split = 6 h 18, all 0.20 = 5 h 53. Owner asked why the 130 mm bust took 11 h: 697 head changes
   (4 colours on most layers) + 743 layers at 0.16 + a big solid bust; answer with those numbers.

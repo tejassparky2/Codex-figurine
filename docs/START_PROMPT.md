@@ -14,7 +14,7 @@ You are continuing the figurines work from another account. Before doing anythin
 Current state:
 - Couple gown + sherwani 130 mm: round r5u was sent for my OK (gate PASS, 29/29 fixtures,
   projects/couple_gown_sherwani/models/parts_r5u/, sheets renders/r5u_*). If I say OK: make the READY files with
-  tilt_project.py (-45, support base, --fine-from face Z, groom --pause 76.17 T2 Yellow -> Pure White), slice-check
+  tilt_project.py (-45, support base, all 0.16 mm layers, groom --pause 76.17 T2 Yellow -> Pure White), slice-check
   them headless, send. If I circle more: use the family sculpt-trace method (docs/SCULPT_TRACE_METHOD.md section 3).
 - Family 70th: girl, mom and boy READY files still to make (CLAUDE.md table).
 

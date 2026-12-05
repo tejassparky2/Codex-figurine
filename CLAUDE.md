@@ -39,9 +39,9 @@ local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jso
 | White tee + jeans 130 mm (`projects/white_tee_jeans`) | SENT `models/print_ready/WhiteTeeJeans-130mm-U1-tilt45-READY.3mf`: 0 stops, support enforcer on the soles, 0.20/0.16 layers (6 h 18). Gate PASS. Owner approved the look (round 2). |
 | Family 70th: grandpa, dad | printed |
 | Family 70th: grandma | file sent (`models/parts/Family70-Grandma-U1.3mf`), STRAIGHT, 2 stops; pauses NOT in the file (heights in `models/parts/PRINT_NOTES.md`). Can be re-made READY: `tilt_project.py ... --tilt-x 0 --pause Z:HEAD ...`. |
-| Family 70th: girl (0 stops), mom (0), boy (1) | NO READY files yet. Make them with `tilt_project.py` (-45, support base, `--fine-from` = tilted Z where the face starts). Mom: gate FAIL (soles 79.9 % < 80 %: plane-cut ~1 mm; designed stripes to declare). Boy: recompute the 1 pause at -45 (PRINT_NOTES says 58.00 mm, SESSION_LOG says window 42.3-52.6 at -45). |
+| Family 70th: girl (0 stops), mom (0), boy (1) | NO READY files yet. Make them with `tilt_project.py` (-45, support base, all 0.16 mm). Mom: gate FAIL (soles 79.9 % < 80 %: plane-cut ~1 mm; designed stripes to declare). Boy: recompute the 1 pause at -45 (PRINT_NOTES says 58.00 mm, SESSION_LOG says window 42.3-52.6 at -45). |
 | Family 70th: base | `base/out/Family70-base-U1.3mf`, flat, verify PASS. |
-| Couple gown + sherwani 130 mm | ROUND r5u SENT 2026-12-04 late, waiting for the owner's OK (gate PASS, 29/29 fixtures, `models/parts_r5u/`, sheets `renders/r5u_*`). After OK: `tilt_project.py` READY files (-45, support base, `--fine-from` face Z, groom `--pause 76.17` T2 Yellow -> Pure White). Round history r4 -> r5u: SESSION_LOG. If more circles: docs/SCULPT_TRACE_METHOD.md section 3. |
+| Couple gown + sherwani 130 mm | ROUND r5u SENT 2026-12-04 late, waiting for the owner's OK (gate PASS, 29/29 fixtures, `models/parts_r5u/`, sheets `renders/r5u_*`). After OK: `tilt_project.py` READY files (-45, support base, all 0.16 mm, groom `--pause 76.17` T2 Yellow -> Pure White). Round history r4 -> r5u: SESSION_LOG. If more circles: docs/SCULPT_TRACE_METHOD.md section 3. |
 
 ### Couple round 4 (`projects/couple_gown_sherwani`; owner: "fix his beard and her eyes and theeth", then round 3 refused: "still not fixed ... do what you did for family of 7")
 - Method = the one that worked on white_tee_jeans this week (owner OK in 1-2 rounds): designed features on a FRONT
@@ -85,7 +85,7 @@ local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jso
   1 `r4/apply.py whole/final_r2v.npz whole/final_r4a.npz` (levels 0 repaint per head) ->
   2 `relabel_parts.py whole/final_r4a.npz parts130_r2 parts130_r4a` (prints the z shift DZ) ->
   3 `r4/part_decal.py parts130_r4a parts130_r4 DZ` (eyes + teeth at --levels 2 per part, protect mask) ->
-  4 export / gate / verify / tilt_project (+ `--fine-from`, support base) / preview_sheets.
+  4 export / gate / verify / tilt_project (all 0.16 mm, support base) / preview_sheets.
   ACTUAL run: step 3 (part_decal, --levels 2) was DROPPED: face triangles are already 0.035 mm median at print size and
   it made 6.4 M / 5.9 M-face parts; `r4/protect_parts.py` adds the protect mask instead. Gate r4a FAILED: groom 26
   leaks / bride 5 (r3: 14 / 4), mostly strands on sideburns, ear rims and eye corners seen at 40-90 deg (the camera
@@ -102,14 +102,15 @@ local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jso
   declared.json first. Areas grow x1.17 from 120 to 130: islands just under 0.5 mm2 cross the gate limit; declare them
   only when they are real geometry (bust lip corner, jeans forearm gap), with the reason.
 - Tilted files: support ENFORCER painted on the base (5.12). `tilt_project.py` does it by default (`--support-base 2`).
-- Layers 0.20 mm for the body, 0.16 mm from the face up (5.13): `tilt_project.py --fine-from Z`. FAILED first with object
-  id 2 in `layer_config_ranges.xml` (ignored); works with id 1 (proved by CLI slice). Jeans: 7 h 25 -> 6 h 18.
+- Layers: **0.16 mm for the whole print** (5.13, owner 2026-12-05: "from now let all print in 0.16 only by saving 1 hours quality getting loss"). `tilt_project.py`
+  default `--layer 0.16`; `--fine-from` (the retired 0.20 body / 0.16 face split, jeans 7 h 25 -> 6 h 18) is refused
+  unless `--mixed-layers`.
 - Never rebuild a file the owner already painted and started.
 - Why 11 h for the 130 mm bust: 697 head changes + 743 layers at 0.16 + a big solid bust (tower 36.5 g).
 
 ### READY file tool
 `projects/family_70th_birthday/color/tools_ac/tilt_project.py part.3mf <owner project>.3mf out.3mf --tilt-x -45
-[--pause Z:HEAD ...] [--fine-from Z] [--support-base MM]`; owner template = `projects/family_70th_birthday/models/parts/
+[--pause Z:HEAD ...] [--layer 0.16] [--support-base MM]`; owner template = `projects/family_70th_birthday/models/parts/
 Family70-Grandpa-U1.3mf`. Check by slicing headless: `"C:\Program Files\Snapmaker_Orca\snapmaker-orca.exe" --slice 0
 --outputdir OUT file.3mf` (plate_1.gcode with the owner's settings; 2-5 min).
 
@@ -284,7 +285,10 @@ including saying plainly if the file has not been opened in a slicer.
 - **Tilted files get a support enforcer painted on the base** (owner rule, 2026-12-04: "for tilted models always paint
   support like this so it prints right being tilted", with the bust's flat bottom painted green in Orca). Tilted, the
   flat bottom or the soles face the plate at 45 deg. `tilt_project.py` paints it by default (`--support-base 2.0`).
-- **Several people in one model: split per person and glue on the base** (owner rule, 2026-12-01). Use whichever split is better: our local per-person segmentation, or Tripo mesh segmentation (the owner allows it when ours does not work well).
+- **Several people: ONE PIECE exactly as Tripo made it; NEVER split without asking the owner** (owner 2026-12-05: "But who said you to split never split before asking me").
+  Couples and the family of 3 were always one piece; only the 6-person family was split. Plan pauses on the whole piece
+  (turn about Z x tilt scan if needed: `projects/couple_gown_sherwani/tools/orient_scan.py`); if nothing works, ask.
+- RETIRED (needs the owner's OK each time): split per person and glue on the base (2026-12-01). Use whichever split is better: our local per-person segmentation, or Tripo mesh segmentation (the owner allows it when ours does not work well).
 - **Every pause and head-swap plan is computed at the tilted Z.** Rotate the mesh by the tilt, recompute each colour's Z range, then assign heads and pause heights. Upright pause heights are wrong once the model is tilted: leaning back raises the front and lowers the back.
 - **Feasibility check before promising a plan:**
   - Count the colours present at every height, with a 0.3 mm margin. With 4 heads, more than 4 colours at one height means **no pause plan exists at that tilt**.
@@ -309,8 +313,8 @@ including saying plainly if the file has not been opened in a slicer.
 ## Hand-painting: avoid it (owner rule, 2026-12-01)
 - Design every colour plan for **zero hand-painting**.
 - Before leaving any colour to paint, in this order:
-  1. split into parts that each fit the 4 heads, printed separately and glued on the base;
-  2. add pause swaps at the print tilt (`pause_plan.py`);
+  1. add pause swaps at the print tilt (`pause_plan.py`), for the whole model / all people on one plate (owner 2026-12-05);
+  2. re-plan the turn/tilt of the whole piece; 3. only then ASK the owner (never split without his OK, 2026-12-05);
   3. re-plan the tilt or a part's orientation;
   4. merge into a shelf colour, only with the owner's OK.
 - Paint only what is still left, and state its area in mm² in the print notes.
