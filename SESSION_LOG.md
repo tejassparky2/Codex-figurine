@@ -2265,3 +2265,14 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   130 mm parts (risk to the 43 fixtures). Opus xhigh worker started on r7 (folder color_r7/, output models/parts_r7),
   brief: keep 43/43 + the 8 new, SCULPT_TRACE_METHOD, may adapt face_trace stage5_hairline / stage4_beard.
 - Not sent: the one-piece READY file stays r6 colour until r7 passes; it will be rebuilt from r7 (same turn 20 + tilt 45).
+
+## 2026-12-05 ~18:10 Dot finding: READY pauses could vanish silently (FIXED)
+- tilt_project.py wrote the pause file only by REPLACING the template's Metadata/custom_gcode_per_layer.xml; a template
+  saved without any pause has no such file, so `--pause` printed "pauses [...]" and wrote none. Our template
+  (Family70-Grandpa-U1.3mf) has the file, so every READY file sent so far has its pause: Orca CLI slices showed 1 M600
+  each (boy Z 48.36, groom 76.2, one-piece couple 85.64).
+- Fix: write the pause file when the template lacks it, then read the output back and exit with "PAUSE CHECK FAILED"
+  unless the file holds exactly the pauses asked for. Tested: template without the file -> 1 pause at 48.4 written;
+  normal template -> read back OK.
+- Still open (Dot): print_gate does not compare the sliced M600s with the plan. Until it does, every READY file's
+  slice is checked by hand: M600 count and Z against that model's own plan (r7: its own heights, not r6's 85.65).

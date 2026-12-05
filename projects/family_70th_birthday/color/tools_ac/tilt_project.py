@@ -151,7 +151,17 @@ with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as zo:
             zo.writestr(n, cg)
         else:
             zo.writestr(n, tpl.read(n))
+    if "Metadata/custom_gcode_per_layer.xml" not in tpl.namelist():
+        # a template saved without any pause has no such file: write ours anyway, or the pauses vanish silently
+        # (Dot's finding, 2026-12-05)
+        zo.writestr("Metadata/custom_gcode_per_layer.xml", cg)
     zo.writestr(obj_path, pxml)
     if lcr:
         zo.writestr("Metadata/layer_config_ranges.xml", lcr)
-print("wrote", a.out, "filaments", pal, "pauses", a.pause or "none")
+# read the written file back: the pauses in it must be exactly the ones asked for
+with zipfile.ZipFile(a.out) as zc:
+    got = re.findall(r'<layer top_z="([^"]+)" type="1" extruder="(\d+)"', zc.read("Metadata/custom_gcode_per_layer.xml").decode())
+want = [(f"{float(z):.6f}", str(int(h))) for z, h in (p.split(":") for p in a.pause)]
+if sorted(got) != sorted(want):
+    sys.exit(f"PAUSE CHECK FAILED: asked {want}, file has {got}")
+print("wrote", a.out, "filaments", pal, "pauses", a.pause or "none", f"(read back: {len(got)} pause(s) OK)")
