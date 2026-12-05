@@ -522,6 +522,8 @@ Both checked all export readbacks and returned identical gate JSON, including th
 
 Gate results were identical, and both part autocheck JSON files were byte-identical. The model and paint inputs were the same for both runs. Two workers saved 195.7 wall seconds in this paired run. `GATE_JOBS=2` in the combined runner uses that schedule after waiting for 6 GB free and an idle slicer. The serial mode remains the default and waits for 3 GB.
 
+The fresh full command was `GATE_JOBS=2 REVIEW_DECLARATIONS=1 CHECK_APPROVED=0 bash projects/couple_gown_sherwani/f1/run_fast_combo.sh b0 round5_parallel`. It took **316.5 wall / 625.4 CPU seconds (33% other CPU load)**. The sliced gate took 120.9 wall / 426.2 CPU seconds. Both print subgates and exact paint readbacks passed. Raw leaks were 1 / 2, and reviewed leaks were 0 / 0. The release gate remains FAIL at 26/43. Every internal 3MF package entry and raw autocheck report matched the validated runs, and both gate result lists were identical. The complete after suite passed **373/373**, including both sliced suites and all four decided-face checks. The optional approved-front audit was outside the speed measurement.
+
 | Fresh b0 stage | Wall seconds | CPU seconds | Other load |
 | --- | ---: | ---: | ---: |
 | segment | 2.2 | 2.0 | 19% |
@@ -553,3 +555,37 @@ Gate results were identical, and both part autocheck JSON files were byte-identi
 | garment groom | 6.1 | 5.4 | 25% |
 | fixtures npz | 3.8 | 3.6 | 25% |
 | export | 9.3 | 8.9 | 16% |
+
+| Full two-worker b0 stage | Wall seconds | CPU seconds | Other load |
+| --- | ---: | ---: | ---: |
+| segment | 2.7 | 2.1 | 22% |
+| label | 7.4 | 7.2 | 28% |
+| beard collar | 3.1 | 3.5 | 24% |
+| eyes | 2.3 | 2.1 | 15% |
+| beard2d | 1.1 | 0.9 | 42% |
+| whole model | 19.1 | 19.8 | 20% |
+| finalize | 3.7 | 3.6 | 19% |
+| cleanup | 21.0 | 20.1 | 18% |
+| compact | 3.4 | 2.6 | 23% |
+| person whole | 0.7 | 0.0 | 0% |
+| soles | 9.4 | 9.2 | 31% |
+| person npy | 0.6 | 0.0 | 40% |
+| parts | 26.0 | 29.8 | 33% |
+| scale | 0.6 | 0.0 | 0% |
+| capfill | 3.4 | 2.8 | 29% |
+| protect | 0.7 | 0.0 | 0% |
+| small parts | 16.6 | 15.3 | 25% |
+| protect forehead bride | 0.3 | 0.0 | 80% |
+| sp protect bride | 1.2 | 2.2 | 54% |
+| crease bride | 3.6 | 3.5 | 26% |
+| weld bride | 5.9 | 5.7 | 22% |
+| garment bride | 2.2 | 2.2 | 24% |
+| protect forehead groom | 0.3 | 0.3 | 13% |
+| sp protect groom | 1.2 | 2.5 | 29% |
+| crease groom | 4.6 | 4.3 | 22% |
+| weld groom | 4.4 | 4.3 | 28% |
+| garment groom | 6.2 | 6.1 | 27% |
+| fixtures npz | 3.9 | 3.8 | 26% |
+| export | 9.8 | 9.7 | 24% |
+| gate | 120.9 | 426.2 | 45% |
+| verify | 21.2 | 20.8 | 32% |
