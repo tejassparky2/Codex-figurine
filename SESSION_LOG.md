@@ -2134,3 +2134,17 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   (F1 section 4), own folder f1/claude_parts/ + new scripts/f1/ files, no edits to shared scripts or other worktrees.
   Targets (all FAIL on fast_b0, 14/43): r5.G9 fingers, B5 left bangles, B1 earring top, B3 pendant, N5 forearm,
   N6 thumb, S6 watch rim, r6.B5/B6 necklace, r6.G7 watch. No fixture lost, no new leaks/islands, <= 20 s, waitfor --ram 3.
+
+## 2026-12-05: Claude lane result: small-parts stage, fast pass b0 14 -> 25/43 (none lost)
+- Worker (Opus xhigh, ~72 min): f1/claude_parts/ (REPORT.md written by the coordinator from the hand-back).
+  `small_parts.py` + sp_hand / sp_watch / sp_necklace / sp_edge / sp_limb / sp_bangle / sp_earring, crop + splice,
+  15.5 s on b0. Shape fits, not front relief: wrist-axis bangle walls, watch ellipse/bezel fit, cylindrical arm map,
+  necklace watershed + grazing smoothing, earring relief cores + sandwich step.
+- Coordinator re-check: circles.py check out/t7 = 25/43, 11 won (G9 B5 B1 B3 N5 N6 S4 S6 r6.B5 r6.B6 r6.G7), 0 lost.
+  Gate: groom slice PASS, bride FAIL (same 4 weld degenerates as fast_b0), verify 2/2, readback PASS. Leaks
+  >= 0.5 mm2: bride 1 undeclared (earring rim, was 2), groom 2 undeclared (1 old + the bride's bangle end wall).
+- Seen: watch clean from all sides; bride arm skin (art: bare arms under the cape; fast_b0 had painted it gold);
+  necklace band + pendant follow the beads, one small gold spike up the neck front-left.
+- Open: anchors hand-placed per job in small_parts.json (needs intake/automatic anchors for new models);
+  run_fast_claude.sh not run end to end; combine with Codex round 3 (weld_safe fixes the bride slice, compact_paint
+  the groom > 1 M); 2 suggested declarations (work/declare_suggest.json).
