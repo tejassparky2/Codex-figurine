@@ -2105,3 +2105,16 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
     28.9, Apricot 15.3), one M600 at layer Z 76.16 (T2 Yellow -> Pure White).
 - Groom READY is 49.6 MB: over the 30 MB Remote Control upload limit (desktop app only). The F1 lighter mesh
   (~0.8-0.95 M) would make it 7-8 MB.
+
+## 2026-12-05: Gemini round 2 reviewed, round 3 prompt (Claude, main session)
+- Owner: "Gemini finished it see if any improvement". Checked ec382bd on gemini/pipeline: pushed, selftest_face_trace
+  50/50 re-run here, summary.json matches its table (couple 20/43, family 44/114, from the raw early models).
+- Better: eyes symmetric, catchlight on the art's side 8/8, brows mirrored 0.0-0.1 %, automatic beard (groom only),
+  no silent skin sockets.
+- Worse: the hairline stage adds autocheck >= 0.5 mm2 (couple 14 -> 26, family 99 -> 112) and family islands
+  100 -> 123. Its head sheets show square black blocks at the bride's temples, a brow tail floating on mom's hair,
+  skin patches in hair, stepped beard top edge and black on the groom's neck. 69.8 s on the couple (budget ~15 s).
+- It worked from AGENT_PROMPTS_2026-12-05.md, not the challenge: no fast-runner run, no bench.py times.
+- Verdict: a better automatic FIRST pass than ours (F1 fast pass 13-16/43), far from production (r6 43/43). Merge
+  candidates: eyes, brows, teeth, beard; hairline stays off until it stops adding leaks.
+- Round 3 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Gemini round 3".

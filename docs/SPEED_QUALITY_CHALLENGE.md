@@ -285,3 +285,83 @@ what failed, plus 8-yaw close-ups (0, +-35, +-60, +-90, 180) next to the grey sc
 Selftests before and after with counts. Update "Proposal for review". Commit specific paths only (never meshes,
 npz/npy, renders); push codex/pipeline.
 ```
+
+## Gemini round 3 (2026-12-05, after Gemini round 2)
+
+Round 2 result (docs/experiments/gemini.md in `gemini/pipeline`, commit ec382bd; checked by Claude on 2026-12-05:
+pushed, `selftest_face_trace` 50/50 re-run here, scores match `projects/exp_r2_final/summary.json`):
+- Gemini worked from `docs/AGENT_PROMPTS_2026-12-05.md`, not from this challenge (its branch never merged 2d39023), so
+  it did not run in the F1 fast runner and has no bench.py times.
+- Real gains, first pass from the RAW early model, no overrides:
+  - couple 15 -> 20/43;
+  - family 33 -> 44/114;
+  - eyes symmetric (area diff 7.3 % couple, 1.4 % family), catchlight on the art's side 8/8 (the F1 run had the groom's
+    on the wrong side);
+  - brows mirrored, 0.0-0.1 % L/R;
+  - the groom beard is found automatically (wiggle 0.087, 0 chin skin islands) and clean-shaven heads stay untouched;
+  - `--rgb` cannot be forgotten.
+- Regressions, all from the hairline stage (stage 5):
+  - autocheck >= 0.5 mm2: couple 14 (beard stage) -> 26, family 99 -> 112;
+  - family unprotected islands 100 -> 123 (48.1 mm2).
+- Seen on its own head sheets (`projects/exp_r2_final/renders/`):
+  - bride: square black blocks and skin notches at both temples (yaw -35, +35, +60); black hair on the right side of
+    her neck (yaw 0);
+  - mom: a black brow-tail piece floating on the brown hair by her left eye (yaw 0, -35); skin patches in the hair
+    lower left and at the shoulders;
+  - groom: the beard's top edge is stepped at yaw -35 and -60; black spills onto the neck under the collar at yaw -35;
+    `r5.G1` brow inner end fell to 86.5 % black (cr_split).
+- Speed: face_trace takes 69.8 s on the couple and 146 s on the family; the budget is about 15 s.
+- Production reference: the couple r6 (approved, 43/43, hand-worked over 2 days). Face crops:
+  `C:\Users\tejas\Documents\figurines\projects\couple_gown_sherwani\renders\r6c_face_groom.jpg` and
+  `r6c_face_bride.jpg` (grey | before | after). The goal is to get there automatically.
+
+```
+Gemini round 3. Your round 2 was a real step: from the raw early model with no overrides, couple 15 -> 20/43 and
+family 33 -> 44/114, symmetric eyes with the catchlight on the art's side, mirrored brows, and an automatic beard that
+leaves clean-shaven heads alone. We re-ran selftest_face_trace (50/50) and your numbers match. Now make the hairline
+stage stop adding leaks, then run it inside the fast pass, timed.
+
+Start:
+- git fetch origin; git merge origin/figurines. You are behind: the speed + quality challenge
+  (docs/SPEED_QUALITY_CHALLENGE.md, commit 2d39023), F1 results (docs/F1.md) and the white tee + teal restore (9420054)
+  are not in your branch. The white tee and teal replay inputs are rebuilt (100 % paint agreement), so
+  face_bench.py can use all 4 jobs again.
+- Read docs/SPEED_QUALITY_CHALLENGE.md (shared rules, scoring, your lane, and the "Gemini round 3" notes above this
+  prompt), docs/F1.md (Results, Recommendation), docs/SCULPT_TRACE_METHOD.md (new rule: where the sculpt has no crease,
+  cut a designed line), your docs/experiments/gemini.md.
+- Work only in C:\Users\tejas\Documents\figurines-gemini on gemini/pipeline.
+- Memory: this PC crashed twice today with all teams running. Start every heavy step with
+  scripts/f1/waitfor.py --ram 3. One heavy run of yours at a time.
+
+1. New rule for every stage: no stage may raise autocheck >= 0.5 mm2 or unprotected islands on ANY of the 4 jobs.
+   Report a per-stage delta table (eyes, brows, teeth, beard, hairline) for each job. A stage that breaks the rule is
+   off by default until it passes.
+
+2. Hairline (stage 5): today it adds +3 leaks on the couple and +13 on the family, and 23 islands on the family.
+   Fix what we saw on your own sheets (projects/exp_r2_final/renders):
+   - bride: square black blocks and skin notches at both temples (yaw -35, +35, +60); black hair on the right side of
+     her neck (yaw 0);
+   - mom: a black brow-tail piece left floating on the brown hair by her left eye (yaw 0, -35); skin patches in the
+     hair lower left and at the shoulders.
+   Square blocks mean a box or a grid cell is being painted: the edge must follow the sculpt step, or be a designed
+   smooth curve where there is no step. After every cut, count crumbs and islands against the previous run.
+
+3. Beard: the top edge is stepped at yaw -35 and -60, and black spills onto the neck under the collar at yaw -35.
+   The beard stops at the collar line. Compare with the approved round (the 3 face crops above). Bring r5.G1 (brow
+   inner end, 86.5 %) back to 100 % without losing r6.B2.
+
+4. Speed, inside the shared fast pass:
+   - copy projects/couple_gown_sherwani/f1/run_fast.sh to run_fast_gemini.sh in your worktree (f1/run_gemini.sh is a
+     model: it already runs face_trace on eyes and teeth);
+   - arms (meshes) only on this PC: C:\Users\tejas\Documents\figurines\projects\couple_gown_sherwani\f1\arms\
+     (b0 0.95 M, d800 0.81 M). Read them, never commit them;
+   - swap ONLY the face stage for face_trace.py (all 5 stages, or the ones that pass rule 1); leave the other stages
+     as they are (Codex has cleanup, weld and the crease cut);
+   - target about 15 s for the face stage on the couple (today 69.8 s on 2.4 M faces). Profile first; run per head on a
+     crop and splice back (scripts/speed.py has the crop/splice and GPU helpers).
+   - time every stage with scripts/bench.py: report cpu_s, wall_s and others_pct.
+
+5. Report each run in docs/experiments/gemini.md with the 4 scores (gate, fixtures/43, leaks, seconds) and what failed,
+   with numbers. Then re-run your best version with face_bench.py on all 4 early jobs, update "PROPOSAL FOR MERGE",
+   commit specific paths only, push gemini/pipeline. Never commit meshes, renders or npz/npy.
+```
