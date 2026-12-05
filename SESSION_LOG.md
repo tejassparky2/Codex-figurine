@@ -2254,3 +2254,14 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Preview renders/one_piece/hero_front.png: one piece, holding hands, white eyes + teeth on both.
 - Codex round 5 (cf9bbf9) re-checked: 26/43 confirmed with the frozen circles. Gemini round 3 (c4b8bfc) re-checked:
   21/43 on gem2_b0 and gem2_d800 (parts130 npz). Next: combine Gemini face_trace into combine/f1 (expected union ~32).
+
+## 2026-12-05 ~18:50 couple r7: owner circled 8 spots, "Hairs looks jagged" (on the one-piece hero)
+- Screenshots -> `circles.py from-screenshot` (ref = renders/one_piece/hero_front.png, view = its ortho box) ->
+  `circles_r7/circles_turned.json` -> rotated back by -20 deg about Z -> `circles_r7/circles_r7_parts.json` (parts frame,
+  expect todo). Close-ups: circles_r7/close/montage.png. Spots: bride temple by L eye, R inner eye / nose bridge, R ear +
+  earring, L underarm, R inner arm by the cape; groom whole forehead hairline, L ear + sideburn + mouth-corner beard,
+  R cheek beard edge.
+- Gemini face_trace not applied directly: it runs on the 150 mm whole with parent/rgb, the r6 parts are hand-edited
+  130 mm parts (risk to the 43 fixtures). Opus xhigh worker started on r7 (folder color_r7/, output models/parts_r7),
+  brief: keep 43/43 + the 8 new, SCULPT_TRACE_METHOD, may adapt face_trace stage5_hairline / stage4_beard.
+- Not sent: the one-piece READY file stays r6 colour until r7 passes; it will be rebuilt from r7 (same turn 20 + tilt 45).
