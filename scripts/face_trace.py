@@ -56,9 +56,202 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import glbread  # noqa: E402
 import meshops  # noqa: E402
+import meshutil  # noqa: E402
+import speed  # noqa: E402
+from pipeline import boundary as B  # noqa: E402
 from pipeline import model as MD  # noqa: E402
 from pipeline import rules as RULES  # noqa: E402
+
+
+# ------------------------------------------------------------------ Automatic texture RGB resolution (EXP-G5) ---
+def _validate_face_rgb(arr, n_faces, n_verts, parent, F):
+    """Validate/convert an RGB array to per-base-face (M, 3) uint8 indexed by `parent`.
+
+    Returns (rgb_u8, parent_out) or None if incompatible.
+    """
+    arr = np.asarray(arr)
+    if arr.ndim != 2 or arr.shape[1] < 3:
+        return None
+    arr = arr[:, :3]
+    if arr.dtype != np.uint8:
+        arr = np.clip(arr * 255.0 if arr.max(initial=0) <= 1.0001 else arr, 0, 255).astype(np.uint8)
+    n = len(arr)
+    if parent is not None and len(parent) == n_faces and int(parent.max(initial=-1)) < n and int(parent.min(initial=0)) >= 0:
+        return arr, parent
+    if n == n_faces:
+        return arr, np.arange(n_faces, dtype=np.int32)
+    if n == n_verts:
+        return arr[F].mean(1).astype(np.uint8), np.arange(n_faces, dtype=np.int32)
+    return None
+
+
+def _build_face_rgb_from_glb(glb_path: Path, V: np.ndarray, F: np.ndarray):
+    """Sample per-face uint8 RGB directly from a Tripo/glTF textured GLB (zero trimesh!).
+
+    Tests raw coordinates plus normalized up_axis in {1, 2} x 4 Z-rotations, accepting only a
+    tight alignment (median NN distance <= max(1.5 mm, 1.5% height)). Returns (rgb, med_mm) or (None, inf).
+    """
+    Vg, _Fg, Cg = glbread.load_colored(glb_path, filter_mode="bilinear")
+    if len(Vg) < 10:
+        return None, float("inf")
+    V64 = np.asarray(V, np.float64)
+    vlo, vhi = V64.min(0), V64.max(0)
+    H = float(vhi[2] - vlo[2])
+    if H < 1e-6:
+        return None, float("inf")
+    vcen_xy = 0.5 * (vlo[:2] + vhi[:2])
+    step = max(1, len(V64) // 1800)
+    Vsamp = V64[::step]
+
+    cands = [("raw", Vg)]
+    for up_ax in (1, 2):
+        vn = meshutil.to_z_up(Vg, up_ax)
+        lo, hi = vn.min(0), vn.max(0)
+        span = float(hi[2] - lo[2])
+        if span < 1e-9:
+            continue
+        sc = H / span
+        vn = vn * sc
+        lo2, hi2 = vn.min(0), vn.max(0)
+        vn[:, 0] -= 0.5 * (lo2[0] + hi2[0])
+        vn[:, 1] -= 0.5 * (lo2[1] + hi2[1])
+        vn[:, 2] -= lo2[2]
+        for krot in range(4):
+            if krot == 0:
+                vr = vn.copy()
+            elif krot == 1:
+                vr = np.column_stack([-vn[:, 1], vn[:, 0], vn[:, 2]])
+            elif krot == 2:
+                vr = np.column_stack([-vn[:, 0], -vn[:, 1], vn[:, 2]])
+            else:
+                vr = np.column_stack([vn[:, 1], -vn[:, 0], vn[:, 2]])
+            vr[:, 0] += vcen_xy[0]
+            vr[:, 1] += vcen_xy[1]
+            vr[:, 2] += vlo[2]
+            cands.append((f"up{up_ax}_r{krot*90}", vr))
+
+    best = (float("inf"), None, None)
+    for tag, cand in cands:
+        # Quick bbox gate before building KDTree
+        clo, chi = cand.min(0), cand.max(0)
+        if np.max(np.abs((chi - clo) - (vhi - vlo))) > 0.25 * H + 5.0:
+            continue
+        dd, _ = cKDTree(cand).query(Vsamp, workers=-1)
+        med = float(np.median(dd))
+        if med < best[0]:
+            best = (med, tag, cand)
+
+    med_best, _tag_best, Vg_best = best
+    tol = max(1.5, 0.015 * H)
+    if Vg_best is None or med_best > tol:
+        return None, float(med_best)
+    cen, _, _ = speed.face_geometry(V64, F)
+    _, idx = cKDTree(Vg_best).query(cen, workers=-1)
+    return Cg[idx].astype(np.uint8), float(med_best)
+
+
+def resolve_face_rgb(src_path: Path, z, V: np.ndarray, F: np.ndarray, parent: np.ndarray,
+                     rgb_path: Path | None = None, glb_path: Path | None = None,
+                     allow_no_rgb: bool = False):
+    """Find or build per-face texture RGB automatically, or raise a clear error (never silently fail!).
+
+    Search order:
+      1. Explicit `--rgb <path>`
+      2. Explicit `--glb <path>` (textured GLB aligned via nearest-neighbour)
+      3. Embedded `rgb` inside `src.npz`
+      4. Sibling / parent `face_rgb.npy` or `printable.npz["rgb"]`
+      5. Auto-discovered job `models/*.glb` (textured GLB)
+      6. Hard error unless `allow_no_rgb=True`
+    Returns (face_rgb_u8_or_None, parent_out, source_desc).
+    """
+    n_f, n_v = len(F), len(V)
+
+    # 1. Explicit --rgb
+    if rgb_path is not None:
+        if not rgb_path.is_file():
+            raise FileNotFoundError(f"--rgb file not found: {rgb_path}")
+        res = _validate_face_rgb(np.load(rgb_path), n_f, n_v, parent, F)
+        if res is None:
+            raise ValueError(f"--rgb shape mismatch for {rgb_path} (expected faces={n_f} or parent max<{int(parent.max(initial=-1))+1})")
+        return res[0], res[1], f"explicit_rgb:{rgb_path.name}"
+
+    # 2. Explicit --glb takes precedence over auto-discovered files
+    if glb_path is not None:
+        if not glb_path.is_file():
+            raise FileNotFoundError(f"--glb file not found: {glb_path}")
+        rgb_g, med_mm = _build_face_rgb_from_glb(glb_path, V, F)
+        if rgb_g is None:
+            raise ValueError(f"--glb {glb_path} could not be aligned to {src_path} (median NN={med_mm:.2f} mm)")
+        return rgb_g, np.arange(n_f, dtype=np.int32), f"explicit_glb:{glb_path.name}(med={med_mm:.2f}mm)"
+
+    # 3. Embedded rgb inside src.npz
+    if z is not None and "rgb" in z.files:
+        res = _validate_face_rgb(z["rgb"], n_f, n_v, parent, F)
+        if res is not None:
+            return res[0], res[1], f"npz:{src_path.name}"
+
+    # 4. Auto-discover sibling / parent face_rgb.npy or printable.npz
+    search_dirs = []
+    if src_path is not None:
+        for d in (src_path.parent, src_path.parent.parent):
+            if d and d.is_dir() and d not in search_dirs:
+                search_dirs.append(d)
+    for d in search_dirs:
+        p_npy = d / "face_rgb.npy"
+        if p_npy.is_file():
+            res = _validate_face_rgb(np.load(p_npy), n_f, n_v, parent, F)
+            if res is not None:
+                return res[0], res[1], f"auto_file:{p_npy}"
+        p_pr = d / "printable.npz"
+        if p_pr.is_file() and (src_path is None or p_pr.resolve() != src_path.resolve()):
+            try:
+                with np.load(p_pr) as zp:
+                    if "rgb" in zp.files:
+                        res = _validate_face_rgb(zp["rgb"], n_f, n_v, parent, F)
+                        if res is not None:
+                            return res[0], res[1], f"auto_npz:{p_pr}"
+            except Exception:
+                pass
+
+    # 5. Auto-discovered job GLB (models/*.glb)
+    glb_cands = []
+    if src_path is not None:
+        seen = set()
+        for base in (src_path.parent, src_path.parent.parent, src_path.parent.parent.parent):
+            if not base or not base.is_dir():
+                continue
+            for mdir in (base / "models", base):
+                if not mdir.is_dir():
+                    continue
+                for gp in sorted(mdir.glob("*.glb")):
+                    nm = gp.name.lower()
+                    if any(w in nm for w in ("seg", "part", "base")):
+                        continue
+                    r_gp = gp.resolve()
+                    if r_gp not in seen:
+                        seen.add(r_gp)
+                        glb_cands.append(gp)
+        # Prefer *textured*.glb first, then larger files (higher-detail Tripo GLBs)
+        glb_cands.sort(key=lambda p: (0 if "textured" in p.name.lower() else 1, -p.stat().st_size))
+
+    for gp in glb_cands[:4]:
+        try:
+            rgb_g, med_mm = _build_face_rgb_from_glb(gp, V, F)
+        except Exception:
+            rgb_g, med_mm = None, float("inf")
+        if rgb_g is not None:
+            return rgb_g, np.arange(n_f, dtype=np.int32), f"auto_glb:{gp.name}(med={med_mm:.2f}mm)"
+
+    if allow_no_rgb:
+        return None, parent, "none(allow_no_rgb)"
+
+    raise RuntimeError(
+        f"No per-face texture RGB found for {src_path}. "
+        f"Checked: src.npz['rgb'], sibling/parent face_rgb.npy & printable.npz, and models/*.glb. "
+        f"Pass --rgb <face_rgb.npy> or --glb <textured.glb> (face_trace.py refuses to run silently without texture RGB)."
+    )
 
 
 # ------------------------------------------------------------------ conforming 3D contour cut ---
@@ -511,10 +704,15 @@ def detect_glasses_keep(V, F, L, person, heads, person_order, glasses_people, sk
         d = cen - org[None]
         u = d @ eu; v = d @ ev; h = d @ en
         pm = (person == pidx) if (person is not None and pidx is not None) else np.ones(len(F), bool)
-        gbox = pm & (np.abs(u) < 1.35 * D) & (np.abs(v) < 0.65 * D) & (h > -0.60 * D)
-        # Exclude faces right on the eyeball center (within 0.35*D of eye center AND low h)
+        gbox_front = pm & (np.abs(u) < 1.35 * D) & (np.abs(v) < 0.65 * D) & (h > -0.60 * D)
+        # Extend narrowly along temple arms all the way back to the ears (theta up to ~+-110 deg)
+        gbox_arms = (
+            pm & (np.abs(u) >= 0.45 * D) & (np.abs(u) < 1.40 * D)
+            & (np.abs(v) < 0.36 * D) & (h <= -0.20 * D) & (h > -1.35 * D)
+        )
+        gbox = gbox_front | gbox_arms
         # Identify frame colour: most common non-skin, non-white colour protruding in front of the nose bridge / eye zone
-        front_band = gbox & (np.abs(u) < 0.90 * D) & (np.abs(v) < 0.35 * D) & (L != skin_idx) & (L != white_idx)
+        front_band = gbox_front & (np.abs(u) < 0.90 * D) & (np.abs(v) < 0.35 * D) & (L != skin_idx) & (L != white_idx)
         if not front_band.any():
             continue
         # Proud threshold: glasses sit clearly forward of eye centers!
@@ -527,6 +725,16 @@ def detect_glasses_keep(V, F, L, person, heads, person_order, glasses_people, sk
         # Weight by area
         a_by = [float(area[proud & (L == c)].sum()) for c in vals]
         fcol = int(vals[int(np.argmax(a_by))])
+
+        # Check dominant hair colour at top of head: if frame colour == hair colour, tighten rear arm v-band
+        # so the connected component never leaks from the arm into the back hair mass!
+        top_h = pm & (v > 0.65 * D) & (L != skin_idx) & (L != white_idx)
+        hcol = -1
+        if top_h.any():
+            hv = np.unique(L[top_h])
+            hcol = int(hv[int(np.argmax([float(area[top_h & (L == c)].sum()) for c in hv]))])
+        if fcol == hcol:
+            gbox = gbox_front | (gbox_arms & (np.abs(v) < 0.22 * D) & (h > -1.05 * D))
 
         # Now take all faces of `fcol` inside the glasses box, excluding the eyeball interiors
         cand = gbox & (L == fcol)
@@ -740,6 +948,10 @@ def _trace_one_eye_opening(Hm, tex, lab, e_sph, c_eye, eu, ev, en, half, ppm, D,
             is_sclera = is_sclera | (valid & (lum > skin_l + 6.0) & (chroma < max(skin_c - 10.0, 26.0)))
             is_iris = valid & (lum < skin_l - 25.0)
             is_skin_tex = valid & (~is_sclera) & (~is_iris) & (lum > skin_l - 18.0) & (chroma > max(12.0, skin_c - 14.0))
+        elif lab is not None:
+            # Defense-in-depth when explicitly run with --allow-no-rgb: treat label black inside inner eye as iris!
+            is_iris = valid & (lab == black_idx) & (r_ell < 0.72)
+            is_skin_tex = valid & (lab == skin_idx)
 
         if style == "pixar" and used_sphere:
             # Sclera on the eyeball (not overhanging lid) reinforces full opening across any interior iris ring!
@@ -1305,21 +1517,47 @@ def _trace_one_brow_plateau(Hm, tex, lab, eye_top_b, half, ppm, D, black_idx, sk
         cand_col = cand_col | (band & (lum < skin_l - col_thr))
         is_bright_skin = valid & (~cand_col) & (lum > skin_l - (14.0 if style == "pixar" else 7.0))
 
-    # Best seed: overlap of relief AND dark colour (or colour/relief fallback)
+    # Break hair-touching brow seeds cleanly at deep concave boundary creases (separates hanging hair locks from brows!)
+    Hm_pre = cv2.GaussianBlur(_fill_nan(Hm).astype(np.float32), (0, 0), max(0.8, 0.025 * ppm))
+    cr_pre = np.clip(_crease_map(Hm_pre, ppm, sigma_mm=max(0.05, 0.005 * D)), 0.0, 12.0)
+    cr_split = max(2.4, float(np.percentile(cr_pre[band], 97)) * 0.78) if band.any() else 2.8
+
+    # Best seed: overlap of relief AND dark colour (or colour/relief fallback), split across deep creases
     seed0 = cand_geo & cand_col
     if style == "semi_real" and cand_col.sum() > int(1.5 * ppm * ppm):
         seed0 = cand_col
     elif seed0.sum() < int(1.5 * ppm * ppm):
         seed0 = cand_col if cand_col.sum() > int(1.5 * ppm * ppm) else cand_geo
+    seed_split = seed0 & (cr_pre < cr_split)
+    if seed_split.sum() >= int(1.2 * ppm * ppm):
+        seed0 = seed_split
     seed0 = ndi.binary_opening(seed0, iterations=max(1, int(0.07 * ppm)))
     lb, n = ndi.label(seed0)
     if n == 0:
         return None
 
+    # Exclude tall vertical hair locks that enter from the upper/outer forehead border (never eyebrows!)
+    top_band_y = int((half - b_hi) * ppm) + 4
+    hk_extra = np.zeros((H, W), bool)
+    for i in range(1, n + 1):
+        m = lb == i
+        ys_i, xs_i = np.nonzero(m)
+        if not len(xs_i):
+            continue
+        w_i = (xs_i.max() - xs_i.min() + 1) / ppm
+        h_i = (ys_i.max() - ys_i.min() + 1) / ppm
+        if ys_i.min() <= top_band_y and h_i > 0.75 * w_i:
+            hk_extra |= m
+    if hk_extra.any():
+        k_he = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(round(0.03 * D * ppm)) | 1),) * 2)
+        hk_m = hk_m | (cv2.dilate(hk_extra.astype(np.uint8), k_he) > 0)
+
     # Score candidate brow components: centered horizontally above eye, horizontal elongation, strong relief
     best = None
     for i in range(1, n + 1):
         m = lb == i
+        if (m & hk_extra).any():
+            continue
         sz = float(m.sum() / (ppm * ppm))
         if sz < 0.012 * D * D or sz > 0.45 * D * D:
             continue
@@ -1329,7 +1567,7 @@ def _trace_one_brow_plateau(Hm, tex, lab, eye_top_b, half, ppm, D, black_idx, sk
         if w_mm < 0.22 * D:
             continue
         cx_mm = (xs.mean() + 0.5) / ppm - half
-        touch_top = (ys.min() <= int((half - b_hi) * ppm) + 3)
+        touch_top = (ys.min() <= top_band_y)
         rel_med = float(np.median(th[m]))
         sc = sz * (1.0 + 3.0 * rel_med) * max(0.2, 1.0 - abs(cx_mm) / (0.45 * D)) * (0.35 if touch_top else 1.0)
         if w_mm > 1.2 * h_mm:
@@ -1343,7 +1581,7 @@ def _trace_one_brow_plateau(Hm, tex, lab, eye_top_b, half, ppm, D, black_idx, sk
     # Tight Local Quadratic Skull-Curvature-Cancelled Baseline:
     # Fit strictly on bare forehead skin in a narrow collar (0.06*D .. 0.24*D) around `seed` ABOVE the eye socket
     # so curved temples/eye sockets never bias the baseline!
-    Hm_sm = cv2.GaussianBlur(_fill_nan(Hm).astype(np.float32), (0, 0), max(0.8, 0.025 * ppm))
+    Hm_sm = Hm_pre
     k_in = max(5, int(round(0.12 * D * ppm)) | 1)
     k_out = max(9, int(round(0.32 * D * ppm)) | 1)
     d_in = cv2.dilate(seed.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_in, k_in))) > 0
@@ -1433,8 +1671,8 @@ def _trace_one_brow_plateau(Hm, tex, lab, eye_top_b, half, ppm, D, black_idx, sk
     # For raised Pixar brow pads, push the conforming cut 0.14 mm into the concave foot-crease trough
     # so the smooth cut itself covers the steep bevel rim without needing jagged raw-triangle growing!
     if style == "pixar" and pl >= 0.14:
-        r_foot = max(1, int(round(0.14 * ppm)))
-        Bmask = (cv2.dilate(Bmask.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_foot + 1, 2 * r_foot + 1))) > 0) & band
+        r_foot = max(1, int(round(0.20 * ppm)))
+        Bmask = (cv2.dilate(Bmask.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_foot + 1, 2 * r_foot + 1))) > 0) & band & (~hk_m)
     Bmask = ndi.gaussian_filter(Bmask.astype(np.float32), max(1.0, 0.08 * ppm)) > 0.5
     ys, xs = np.nonzero(Bmask)
     if not len(xs):
@@ -1446,7 +1684,7 @@ def _trace_one_brow_plateau(Hm, tex, lab, eye_top_b, half, ppm, D, black_idx, sk
     }
 
 
-def _smooth_cut_3d_mask(V, F, L, arrays, seed_mask, grown_mask, allowed_mask, paint_idx, smooth_iters=3):
+def _smooth_cut_3d_mask(V, F, L, arrays, seed_mask, grown_mask, allowed_mask, paint_idx, smooth_iters=3, iso=0.35):
     """Turn a 3D geodesic overhang grow into a watertight, smooth conforming 3D cut (zero sawtooth!).
 
     Smooths the binary target indicator on free local mesh vertices via 3-step graph Laplacian,
@@ -1503,9 +1741,9 @@ def _smooth_cut_3d_mask(V, F, L, arrays, seed_mask, grown_mask, allowed_mask, pa
         u[pin_out] = 0.0
         u[pin_in] = 1.0
 
-    # Cut along s = 0.35 - u (negative = inside target; 0.35 preserves thin overhanging brow/moustache tips!)
+    # Cut along s = iso - u (negative = inside target)
     s = np.full(len(V), np.nan, np.float64)
-    s[used_v] = 0.35 - u
+    s[used_v] = float(iso) - u
     arr_keys = list(arrays.keys())
     non_null_keys = [k for k in arr_keys if arrays[k] is not None]
     # Carry an `allowed_f` and `seed_f` flag through cut_split so we paint ONLY allowed faces!
@@ -1583,7 +1821,13 @@ def _grow_pad_walls_3d(V, F, L, seed_mask, allowed_mask, head_n, head_u, head_v,
 
 def stage2_brows(V, F, L, arrays, heads, eye_info, person_order, face_rgb, style,
                  skin_idx, black_idx, debug_dir: Path | None = None):
-    """Trace & cut 3D sculpted brow plateaus + complete their 3D raised pad walls."""
+    """Smooth, bilaterally mirrored 3D sculpted brow pads in the shared head frame (EXP-G8).
+
+    - Traces both brow plateaus first, cleans notches, then applies smart L/R bilateral mirroring
+      in the head frame (identical smooth pads on both sides; hair-occluded brows borrow the clean partner).
+    - Cuts cleanly with a smooth SDF (wiggle <= 0.12 rad/mm) and restricts 3D overhang completion
+      strictly to downward-pointing underside lips (zero forehead blobbing!).
+    """
     report = {}
     for pid, hd in heads.items():
         if pid not in eye_info or "eye_l" not in eye_info[pid] or "eye_r" not in eye_info[pid]:
@@ -1594,7 +1838,9 @@ def stage2_brows(V, F, L, arrays, heads, eye_info, person_order, face_rgb, style
         half = 0.62 * D
         brow_rep = {}
 
-        for side_nm in ("eye_l", "eye_r"):
+        # 1. Trace BOTH brows first in the shared head frame (eu, ev, en)!
+        traced_b = {}
+        for side_nm, side_sgn in (("eye_l", -1), ("eye_r", 1)):
             ei = eye_info[pid][side_nm]
             c_brow = ei["c"] + 0.34 * D * ev
             eye_top_b = float((ei["top_v_world"] - c_brow) @ ev) + ei["lw"]
@@ -1620,10 +1866,85 @@ def stage2_brows(V, F, L, arrays, heads, eye_info, person_order, face_rgb, style
 
             res = _trace_one_brow_plateau(Hm, tex_m, lab_m, eye_top_b, half, ppm, D, black_idx, skin_idx, style, hk_m=hk_m)
             if res is None:
+                continue
+
+            # Clean micro-notches & compute smooth brow pad SDF!
+            r_cl = max(2, int(round(0.014 * D * ppm)))
+            k_cl = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_cl + 1, 2 * r_cl + 1))
+            B0 = cv2.morphologyEx(res["B"].astype(np.uint8), cv2.MORPH_OPEN, k_cl) > 0
+            B0 = cv2.morphologyEx(B0.astype(np.uint8), cv2.MORPH_CLOSE, k_cl) > 0
+            if B0.sum() < 20:
+                B0 = res["B"]
+            sd0 = _mask_sdf(B0, ppm, smooth_mm=max(0.22, 0.017 * D))
+            B0_sm = sd0 < 0.0
+            if B0_sm.sum() < 20:
+                B0_sm = B0
+            cm0 = np.array(ndi.center_of_mass(B0_sm))
+            ys0, xs0 = np.nonzero(B0_sm)
+            # Inner tip anchor (side_sgn=-1 -> right end max(x); side_sgn=+1 -> left end min(x))
+            inner_x = float(xs0.max() if side_sgn < 0 else xs0.min())
+            # Check if this brow touches a hanging hair lock
+            k_hk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(round(0.06 * D * ppm)) | 1),) * 2)
+            touched_hair = bool((cv2.dilate(hk_m.astype(np.uint8), k_hk) > 0)[B0_sm].any())
+            traced_b[side_nm] = {
+                "c_brow": c_brow, "Hm": Hm, "Hm_fill": _fill_nan(Hm), "hk_m": hk_m,
+                "res": res, "B0": B0_sm, "sd0": sd0, "cm": cm0, "inner_x": inner_x,
+                "area0": float(B0_sm.sum() / (ppm * ppm)), "touched_hair": touched_hair,
+                "side": side_sgn, "eye_top_b": eye_top_b,
+            }
+
+        # 2. Smart Bilateral Mirroring in the Shared Head Frame!
+        if "eye_l" in traced_b and "eye_r" in traced_b:
+            aL0, aR0 = traced_b["eye_l"]["area0"], traced_b["eye_r"]["area0"]
+            ratio_lr = min(aL0, aR0) / max(aL0, aR0, 1e-6)
+            for me, other in (("eye_l", "eye_r"), ("eye_r", "eye_l")):
+                A, B_o = traced_b[me], traced_b[other]
+                sd1, cm1 = A["sd0"], A["cm"]
+                H_im, W_im = sd1.shape
+                sd2_m = B_o["sd0"][:, ::-1]
+                cm2_m = np.array([B_o["cm"][0], W_im - 1.0 - B_o["cm"][1]])
+                # If this brow was partially occluded by hair (much smaller than clean partner),
+                # align partner's mirrored template by the unobstructed inner-tip anchor;
+                # conversely, NEVER shrink an unobstructed brow toward a hair-clipped partner!
+                if ratio_lr < 0.72 and A["area0"] < B_o["area0"] and A["touched_hair"] and (not B_o["touched_hair"]):
+                    inner2_m = W_im - 1.0 - B_o["inner_x"]
+                    shift_vec = np.array([cm1[0] - cm2_m[0], A["inner_x"] - inner2_m])
+                    sd2_al = ndi.shift(sd2_m, shift_vec, order=1, mode="nearest")
+                    sd_sym = 0.25 * sd1 + 0.75 * sd2_al
+                elif ratio_lr < 0.72 and A["area0"] > B_o["area0"] and B_o["touched_hair"] and (not A["touched_hair"]):
+                    sd_sym = sd1
+                else:
+                    sd2_al = ndi.shift(sd2_m, cm1 - cm2_m, order=1, mode="nearest")
+                    near_e = np.abs(sd1) < 0.04 * D
+                    dev = float(np.percentile(np.abs(sd1 - sd2_al)[near_e], 95)) / 2.0 if near_e.any() else 0.0
+                    if dev <= 0.08 * D:
+                        sd_sym = 0.5 * (sd1 + sd2_al)
+                    else:
+                        delta = np.clip(0.5 * (sd2_al - sd1), -0.028 * D, 0.028 * D)
+                        sd_sym = sd1 + delta
+                # Respect eye upper bound & hanging hair locks cleanly!
+                yy, xx = np.mgrid[0:H_im, 0:W_im]
+                bb = half - (yy + 0.5) / ppm
+                B_fin = (sd_sym < 0.0) & (~A["hk_m"]) & (bb > A["eye_top_b"] + 0.08)
+                if B_fin.sum() < 20:
+                    B_fin = A["B0"]
+                A["B_fin"] = B_fin
+                A["sd_fin"] = _mask_sdf(B_fin, ppm, smooth_mm=max(0.22, 0.017 * D))
+        else:
+            for A in traced_b.values():
+                A["B_fin"] = A["B0"]
+                A["sd_fin"] = A["sd0"]
+
+        # 3. Cut & paint BOTH smooth mirrored brows into the 3D mesh!
+        for side_nm in ("eye_l", "eye_r"):
+            if side_nm not in traced_b:
                 brow_rep[side_nm] = {"status": "skipped"}
                 continue
-            sd = _mask_sdf(res["B"], ppm, smooth_mm=max(0.04, 0.004 * D))
-            Hm_fill = _fill_nan(Hm)
+            A = traced_b[side_nm]
+            c_brow = A["c_brow"]
+            sd = A["sd_fin"]
+            Hm_fill = A["Hm_fill"]
+            res = A["res"]
 
             def eval_brow(P):
                 d = P - c_brow[None]
@@ -1634,10 +1955,10 @@ def stage2_brows(V, F, L, arrays, heads, eye_info, person_order, face_rgb, style
                 if inb.any():
                     dd[inb] = _sample_img(sd, aa[inb], bb[inb], half, half, ppm)
                     top[inb] = _sample_img(Hm_fill, aa[inb], bb[inb], half, half, ppm)
-                ok = inb & (hh - top < 0.06 * D) & (hh - top > -0.14 * D)
+                # +-0.22*D depth shell covers tall Pixar brow pads (up to 2.7mm) & steep undersides with ZERO skipped edges!
+                ok = inb & (hh - top < 0.22 * D) & (hh - top > -0.22 * D)
                 return ok, dd
 
-            # Conforming 3D cut along brow foot-crease!
             arr_keys = list(arrays.keys())
             per_cur = arrays["person"]
             gl_cur = arrays["glasses"]
@@ -1647,6 +1968,8 @@ def stage2_brows(V, F, L, arrays, heads, eye_info, person_order, face_rgb, style
             v_ok[F[pm_c].ravel()] = True
             v_ok[F[gl_cur | pr_cur].ravel()] = False
             vm = np.flatnonzero((np.linalg.norm(V - c_brow[None], axis=1) < 0.85 * D) & v_ok)
+            s_cut_v = None
+            nv_pre_b = len(V)
             if len(vm):
                 ok, dd = eval_brow(V[vm])
                 s = np.full(len(V), np.nan, np.float64)
@@ -1657,8 +1980,11 @@ def stage2_brows(V, F, L, arrays, heads, eye_info, person_order, face_rgb, style
                 L = arr_out[0]
                 for idx_k, k_nm in enumerate(non_null_keys):
                     arrays[k_nm] = arr_out[1 + idx_k]
+                # Exact cut-consistent vertex scalar field (new cut vertices sit strictly at 0.0 -> ZERO flipped teeth!)
+                s_cut_v = np.full(len(V), np.nan, np.float64)
+                s_cut_v[:nv_pre_b] = s
+                s_cut_v[nv_pre_b:] = 0.0
 
-            # Paint brow plateau + clean stray non-hair dark flecks in lower/side skin ring
             cen = V[F].mean(1)
             per_cur = arrays["person"]
             gl_cur = arrays["glasses"]
@@ -1667,48 +1993,54 @@ def stage2_brows(V, F, L, arrays, heads, eye_info, person_order, face_rgb, style
             pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
             fsel = np.flatnonzero((np.linalg.norm(cen - c_brow[None], axis=1) < 0.85 * D) & pm_c & ~gl_cur)
             brow_seed = np.zeros(len(F), bool)
-            wall_zone = np.zeros(len(F), bool)
             if len(fsel):
                 ok, dd = eval_brow(cen[fsel])
+                if s_cut_v is not None:
+                    sv_f = s_cut_v[F[fsel]]
+                    all_fin = np.all(np.isfinite(sv_f), axis=1)
+                    dd = np.where(all_fin, sv_f.mean(1), dd)
                 inside = ok & (dd < 0.0) & ~pr_cur[fsel]
                 L[fsel[inside]] = black_idx
                 brow_seed[fsel[inside]] = True
-                # Clear stray black specks in a tight skin ring around brow (never touching hair mass or eyes!)
-                ring = ok & (dd >= 0.0) & (dd < 0.085 * D) & ~hk_cur[fsel] & ~pr_cur[fsel] & (L[fsel] == black_idx)
+                ring = ok & (dd >= 0.0) & (dd < 0.16 * D) & ~hk_cur[fsel] & ~pr_cur[fsel] & (L[fsel] == black_idx)
                 L[fsel[ring]] = skin_idx
-                wall_zone[fsel[ok & (dd < 0.095 * D) & ~pr_cur[fsel] & ~hk_cur[fsel]]] = True
 
-            # Smooth Conforming 3D Overhang/Pad-Wall Cut (covers occluded overhanging brow undersides WITHOUT sawtooth!)
+            # Smooth conforming SDF cut (+ r_foot bevel push & -0.20*D depth shell) already covers raised brow
+            # pad walls cleanly without introducing jagged geodesic-grow rims!
             n_wall_painted = 0
-            if res["plateau_mm"] >= 0.14 and brow_seed.any():
-                wall_added = _grow_pad_walls_3d(
-                    V, F, L, brow_seed, wall_zone, en, eu, ev,
-                    black_idx, skin_idx, D, crease_deg=26.0, max_rings=7, underside_only=False
-                )
-                if wall_added.any():
-                    V, F, L, arrays, n_wall_painted = _smooth_cut_3d_mask(
-                        V, F, L, arrays, brow_seed, wall_added, wall_zone, black_idx, smooth_iters=2
-                    )
-            # Mark all painted brow faces protected
+
+            # Protect ONLY this brow's own painted faces (NEVER a blind 0.85*D sphere that locks eye_r before eye_r cuts!)
+            arrays["prot"][brow_seed] = True
+            bf_fin = np.flatnonzero(brow_seed)
+
+            _, area_cur = meshops.face_normals_areas(V, F[bf_fin]) if len(bf_fin) else (None, np.array([]))
+            # Measure exact brow boundary wiggle strictly around THIS brow (0.48*D radius, excluding partner!)
             cen_p = V[F].mean(1)
             per_cur = arrays["person"]
             pm_p = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
-            bf_fin = np.flatnonzero((np.linalg.norm(cen_p - c_brow[None], axis=1) < 0.85 * D) & pm_p & (L == black_idx) & ~arrays["glasses"] & ~arrays["hair"])
-            arrays["prot"][bf_fin] = True
-
-            _, area_cur = meshops.face_normals_areas(V, F[bf_fin]) if len(bf_fin) else (None, np.array([]))
+            bz_f = np.flatnonzero((np.linalg.norm(cen_p - c_brow[None], axis=1) < 0.48 * D) & pm_p & ~arrays["glasses"] & ~arrays["hair"])
+            b_wig = 0.0
+            if len(bz_f) > 30:
+                rg_br = B.raggedness(B.Topo(V, F, bz_f), L[bz_f], skin_idx, black_idx)
+                b_wig = float(rg_br.get("wiggle", 0.0))
+            ys_f, xs_f = np.nonzero(A["B_fin"])
             brow_rep[side_nm] = {
-                "len_mm": round(res["len_mm"], 2), "area_2d_mm2": round(res["area_mm2"], 2),
+                "len_mm": round(float((xs_f.max() - xs_f.min() + 1) / ppm), 2) if len(xs_f) else 0.0,
+                "area_2d_mm2": round(float(A["B_fin"].sum() / (ppm * ppm)), 2),
                 "plateau_mm": round(res["plateau_mm"], 2), "wall_faces_added": int(n_wall_painted),
                 "area_3d_mm2": round(float(area_cur.sum()), 2) if len(area_cur) else 0.0,
+                "wiggle": round(b_wig, 3),
             }
             if debug_dir is not None:
                 debug_dir.mkdir(parents=True, exist_ok=True)
-                vis = cv2.cvtColor(np.clip(128 + _crease_map(Hm, ppm) * 25, 0, 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
-                cn, _ = cv2.findContours(res["B"].astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+                vis = cv2.cvtColor(np.clip(128 + _crease_map(A["Hm"], ppm) * 25, 0, 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
+                cn, _ = cv2.findContours(A["B_fin"].astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
                 cv2.drawContours(vis, cn, -1, (0, 0, 255), 1)
                 cv2.imwrite(str(debug_dir / f"brow_{pid}_{side_nm}.jpg"), vis)
 
+        if "eye_l" in brow_rep and "eye_r" in brow_rep and "area_2d_mm2" in brow_rep["eye_l"] and "area_2d_mm2" in brow_rep["eye_r"]:
+            aL, aR = brow_rep["eye_l"]["area_2d_mm2"], brow_rep["eye_r"]["area_2d_mm2"]
+            brow_rep["asym_pct"] = round(abs(aL - aR) / max(aL, aR, 1e-6) * 100.0, 1)
         report[pid] = brow_rep
         print(f"  [brows] {pid}: {brow_rep}", flush=True)
     return V, F, L, arrays, report
@@ -1748,7 +2080,8 @@ def _fit_teeth_crescent(Tmask, half_u, half_v, ppm):
 
 
 def stage3_teeth_and_mouth(V, F, L, arrays, heads, person_order, face_rgb, teeth_people,
-                           skin_idx, black_idx, white_idx, debug_dir: Path | None = None):
+                           skin_idx, black_idx, white_idx, debug_dir: Path | None = None,
+                           do_moustache_underside: bool = True):
     """Lip-aperture & normal-gated tooth-arch solver + moustache overhanging-underside completion."""
     report = {}
     for pid, hd in heads.items():
@@ -1868,7 +2201,7 @@ def stage3_teeth_and_mouth(V, F, L, arrays, heads, person_order, face_rgb, teeth
                         T_cres = _fit_teeth_crescent(T, half_u, half_v, ppm)
                         if T_cres.sum() >= int(0.8 * ppm * ppm):
                             T = T_cres
-                        sd_t = _mask_sdf(T, ppm, smooth_mm=max(0.04, 0.004 * D))
+                        sd_t = _mask_sdf(T, ppm, smooth_mm=max(0.14, 0.012 * D))
                         Hm_fill = _fill_nan(Hm)
 
                         def eval_teeth(P):
@@ -1890,6 +2223,8 @@ def stage3_teeth_and_mouth(V, F, L, arrays, heads, person_order, face_rgb, teeth
                         v_ok = np.zeros(len(V), bool)
                         v_ok[F[pm_c].ravel()] = True
                         vm = np.flatnonzero((np.linalg.norm(V - c_mouth[None], axis=1) < 0.90 * D) & v_ok)
+                        s_cut_t = None
+                        nv_pre_t = len(V)
                         if len(vm):
                             ok, dd = eval_teeth(V[vm])
                             s = np.full(len(V), np.nan, np.float64)
@@ -1900,6 +2235,9 @@ def stage3_teeth_and_mouth(V, F, L, arrays, heads, person_order, face_rgb, teeth
                             L = arr_out[0]
                             for idx_k, k_nm in enumerate(non_null_keys):
                                 arrays[k_nm] = arr_out[1 + idx_k]
+                            s_cut_t = np.full(len(V), np.nan, np.float64)
+                            s_cut_t[:nv_pre_t] = s
+                            s_cut_t[nv_pre_t:] = 0.0
 
                         cen = V[F].mean(1)
                         per_cur = arrays["person"]
@@ -1907,6 +2245,10 @@ def stage3_teeth_and_mouth(V, F, L, arrays, heads, person_order, face_rgb, teeth
                         fsel = np.flatnonzero((np.linalg.norm(cen - c_mouth[None], axis=1) < 0.90 * D) & pm_c)
                         if len(fsel):
                             ok, dd = eval_teeth(cen[fsel])
+                            if s_cut_t is not None:
+                                sv_f = s_cut_t[F[fsel]]
+                                all_fin = np.all(np.isfinite(sv_f), axis=1)
+                                dd = np.where(all_fin, sv_f.mean(1), dd)
                             inside = ok & (dd < 0.0)
                             ring = ok & (dd >= 0.0) & (dd < 0.22 * D) & (L[fsel] == white_idx)
                             L[fsel[inside]] = white_idx
@@ -1971,7 +2313,10 @@ def stage3_teeth_and_mouth(V, F, L, arrays, heads, person_order, face_rgb, teeth
                         print(f"  [teeth] {pid}: {report[pid]}", flush=True)
 
         # 2. Moustache overhanging-underside completion (fixes white_tee_jeans r2-moustache-corner-L!)
-        # Only runs if the person actually has a black moustache above the mouth corners!
+        # Only runs when stage4_beard is NOT running (stage4_beard handles moustache corners cleanly)
+        # AND strictly on protruding moustaches outside the mouth slit (never paints closed mouth lips!).
+        if not do_moustache_underside:
+            continue
         cen = V[F].mean(1)
         per_cur = arrays["person"]
         pr_cur = arrays["prot"]
@@ -1981,7 +2326,7 @@ def stage3_teeth_and_mouth(V, F, L, arrays, heads, person_order, face_rgb, teeth
         mous_box = pm_c & (np.abs(um) < 0.65 * D) & (vm_c > -1.15 * D) & (vm_c < -0.45 * D) & (hm_c > -0.35 * D) & ~pr_cur
         # Require substantial moustache black in the upper-lip band directly above the mouth
         mous_black = mous_box & (L == black_idx)
-        if mous_black.sum() > 200:
+        if mous_black.sum() > 200 and (teeth_people and pid in teeth_people):
             # Corner zones (|u| in [0.18*D, 0.58*D]) where moustache turns down past the mouth corners
             corner_zone = mous_box & (np.abs(um) > 0.18 * D) & (np.abs(um) < 0.58 * D)
             m_added = _grow_pad_walls_3d(
@@ -1994,6 +2339,1091 @@ def stage3_teeth_and_mouth(V, F, L, arrays, heads, person_order, face_rgb, teeth
                 )
                 report.setdefault(pid, {})["moustache_underside_faces"] = int(n_m)
                 print(f"  [moustache] {pid}: {int(n_m)} underside faces -> black (smooth cut)", flush=True)
+
+    return V, F, L, arrays, report
+
+
+# ------------------------------------------------------------------ Shared GPU Cylindrical Head Unwrapper ---
+def _dominant_hair_label(V, F, L, arrays, pidx, hd, skin_idx, white_idx, black_idx):
+    """Detect a person's dominant hair label from the upper scalp (never hardcodes black!)."""
+    per_cur = arrays["person"]
+    gl_cur = arrays["glasses"]
+    pm = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+    cen = V[F].mean(1)
+    _, area = speed.face_geometry(V, F)[1:]  # returns (cen, N, area) -> take N, area
+    org, ev, D = hd["origin"], hd["up"], float(hd["interocular_mm"])
+    top_h = pm & ((cen - org[None]) @ ev > 0.62 * D) & (L != skin_idx) & (L != white_idx) & ~gl_cur
+    if not top_h.any():
+        return black_idx
+    vals = np.unique(L[top_h])
+    return int(vals[int(np.argmax([float(area[top_h & (L == c)].sum()) for c in vals]))])
+
+
+def _cyl_head_maps(V, F, L, face_rgb, arrays, pidx, hd, style="pixar",
+                   th_max=115.0, v_lo=None, v_hi=1.22):
+    """Exact GPU triangle-interpolated cylindrical head unwrap R(theta, v) + crease + relief + labels + texture.
+
+    Eliminates grazing-angle smear at yaw +-60..+-90 deg (RULES 4.8c) so beard and temple/cheek
+    hairlines cut cleanly around the full side of the head.
+    """
+    org, eu, ev, en, D = hd["origin"], hd["right"], hd["up"], hd["normal"], float(hd["interocular_mm"])
+    if v_lo is None:
+        v_lo = -2.45 if style == "semi_real" else -1.85
+    c_cyl = org - 0.65 * D * en
+    arc_per_deg = math.radians(1.0) * 0.85 * D
+
+    per_cur = arrays["person"]
+    pm = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+    f_p = np.flatnonzero(pm)
+    if len(f_p) < 100:
+        return None
+
+    Vp, Fp, _ = _submesh(V, F, f_p)
+    q = Vp - c_cyl[None]
+    x = q @ eu
+    y = q @ en
+    v = q @ ev
+    rad = np.hypot(x, y)
+    th = np.degrees(np.arctan2(x, y))
+
+    t_f, v_f, r_f = th[Fp], v[Fp], rad[Fp]
+    keep = (
+        (np.ptp(t_f, 1) < 90.0)
+        & (v_f.max(1) > v_lo * D - 2.0)
+        & (v_f.min(1) < v_hi * D + 2.0)
+        & (r_f.min(1) < 2.05 * D)
+    )
+    f_loc = np.flatnonzero(keep)
+    if len(f_loc) < 100:
+        return None
+    f_glob = f_p[f_loc]
+
+    # Precompute outward radial normal component per kept face
+    cen_k, N_k, _ = speed.face_geometry(Vp, Fp[f_loc])
+    qk = cen_k - c_cyl[None]
+    xk, yk = qk @ eu, qk @ en
+    rk = np.maximum(np.hypot(xk, yk), 1e-6)
+    r_dir = (xk / rk)[:, None] * eu[None] + (yk / rk)[:, None] * en[None]
+    rad_n_k = (N_k * r_dir).sum(1).astype(np.float32)
+
+    V_cyl = np.column_stack([th * arc_per_deg, -rad, v])
+    half_u = th_max * arc_per_deg
+    v_mid = 0.5 * (v_lo + v_hi) * D
+    half_v = 0.5 * (v_hi - v_lo) * D
+    ppm = float(np.clip(380.0 / half_u, 15.0, 28.0))
+
+    Rm, ids_loc = _ortho_raster(
+        V_cyl, Fp[f_loc], np.array([0.0, 0.0, v_mid]),
+        np.array([1.0, 0.0, 0.0]), np.array([0.0, 0.0, 1.0]), np.array([0.0, -1.0, 0.0]),
+        half_u, half_v, ppm,
+    )
+    valid = ids_loc >= 0
+    if valid.sum() < 400:
+        return None
+    idc = np.where(valid, ids_loc, 0)
+    ids_g = np.where(valid, f_glob[idc], -1)
+    g_safe = np.where(valid, ids_g, 0)
+
+    lm = np.where(valid, L[g_safe], -1)
+    gl_m = np.where(valid, arrays["glasses"][g_safe], False) if arrays.get("glasses") is not None else np.zeros(Rm.shape, bool)
+    pr_m = np.where(valid, arrays["prot"][g_safe], False) if arrays.get("prot") is not None else np.zeros(Rm.shape, bool)
+    bd_m = np.where(valid, arrays["beard"][g_safe], False) if arrays.get("beard") is not None else np.zeros(Rm.shape, bool)
+    rad_n_m = np.where(valid, rad_n_k[idc], 0.0)
+    tm = None
+    if face_rgb is not None and arrays.get("parent") is not None:
+        tm = np.where(valid[..., None], face_rgb[arrays["parent"][g_safe]], 0)
+
+    cr = _crease_map(Rm, ppm, sigma_mm=max(0.07, 0.007 * D))
+    h_ds = _fill_nan(Rm)[::2, ::2].astype(np.float32)
+    r_th = max(4, int(round(0.24 * D * ppm / 2)))
+    ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_th + 1, 2 * r_th + 1))
+    th_ds = h_ds - cv2.morphologyEx(h_ds, cv2.MORPH_OPEN, ker)
+    rel = cv2.resize(th_ds, (Rm.shape[1], Rm.shape[0]), interpolation=cv2.INTER_LINEAR)
+
+    H_im, W_im = Rm.shape
+    yy, xx = np.mgrid[0:H_im, 0:W_im]
+    u_im = (xx + 0.5) / ppm - half_u
+    th_im = u_im / arc_per_deg
+    v_im = v_mid + half_v - (yy + 0.5) / ppm
+
+    return {
+        "Rm": Rm, "Rm_fill": _fill_nan(Rm), "cr": cr, "rel": rel, "valid": valid,
+        "ids": ids_g, "lm": lm, "tm": tm, "gl_m": gl_m, "pr_m": pr_m, "bd_m": bd_m,
+        "rad_n_m": rad_n_m, "u_im": u_im, "th_im": th_im, "v_im": v_im,
+        "ppm": ppm, "half_u": half_u, "half_v": half_v, "v_mid": v_mid,
+        "arc_per_deg": arc_per_deg, "c_cyl": c_cyl, "D": D, "v_lo": v_lo, "v_hi": v_hi,
+        "th_max": th_max,
+    }
+
+
+def _cyl_project(P, hd, cm):
+    """Project 3D points P -> (u_cyl, th_deg, v_val, rad) in the cylindrical map's frame."""
+    q = P - cm["c_cyl"][None]
+    x = q @ hd["right"]
+    y = q @ hd["normal"]
+    v = q @ hd["up"]
+    rad = np.hypot(x, y)
+    th = np.degrees(np.arctan2(x, y))
+    u = th * cm["arc_per_deg"]
+    return u, th, v, rad
+
+
+def _detect_ear_mask_cyl(cm, skin_idx, sk_l):
+    """Detect skin-coloured protruding ear geometry at |theta| >= 84 deg (NEVER floods onto flat cheeks or silver hair!)."""
+    valid = cm["valid"]
+    th_im, v_im, rel, cr, lm, tm, D = cm["th_im"], cm["v_im"], cm["rel"], cm["cr"], cm["lm"], cm["tm"], cm["D"]
+    ear_zone = valid & (np.abs(th_im) >= 84.0) & (v_im >= -0.95 * D) & (v_im <= 0.35 * D)
+    if not ear_zone.any():
+        return np.zeros(valid.shape, bool)
+    if tm is not None:
+        lum = tm.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+        warm = tm[..., 0].astype(np.float32) - tm[..., 2].astype(np.float32)
+        # Require BOTH skin brightness AND warm peach chroma (excludes bright neutral-grey silver hair!)
+        is_sk = ((lum > sk_l - 34.0) & (warm > 22.0)) | (lm == skin_idx)
+    else:
+        is_sk = (lm == skin_idx)
+    # Require positive radial ear protrusion (rel > 0.020*D) + stop at face-ear crease so flat cheeks NEVER join!
+    cr_thr = max(1.0, float(np.percentile(cr[valid], 92)) * 0.42)
+    cr_wall = cr > cr_thr
+    ear_seed = ear_zone & is_sk & (np.abs(th_im) >= 90.0) & ((rel > 0.070 * D) | ((np.abs(th_im) >= 98.0) & (rel > 0.020 * D)))
+    if not ear_seed.any():
+        return np.zeros(valid.shape, bool)
+    ear_cand = ear_zone & is_sk & (rel > 0.020 * D) & (~cr_wall)
+    lb, _ = ndi.label(ear_cand | ear_seed)
+    keep = np.unique(lb[ear_seed])
+    ear = np.isin(lb, keep[keep > 0])
+    k = max(3, int(round(0.025 * D * cm["ppm"])) | 1)
+    ear = cv2.morphologyEx(ear.astype(np.uint8), cv2.MORPH_CLOSE,
+                           cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0
+    return ear & ear_zone
+
+
+# ------------------------------------------------------------------ Stage 4: Sculpted Cylindrical Beard & Moustache (EXP-G6) ---
+def _smooth_1d_valid(arr, valid_m, sigma_px=12.0, med_px=9):
+    """Interpolate, median-filter, and Gaussian-smooth a 1D curve defined on valid_m columns."""
+    idx = np.flatnonzero(valid_m)
+    if len(idx) < 4:
+        return arr.copy()
+    x_all = np.arange(len(arr), dtype=np.float64)
+    y = np.interp(x_all, idx.astype(np.float64), arr[idx].astype(np.float64))
+    k_med = max(3, int(med_px) | 1)
+    y = ndi.median_filter(y, size=k_med, mode="nearest")
+    y = ndi.gaussian_filter1d(y, sigma=max(1.0, float(sigma_px)), mode="nearest")
+    return y
+
+
+def stage4_beard(V, F, L, arrays, heads, person_order, face_rgb, style,
+                 skin_idx, black_idx, white_idx, debug_dir: Path | None = None):
+    """Sculpt-traced, smooth designed-curve beard & moustache in cylindrical head coordinates (EXP-G6).
+
+    - Automatically classifies bearded vs clean-shaven/moustache-only via front-facing chin relief & hair signal.
+    - Never uses lip pinkness; locates mouth slit & lower lip from sculpted creases / traced teeth.
+    - Fits smooth designed cheek & moustache curves (wiggle <= 0.12 rad/mm), fills chin skin islands solid,
+      protects ears/collar/glasses/teeth, and cuts watertight in 3D cylindrical coordinates (zero grazing smear).
+    """
+    report = {}
+    if "beard" not in arrays or arrays["beard"] is None:
+        arrays["beard"] = np.zeros(len(F), bool)
+
+    for pid, hd in heads.items():
+        pidx = person_order.index(pid) if (person_order and pid in person_order) else None
+        cm = _cyl_head_maps(V, F, L, face_rgb, arrays, pidx, hd, style=style)
+        if cm is None:
+            report[pid] = {"status": "skipped_nomap"}
+            continue
+
+        Rm, cr, rel, valid = cm["Rm"], cm["cr"], cm["rel"], cm["valid"]
+        lm, tm, gl_m, pr_m, rad_n_m = cm["lm"], cm["tm"], cm["gl_m"], cm["pr_m"], cm["rad_n_m"]
+        u_im, th_im, v_im, ppm, D = cm["u_im"], cm["th_im"], cm["v_im"], cm["ppm"], cm["D"]
+        H_im, W_im = Rm.shape
+
+        # Determine dominant hair colour for this head (black, brown, etc.)
+        bcol = _dominant_hair_label(V, F, L, arrays, pidx, hd, skin_idx, white_idx, black_idx)
+        # Mid-cheek skin luminance & radius baseline
+        lum = (tm.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)) if tm is not None else None
+        cheek_ref = (
+            valid & (np.abs(th_im) > 15.0) & (np.abs(th_im) < 46.0)
+            & (v_im > -0.60 * D) & (v_im < -0.22 * D) & (rad_n_m > 0.40) & (lm == skin_idx)
+        )
+        if cheek_ref.sum() < 40:
+            cheek_ref = valid & (np.abs(th_im) < 46.0) & (v_im > -0.55 * D) & (v_im < -0.15 * D) & (lm == skin_idx)
+        sk_l = float(np.median(lum[cheek_ref])) if (lum is not None and cheek_ref.sum() > 20) else 160.0
+        r_ch = float(np.median(Rm[cheek_ref])) if cheek_ref.sum() > 20 else float(np.nanmedian(Rm))
+
+        # 1. General Bearded vs Clean-Shaven Gate (radial-normal gated front chin + jaw/moustache!)
+        c_lo = -2.25 * D if style == "semi_real" else -1.55 * D
+        c_hi = -1.15 * D if style == "semi_real" else -0.92 * D
+        head_l = (lm == skin_idx) | (lm == bcol) | (lm == black_idx)
+        front_head = valid & head_l & (rad_n_m > 0.35) & (Rm >= r_ch - 0.38 * D) & (Rm <= r_ch + 0.35 * D)
+        chin_w = front_head & (np.abs(th_im) < 38.0) & (v_im >= c_lo) & (v_im <= c_hi)
+        jaw_w = front_head & (np.abs(th_im) >= 35.0) & (np.abs(th_im) <= 78.0) & (v_im >= c_lo) & (v_im <= -0.60 * D)
+        m_lo = -1.08 * D if style == "semi_real" else -0.78 * D
+        m_hi = -0.65 * D if style == "semi_real" else -0.48 * D
+        mst_w = front_head & (np.abs(th_im) < 28.0) & (v_im >= m_lo) & (v_im <= m_hi)
+
+        if lum is not None:
+            is_dark_hair = lum < min(118.0, 0.65 * sk_l)
+        else:
+            is_dark_hair = (lm == bcol) | (lm == black_idx)
+
+        d_chin = float(is_dark_hair[chin_w].mean()) if chin_w.sum() > 30 else 0.0
+        d_jaw = float(is_dark_hair[jaw_w].mean()) if jaw_w.sum() > 30 else 0.0
+        d_mst = float(is_dark_hair[mst_w].mean()) if mst_w.sum() > 20 else 0.0
+
+        if d_chin < 0.25 or (d_jaw < 0.20 and d_mst < 0.20):
+            report[pid] = {
+                "status": "clean_shaven", "d_chin": round(d_chin, 3),
+                "d_jaw": round(d_jaw, 3), "d_mst": round(d_mst, 3),
+            }
+            print(f"  [beard] {pid}: clean_shaven (d_chin={d_chin:.3f}, d_jaw={d_jaw:.3f}) -> skipped", flush=True)
+            continue
+
+        # 2. Hard exclusions & anatomical anchors purely from 3D sculpt + teeth (ZERO lip pinkness!)
+        other_lbl = valid & (lm != skin_idx) & (lm != bcol)
+        ear_m = _detect_ear_mask_cyl(cm, skin_idx, sk_l)
+
+        # Nose bottom from nose-tip bulge + dark moustache onset (NEVER climbs onto nose tip!)
+        nose_lo = -1.08 * D if style == "semi_real" else -0.80 * D
+        nose_hi = -0.22 * D
+        nose_box = valid & (np.abs(th_im) < 14.0) & (v_im >= nose_lo) & (v_im <= nose_hi)
+        v_nose_bot = -0.85 * D if style == "semi_real" else -0.58 * D
+        if nose_box.any():
+            rel_n = np.where(nose_box, rel, -1e9)
+            ry_tip, _ = np.unravel_index(int(np.argmax(rel_n)), rel_n.shape)
+            v_tip = float(v_im[ry_tip, W_im // 2])
+            # Look below nose tip for the first dark moustache row (lum drops below sk_l - 42)
+            nb_box = valid & (np.abs(th_im) < 10.0) & (v_im >= max(nose_lo, v_tip - 0.45 * D)) & (v_im <= v_tip - 0.06 * D)
+            found_nb = False
+            if lum is not None and nb_box.any():
+                # Scan downward from v_tip to find top of dark moustache directly under the nose!
+                rows_nb = np.flatnonzero(nb_box.any(1))
+                for r in rows_nb:
+                    if float(np.median(lum[r, nb_box[r]])) < sk_l - 42.0:
+                        v_nose_bot = float(v_im[r, W_im // 2])
+                        found_nb = True
+                        break
+            if not found_nb and nb_box.any():
+                row_cr = np.array([
+                    float(np.percentile(cr[r, nb_box[r]], 80)) if nb_box[r].any() else 0.0
+                    for r in range(H_im)
+                ])
+                if row_cr.max() > 0.2:
+                    v_nose_bot = float(v_im[int(np.argmax(row_cr)), W_im // 2])
+
+        # Mouth center v_mouth & angular half-width th_mouth from teeth OR mouth-slit horizontal crease
+        teeth_m = valid & pr_m & (lm == white_idx) & (np.abs(th_im) < 40.0) & (v_im < -0.45 * D)
+        has_open_teeth = bool(teeth_m.sum() > 25)
+        if has_open_teeth:
+            v_mouth = float(np.median(v_im[teeth_m]))
+            th_mouth = float(np.clip(np.percentile(np.abs(th_im[teeth_m]), 97) + 3.0, 20.0, 36.0))
+            v_teeth_lo = float(np.percentile(v_im[teeth_m], 3))
+            v_teeth_hi = float(np.percentile(v_im[teeth_m], 97))
+        else:
+            # Closed smile (e.g. couple groom): find strongest horizontal concave mouth crease below nose
+            m_search = (
+                valid & (np.abs(th_im) < 26.0)
+                & (v_im >= v_nose_bot - 0.48 * D) & (v_im <= v_nose_bot - 0.08 * D)
+            )
+            v_mouth = v_nose_bot - 0.20 * D
+            th_mouth = 26.0
+            if m_search.any():
+                row_m = np.array([
+                    float(cr[r, m_search[r]].mean()) if m_search[r].sum() > 15 else 0.0
+                    for r in range(H_im)
+                ])
+                if row_m.max() > 0.2:
+                    r_best = int(np.argmax(row_m))
+                    v_mouth = float(v_im[r_best, W_im // 2])
+                    slit_band = valid & (np.abs(v_im - v_mouth) < 0.08 * D) & (np.abs(th_im) < 38.0) & (cr > max(0.8, 0.35 * row_m.max()))
+                    if slit_band.sum() > 10:
+                        th_mouth = float(np.clip(np.percentile(np.abs(th_im[slit_band]), 96), 21.0, 34.0))
+            v_teeth_lo = v_mouth - 0.02 * D
+            v_teeth_hi = v_mouth + 0.02 * D
+
+        # 3. Concave-Crease-Weighted PyMaxflow in Cylindrical (theta, v)
+        # Hard-exclude protruding nose tip clay so moustache NEVER climbs onto the nose!
+        nose_tip_m = valid & (np.abs(th_im) < 18.0) & (v_im > v_mouth + 0.13 * D) & (rel > 0.042 * D)
+        if nose_tip_m.any():
+            k_nt = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(round(0.025 * D * ppm)) | 1),) * 2)
+            nose_tip_m = cv2.dilate(nose_tip_m.astype(np.uint8), k_nt) > 0
+
+        # Upper anatomical ceiling: strictly below nose tip in front, sweeping up to sideburns at |th|>=64
+        v_ceil_front = min(v_nose_bot + 0.015 * D, -0.44 * D)
+        v_ceil_side = 0.06 * D
+        t_side = np.clip((np.abs(th_im) - 46.0) / 30.0, 0.0, 1.0)
+        v_ceil = (1.0 - t_side) * v_ceil_front + t_side * v_ceil_side
+
+        zone = (
+            valid & (~other_lbl) & (~gl_m) & (~pr_m) & (~ear_m) & (~nose_tip_m)
+            & (np.abs(th_im) <= 104.0) & (v_im <= v_ceil)
+        )
+        if zone.sum() < 200:
+            report[pid] = {"status": "skipped_empty_zone"}
+            continue
+
+        # Hair-texture micro-roughness (bearded clay has fine micro-creases; smooth cheeks & lips are flat!)
+        cr_clip = np.clip(cr, 0.0, 14.0)
+        cr_tex = cv2.GaussianBlur(cr_clip.astype(np.float32), (0, 0), max(1.5, 0.035 * D * ppm))
+        t_tex = float(np.percentile(cr_tex[cheek_ref], 85)) + 0.25 if cheek_ref.sum() > 30 else 0.45
+
+        g = maxflow.Graph[float]()
+        nodes = g.add_grid_nodes((H_im, W_im))
+        T_c = max(0.6, float(np.percentile(cr_clip[zone], 90)) * 0.30)
+        cn = np.clip(cr_clip / T_c, 0.0, 6.0)
+        lam_b = 2.6
+        w_lr = lam_b * np.exp(-np.maximum(cn[:, :-1], cn[:, 1:])) + 0.08
+        w_ud = lam_b * np.exp(-np.maximum(cn[:-1, :], cn[1:, :])) + 0.08
+        g.add_grid_edges(nodes, weights=np.pad(w_lr, ((0, 0), (0, 1))),
+                         structure=np.array([[0, 0, 0], [0, 0, 1], [0, 0, 0]]), symmetric=True)
+        g.add_grid_edges(nodes, weights=np.pad(w_ud, ((0, 1), (0, 0))),
+                         structure=np.array([[0, 0, 0], [0, 0, 0], [0, 1, 0]]), symmetric=True)
+
+        BIG = 1e4
+        cap_fg = np.zeros((H_im, W_im), np.float64)
+        cap_bg = np.zeros((H_im, W_im), np.float64)
+
+        # Sculpted lower-lip cushion + mouth slit (stays skin — NEVER lip pinkness, ZERO black in mouth slit!)
+        lip_depth = 0.145 * D if not has_open_teeth else 0.20 * D
+        lip_top = (v_mouth + 0.040 * D) if not has_open_teeth else (v_teeth_lo + 0.02 * D)
+        # Follow the natural upward-curving smiling mouth corners (avoids clipping smile corners into a frown!)
+        t_lip_x = np.clip(np.abs(th_im) / max(th_mouth * 0.96, 10.0), 0.0, 1.0)
+        smile_lift = (0.065 * D * (t_lip_x * t_lip_x)) if not has_open_teeth else 0.0
+        lip_arch_bot = v_teeth_lo - lip_depth * np.sqrt(np.maximum(1.0 - t_lip_x * t_lip_x, 0.0)) + smile_lift
+        lip_arch_top = lip_top + smile_lift
+        lip_box = (
+            zone & (np.abs(th_im) < th_mouth * 0.96)
+            & (v_im <= lip_arch_top) & (v_im >= lip_arch_bot)
+        )
+        # Sub-lip chin zone (below the lower lip): only genuine bright smooth skin U-pockets stay skin!
+        sub_lip = zone & (np.abs(th_im) < 42.0) & (v_im < lip_arch_bot)
+        if lum is not None:
+            dL = sk_l - lum
+            cap_fg += np.where(zone & (dL > 44.0), 1.8 + 2.2 * np.clip((dL - 44.0) / 45.0, 0.0, 1.5), 0.0)
+            cap_fg += np.where(zone & (dL > 28.0) & ((rel > 0.015 * D) | (cr_tex > t_tex)), 1.6, 0.0)
+            # Below lower lip: on closed mouths (no sculpted U-pocket) OR shaded stubble dimples -> SOLID chin beard!
+            if has_open_teeth:
+                cap_fg += np.where(sub_lip & (dL >= 20.0), 3.4, 0.0)
+                cap_bg += np.where(sub_lip & (dL < 18.0) & (cr_tex <= t_tex * 1.15), 3.6, 0.0)
+            else:
+                # Closed mouth: cover WHOLE chin below lower lip solid (fixes chin-side skin patches!)
+                cap_fg += np.where(sub_lip & (dL >= 14.0), 3.8, 0.0)
+            cap_bg += np.where(zone & (~sub_lip) & (dL < 38.0), 1.4 + 2.4 * np.clip((38.0 - dL) / 28.0, 0.0, 1.5), 0.0)
+            cap_bg += np.where(zone & (~sub_lip) & (dL < 26.0) & (cr_tex <= t_tex), 2.5, 0.0)
+            # Lower lip & closed smile slit stay 100% skin (RULES 4.3: zero mouth black!)
+            cap_bg += np.where(lip_box, 5.0 if not has_open_teeth else 4.0, 0.0)
+            # Hard seeds
+            chin_seed = zone & (dL > 68.0) & (v_im < v_teeth_lo - lip_depth) & (np.abs(th_im) < 60.0)
+            if chin_seed.sum() >= 30:
+                cap_fg += np.where(chin_seed, BIG, 0.0)
+        else:
+            is_b = (lm == bcol) | (lm == black_idx)
+            cap_fg += np.where(zone & is_b, 3.0, 0.0) + np.where(zone & (rel > 0.018 * D), 1.2, 0.0)
+            cap_bg += np.where(zone & (~is_b) & (rel <= 0.018 * D), 3.0, 0.0)
+            cap_bg += np.where(lip_box & (~is_b), 4.0, 0.0)
+
+        cap_bg += np.where(~zone, BIG, 0.0)
+        g.add_grid_tedges(nodes, cap_fg, cap_bg)
+        g.maxflow()
+        M_raw = (g.get_grid_segments(nodes) == False) & zone
+
+        if M_raw.sum() < int(0.15 * D * D * ppm * ppm):
+            report[pid] = {"status": "skipped_small_mask"}
+            continue
+
+        # 4. Smooth Designed Curves & Zero-Hole Solid Beard Construction!
+        k_br = max(3, int(round(0.08 * D * ppm)) | 1)
+        M_br = cv2.morphologyEx(M_raw.astype(np.uint8), cv2.MORPH_CLOSE,
+                                cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k_br, k_br))) > 0
+        lb_b, n_b = ndi.label(M_br & zone)
+        if not n_b:
+            report[pid] = {"status": "skipped_empty_comp"}
+            continue
+        main_id = 1 + int(np.argmax(ndi.sum(M_raw, lb_b, range(1, n_b + 1))))
+        M_body = (lb_b == main_id) & (M_raw | (M_br & (v_im < v_teeth_lo - lip_depth)))
+
+        # 4b. Identify the ONE mouth/lower-lip cutout opening and fill EVERY OTHER interior hole!
+        M_fill = ndi.binary_fill_holes(M_body | (other_lbl & (v_im < v_mouth - 0.25 * D)))
+        holes = M_fill & (~M_body) & (~other_lbl)
+        mouth_anchor = (
+            (np.abs(th_im) < th_mouth * 0.95)
+            & (v_im <= lip_top + 0.02 * D) & (v_im >= v_teeth_lo - lip_depth - 0.04 * D)
+        )
+        lb_h, n_h = ndi.label(holes | (pr_m & mouth_anchor) | (lip_box if not has_open_teeth else False))
+        M_mouth_cut = np.zeros((H_im, W_im), bool)
+        if n_h > 0:
+            m_ids = np.unique(lb_h[mouth_anchor & (lb_h > 0)])
+            if len(m_ids):
+                best_m = int(m_ids[int(np.argmax([int((lb_h == mi).sum()) for mi in m_ids]))])
+                M_mouth_cut = (lb_h == best_m) & (~other_lbl)
+                # Keep under-lip U-pocket ONLY when genuinely bright smooth bare skin (open-teeth U-pocket)!
+                if lum is not None:
+                    dL = sk_l - lum
+                    pocket_bright = M_mouth_cut & (v_im < lip_arch_bot) & (dL < 18.0) & (cr_tex <= t_tex * 1.15)
+                    has_u_pocket = has_open_teeth and ((pocket_bright.sum() / (ppm * ppm)) > (0.045 * D * D))
+                    if not has_u_pocket:
+                        # Solid chin beard: lower-lip cutout is strictly the clean smooth almond lip_box!
+                        M_mouth_cut = lip_box.copy()
+                r_mo = max(2, int(round(0.022 * D * ppm)))
+                k_mo = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_mo + 1, 2 * r_mo + 1))
+                M_mouth_cut = cv2.morphologyEx(M_mouth_cut.astype(np.uint8), cv2.MORPH_OPEN, k_mo) > 0
+                M_mouth_cut = cv2.morphologyEx(M_mouth_cut.astype(np.uint8), cv2.MORPH_CLOSE, k_mo) > 0
+                M_mouth_cut = ndi.gaussian_filter(M_mouth_cut.astype(np.float32), max(1.5, 0.022 * D * ppm)) > 0.5
+                if not has_open_teeth and M_mouth_cut.any():
+                    mc_cols = np.flatnonzero(M_mouth_cut.any(0))
+                    if len(mc_cols) >= 12:
+                        m_top = np.full(W_im, np.nan)
+                        m_bot = np.full(W_im, np.nan)
+                        for ci in mc_cols:
+                            ys = np.flatnonzero(M_mouth_cut[:, ci])
+                            m_top[ci] = float(v_im[ys[0], ci])
+                            m_bot[ci] = float(v_im[ys[-1], ci])
+                        c0, c1 = int(mc_cols[0]), int(mc_cols[-1]) + 1
+                        vm_c = np.isfinite(m_top[c0:c1])
+                        sig_m = max(2.5, 4.5 * cm["arc_per_deg"] * ppm)
+                        mt_s = _smooth_1d_valid(m_top[c0:c1], vm_c, sigma_px=sig_m, med_px=7)
+                        mb_s = _smooth_1d_valid(m_bot[c0:c1], vm_c, sigma_px=sig_m, med_px=7)
+                        M_mouth_new = np.zeros_like(M_mouth_cut)
+                        for idx_i, ci in enumerate(range(c0, c1)):
+                            if mt_s[idx_i] > mb_s[idx_i] + 0.02 * D:
+                                M_mouth_new[:, ci] = (v_im[:, ci] <= mt_s[idx_i]) & (v_im[:, ci] >= mb_s[idx_i])
+                        M_mouth_cut = ndi.gaussian_filter(M_mouth_new.astype(np.float32), max(1.5, 0.018 * D * ppm)) > 0.5
+
+        M_design = M_fill & (~M_mouth_cut) & (~other_lbl) & (~ear_m) & (~gl_m) & (~pr_m)
+
+        # 4c. Smooth Designed Upper Cheek, Moustache, AND Lower Jaw Curves in Cylindrical (theta, v)!
+        th_1d = th_im[0, :]
+        v_1d = v_im[:, 0]
+        col_has = np.zeros(W_im, bool)
+        v_top_raw = np.full(W_im, np.nan, np.float64)
+        col_bot_has = np.zeros(W_im, bool)
+        v_bot_raw = np.full(W_im, np.nan, np.float64)
+        for c_i in range(W_im):
+            th_c = float(th_1d[c_i])
+            if abs(th_c) > 96.0:
+                continue
+            ys = np.flatnonzero(M_design[:, c_i])
+            if len(ys) < 4:
+                continue
+            v_t = float(v_1d[ys[0]])
+            y_above = max(0, ys[0] - max(3, int(round(0.05 * D * ppm))))
+            if abs(th_c) <= 88.0 and v_t < v_ceil[ys[0], c_i] - 0.02 * D and (not ear_m[y_above:ys[0], c_i].any()):
+                col_has[c_i] = True
+                v_top_raw[c_i] = v_t
+            # Also track free lower jaw edge where beard meets bare neck skin (not collar other_lbl!)
+            y_b = int(ys[-1])
+            y_below = min(H_im, y_b + max(3, int(round(0.06 * D * ppm))))
+            if y_b < H_im - 4 and (not other_lbl[y_b:y_below, c_i].any()) and (valid[y_b:y_below, c_i].mean() > 0.6):
+                col_bot_has[c_i] = True
+                v_bot_raw[c_i] = float(v_1d[y_b])
+
+        th_mc = th_mouth + 3.0
+        sig_cheek_px = max(4.0, 8.0 * cm["arc_per_deg"] * ppm)   # ~8 deg smooth designed curve -> wiggle <= 0.10!
+        sig_mst_px = max(2.5, 4.8 * cm["arc_per_deg"] * ppm)
+        v_top_sm = v_top_raw.copy()
+
+        mst_cols = col_has & (np.abs(th_1d) <= th_mc + 4.0)
+        if mst_cols.sum() >= 8:
+            c_idx = np.flatnonzero(mst_cols)
+            c0, c1 = int(c_idx[0]), int(c_idx[-1]) + 1
+            seg = _smooth_1d_valid(v_top_raw[c0:c1], mst_cols[c0:c1], sigma_px=sig_mst_px, med_px=9)
+            v_top_sm[c0:c1] = np.where(mst_cols[c0:c1], seg, v_top_sm[c0:c1])
+
+        flank_curves = {}
+        for sgn, key in ((-1, "L"), (1, "R")):
+            fcols = col_has & (sgn * th_1d >= th_mc - 2.0) & (sgn * th_1d <= 87.0)
+            if fcols.sum() >= 10:
+                c_idx = np.flatnonzero(fcols)
+                c0, c1 = int(c_idx[0]), int(c_idx[-1]) + 1
+                seg = _smooth_1d_valid(v_top_raw[c0:c1], fcols[c0:c1], sigma_px=sig_cheek_px, med_px=13)
+                flank_curves[key] = (c0, c1, fcols[c0:c1], seg)
+                v_top_sm[c0:c1] = np.where(fcols[c0:c1], seg, v_top_sm[c0:c1])
+
+        if "L" in flank_curves and "R" in flank_curves:
+            v_mir = v_top_sm[::-1]
+            both_f = col_has & col_has[::-1] & (np.abs(th_1d) >= th_mc) & (np.abs(th_1d) <= 84.0)
+            if both_f.any():
+                diff_lr = np.clip(0.45 * (v_mir - v_top_sm), -0.04 * D, 0.04 * D)
+                v_top_sm = np.where(both_f, v_top_sm + diff_lr, v_top_sm)
+                all_c = col_has & (np.abs(th_1d) <= 86.0)
+                if all_c.sum() >= 12:
+                    c_idx = np.flatnonzero(all_c)
+                    c0, c1 = int(c_idx[0]), int(c_idx[-1]) + 1
+                    seg = _smooth_1d_valid(v_top_sm[c0:c1], all_c[c0:c1], sigma_px=max(2.5, 3.8 * cm["arc_per_deg"] * ppm), med_px=5)
+                    v_top_sm[c0:c1] = np.where(all_c[c0:c1], seg, v_top_sm[c0:c1])
+
+        # Smooth free lower jaw curve v_bot_sm(theta) where beard meets bare neck skin (fixes yaw +-90 jaw!)
+        v_bot_sm = v_bot_raw.copy()
+        if col_bot_has.sum() >= 12:
+            c_idx = np.flatnonzero(col_bot_has)
+            c0, c1 = int(c_idx[0]), int(c_idx[-1]) + 1
+            seg_b = _smooth_1d_valid(v_bot_raw[c0:c1], col_bot_has[c0:c1],
+                                     sigma_px=max(4.0, 7.5 * cm["arc_per_deg"] * ppm), med_px=13)
+            v_bot_sm[c0:c1] = np.where(col_bot_has[c0:c1], seg_b, v_bot_sm[c0:c1])
+
+        # Rebuild M_smooth using smooth upper AND lower curves!
+        M_smooth = M_design.copy()
+        for c_i in range(W_im):
+            if col_has[c_i] and np.isfinite(v_top_sm[c_i]):
+                vt = float(v_top_sm[c_i])
+                ys = np.flatnonzero(M_design[:, c_i])
+                if len(ys):
+                    vb = float(v_bot_sm[c_i]) if (col_bot_has[c_i] and np.isfinite(v_bot_sm[c_i])) else float(v_1d[ys[-1]])
+                    above = (v_im[:, c_i] > vt) & (v_im[:, c_i] <= v_ceil[:, c_i]) & zone[:, c_i]
+                    M_smooth[above, c_i] = False
+                    below = (v_im[:, c_i] <= vt) & (v_im[:, c_i] >= vb) & zone[:, c_i] & (~M_mouth_cut[:, c_i])
+                    M_smooth[below, c_i] = True
+            if col_bot_has[c_i] and np.isfinite(v_bot_sm[c_i]):
+                vb = float(v_bot_sm[c_i])
+                under_j = (v_im[:, c_i] < vb) & zone[:, c_i]
+                M_smooth[under_j, c_i] = False
+
+        # Ensure nozzle-safe continuous join at mouth corners (|th| in [th_mouth-2, th_mouth+9])
+        r_join = max(2, int(round(0.032 * D * ppm)))
+        k_jn = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_join + 1, 2 * r_join + 1))
+        corner_band = (
+            zone & (~M_mouth_cut)
+            & (np.abs(th_im) >= max(14.0, th_mouth - 2.0)) & (np.abs(th_im) <= th_mouth + 10.0)
+            & (v_im >= v_teeth_lo - 0.16 * D) & (v_im <= v_teeth_hi + 0.14 * D)
+        )
+        M_closed_c = cv2.morphologyEx(M_smooth.astype(np.uint8), cv2.MORPH_CLOSE, k_jn) > 0
+        M_smooth = np.where(corner_band, M_closed_c, M_smooth)
+
+        # Ensure sideburn-to-cheek join (|th| in [64, 96]): bridge narrow skin gaps to upper sideburn hair!
+        sb_band = zone & (np.abs(th_im) >= 64.0) & (np.abs(th_im) <= 96.0) & (v_im <= -0.10 * D) & (v_im >= v_mouth - 0.55 * D)
+        k_sb = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(round(0.07 * D * ppm)) | 1),) * 2)
+        M_sb_cl = cv2.morphologyEx((M_smooth | (valid & (lm == bcol) & (v_im > -0.25 * D) & (np.abs(th_im) >= 66.0))).astype(np.uint8),
+                                   cv2.MORPH_CLOSE, k_sb) > 0
+        M_smooth = np.where(sb_band & (~ear_m), M_sb_cl, M_smooth)
+
+        # Extend M_for_sdf behind collar (other_lbl below mouth) so the smooth SDF NEVER recedes away from the collar!
+        collar_m = other_lbl & (v_im < v_mouth - 0.25 * D)
+        k_col = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(5, int(round(0.10 * D * ppm)) | 1),) * 2)
+        collar_near_beard = (cv2.dilate(M_smooth.astype(np.uint8), k_col) > 0) & collar_m
+        M_for_sdf = M_smooth | collar_near_beard
+
+        # Smooth cylindrical SDF (0.28 mm smooth radius guarantees low wiggle across bumpy hair-strand sculpt!)
+        sd_beard = _mask_sdf(M_for_sdf, ppm, smooth_mm=max(0.28, 0.020 * D))
+        Rm_fill = cm["Rm_fill"]
+
+        def eval_beard_cyl(P):
+            uc, thc, vc, rc = _cyl_project(P, hd, cm)
+            inb = (
+                (np.abs(thc) <= 102.0)
+                & (vc >= cm["v_lo"] * D + 0.3)
+                & (vc <= -0.06 * D)
+            )
+            dd = np.full(len(P), 99.0, np.float32)
+            rm_s = np.full(len(P), -99.0, np.float32)
+            if inb.any():
+                dd[inb] = _sample_img(sd_beard, uc[inb], vc[inb] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                rm_s[inb] = _sample_img(Rm_fill, uc[inb], vc[inb] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+            ok = inb & (rc - rm_s < 0.14 * D) & (rc - rm_s > -0.26 * D)
+            return ok, dd, thc, vc, rc, rm_s
+
+        # 5. Watertight 3D Cylindrical cut_split (ZERO grazing smear at yaw +-60 / +-90!)
+        arr_keys = list(arrays.keys())
+        per_cur = arrays["person"]
+        gl_cur = arrays["glasses"]
+        pr_cur = arrays["prot"]
+        pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+        other_f = (L != skin_idx) & (L != bcol)
+        v_ok = np.zeros(len(V), bool)
+        v_ok[F[pm_c & ~other_f].ravel()] = True
+        v_ok[F[gl_cur | pr_cur | other_f].ravel()] = False
+        vm = np.flatnonzero(v_ok)
+        n_cut = 0
+        s_cut_bd = None
+        nv_pre_bd = len(V)
+        if len(vm):
+            ok_v, dd_v, th_v, v_v, _, _ = eval_beard_cyl(V[vm])
+            # Cut ONLY along the free skin-beard boundary (not deep inside collar/sideburn top)
+            cut_ok = ok_v & (np.abs(dd_v) < 0.22 * D) & (v_v <= -0.10 * D)
+            if cut_ok.any():
+                s = np.full(len(V), np.nan, np.float64)
+                s[vm[cut_ok]] = dd_v[cut_ok]
+                non_null_keys = [k for k in arr_keys if arrays[k] is not None]
+                arr_list = [L] + [arrays[k] for k in non_null_keys]
+                V, F, arr_out, n_cut = cut_split(V, F, s, arr_list, tmin=0.06)
+                L = arr_out[0]
+                for idx_k, k_nm in enumerate(non_null_keys):
+                    arrays[k_nm] = arr_out[1 + idx_k]
+                s_cut_bd = np.full(len(V), np.nan, np.float64)
+                s_cut_bd[:nv_pre_bd] = s
+                s_cut_bd[nv_pre_bd:] = 0.0
+
+        # 6. Paint smooth solid beard, clean cheek stubble dots, and complete chin underside to collar!
+        cen = V[F].mean(1)
+        per_cur = arrays["person"]
+        gl_cur = arrays["glasses"]
+        pr_cur = arrays["prot"]
+        hk_cur = arrays["hair"]
+        pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+        other_f = (L != skin_idx) & (L != bcol)
+        fsel = np.flatnonzero(pm_c & ~gl_cur & ~pr_cur & ~other_f)
+        n_painted = 0
+        n_cleaned = 0
+        if len(fsel):
+            ok_f, dd_f, th_f, v_f, rc_f, rm_f = eval_beard_cyl(cen[fsel])
+            if s_cut_bd is not None:
+                sv_f = s_cut_bd[F[fsel]]
+                all_fin = np.all(np.isfinite(sv_f), axis=1)
+                dd_f = np.where(all_fin, sv_f.mean(1), dd_f)
+            # Also verify face is NOT on the ear mask!
+            in_ear = np.zeros(len(fsel), bool)
+            if ok_f.any():
+                uc_f, _, _, _ = _cyl_project(cen[fsel[ok_f]], hd, cm)
+                ear_s = _sample_img(ear_m.astype(np.float32), uc_f, v_f[ok_f] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                in_ear[ok_f] = ear_s > 0.35
+
+            paint_in = ok_f & (~in_ear) & (dd_f < 0.0) & (L[fsel] == skin_idx)
+            L[fsel[paint_in]] = bcol
+            n_painted = int(paint_in.sum())
+            arrays["beard"][fsel[ok_f & (~in_ear) & (dd_f < 0.0)]] = True
+
+            # Clean stray beard stubble dots outside the smooth cheek/mouth curve (never touch hair mass or sideburns!)
+            cheek_clean = (
+                ok_f & (dd_f >= 0.0) & (dd_f < 0.30 * D)
+                & (v_f < -0.22 * D) & (np.abs(th_f) < 84.0)
+                & (~hk_cur[fsel]) & (L[fsel] == bcol)
+            )
+            # Also clean any stray black specks on ears inside beard band!
+            ear_clean = ok_f & in_ear & (v_f < -0.15 * D) & (L[fsel] == bcol)
+            clean_all = cheek_clean | ear_clean
+            L[fsel[clean_all]] = skin_idx
+            n_cleaned = int(clean_all.sum())
+
+            # Chin underside completion: for faces tucked under the chin (below v_mouth - 0.35*D, rad < Rm)
+            # that are dark beard texture (or enclosed between beard and collar), fill any residual skin patches!
+            if face_rgb is not None and arrays.get("parent") is not None:
+                under_cand = (
+                    (np.abs(th_f) < 85.0) & (v_f < v_mouth - 0.35 * D) & (v_f >= cm["v_lo"] * D)
+                    & (rc_f <= rm_f - 0.18 * D) & (rc_f >= r_ch - 0.72 * D) & (L[fsel] == skin_idx)
+                )
+                if under_cand.any():
+                    u_fids = fsel[under_cand]
+                    u_lum = face_rgb[arrays["parent"][u_fids]].astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
+                    u_dark = u_lum < (sk_l - 48.0)
+                    if u_dark.any():
+                        L[u_fids[u_dark]] = bcol
+                        arrays["beard"][u_fids[u_dark]] = True
+                        n_painted += int(u_dark.sum())
+
+        # 7. Moustache overhanging-underside completion (ONLY on open-teeth overhanging moustaches like white_tee_jeans!)
+        n_m_under = 0
+        if has_open_teeth:
+            cen = V[F].mean(1)
+            per_cur = arrays["person"]
+            pr_cur = arrays["prot"]
+            pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+            d_m = cen - hd["origin"][None]
+            um = d_m @ hd["right"]; vm_c = d_m @ hd["up"]; hm_c = d_m @ hd["normal"]
+            mous_box = (
+                pm_c & (np.abs(um) < 0.65 * D)
+                & (vm_c > v_teeth_lo) & (vm_c < v_mouth + 0.42 * D)
+                & (hm_c > -0.35 * D) & ~pr_cur
+            )
+            mous_b = mous_box & (L == bcol)
+            if mous_b.sum() > 150:
+                corner_z = mous_box & (np.abs(um) > 0.22 * D) & (np.abs(um) < 0.58 * D)
+                m_added = _grow_pad_walls_3d(
+                    V, F, L, mous_b, corner_z | mous_b, hd["normal"], hd["right"], hd["up"],
+                    bcol, skin_idx, D, crease_deg=30.0, max_rings=9, underside_only=True,
+                )
+                if m_added.any():
+                    V, F, L, arrays, n_m_under = _smooth_cut_3d_mask(
+                        V, F, L, arrays, mous_b, m_added, corner_z | mous_b, bcol, smooth_iters=2
+                    )
+
+        # 8. Measure exact beard wiggle & chin skin islands on the 3D result!
+        cen = V[F].mean(1)
+        per_cur = arrays["person"]
+        pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+        _, th_a, v_a, _ = _cyl_project(cen, hd, cm)
+        b_zone_f = np.flatnonzero(pm_c & (np.abs(th_a) < 92.0) & (v_a < -0.18 * D) & (v_a > cm["v_lo"] * D))
+        b_wig = 0.0
+        chin_isl = 0
+        if len(b_zone_f) > 50:
+            topo_b = B.Topo(V, F, b_zone_f)
+            rg_b = B.raggedness(topo_b, L[b_zone_f], skin_idx, bcol)
+            b_wig = float(rg_b.get("wiggle", 0.0))
+            # Count any enclosed skin islands inside chin/jaw below lower lip!
+            ccf, caf, clab = B.components(topo_b, L[b_zone_f])
+            nb_b = np.bincount(np.r_[topo_b.fa, topo_b.fb], minlength=topo_b.nf)
+            edge_c = set(np.unique(ccf[nb_b < 3]).tolist())
+            for ci in range(len(caf)):
+                if ci in edge_c or clab[ci] != skin_idx or caf[ci] < 0.05:
+                    continue
+                cf_ids = b_zone_f[ccf == ci]
+                # Chin skin island = skin island entirely below lower lip (v_max < v_teeth_lo - 0.22*D) and |th| < 75
+                if float(v_a[cf_ids].max()) < v_teeth_lo - 0.22 * D and float(np.abs(th_a[cf_ids]).max()) < 78.0:
+                    chin_isl += 1
+
+        if debug_dir is not None:
+            debug_dir.mkdir(parents=True, exist_ok=True)
+            vis = tm[..., ::-1].copy() if tm is not None else cv2.cvtColor(np.clip(cr * 25, 0, 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
+            for m_, col in ((M_raw, (255, 160, 0)), (sd_beard < 0.0, (0, 255, 0)), (ear_m, (255, 0, 255))):
+                cn, _ = cv2.findContours(m_.astype(np.uint8), cv2.RETR_TREE, cv2.CHAIN_APPROX_NONE)
+                cv2.drawContours(vis, cn, -1, col, 1)
+            cv2.imwrite(str(debug_dir / f"beard_{pid}.jpg"), vis)
+
+        report[pid] = {
+            "status": "traced", "d_chin": round(d_chin, 3), "d_jaw": round(d_jaw, 3),
+            "v_mouth_D": round(v_mouth / D, 3), "th_mouth_deg": round(th_mouth, 1),
+            "cut_tris": int(n_cut), "painted_faces": int(n_painted),
+            "cleaned_stubble": int(n_cleaned), "moustache_underside": int(n_m_under),
+            "beard_wiggle_rad_mm": round(b_wig, 4), "chin_skin_islands": int(chin_isl),
+        }
+        print(f"  [beard] {pid}: cut={n_cut} paint={n_painted} clean={n_cleaned} "
+              f"wiggle={b_wig:.3f} chin_isl={chin_isl}", flush=True)
+
+    return V, F, L, arrays, report
+
+
+# ------------------------------------------------------------------ Stage 5: Cylindrical Cheek & Temple Hairline (EXP-G7) ---
+def stage5_hairline(V, F, L, arrays, heads, person_order, face_rgb, style,
+                    skin_idx, black_idx, white_idx, debug_dir: Path | None = None):
+    """Sculpt-step cheek, temple, sideburn & forehead hairline tracer in cylindrical (theta, v) (EXP-G7).
+
+    - Works for any hair colour (black, brown, silver, etc.) via 3D RGB distance + sculpted radial step + concave crease.
+    - Hard-protects glasses rims & full temple arms (0 faces of glasses ever touched!), eyes, brows, teeth, beard, ears.
+    - Cuts watertight directly in cylindrical (theta, v) so yaw +-60 / +-90 have ZERO grazing-angle projection smear.
+    """
+    report = {}
+    for pid, hd in heads.items():
+        pidx = person_order.index(pid) if (person_order and pid in person_order) else None
+        cm = _cyl_head_maps(V, F, L, face_rgb, arrays, pidx, hd, style=style,
+                            th_max=128.0, v_lo=-1.28, v_hi=1.56)
+        if cm is None:
+            report[pid] = {"status": "skipped_nomap"}
+            continue
+
+        Rm, cr, rel, valid = cm["Rm"], cm["cr"], cm["rel"], cm["valid"]
+        lm, tm, gl_m, pr_m, bd_m, rad_n_m = cm["lm"], cm["tm"], cm["gl_m"], cm["pr_m"], cm["bd_m"], cm["rad_n_m"]
+        th_im, v_im, ppm, D = cm["th_im"], cm["v_im"], cm["ppm"], cm["D"]
+        H_im, W_im = Rm.shape
+
+        hcol = _dominant_hair_label(V, F, L, arrays, pidx, hd, skin_idx, white_idx, black_idx)
+        lum = (tm.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)) if tm is not None else None
+
+        # Reference mid-cheek skin RGB & upper-scalp hair RGB (works for black, brown, silver, red!)
+        cheek_ref = (
+            valid & (np.abs(th_im) > 14.0) & (np.abs(th_im) < 46.0)
+            & (v_im > -0.58 * D) & (v_im < -0.18 * D) & (rad_n_m > 0.40) & (lm == skin_idx)
+        )
+        if cheek_ref.sum() < 40:
+            cheek_ref = valid & (np.abs(th_im) < 50.0) & (v_im > -0.60 * D) & (v_im < 0.25 * D) & (lm == skin_idx)
+        scalp_ref = valid & (v_im > 0.50 * D) & (lm == hcol) & (~gl_m) & (~pr_m)
+        if scalp_ref.sum() < 40:
+            scalp_ref = valid & (lm == hcol) & (~gl_m) & (~pr_m) & (~bd_m)
+        if cheek_ref.sum() < 20 or scalp_ref.sum() < 40:
+            report[pid] = {"status": "skipped_noref"}
+            continue
+
+        sk_l = float(np.median(lum[cheek_ref])) if lum is not None else 160.0
+        ear_m = _detect_ear_mask_cyl(cm, skin_idx, sk_l)
+        other_lbl = valid & (lm != skin_idx) & (lm != hcol)
+
+        # Extra glasses-arm ridge guard: on glasses wearers, also protect any horizontal protruding arm bar
+        # extending rearward from gl_m (even if early labels miscoloured the rear arm silver/hair!).
+        gl_arm_m = np.zeros((H_im, W_im), bool)
+        if gl_m.any():
+            k_ga = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(round(0.03 * D * ppm)) | 1),) * 2)
+            gl_dil = cv2.dilate(gl_m.astype(np.uint8), k_ga) > 0
+            arm_bar = valid & (np.abs(th_im) >= 52.0) & (np.abs(v_im) <= 0.22 * D) & (rel > 0.055 * D)
+            lb_a, _ = ndi.label(arm_bar | gl_dil)
+            k_ids = np.unique(lb_a[gl_m & (lb_a > 0)])
+            if len(k_ids):
+                gl_arm_m = np.isin(lb_a, k_ids) & valid
+        gl_prot = gl_m | gl_arm_m
+
+        # 3D RGB colour affinity p_hair in [-1, +1] (+1 = hair, -1 = skin)
+        p_hair = None
+        if tm is not None:
+            sk_rgb = np.median(tm[cheek_ref].astype(np.float32), axis=0)
+            hr_rgb = np.median(tm[scalp_ref].astype(np.float32), axis=0)
+            d_sep = float(np.linalg.norm(hr_rgb - sk_rgb))
+            tf = tm.astype(np.float32)
+            d_sk = np.linalg.norm(tf - sk_rgb[None, None, :], axis=2)
+            d_hr = np.linalg.norm(tf - hr_rgb[None, None, :], axis=2)
+            p_hair = np.clip((d_sk - d_hr) / max(d_sep, 28.0), -1.0, 1.0)
+
+        # Clean initial hair mask H0: keep main scalp/side-hair mass (drops detached cheek/temple specks & front-face silver moustaches!)
+        front_face_excl = (np.abs(th_im) < 46.0) & (v_im < 0.24 * D)
+        H_raw = valid & (lm == hcol) & (~gl_prot) & (~pr_m) & (~bd_m) & (~ear_m) & (~front_face_excl)
+        lb0, n0 = ndi.label(H_raw)
+        H0 = np.zeros((H_im, W_im), bool)
+        if n0 > 0:
+            sz0 = ndi.sum(H_raw, lb0, range(1, n0 + 1))
+            min_hair_px = int(0.05 * D * D * ppm * ppm)
+            for ci in range(1, n0 + 1):
+                comp = lb0 == ci
+                # Keep main hair components or side-lock components touching scalp/sides
+                if sz0[ci - 1] >= min_hair_px or (comp & ((v_im > 0.70 * D) | (np.abs(th_im) > 98.0))).any():
+                    H0 |= comp
+        if H0.sum() < int(0.10 * D * D * ppm * ppm):
+            report[pid] = {"status": "skipped_nohair"}
+            continue
+
+        # Also catch enclosed skin holes/slivers inside H0 (e.g. r5.B1, r5.B2, r5.S1, r5.N4, r13-mom-4!)
+        # CRITICAL: NEVER include bd_m (beard!) here or binary_fill_holes will treat the lower lip as a "hole"!
+        H0_closed = ndi.binary_fill_holes(H0 | gl_prot | other_lbl)
+        front_face_excl = (np.abs(th_im) < 46.0) & (v_im < 0.24 * D)
+        skin_holes = (
+            H0_closed & (~H0) & valid & (lm == skin_idx)
+            & (~ear_m) & (~pr_m) & (~gl_prot) & (~bd_m) & (~front_face_excl)
+        )
+        lb_sh, n_sh = ndi.label(skin_holes)
+        small_skin_holes = np.zeros((H_im, W_im), bool)
+        max_hole_px = int(0.50 * D * D * ppm * ppm)
+        for ci in range(1, n_sh + 1):
+            comp = lb_sh == ci
+            if comp.sum() <= max_hole_px and not (comp & cheek_ref).any():
+                small_skin_holes |= comp
+
+        # Tight sculpting band around the existing hair-skin boundary (+ enclosed skin holes)
+        r_b = max(4, int(round(0.18 * D * ppm)))
+        k_b = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_b + 1, 2 * r_b + 1))
+        H0_dil = cv2.dilate((H0 | small_skin_holes).astype(np.uint8), k_b) > 0
+        S0_mask = valid & (lm == skin_idx) & (~ear_m) & (~small_skin_holes)
+        S0_dil = cv2.dilate(S0_mask.astype(np.uint8), k_b) > 0
+
+        # Work zone: temples, forehead hairline, sideburns & cheek hairlocks (NEVER front mouth/eyes!)
+        v_bot_hl = -0.95 * D
+        band = (
+            ((H0_dil & S0_dil) | small_skin_holes)
+            & valid & (~other_lbl) & (~gl_prot) & (~pr_m) & (~bd_m) & (~ear_m) & (~front_face_excl)
+            & (np.abs(th_im) <= 124.0) & (v_im >= v_bot_hl) & (v_im <= 1.50 * D)
+        )
+        if band.sum() < 100:
+            report[pid] = {"status": "skipped_noband"}
+            continue
+
+        # 2. Concave-Crease + Radial-Step + 3D-RGB PyMaxflow inside `band`!
+        cr_clip = np.clip(cr, 0.0, 14.0)
+        g = maxflow.Graph[float]()
+        nodes = g.add_grid_nodes((H_im, W_im))
+        T_c = max(0.6, float(np.percentile(cr_clip[band], 90)) * 0.30)
+        cn = np.clip(cr_clip / T_c, 0.0, 6.0)
+        lam_h = 3.2
+        w_lr = lam_h * np.exp(-np.maximum(cn[:, :-1], cn[:, 1:])) + 0.10
+        w_ud = lam_h * np.exp(-np.maximum(cn[:-1, :], cn[1:, :])) + 0.10
+        g.add_grid_edges(nodes, weights=np.pad(w_lr, ((0, 0), (0, 1))),
+                         structure=np.array([[0, 0, 0], [0, 0, 1], [0, 0, 0]]), symmetric=True)
+        g.add_grid_edges(nodes, weights=np.pad(w_ud, ((0, 1), (0, 0))),
+                         structure=np.array([[0, 0, 0], [0, 0, 0], [0, 1, 0]]), symmetric=True)
+
+        BIG = 1e4
+        cap_fg = np.zeros((H_im, W_im), np.float64)
+        cap_bg = np.zeros((H_im, W_im), np.float64)
+
+        # Hair locks stand proud (rel > rel_hi) above smooth cheeks!
+        # Below eye level (v < -0.20*D), shaded cheek skin under overhanging hair has rel <= 0 -> NEVER paint hair!
+        rel_hi = max(0.18, 0.020 * D)
+        lower_cheek = band & (v_im < -0.20 * D)
+        if p_hair is not None:
+            # Upper temples & forehead: colour + radial step
+            up_b = band & (~lower_cheek)
+            cap_fg += np.where(up_b & (p_hair > 0.05), 1.6 + 2.6 * np.clip(p_hair, 0.0, 1.0), 0.0)
+            cap_fg += np.where(up_b & (rel > rel_hi) & (p_hair > -0.25), 1.8, 0.0)
+            # Lower cheek hair locks: require RAISED hair clay (rel > 0.8*rel_hi) OR already H0 with strong hair colour!
+            # Blocks cast shadows on flat/recessed lower cheeks from turning into black blotches!
+            cap_fg += np.where(lower_cheek & (rel > 0.8 * rel_hi) & (p_hair > -0.10), 2.4 + 1.8 * np.clip(p_hair, 0.0, 1.0), 0.0)
+            cap_fg += np.where(lower_cheek & H0 & (p_hair > 0.35) & (rel > 0.0), 2.2, 0.0)
+            cap_bg += np.where(lower_cheek & (rel <= 0.6 * rel_hi) & (~H0), 3.4, 0.0)
+            # Enclosed skin slivers inside hair locks get strong fill bias
+            cap_fg += np.where(small_skin_holes & ((rel > 0.4 * rel_hi) | (p_hair > -0.20)), 2.8, 0.0)
+            cap_bg += np.where(band & (p_hair < -0.05), 1.6 + 2.6 * np.clip(-p_hair, 0.0, 1.0), 0.0)
+            cap_bg += np.where(up_b & (rel <= 0.4 * rel_hi) & (p_hair < 0.08), 2.2, 0.0)
+        else:
+            cap_fg += np.where(band & H0, 2.2, 0.0) + np.where(band & (rel > rel_hi), 2.0, 0.0)
+            cap_bg += np.where(band & (~H0) & (rel <= rel_hi), 2.8, 0.0)
+
+        # Hard boundary conditions outside `band`
+        deep_hair = H0 & (~band)
+        deep_skin = (S0_mask & (~band)) | ear_m | pr_m | front_face_excl | (~valid)
+        cap_fg += np.where(deep_hair, BIG, 0.0)
+        cap_bg += np.where(deep_skin | other_lbl | bd_m | gl_prot, BIG, 0.0)
+        g.add_grid_tedges(nodes, cap_fg, cap_bg)
+        g.maxflow()
+        M_raw = (g.get_grid_segments(nodes) == False) & valid
+
+        # 3. Clean Connected Hair Mass + Zero Skin Slivers + Smooth Designed Hairline Curve!
+        M_hair = np.where(band, M_raw, H0)
+        lb_f, n_f = ndi.label(M_hair | (gl_prot & H0_dil))
+        if n_f > 0:
+            keep_ids = []
+            min_keep_px = int(0.06 * D * D * ppm * ppm)
+            for ci in range(1, n_f + 1):
+                comp = (lb_f == ci) & M_hair
+                if comp.sum() >= min_keep_px or (comp & ((v_im > 0.70 * D) | (np.abs(th_im) > 100.0))).any():
+                    keep_ids.append(ci)
+            if keep_ids:
+                M_hair = M_hair & np.isin(lb_f, keep_ids)
+
+        # Fill ONLY small enclosed skin holes inside M_hair (NEVER union bd_m!)
+        M_h_fill = ndi.binary_fill_holes(M_hair | gl_prot | other_lbl)
+        rem_holes = M_h_fill & (~M_hair) & band & (~front_face_excl)
+        lb_rh, n_rh = ndi.label(rem_holes)
+        for ci in range(1, n_rh + 1):
+            comp = lb_rh == ci
+            if comp.sum() <= max_hole_px and not (comp & cheek_ref).any():
+                M_hair |= comp
+
+        # Smooth morphological open/close to eliminate spiky sawtooth teeth & sub-0.5mm strand wiggles!
+        r_sm = max(3, int(round(0.028 * D * ppm)))
+        k_sm = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r_sm + 1, 2 * r_sm + 1))
+        # Bridge across outer-temple gl_prot & bd_m ONLY for SDF so hairline stays flush against glasses arms & beard!
+        k_adj = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(5, int(round(0.06 * D * ppm)) | 1),) * 2)
+        h_adj = cv2.dilate(M_hair.astype(np.uint8), k_adj) > 0
+        gl_temple = gl_prot & (np.abs(th_im) >= 55.0)
+        bridge_mask = (gl_temple | bd_m | other_lbl) & h_adj
+        M_for_sm = M_hair | bridge_mask
+        M_sm = cv2.morphologyEx(M_for_sm.astype(np.uint8), cv2.MORPH_OPEN, k_sm) > 0
+        M_sm = cv2.morphologyEx(M_sm.astype(np.uint8), cv2.MORPH_CLOSE, k_sm) > 0
+        M_for_sdf = M_sm
+
+        # Smooth cylindrical SDF (0.46 mm smooth radius -> wiggle <= 0.12 rad/mm across sculpted hair strands!)
+        sd_hair = _mask_sdf(M_for_sdf, ppm, smooth_mm=max(0.46, 0.034 * D))
+        Rm_fill = cm["Rm_fill"].astype(np.float32)
+
+        def eval_hair_cyl(P):
+            uc, thc, vc, rc = _cyl_project(P, hd, cm)
+            inb = (
+                (np.abs(thc) <= 122.0)
+                & (vc >= v_bot_hl + 0.3)
+                & (vc <= 1.50 * D)
+            )
+            dd = np.full(len(P), 99.0, np.float32)
+            rm_s = np.full(len(P), -99.0, np.float32)
+            bn_s = np.zeros(len(P), np.float32)
+            if inb.any():
+                dd[inb] = _sample_img(sd_hair, uc[inb], vc[inb] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                rm_s[inb] = _sample_img(Rm_fill, uc[inb], vc[inb] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                bn_s[inb] = _sample_img(band.astype(np.float32), uc[inb], vc[inb] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+            # ONE unified visible-sheet shell (identical for cut_split AND painting -> ZERO un-cut overhang cliffs or hidden strands!)
+            ok = inb & (bn_s > 0.20) & (rc >= rm_s - 0.10 * D) & (rc <= rm_s + 0.10 * D)
+            return ok, dd, thc, vc, rc, rm_s
+
+        # 4. Watertight 3D Cylindrical cut_split (HARD-PROTECTING glasses, prot, beard, other_lbl!)
+        arr_keys = list(arrays.keys())
+        per_cur = arrays["person"]
+        gl_cur = arrays["glasses"]
+        pr_cur = arrays["prot"]
+        bd_cur = arrays["beard"] if arrays.get("beard") is not None else np.zeros(len(F), bool)
+        pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+        other_f = (L != skin_idx) & (L != hcol)
+        v_ok = np.zeros(len(V), bool)
+        v_ok[F[pm_c & ~other_f].ravel()] = True
+        v_ok[F[gl_cur | pr_cur | bd_cur | other_f].ravel()] = False
+        vm = np.flatnonzero(v_ok)
+        n_cut = 0
+        s_cut_hl = None
+        nv_pre_hl = len(V)
+        if len(vm):
+            ok_v, dd_v, _, _, rc_v, rm_v = eval_hair_cyl(V[vm])
+            cut_ok = ok_v & (np.abs(dd_v) < 0.18 * D)
+            if cut_ok.any():
+                s = np.full(len(V), np.nan, np.float64)
+                s[vm[cut_ok]] = dd_v[cut_ok]
+                non_null_keys = [k for k in arr_keys if arrays[k] is not None]
+                arr_list = [L] + [arrays[k] for k in non_null_keys]
+                V, F, arr_out, n_cut = cut_split(V, F, s, arr_list, tmin=0.06)
+                L = arr_out[0]
+                for idx_k, k_nm in enumerate(non_null_keys):
+                    arrays[k_nm] = arr_out[1 + idx_k]
+                s_cut_hl = np.full(len(V), np.nan, np.float64)
+                s_cut_hl[:nv_pre_hl] = s
+                s_cut_hl[nv_pre_hl:] = 0.0
+
+        # 5. Paint smooth hairline & clean ear/temple specks (ZERO glasses-arm paint & ZERO overhang skin smear!)
+        cen = V[F].mean(1)
+        per_cur = arrays["person"]
+        gl_cur = arrays["glasses"]
+        pr_cur = arrays["prot"]
+        bd_cur = arrays["beard"] if arrays.get("beard") is not None else np.zeros(len(F), bool)
+        pm_c = (per_cur == pidx) if (per_cur is not None and pidx is not None) else np.ones(len(F), bool)
+        other_f = (L != skin_idx) & (L != hcol)
+        gl_before_sum = int(gl_cur.sum())
+        gl_labels_before = L[gl_cur].copy() if gl_before_sum else None
+
+        fsel = np.flatnonzero(pm_c & ~gl_cur & ~pr_cur & ~bd_cur & ~other_f)
+        n_to_hair = 0
+        n_to_skin = 0
+        if len(fsel):
+            ok_f, dd_f, th_f, v_f, rc_f, rm_f = eval_hair_cyl(cen[fsel])
+            if s_cut_hl is not None:
+                sv_f = s_cut_hl[F[fsel]]
+                all_fin = np.all(np.isfinite(sv_f), axis=1)
+                dd_f = np.where(all_fin, sv_f.mean(1), dd_f)
+            in_ear = np.zeros(len(fsel), bool)
+            in_gl_arm = np.zeros(len(fsel), bool)
+            outward_f = np.ones(len(fsel), bool)
+            if ok_f.any():
+                ok_idx = np.flatnonzero(ok_f)
+                uc_f, _, _, _ = _cyl_project(cen[fsel[ok_idx]], hd, cm)
+                ear_s = _sample_img(ear_m.astype(np.float32), uc_f, v_f[ok_idx] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                in_ear[ok_idx] = ear_s > 0.35
+                if gl_arm_m.any():
+                    ga_s = _sample_img(gl_arm_m.astype(np.float32), uc_f, v_f[ok_idx] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                    in_gl_arm[ok_idx] = ga_s > 0.25
+                # Guard hair undersides from to_skin stripping (only strip outward-facing grazing/front faces!)
+                ok_fids = fsel[ok_idx]
+                _, N_ok, _ = speed.face_geometry(V, F[ok_fids])
+                q_o = cen[ok_fids] - cm["c_cyl"][None]
+                xo, yo = q_o @ hd["right"], q_o @ hd["normal"]
+                ro = np.maximum(np.hypot(xo, yo), 1e-6)
+                rdir_o = (xo / ro)[:, None] * hd["right"][None] + (yo / ro)[:, None] * hd["normal"][None]
+                rn_o = (N_ok * rdir_o).sum(1)
+                outward_f[ok_idx] = rn_o >= 0.18
+
+            # Also fill deep-groove enclosed skin holes strictly inside the hair mass (never at open hairline overhangs!)
+            deep_hole_fill = np.zeros(len(fsel), bool)
+            if small_skin_holes.any():
+                uc_all, th_all, v_all, rc_all = _cyl_project(cen[fsel], hd, cm)
+                in_hl_box = (np.abs(th_all) <= 122.0) & (v_all >= v_bot_hl + 0.3) & (v_all <= 1.50 * D) & (L[fsel] == skin_idx)
+                if in_hl_box.any():
+                    h_idx = np.flatnonzero(in_hl_box)
+                    hs_v = _sample_img(small_skin_holes.astype(np.float32), uc_all[h_idx], v_all[h_idx] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                    rm_h = _sample_img(Rm_fill, uc_all[h_idx], v_all[h_idx] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                    sd_h = _sample_img(sd_hair, uc_all[h_idx], v_all[h_idx] - cm["v_mid"], cm["half_u"], cm["half_v"], ppm)
+                    deep_hole_fill[h_idx] = (hs_v > 0.35) & (sd_h < -0.02 * D) & (rc_all[h_idx] >= rm_h - 0.30 * D) & (rc_all[h_idx] <= rm_h + 0.12 * D)
+
+            free = ok_f & (~in_ear) & (~in_gl_arm)
+            to_hair = (free & (dd_f < 0.0) & (L[fsel] == skin_idx)) | deep_hole_fill
+            to_skin = free & outward_f & (dd_f >= 0.0) & (dd_f < 0.22 * D) & (L[fsel] == hcol)
+            # Clean any stray hair specks sitting directly on protruding ears (fixes r5.G2, G4, r6.G1!)
+            ear_sp = ok_f & in_ear & (~in_gl_arm) & (L[fsel] == hcol)
+            L[fsel[to_hair]] = hcol
+            L[fsel[to_skin | ear_sp]] = skin_idx
+            n_to_hair = int(to_hair.sum())
+            n_to_skin = int((to_skin | ear_sp).sum())
+
+        gl_touched = int((L[gl_cur] != gl_labels_before).sum()) if gl_before_sum else 0
+
+        # 6. Measure exact hairline wiggle in temple/forehead/cheek zone!
+        _, th_a, v_a, _ = _cyl_project(cen, hd, cm)
+        hl_zone_f = np.flatnonzero(pm_c & (np.abs(th_a) < 108.0) & (v_a > -0.95 * D) & (v_a < 1.18 * D) & ~gl_cur & ~pr_cur & ~bd_cur)
+        hl_wig = 0.0
+        if len(hl_zone_f) > 50:
+            topo_h = B.Topo(V, F, hl_zone_f)
+            rg_h = B.raggedness(topo_h, L[hl_zone_f], skin_idx, hcol)
+            hl_wig = float(rg_h.get("wiggle", 0.0))
+
+        if debug_dir is not None:
+            debug_dir.mkdir(parents=True, exist_ok=True)
+            vis = tm[..., ::-1].copy() if tm is not None else cv2.cvtColor(np.clip(cr * 25, 0, 255).astype(np.uint8), cv2.COLOR_GRAY2BGR)
+            for m_, col in ((H0, (255, 160, 0)), (sd_hair < 0.0, (0, 255, 0)), (gl_prot, (0, 255, 255)), (ear_m, (255, 0, 255))):
+                cn, _ = cv2.findContours(m_.astype(np.uint8), cv2.RETR_TREE, cv2.CHAIN_APPROX_NONE)
+                cv2.drawContours(vis, cn, -1, col, 1)
+            cv2.imwrite(str(debug_dir / f"hairline_{pid}.jpg"), vis)
+
+        report[pid] = {
+            "status": "traced", "hair_label": int(hcol),
+            "cut_tris": int(n_cut), "to_hair": int(n_to_hair), "to_skin": int(n_to_skin),
+            "glasses_touched": int(gl_touched), "hairline_wiggle_rad_mm": round(hl_wig, 4),
+        }
+        print(f"  [hairline] {pid}: hcol={hcol} cut={n_cut} +hair={n_to_hair} +skin={n_to_skin} "
+              f"gl_touch={gl_touched} wiggle={hl_wig:.3f}", flush=True)
 
     return V, F, L, arrays, report
 
@@ -2012,7 +3442,7 @@ def _clean_face_micro_islands(V, F, L, arrays, heads, person_order, max_area_mm2
     for pid, hd in heads.items():
         pidx = person_order.index(pid) if (person_order and pid in person_order) else None
         pm = (per == pidx) if (per is not None and pidx is not None) else np.ones(len(F), bool)
-        fids = np.flatnonzero(pm & (np.linalg.norm(cen - hd["origin"][None], axis=1) < 1.9 * hd["interocular_mm"]) & ~gl)
+        fids = np.flatnonzero(pm & (np.linalg.norm(cen - hd["origin"][None], axis=1) < 2.45 * hd["interocular_mm"]) & ~gl)
         if len(fids) < 20:
             continue
         Fs = F[fids]
@@ -2030,11 +3460,14 @@ def _clean_face_micro_islands(V, F, L, arrays, heads, person_order, max_area_mm2
                 directed=False,
             )
             ca = np.bincount(cc, weights=af, minlength=nc)
-            # Exclude submesh boundary components
+            # Exclude submesh boundary components and protected components (catchlights, eyes, brows, teeth!)
             nb = np.bincount(np.r_[fa, fb], minlength=len(fids))
             edge_c = np.unique(cc[nb < 3])
             small = (ca < max_area_mm2) & (ca > 0.0)
             small[edge_c] = False
+            if arrays.get("prot") is not None:
+                prot_c = np.bincount(cc, weights=arrays["prot"][fids].astype(np.float64), minlength=nc) > 0
+                small &= ~prot_c
             sids = np.flatnonzero(small)
             if not len(sids):
                 break
@@ -2069,9 +3502,14 @@ def _clean_face_micro_islands(V, F, L, arrays, heads, person_order, max_area_mm2
 # ------------------------------------------------------------------ main pipeline ---
 def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, person_order=None,
                    face_rgb=None, parent=None, ref_heads=None, teeth_people=None, glasses_people=None,
-                   stages=("eyes", "brows", "teeth"), overrides: dict | None = None,
-                   debug_dir: Path | None = None):
+                   stages=("eyes", "brows", "teeth", "beard", "hairline"), overrides: dict | None = None,
+                   debug_dir: Path | None = None, allow_no_rgb: bool = False, rgb_source: str = "in_memory"):
     """Run the unified face-tracing pipeline on an in-memory mesh -> (V2, F2, L2, arrays, report)."""
+    if face_rgb is None and not allow_no_rgb:
+        raise ValueError(
+            "run_face_trace requires per-face texture RGB (`face_rgb`). "
+            "Pass `face_rgb` or set `allow_no_rgb=True` for synthetic tests only."
+        )
     t0 = time.time()
     V = np.asarray(V, np.float64)
     F = np.asarray(F, np.int64)
@@ -2144,9 +3582,11 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
         "prot": np.zeros(len(F), bool),
         "glasses": glasses_keep,
         "hair": hair_keep,
+        "beard": np.zeros(len(F), bool),
     }
     report = {
         "style": style,
+        "rgb_source": rgb_source,
         "heads_detected": list(heads.keys()),
         "glasses_faces": int(glasses_keep.sum()),
         "hair_faces": int(hair_keep.sum()),
@@ -2169,11 +3609,24 @@ def run_face_trace(V, F, L, palette_hexes, names, style="pixar", person=None, pe
         V, F, L, arrays, rep_t = stage3_teeth_and_mouth(
             V, F, L, arrays, heads, person_order, face_rgb, teeth_people,
             skin_idx, black_idx, white_idx, debug_dir=debug_dir,
+            do_moustache_underside=("beard" not in stages),
         )
         report["teeth"] = rep_t
+    if "beard" in stages:
+        V, F, L, arrays, rep_bd = stage4_beard(
+            V, F, L, arrays, heads, person_order, face_rgb, style,
+            skin_idx, black_idx, white_idx, debug_dir=debug_dir,
+        )
+        report["beard"] = rep_bd
+    if "hairline" in stages:
+        V, F, L, arrays, rep_hl = stage5_hairline(
+            V, F, L, arrays, heads, person_order, face_rgb, style,
+            skin_idx, black_idx, white_idx, debug_dir=debug_dir,
+        )
+        report["hairline"] = rep_hl
 
-    # Post-cut local micro-island sweep inside edited face zones (< 0.10 mm2; safe for all catchlights!)
-    report["micro_slivers_cleaned"] = _clean_face_micro_islands(V, F, L, arrays, heads, person_order, max_area_mm2=0.10)
+    # Post-cut local micro-island sweep inside edited face zones (< 0.24 mm2; protected catchlights/eyes skipped!)
+    report["micro_slivers_cleaned"] = _clean_face_micro_islands(V, F, L, arrays, heads, person_order, max_area_mm2=0.24)
 
     # Stage 4: Self-audit (topology + symmetry + flags for targeted fallback if anything looks off!)
     _, _, cnt = meshops.unique_edges(F, len(V))
@@ -2214,11 +3667,13 @@ def main(argv=None):
     ap.add_argument("--labels", type=Path, help="optional separate initial labels .npy")
     ap.add_argument("--person", type=Path, help="optional per-face person id .npy")
     ap.add_argument("--person-order", help="comma list of person ids matching person.npy indices")
-    ap.add_argument("--rgb", type=Path, help="optional per-base-face RGB .npy")
+    ap.add_argument("--rgb", type=Path, help="optional per-base-face RGB .npy (auto-discovered if omitted)")
+    ap.add_argument("--glb", type=Path, help="optional textured .glb to sample per-face RGB when no face_rgb.npy/npz rgb exists")
+    ap.add_argument("--allow-no-rgb", action="store_true", help="allow running without texture RGB (synthetic tests only)")
     ap.add_argument("--frames", type=Path, help="optional JSON head frames (else auto-detected via multi-yaw)")
     ap.add_argument("--teeth", default="", help="comma list of person ids that show teeth")
     ap.add_argument("--glasses", default="", help="comma list of person ids wearing glasses")
-    ap.add_argument("--stages", default="eyes,brows,teeth")
+    ap.add_argument("--stages", default="eyes,brows,teeth,beard,hairline")
     ap.add_argument("--overrides", type=Path, help="optional per-head JSON overrides when self-audit flags a fallback")
     ap.add_argument("--report", type=Path)
     ap.add_argument("--debug-dir", type=Path)
@@ -2235,12 +3690,14 @@ def main(argv=None):
         person = pb if len(pb) == len(F) else pb[parent]
     elif "person" in z.files:
         person = np.asarray(z["person"], np.int8)
-    face_rgb = None
-    if args.rgb and args.rgb.is_file():
-        face_rgb = np.load(args.rgb)
-    elif "rgb" in z.files:
-        rv = np.asarray(z["rgb"])
-        face_rgb = rv if len(rv) == len(F) else rv[F].mean(1).astype(np.uint8)
+    try:
+        face_rgb, parent, rgb_source = resolve_face_rgb(
+            args.src, z, V, F, parent, rgb_path=args.rgb, glb_path=args.glb, allow_no_rgb=args.allow_no_rgb
+        )
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    print(f"  [rgb] source={rgb_source}", flush=True)
 
     hexes = MD.read_palette(args.palette)
     names = [x.strip() for x in args.names.split(",")]
@@ -2260,6 +3717,7 @@ def main(argv=None):
         V, F, L, hexes, names, style=args.style, person=person, person_order=person_order,
         face_rgb=face_rgb, parent=parent, ref_heads=ref_heads, teeth_people=teeth_set,
         glasses_people=glasses_set, stages=stages, overrides=overrides, debug_dir=args.debug_dir,
+        allow_no_rgb=args.allow_no_rgb, rgb_source=rgb_source,
     )
 
     args.dst.parent.mkdir(parents=True, exist_ok=True)
