@@ -216,3 +216,10 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   splitted family of 6 because there were 6 peoples" -> my mistake: the couple was split by the old 2026-12-01 rule
   without running the planner on the whole couple. Added to RULES 5.6 + memory pause-before-split.
 - 2026-12-05 ~17:50 couple one-plate READY file made (1 pause at 79.0 mm head 3 Purple -> White, 15 h 59, gate PASS).
+- 2026-12-05 ~17:05 "no not like this the same way it come from tripo the same way we printed family of 3 why you
+  spliting them even in same place please stop hallucinating" + "i mean oone piece like this not spilitted in plate
+  please see how we manage couples and family before we never did splitting we only did it for family 6" + "But who
+  said you to split never split before asking me" -> RULES 5.6 + CLAUDE.md + memory: never split without asking; one
+  piece as from Tripo. Couple rebuilt as ONE PIECE (turn 20 + tilt -45, 1 stop T3 purple -> white); the side-by-side
+  file was deleted.
+- 2026-12-05 ~18:30 couple ONE PIECE READY sent (turn 20 + tilt 45, 1 pause 85.65 mm T3 Purple -> White, 15 h 25).

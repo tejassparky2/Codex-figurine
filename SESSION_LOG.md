@@ -2234,3 +2234,23 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Orca "Potentially lost branch!, critical: 1" (tree support): the bride's own file shows the same, not new.
 - Preview renders/one_plate/hero_front.png: white eyes + teeth on both, purple only on the sherwani.
 - The 77 MB file cannot go to the owner's phone (30 MB limit): desktop app only.
+
+## 2026-12-05 ~18:30 couple ONE PIECE as Tripo made it (owner: never split without asking)
+- Owner rejected the side-by-side one-plate file (groom moved 28 mm): "the same way it come from tripo ... never split
+  before asking me". Deleted it. Rule saved (RULES 5.6, CLAUDE.md, memory pause-before-split).
+- Whole couple unmoved (r6 parts back in place; their only cut is a 70 mm2 face at the gown hem / groom shoe, z ~12):
+  NO 4-head plan at turn 0 for any tilt -60..+30 (groom collar purple overlaps the eyes' white: at -45, 32.7 mm2 of
+  purple reaches 90.72 mm where white starts). `tools/orient_scan.py`: turn about Z 10-40 deg + tilt -30..-60 = 1 stop.
+  Chosen turn 20 + tilt -45: window 82.7-88.6 mm, faces up-ness groom 0.49 / bride 0.63 (turn 0: 0.47 / 0.77).
+- First file failed print_gate (10,680 non-manifold edges: the two glue caps touching). `tools/rejoin_cut.py`: drop
+  14,184 cap faces, weld the cut loops (1,370 exact twins + 6 within 0.175 mm), 6 collapsed faces dropped -> 0 open,
+  0 non-manifold edges, 5,160,760 faces.
+- `one_plate_npz.py --in-place --turn 20` -> `rejoin_cut.py` -> `fig.py export --tilt -45` (T1 Yellow, T2 Black, T3
+  Purple -> Pure White at 85.65 mm, T4 Apricot) -> `tilt_project.py --pause 85.65:3` ->
+  models/print_ready/Couple-OnePiece-130mm-U1-tilt45-READY.3mf (enforcer 35,994 faces / 3,665.5 mm2).
+  verify_3mf PASS; print_gate --slice PASS; Orca CLI 720 layers all 0.16, 1 M600 at Z 85.64 (12 h 37 into the print),
+  15 h 25, 184.1 g (Yellow 76.5, Black 44.9, Purple/White 39.7, Apricot 23.1). 4 "Potentially lost branch" tree-support
+  warnings (bride's own file had 1): owner to look at the supports in Orca.
+- Preview renders/one_piece/hero_front.png: one piece, holding hands, white eyes + teeth on both.
+- Codex round 5 (cf9bbf9) re-checked: 26/43 confirmed with the frozen circles. Gemini round 3 (c4b8bfc) re-checked:
+  21/43 on gem2_b0 and gem2_d800 (parts130 npz). Next: combine Gemini face_trace into combine/f1 (expected union ~32).

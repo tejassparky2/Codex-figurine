@@ -14,7 +14,7 @@ The owner does not like hand-painting (2026-12-01, family 70th colouring: "Color
 
 **How to apply, in this order, before ever leaving a colour to paint** (order changed by the owner 2026-12-05: "If pause possible please always go for pause and swap before split"):
 1. Add filament swaps at pauses, planned at the print tilt with `scripts/pause_plan.py` (min-pause planner), for the whole model / all people together on one plate. Look for the "absent ... can swap" gaps.
-2. Only if no pause plan exists: split the figure into parts that each fit the 4 heads. Use separate bodies Tripo already made, or cut at contacts with `figurine-split`. Glue the parts onto the separately printed base.
+2. Re-plan the turn/tilt of the whole piece. NEVER split without asking the owner (2026-12-05); with his OK only: split the figure into parts that each fit the 4 heads. Use separate bodies Tripo already made, or cut at contacts with `figurine-split`. Glue the parts onto the separately printed base.
 3. Re-plan the tilt or a part's orientation so the colours separate by height.
 4. Merge a colour into a near shelf colour only if the owner agrees, for example gold border to yellow.
 5. Hand-paint only what is still left, and list it with its area in mm² in the print notes.
