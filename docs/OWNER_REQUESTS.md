@@ -196,3 +196,9 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 ~14:00 couple r6 renders (gate PASS 43/43): "Ok" -> READY files.
 - 2026-12-05 ~14:10 "Save the lesson" -> docs/SCULPT_TRACE_METHOD.md (designed line where no crease; section 4 PC
   memory/crash lessons) + memory pc-memory-crashes.
+- 2026-12-05 ~14:45 "give next family member to print ... first give me next print ready file of family after girl then
+  yes combine" -> boy READY file (pause 48.4 head 2 Tan -> Black), then the combine (combine/f1, b0 25/43).
+- 2026-12-05 ~15:00 (boy in Orca) "the hand height glue height propostion all perfect right?" -> yes: slice matched
+  (442 layers, pause layer 245); the hand is mom's hand, printed on the boy on purpose.
+- 2026-12-05 ~15:30 "Well quality perfection first then speed don't kill quality for speed both important but quality
+  first" -> rule in docs/SPEED_QUALITY_CHALLENGE.md (goal + scoring), memory quality-first-then-speed.

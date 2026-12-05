@@ -2174,3 +2174,8 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - LESSON: editing a running bash runner garbles the steps still to come (combo_b0's post-gate steps broke when
   run_fast_combo.sh was edited mid-run). Copy to a new file, never edit in place while it runs.
 - Codex round 5 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Codex round 5".
+
+## 2026-12-05: Owner rule: quality first, then speed
+- "Well quality perfection first then speed don't kill quality for speed both important but quality first".
+- Added to docs/SPEED_QUALITY_CHALLENGE.md (goal + scoring: seconds only compared between runs with equal or better
+  quality), an addendum for Gemini round 3 / Codex round 5, memory quality-first-then-speed (+ docs/claude_memory).

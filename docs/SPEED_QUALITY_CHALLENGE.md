@@ -13,6 +13,14 @@ From a coloured-texture mesh to a gated print file in **10 minutes or less** wit
 
 Quality is then confirmed by the owner in 1 round, not 5.
 
+**Quality first, then speed** (owner, 2026-12-05: "Well quality perfection first then speed don't kill quality for
+speed both important but quality first"):
+- A speed change is kept only if every quality number stays equal or better on every job: fixtures (none lost),
+  undeclared leaks, unprotected islands, print subgates, and the close-ups from all sides.
+- Never trade a fixture, a leak or a visible edge for seconds. When a time target and a quality target conflict, miss
+  the time target and say so.
+- Work order in every round: quality items first, speed items after.
+
 ## Where we start (couple, measured 2026-12-05, F1 trial)
 
 | Run | Fixtures (of 43) | Undeclared leaks >= 0.5 mm2 | Gate | Time, colour to gate |
@@ -66,7 +74,7 @@ What the fast pass still gets wrong, by fixture:
   1. gate PASS (`fig.py gate --slice`);
   2. fixtures passed of 43 (`circles.py check`);
   3. undeclared autocheck leaks (lower is better);
-  4. total seconds in `times.tsv` (lower is better).
+  4. total seconds in `times.tsv` (lower is better; only compared between runs with equal or better 1-3).
 - **Holdout.** The 43 fixtures are a TEST, never an input.
   - No coordinate from `circles.json` may appear in colouring code.
   - Model-specific code is allowed (owner 2026-12-04), but it goes in a job config file and is reported as such.
@@ -483,4 +491,14 @@ Start:
 6. Report in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks raw/reviewed, seconds) per run,
    with numbers and what failed. Update "Proposal for review", commit specific paths only, push codex/pipeline. Never
    commit meshes, renders or npz/npy.
+```
+
+## Addendum to Gemini round 3 and Codex round 5 (owner rule, 2026-12-05)
+
+```
+Owner rule, added to your current round: quality first, then speed. Do the quality items of your prompt first and
+the speed items last. Keep a speed change only if every quality number stays equal or better on every job: fixtures
+(none lost), undeclared leaks, unprotected islands, both print subgates, and the close-ups from all sides. If a time
+target (Gemini ~15 s face stage, Codex < 6 min run) would cost any quality, miss the time target and report it with
+numbers. See docs/SPEED_QUALITY_CHALLENGE.md "Quality first, then speed".
 ```

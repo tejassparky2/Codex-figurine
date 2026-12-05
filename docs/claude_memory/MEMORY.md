@@ -54,3 +54,4 @@
 - [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap, crop/splice); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)
 - [Printproof 3MF decoder](printproof-3mf-decoder.md) — installed C:\Users\tejas\tools\printproof: independent 3MF paint -> GLB check (matched our labels exactly) + G-code as-printed GLB; DitherForge rejected (dithers)
 - [PC memory crashes](pc-memory-crashes.md) — 2026-12-05 two Claude Code crashes at ~full commit memory; page file 16-32 GB; waitfor --ram 3, one heavy job each, gates in background, read all logs before re-running
+- [Quality first, then speed](quality-first-then-speed.md) — owner 2026-12-05: never trade a fixture/leak/edge for seconds; quality items first in every prompt
