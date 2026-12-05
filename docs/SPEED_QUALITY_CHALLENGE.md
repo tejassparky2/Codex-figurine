@@ -365,3 +365,62 @@ Start:
    with numbers. Then re-run your best version with face_bench.py on all 4 early jobs, update "PROPOSAL FOR MERGE",
    commit specific paths only, push gemini/pipeline. Never commit meshes, renders or npz/npy.
 ```
+
+## Codex round 4 (2026-12-05, after Codex round 3)
+
+Round 3 result (`codex/pipeline` 6239286; checked by Claude: pushed, `selftest_round3` 9/9 re-run here, times.tsv in
+`f1/round3_tuned_b0` shows cleanup 20.0 s wall / 18.6 s cpu, GPU 18 %):
+- Lane targets met on b0: cleanup 321.7 -> 18.6 cpu s (identical paint), parts under 1 M (bride 705,540, groom
+  951,624), 0 bride post-weld degenerates, both print subgates PASS, 0/0 undeclared leaks with the reviewed profile
+  (earring rim + top button declared; raw frozen check 1/1), fixtures 14 -> 15/43, none lost.
+- Not done: late family r15 weld withheld (32 nonmanifold edges); d800 lost the cuff check.
+- The 28 failing b0 fixtures by lane: face (Gemini) 12; jewellery, hands, watch (Claude) 10; clothes edges (Codex) 6.
+
+```
+Codex round 4. Round 3 hit your lane targets: the CUDA cleanup took 18.6 s CPU instead of 321.7 with identical paint
+on all 1,766,874 faces, both b0 parts are under 1 M triangles (bride 705,540, groom 951,624), the bride has 0 post-weld
+degenerates, both sliced print subgates pass, 0 undeclared leaks with the reviewed profile, and 15/43 with none lost.
+We re-ran selftest_round3 (9/9) and your times.tsv matches. Now: finish the weld at the source, then take the
+clothes-edge fixtures, still fast.
+
+Start:
+- git fetch origin; git merge origin/figurines.
+- Read docs/SPEED_QUALITY_CHALLENGE.md (shared rules, lanes, the "Codex round 4" and "Gemini round 3" notes),
+  docs/SCULPT_TRACE_METHOD.md (trace to the sculpt; where the sculpt has no crease, cut a designed line; count crumbs
+  after every cut), your docs/experiments/codex.md.
+- Work only in C:\Users\tejas\Documents\figurines-codex on codex/pipeline. Arm b0 only (d800 lost the cuff and kept a
+  30.02 mm2 island).
+- Memory: start every heavy step with scripts/f1/waitfor.py --ram 3 (--orca before slicing). One heavy run at a time.
+
+1. Weld at the source. Late family r15: 3,678 -> 338 degenerates, but 32 nonmanifold edges, so weld_safe withheld it.
+   Do what you proposed: in the conforming cut, merge corners that land in the same weld cell before triangulating.
+   Done = late family r15 with 0 nonmanifold edges, 0 post-weld degenerates, output NOT withheld, exact paint
+   readback, no fixture lost on the 4 jobs.
+
+2. Clothes and border edges (your lane: the colour-boundary cuts). These b0 fixtures still fail:
+   - r5.S3 groom neck flap (black 0 %);
+   - r5.S4 bride L strap (gold 48.3 %);
+   - r5.S7 hem toe (black 0.296 mm2);
+   - r6.G4 collar under the beard, his L (8.31 mm2 of other colours);
+   - r6.G6 jacket below the hands, by the buttons (gold 0.368 mm2);
+   - r6.G8 gown hem by the groom's shoe (gold 0.985 mm2).
+   Method: the family skin/clothes min-cut on the sculpt creases
+   (projects/family_70th_birthday/color_r14/s5_skin.py, snap.py, cut.py; costs = length in mm, cheap in a concave
+   crease). The approved couple round (projects/couple_gown_sherwani/color_r6/, REPORT.md) shows how each spot was
+   fixed by hand: make it general, with no job coordinates, and the same settings on every job.
+   Leave alone: the face fixtures (Gemini: G1, G5, G6, B2, N1, N4, r6.B1/B2/B4/G1/G2/G3) and the jewellery, hands and
+   watch fixtures (Claude: G9, B1, B3, B5, N5, N6, S6, r6.B5/B6/G7).
+
+3. Rule for every stage: no stage may raise autocheck >= 0.5 mm2 or unprotected islands on ANY of the 4 jobs, and no
+   fixture may be lost. Report a per-stage delta table per job.
+
+4. Declarations: put the reviewed profile (earring rim, top button) in a job file with one reason per entry. Always
+   report leaks both raw (frozen check) and reviewed. Never declare a real paint fault.
+
+5. Speed: the whole b0 pass, mesh to gated 3MF, must stay under 10 minutes. Today the gate alone is 182 s wall. Report
+   the total and every stage with scripts/bench.py (cpu_s, wall_s, others_pct).
+
+6. Report each run in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks raw/reviewed, seconds) and
+   what failed, with numbers. Update "Proposal for review", commit specific paths only, push codex/pipeline. Never
+   commit meshes, renders or npz/npy.
+```

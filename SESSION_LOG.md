@@ -2118,3 +2118,12 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Verdict: a better automatic FIRST pass than ours (F1 fast pass 13-16/43), far from production (r6 43/43). Merge
   candidates: eyes, brows, teeth, beard; hairline stays off until it stops adding leaks.
 - Round 3 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Gemini round 3".
+
+## 2026-12-05: Codex round 3 reviewed, round 4 prompt (Claude, main session)
+- Checked codex/pipeline 6239286: pushed, selftest_round3 9/9 here, f1/round3_tuned_b0/times.tsv cleanup 18.6 cpu s
+  (was 321.7), gate 182 s wall. b0 parts under 1 M, both print subgates PASS, 0/0 undeclared leaks (reviewed profile
+  declares earring rim + top button), 15/43, none lost. Late family weld still withheld (32 nonmanifold).
+- 28 b0 fixtures still fail: 12 face (Gemini), 10 jewellery/hands/watch (Claude lane, not started), 6 clothes edges
+  (given to Codex round 4).
+- Merge candidates once reviewed together: Codex CUDA cleanup + compact_paint + weld_safe; Gemini eyes/brows/teeth/beard.
+- Round 4 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Codex round 4".
