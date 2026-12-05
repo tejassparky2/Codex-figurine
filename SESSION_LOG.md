@@ -2203,3 +2203,12 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
   print-tilt-face-up + MEMORY.md (copied to docs/claude_memory).
 - Open: READY files already sent with the split (white tee jeans, boy, couple bride + groom) are not remade; remake
   any not yet printed if the owner asks.
+- ~16:50 owner: "white tee already printed". Remade the other split-layer READY files at 0.16 mm all the way, as NEW
+  files `*-READY-016.3mf` next to the old ones (old ones kept: never overwrite a file the owner may have opened).
+  Same commands as before without --fine-from. verify_3mf 4/4 PASS. Headless Snapmaker Orca slice, all layers 0.16:
+  | File | Layers | Time (was) | g | M600 |
+  |---|---|---|---|---|
+  | Family70 Boy | 499 | 5 h 22 (4 h 39) | 56.2 | 1 at Z 48.36 |
+  | Family70 Girl | 446 | 5 h 37 (4 h 50) | 57.0 | 0 |
+  | Couple Bride | 722 | 9 h 49 (8 h 09) | 125.5 | 0 |
+  | Couple Groom | 662 | 7 h 04 (6 h 11) | 79.0 | 1 at Z 76.2 |

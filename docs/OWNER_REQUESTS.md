@@ -207,3 +207,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   0.16 mm for the whole print (replaces 0.20 body / 0.16 face); tilt_project.py default --layer 0.16, --fine-from
   refused unless --mixed-layers. Files already sent with the split (white tee, boy, couple bride/groom) are not remade
   unless the owner asks.
+- 2026-12-05 ~16:50 "white tee already printed" -> remade boy, girl, bride, groom READY files at 0.16 mm all the way
+  (`*-READY-016.3mf`, old files kept).
