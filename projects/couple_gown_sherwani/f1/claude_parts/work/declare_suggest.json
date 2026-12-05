@@ -1,0 +1,7 @@
+{"_doc": "SUGGESTED additions to projects/couple_gown_sherwani/declared.json 'designed' (claude_parts lane did not edit declared.json)",
+ "designed": [
+  {"id": "groom.bangle_end_wall", "at": [8.72, -3.76, 62.45], "radius": 1.0, "kinds": ["strand"],
+   "_why": "the bride's left bangle stack (groom part) end wall beside the glue cap: real geometry, gold in the art and in r6; seen edge-on from a+90 it reads as a 0.86 mm2 gold strand between purple"},
+  {"id": "bride.earring_rim", "at": [-22.6, -9.77, 87.62], "radius": 0.8, "kinds": ["strand"],
+   "_why": "the earring medallion's own side wall seen edge-on at a+40 against the cheek: 0.64 mm2 (fast_b0 had 0.72 mm2 at the same spot)"}
+ ]}

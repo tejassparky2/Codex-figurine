@@ -2135,3 +2135,119 @@ bride 0; r5d (r3 teeth) same. Side-by-side art / r3 / r4 / r5: color/r5/base/com
 - Verdict: a better automatic FIRST pass than ours (F1 fast pass 13-16/43), far from production (r6 43/43). Merge
   candidates: eyes, brows, teeth, beard; hairline stays off until it stops adding leaks.
 - Round 3 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Gemini round 3".
+
+## 2026-12-05: Codex round 3 reviewed, round 4 prompt (Claude, main session)
+- Checked codex/pipeline 6239286: pushed, selftest_round3 9/9 here, f1/round3_tuned_b0/times.tsv cleanup 18.6 cpu s
+  (was 321.7), gate 182 s wall. b0 parts under 1 M, both print subgates PASS, 0/0 undeclared leaks (reviewed profile
+  declares earring rim + top button), 15/43, none lost. Late family weld still withheld (32 nonmanifold).
+- 28 b0 fixtures still fail: 12 face (Gemini), 10 jewellery/hands/watch (Claude lane, not started), 6 clothes edges
+  (given to Codex round 4).
+- Merge candidates once reviewed together: Codex CUDA cleanup + compact_paint + weld_safe; Gemini eyes/brows/teeth/beard.
+- Round 4 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Codex round 4".
+
+## 2026-12-05: Claude lane started (jewellery, hands, watch) with one Opus xhigh worker
+- Owner: "You also work on some improvements which helps and matters in subagent coordinator".
+- Worker brief: an automatic small-parts stage on the b0 fast pass (reuses f1/fast_b0), shape fits not front relief
+  (F1 section 4), own folder f1/claude_parts/ + new scripts/f1/ files, no edits to shared scripts or other worktrees.
+  Targets (all FAIL on fast_b0, 14/43): r5.G9 fingers, B5 left bangles, B1 earring top, B3 pendant, N5 forearm,
+  N6 thumb, S6 watch rim, r6.B5/B6 necklace, r6.G7 watch. No fixture lost, no new leaks/islands, <= 20 s, waitfor --ram 3.
+
+## 2026-12-05: Claude lane result: small-parts stage, fast pass b0 14 -> 25/43 (none lost)
+- Worker (Opus xhigh, ~72 min): f1/claude_parts/ (REPORT.md written by the coordinator from the hand-back).
+  `small_parts.py` + sp_hand / sp_watch / sp_necklace / sp_edge / sp_limb / sp_bangle / sp_earring, crop + splice,
+  15.5 s on b0. Shape fits, not front relief: wrist-axis bangle walls, watch ellipse/bezel fit, cylindrical arm map,
+  necklace watershed + grazing smoothing, earring relief cores + sandwich step.
+- Coordinator re-check: circles.py check out/t7 = 25/43, 11 won (G9 B5 B1 B3 N5 N6 S4 S6 r6.B5 r6.B6 r6.G7), 0 lost.
+  Gate: groom slice PASS, bride FAIL (same 4 weld degenerates as fast_b0), verify 2/2, readback PASS. Leaks
+  >= 0.5 mm2: bride 1 undeclared (earring rim, was 2), groom 2 undeclared (1 old + the bride's bangle end wall).
+- Seen: watch clean from all sides; bride arm skin (art: bare arms under the cape; fast_b0 had painted it gold);
+  necklace band + pendant follow the beads, one small gold spike up the neck front-left.
+- Open: anchors hand-placed per job in small_parts.json (needs intake/automatic anchors for new models);
+  run_fast_claude.sh not run end to end; combine with Codex round 3 (weld_safe fixes the bride slice, compact_paint
+  the groom > 1 M); 2 suggested declarations (work/declare_suggest.json).
+
+## 2026-12-05: Family boy READY file (owner: "first give me next print ready file of family after girl")
+- `projects/family_70th_birthday/models/print_ready/Family70-Boy-U1-tilt45-READY.3mf` (14.5 MB, SENT):
+  `tilt_project.py models/parts/Family70-Boy-U1.3mf models/parts/Family70-Grandpa-U1.3mf ... --tilt-x -45
+  --pause 48.4:2 --fine-from 46`. Face start: skin above 0.6 H -> min tilted z 48.62 (facez.py), fine from 46.
+  Pause 48.4 = middle of the -45 window 44.4-52.3 (PRINT_NOTES), head 2 Tan #C49A6C -> Black.
+- Fix: tilt_project.py crashed on the boy because his triangles list `paint_supports="8"` (glasses blockers) BEFORE
+  v1; `re.match` -> `re.search`. Blockers kept: 139,529 faces "8"; base enforcer 4,930 faces / 375.0 mm2 "4".
+- verify PASS incl. layer check. Headless slice: 230 x 0.20 + 212 x 0.16 = 442 layers, top 79.92, 4 h 39, 52.4 g
+  (White 16.9, Tan/Black 18.0, Apricot 15.2, Light blue 2.35), one M600 at layer Z 48.4. Heads T1 Pure White
+  #F4F4F2, T2 Tan #C49A6C -> Black, T3 Apricot Skin #DEA485, T4 Light blue #7FB2E5. Not opened in the GUI yet.
+- Family left: grandma (straight, 2 stops, sent without pauses in the file), mom (gate FAIL: soles 79.9 %, stripes).
+
+## 2026-12-05: First combine (Codex round 4 + Claude small parts): b0 25/43, both print subgates PASS
+- Owner: "then yes combine". Worktree C:\Users\tejas\Documents\figurines-combine, branch combine/f1 (pushed, b425444)
+  = master 221e0bb + origin/codex/pipeline 5f51f6a (SESSION_LOG conflict: kept master's).
+- Codex round 4 checked: round4_garment_b0 16/43, both print subgates PASS, 0/0 reviewed leaks, 347.6 s wall.
+- combo_b0 (full run): 24/43, print subgates PASS x2, bride 0 / groom 1 leak, 521.7 s wall under load (gate 312.7).
+  Stage scores: parts130_pre 14 -> small_parts 24 -> crease 24 (crease re-cut S6 watch rim 88 -> 65 % and r6.B5).
+- combo2_b0 (FROM_TAG=combo, + claude_parts/sp_protect.py: faces changed by small parts grown 0.6 mm, OR forehead
+  mask, passed to crease_cut --protect only): 25/43, r6.B5 back, none lost; print subgates PASS x2; bride 0 leaks,
+  groom 1 = the bride's bangle end wall on the groom part (real gold; worker's suggested declaration).
+- S6 watch rim 88.3 % (needs 95 %) already before the crease on the compacted mesh (passed on fast_b0): Codex r5 task.
+- LESSON: editing a running bash runner garbles the steps still to come (combo_b0's post-gate steps broke when
+  run_fast_combo.sh was edited mid-run). Copy to a new file, never edit in place while it runs.
+- Codex round 5 prompt: docs/SPEED_QUALITY_CHALLENGE.md "Codex round 5".
+
+## 2026-12-05: Owner rule: quality first, then speed
+- "Well quality perfection first then speed don't kill quality for speed both important but quality first".
+- Added to docs/SPEED_QUALITY_CHALLENGE.md (goal + scoring: seconds only compared between runs with equal or better
+  quality), an addendum for Gemini round 3 / Codex round 5, memory quality-first-then-speed (+ docs/claude_memory).
+
+## 2026-12-05: Recovered the Nov repo (tejassparky2/Figurine, ccr-1c4b82e1-glr44d, ef6b24e)
+- Owner: "Yes take and use them if useful why not".
+- docs/auto_coloring.md: appended the original EXP-002..015, which were missing (our log was rebuilt from a summary).
+  Whole original log: docs/research/figurine_repo_nov/auto_coloring_original_nov.md.
+- docs/research/figurine_repo_nov/: the research report + 5 notes + README. scripts/legacy/figurine_repo_nov/:
+  leak_fix, photo_match_report, measure_face_match, face_feature_labels, printable_cleanup (reference only).
+- Tested leak_fix's crease-fraction idea on combo2 (numbers in that README): not usable as a leak checker on b0
+  meshes (flags the real buttons, agrees with autocheck on 15/39 groom and 5/46 bride findings, misses strands).
+  It does support the bangle end-wall declaration (crease share 0.27-0.64).
+- Left out: old projection/segment colouring, nameplates, piggy banks, keychains, props, another user's AI memory files.
+
+## 2026-12-05 ~16:30: owner rule, all prints 0.16 mm (Claude)
+- Owner: "from now let all print in 0.16 only by saving 1 hours quality getting loss". Replaces the 2026-12-04 split
+  (0.20 body + 0.16 from the face up).
+- `projects/family_70th_birthday/color/tools_ac/tilt_project.py`: new `--layer` (default 0.16) sets layer_height for
+  the whole file (listed in different_settings_to_system only if it differs from the preset); `--fine-from` exits with
+  an error unless `--mixed-layers` is given.
+- Test: boy READY rebuilt in the scratchpad (tilt -45, pause 48.4:2, no --fine-from): verify_3mf PASS; Orca CLI slice
+  498 layers all 0.16, 1 M600, 5 h 22 min, 56.2 g (split file was 442 layers, 4 h 39: +43 min).
+- Updated: docs/RULES.md 5.13, CLAUDE.md, SCULPT_TRACE_METHOD, START_PROMPT, white_tee run_130.sh, memory
+  print-tilt-face-up + MEMORY.md (copied to docs/claude_memory).
+- Open: READY files already sent with the split (white tee jeans, boy, couple bride + groom) are not remade; remake
+  any not yet printed if the owner asks.
+- ~16:50 owner: "white tee already printed". Remade the other split-layer READY files at 0.16 mm all the way, as NEW
+  files `*-READY-016.3mf` next to the old ones (old ones kept: never overwrite a file the owner may have opened).
+  Same commands as before without --fine-from. verify_3mf 4/4 PASS. Headless Snapmaker Orca slice, all layers 0.16:
+  | File | Layers | Time (was) | g | M600 |
+  |---|---|---|---|---|
+  | Family70 Boy | 499 | 5 h 22 (4 h 39) | 56.2 | 1 at Z 48.36 |
+  | Family70 Girl | 446 | 5 h 37 (4 h 50) | 57.0 | 0 |
+  | Couple Bride | 722 | 9 h 49 (8 h 09) | 125.5 | 0 |
+  | Couple Groom | 662 | 7 h 04 (6 h 11) | 79.0 | 1 at Z 76.2 |
+
+## 2026-12-05 ~17:10 couple: can bride + groom print together on one plate? (owner "cant it be printed with pause and swap?")
+- `projects/couple_gown_sherwani/tools/couple_one_plate.py` (r6 parts, colours merged by hex, pause_plan min-pause
+  planner, margin 0.3). My first answer ("5 colours, no head left") was WRONG at the tilt:
+  - Tilt -45, both on one plate: **1 stop** (swaps 1). Heads: 1 black, 2 gold, 3 purple 4.2-75.2 -> WHITE 90.7-101.7,
+    4 skin. Stop window 75.5-90.4 mm (same stop count as the groom alone; the bride had 0).
+  - Upright (tilt 0): NO 4-head plan (purple to 89.5 overlaps white from 83.0).
+- Not built yet: tilt_project.py takes one part; a two-object plate needs a small change + a slice for time and
+  plate fit. Separate files remain the default (owner rule 2026-12-01: split per person, glue on the base).
+
+## 2026-12-05 ~17:50 couple ONE-PLATE READY file (owner: pause and swap before split)
+- `tools/one_plate_npz.py color_r6/out color_r6/one_plate/couple.npz` (groom moved +28.0 mm X for an 8 mm gap and
+  +24.69 mm Y so both have the same lowest point at -45; upright soles both z 0) -> `fig.py export ... --tilt -45
+  --no-gate` -> models/parts_one_plate: 1 pause at 79.0 mm (window 75.53-82.48), T1 Black, T2 Yellow, T3 Purple ->
+  Pure White, T4 Apricot. Labels identical to r6 (gate PASS 43/43); only the white moved from head 2 to head 3.
+- READY: `tilt_project.py ... models/print_ready/Couple-OnePlate-130mm-U1-tilt45-READY.3mf --tilt-x -45 --pause
+  79.0:3` (enforcer 39,125 faces = bride 32,995 + groom 6,130; plate 123.5 x 136.2 mm). verify_3mf PASS,
+  print_gate --slice PASS. Orca CLI: 722 layers all 0.16, 1 M600 at Z 79.08 (12 h 31 into the print), 15 h 59,
+  186.0 g (51.2 / 66.7 / 40.3 / 27.8). Separate files were 9 h 49 + 7 h 04 = 16 h 53 and 204.5 g.
+- Orca "Potentially lost branch!, critical: 1" (tree support): the bride's own file shows the same, not new.
+- Preview renders/one_plate/hero_front.png: white eyes + teeth on both, purple only on the sherwani.
+- The 77 MB file cannot go to the owner's phone (30 MB limit): desktop app only.

@@ -13,6 +13,14 @@ From a coloured-texture mesh to a gated print file in **10 minutes or less** wit
 
 Quality is then confirmed by the owner in 1 round, not 5.
 
+**Quality first, then speed** (owner, 2026-12-05: "Well quality perfection first then speed don't kill quality for
+speed both important but quality first"):
+- A speed change is kept only if every quality number stays equal or better on every job: fixtures (none lost),
+  undeclared leaks, unprotected islands, print subgates, and the close-ups from all sides.
+- Never trade a fixture, a leak or a visible edge for seconds. When a time target and a quality target conflict, miss
+  the time target and say so.
+- Work order in every round: quality items first, speed items after.
+
 ## Where we start (couple, measured 2026-12-05, F1 trial)
 
 | Run | Fixtures (of 43) | Undeclared leaks >= 0.5 mm2 | Gate | Time, colour to gate |
@@ -66,7 +74,7 @@ What the fast pass still gets wrong, by fixture:
   1. gate PASS (`fig.py gate --slice`);
   2. fixtures passed of 43 (`circles.py check`);
   3. undeclared autocheck leaks (lower is better);
-  4. total seconds in `times.tsv` (lower is better).
+  4. total seconds in `times.tsv` (lower is better; only compared between runs with equal or better 1-3).
 - **Holdout.** The 43 fixtures are a TEST, never an input.
   - No coordinate from `circles.json` may appear in colouring code.
   - Model-specific code is allowed (owner 2026-12-04), but it goes in a job config file and is reported as such.
@@ -364,4 +372,140 @@ Start:
 5. Report each run in docs/experiments/gemini.md with the 4 scores (gate, fixtures/43, leaks, seconds) and what failed,
    with numbers. Then re-run your best version with face_bench.py on all 4 early jobs, update "PROPOSAL FOR MERGE",
    commit specific paths only, push gemini/pipeline. Never commit meshes, renders or npz/npy.
+```
+
+## Codex round 4 (2026-12-05, after Codex round 3)
+
+Round 3 result (`codex/pipeline` 6239286; checked by Claude: pushed, `selftest_round3` 9/9 re-run here, times.tsv in
+`f1/round3_tuned_b0` shows cleanup 20.0 s wall / 18.6 s cpu, GPU 18 %):
+- Lane targets met on b0: cleanup 321.7 -> 18.6 cpu s (identical paint), parts under 1 M (bride 705,540, groom
+  951,624), 0 bride post-weld degenerates, both print subgates PASS, 0/0 undeclared leaks with the reviewed profile
+  (earring rim + top button declared; raw frozen check 1/1), fixtures 14 -> 15/43, none lost.
+- Not done: late family r15 weld withheld (32 nonmanifold edges); d800 lost the cuff check.
+- The 28 failing b0 fixtures by lane: face (Gemini) 12; jewellery, hands, watch (Claude) 10; clothes edges (Codex) 6.
+
+```
+Codex round 4. Round 3 hit your lane targets: the CUDA cleanup took 18.6 s CPU instead of 321.7 with identical paint
+on all 1,766,874 faces, both b0 parts are under 1 M triangles (bride 705,540, groom 951,624), the bride has 0 post-weld
+degenerates, both sliced print subgates pass, 0 undeclared leaks with the reviewed profile, and 15/43 with none lost.
+We re-ran selftest_round3 (9/9) and your times.tsv matches. Now: finish the weld at the source, then take the
+clothes-edge fixtures, still fast.
+
+Start:
+- git fetch origin; git merge origin/figurines.
+- Read docs/SPEED_QUALITY_CHALLENGE.md (shared rules, lanes, the "Codex round 4" and "Gemini round 3" notes),
+  docs/SCULPT_TRACE_METHOD.md (trace to the sculpt; where the sculpt has no crease, cut a designed line; count crumbs
+  after every cut), your docs/experiments/codex.md.
+- Work only in C:\Users\tejas\Documents\figurines-codex on codex/pipeline. Arm b0 only (d800 lost the cuff and kept a
+  30.02 mm2 island).
+- Memory: start every heavy step with scripts/f1/waitfor.py --ram 3 (--orca before slicing). One heavy run at a time.
+
+1. Weld at the source. Late family r15: 3,678 -> 338 degenerates, but 32 nonmanifold edges, so weld_safe withheld it.
+   Do what you proposed: in the conforming cut, merge corners that land in the same weld cell before triangulating.
+   Done = late family r15 with 0 nonmanifold edges, 0 post-weld degenerates, output NOT withheld, exact paint
+   readback, no fixture lost on the 4 jobs.
+
+2. Clothes and border edges (your lane: the colour-boundary cuts). These b0 fixtures still fail:
+   - r5.S3 groom neck flap (black 0 %);
+   - r5.S4 bride L strap (gold 48.3 %);
+   - r5.S7 hem toe (black 0.296 mm2);
+   - r6.G4 collar under the beard, his L (8.31 mm2 of other colours);
+   - r6.G6 jacket below the hands, by the buttons (gold 0.368 mm2);
+   - r6.G8 gown hem by the groom's shoe (gold 0.985 mm2).
+   Method: the family skin/clothes min-cut on the sculpt creases
+   (projects/family_70th_birthday/color_r14/s5_skin.py, snap.py, cut.py; costs = length in mm, cheap in a concave
+   crease). The approved couple round (projects/couple_gown_sherwani/color_r6/, REPORT.md) shows how each spot was
+   fixed by hand: make it general, with no job coordinates, and the same settings on every job.
+   Leave alone: the face fixtures (Gemini: G1, G5, G6, B2, N1, N4, r6.B1/B2/B4/G1/G2/G3) and the jewellery, hands and
+   watch fixtures (Claude: G9, B1, B3, B5, N5, N6, S6, r6.B5/B6/G7).
+
+3. Rule for every stage: no stage may raise autocheck >= 0.5 mm2 or unprotected islands on ANY of the 4 jobs, and no
+   fixture may be lost. Report a per-stage delta table per job.
+
+4. Declarations: put the reviewed profile (earring rim, top button) in a job file with one reason per entry. Always
+   report leaks both raw (frozen check) and reviewed. Never declare a real paint fault.
+
+5. Speed: the whole b0 pass, mesh to gated 3MF, must stay under 10 minutes. Today the gate alone is 182 s wall. Report
+   the total and every stage with scripts/bench.py (cpu_s, wall_s, others_pct).
+
+6. Report each run in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks raw/reviewed, seconds) and
+   what failed, with numbers. Update "Proposal for review", commit specific paths only, push codex/pipeline. Never
+   commit meshes, renders or npz/npy.
+```
+
+## Codex round 5 (2026-12-05, after Codex round 4 and the first combine)
+
+Round 4 (`codex/pipeline` 5f51f6a), checked by Claude: f1/round4_garment_b0 16/43 (r6.G6 won by tracing the button
+foot), both print subgates PASS, 0/0 reviewed leaks, whole run 347.6 s wall (gate 193.5); late family r15 weld 0/0.
+
+Combine (branch `combine/f1` b425444, runner `f1/run_fast_combo.sh`): origin/figurines + codex 5f51f6a + the Claude
+small-parts stage (f1/claude_parts, 14 -> 25/43 alone on fast_b0).
+- combo (no mask): 24/43, both print subgates PASS, bride 0 leaks, groom 1; whole run 521.7 s wall under load (gate
+  312.7). The crease cut re-cut the watch rim (88 -> 65 %) and the left necklace.
+- combo2 (+ `sp_protect.py`, crease cut kept off the small-part faces): **25/43**, won r6.B5 back, none lost, both
+  print subgates PASS, bride 0 leaks (145 findings), groom 1 undeclared leak = the bride's gold bangle end wall at
+  (8.72, -3.76, 62.45), real geometry; tail 385.5 s wall.
+- Not in combo: ROUND_GARMENT (r6.G6), Gemini's face_trace (round 3 pending).
+
+```
+Codex round 5. Round 4 checked here: b0 16/43 with none lost, both sliced print subgates PASS, 0/0 reviewed leaks,
+347.6 s wall for the whole run, and the late family r15 weld at 0 degenerates / 0 nonmanifold. Good work.
+
+We combined your round 4 with Claude's small-parts stage (hands, watch, necklace, strap edge, bare right arm, bangles,
+earring). Branch combine/f1 (b425444) = origin/figurines + codex/pipeline 5f51f6a + the Claude stage. Runner:
+projects/couple_gown_sherwani/f1/run_fast_combo.sh (your run_fast_codex.sh + `small_parts` after protect +
+`sp_protect` before each crease cut). Result on b0 (run combo2): 25/43, both print subgates PASS, bride 0 leaks,
+groom 1 (the bride's gold bangle end wall that sits on the groom part, real geometry: to be declared). Your crease
+cut at first re-cut the watch rim (88 -> 65 % gold) and the left necklace (clean -> 2 fragments); sp_protect.py
+(faces the small-parts stage changed, grown 0.6 mm, OR-ed with your forehead mask) fixed the necklace. Only the
+crease cut reads that mask; the npz `protect` is unchanged, so autocheck still sees those faces.
+
+Owner rule (2026-12-05): quality first, then speed. "Well quality perfection first then speed don't kill quality
+for speed both important but quality first". Do items 1-4 (quality) before item 5 (speed). Keep a speed change only
+if every quality number stays equal or better on every job: fixtures (none lost), undeclared leaks, unprotected
+islands, both print subgates, and the close-ups from all sides. If the time target would cost any quality, miss the
+time target and report it with numbers. See docs/SPEED_QUALITY_CHALLENGE.md "Quality first, then speed".
+
+Start:
+- git fetch origin; git merge origin/combine/f1 (it already contains origin/figurines and your 5f51f6a).
+- From now on work on run_fast_combo.sh, so the scores stack. Read projects/couple_gown_sherwani/f1/claude_parts/
+  REPORT.md (what the small-parts stage owns) and docs/SPEED_QUALITY_CHALLENGE.md ("Codex round 5").
+- Work only in C:\Users\tejas\Documents\figurines-codex on codex/pipeline. Arm b0.
+- Memory: scripts/f1/waitfor.py --ram 3 (--orca before slicing); one heavy run at a time.
+- Never edit a runner script while a run of it is going: bash reads the file as it runs, and the edit garbles the
+  steps that are still to come (it happened to us today).
+
+1. Turn your round-4 garment pass (ROUND_GARMENT, button foot, r6.G6) on in the combined runner and check that it
+   leaves the small-parts faces alone (give it the same sp_protect mask). Done = combo 26/43 with none lost.
+
+2. The clothes fixtures still failing (yours): r5.S3 groom neck flap, r5.S7 hem toe, r6.G4 collar under the beard
+   (his L), r6.G8 gown hem by the groom's shoe. r5.S4 (bride L strap) is already won by the small-parts strap edge:
+   do not redo it. Same method as before: sculpt creases, designed line where there is no crease, no job coordinates.
+
+3. One "decided faces" contract for every boundary pass after small parts (crease cut, guarded leaks, garment): one
+   mask input, documented in docs/WORKFLOW_V2.md or pipeline/README.md, with a selftest that a decided face is never
+   relabelled. Keep autocheck honest: the mask never hides a finding.
+
+4. Watch rim r5.S6: 88.3 % gold (needs 95 %) right after the small-parts stage on your compacted mesh, while it
+   passed on the uncompacted fast_b0. Find out whether compact_paint coarsens the wrist; if so, fix it in
+   compact_paint (for example keep subdivisions near thin raised parts), not by moving the circle.
+
+5. Speed, only after 1-4 and only without losing quality: the gate is the biggest stage (193 s wall in your run,
+   313 s in combo under load, of 6-9 min). Make it faster without dropping a check (parallel slices when RAM allows,
+   reuse work between autocheck and print_gate). Target: the whole combined run under 6 min, but never at the cost
+   of a fixture, a leak, an island or a visible edge. Time every stage with scripts/bench.py.
+
+6. Report in docs/experiments/codex.md with the 4 scores (gate, fixtures/43, leaks raw/reviewed, seconds) per run,
+   with numbers and what failed. Update "Proposal for review", commit specific paths only, push codex/pipeline. Never
+   commit meshes, renders or npz/npy.
+```
+
+## Addendum to Gemini round 3 and Codex round 5 (owner rule, 2026-12-05)
+
+```
+Owner rule, added to your current round: quality first, then speed. Do the quality items of your prompt first and
+the speed items last. Keep a speed change only if every quality number stays equal or better on every job: fixtures
+(none lost), undeclared leaks, unprotected islands, both print subgates, and the close-ups from all sides. If a time
+target (Gemini ~15 s face stage, Codex < 6 min run) would cost any quality, miss the time target and report it with
+numbers. See docs/SPEED_QUALITY_CHALLENGE.md "Quality first, then speed".
 ```

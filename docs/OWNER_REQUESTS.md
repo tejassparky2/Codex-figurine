@@ -196,3 +196,23 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-05 ~14:00 couple r6 renders (gate PASS 43/43): "Ok" -> READY files.
 - 2026-12-05 ~14:10 "Save the lesson" -> docs/SCULPT_TRACE_METHOD.md (designed line where no crease; section 4 PC
   memory/crash lessons) + memory pc-memory-crashes.
+- 2026-12-05 ~14:45 "give next family member to print ... first give me next print ready file of family after girl then
+  yes combine" -> boy READY file (pause 48.4 head 2 Tan -> Black), then the combine (combine/f1, b0 25/43).
+- 2026-12-05 ~15:00 (boy in Orca) "the hand height glue height propostion all perfect right?" -> yes: slice matched
+  (442 layers, pause layer 245); the hand is mom's hand, printed on the boy on purpose.
+- 2026-12-05 ~15:30 "Well quality perfection first then speed don't kill quality for speed both important but quality
+  first" -> rule in docs/SPEED_QUALITY_CHALLENGE.md (goal + scoring), memory quality-first-then-speed.
+- 2026-12-05 ~16:00 "If not useful or making worst don't use them we always go towards improving and perfecting" -> rule added to memory quality-first-then-speed; old-repo tools stay reference only (crease-fraction check kept out).
+- 2026-12-05 ~16:30 "from now let all print in 0.16 only by saving 1 hours quality getting loss" -> RULES 5.13 now
+  0.16 mm for the whole print (replaces 0.20 body / 0.16 face); tilt_project.py default --layer 0.16, --fine-from
+  refused unless --mixed-layers. Files already sent with the split (white tee, boy, couple bride/groom) are not remade
+  unless the owner asks.
+- 2026-12-05 ~16:50 "white tee already printed" -> remade boy, girl, bride, groom READY files at 0.16 mm all the way
+  (`*-READY-016.3mf`, old files kept).
+- 2026-12-05 ~17:20 "If pause possible please always go for pause and swap before split" -> RULES 4.1 + 5.6, CLAUDE.md,
+  memory pause-before-split + minimize-hand-painting: the pause planner on everything together comes first; split
+  only when no plan exists. Couple: one-plate file being built (1 stop at -45).
+- 2026-12-05 ~17:40 "Why you split when pause can work we always work on pause right even for family of 3 only
+  splitted family of 6 because there were 6 peoples" -> my mistake: the couple was split by the old 2026-12-01 rule
+  without running the planner on the whole couple. Added to RULES 5.6 + memory pause-before-split.
+- 2026-12-05 ~17:50 couple one-plate READY file made (1 pause at 79.0 mm head 3 Purple -> White, 15 h 59, gate PASS).
