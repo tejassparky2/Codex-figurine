@@ -513,7 +513,14 @@ The guarded non-slicing after suite passed 322/322, including all four decided-f
 | Serial, non-slicing | FAIL, draft geometry checks pass | 26/43 | 1 / 2 | 0 / 0 | 114.3 / 125.6 / 13% |
 | Two workers, non-slicing | FAIL, draft geometry checks pass | 26/43 | 1 / 2 | 0 / 0 | 70.0 / 145.2 / 33% |
 
-Both checked all export readbacks and returned identical gate JSON, including the reviewed bangle finding. The draft timing saves 44.3 wall seconds and costs 19.6 CPU seconds. The required sliced comparison remains separate. The runner keeps its serial gate pending that result.
+Both checked all export readbacks and returned identical gate JSON, including the reviewed bangle finding. The draft timing saves 44.3 wall seconds and costs 19.6 CPU seconds.
+
+| Sliced gate on identical b0 exports | Full gate | Fixtures | Raw leaks, bride / groom | Reviewed leaks, bride / groom | Wall / CPU seconds / other load |
+| --- | --- | ---: | ---: | ---: | --- |
+| Serial | FAIL, both print subgates PASS | 26/43 | 1 / 2 | 0 / 0 | 321.9 / 449.1 / 50% |
+| Two workers | FAIL, both print subgates PASS | 26/43 | 1 / 2 | 0 / 0 | 126.2 / 432.7 / 48% |
+
+Gate results were identical, and both part autocheck JSON files were byte-identical. The model and paint inputs were the same for both runs. Two workers saved 195.7 wall seconds in this paired run. `GATE_JOBS=2` in the combined runner uses that schedule after waiting for 6 GB free and an idle slicer. The serial mode remains the default and waits for 3 GB.
 
 | Fresh b0 stage | Wall seconds | CPU seconds | Other load |
 | --- | ---: | ---: | ---: |

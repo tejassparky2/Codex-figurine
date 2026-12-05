@@ -12,6 +12,7 @@
 #        REVIEW_DECLARATIONS=1 adds the opt-in F1 earring and top button review.
 #        CHECK_APPROVED=1 audits the approved front with target-only edge tolerance.
 #        ROUND_GARMENT=0 turns off the b0 round garment accent trace.
+#        GATE_JOBS=2 runs the same checks with two workers after the 6 GB RAM guard.
 #        FROM_TAG reuses the whole cleanup and its face windows from a prior run on the same arm.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -28,6 +29,11 @@ JOB=$W/job/JOB.yaml
 garment_default=0
 if [[ $A == b0 ]]; then garment_default=1; fi
 round_garment=${ROUND_GARMENT:-$garment_default}
+gate_jobs=${GATE_JOBS:-1}
+if [[ $gate_jobs != 1 && $gate_jobs != 2 ]]; then
+  printf 'GATE_JOBS must be 1 or 2\n' >&2
+  exit 2
+fi
 mkdir "$W"
 mkdir -p "$W/views" "$W/job" "$J/f1/renders"
 cp "$J"/f1/chain/*.py "$J/f1/chain/cleanup.json" "$J/f1/chain/palette.json" "$W/"
@@ -63,7 +69,10 @@ step() {
   local name=$1
   shift
   local resource=(--ram 3)
-  if [[ $name == gate ]]; then resource+=(--orca); fi
+  if [[ $name == gate ]]; then
+    resource+=(--orca)
+    if [[ $gate_jobs == 2 ]]; then resource=(--ram 6 --orca); fi
+  fi
   "$PY" "$ROOT/scripts/f1/waitfor.py" "${resource[@]}" || return
   "$PY" "$ROOT/scripts/bench.py" --name "$name" --tsv "$T" -- "$@"
 }
@@ -163,7 +172,7 @@ tail -1 $W/circles_npz.txt
 step export $PY scripts/fig.py export "$JOB" $OUT $W/repaired/bride.npz $W/repaired/groom.npz --tilt -45 --no-gate
 if [ "${3:-}" != "--no-gate" ]; then
   step gate $PY scripts/fig.py gate "$JOB" $OUT/couple_gown_sherwani-bride-U1.3mf $OUT/couple_gown_sherwani-groom-U1.3mf \
-       --npz $W/repaired/bride.npz $W/repaired/groom.npz --slice --jobs 1 --report $OUT/gate.json "${review_flags[@]}" > $OUT/gate.log 2>&1 || test -s "$OUT/gate.json"
+       --npz $W/repaired/bride.npz $W/repaired/groom.npz --slice --jobs "$gate_jobs" --report $OUT/gate.json "${review_flags[@]}" > $OUT/gate.log 2>&1 || test -s "$OUT/gate.json"
   tail -12 $OUT/gate.log
   step verify $PY scripts/verify_3mf.py $OUT/couple_gown_sherwani-bride-U1.3mf $OUT/couple_gown_sherwani-groom-U1.3mf > $OUT/verify.log 2>&1 || true
   tail -6 $OUT/verify.log
