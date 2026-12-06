@@ -2409,3 +2409,10 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 
 ## 2026-12-05 ~23:30 Family: boy printed (owner "boy printed give next fam member") -> Grandma READY SENT
 - Sent models/print_ready/Family70-Grandma-U1-straight-READY.3mf (straight, 2 stops in the file, check_ready PASS). Mom READY was sent earlier for the night.
+
+## 2026-12-06 Grandma "render of how it looks after print"
+- preview_sheets shows only the LOADED slot colours (grandma looked grey kurta + gold glasses: wrong after swaps).
+  New projects/family_70th_birthday/color/tools_ac/swap_render_npz.py recolours faces by pause swaps (slot, Z, hex;
+  centroid Z above the lowest vertex, straight files) -> npz + palette -> preview_sheets. Grandma: --swap 1:16.84:#C8202C
+  --swap 1:90.44:#A0A0A0 --swap 4:90.44:#141414 -> red kurta, gold borders, black glasses/brows, silver hair. Sent.
+  TODO: make preview_sheets read the pauses from the 3MF itself (tilted files need the tilted Z).
