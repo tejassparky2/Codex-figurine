@@ -58,4 +58,4 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
   `verify_3mf.py` FAILS a file that misses it. The headless CLI slice cannot catch this (it reads the value directly).
 
 
-Infill for figurines (owner 2026-12-07): **Adaptive Cubic 10 %, 3 walls**; tilt_project.py writes it by default (RULES 5.16). Saves only ~1-2 % time (mom -6 min, grandma -10 min) vs the old Cross Hatch.
+Infill for figurines (owner 2026-12-07, "Go for gyroid"): **Gyroid, 3 walls** (density 10 % unless the owner picks 15 %); tilt_project.py writes it by default (RULES 5.16). Gyroid 10 % = +5 min vs Cross Hatch; 15 % = +13-15 min more.
