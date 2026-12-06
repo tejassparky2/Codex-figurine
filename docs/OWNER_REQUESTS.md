@@ -261,3 +261,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - CORRECTION 2026-12-06: that line was a QUESTION ("na i am asking you whether the bese has perfect boot spot and perfect position to gle for all"), not a confirmation. Answered from the checks; the base is not yet tested on a real print.
 - 2026-12-06: "give base for couples" -> Couple-base-A1.3mf (plain black, no text).
 - 2026-12-07: "why its so height despite beign plain" / "Yes, 10 mm" -> couple base re-made 10 mm (A1).
+- 2026-12-07: "settings for base from next walls 3 and this 2 in screenshot" (sparse infill 10 %, Cross Hatch) -> RULES 5.15 + memory bases-on-a1; couple 10 mm base file re-made with them.
