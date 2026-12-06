@@ -2432,3 +2432,6 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 - Still flagged: left-cuff lip (1.05 mm2 section) gets 38 support touches on free material (v1 had 53): cut, don't twist.
 - SENT models/print_ready/Family70-Grandma-U1-straight-READY-v3.3mf. LESSON: the fragile gate must run on the READY
   file with the owner's slicer + settings, not on the part file with ours (boy/grandpa READY files never re-checked).
+
+## 2026-12-06 Owner rule: glue joints behind (RULES 5.14)
+- Family 70th glue seams are on the front and visible; already printed, not changed. Future split/glued models: seams at the back, shown on the turnaround before the owner approves the split.

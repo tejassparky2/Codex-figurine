@@ -251,3 +251,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   file. Screenshots local in projects/couple_gown_sherwani/circles_r8/.
 
 - 2026-12-05 ~23:30: "boy rpineted give next fam menbrt" -> grandma READY file sent.
+
+- 2026-12-06: "i noticied one problem the gluing part all and front and visible from next on for family model which needs glue i want glue parts to be behind so it wont be visible from front for now this already printed so we cant change for this model" -> RULES 5.14 + memory glue-joints-behind. Family 70th unchanged.

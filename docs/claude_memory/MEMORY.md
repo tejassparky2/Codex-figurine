@@ -56,3 +56,4 @@
 - [PC memory crashes](pc-memory-crashes.md) — 2026-12-05 two Claude Code crashes at ~full commit memory; page file 16-32 GB; waitfor --ram 3, one heavy job each, gates in background, read all logs before re-running
 - [Quality first, then speed](quality-first-then-speed.md) — owner 2026-12-05: never trade a fixture/leak/edge for seconds; quality items first in every prompt
 - [Never split; one piece](pause-before-split.md) — owner 2026-12-05: NEVER split without asking; couples/families print as ONE PIECE as Tripo made it (no separate objects, no moving people); find the plan by turn+tilt scan (orient_scan.py)
+- [Glue joints behind](glue-joints-behind.md) — split/glued models: every glue seam at the BACK, never visible from the front (owner 2026-12-06); family 70th stays as printed
