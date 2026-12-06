@@ -254,3 +254,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 
 - 2026-12-06: "i noticied one problem the gluing part all and front and visible from next on for family model which needs glue i want glue parts to be behind so it wont be visible from front for now this already printed so we cant change for this model" -> RULES 5.14 + memory glue-joints-behind. Family 70th unchanged.
 - 2026-12-06: "from next please hind glue parts behind it should not look in front" (after a photo of mom/boy wrist seam) -> split skill + RULES 5.14.
+- 2026-12-06: "Why there is this part on boys head and why hand not closing without gap its part on both side not same?" -> head patch = rough skin cut face where his head touched mom; wrist = two separate rough caps + only aligns in the base pockets. RULES 5.14 (a)(b).
