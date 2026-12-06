@@ -2452,3 +2452,4 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 
 ## 2026-12-07 Figurine infill = Adaptive Cubic (RULES 5.16)
 - Snapmaker Orca, owner settings, only the pattern changed: mom READY 9h47m22 crosshatch -> 9h41m19 adaptivecubic (108.5 -> 106.7 g); grandma v3 7h39m15 -> 7h29m12 (97.5 -> 94.6 g). tilt_project.py --infill (default adaptivecubic, listed in different_settings_to_system); tested on the boy part.
+- Gyroid (owner: "which is strongest test its speed"): mom 9h51m56 (108.4 g), grandma v3 7h43m48 (97.3 g). Order fastest -> slowest: adaptivecubic < crosshatch (+6/+10 min) < gyroid (+11/+15 min). Strength not measured (slicer only): gyroid is the usual strongest isotropic pattern; on figurines walls carry most of it.
