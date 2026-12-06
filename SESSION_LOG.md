@@ -2416,3 +2416,19 @@ Verified each claim on the repo before acting. All checked claims TRUE.
   centroid Z above the lowest vertex, straight files) -> npz + palette -> preview_sheets. Grandma: --swap 1:16.84:#C8202C
   --swap 1:90.44:#A0A0A0 --swap 4:90.44:#141414 -> red kurta, gold borders, black glasses/brows, silver hair. Sent.
   TODO: make preview_sheets read the pauses from the 3MF itself (tilted files need the tilted Z).
+
+## 2026-12-06 ~16:45 Grandma glasses: supports inside the lenses (owner: "the glass has support will it survive?")
+- The owner's template (Family70-Grandpa-U1.3mf) sets support_on_build_plate_only=0; the Dec 3 fragile PASS was with
+  OrcaSlicer 2.4.2 on the part file, build plate only. Re-measured on the SENT READY file sliced by Snapmaker Orca
+  (its own settings): glasses touches 521 + 395, TRAPPED inside the lens openings 88 + 105 -> FAIL (would snap rims).
+- Tool fixes: OrcaSlicer 2.4.2 refuses the Snapmaker project (raft_first_layer_expansion -1); snapmaker-orca
+  --export-3mf segfaults after writing the G-code -> copy the READY 3MF as sliced.3mf (only the item transform is read;
+  checked: outer-wall extents = model bbox + T(0.5,1) + 0.2 mm line) and fragile_gate --gcode-dir.
+- v2 = build plate only ON: no help (517 + 432 touches, 89 + 127 trapped).
+- v3 = v2 + blockers on EVERY face in the glasses zone (box x 116.5-149, y 113-131, z 100-116, 819,571 faces;
+  color/tools_ac/block_lens_supports.py): glasses 0 touches, 0 trapped. check_ready PASS (M600 16.84 at 0 h 46,
+  90.44 at 4 h 45; 824 layers 0.16; 7 h 39), verify PASS. Newly unsupported overhang in the zone ~68 mm2 non-gold
+  (12 mm2 steeper than 60 deg): lids / nose underside may be slightly rough.
+- Still flagged: left-cuff lip (1.05 mm2 section) gets 38 support touches on free material (v1 had 53): cut, don't twist.
+- SENT models/print_ready/Family70-Grandma-U1-straight-READY-v3.3mf. LESSON: the fragile gate must run on the READY
+  file with the owner's slicer + settings, not on the part file with ours (boy/grandpa READY files never re-checked).
