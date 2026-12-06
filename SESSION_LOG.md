@@ -2441,3 +2441,4 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 
 ## 2026-12-06 ~23:15 Owner rule: bases on Bambu A1, figurines on U1 (RULES 5.15)
 - Family base re-made for A1: slice_cli with bambu-studio (A1 0.4, 0.16mm Optimal, Generic PLA x2, Textured PEI) -> sliced.3mf, filament_colour patched to black/white (one filament.json gives both slots the same colour), re-sliced on its own settings: Success, warning empty, 125.2 g + 1.2 g, ~3 h 28. Sent base/out/Family70-base-A1.3mf.
+- Owner on the printed base: every pocket fits, glue angles right (shoe-pocket method confirmed). His own Bambu slice of the U1 base file: 3 h 31, 128 g (ours for A1: 3 h 28, 126 g).

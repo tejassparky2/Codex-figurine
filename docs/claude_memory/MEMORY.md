@@ -58,3 +58,4 @@
 - [Never split; one piece](pause-before-split.md) — owner 2026-12-05: NEVER split without asking; couples/families print as ONE PIECE as Tripo made it (no separate objects, no moving people); find the plan by turn+tilt scan (orient_scan.py)
 - [Glue joints behind](glue-joints-behind.md) — split/glued models: every glue seam at the BACK, never visible from the front (owner 2026-12-06); family 70th stays as printed
 - [Bases on A1, figurines on U1](bases-on-a1.md) — every base/plaque = Bambu A1 project 3MF (Bambu CLI check, warning empty); figurines = Snapmaker U1 (owner 2026-12-06)
+- [Shoe-pocket base works](shoe-pocket-base-works.md) — owner confirmed family 70th base: every person fits, right place/angle/height; reuse for glued groups
