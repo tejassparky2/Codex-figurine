@@ -258,3 +258,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-06 ~23:00: "send couples ready file it ges next after grandma" -> sent Couple-OnePiece-r8 READY (owner thereby accepts r8 as is, incl. the 2 autocheck strands: earring top, right sideburn).
 - 2026-12-06: "bases always goes to bmabu lab A1 and figurine U1" -> RULES 5.15, memory bases-on-a1; family base re-made as Family70-base-A1.3mf and sent.
 - 2026-12-06 23:10: "the space is perfect for everytonr id right glue anges" (family base pockets) -> confirmed method, memory shoe-pocket-base-works.
+- CORRECTION 2026-12-06: that line was a QUESTION ("na i am asking you whether the bese has perfect boot spot and perfect position to gle for all"), not a confirmation. Answered from the checks; the base is not yet tested on a real print.
