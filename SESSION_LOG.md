@@ -2435,3 +2435,6 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 
 ## 2026-12-06 Owner rule: glue joints behind (RULES 5.14)
 - Family 70th glue seams are on the front and visible; already printed, not changed. Future split/glued models: seams at the back, shown on the turnaround before the owner approves the split.
+
+## 2026-12-06 ~23:00 Couple r8 READY sent (owner: next print after grandma)
+- Sent models/print_ready/Couple-OnePiece-r8-130mm-U1-tilt45-READY.3mf (check_ready PASS twice). The 2 autocheck strands stay as built (owner asked for the file; not declared in declared.json).
