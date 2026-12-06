@@ -265,3 +265,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-07: "Yes, 0.20 for bases" -> bases 0.20mm Standard @BBL A1 (figurines stay 0.16). Couple 10 mm base re-made.
 - 2026-12-07: "Ok from next for figurine use adoptive cupe how much fast it compared to crowd hatch" -> RULES 5.16, tilt_project --infill adaptivecubic default; measured mom -6 min, grandma -10 min.
 - 2026-12-07: "Go for gyroid and we should go 10% or 15%?" -> gyroid default (RULES 5.16); 15% measured +13/+15 min, +3-4 g; density decision pending.
+- 2026-12-07: "10" (answer to "Gyroid 10 % or 15 %?") -> figurines Gyroid 10 %, 3 walls (RULES 5.16; tilt_project default).
