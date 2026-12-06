@@ -40,6 +40,9 @@ ap.add_argument("--mixed-layers", action="store_true")
 ap.add_argument("--coarse", type=float, default=0.20)
 ap.add_argument("--fine", type=float, default=0.16)
 ap.add_argument("--range-id", default=None)
+ap.add_argument("--infill", default="adaptivecubic",
+                help="sparse_infill_pattern for the figurine (owner 2026-12-07: 'from next for figurine use adaptive "
+                     "cubic'; the template had crosshatch). Pass 'keep' to leave the template's pattern.")
 a = ap.parse_args()
 if a.fine_from is not None and not a.mixed_layers:
     sys.exit("--fine-from refused: owner rule 2026-12-05 = 0.16 mm for the whole print (RULES 5.13). "
@@ -118,6 +121,15 @@ def list_layer_height(cfg):
         if "layer_height" not in keys:
             dif[0] = ";".join(sorted(keys + ["layer_height"]))
 
+
+if a.infill != "keep":
+    cfg["sparse_infill_pattern"] = a.infill
+    dif = cfg.get("different_settings_to_system")
+    if isinstance(dif, list) and dif:
+        keys = [k for k in dif[0].split(";") if k]
+        if "sparse_infill_pattern" not in keys:
+            dif[0] = ";".join(sorted(keys + ["sparse_infill_pattern"]))
+    print(f"infill: {cfg['sparse_infill_pattern']} {cfg.get('sparse_infill_density')}, walls {cfg.get('wall_loops')}")
 
 if a.fine_from is None:
     cfg["layer_height"] = f"{a.layer:g}"

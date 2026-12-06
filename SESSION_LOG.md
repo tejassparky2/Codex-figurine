@@ -2449,3 +2449,6 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 - Owner: "why its so height despite beign plain" -> "Yes, 10 mm". JOB.yaml base height_mm 10.0 (basekit default 22 is for the sloped plaque front). fig.py base -> base10/ (110 x 100.5 x 10, pocket 1.0 mm, same fit.json bounds/contact as the 22 mm one); A1 slice re-checked: Success, warning empty, 42.9 g, 1 h 15. Sent base10/Couple-base-10mm-A1.3mf. LESSON: a plain base (no text) should not use the 22 mm plaque height; basekit could default to ~10 mm when there is no text.
 - Base settings rule: walls 3, infill 10 % crosshatch (slice_cli --set process.wall_loops=3 process.sparse_infill_density=10% process.sparse_infill_pattern=crosshatch; Bambu accepts the key). Couple-base-10mm-A1.3mf re-made: Success, warning empty, 40.2 g.
 - Bases now 0.20 mm (owner). Couple-base-10mm-A1.3mf re-made at 0.20 / 3 walls / 10% crosshatch, re-checked.
+
+## 2026-12-07 Figurine infill = Adaptive Cubic (RULES 5.16)
+- Snapmaker Orca, owner settings, only the pattern changed: mom READY 9h47m22 crosshatch -> 9h41m19 adaptivecubic (108.5 -> 106.7 g); grandma v3 7h39m15 -> 7h29m12 (97.5 -> 94.6 g). tilt_project.py --infill (default adaptivecubic, listed in different_settings_to_system); tested on the boy part.

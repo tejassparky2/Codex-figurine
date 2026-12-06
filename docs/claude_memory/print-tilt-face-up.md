@@ -56,3 +56,6 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
   height range does nothing. Measured in the owner's Orca on the white tee: old file 683 layers / 7 h 07 / 630 changes
   / 85.1 g; fixed v2 602 layers / 6 h 11 / 558 changes / 78.6 g (56 min saved). `tilt_project.py` now writes it and
   `verify_3mf.py` FAILS a file that misses it. The headless CLI slice cannot catch this (it reads the value directly).
+
+
+Infill for figurines (owner 2026-12-07): **Adaptive Cubic 10 %, 3 walls**; tilt_project.py writes it by default (RULES 5.16). Saves only ~1-2 % time (mom -6 min, grandma -10 min) vs the old Cross Hatch.
