@@ -1,0 +1,12 @@
+---
+name: bases-on-a1
+description: Printer split - every BASE prints on the Bambu Lab A1, every FIGURINE on the Snapmaker U1 (owner 2026-12-06)
+metadata:
+  type: feedback
+---
+
+Bases (plinths, name plaques) always go to the **Bambu Lab A1**; figurines always go to the **Snapmaker U1**.
+
+**Why:** owner 2026-12-06: "bases always goes to bmabu lab A1 and figurine U1" (after I sent the family base as a U1 file).
+
+**How to apply:** deliver every base as a Bambu A1 project 3MF: `scripts/slice_cli.py base.3mf -o out --slicer-exe "C:/Program Files/Bambu Studio/bambu-studio.exe" --machine "Bambu Lab A1 0.4 nozzle" --process "0.16mm Optimal @BBL A1" --filament "Generic PLA @BBL A1" --filaments N --set "machine.curr_bed_type=Textured PEI Plate"`, then set `filament_colour` per slot in the exported project (one filament.json gives every slot the same colour), re-slice it with bambu-studio on its own settings and require an empty `warning_message` ([[check-in-bambu-before-sending]]). Example: projects/family_70th_birthday/base/out/Family70-base-A1.3mf. Figurine READY files stay U1 ([[print-tilt-face-up]]).

@@ -2438,3 +2438,6 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 
 ## 2026-12-06 ~23:00 Couple r8 READY sent (owner: next print after grandma)
 - Sent models/print_ready/Couple-OnePiece-r8-130mm-U1-tilt45-READY.3mf (check_ready PASS twice). The 2 autocheck strands stay as built (owner asked for the file; not declared in declared.json).
+
+## 2026-12-06 ~23:15 Owner rule: bases on Bambu A1, figurines on U1 (RULES 5.15)
+- Family base re-made for A1: slice_cli with bambu-studio (A1 0.4, 0.16mm Optimal, Generic PLA x2, Textured PEI) -> sliced.3mf, filament_colour patched to black/white (one filament.json gives both slots the same colour), re-sliced on its own settings: Success, warning empty, 125.2 g + 1.2 g, ~3 h 28. Sent base/out/Family70-base-A1.3mf.
