@@ -62,6 +62,10 @@ the owner's options. Do not work around it: take it to the owner.
   2026-12-05: "never split before asking me"). Find the pause plan on the whole piece (turn about Z x tilt scan:
   `projects/couple_gown_sherwani/tools/orient_scan.py`). Split only for big models (the 6-person family) or when no
   pause plan exists, and only after the owner says yes.
+- **Glue joints go BEHIND** (5.14, owner 2026-12-06: "from next please hide glue parts behind it should not look in
+  front"): every cut seam on the back of an arm/shoulder or behind a person, never seen from the front or 3/4 views.
+  Mark each seam on the front / 3/4 / back turnaround before the owner approves. Family 70th failed this: mom's wrist,
+  grandma's cuff and dad's shoulder seams all show from the front.
 - **Layers 0.16 mm for the whole print** (5.13); tilted files get a support enforcer on the base (5.12):
   `tilt_project.py` does both; `scripts/check_ready.py` on every READY file before sending.
 - **Flat soles**: curved soles print on supports and will not glue (5.7).
