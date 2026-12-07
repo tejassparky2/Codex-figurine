@@ -21,6 +21,11 @@
 >   including every Tripo GLB, so nobody pays for a model twice.
 > - Log what failed as well as what worked, with numbers.
 
+## PROVEN METHODS ARE THE DEFAULT (owner 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries")
+**`docs/PROVEN_METHODS.md`** lists what worked, per feature: glasses strength, eyes, jewellery, borders, pause plan,
+print files. Every brief links it. Every worker applies every row without being asked. Every report ends with a row
+table (done / not done + evidence + reason). Never downgrade a proven fix to "just report it".
+
 ## HANDOFF: open work on 2026-12-04 ~17:30 (read first if you are a new account)
 
 **NEW ACCOUNT, START HERE (2026-12-04 late):** the method that fixed the family 70th (trace every feature to the

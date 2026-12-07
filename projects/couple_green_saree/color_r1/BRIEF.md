@@ -11,6 +11,7 @@ has no crease), zero hand-painting, split into **him | her** (owner-approved spl
 3MFs that pass the gate. NOT the READY print files: those come after the owner OKs the renders.
 
 ## Read first (in this order)
+**Apply every row of `docs/PROVEN_METHODS.md` by default** and end the report with its row table (owner 2026-12-08).
 0. **`color_r1/LESSONS.md`** (what worked / failed on every earlier job, per feature, with sources; ends with a
    ranked Top 15 for this job). Its note that hair_edge_score / face_trace_gemini are "not committed" is out of date:
    both are on master (merge 20c91c6).

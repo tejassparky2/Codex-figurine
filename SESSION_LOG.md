@@ -2591,3 +2591,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Plans on final labels: groom -75/-45 1 stop @128.8; bride -30/-25 2 stops @148.6 (T3+T2) and 165.4 (T1).
 - Coordinator review found: bride back from texture (skin band, jagged), groom gaze mismatch, ragged groom brows, nath reads
   as a ball cluster. Refine round started with the same worker. Details: color_r1/REPORT.md.
+## 2026-12-08 ~02:10 Proven methods are now the default (owner: "Please don't keep forgetting things ...")
+- Cause: the r1 brief deferred the groom glasses to "report only" although LESSONS #6 said deepen_frame; the worker also skipped
+  jewellery-by-shape, csmooth, fixtures, above/below renders. Fix: docs/PROVEN_METHODS.md (one row per feature: default method,
+  tool, numbers), linked at the top of CLAUDE.md and in BRIEF.md; every report ends with the row table. r1b worker told to
+  apply every LESSONS Top-15 row + strong glasses (deepen_frame, joins, lens blockers; >= 2.7 mm2).

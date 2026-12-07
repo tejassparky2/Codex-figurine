@@ -1,0 +1,61 @@
+# Proven methods: apply these BY DEFAULT on every job
+
+Owner, 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries".
+
+## How to use this list
+- Every coordinator brief links this file. Every worker applies every row that fits the job **without being asked**.
+- Every round report ends with a table: row id, done / not done, evidence (a number or a render), and the reason for
+  anything not done.
+  - "No time" is not a reason. Quality comes first.
+  - "Report only" is not a reason when a proven fix exists. Apply the fix, measure it, and show it on renders.
+- Experimental tools stay opt-in, each marked "owner OK first" below. Everything else is the default.
+- After every round, add or update the row with numbers when something new is proven or fails.
+
+Detail and sources:
+- `projects/couple_green_saree/color_r1/LESSONS.md` (every job, per feature, ranked);
+- `docs/FRAGILE_PARTS.md`, `docs/SCULPT_TRACE_METHOD.md`, `docs/RULES.md`, `docs/F1.md`, `docs/GEMINI_METHOD.md`;
+- `SESSION_LOG.md`.
+
+## Before colouring
+| id | what | default method | proven by |
+|---|---|---|---|
+| P1 | Pause plan | Count EVERY designed feature before colouring: eye whites, bindi, sindoor, nath, earrings, irises. Run a turn x tilt scan with `assign_heads_min_pauses` + `count_stops`. Tilt only with 0-2 stops. If no plan exists, offer the options to the owner. | couple_green_saree r1: the nath + bindi + eye whites made 3 stops at -45 (caught in 35 min, not after hours of colouring) |
+| P2 | One piece / split | One piece as Tripo made it. Split only with the owner's OK. Glue joints at the back or under a hand; identical flat joint faces; `cap_fill --mode all`. | RULES 5.14; couple_green_saree seam sheet |
+| P3 | Mesh density | About 0.95 M faces at 150 mm (b0) or the same edge length. Never coarser. `compact_paint` after the cuts; each part < 1 M faces. | F1 |
+
+## Colouring
+| id | what | default method | proven by |
+|---|---|---|---|
+| C1 | Every edge | Trace to the SCULPT crease (conforming, watertight cut). Where there is no crease, draw a designed line (plane cut or csmooth). Render each change next to the grey sculpt. | family 70th r14/r15; docs/SCULPT_TRACE_METHOD.md |
+| C2 | Eyes, Pixar | RULES 4.9: white socket, BIG black iris, one catchlight on the art's side (both eyes the same), thick upper lash. | owner prints in style_reference/ |
+| C3 | Eyes, semi-real | RULES 4.10, designed in each face frame with glasses hidden: iris 0.8 x opening (0.58 x + 0.4 mm lash under 1.8 mm), clipped by the lids, no catchlight, mirrored, the same gaze. | LESSONS #2 |
+| C4 | Mouth | Lips skin, no black inside, one teeth crescent if teeth show. | RULES 4.3 |
+| C5 | Hair, brows, beard edges | Min-cut on the creases, then csmooth (sigma 0.35-0.5). Brows on the clay plateau including the pad walls. Then `hair_edge_score`, and `face_trace.py --polish-only` if it flags. | couple r6-r8: notches 81 -> 0 |
+| C6 | Jewellery, buttons, watch, buckles | By SHAPE, never texture colour: height above a fitted surface (Gemini locks), relief trace (necklaces, mala), `sp_earring`, wrist-axis fit + groove bands (bangles, cuffs). | F1 small_parts; docs/GEMINI_METHOD.md |
+| C7 | Borders and hems | Trace the sculpted borders, design the rest at constant width >= 0.5 mm (no strands from texture thinning). Straight cuts with >= 1.0 mm gaps at every pause boundary, before the contour split. | Gemini method; couple rounds |
+| C8 | Bindi, tilak, mole | Flat paint, never a bump. Size and place from the customer photo. | memory bindi-always-flat-paint |
+| C9 | Protect masks | One for every designed feature. Speck cleanup only with them, per person. | LESSONS #10 |
+| C10 | Cuts and export | `weld_safe` / fixed `r6/cut.py`. Export with MICRO 0.0003 + `split_pinch` + `drop_micro_bodies`. Check weld degenerates before the gate. | LESSONS #11 |
+
+## Strength (thin parts)
+| id | what | default method | proven by |
+|---|---|---|---|
+| S1 | Glasses on a figurine | Without being asked:<br>1. `deepen_frame.py` (rims deeper behind their own front outline, front unchanged); target weakest free section >= 2.7 mm².<br>2. Hidden frame-colour joins (`GMAX_ARM=5 GMAX_LOW=4 GMAX_UP=4 fuse70.py`): never at the outer ends, nothing through a lens.<br>3. Lens blockers (`block_lens_supports.py`).<br>4. Fragile gate on the READY file with the owner's slicer settings (supports anywhere, 0.16 mm).<br>NOT `fragile_fix.py` (owner OK first: black between brow and rim). | 70th grandma 1.7 -> 2.6 mm², boy 2.0 -> 3.6; grandma lens traps 88+105 -> 0; family-of-3 v7 (3.76/3.97 mm²) survived support removal |
+| S2 | Separate small parts | Lay them flat. Walls, not pins. `gcode_columns.py` + `gcode_overhang.py` on the real G-code. | glasses v4/v5 failed; v6/v7 |
+| S3 | Nose ring, fingers, strips | Fused, section >= 1.9 mm², no free span. Fragile gate with supports at the tilt. | LESSONS #7 |
+
+## Print files
+| id | what | default method | proven by |
+|---|---|---|---|
+| F1 | Tilt | About -45 face up with 0-2 stops, else straight. A support enforcer on the base of every tilted file. | owner rules 2026-12-03/04 |
+| F2 | Layers and infill | 0.16 mm for the whole figurine; Gyroid 10 %, 3 walls. Bases on the A1 at 0.20 mm, crosshatch 10 %. | RULES 5.13, 5.16 |
+| F3 | READY check | `check_ready.py --expect Z:HEAD` (pauses + layers). Fragile gate on the READY file. | 2026-12-05/06 |
+| F4 | A1 files | Bambu Studio CLI, `warning_message` empty. If its CLI crashes (2026-12-08), use Orca's BBL A1 profiles and SAY the Bambu check did not run. Decimate over-dense small parts first, with the colour borders locked. | bases; watch A1 |
+| F5 | Soles | Flat for gluing; measure per person; a cut over 1.5 mm needs the owner. | RULES 5.7 |
+
+## Before sending
+| id | what | default method |
+|---|---|---|
+| B1 | Gate | `fig.py gate --slice`, `verify_3mf`, `hair_edge_score`, autocheck with 0 undeclared leaks, fixtures (objects/circles) for every designed object. |
+| B2 | Renders | 4-side turnaround in filament colours (flat-lit, plain sweep), face close-ups at yaw 0 / +-35 / +-60 / +-90 / 180 plus above and below, every hand, jewellery and seams. After-swap colours. Next to the art. |
+| B3 | Compare by eye | Every jewellery and clothing object against the art; the coordinator reviews before the owner sees anything. |
