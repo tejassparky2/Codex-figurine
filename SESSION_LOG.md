@@ -2571,3 +2571,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   one height); if no plan with <= 2 stops tilted, return early with options for the owner. His right hand goes to HIM (joint
   hidden under the palm, RULES 5.14). Soles: 34 % contact, propose, never cut > 1.5 mm without the owner.
 - Next: one Opus xhigh worker on BRIEF.md (works only in color_r1/ + models/parts_r1/); coordinator reviews and commits.
+## 2026-12-08 ~00:20 Mom's watch for the Bambu A1 (owner: "give me family watch that hides line print file of a1 and say how to put it")
+- Final watch (red strap / white face) re-made for the A1: `watch/a1_lite.py` (550 k -> 63 k faces, border locked, p99 0.0025 mm).
+  models/print_ready/Family70-Mom-Watch-A1.3mf, verify PASS, Orca A1 profiles slice OK (24 min, 2.6 g incl. prime tower).
+- FOUND: Bambu Studio CLI crashes (0xC0000005 in BambuStudio.dll) on every file since 2026-12-07, even the base that sliced
+  on 12-06; clean datadir and conf set aside did not help. The Bambu check (memory check-in-bambu-before-sending) could not run.

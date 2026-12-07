@@ -280,3 +280,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-07 (couple_green_saree): "Compare which looks closest to art mainly faces checks smiles lips if both failed regenerate" -> MediaPipe landmark compare (tools/face_compare.py): model 2 (free retry) closest (her smile lift 0.031 vs art 0.030).
 - 2026-12-07 (couple_green_saree): "Ok go with model 2 use all we dome learnt researched used other agents use all things and knowledge accurately" -> model 2 chosen; codex/pipeline + gemini/pipeline merged into master; color_r1/LESSONS.md (lessons from every job) + BRIEF.md; one Opus xhigh worker.
 - 2026-12-07 (couple_green_saree): "See what worked on previous models and what can work on this perfectly" -> LESSONS.md ranked Top 15 for this job.
+- 2026-12-08: "give me family watch that hides line print file of a1 and say how to put it" -> Family70-Mom-Watch-A1.3mf (red/white) + fitting steps.

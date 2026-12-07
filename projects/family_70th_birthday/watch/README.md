@@ -27,3 +27,15 @@ Owner 2026-12-07, photo of the printed mom + boy with the wrist line circled: "N
 - File `models/print_ready/Family70-Mom-Watch-v2-U1-READY.3mf` (v1 file superseded). Not fit-tested on a real print.
 - Owner chose red strap + black screen ("Keep red one but make screen black color not white"): Family70-Mom-Watch-v2-Red-U1-READY.3mf (head 1 Red #C8202C, head 2 Black #141414), same geometry as v2, verify + check_ready PASS (4 min). Sent with renders/mom_watch_v2_red_black.jpg.
 - Owner then: "Na white was better revert" -> same file name re-made as red strap #C8202C + white screen #F4F4F2 (option B); check_ready PASS. FINAL watch colours: red / white.
+
+## A1 file (owner 2026-12-08: "give me family watch that hides line print file of a1 and say how to put it")
+- `a1_lite.py`: watch2_print.npz had 550 k faces (0.02 mm marching-cubes edges). Each colour decimated on its own with
+  the red|white border locked (pymeshlab quadric, preserveboundary) -> 63,040 faces, watertight, 0 open / 0 non-manifold,
+  deviation p99 0.0025 mm / max 0.0056 mm. Placed at the origin (positive xy, z 0).
+- File `models/print_ready/Family70-Mom-Watch-A1.3mf` (Bambu project: slot 1 Red #C8202C strap, slot 2 #F4F4F2 face).
+  verify_3mf PASS. OrcaSlicer 2.4.2 with its Bambu Lab A1 0.4 / 0.16mm Optimal @BBL A1 / Generic PLA profiles, 3 walls,
+  gyroid 10 %, Textured PEI: sliced OK, 14 layers, 24 min (17 min model), 1.48 g red + 1.15 g white (mostly prime tower).
+- NOT checked in Bambu Studio: its CLI (bambu-studio.exe of 2026-11-24) now crashes with 0xC0000005 inside
+  BambuStudio.dll (+0x1bf4960) on EVERY file, including Family70-base-U1.3mf that sliced on 2026-12-06; same with a
+  clean --datadir and with BambuStudio.conf set aside. Crash dumps in %APPDATA%\BambuStudio\log\*.dmp. Probably a
+  repair/reinstall of Bambu Studio is needed; until then, check A1 files with Orca's BBL profiles.
