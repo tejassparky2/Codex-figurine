@@ -23,6 +23,7 @@ def main(argv=None):
     ap.add_argument("ind"); ap.add_argument("outd")
     ap.add_argument("--config", default=str(H / "small_parts.json"))
     ap.add_argument("--only"); ap.add_argument("--skip")
+    ap.add_argument("--whole", action="store_true", help="work on the intact group in its original frame")
     a = ap.parse_args(argv)
     t00 = time.time()
     cfg = json.loads(Path(a.config).read_text())
@@ -33,7 +34,7 @@ def main(argv=None):
         feats = [f for f in feats if f["id"] not in a.skip.split(",")]
     parts = sorted({f["part"] for f in cfg["features"]})
     outd = Path(a.outd); outd.mkdir(parents=True, exist_ok=True)
-    D = {p: r6.load(Path(a.ind) / f"{p}.npz") for p in ("bride", "groom")}
+    D = {p: r6.load(Path(a.ind) / f"{p}.npz") for p in (("whole",) if a.whole else ("bride", "groom"))}
     nf0 = {p: len(D[p]["f"]) for p in D}
     rep = {"features": {}, "load_s": round(time.time() - t00, 2)}
     for ft in feats:
@@ -46,7 +47,8 @@ def main(argv=None):
             info.update(inf)
             return out
         try:
-            D[ft["part"]], _ = crop.on_crop(D[ft["part"]], ft.get("crop_at", ft["at"]), ft.get("crop_r", 12.0), fn)
+            part = "whole" if a.whole else ft["part"]
+            D[part], _ = crop.on_crop(D[part], ft.get("crop_at", ft["at"]), ft.get("crop_r", 12.0), fn)
             info["seconds"] = round(time.time() - t, 2)
         except Exception as e:                      # a feature that fails leaves its part unchanged
             import traceback; traceback.print_exc()

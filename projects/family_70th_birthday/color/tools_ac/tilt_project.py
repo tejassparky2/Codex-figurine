@@ -31,7 +31,8 @@ import mesh3mf  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("part"); ap.add_argument("template"); ap.add_argument("out")
-ap.add_argument("--tilt-x", type=float, default=-45.0)
+ap.add_argument("--tilt-x", type=float, help="override the input plan's X tilt (default -45 degrees)")
+ap.add_argument("--turn", type=float, help="absolute Z turn before the X tilt")
 ap.add_argument("--pause", nargs="*", default=[])
 ap.add_argument("--support-base", type=float, default=None)
 ap.add_argument("--layer", type=float, default=0.16)
@@ -46,6 +47,16 @@ ap.add_argument("--infill", default="gyroid",
 ap.add_argument("--infill-density", default=None,
                 help="sparse_infill_density, e.g. 15%% (default: the template's, 10%%)")
 a = ap.parse_args()
+placement = Path(a.part + ".placement.json")
+planned = json.loads(placement.read_text()) if placement.is_file() else {}
+baked = planned.get("turn_deg", 0.0)
+requested = baked if a.turn is None else a.turn
+if a.tilt_x is None:
+    a.tilt_x = planned.get("tilt_x", -45.0)
+if planned.get("pauses") and not a.pause:
+    if requested != baked or a.tilt_x != planned.get("tilt_x", -45.0):
+        ap.error("changing orientation with an existing pause plan requires new --pause heights")
+    a.pause = [f"{z}:{head}" for z, head in planned["pauses"]]
 if a.fine_from is not None and not a.mixed_layers:
     sys.exit("--fine-from refused: owner rule 2026-12-05 = 0.16 mm for the whole print (RULES 5.13). "
              "Add --mixed-layers only if the owner asks for 0.20/0.16 again.")
@@ -60,6 +71,9 @@ name = Path(a.part).stem.replace("-U1", "")
 th = np.radians(a.tilt_x)
 c, s = np.cos(th), np.sin(th)
 R = np.array([[1, 0, 0], [0, c, s], [0, -s, c]])          # row-vector form: p' = p @ R ; th<0 turns -Y (face) up
+angle = np.radians(requested - baked)
+c, s = np.cos(angle), np.sin(angle)
+R = np.array([[c, s, 0], [-s, c, 0], [0, 0, 1]]) @ R
 Q = V @ R
 tpl = zipfile.ZipFile(a.template)
 cfg = json.loads(tpl.read("Metadata/project_settings.config"))
@@ -69,7 +83,7 @@ t = np.array([cx - (Q[:, 0].min() + Q[:, 0].max()) / 2, cy - (Q[:, 1].min() + Q[
 M = np.vstack([R, t])
 xf = " ".join(f"{v:.9g}" for v in M.ravel())
 front = np.array([0, -1, 0]) @ R
-print(f"{name}: tilt {a.tilt_x} deg about X, face normal now {np.round(front, 3)}, "
+print(f"{name}: turn {requested} deg about Z, tilt {a.tilt_x} deg about X, face normal now {np.round(front, 3)}, "
       f"size on plate {np.round(Q.max(0) - Q.min(0), 1)} mm, centre ({cx:.1f}, {cy:.1f})")
 
 obj_path = f"3D/Objects/{name}_1.model"
@@ -138,6 +152,7 @@ if a.infill != "keep":
 
 if a.fine_from is None:
     cfg["layer_height"] = f"{a.layer:g}"
+    cfg["initial_layer_print_height"] = f"{a.layer:g}"
     if not re.match(rf"{a.layer:.2f}mm", str(cfg.get("print_settings_id", ""))):
         list_layer_height(cfg)
     print(f"layers: {a.layer:g} mm for the whole print (preset {cfg.get('print_settings_id')})")

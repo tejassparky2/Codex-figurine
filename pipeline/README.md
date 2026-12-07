@@ -518,3 +518,16 @@ Next improvement target (owner, 2026-12-02: "auto check all and fix it, I want n
    in this file for every change to the checker.
 4. Fix in 3-D only (designed contacts, zone-limited regularize, speck merge), then re-measure. Image-space fixes
    carried to faces did not converge.
+## Decided faces after small parts
+
+The combined runner gives the crease cut, guarded leak repair and garment trace
+the same `--decided MASK.npy` input. The mask is a one-dimensional boolean array
+in the current NPZ face order. A true entry holds the face's material assignment.
+The runner builds it from the small-parts edits grown by 0.6 mm and the forehead
+mask. Keep that order through face-preserving stages and inherit the decision
+on every child if a contour split adds faces.
+
+This mask restricts paint edits. It lives beside the mesh, outside its
+`protect` field. Autocheck and the release gate measure those faces normally.
+The crease and garment CLIs also accept the older `--protect` spelling for the
+external edit mask.

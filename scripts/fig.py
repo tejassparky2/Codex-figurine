@@ -133,6 +133,18 @@ def cmd_plan(a):
     return 1 if (err or worst) else 0
 
 
+def matches_autocheck_declaration(finding, region):
+    """Match intentionally visible projected paint without exempting other defects."""
+    return (
+        finding["kind"] in region.get("kinds", ["island"])
+        and ("from" not in region or finding.get("from") == region["from"])
+        and ("to" not in region or finding.get("to") == region["to"])
+        and finding["area_mm2"] <= region.get("area_max_mm2", float("inf"))
+        and "at" in region
+        and sum((p - q) ** 2 for p, q in zip(finding["at"], region["at"])) ** 0.5 <= float(region["radius"])
+    )
+
+
 def cmd_gate(a):
     """Every check is a separate process and none needs another's result, so they run side by side
     (owner 2026-12-05: "use both cpu and gpu efficiency to speed up"; RULES 8.6).  --jobs N (default 3: 16 GB RAM
@@ -188,7 +200,7 @@ def cmd_gate(a):
         fail_mm2 = float((d.get("checks") or {}).get("autocheck_fail_mm2", AUTOCHECK_FAIL_MM2))
         pal = Path(td) / "palette.json"
         pal.write_text(json.dumps({"palette": [hx for _, _, hx in kit._palette(d)]}))
-        decl_f = root / files.get("declared", "declared.json")
+        decl_f = getattr(a, "autocheck_declared", None) or (root / files.get("declared", "declared.json"))
         regs = json.loads(decl_f.read_text()).get("designed", []) if decl_f.is_file() else []
         for k_m, (m, zf) in enumerate(zip(a.models, a.npz)):
             def ac(m=m, zf=zf, k_m=k_m):
@@ -224,8 +236,7 @@ def cmd_gate(a):
                 dec = []
                 for f in big:
                     for rg in regs:
-                        if f["kind"] in rg.get("kinds", ["island"]) and \
-                                sum((p - q) ** 2 for p, q in zip(f["at"], rg["at"])) ** 0.5 <= float(rg["radius"]):
+                        if matches_autocheck_declaration(f, rg):
                             dec.append(rg.get("id", "designed"))
                             f["declared"] = rg.get("id", "designed")
                             break
@@ -243,7 +254,9 @@ def cmd_gate(a):
     tilt = float((d.get("printer") or {}).get("tilt_deg", R.TILT_DEG))
     for m in a.models:
         def pg(m=m):
-            args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else tilt]
+            sidecar = Path(str(m) + ".placement.json")
+            planned = json.loads(sidecar.read_text()).get("tilt_x", tilt) if sidecar.is_file() else tilt
+            args = [HERE / "print_gate.py", m, "--tilt-x", a.tilt if a.tilt is not None else planned]
             if a.slice:
                 args.append("--slice")
             decl = root / files.get("declared", "declared.json")      # designed islands (a watch, buttons): same file as export
@@ -312,6 +325,7 @@ def main(argv=None):
     p = sub.add_parser("gate"); p.add_argument("job"); p.add_argument("models", nargs="+")
     p.add_argument("--npz", nargs="*"); p.add_argument("--slice", action="store_true"); p.add_argument("--tilt", type=float)
     p.add_argument("--report"); p.add_argument("--quiet", action="store_true")
+    p.add_argument("--autocheck-declared", type=Path, help="use a reviewed projection declaration file for autocheck only")
     p.add_argument("--jobs", type=int, default=3, help="checks run side by side (default 3; 1 = one after another)")
     p.add_argument("--fragile", action="store_true", help="also run scripts/fragile_gate.py on every model (thin "
                    "features that break at support removal or in shipping); fix with scripts/fragile_fix.py")

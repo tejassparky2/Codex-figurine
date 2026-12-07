@@ -31,6 +31,16 @@ import mesh3mf  # noqa: E402
 import pause_plan  # noqa: E402
 
 
+DEFAULT_BED = (135., 135.)
+
+
+def placed_vertices(vertices, bed=DEFAULT_BED):
+    """Centre native model vertices on the build plate for 3MF export."""
+    placed = np.asarray(vertices, np.float64).copy()
+    placed[:, :2] += np.asarray(bed) - (placed[:, :2].min(0) + placed[:, :2].max(0)) / 2
+    placed[:, 2] -= placed[:, 2].min()
+    return placed
+
 def slots_for(V, F, lab, to_slot=None, swaps=(), tilt_x=0.0, quiet=False):
     """Printer slot per face from finish labels: --to-slot, then every --swap, then the per-slot overlap
     check.  Also used to check an exported file against its plan sidecar (pipeline/model.py)."""
@@ -80,7 +90,11 @@ def main(argv=None):
     ap.add_argument("--to-slot", default="")
     ap.add_argument("--swap", action="append", default=[])
     ap.add_argument("--tilt-x", type=float, default=-34.5)
-    ap.add_argument("--bed", type=float, nargs=2, default=(135.0, 135.0))
+    ap.add_argument("--turn", type=float, default=0.0, help="rigid Z rotation before X tilt")
+    ap.add_argument("--layer", type=float, default=0.16)
+    ap.add_argument("--pause", action="append", default=[], metavar="Z:HEAD")
+    ap.add_argument("--intact", action="store_true", help="caps, if present, are sole faces")
+    ap.add_argument("--bed", type=float, nargs=2, default=DEFAULT_BED)
     ap.add_argument("--name", default="figurine")
     ap.add_argument("--finish-palette", default="",
                     help="hex per FINISH label; stored in the sidecar so previews and fixtures of a file with "
@@ -91,24 +105,30 @@ def main(argv=None):
 
     z = np.load(a.mesh)
     V, F = np.asarray(z["v"], float), np.asarray(z["f"], np.int64)
+    if a.turn:
+        from group_orientation import turn
+        V = turn(V, a.turn)
     lab = np.asarray(z["l"]).astype(np.int64)
     pal = [c.strip() for c in a.palette.split(",") if c.strip()]
     slot = slots_for(V, F, lab, [int(x) for x in a.to_slot.split(",")] if a.to_slot else None, a.swap, a.tilt_x)
     if slot.max() >= len(pal):
         raise SystemExit(f"labels need {slot.max() + 1} slots, palette has {len(pal)}")
-    V2 = V.copy()
-    V2[:, :2] += np.array(a.bed) - (V2[:, :2].min(0) + V2[:, :2].max(0)) / 2
-    V2[:, 2] -= V2[:, 2].min()
+    V2 = placed_vertices(V, a.bed)
+    pauses = [(float(z), int(head)) for z, head in (p.split(":") for p in a.pause)]
+    if any(not np.isfinite(z) or z <= 0 or not 1 <= head <= len(pal) for z, head in pauses):
+        ap.error("every pause needs a positive height and a loaded head")
     codes = [mesh3mf.PAINT_CODES[s] if s > 0 else "" for s in slot.tolist()]
-    mesh3mf.write_bambu_project(a.out, [(V2, F, codes)], pal, name=a.name)
+    mesh3mf.write_bambu_project(a.out, [(V2, F, codes)], pal, name=a.name, layer=a.layer, pauses=pauses)
     # sidecar: where the part was moved to on the plate and how finish labels became slots, so fixtures (model mm)
     # and previews still work on the exported file (circles.py / object_score.py / preview_sheets.py via model.load)
     import json
     side = {"offset": [float(x) for x in (V2[0] - V[0])], "tilt_x": a.tilt_x, "faces": int(len(F)),
+            "turn_deg": a.turn, "layer_mm": a.layer,
+            "pauses": pauses,
             "to_slot": [int(x) for x in a.to_slot.split(",")] if a.to_slot else None, "swaps": list(a.swap),
             "finish_hexes": [c.strip() for c in a.finish_palette.split(",") if c.strip()] or None}
-    if "cap" in z.files and np.asarray(z["cap"]).any():
-        gc = V[F[np.asarray(z["cap"], bool)]].mean(1)
+    if not a.intact and "cap" in z.files and np.asarray(z["cap"]).any():
+        gc = np.asarray(z["v"])[F[np.asarray(z["cap"], bool)]].mean(1)
         side["glue_points"] = np.round(gc[:: max(1, len(gc) // 400)], 2).tolist()
         side["glue_radius"] = 1.5
     if side["finish_hexes"]:

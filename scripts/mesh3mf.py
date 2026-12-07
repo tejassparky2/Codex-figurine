@@ -367,7 +367,7 @@ def write_colorgroup_3mf(path, vertices, triangles, face_index, palette_hex,
     return Path(path)
 
 
-def _project_settings(filament_hex: list[str]) -> str:
+def _project_settings(filament_hex: list[str], layer=None) -> str:
     n = len(filament_hex)
     cfg = {
         "filament_colour": [c.upper() if c.startswith("#") else "#" + c.upper()
@@ -379,6 +379,10 @@ def _project_settings(filament_hex: list[str]) -> str:
         "version": "1.10.0.0",
         "from": "project",
     }
+    if layer is not None:
+        cfg["layer_height"] = f"{layer:g}"
+        cfg["initial_layer_print_height"] = f"{layer:g}"
+        cfg["different_settings_to_system"] = ["initial_layer_print_height;layer_height"]
     return json.dumps(cfg, indent=4)
 
 
@@ -400,7 +404,7 @@ def _model_settings(objects: list[tuple[int, str]]) -> str:
 
 
 def write_bambu_project(path, objects, filament_hex: list[str],
-                        offsets=None, name: str = "figurine"):
+                        offsets=None, name: str = "figurine", *, layer=None, pauses=()):
     """Write a real Bambu/Orca project.
 
     objects: list of (vertices, triangles, paint_codes) -- paint_codes is a list
@@ -479,7 +483,14 @@ def write_bambu_project(path, objects, filament_hex: list[str],
     entries.append(("Metadata/model_settings.config",
                     _model_settings(model_cfg).encode("utf-8")))
     entries.append(("Metadata/project_settings.config",
-                    _project_settings(filament_hex).encode("utf-8")))
+                    _project_settings(filament_hex, layer).encode("utf-8")))
+    if pauses:
+        layers = "".join(f'<layer top_z="{z:.6f}" type="1" extruder="{head}" color="" extra="" gcode="M600"/>'
+                         for z, head in pauses)
+        custom = ('<?xml version="1.0" encoding="UTF-8"?>'
+                  '<custom_gcodes_per_layer><plate><plate_info id="1"/>'
+                  + layers + '<mode value="MultiAsSingle"/></plate></custom_gcodes_per_layer>')
+        entries.append(("Metadata/custom_gcode_per_layer.xml", custom.encode("utf-8")))
 
     _write_zip(path, entries)
     return Path(path)

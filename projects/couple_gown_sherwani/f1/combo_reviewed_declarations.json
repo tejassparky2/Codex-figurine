@@ -1,0 +1,15 @@
+{
+  "arms": ["b0"],
+  "designed": [
+    {
+      "id": "groom.bangle_end_wall",
+      "at": [8.72, -3.76, 62.45],
+      "radius": 0.45,
+      "kinds": ["strand"],
+      "from": 3,
+      "to": 4,
+      "area_max_mm2": 0.90,
+      "_why": "The bride's gold bangle stack has a raised end wall on the groom part beside the glue cap. The approved gold bangle shows a 0.855 mm² side wall edge-on at yaw +90."
+    }
+  ]
+}

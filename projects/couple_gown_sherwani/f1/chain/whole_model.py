@@ -43,6 +43,10 @@ bad = ~ALLOW[pp_, ll]
 ll[bad] = lab[cz["parent"][bad]]; cz["l"] = ll.astype(np.uint8)
 np.savez(out / "cs.npz", **cz)
 print(f"contour split: {bad.sum()} faces reset to their own person's colours")
+if "--body-only" in sys.argv[2:]:
+    (out / "cs.npz").replace(out / "cs_e.npz")
+    print("whole model (body only) done:", len(cz["f"]), "faces")
+    raise SystemExit(0)
 eargs = (H / "views" / "face_args.txt").read_text().split()
 subprocess.run([PY, str(ROOT / "scripts" / "decal_refine.py"), str(out / "cs.npz"), str(H / "views" / "face_cls.npy"),
                 str(H / "views" / "eye_ids_printable.npy"), str(out / "cs_e.npz"), *eargs, "--levels", "2"], check=True)
