@@ -275,3 +275,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-07 (couple_green_saree): "Can you added correctly as photo and it's 200mm" -> 200 mm figure; nath beaded crescent on her left nostril as in the photo, fused beads.
 - 2026-12-07 (couple_green_saree): "Not orange it's red" -> blouse and saree border in Red; bindi red on the same spool.
 - 2026-12-07: "I suggested them 20cm because it was semi realstic full body so the face get enough space for details" -> 200 mm added for semi-realistic full body (RULES, memory sizes, CLAUDE.md).
+- 2026-12-07 (couple_green_saree): "It can't print as 1 piece?" then "Make tripo model let's see if possible by rotating tilting" -> Tripo spend approved; one-piece plan to be searched with a turn x tilt scan on the mesh.
