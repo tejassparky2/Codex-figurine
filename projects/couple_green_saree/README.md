@@ -68,3 +68,14 @@ Owner sent the customer's render (`input/customer_render.png`, 559 x 838) with "
   58 mm upright), but the rough labels carry noise (him 1 % red, her 4 % white) and crossing arms land on the wrong
   side: needs real labels before it means anything.
 - Hand-painting gold instead = ~5 900 mm2: not acceptable.
+
+## Split him | her (owner 2026-12-07: "Yes let's split", on model 1 = 9777c17f)
+- tools/segment_couple.py (graph cut, PyMaxflow): anchors = his big white kurta components, her red, each side's
+  legs below 60 mm, each head's hair cluster, and his LEFT arm hanging behind them (Tripo textured its sleeve red;
+  sections seg_m1/sections.png show it as a loop at x -5..9, y > 18, z 115-148). Cut cheap on concave creases.
+  Result seg_m1/seg_people.png: seam 310 mm along the contact; his hand on her near arm goes with HER, cut at his
+  cuff (gold cuff edge, as planned); the hand Tripo put on her far shoulder has no arm -> hers.
+  Mistakes on the way: no back-arm anchor -> his arm went to her; a box anchor y > 13 took a square of her back.
+- tools/person_plan.py (rough labels, his red back sleeve counted white): **him 1 stop at tilt -45** (turn -45..-90),
+  1 stop upright. **Her 1 stop at tilt -30** (turn -30..+15) or upright; none at -45, once ~37 mm2 of crevice shadow
+  (black) and a sliver of his kurta (white) are cleaned. Not yet counted: her designed eye whites.

@@ -276,3 +276,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-07 (couple_green_saree): "Not orange it's red" -> blouse and saree border in Red; bindi red on the same spool.
 - 2026-12-07: "I suggested them 20cm because it was semi realstic full body so the face get enough space for details" -> 200 mm added for semi-realistic full body (RULES, memory sizes, CLAUDE.md).
 - 2026-12-07 (couple_green_saree): "It can't print as 1 piece?" then "Make tripo model let's see if possible by rotating tilting" -> Tripo spend approved; one-piece plan to be searched with a turn x tilt scan on the mesh.
+- 2026-12-07 (couple_green_saree): "Yes let's split but women face don't seem to match let's go for free retry" -> split him | her approved; Tripo Free Retry pressed for a better match of her face.
