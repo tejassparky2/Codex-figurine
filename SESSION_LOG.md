@@ -2460,3 +2460,8 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 - The r8 READY sent on Dec 6 had Cross Hatch. `scripts/set_infill.py` copied it with only sparse_infill_pattern -> gyroid (project + process config; every other zip entry byte-identical, incl. the model and the pause xml) -> models/print_ready/Couple-OnePiece-r8-130mm-U1-tilt45-READY-gyroid.3mf (78 MB, desktop only).
 - check_ready --expect 85.65:3 PASS: 720 layers all 0.16, 1 M600 at Z 85.64 (12 h 43), T3 Purple -> Pure White, 15 h 35, 182.2 g (75.9 / 44.8 / 39.6 / 21.8), 3 lost-branch warnings (as before). Sent.
 - Note: scripts/waitfor.py is not at that path (the --ram 3 call failed and the slice ran anyway); find where it lives.
+
+## 2026-12-07 Mom's clip-on watch to hide the wrist glue line (owner: "to hide that line give me watch")
+- Couple READY re-sent with Gyroid (see above); owner asked for alarm times (start 11:55 -> stop ~00:38, end ~03:30).
+- Watch: projects/family_70th_birthday/watch/README.md. C-clip open toward her body (wrist touches the shirt at the back), slides on from the front, glue with CA gel. 7.4 x 7.25 x 2.4 mm, black strap + gold dial, 5 min on the U1, check_ready PASS. Sent with renders/mom_watch_closeup.jpg.
+- FOUND: joint_check.py JOINT_NAMES "mom's wrist" (99 mm2, z 78) is the wrong cap; the wrist is the 18.5 mm2 cap at z 61. Not printed-fit tested; if tight, sand the inside or remake with a bigger CLR in build_watch.py.
