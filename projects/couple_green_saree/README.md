@@ -88,3 +88,19 @@ Owner sent the customer's render (`input/customer_render.png`, 559 x 838) with "
   the seam is at his wrist behind her shoulder (back, hidden) + along their sides + his near hand at the cuff.
 - person_plan (her crevice black / kurta-sliver white below 160 mm -> green): **him 1 stop at -45 (turn -45..-90),
   her 1 stop at -45 (turn +30..+90)**. Not yet counted: her designed eye whites, the nath.
+
+## Face likeness: model 1 vs model 2 (owner: "Compare which looks closest to art mainly faces checks smiles lips")
+- tools/face_compare.py: MediaPipe face landmarks on the art (each face found in its half, upscaled x4) and on front
+  texture renders of each head; ratios / inter-ocular distance. Panels faces/faces_her.jpg, faces_him.jpg.
+  | /IOD | her art | m1 | m2 | him art | m1 | m2 |
+  | smile lift (+ = corners up) | 0.030 | 0.022 | **0.031** | 0.017 | **-0.019 (down)** | 0.002 |
+  | smile asymmetry | 0.000 | **0.017 (smirk)** | 0.003 | 0.006 | 0.007 | 0.025 |
+  | mouth width | 0.886 | 0.899 | 0.866 | 0.812 | 0.883 | 0.901 |
+  | upper / lower lip | .128/.173 | .133/.184 | .117/.170 | .103/.178 | .116/.168 | .106/.173 |
+  | face height | 2.585 | 2.570 | 2.469 | 2.590 | 2.516 | 2.539 |
+  | eye opening | 0.177 | 0.159 | 0.150 | 0.172 | 0.165 | 0.157 |
+  Sum |diff| (13 ratios): her m1 0.19 / m2 0.38, him m1 0.33 / m2 0.41 -> both within ~5 % on proportions.
+- Verdict: **model 2**. Its smiles match the art (her even, gentle smile; his calm mouth). Model 1 fails on
+  expression: her lopsided smirk, his down-turned frown. Model 2 is off by small amounts (her face ~4 % shorter, eyes
+  narrower; his mouth ~11 % wider, a slight one-sided lift); colouring takes care of these: lip outline, designed eyes.
+  No regenerate (both did not fail).
