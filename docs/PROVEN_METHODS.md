@@ -58,4 +58,5 @@ Detail and sources:
 |---|---|---|
 | B1 | Gate | `fig.py gate --slice`, `verify_3mf`, `hair_edge_score`, autocheck with 0 undeclared leaks, fixtures (objects/circles) for every designed object. |
 | B2 | Renders | 4-side turnaround in filament colours (flat-lit, plain sweep), face close-ups at yaw 0 / +-35 / +-60 / +-90 / 180 plus above and below, every hand, jewellery and seams. After-swap colours. Next to the art. |
+| B4 | Edge sweep (owner 2026-12-08: "Not only leak detector ... every edges all 3 dimensions") | 0 autocheck leaks is necessary, not sufficient. Render the whole part >= 40 px/mm at yaw 0/+-30/+-60/+-90/+-120/+-150/180, at 35 deg above and below, and straight up and down. Inspect EVERY boundary; measure wiggle and notches on all boundaries per object. Fix at the crease or with a designed smooth line, then sweep again until clean. The coordinator does an independent sweep. |
 | B3 | Compare by eye | Every jewellery and clothing object against the art; the coordinator reviews before the owner sees anything. |
