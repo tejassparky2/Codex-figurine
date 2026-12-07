@@ -244,7 +244,7 @@ Individual scripts are documented in `README.md` § Script reference and
 
 ## Conventions
 
-- Heights: ONLY 130, 150 or 180 mm (owner 2026-12-04: "We don't do 120mm our options are 130 150 180"); ask which
+- Heights: ONLY 130, 150 or 180 mm (+ 200 mm for semi-realistic full body, owner 2026-12-07) (owner 2026-12-04: "We don't do 120mm our options are 130 150 180"); ask which
   when the job does not say. Never 120. `fig.py export` does not scale: scale the final npz first (RULES 9.12).
 - Every script is idempotent — existing outputs are skipped; delete a file to
   regenerate it.

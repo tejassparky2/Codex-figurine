@@ -276,6 +276,7 @@ group is generated as ONE mesh at the ordered height (150 mm unless the job says
 piece (rule 5.6, never split without asking). Sizes: 130 / 150 / 180 only, never 120 (next paragraph).**
 
 **Sizes on sale: 130, 150 or 180 mm only (owner 2026-12-04: "We don't do 120mm our options are 130 150 180").**
+**Plus 200 mm for semi-realistic full-body figures** (owner 2026-12-07: "I suggested them 20cm because it was semi realstic full body so the face get enough space for details"). Pixar/chibi keeps 130/150/180.
 Never deliver 120 mm. Ask which size when the job does not say; the teal bust is 130. `JOB.yaml height_mm` must be one
 of the three. `fig.py export` does NOT scale: scale the final npz (and declared.json regions) to the height first.
 
