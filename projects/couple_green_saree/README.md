@@ -79,3 +79,12 @@ Owner sent the customer's render (`input/customer_render.png`, 559 x 838) with "
 - tools/person_plan.py (rough labels, his red back sleeve counted white): **him 1 stop at tilt -45** (turn -45..-90),
   1 stop upright. **Her 1 stop at tilt -30** (turn -30..+15) or upright; none at -45, once ~37 mm2 of crevice shadow
   (black) and a sliver of his kurta (white) are cleaned. Not yet counted: her designed eye whites.
+
+## Free retry = model 2 (2026-12-07 ~23:21; owner: her face did not match)
+- Same task id in Studio; 1 912 676 faces, watertight, 1 body (intake_retry1/). Face compare renders/her_face_compare.jpg
+  (art | model 1 | model 2 | clays): model 2 rounder face, softer arched brows, even gentle smile = closer to the art;
+  model 1 had a lopsided smirk and a narrower face.
+- Model 2 split (seg_r1/seg_people.png): his left arm is a real arm round her back to her far shoulder; it stays his,
+  the seam is at his wrist behind her shoulder (back, hidden) + along their sides + his near hand at the cuff.
+- person_plan (her crevice black / kurta-sliver white below 160 mm -> green): **him 1 stop at -45 (turn -45..-90),
+  her 1 stop at -45 (turn +30..+90)**. Not yet counted: her designed eye whites, the nath.

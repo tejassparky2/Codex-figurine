@@ -7,6 +7,9 @@ N = ["white", "green", "gold", "red", "skin", "black"]
 z = np.load(sys.argv[1]); V = z["v"].astype(float); F = z["f"].astype(np.int64); L = z["l"].astype(int).copy()
 P = np.load(sys.argv[2]); A = pp.face_area(V, F)
 L[(P == 0) & (L == 3)] = 0
+# her: dark crevice shadow at the contact and slivers of his kurta below her head are texture, not design -> saree green
+c = V[F].mean(1)
+L[(P == 1) & np.isin(L, [0, 5]) & (c[:, 2] < 160)] = 1
 for p, nm in ((0, "him"), (1, "her")):
     m = P == p; Fp, Lp = F[m], L[m]
     a = np.bincount(Lp, A[m], 6)

@@ -1,6 +1,6 @@
 """Rough one-piece feasibility for couple_green_saree: texture -> 6 filament labels -> despeckle -> per-height colour
 count + turn (Z) x tilt (X) scan for a 4-head pause plan (fewest stops).
-usage: rough_scan.py model.glb out_dir [height_mm=200]
+usage: rough_scan.py model.glb out_dir [height_mm=200] [noscan]
 Labels (k-means in Lab seeded with the filament palette, so the texture's shaded colours find their filament):
 0 white, 1 green, 2 gold, 3 red, 4 skin, 5 black.  Islands under ISLAND mm2 take their neighbours' label
 (texture specks would otherwise stretch every colour's height range).  This is a PLAN estimate, not the colouring."""
@@ -76,7 +76,7 @@ for name, Vt in (("upright", pp.tilt(V, 0)), ("tilt-45", pp.tilt(V, -45))):
         print("   first/last over:", over[0], over[-1])
     res[name] = {"max": int(c.max()), "mm_over4": len(over)}
 scan = {}
-for yaw in range(-90, 91, 15):
+for yaw in ([] if "noscan" in sys.argv else range(-90, 91, 15)):
     cz, sz = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
     Vy = V @ np.array([[cz, sz, 0], [-sz, cz, 0], [0, 0, 1]])
     row = []
