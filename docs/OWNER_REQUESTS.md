@@ -273,3 +273,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-07: "Na white was better revert" -> watch red strap / white screen (final).
 - 2026-12-07 (couple_green_saree): "They need nose ring but make it stronger and deeper so it won't break while removing supp" -> nose ring kept as designed, fused gold geometry added after Tripo (not from the art).
 - 2026-12-07 (couple_green_saree): "Can you added correctly as photo and it's 200mm" -> 200 mm figure; nath beaded crescent on her left nostril as in the photo, fused beads.
+- 2026-12-07 (couple_green_saree): "Not orange it's red" -> blouse and saree border in Red; bindi red on the same spool.
