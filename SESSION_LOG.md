@@ -2480,3 +2480,4 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 - Learnt: edit_render with a short numbered list of deletions at -q high removed all three small items; a long sentence at -q medium missed the bindi and nose ring.
 - couple_green_saree: owner wants the nose ring, strong -> designed fused ring after Tripo (job README). Still waiting: art/spend approval, height, bun.
 - couple_green_saree: 200 mm (owner), nath = beaded crescent on her left nostril, fused (job README). Waiting: explicit OK to spend Tripo credits on clean_v2.
+- couple_green_saree: art estimate 6 colours; 70-155 mm has 5 at one height (white, green, gold, orange, skin) -> likely no one-piece plan; proposed split under his kada / her bangles only if the mesh confirms and the owner agrees.
