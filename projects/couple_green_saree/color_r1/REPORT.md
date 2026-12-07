@@ -99,3 +99,64 @@ Not run, because nothing is exported: gate, verify_3mf, hair_edge_score, autoche
   4. Is the side-crevice seam acceptable?
 - Renders: `renders/plan_her_tilt45.png`, `seam_sheet_r1.png`, `hand_joint_closeup.png`; `internal_s1_texture_labels_turnaround.png` is internal only.
 - Frames: `intake/measure.json` points + `job.OFF` (-1.5138, 3.5985, 0) = the `scan_r1/rough.npz` frame (`job.heads()` does this).
+
+---
+# Round r1 colouring (after owner option A, 2026-12-08)
+
+Worker: Opus xhigh. The worker's hand-back is condensed here; the full text is in the session transcript.
+
+## Result
+- Both parts are coloured and exported to `models/parts_r1/`:
+  - groom 1,088,394 faces; bride 1,114,384;
+  - each 1 body, 0 open edges, glue face 1087.6 mm².
+- verify_3mf PASS on both, readback PASS, hair_edge PASS (0 flags) on both.
+- Bride print_gate --slice PASS.
+- Groom print_gate FAIL only on the designed stole back (undeclared). It passes with `declared_proposed.json` (un-sliced run).
+- autocheck FAIL:
+  - groom 43 leaks (42.3 mm²: 9 islands, 34 strands; eye whites, lash/brow, stole and dhoti border strands, slit edges);
+  - bride 15 leaks (9.1 mm²: eye whites, lash, 2 sindoor strands, saree/pallu/bangle border strands).
+- Fragile gate (supports, at the print tilt):
+  - groom FAIL: glasses rims 0.61 / 0.66 mm² free section (min 1.9), joined 74 % / 87 %, 0 support touches;
+  - bride PASS at -25, nath included.
+- circles/objects: none exist yet (first round).
+
+## Print plan (`final_plan.json`; turn baked into the 3MF, use `--turn 0` at READY)
+- **Groom:** turn -75, tilt -45, 1 stop.
+  - Heads T1 Yellow | T2 Grass Green -> Black | T3 Apricot | T4 Pure White.
+  - Stop at about 128.8 mm (window 126.32-131.37). Plate height 157.6 mm.
+- **Bride:** turn -30, tilt -25, 2 stops.
+  - Heads T1 Yellow -> Red | T2 Red -> Pure White | T3 Grass Green -> Black | T4 Apricot.
+  - Stop 1 at 148.6 mm (window 148.12-149.14): T3 and T2.
+  - Stop 2 at 165.4 mm (window 164.18-166.57): T1.
+  - The exporter writes 3 M600 (one per swap). At READY use `--pause 148.6:T3 148.6:T2 165.4:T1` + check_ready.
+
+## Method
+- **Nath** (`s0_nath.py`):
+  - 7 beads, r 0.5, each sunk 40 %, on an elliptic arc (5.46 mm); core tube r 0.38; joined with manifold3d;
+  - 1 body, +1.9 mm³.
+  - The first try, 5 beads r 0.62, looked like balls.
+- **Labels:** texture graph cut -> lift -> Codex contour split (1.91 M -> 2.01 M faces).
+- **Faces:** `scripts/face_trace.py --style semi_real`.
+  - Eyes: groom 4.02 x 1.68 mm, bride 3.37 x 1.71 mm; iris 0.58 x opening, clipped by the lids, no catchlight.
+  - His brows stay texture black.
+  - face_trace_gemini NOT tried.
+- **Bindi:** 0.70 mm, from the customer photo (4.1 px/mm), 2.10 mm above the eye midpoint.
+- **Sindoor:** added, 0.75 mm wide stadium, 2.17 mm².
+- **Glasses** (`s4_glasses.py`): by geometry (solid under 2.2 mm thick, pieces > 8 mm²). 27.3 mm² of inner rim walls turned black.
+- **Body** (`s5_body.py`):
+  - stole back redesigned green with a 1.5 mm gold border;
+  - kurta back hem gold -> white (373.6 mm²);
+  - kurta left side green -> white (979.8 mm²).
+- **Then:** cleanup, compact_paint, soles 1.0 mm, parts, cap_fill, crease_cut, weld_safe, s7_microedge (one 36 nm edge collapsed).
+- **Time:** the fast chain from nath to export took about 2.6 min wall. Gate + slice 173 s wall; fragile 55-58 s per part.
+
+## Soles (owner's call)
+- 1.0 mm cut: groom 75.5 %, bride 60.5 % (her hem does not reach the floor). No cut up to 2.5 mm reaches 80 %.
+- Proposal: keep 1.0 mm, plus a flat-top base with light sanding, or a thin pad under her hem.
+
+## Coordinator review (2026-12-08), not sent to the owner yet
+- **Bride's back:** colour follows the texture, not the sculpted pallu: red blouse, a skin band with jagged edges, then green. The y90 view shows skin patches on her side.
+- **Groom's eyes:** the right iris sits low and to the right while the left one is centred (wall-eyed at yaw 0). RULES 4.10 asks for the same gaze, mirrored in the face frame.
+- **Groom's brows:** ragged texture blobs above the rims; they need designed smooth pads on the brow ridge.
+- **Nath:** reads as a cluster of balls on the cheek next to the nostril. The photo shows a slim crescent hooking from the nostril. Needs a slimmer and smaller crescent hanging from the wing (fused, so strength is not the limit).
+- **autocheck strands:** thin border stretches come from the texture. Design constant-width borders along the creases.

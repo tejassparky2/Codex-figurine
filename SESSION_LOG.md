@@ -2585,3 +2585,9 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - LEARNT: a tilt raises the nose to eye height; a nath + bindi + eye whites on one face is 5 colours in a 4 mm band at -45.
   Run this check on the coarse designed features BEFORE colouring (it cost ~35 min, colouring would have cost hours).
 - 2026-12-08 owner chose A: bride tilt -25 / turn -30 / 2 stops, groom -45 / turn -75 / 1 stop. Worker resumed on colouring.
+## 2026-12-08 ~01:40 couple_green_saree r1 coloured (F1 fast chain 2.6 min nath->export), NOT sent: refine round
+- Parts exported (models/parts_r1): verify PASS both, hair_edge 0 flags, bride slice gate PASS; groom gate FAIL only on the
+  designed stole back (declaration proposed); autocheck FAIL groom 43 / bride 15 leaks; groom glasses fragile FAIL (0.61 mm2).
+- Plans on final labels: groom -75/-45 1 stop @128.8; bride -30/-25 2 stops @148.6 (T3+T2) and 165.4 (T1).
+- Coordinator review found: bride back from texture (skin band, jagged), groom gaze mismatch, ragged groom brows, nath reads
+  as a ball cluster. Refine round started with the same worker. Details: color_r1/REPORT.md.
