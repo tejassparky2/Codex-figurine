@@ -2584,3 +2584,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   back wrist; assembly ray check 0.01 % blocked (contact faces only). F1 s1_label 18.4 s on 1.9 M faces.
 - LEARNT: a tilt raises the nose to eye height; a nath + bindi + eye whites on one face is 5 colours in a 4 mm band at -45.
   Run this check on the coarse designed features BEFORE colouring (it cost ~35 min, colouring would have cost hours).
+- 2026-12-08 owner chose A: bride tilt -25 / turn -30 / 2 stops, groom -45 / turn -75 / 1 stop. Worker resumed on colouring.
