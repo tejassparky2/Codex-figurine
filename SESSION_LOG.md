@@ -2561,3 +2561,13 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
     - `circles.json`: **42/43** (0 bride lost; 1 minor groom dip on `r6.G1` `rms 0.019, wig 0.17, 0 frag`). `circles_r7_parts.json`: all 6 unprotected head defects dropped to **0 spots** in `hair_edge_score.py` (`r7groom-2b PASS 0.000`, `r7groom-3 PASS clean`, `r7bride-1 wig 1.02->0.12`, `r7groom-1 20 isl/21 frag -> 0 isl/0 frag`). Visually inspected before/after 4-yaw marked renders.
 - **Verification:** **All 9 selftest suites pass (427/427, 0 failed)**: `selftest` 25/25, `selftest_p2` 105/105, `selftest_gate` 19/19, `selftest_pipeline` 99/99, `selftest_build` 49/49, `selftest_consolidate` 25/25, `selftest_fragile` 32/32, `selftest_face_trace` 64/64 (+7 new `--polish-only` tests), `selftest_hair_edge` 9/9.
 - **Next:** Ready for review & merge of `hair_edge_score.py` (+ `fig.py` WARN), `face_trace.py` (Task 2 + `--polish-only`), and selftests into `figurines`. Future work: solve `r5.G1` brow inner tip & `r6.B1` coarse-mesh lash wing without touching smaller `family_70th` heads, and tighten `r6.G1` on `--polish-only` from `42/43` to `43/43`.
+## 2026-12-07 night: couple_green_saree colour round r1 briefed (coordinator)
+- Owner chose model 2 (Tripo free retry, sha1 f3984e0e, 1.91 M faces) by the landmark compare; asked to "use all we learnt".
+- Merged codex/pipeline (ccc247f) and gemini/pipeline (20c91c6: hair_edge_score.py, scripts/face_trace_gemini.py next to the
+  Codex face_trace.py, both kept). All selftests after the merges: exit 0 (14 suites incl. face_trace 57/57, gate 19/19).
+- JOB.yaml written (200 mm, semi_real, tilt -45, palette skin/black/white/gold/green/red), `fig.py measure` on model 2 -> intake/.
+- `color_r1/LESSONS.md`: research agent read every past job; per-feature what worked/failed with sources + ranked Top 15.
+- `color_r1/BRIEF.md`: worker brief. FIRST step = re-plan pauses with eye whites, bindi, nath (her head may reach 5 colours at
+  one height); if no plan with <= 2 stops tilted, return early with options for the owner. His right hand goes to HIM (joint
+  hidden under the palm, RULES 5.14). Soles: 34 % contact, propose, never cut > 1.5 mm without the owner.
+- Next: one Opus xhigh worker on BRIEF.md (works only in color_r1/ + models/parts_r1/); coordinator reviews and commits.
