@@ -2576,3 +2576,11 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   models/print_ready/Family70-Mom-Watch-A1.3mf, verify PASS, Orca A1 profiles slice OK (24 min, 2.6 g incl. prime tower).
 - FOUND: Bambu Studio CLI crashes (0xC0000005 in BambuStudio.dll) on every file since 2026-12-07, even the base that sliced
   on 12-06; clean datadir and conf set aside did not help. The Bambu check (memory check-in-bambu-before-sending) could not run.
+## 2026-12-08 ~00:40 couple_green_saree r1 worker stopped at the early pause check (owner decision)
+- Him: 1 stop at -45 (turn -75, window 126.4-131.4). Her: 3 stops at -45 with eye whites + bindi + nath (tilted face-up, the
+  nath's gold at 137.1 mm sits inside the eye-white band 135.3-139.2, and the bindi at 139.5). 2 stops at tilt -25 (turn -30)
+  or straight; 2 at -45 only by dropping the bindi or printing it black, or dropping the nath. Options A-H in color_r1/REPORT.md.
+- Split re-done: his right hand -> him (16,301 faces; 0.7 mm anchors, 1.2 mm left a flag), seams at the hand contact and his
+  back wrist; assembly ray check 0.01 % blocked (contact faces only). F1 s1_label 18.4 s on 1.9 M faces.
+- LEARNT: a tilt raises the nose to eye height; a nath + bindi + eye whites on one face is 5 colours in a 4 mm band at -45.
+  Run this check on the coarse designed features BEFORE colouring (it cost ~35 min, colouring would have cost hours).
