@@ -53,3 +53,18 @@ Owner sent the customer's render (`input/customer_render.png`, 559 x 838) with "
 ## Tripo (2026-12-07)
 - Task 9777c17f-80ec-42d8-afd6-5ce6c8583a85 (Studio), input approved/couple_green_saree_v2.png, H3.5 Preview, Ultra
   Mesh, 2 M polycount, 4K texture, Remove Lighting, PBR. 70 credits (840 -> 770). Record: tasks.json.
+
+## Mesh + one-piece check (2026-12-07 ~23:15)
+- GLB: 1 923 024 faces, welded 961 408 verts, **0 open edges, 0 non-manifold, 1 body** (watertight as delivered).
+  At 200 mm: 88.9 x 58.4 x 200 mm. Renders intake_glb/ (preview-4-sides, clay-faces, clay-hands). Faces, glasses,
+  bead necklaces, bun and bangles all sculpted cleanly; his stole on the back is a blurry green smear in the texture.
+- tools/rough_scan.py (texture -> 6 labels by Lab k-means seeded with the palette, islands < 3 mm2 merged):
+  area white 11 344 / green 19 159 / gold 5 914 / red 7 672 / skin 5 475 / black 2 747 mm2 (52 311 total).
+- **No one-piece plan at any orientation**: turn -90..+90 x tilt 0/+-15/+-30/+-45/-60 all "no plan".
+  Upright 6 colours max, >4 colours over 95 mm; at -45: >4 over 69 mm. Not noise: tools/band_report.py shows
+  white + green + red + gold + skin each with 100s of mm2 in the same 5 mm bands from 100 to 160 mm upright
+  (his kurta + stole + borders, her blouse/border, both people's hands and arms).
+- Rough per-person split at x = -3.9 mm (tools/person_scan.py): still >4 at some heights for both (him 30 mm, her
+  58 mm upright), but the rough labels carry noise (him 1 % red, her 4 % white) and crossing arms land on the wrong
+  side: needs real labels before it means anything.
+- Hand-painting gold instead = ~5 900 mm2: not acceptable.
