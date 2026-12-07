@@ -2474,3 +2474,7 @@ Verified each claim on the repo before acting. All checked claims TRUE.
   1 line: <=15 chars 9.5 mm (stroke 1.1); 20 -> 7.2 mm; 25 -> 5.9; 30 -> 4.7 (stroke 0.5, limit 0.45).
   2 lines: <=15 chars/line 8.8 mm; 20 -> 7.2; 25 -> 5.9; 30 -> 4.7.  3 lines: 5.4 mm whatever the length (height-bound).
 - Advice given: best 1-2 lines, up to ~20 characters per line (incl. spaces); 25 still crisp but small; 30 is the limit. Longer text = wider base. Text makes the base 22 mm with a sloped front (plain stays 10 mm).
+
+## 2026-12-07 ~22:30 NEW JOB couple_green_saree (owner: "3d model for this", semi-realistic couple render)
+- projects/couple_green_saree (local only). Art checklist + 2 fal edits; clean_v2 removes bindi, sindoor, nose ring, smooths cloth; faces match. Detail in the job README. Waiting: owner approval of clean_v2 + Tripo spend, height 130/150/180, her bun (RULES 3.7 veni rule).
+- Learnt: edit_render with a short numbered list of deletions at -q high removed all three small items; a long sentence at -q medium missed the bindi and nose ring.
