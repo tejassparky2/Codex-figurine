@@ -268,3 +268,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-07: "10" (answer to "Gyroid 10 % or 15 %?") -> figurines Gyroid 10 %, 3 walls (RULES 5.16; tilt_project default).
 - 2026-12-07: "Send couple to print" -> couple r8 READY re-made with Gyroid 10 % (only the infill changed) and sent.
 - 2026-12-07: photo of the printed mom wrist line circled + "Now to hide that line give me watch" -> clip-on watch (black strap, gold dial) Family70-Mom-Watch-U1-READY.3mf sent.
+- 2026-12-07: "I want it to fit correctly and hide the lines and should look clean good with outfit" -> watch v2 (snap-on, hugs the wrist, domed face), colour options A-D, file in A gold/white.

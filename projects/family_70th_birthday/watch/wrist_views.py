@@ -5,6 +5,8 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "projects" / "family_portrait_compare" / "new_frames")); import raycam
 P = ROOT / "projects/family_70th_birthday/color/parts"
 HEX = ["#DEA485", "#141414", "#F4F4F2", "#7FB2E5", "#A0A0A0", "#3A2A22", "#C8202C", "#D9A520", "#C49A6C", "#F08CAA", "#00C000"]
+import os
+if os.environ.get("WHEX"): HEX = HEX + os.environ["WHEX"].split(",")   # labels 11, 12 for the watch
 c = np.load("wrist.npz")["c"]; R = float(sys.argv[2]) if len(sys.argv) > 2 else 14; HW = float(sys.argv[4]) if len(sys.argv) > 4 else 9
 Vs, Fs, Ls, Cs, n = [], [], [], [], 0
 for nm in ["mom", "boy"]:
@@ -20,7 +22,7 @@ sc = raycam.scene_of(V, F)
 views = [("front", [0, 1, 0]), ("from her right", [-0.7, 0.7, 0]), ("from her left", [0.7, 0.7, 0]), ("above", [0, 0.5, -0.87]), ("below", [0, 0.6, 0.8]), ("back", [0, -1, 0])]
 tiles = []
 for name, v in views:
-    img, _, _ = raycam.render(V, F, L, HEX, v, c, HW, HW, px=HW/300, scene=sc, highlight=None if extra else S)
+    img, _, _ = raycam.render(V, F, L, HEX, v, c, HW, HW, px=HW/300, scene=sc, highlight=S)
     t = Image.fromarray(img); ImageDraw.Draw(t).text((5, 5), name, fill=(0, 0, 0)); tiles.append(t)
 w, h = tiles[0].size; sheet = Image.new("RGB", (w * 3, h * 2), "white")
 for i, t in enumerate(tiles): sheet.paste(t, ((i % 3) * w, (i // 3) * h))

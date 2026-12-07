@@ -12,3 +12,16 @@ Owner 2026-12-07, photo of the printed mom + boy with the wrist line circled: "N
 - Checks: 0 figure vertices inside the watch, 0.18 mm to the shirt; verify_3mf PASS; check_ready PASS (15 layers
   0.16, 5 min, 0.59 g black + 0.34 g gold, no supports, no stops).
 - File: `models/print_ready/Family70-Mom-Watch-U1-READY.3mf` (head 1 Black #141414, head 2 Gold #D9A520).
+
+## v2 (owner: "I want it to fit correctly and hide the lines and should look clean good with outfit")
+- v1 problem: arms swept straight back (no flex) stuck out toward her body as a chunky C; gold slab face.
+- v2 `build_watch2.py 1.1`: strap hugs the wrist at 0.15-0.18 mm all round, 0.75 mm thick, 2.2 mm wide (t -1.45..+0.75),
+  smoothed outline, rounded edges; open side toward her shirt; tips 1.1 mm narrower than the widest wrist chord
+  (5.42 -> 4.32 mm) so it CLICKS on (estimated bending strain 1.7 %, PLA ~3 %); domed cushion face 2.7 mm with a
+  strap-coloured rim (face = slot 2). Tips at w 1.96 (SNAP 0.7 -> 1.50 left the seam visible from her right).
+- Checks: 0 figure vertices inside, 1.26 mm to the shirt; seam hidden from front, left, above, below; a thin crevice
+  next to the shirt is still visible looking along the arm from her right. verify PASS, check_ready PASS (14 layers,
+  4 min, 0.55 g + 0.24 g, no supports, no stops). Printed flat so the ring bends within a layer (strong).
+- Colour sheet `renders/mom_watch_v2_colours.jpg`: A gold/white (file default), B red/white, C black/gold, D white/gold.
+  Red blends into the red stripes behind the wrist; gold matches grandma's cuff.
+- File `models/print_ready/Family70-Mom-Watch-v2-U1-READY.3mf` (v1 file superseded). Not fit-tested on a real print.
