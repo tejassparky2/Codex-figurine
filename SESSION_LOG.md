@@ -2455,3 +2455,8 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 - Gyroid (owner: "which is strongest test its speed"): mom 9h51m56 (108.4 g), grandma v3 7h43m48 (97.3 g). Order fastest -> slowest: adaptivecubic < crosshatch (+6/+10 min) < gyroid (+11/+15 min). Strength not measured (slicer only): gyroid is the usual strongest isotropic pattern; on figurines walls carry most of it.
 - Gyroid 15%: mom 10h04m55 (111.3 g), grandma v3 7h58m51 (101.1 g) vs gyroid 10% 9h51m56 / 7h43m48. tilt_project: --infill default gyroid, --infill-density added.
 - Owner chose Gyroid **10 %** ("10"). tilt_project.py defaults (gyroid, template 10 %) re-tested on the boy part: project_settings gyroid / 10 %, both keys in different_settings_to_system, 0 pauses read back. RULES 5.16 + memory print-tilt-face-up updated. Open: printed red/gold C-ring bangles offer, couple base text offer, basekit plain-base default 10 mm.
+
+## 2026-12-07 Couple sent to print with Gyroid (owner: "Send couple to print")
+- The r8 READY sent on Dec 6 had Cross Hatch. `scripts/set_infill.py` copied it with only sparse_infill_pattern -> gyroid (project + process config; every other zip entry byte-identical, incl. the model and the pause xml) -> models/print_ready/Couple-OnePiece-r8-130mm-U1-tilt45-READY-gyroid.3mf (78 MB, desktop only).
+- check_ready --expect 85.65:3 PASS: 720 layers all 0.16, 1 M600 at Z 85.64 (12 h 43), T3 Purple -> Pure White, 15 h 35, 182.2 g (75.9 / 44.8 / 39.6 / 21.8), 3 lost-branch warnings (as before). Sent.
+- Note: scripts/waitfor.py is not at that path (the --ram 3 call failed and the slice ran anyway); find where it lives.
