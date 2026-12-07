@@ -2596,3 +2596,13 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   jewellery-by-shape, csmooth, fixtures, above/below renders. Fix: docs/PROVEN_METHODS.md (one row per feature: default method,
   tool, numbers), linked at the top of CLAUDE.md and in BRIEF.md; every report ends with the row table. r1b worker told to
   apply every LESSONS Top-15 row + strong glasses (deepen_frame, joins, lens blockers; >= 2.7 mm2).
+## 2026-12-08 ~04:40 couple_green_saree r1c (zero-leak worker) -> r1d
+- r1c (Opus high, ~83 min): leaks groom 12 -> 1 undeclared (lid strip 0.60), bride 4 -> 0; 8 + 3 proposed declarations (measured
+  face-on, NOT installed yet); print_gate --slice PASS x2; gate FAIL on the lid strip + missing circles/objects files.
+  autocheck --fix over the whole part was REJECTED again (wiggle 0.262 -> 0.321, small islands 13 -> 81); what worked:
+  guarded_leaks, then 3D open + csmooth + merge, crop fixes per spot, piece audit (every piece < 1.5 mm2).
+- Tool finding: the gate's hair_edge auto head-finder returns 0 heads on the groom and passes silently (should fail).
+- Coordinator review of the renders: NOT good enough for the owner. Groom glasses rims ragged, fuse fill = stepped black lumps
+  from +-60, eyes broken into pieces, brows blobs; bride bangles wobble across the sculpted rings; one mala bead half green.
+  -> r1d brief (color_r1d/BRIEF.md): frame by geometry, smooth fill, eyes RULES 4.10, brows pads, bangles per sculpted ring,
+  mala by relief, stole inner border, then detectors + 41-view sweep to clean, gate.
