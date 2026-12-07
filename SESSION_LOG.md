@@ -2478,3 +2478,4 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 ## 2026-12-07 ~22:30 NEW JOB couple_green_saree (owner: "3d model for this", semi-realistic couple render)
 - projects/couple_green_saree (local only). Art checklist + 2 fal edits; clean_v2 removes bindi, sindoor, nose ring, smooths cloth; faces match. Detail in the job README. Waiting: owner approval of clean_v2 + Tripo spend, height 130/150/180, her bun (RULES 3.7 veni rule).
 - Learnt: edit_render with a short numbered list of deletions at -q high removed all three small items; a long sentence at -q medium missed the bindi and nose ring.
+- couple_green_saree: owner wants the nose ring, strong -> designed fused ring after Tripo (job README). Still waiting: art/spend approval, height, bun.

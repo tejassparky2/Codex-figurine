@@ -271,3 +271,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-07: "I want it to fit correctly and hide the lines and should look clean good with outfit" -> watch v2 (snap-on, hugs the wrist, domed face), colour options A-D, file in A gold/white.
 - 2026-12-07: "Keep red one but make screen black color not white" -> watch v2 red strap / black screen file sent.
 - 2026-12-07: "Na white was better revert" -> watch red strap / white screen (final).
+- 2026-12-07 (couple_green_saree): "They need nose ring but make it stronger and deeper so it won't break while removing supp" -> nose ring kept as designed, fused gold geometry added after Tripo (not from the art).
