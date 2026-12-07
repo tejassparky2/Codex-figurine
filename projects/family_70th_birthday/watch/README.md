@@ -25,3 +25,4 @@ Owner 2026-12-07, photo of the printed mom + boy with the wrist line circled: "N
 - Colour sheet `renders/mom_watch_v2_colours.jpg`: A gold/white (file default), B red/white, C black/gold, D white/gold.
   Red blends into the red stripes behind the wrist; gold matches grandma's cuff.
 - File `models/print_ready/Family70-Mom-Watch-v2-U1-READY.3mf` (v1 file superseded). Not fit-tested on a real print.
+- Owner chose red strap + black screen ("Keep red one but make screen black color not white"): Family70-Mom-Watch-v2-Red-U1-READY.3mf (head 1 Red #C8202C, head 2 Black #141414), same geometry as v2, verify + check_ready PASS (4 min). Sent with renders/mom_watch_v2_red_black.jpg.
