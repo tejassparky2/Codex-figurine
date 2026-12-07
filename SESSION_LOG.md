@@ -2468,3 +2468,9 @@ Verified each claim on the repo before acting. All checked claims TRUE.
 - Watch v2 (owner: "fit correctly and hide the lines and should look clean good with outfit"): snap-on strap hugging the wrist, domed face with rim, 4 colour options rendered (A gold/white default). Family70-Mom-Watch-v2-U1-READY.3mf sent, check_ready PASS (4 min). Detail: watch/README.md. Learnt: a slide-on C with no flex must leave straight arms (chunky); a snap of ~1 mm on a 0.75 mm PLA strap (strain ~1.7 %) lets it hug. Raycam renders of marching-cubes meshes built in (t,u,w) came out inside-out in world coords (dark): flip faces.
 - Watch: owner chose red strap + black screen; Family70-Mom-Watch-v2-Red-U1-READY.3mf sent (check_ready PASS).
 - Watch final: red strap + WHITE screen (owner "Na white was better revert"); Family70-Mom-Watch-v2-Red-U1-READY.3mf re-made and sent, check_ready PASS.
+
+## 2026-12-07 Base text length (owner: "How long can text be on base customer asks what should I say")
+- basekit.build on the couple fit, width fixed 110 mm, height 22 mm (text needs the sloped plaque front; plaque 83.7 x 22.2 mm), Poppins SemiBold, letter height = full ink band:
+  1 line: <=15 chars 9.5 mm (stroke 1.1); 20 -> 7.2 mm; 25 -> 5.9; 30 -> 4.7 (stroke 0.5, limit 0.45).
+  2 lines: <=15 chars/line 8.8 mm; 20 -> 7.2; 25 -> 5.9; 30 -> 4.7.  3 lines: 5.4 mm whatever the length (height-bound).
+- Advice given: best 1-2 lines, up to ~20 characters per line (incl. spaces); 25 still crisp but small; 30 is the limit. Longer text = wider base. Text makes the base 22 mm with a sloped front (plain stays 10 mm).
