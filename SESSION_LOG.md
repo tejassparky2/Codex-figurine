@@ -2841,3 +2841,12 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   within 1.5 mm of the floor. On this figure that covers the dad's front shoe, his knee and both boy shoes; the dad's
   back toe is 7.5 mm up in the printed model, so the method leaves it free. => base r1 (base/FootballDadSon-base-A1.3mf)
   is the one; base_r2/base_r3 (pads) dropped. PROVEN_METHODS F6 rewritten: no pads/posts.
+
+### 2026-12-08 late: football_dad_son base: owner chose the FIRST base (r1)
+- Owner: "Send first 1". The r1 base (fig.py base, pockets for the 4 feet/knee within 1.5 mm of the floor, no pads,
+  no posts) is the one to print: `projects/football_dad_son/base/FootballDadSon-base-A1.3mf` (re-sent with
+  PRINT_NOTES_A1.txt and the assembled render). base_r2 / base_r3 (pads, inset posts) are dropped for good.
+- The dad's kneeling back toe stays 7.5 mm above the base (as printed); no pad (owner refused).
+- Checks: verify_3mf PASS, sliced with Orca 2.4.2 BBL A1 profiles (3 h 40, 132.4 g + 0.7 g). Bambu Studio CLI still
+  crashes, so the Bambu warning check did not run: owner presses Slice in Bambu Studio before printing.
+- Next: nothing on this base. Bust (seated_sweatshirt_mala): waiting for the skin pick, then the Tripo HD spend OK.
