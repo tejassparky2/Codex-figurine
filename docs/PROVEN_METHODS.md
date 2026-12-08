@@ -52,6 +52,7 @@ Detail and sources:
 | F3 | READY check | `check_ready.py --expect Z:HEAD` (pauses + layers). Fragile gate on the READY file. | 2026-12-05/06 |
 | F4 | A1 files | Bambu Studio CLI, `warning_message` empty. If its CLI crashes (2026-12-08), use Orca's BBL A1 profiles and SAY the Bambu check did not run. Decimate over-dense small parts first, with the colour borders locked. | bases; watch A1 |
 | F5 | Soles | Flat for gluing; measure per person; a cut over 1.5 mm needs the owner. | RULES 5.7 |
+| F6 | Base seats every foot | `fig.py base` pockets only the lowest points. Run `projects/football_dad_son/base/risers.py` (same args as `fig.py base`): a pad shaped to the underside of EVERY low piece (back toe of a kneeling leg, knee, lifted shoe) more than 0.3 mm above the base; 0.15 mm clearance, min-filtered heightfield; check 0 figure verts inside the base. | owner 2026-12-08 football base: "base should have space for each foot" (dad's back shoe 7.5 mm in the air) |
 
 ## Speed (owner 2026-12-08: "keep improving and speeding up")
 | id | what | default method |

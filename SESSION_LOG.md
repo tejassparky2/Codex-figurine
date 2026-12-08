@@ -2829,3 +2829,10 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   sliced with OrcaSlicer's BBL A1 profiles (0.20 Standard, 3 walls, 10 % crosshatch, Textured PEI): 3 h 40, 132.4 g +
   0.7 g; sliced project patched (different_settings_to_system process keys), re-sliced on its own settings identical,
   verify_3mf PASS. Sent base/FootballDadSon-base-A1.3mf + assembled render. Name text stays local (customer name).
+- football_dad_son base r2 (owner circled the dad's kneeling back shoe in the air: "base should have space for each
+  foot"): fig.py base pocketed only the 2 lowest points (dad front shoe, boy right shoe). Low pieces above the base: dad
+  back toe 7.53 mm, dad knee 1.11, boy left shoe 0.60. New base/risers.py: per piece, underside heightfield (0.2 mm
+  cells, min-filtered, -0.15 mm), lowest 3 mm (1 mm when the gap < 2 mm), marching-cubes pad unioned with manifold3d
+  -> one body, 0 open edges, 0 figure verts inside (median filter first left 48 verts up to 0.1 mm inside: use a min
+  filter). A1 (Orca BBL profiles, Bambu CLI still crashing): 3 h 49, 133.6 + 0.7 g, no supports; re-sliced on its own
+  settings identical; verify PASS. Sent base_r2/FootballDadSon-base-r2-A1.3mf + preview. PROVEN_METHODS F6 added.
