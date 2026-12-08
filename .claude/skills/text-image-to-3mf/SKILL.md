@@ -1,0 +1,206 @@
+---
+name: text-image-to-3mf
+description: Make printable multi-colour objects from TEXT or a flat IMAGE - name boards, keychains, display bases and plinths, plaques, logo signs, coasters, pen stands, clock dials and other mechanical parts - in OpenSCAD, Blender (bpy) or Python, and deliver ONE 3MF that opens already coloured in Bambu Studio / OrcaSlicer / Snapmaker Orca. Use when asked for a name keychain, name plate, base with text, logo sign, "make this image 3D printable in colours", a round base with standing letters, or any designed (not scanned, not AI-sculpted) object. Not for figurines or sculpted people/animals (that needs image-to-3D and colour painting).
+---
+
+# Text / image -> coloured 3MF
+
+Designed objects are exact geometry. There is no AI 3D model and nothing to pay for: letters, logos and dials come
+straight from the text or the artwork, so the print matches it exactly. Everything here was built, sliced and checked.
+The numbers are measurements, not guesses.
+
+**Scripts are in `scripts/` and templates are in `templates/` next to this file.** They need Python 3 with numpy, plus
+scipy and Pillow for images. Optional tools are OpenSCAD (2021.01 works) and Blender (4.5+ for the Manifold boolean).
+
+## 1. Pick the route
+
+| The job | Route | Start from |
+|---|---|---|
+| Name keychain, name tag, simple plate with raised text | OpenSCAD | `templates/name_keychain.scad` |
+| Plaque, sign, coaster, dial, anything flat with coloured inlays | OpenSCAD pocket + plug | `templates/inlay_plaque.scad` |
+| Round display base: cobblestone top, standing 3D name, quote round the side | Blender (bpy) | `scripts/blender_round_base.py` |
+| Logo / cartoon / name ART given as an image (PNG, JPG) | Python relief | `scripts/image_relief.py` |
+| Mechanical part (clock, pen stand, box, holder) | OpenSCAD, parametric | section 5 |
+| Sculpted figure or person | not this skill | image-to-3D + painting |
+
+Rule of thumb: **OpenSCAD** for anything you can describe with numbers (fits, holes, text on flat faces).
+**Blender** when the shape is decorative (stones, bevels, text bent round a curve) or needs a photo-style render.
+**Python relief** when the design already exists as a picture.
+
+## 2. Rules that apply to every route
+
+1. **One STL per colour, cut from the same booleans (pocket + plug).** Every coloured element is subtracted from the
+   body as a pocket and emitted again as the plug that fills it. The parts then share faces and never overlap.
+   - **Test:** the part volumes add up to the fused body. Measured: plaque 15449.3 + 525.7 + 128.0 = 16103.0 mm3, and
+     the fused body is 16103.0. On a clock dial the sum agreed to 0.001 mm3.
+   - The first clock build failed this test by 112 mm3: the red arc crossed the white ticks. Overlapping parts let
+     the slicer pick a colour at random.
+2. **Deliver `paint_color` per triangle in a 3MF** (`scripts/parts_to_3mf.py`). Never `<m:colorgroup>` or
+   `<basematerials>`: Bambu Studio and Snapmaker Orca import those **with no colour**.
+   - STL carries no colour at all.
+   - OpenSCAD's F6 render is always one colour, and F5 is only a mock-up.
+3. **The merged mesh is non-manifold by design** (the pocket walls are coincident faces). `open edges` must be 0.
+   - A `non_manifold` count is expected and harmless. For example, the round base below shows 6596 non-manifold
+     edges, 0 open edges and 1 body.
+   - Do NOT "fix" it by letting the parts overlap. That was tried: the shells interpenetrate and renders come out
+     striped.
+4. **Minimum sizes for a 0.4 mm nozzle:**
+   - stroke width >= 0.45 mm (one extrusion line);
+   - raised letters >= 0.6 mm (3 layers at 0.2);
+   - a keychain plate >= 3 mm thick, or it bends;
+   - a keyring hole >= 4 mm (3 mm is the absolute minimum for a split ring);
+   - standing letters >= 2.5 mm thick front to back.
+5. **Print flat, face up, no supports.** Every design here is a height field or has only vertical walls:
+   - keychains, plaques and dials lie on their back;
+   - standing letters are vertical walls;
+   - a side quote is a 0.8 mm emboss.
+6. **Text:**
+   - **Non-Latin names:** never pass them on OpenSCAD's `-D` command line. Windows reads the arguments in the narrow
+     codepage, so the plate gets carved `?????` silently, with exit code 0. Write the text into a UTF-8 `.scad`
+     params file instead. Indic scripts: `Nirmala UI:style=Bold` (Windows), with `grow` about 0.15 because the
+     strokes are thin.
+   - **Text length:** a 110 mm wide plaque fits 1-2 lines of up to about 20 characters each. 30 characters is the
+     limit (letters 4.7 mm high, stroke 0.5 mm).
+   - **Ornaments:** text only by default. Add a heart or other ornament only when asked.
+7. **Always look before you send:**
+   - `scripts/top_view.py file.3mf out.png` (add `--front` for standing text). Orbit renders see flat parts edge-on.
+   - Then slice it (section 6). A file that passes every mesh check can still slice wrong.
+
+## 3. OpenSCAD route
+
+```sh
+# one STL per part, SAME parameters each time (a params file keeps them in step)
+openscad -o plate.stl   -D 'part="plate"'   templates/name_keychain.scad
+openscad -o letters.stl -D 'part="letters"' templates/name_keychain.scad
+python scripts/parts_to_3mf.py plate.stl:#1A1A1A letters.stl:#F5F5F5 -o keychain.3mf --name keychain
+python scripts/top_view.py keychain.3mf keychain_top.png
+```
+
+- **`name_keychain.scad`:** plate + loop + raised name. The name shrinks to fit:
+  - OpenSCAD 2023+ measures it exactly with `textmetrics()`;
+  - 2021.01 estimates the width from the character count (`resize`), so check long names in the preview;
+  - tested with "ALEXANDRA" on a 60 x 18 plate.
+- **`inlay_plaque.scad`:** body with pockets + ink plug + accent plug.
+  - `raise` = how proud the plug stands; 0 = flush.
+  - A raised inlay reads crisp from the side.
+  - Swap the accent bar for `import("logo.svg")` to use a logo.
+- **Guard the design with asserts in the .scad** (text taller than the face, name shrunk below 30 %, ring hole under
+  3 mm). They fire at F5, before anything is exported.
+- **Export every part in one go from one params file.** Exporting the letters, nudging a size, then exporting the body
+  gives pockets that no longer line up.
+- **Logos:** trace to SVG (Inkscape: Path > Object to Path, Plain SVG), then `import()`. To copy a logo already printed
+  on a model, project its coloured faces onto a plane, close and smooth the mask, and trace the contours. The repo's
+  base work did this with `cv2.findContours` at 40 px/mm.
+
+## 4. Blender route (bpy, headless)
+
+```sh
+blender --background --factory-startup --python scripts/blender_round_base.py -- \
+    --name "HAPPY 60TH" --side "WITH LOVE FROM ALL OF US" --diameter 90 --out OUT --render
+python scripts/parts_to_3mf.py OUT/body.stl:#8C979D OUT/name.stl:#BB1E10 OUT/side.stl:#F1ECE1 -o base.3mf --layer 0.2
+```
+
+**Tested design:** a round plinth with a brick rim, square cobbles in running bond (edge stones clipped to the circle),
+the name in standing letters on the cobbles, and a quote bent round the wall.
+
+**Test result:**
+- 90 x 90.8 x 24.5 mm, 3 colours, 0 open edges, 1 body;
+- sliced with OrcaSlicer (Bambu A1 0.20 mm): 2 h 28, 44.8 g + 1.5 g + 2.1 g;
+- colour changes only where the colours share a layer (quote Z 6.2-8.4, name base Z 17-18.6). The letter tops above
+  the rim print red with no swaps.
+
+Techniques worth reusing in any bpy build:
+- **1 Blender unit = 1 mm.** Export STL with `global_scale=1`.
+- **Text to mesh without operators:**
+  - `curve.body`, `size` and `extrude` (extrude goes both ways, so use thickness / 2);
+  - then `bpy.data.meshes.new_from_object(obj.evaluated_get(depsgraph))`;
+  - centre the ink, not the font box.
+- **Standing letters:**
+  - rotate +90 degrees about X, so +Y up becomes +Z and the front faces -Y;
+  - stand them ON the relief, 0.4 mm into it;
+  - scale to the chord available at that line, so they never overhang the rim.
+- **Text round a cylinder:**
+  - subdivide edges longer than 1 mm first, or flat chords sag into the wall;
+  - map x to angle (x / R), depth to radius and y to height;
+  - sink 0.5 mm, stand 0.8 mm proud.
+- **Booleans:**
+  - use a modifier with `solver="MANIFOLD"` (Blender 4.5+; otherwise `EXACT`), and read the result back with
+    `new_from_object`;
+  - union the stones first, then subtract every plug from the body. That gives pocket = plug exactly.
+- **Stones:**
+  - each stone is its own closed prism with bevelled top edges, leaving a 0.8 mm gap to its neighbours;
+  - never overlapping, because overlapping operands break the Manifold boolean;
+  - **Failed:** concentric rings of sector stones made radial "cracks" where gaps lined up. A full-circle centre stone
+    built as a pie with a slit left a visible crack. Square running-bond stones inside one ring of radial pavers
+    fixed both.
+- **Preview render:**
+  - Cycles, GPU (OPTIX > CUDA > HIP > METAL, else CPU), a plain light studio sweep, no props;
+  - in mm scenes, raise `clip_end` and scale the light energy with size squared;
+  - **Failed:** the first two renders were washed out to white (light 2.5e6 W, world 0.6). Light 2.5e5 W and world
+    0.12 show the true filament colours.
+  - Set `material_index = 0` and flat shading on boolean results.
+
+## 5. Mechanical parts (OpenSCAD, parametric)
+
+- **Every dimension is a named parameter with its reason in a comment:**
+  - Clock: shaft 7.9 mm, so the bore is 9.6 mm. Dial <= 4.8 mm, because a standard quartz movement takes no thicker
+    dial. A high-torque movement for printed hands.
+  - Display base for a figure: a locating recess = the figure's footprint + 0.6-0.8 mm clearance, 1.0-1.5 mm deep.
+    The clearance leaves room for elephant's foot and glue.
+  - A plaque that glues into a pocket: 0.35 mm clearance per side.
+- **Measure the real hardware before printing a fit.** Hubs, shafts and magnets vary. Mark guessed numbers as
+  unverified in the file.
+- **No trademarks** (crests, wordmarks) on anything sold. Styling cues are fine.
+- **Bases under figures:** pocket every foot that is within about 1.5 mm of the floor, cut from the figure standing as
+  it is modelled. Do not add pads or posts under a part that floats higher (a kneeling toe). Say that it floats
+  instead.
+
+## 6. Image -> relief route
+
+```sh
+python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A1A1A,#F5F5F5,#D62828" [--hole x,y,d]
+```
+
+- **Height field:** plate in the art's outline, each colour rising from its own edge with a circular-cap profile.
+  That gives a moulded look, and narrow strokes stay lower than broad shapes. Flat back, closed walls, 0 open edges by
+  construction.
+- **Lessons built into the script (each one was a failure first):**
+  - **Background = near the border colour AND connected to the image border.** A plain "is it white?" test punched a
+    7 mm hole through a near-white handbag.
+  - **Enclosed holes >= `--min-hole` mm2 stay open.** A blanket fill-holes closed the keyring hole.
+  - **Anti-aliased edges:** a grey pixel between black and white snapped to RED (the nearest palette colour). That
+    left red lines round every letter and the outline: 3.0 g of red and 48 min. Pixels far from every palette colour
+    now take the nearest confident pixel's colour, giving 0.6 g and 26 min.
+  - **Strokes under `--min-width` (0.45 mm) and islands under `--min-area` go to their neighbour colour.** They cannot
+    print in their own filament.
+  - **Close colours get confused.** Letter red and skin both pass "r - g > 55"; they separate on green (26 vs 153).
+    Give `--palette` explicitly when two colours are close.
+  - **Corner-only pixel contacts become non-manifold edges.** `depinch` opens them out.
+- **Image-to-3D AI cannot rebuild art that is cut off** (a figure hidden behind lettering): it invents a lump.
+  A relief built from the image is the right tool for flat merchandise art.
+
+## 7. Check and slice (every file, every time)
+
+1. `parts_to_3mf.py` / `image_relief.py` print the size, open edges (must be 0), volumes and the colour share.
+2. `top_view.py` (and `--front`): every letter is present, the right colour, and nothing bleeds.
+3. Slice headless before calling it done, and read the G-code:
+   - every filament is used, and each one only where expected;
+   - check the time and grams;
+   - check the colour-change layers (`M620 S<n>` on Bambu, `T<n>` elsewhere);
+   - Bambu Studio: the slicer's `warning_message` must be empty (it flags floating regions that Orca misses).
+   - **Failed:** OrcaSlicer's CLI crashes on a bare 3MF with no printer settings. Give it a machine, process and
+     filament (`--load-settings machine.json;process.json --load-filaments f.json;f.json;f.json`).
+   - Tested settings for bases and plaques: 0.20 mm layers, 3 walls, 10 % crosshatch infill, textured PEI.
+4. Report: path, W x D x H, filament count with hexes, open edges / bodies, time and grams, which checks ran, and
+   plainly anything NOT checked (for example "not printed yet").
+
+## Files
+
+| File | What it does |
+|---|---|
+| `scripts/parts_to_3mf.py` | STL per colour -> one paint_color 3MF (numpy only); per-part open edges + volumes |
+| `scripts/image_relief.py` | image -> moulded multi-colour relief 3MF + top preview |
+| `scripts/blender_round_base.py` | round cobblestone base, standing name, side quote; STL per colour + render |
+| `scripts/top_view.py` | straight-down (or front) view of a paint_color 3MF in its filament colours |
+| `templates/name_keychain.scad` | name keychain, auto-fit name, OpenSCAD 2021+ |
+| `templates/inlay_plaque.scad` | pocket + plug plaque / sign / dial pattern, three colours |

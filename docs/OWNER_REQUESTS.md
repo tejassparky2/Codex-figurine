@@ -344,3 +344,10 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-08 ~22:05 seated_sweatshirt_mala: "Keep same as photo and only remove red dot", then "2nd version ok give
   with red bindi to show to customer for changes" (v2 bust approved as art; customer preview with the bindi).
 - 2026-12-08 seated_sweatshirt_mala: customer choice "V2" (head turned as in the photo) -> approved/ art.
+
+## 2026-12-09
+- "I want to make a skill on how we create objects base Keychains or anything mechanical in blender and openscad for
+  community named text image to 3mf" -> `.claude/skills/text-image-to-3mf/` (self-contained, no customer data).
+- "Even I created this wonderful base with claude with blender it can make any name board Keychain logo pen stands
+  anything expect figurine" (photo: round cobblestone base, standing red name, white quote round the side) -> the
+  skill's Blender route re-creates that style (`blender_round_base.py`).

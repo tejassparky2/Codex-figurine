@@ -2857,3 +2857,20 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - seated_sweatshirt_mala: Tripo f7638c8c done (~4 min). models/bust_h35.glb sha1 16118fd4, 1.997 M faces, 112 x 89 x
   130 mm, watertight, 2 bodies (a 4.6 k-face floating speck to delete), base plane-cut 0.4 mm. Sculpt matches the art.
   Sent model_vs_art + turnaround; waiting for the owner's OK to colour (free retry x1 unused).
+
+### 2026-12-09 early: new skill text-image-to-3mf (owner: "make a skill on how we create objects base Keychains or anything mechanical in blender and openscad for community named text image to 3mf")
+- `.claude/skills/text-image-to-3mf/`: SKILL.md + self-contained scripts (numpy/scipy/Pillow only, no repo imports):
+  `parts_to_3mf.py` (STL per colour -> one paint_color 3MF), `image_relief.py` (image -> moulded relief, generic port of
+  the keychain relief), `blender_round_base.py` (owner's round cobblestone base style: standing name + quote round the
+  side, Manifold booleans, pocket = plug), `top_view.py` (straight-down / front view of a paint_color 3MF), templates
+  `name_keychain.scad` (OpenSCAD 2021 OK: resize fallback when no textmetrics) and `inlay_plaque.scad`.
+- Tested end to end (scratchpad, synthetic text only): plaque parts 15449.3 + 525.7 + 128.0 = fused 16103.0 mm3;
+  round base 90 x 90.8 x 24.5, 0 open edges, sliced Orca A1 0.20: 2 h 28, 44.8 + 1.5 + 2.1 g, colour changes only
+  where colours share layers; relief keychain sliced 26 min.
+- Learnt: (1) anti-aliased grey edge pixels snapped to RED in the relief -> red lines round every letter (3.0 g red,
+  48 min); nearest-confident-pixel fill + 0.45 mm min stroke -> 0.6 g, 26 min. (2) Orca CLI segfaults on a bare 3MF
+  without printer settings: slice_cli.py with presets. (3) Blender: concentric sector cobbles made radial cracks and a
+  pie-with-slit centre stone left a crack; running-bond squares clipped to the circle fixed it; first renders washed out
+  (light 2.5e6 W) -> 2.5e5 W, world 0.12.
+- Owner showed a round base he made with Claude in Blender (cobblestone top, standing red name, white quote round the
+  side); his own script/.blend was not found on this PC, so blender_round_base.py re-creates the style from the photo.
