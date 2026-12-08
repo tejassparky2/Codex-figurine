@@ -1,0 +1,7 @@
+football_dad_son r1b mid-round checkpoint (2026-12-08): dad beard clay + paint done, before export
+npz (turned frame, turn -15 baked, soles z - 1.0; = the export input): projects/football_dad_son/color_r1b/final/football_dad_son.npz
+built by: color_r1b/b1_beard_clay.py color_r1/turned/final_g.npz color_r1b/work/beard2.npz 400
+  (final_g = color_r1 final before any r1 beard pass: cuff csmooth + s9e islands included)
+labels 0 skin 1 black 2 white 3 blue 4 orange; person 0 dad, 1 boy. 1,263,906 faces.
+NOT done in r1b yet: dad hairline/sideburn/brow clay check, boy fringe clay, boy teeth clay (see the report).
+renders: color_r1b/renders/beard_clay_v2.png (art | before grey / colour | after grey / colour, yaw 0 -35 35 -60 60 -90, below)

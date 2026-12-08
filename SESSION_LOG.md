@@ -2684,3 +2684,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   hairs beard all to follow clay and clay edited correctly". Round r1b (same worker): clay edits (raise soul patch,
   flatten strays) + every hair/beard/brow edge on the clay crease. RULE: a designed hair shape that the clay does not
   carry is made in the CLAY first, then painted on its crease.
+- football_dad_son r1b (renders only, owner rule): beard clay = photo (soul patch raised 0.35 mm + grooves, strays
+  flattened), boy forehead squiggles flattened (3,579 verts, median 0.30 mm), boy teeth white only on tooth clay
+  (tongue/cavity/gum -> skin, lower crowns smoothed), dad brows (42.7 mm2) + sideburns (147 mm2) raised 0.30 mm under the
+  black, boy hairline on the curl crease. npz color_r1b/final/football_dad_son.npz (1,268,560 faces, 1 body, 0 open).
+  Sent to the owner for OK; export (color_r1b/export_r1b.sh) + gate + READY + ONE slice only after the OK.

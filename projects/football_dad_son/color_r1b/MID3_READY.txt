@@ -1,0 +1,21 @@
+MID3 (coordinator review of r1b_boy_fringe_teeth + brows/sideburns answer), 2026-12-08 ~18:15. RENDERS ONLY: no export, gate, verify or slice.
+FINAL NPZ: projects/football_dad_son/color_r1b/final/football_dad_son.npz  (= work/hl7.npz; 1,268,560 faces, 0 open edges, 1 body)
+CHAIN: work/beard3.npz (approved beard) -> b5_boy_fix.py v3 -> work/boy6.npz -> b6_brow_sideburn.py -> work/hair6.npz -> b7_boy_hairline.py -> work/hl7.npz
+  b5 v3 fringe: base = grey opening of the front height map (48 px at 40 px/mm) + 0.3 mm blur; skin vertices in front of it by > 0.02 mm moved onto it
+     (band from the sunglasses top + 1.2 mm up to the curls; 1.0 mm ramp from the hair); then 40 rounds of Laplacian + reprojection. 3,579 vertices, p50 0.30 / max 1.31 mm.
+  b5 v3 teeth: crown = old white within 1 mm of the front height map; lower row: tongue cut (white only up to the crown tops + 0.12 mm, 4.5 mm2 removed);
+     upper row: white only within 1.0 mm behind the row front (back wall of the +u corner crown: 3.6 mm2); flood from crown seeds stops at concave creases (> 25 deg);
+     opening 0.12 mm drops spikes and flakes; Taubin 20x on the lower crown clay (max 0.23 mm); csmooth sigma 0.25 along white|skin.
+  b6: dad brows raised 0.30 mm (smoothstep 0.3 mm inside the black edge, 0.03 mm grooves along the hair), 42.7 mm2;
+      sideburns / temple hair: csmooth sigma 0.3 on the front edge, then raised 0.30 mm within 5 mm of the front black|skin edge (b -5..13), fading inside the black; 147 mm2.
+      9 vertices flagged by the intersection proxy (inside 0.25 mm of static faces).
+  b7: boy hairline paint on the curl crease: black lying on the forehead (< 0.06 mm above the base) -> skin (10.6 mm2); raised skin touching the hair -> black (1.9 mm2).
+RENDERS (projects/football_dad_son/color_r1b/renders/):
+  r1b_boy_fringe_teeth.png     art | grey + lit, fringe and teeth, yaw 0/-35/35/-60/60 and below
+  r1b_fringe_grey_60ppm.png    grey only 60 px/mm, before (beard3) vs after, yaw 0/-35/35 and above
+  r1b_dad_brows_sideburns.png  art | grey + lit head yaw 0/+-35/+-70; brow and sideburn close-ups before vs after
+  r1b_dad_hair_edges.png, r1b_turnaround_front_back.png  (re-rendered from the final npz)
+  r1b_dad_beard.png            unchanged (the beard is not touched after beard3)
+  corner_v6.png                +u / -u mouth-corner close-ups at 73 px/mm
+OPEN: blunt curl-tip stubs where the flattened skin strands met the black curls (fringe close-up); triangle-scale facets on the flattened forehead;
+  small white triangle under the last +u upper crown in the front corner close-up (about 0.3 mm); faceted step on the left sideburn front edge (coarse cap triangles); the mouth-corner skin column was not reshaped.

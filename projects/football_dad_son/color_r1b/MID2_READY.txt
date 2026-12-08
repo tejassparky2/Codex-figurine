@@ -1,0 +1,9 @@
+football_dad_son r1b: clay + paint fixes done (2026-12-08). NOT exported, NOT gated, NOT sliced (owner rule: renders first).
+npz (turned frame, turn -15 baked, soles z - 1.0): projects/football_dad_son/color_r1b/final/football_dad_son.npz
+chain (all from color_r1/turned/final_g.npz = r1 final before any beard pass):
+  b1_beard_clay.py final_g -> work/beard2.npz 400   (dad beard clay = photo shape: strands outside flattened, soul patch raised)
+  b2_beard_fix.py work/beard2.npz final_g -> work/beard3.npz   (patch smoothed + grooves, old-top ledge blended, stray black)
+  b3_boy_fringe.py work/beard3.npz -> work/fringe1.npz   (forehead curl squiggles flattened into the skin)
+  b4_boy_teeth.py work/fringe1.npz -> work/teeth1.npz   (white only on tooth clay, cavity skin) = final/football_dad_son.npz
+renders: renders/r1b_dad_beard.png, r1b_boy_fringe_teeth.png, r1b_dad_hair_edges.png, r1b_turnaround_front_back.png
+export after the owner's OK: bash projects/football_dad_son/color_r1b/export_r1b.sh (-> models/parts_r1b/football_dad_son-r1b-U1.3mf)
