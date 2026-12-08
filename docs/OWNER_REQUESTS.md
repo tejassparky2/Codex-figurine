@@ -294,3 +294,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "But why single model taking hours before the pixar of tee jeans and bust ... was not taking this much time" /
   "And please keep improving and speeding up" -> PROVEN_METHODS speed rows T1-T4; C3 now says mirror the shape, not
   the iris offset.
+- "Look it it joins perfectly and give me hero render joined for customer to approve" -> joint check (caps coincide
+  0.000 mm, max overlap 0.056 mm) + joined hero front and 4-side turnaround (`hero_r1f/joint_hero.py`).

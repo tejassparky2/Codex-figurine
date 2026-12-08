@@ -2631,3 +2631,10 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   Gate --slice PASS, 0 undeclared leaks, outside the eye box identical to r1e. Report `color_r1f/REPORT.md`.
 - T3 worked: my mid-round check caught hooked brow tails at y+-35 and the worker fixed them inside the round.
 - Sent to the owner for OK; READY files after that.
+
+## 2026-12-08 couple_green_saree joined check + customer hero (groom r1e + bride r1f)
+- Owner: "Look it it joins perfectly and give me hero render joined for customer to approve".
+- `projects/couple_green_saree/hero_r1f/joint_hero.py`: glue caps 1087.7 mm² each, cap-to-cap distance 0.000 mm
+  (median/p95/max), 2 of 13,138 near-seam bride vertices inside him by <= 0.056 mm (negligible). Seams at the hand
+  contacts and the side crevice; his left hand (her part) joins at his wrist behind her shoulder, seen only from the back.
+- Renders (local): hero_front_lit.png, hero_front_flat.png, turn_joined_lit.png, seam_closeups.png.
