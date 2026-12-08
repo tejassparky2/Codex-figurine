@@ -2638,3 +2638,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   (median/p95/max), 2 of 13,138 near-seam bride vertices inside him by <= 0.056 mm (negligible). Seams at the hand
   contacts and the side crevice; his left hand (her part) joins at his wrist behind her shoulder, seen only from the back.
 - Renders (local): hero_front_lit.png, hero_front_flat.png, turn_joined_lit.png, seam_closeups.png.
+
+## 2026-12-08 couple_green_saree r1g started (owner reference for the eyes)
+- Brief `projects/couple_green_saree/color_r1g/BRIEF.md`; reference stays local (customer-derived).

@@ -296,3 +296,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   the iris offset.
 - "Look it it joins perfectly and give me hero render joined for customer to approve" -> joint check (caps coincide
   0.000 mm, max overlap 0.056 mm) + joined hero front and 4-side turnaround (`hero_r1f/joint_hero.py`).
+- Sent a reference render of the couple (local only: `projects/couple_green_saree/approved/eye_ref/`): "Please make
+  eyes like this" -> round r1g on the bride: rounder almond, iris ~0.45 W with white both sides, thin lash curving
+  down (no flick), longer thin arched brows. Groom (r1e) already close: unchanged. No catchlight (too small to print).
