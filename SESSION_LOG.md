@@ -2721,3 +2721,12 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   122.1-139.3, blue, skin). Note: `fig.py export --tilt 0` does NOT mean upright (0 is the "auto" fallthrough: it chose
   turn 10 / tilt -55): use --upright. Straight works only with the teeth in skin (2 stops, 50.1 mm2 hand-paint);
   smallest face-up tilt with a plan -20 deg (2 stops). Owner: keep the 45 deg file.
+- football_dad_son teeth (owner: "theeth dont look perfectly colored there are patches"): cause = b5 kept white only
+  within 1.0 mm behind the row front, and the arch curves back, so the end crowns were half skin. Tried b10_teeth_fill.py
+  (grow white across non-crease edges): LEAKED onto gums/lips at crease 18 and 8 deg (the clay has no crease there) ->
+  discarded. Worked: b11_crowns.py (split the mouth box along concave clay creases > 15 deg; pieces < 4 mm2 already >= 20 %
+  white -> all white: 29 pieces, 4.8 mm2, no gum leak) + b12_teeth_open.py (1-ring opening both ways: 1.1 mm2 spikes,
+  0.5 mm2 notches). Gate (no slice): circles 8/8, objects 0/68 after white-08 range 11.1-16.7 (the fill), autocheck 0,
+  print_gate/fragile/hair_edge/verify PASS. READY rebuilt, ONE slice: M600 130.40 (23 h 17) / 144.80 (25 h 34),
+  29 h 16 min, 365 g. Old READY in print_ready/old_r1b_v1/. Lesson: teeth = whole crowns by clay pieces, never a
+  constant depth window behind the row front (arch curves back at the corners).
