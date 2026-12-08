@@ -18,5 +18,5 @@ red name and a quote round the side, made with Claude in Blender.
 prompt (exactly 3-4 shelf colours, no gradients/shading, thick strokes, die-cut outline, keyring hole), then
 `image_to_3mf.py` (or `text_to_3mf.py` for plain names) -> `top_view.py` -> `blender_render_3mf.py`, slice. Prompt template and numbers in
 `.claude/skills/text-image-to-3mf/SKILL.md` section 0. Plain templates only for fits/mechanical parts.
-Public copy of the skill (community, MIT): https://github.com/tejassparky2/Image-Text-to-3mf-Glb (local clone C:SERS	EJASDOCUMENTSIMAGE-TEXT-TO-3MF-GLB); KEEP BOTH IN STEP.
-RELATED: [[BASE-NO-HEART-UNLESS-ASKED]], [[bases-on-a1]], [[renders-no-props]].
+Public copy of the skill (community, MIT): https://github.com/tejassparky2/Image-Text-to-3mf-Glb (local clone C:\Users\tejas\Documents\Image-Text-to-3mf-Glb); keep both in step.
+Related: [[base-no-heart-unless-asked]], [[bases-on-a1]], [[renders-no-props]].
