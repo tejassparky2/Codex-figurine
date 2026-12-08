@@ -44,14 +44,16 @@ def main():
     ap.add_argument("--text", default="", help="the name / words, exactly as they must appear (empty = no text)")
     ap.add_argument("--theme", required=True, help='what it should look like, e.g. "peacock feathers", "cricket bat and ball"')
     ap.add_argument("--colors", default="black,white,red,golden yellow",
-                    help="3-4 filament colours, comma separated; the FIRST is the base plate and border")
+                    help="the filament colours the person wants (any number, 2-16), comma separated; the FIRST is the base and border")
     ap.add_argument("--style", default="elegant", help="cute / elegant / bold / playful / minimal ...")
     ap.add_argument("--size", type=float, default=70, help="finished width in mm (sets how thin a line may be)")
     g = ap.parse_args()
 
     cols = [c.strip() for c in g.colors.split(",") if c.strip()]
-    if not 2 <= len(cols) <= 4:
-        ap.error("give 2 to 4 colours (a 4-head printer / AMS prints up to 4 without pauses)")
+    if not 2 <= len(cols) <= 16:
+        ap.error("give 2 to 16 colours (16 is the most a painted 3MF holds)")
+    if len(cols) > 8:
+        print("# note: image AIs often blend or drop colours past ~8; check every colour is in the picture")
     named = [f"{c} {HEX.get(c.lower(), c if c.startswith('#') else '')}".strip() for c in cols]
     what, shape, holes = OBJECTS[g.object]
     min_line = max(1.0, 100 * 1.2 / g.size)   # 1.2 mm at the finished size, as % of the width

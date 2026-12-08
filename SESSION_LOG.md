@@ -2898,3 +2898,9 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   slice. Chrome automation is only an optional shortcut. Background colour is chosen far from every filament (white,
   else magenta/cyan) so a white PART is never cut as a hole: tested (magenta bg, white panel kept 46.8 %, real hole
   19.5 mm2 open, 0 open edges).
+- 2026-12-09 text-image-to-3mf r4 (owner: "this skill if for community so all won't be doing for snapmaker u1 or bambu
+  lab a1 so no 4 color limits it's users wish of colors"): colour count is the user's choice (2-16; 16 = paint_color
+  limit; prompt warns past 8). New SKILL 2a "Colours and printers" (AMS/MMU/tool changer -> painted 3MF; single nozzle
+  -> image_relief --swap-step: each colour a flat layer, prints the filament-change heights; tested on the peacock: Z
+  3.00/3.60/4.20, 0 open edges). A1/U1 wording replaced by generic printer advice; PrusaSlicer paint attribute noted as
+  untested.

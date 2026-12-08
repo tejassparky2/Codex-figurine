@@ -123,6 +123,8 @@ def main():
         hx = "#" + hx.lstrip("#").upper()
         if hx not in hexes:
             hexes.append(hx)
+        if len(hexes) > len(PAINT):
+            sys.exit(f"more than {len(PAINT)} colours: the 3MF paint format holds {len(PAINT)}")
         v, f = read_stl(p)
         oe, vol = open_edges(f), volume(v, f)
         ok &= oe == 0; tot += vol

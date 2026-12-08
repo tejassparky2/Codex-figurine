@@ -21,13 +21,13 @@ Nobody needs browser automation. The person talks to Claude, Claude hands them a
 
 1. **Ask what they want** (one short message, skip what they already said): the object (keychain, name board, door
    sign, coaster, logo plaque, magnet, bookmark, pen-stand panel, base front), the exact text and spelling, the theme or
-   look ("peacock", "cricket", "mandala", "cute unicorn", their logo), 3-4 filament colours they own (the first is the
-   base and border), and the finished width in mm.
+   look ("peacock", "cricket", "mandala", "cute unicorn", their logo), the filament colours they want - ANY number their
+   printer can do (the first is the base and border) - their printer (section 2a), and the finished width in mm.
 2. **Write the prompt for them**:
    `python scripts/design_prompt.py --object keychain --text "ALEX" --theme "peacock feathers curling round the name" --colors "black,royal blue,grass green,golden yellow" --style elegant --size 70`
    and give it back in a code block, with: "Paste this into ChatGPT (or Gemini, Copilot, any image AI). Download the
    picture and send it here. If it looks wrong, ask the AI to fix that one thing, or press regenerate."
-   The prompt carries the print rules that make the picture printable: exactly those solid colours, no gradients or
+   The prompt carries the print rules that make the picture printable: exactly those solid colours (any number), no gradients or
    shading, lines at least ~1.2 mm at the finished size, one die-cut outline with a border, holes drawn as empty
    background. It picks the background (white, or magenta / cyan when a filament is close to white) so a white PART is
    never mistaken for a hole.
@@ -42,7 +42,7 @@ Nobody needs browser automation. The person talks to Claude, Claude hands them a
    ChatGPT and download the result itself. Same prompt, same checks.
 
 Measured on the peacock keychain (prompt above, ChatGPT got it right first time): 69.5 x 22.8 x 4.6 mm, 4 colours,
-0 open edges, sliced (Orca, A1 0.20) 37 min, 4.2 + 0.4 + 0.8 + 1.4 g. Not printed yet.
+0 open edges; test slice (OrcaSlicer, a 0.4 mm nozzle, 0.20 mm layers) 37 min, 4.2 + 0.4 + 0.8 + 1.4 g. Not printed yet.
 
 ## 1. Pick the route
 
@@ -60,6 +60,28 @@ Measured on the peacock keychain (prompt above, ChatGPT got it right first time)
 Rule of thumb: **OpenSCAD** for anything you can describe with numbers (fits, holes, text on flat faces).
 **Blender** when the shape is decorative (stones, bevels, text bent round a curve) or needs a photo-style render.
 **Python relief** when the design already exists as a picture.
+
+## 2a. Colours and printers: the user's choice, not a fixed number
+
+The number of colours is whatever the person wants and their printer can do. Ask which printer they have and pick
+the delivery to match:
+
+| Printer | How the colours print | Deliver |
+|---|---|---|
+| Multi-material with automatic switching (AMS / AMS lite, Prusa MMU, tool changers, IDEX, multi-head printers) | the slicer swaps per layer from the painted 3MF | the painted 3MF as built. More colours = more swaps, purge and time: say the estimate |
+| More colours than the printer has slots | the slicer pauses for a manual swap where a colour is needed and no slot holds it | the painted 3MF + the swap list from the slicer, or design fewer colours |
+| Single nozzle, no switching (most printers) | change filament at set heights (pause / M600) | `image_relief.py --swap-step 0.6`: each colour, in palette order with the base first, is a flat layer 0.6 mm higher. The script prints the exact heights to change filament at. Any number of colours works, one change per colour. |
+| One colour only | - | any route, one filament; the raised design still reads by shadow |
+
+- Hard limit: the painted 3MF format holds 16 colours (the scripts refuse more).
+- Slicers: the painted 3MF opens coloured in Bambu Studio, OrcaSlicer and its forks (Snapmaker Orca, ...).
+  PrusaSlicer stores paint under a different attribute (`slic3rpe:mmu_segmentation`). That was not tested here:
+  PrusaSlicer users can open the file in OrcaSlicer, or load the per-colour STLs as parts of one object.
+- Image AIs blend or drop colours past about 8: check every colour is really in the picture.
+- In single-nozzle mode the preview and the 3MF are coloured by height band, exactly as the printer lays them down. The
+  sides of the taller layers show stripes of the lower colours, the usual look of a filament-swap print.
+- Tested: the peacock design with `--swap-step 0.6` gave 4 flat layers with changes at Z 3.00, 3.60 and 4.20 mm,
+  0 open edges, and a top view identical to the multi-material version.
 
 ## 2. Rules that apply to every route
 
@@ -139,7 +161,7 @@ the name in standing letters on the cobbles, and a quote bent round the wall.
 
 **Test result:**
 - 90 x 90.8 x 24.5 mm, 3 colours, 0 open edges, 1 body;
-- sliced with OrcaSlicer (Bambu A1 0.20 mm): 2 h 28, 44.8 g + 1.5 g + 2.1 g;
+- test slice (OrcaSlicer, 0.4 mm nozzle, 0.20 mm layers): 2 h 28, 44.8 g + 1.5 g + 2.1 g;
 - colour changes only where the colours share a layer (quote Z 6.2-8.4, name base Z 17-18.6). The letter tops above
   the rim print red with no swaps.
 
@@ -238,10 +260,11 @@ python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A
    - every filament is used, and each one only where expected;
    - check the time and grams;
    - check the colour-change layers (`M620 S<n>` on Bambu, `T<n>` elsewhere);
-   - Bambu Studio: the slicer's `warning_message` must be empty (it flags floating regions that Orca misses).
+   - Bambu Studio users: its `warning_message` must be empty (it flags floating regions that Orca misses).
    - **Failed:** OrcaSlicer's CLI crashes on a bare 3MF with no printer settings. Give it a machine, process and
      filament (`--load-settings machine.json;process.json --load-filaments f.json;f.json;f.json`).
-   - Tested settings for bases and plaques: 0.20 mm layers, 3 walls, 10 % crosshatch infill, textured PEI.
+   - Use the person's own printer profile. Settings that worked for flat bases and plaques: 0.20 mm layers, 3 walls,
+     10 % infill.
 4. Report: path, W x D x H, filament count with hexes, open edges / bodies, time and grams, which checks ran, and
    plainly anything NOT checked (for example "not printed yet").
 

@@ -72,6 +72,8 @@ def main():
     ap.add_argument("--min-area", type=float, default=0.3, help="colour islands below this mm2 merge into neighbours")
     ap.add_argument("--snap-tol", type=float, default=60, help="RGB distance under which a pixel surely is a palette colour")
     ap.add_argument("--min-width", type=float, default=0.45, help="thinnest stroke kept in its own colour, mm")
+    ap.add_argument("--swap-step", type=float, default=0, help="SINGLE-NOZZLE mode: each palette colour (in order, "
+                    "base first) is a flat layer this many mm higher; prints the heights to change filament (0 = off)")
     ap.add_argument("--ring-wall", type=float, default=2.0, help="solid plate kept round every hole, mm (0 = as drawn)")
     ap.add_argument("--hole", default=None, help="punch a round hole: x,y,d in mm from the TOP-LEFT of the art")
     g = ap.parse_args()
@@ -126,6 +128,8 @@ def main():
     # 2. colours
     if g.palette:
         pal = np.array([hex2rgb(h) for h in g.palette.split(",")])
+        if len(pal) > len(PAINT):
+            sys.exit(f"{len(pal)} colours: the 3MF paint format holds {len(PAINT)}; merge some colours")
     else:
         pal = kmeans(rgb[obj], g.colors)
     dist = np.sqrt(((rgb[..., None, :] - pal[None, None]) ** 2).sum(3))
@@ -164,7 +168,7 @@ def main():
         if not changed:
             break
     rim = obj & ~ndi.binary_erosion(obj)
-    plate_c = int(np.bincount(col[rim & ~added], minlength=len(pal)).argmax())
+    plate_c = 0 if g.swap_step else int(np.bincount(col[rim & ~added], minlength=len(pal)).argmax())
     col[added] = plate_c
     hexes = ["#%02X%02X%02X" % tuple(int(round(x)) for x in p) for p in pal]
     spec = {}
@@ -173,7 +177,10 @@ def main():
 
     # 3. heights: plate + rounded cap per colour region
     z = np.full((H, W), g.plate)
-    for c, hx in enumerate(hexes):
+    if g.swap_step:                             # single-nozzle printers: colour k is a flat plateau k steps up
+        z = g.plate + col * g.swap_step         # (palette order = bottom to top); swap filament at each step
+        z = np.where(obj, z, 0.0)
+    for c, hx in enumerate([] if g.swap_step else hexes):
         if c == plate_c:
             continue
         r, rad = spec.get(hx, (g.raise_, g.radius))
@@ -182,7 +189,9 @@ def main():
             continue
         t = np.clip(ndi.distance_transform_edt(m) * mm / rad, 0, 1)
         z += r * np.sqrt(1 - (1 - t) ** 2)
-    z = ndi.gaussian_filter(z, 0.6); z[~obj] = 0
+    if not g.swap_step:
+        z = ndi.gaussian_filter(z, 0.6)
+    z[~obj] = 0
 
     # 4. mesh: top + flat back + side walls on one node grid (watertight by construction)
     acc = np.zeros((H + 1, W + 1)); cnt = np.zeros((H + 1, W + 1))
@@ -230,6 +239,9 @@ def main():
     used = np.zeros(len(V), bool); used[f.ravel()] = True
     remap = np.full(len(V), -1); remap[used] = np.arange(used.sum()); v = V[used]; f = remap[f]
 
+    if g.swap_step:                             # colour every face by its height band = what the printer lays down
+        zc = v[f].mean(1)[:, 2]
+        fc = np.clip(np.ceil((zc - g.plate) / g.swap_step - 1e-6), 0, len(pal) - 1).astype(int)
     order = [plate_c] + [c for c in range(len(pal)) if c != plate_c]      # plate colour = filament slot 1
     slot = {c: i for i, c in enumerate(order)}
     paint = [PAINT[slot[c]] if slot[c] else "" for c in fc]
@@ -238,9 +250,13 @@ def main():
     area = obj.sum()
     print(f"-> {g.out}: {ext[0]:.2f} x {ext[1]:.2f} x {ext[2]:.2f} mm, {len(f)} tri, open edges {oe}, cell {mm:.3f} mm")
     for c in order:
-        r = 0 if c == plate_c else spec.get(hexes[c], (g.raise_, g.radius))[0]
+        r = (c * g.swap_step if g.swap_step else 0 if c == plate_c else spec.get(hexes[c], (g.raise_, g.radius))[0])
         print(f"   slot {slot[c] + 1}  {hexes[c]}  {100 * ((col == c) & obj).sum() / area:5.1f} % of the top"
-              + ("  (plate)" if c == plate_c else f"  raised {r} mm"))
+              + ("  (plate)" if c == plate_c else f"  raised {r:g} mm"))
+    if g.swap_step:
+        print("   single nozzle: change filament (pause / M600) at the START of the layer above each height:")
+        for k in range(1, len(pal)):
+            print(f"     Z {g.plate + (k - 1) * g.swap_step:.2f} mm -> {hexes[k]}")
     shade = np.clip(0.5 + 0.5 * z / max(z.max(), 1e-6), 0, 1)[..., None]
     prev = np.where(obj[..., None], pal[col] * shade, 255).astype(np.uint8)
     Image.fromarray(prev).save(Path(g.out).with_suffix(".png"))
