@@ -2815,3 +2815,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   tools/skin_shift.py moves the ChatGPT Apricot skin by dL -10 da -4 db -5.5 (shading kept) ->
   art/bust_v2_matte_beige_v3.png, sheets bust_v2_skin_options_v3.jpg (customer) + skin_check_vs_real_prints.jpg (owner
   only: other customers' prints). Waiting for the owner's verdict. Memory filament-stock updated.
+- seated_sweatshirt_mala: owner "Apricot should be still more brighter" -> skin_shift dL +11 da -3 db -7 on the
+  ChatGPT Apricot (mid Lab 76/9/20) -> art/bust_v2_apricot_v3.png; sheets bust_v2_skin_options_v4.jpg (customer),
+  skin_check_vs_real_prints_v4.jpg (owner only). Waiting for the owner's OK on both skins.

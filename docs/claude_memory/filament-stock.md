@@ -122,3 +122,6 @@ wrong"). ChatGPT's APRICOT edit was not refused (mid Lab 68/12/27). Owner then s
 Apricot and darker. Method now: ChatGPT recolours to Apricot from real-print skin refs, then
 projects/seated_sweatshirt_mala/tools/skin_shift.py shifts that skin to Matte Beige: dL -10, da -4, db -5.5
 (mid Lab 55/8/22), full shading kept. Owner's verdict on this version: pending.
+Owner then: "Apricot should be still more brighter" -> Apricot preview = ChatGPT Apricot shifted dL +11 da -3 db -7
+(mid Lab 76/9/20, pale peach; art/bust_v2_apricot_v3.png). So in a bright studio render: Apricot ~Lab 76/9/20,
+Matte Beige ~Lab 55/8/22.
