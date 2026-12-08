@@ -2661,3 +2661,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 180 mm (owner), semi-real dad kneeling + son with sunglasses and ball, one piece. Art enhanced 4x with fal AuraSR
   (faithful; ESRGAN broke the boy's teeth) per owner "Enhance it ... but model should be same".
 - Tripo Studio H3.5 Preview (owner chose) task a47868ea-2049-472a-8d16-01baedd5b9cd, 70 cr, 770 -> 700, 2 M polycount.
+- football_dad_son: Tripo done in ~5 min (H3.5, 1,989,382 faces, sha1 5c8d2f39, 1 body, 0 open edges, 147 x 123 x 180 mm).
+  Owner: Royal Blue kit, Apricot skin, boy watch -> orange, boy boots -> white (5 filaments). Soles 43 % (kneeling),
+  no cut <= 1.5 mm reaches 80 %. Worker r1 (Opus high) started on `color_r1/BRIEF.md`: pause plan first, every
+  feature in one pass, mid-round checkpoint MID_READY.txt.
