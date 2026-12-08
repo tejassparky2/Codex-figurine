@@ -2730,3 +2730,16 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   print_gate/fragile/hair_edge/verify PASS. READY rebuilt, ONE slice: M600 130.40 (23 h 17) / 144.80 (25 h 34),
   29 h 16 min, 365 g. Old READY in print_ready/old_r1b_v1/. Lesson: teeth = whole crowns by clay pieces, never a
   constant depth window behind the row front (arch curves back at the corners).
+- football_dad_son teeth round 2 (owner, Orca from below: "theeth not colored properly and why inside has white", "trace
+  the clay geometry and color", "the thheth have leaks trace and color", "also 3 all the diamention and edges"; then
+  circles on the upper crowns of the 15-view sweep). b13_teeth_clay.py: white pieces deeper than y -32.5 -> skin
+  (22.7 mm2 inner strip) + crease-15 crown fill (7.5 mm2) + opening. Still left a skin band along the UPPER crown tops:
+  at 15 deg the upper crowns merge with the gum piece (230 mm2), so they were never filled. b14_crowns10.py: at a 10 deg
+  concave crease every crown is its own piece (upper crowns 4-5 mm2, 80-83 % white; lower 2-2.5 mm2, 100 %): fill
+  pieces < 6 mm2 >= 40 % white (19 pieces, 4.56 mm2), white spilled onto big gum/lip pieces (< 15 % white) -> skin
+  (1.64 mm2; without it white blobs sat on the gum between the rows, e35 view), interdental skin gaps < 0.6 mm2 with
+  >= 70 % white border -> white (0.11 mm2). TRIED + DROPPED: 75 % vertex-ring majority pass (57 flips) bridged white
+  across the gum between the rows. Sweep: check/teeth_ba_1.png, teeth_ba_2.png (clay | before | after, 15 views).
+  Unverified READY from b13 parked as print_ready/_UNCHECKED_teeth_v3.3mf (owner interrupted its slice).
+  Lesson: crown pieces need the crease threshold where the UPPER row separates from the gum (10 deg here); check the
+  piece table per row before filling.
