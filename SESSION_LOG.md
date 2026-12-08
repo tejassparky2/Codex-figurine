@@ -2823,3 +2823,9 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   --target/--lscale/--cscale and keeps the bindi, lips red and dark brows/moustache out of the mask (1st pass washed the
   bindi pink). -> art/bust_v2_apricot_v5.png, bust_v2_matte_beige_v5.png, sheet bust_v2_skin_options_v5.jpg. Rule in
   memory filament-stock: previews use those two render tones, not photo-measured ones (phone photos underexpose).
+- football_dad_son BASE (owner: birthday text, 2 lines): figure un-turned (+15 about Z, faces -y = plaque) ->
+  base/figure_unturned.npz; `fig.py base ... --text <2 lines> --name FootballDadSon-base --render` -> 160 x 155.5 x 22,
+  pocket 1.0 mm, plaque 133.7 x 22.2, ink 8.8 mm, stroke 1.0 mm. Bambu Studio CLI STILL crashes (0xC0000005); A1 file
+  sliced with OrcaSlicer's BBL A1 profiles (0.20 Standard, 3 walls, 10 % crosshatch, Textured PEI): 3 h 40, 132.4 g +
+  0.7 g; sliced project patched (different_settings_to_system process keys), re-sliced on its own settings identical,
+  verify_3mf PASS. Sent base/FootballDadSon-base-A1.3mf + assembled render. Name text stays local (customer name).
