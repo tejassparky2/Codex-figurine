@@ -326,3 +326,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   improvements to become this slow" -> plan: one-script fast chain, agent only for circles ("Yes let's try this").
   Then: "do slice only at last when i approve" / "don't do full only after I approve slice" -> PROVEN T5, memory
   slice-only-after-approval: fix rounds = renders only.
+- 2026-12-08 ~18:25, football_dad_son r1b approved: "Good look for any color leaks uncolored edges and give me".

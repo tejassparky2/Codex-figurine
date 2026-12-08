@@ -2689,3 +2689,15 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   (tongue/cavity/gum -> skin, lower crowns smoothed), dad brows (42.7 mm2) + sideburns (147 mm2) raised 0.30 mm under the
   black, boy hairline on the curl crease. npz color_r1b/final/football_dad_son.npz (1,268,560 faces, 1 body, 0 open).
   Sent to the owner for OK; export (color_r1b/export_r1b.sh) + gate + READY + ONE slice only after the OK.
+- football_dad_son r1b APPROVED by the owner ("Good look for any color leaks uncolored edges and give me") -> export
+  (7.6 s) -> gate WITHOUT slice (2 m 18 s): autocheck 4 strands >= 0.5 mm2 undeclared + print_gate 1 enclosed island off
+  crease. Close-ups (color_r1b/look_leaks.py): (1) boy fringe underside saw-tooth black/skin bits under the curl tips,
+  (2) dad V-collar tip: skin wedges between orange and blue, (3) dad sideburn seen edge-on at yaw 0 = real geometry,
+  (4) dad front sole underside orange (faces the plate, same as r1). Fix `color_r1b/b8_leakfix.py`: area-weighted
+  vertex-ring MODE filter, labels only (same triangles, watertight), protect kept: fringe box 4 iterations (1,636 faces,
+  5.8 mm2), collar ball r 2.6 mm 3 iterations (73 faces, 1.7 mm2). Declarations installed in the job root
+  (declared.json = color_r1 proposals + dad.sideburn_edge_on + dad.front_sole_bottom; objects.json from r1).
+  Re-gate: autocheck 0 undeclared leaks, print_gate PASS, hair_edge OK, fragile PASS (39 thin features), verify PASS,
+  paint == labels. objects 7/66 FAIL: skin-04/white-05 already failed in r1 (wrong must_touch), the other 5 (teeth,
+  dad lash x2, sideburn hair, boy fringe gap) are r1 snapshots of features r1b changed on purpose: refresh the
+  fixtures from r1b next time. circles.json: none for this job (owner circles were images).
