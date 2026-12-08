@@ -2883,3 +2883,11 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   (parts = fused 91270.8 mm3). FAILED and fixed: the keyring hole was FILLED (enclosed white counted as object) -> holes
   = big AND background-coloured; pixel-stair walls looked furry -> XY smoothing of outline/colour-edge nodes; ring wall
   grown to 2 mm (--ring-wall). desk_nameplate.scad dropped (text sank into the slope; plain anyway).
+- 2026-12-09 owner: "can we use forma so it loads fast then heavy blender" + asked about github.com/lurkar/just-add-z.
+  Forma (forma-3d 0.4.5, pure-Rust CSG/text3d/bevel/render): MCP was timing out (npx -y downloads at every start, >30 s)
+  -> `npm i -g forma-3d@0.4.5` + `claude mcp add forma -s user -- cmd /c forma-3d-mcp` (Git Bash needs
+  MSYS_NO_PATHCONV=1 or /c becomes C:/): now Connected (next session). Test: base + standing text3d eval+3MF+render
+  45 ms vs Blender ~20 s; its 3MF = one object per part, no paint_color (join with parts_to_3mf); cyl is z-centred.
+  just-add-z: Claude plugin for game characters (picture -> 3D via TRELLIS.2/Pixal3D, rigging, animation; GLB/FBX/USDZ;
+  no 3MF, no colour painting). Not useful for figurine colouring; local picture-to-3D needs >= 16 GB VRAM, this PC has
+  an RTX 3050 Laptop 4 GB -> cannot run; Tripo H3.5 stays.

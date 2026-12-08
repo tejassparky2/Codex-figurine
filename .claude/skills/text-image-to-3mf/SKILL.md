@@ -174,6 +174,18 @@ Techniques worth reusing in any bpy build:
     0.12 show the true filament colours.
   - Set `material_index = 0` and flat shading on boolean results.
 
+### Fast alternative to Blender: Forma (`npm i -g forma-3d`, MCP server `forma-3d-mcp`)
+A pure-Rust modelling engine with boxes, cylinders, `text3d`, bevels, manifold booleans, `radial`/`array` patterns and a
+built-in render, driven by a short pipe language (`forma spec` prints all of it).
+- Measured here: a 90 mm base with standing text was built, rendered and exported in 0.05 s. Blender takes about 20 s
+  for the same kind of job.
+- Its 3MF has one object per part and NO paint_color. Export each part on its own and join them with
+  `parts_to_3mf.py`.
+- Watch out: `cyl` is centred on z (from -h/2 to +h/2), so `align_z0` or `move` it onto the bed.
+- Use Forma for quick geometry. Use Blender for clipped stone patterns, text bent round a curve, and the final product
+  render.
+- Install it globally. `npx -y` fetches the package on every start, and the MCP server timed out at 30 s.
+
 ## 5. Mechanical parts (OpenSCAD, parametric)
 
 - **Every dimension is a named parameter with its reason in a comment:**
