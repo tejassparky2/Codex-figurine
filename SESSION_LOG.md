@@ -2646,3 +2646,13 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Rounder almond (h/W 0.375), iris 0.45 W centred, lash curving down, longer arched brows. Gate PASS, 0 undeclared.
   Joined hero re-rendered (`color_r1g/hero/`). Report `color_r1g/REPORT.md`.
 - Speed note: the mid-round brow fix cost a second final chain; next time ask for the mid crops BEFORE any export.
+
+## 2026-12-08 couple_green_saree studio-lit customer hero (owner: "Add lights so it looks like art for customer")
+- `hero_r1f/prep_studio.py` joins groom r1e + bride r1g in the working frame (centred, zmin 0) and writes palettes for
+  both skins; `hero_r1f/studio.py` = barista/hero.py (Blender Cycles: Key/Fill/Rim/Cove/Top area lights, shadow-catcher
+  floor, light sweep) with env knobs HERO_LIGHT / HERO_KEY / HERO_EXPOSURE / HERO_VIEW.
+- First try overexposed (white faces, neon green); AgX looked washed out. Final: Standard view, HERO_LIGHT=0.45
+  HERO_KEY=1.6 HERO_SAMPLES=256 HERO_TILT_DEG=4, front yaw 0. Outputs (local) `color_r1g/studio/hero_studio_*.png`.
+- Sent to the owner. Waiting: customer's skin choice; then READY files (groom -45 1 stop, bride -25 2 stops).
+- Leftover: empty folders C:\color_r1g\studio from the first render's relative path (deletion blocked); studio.py now
+  resolves the output path.

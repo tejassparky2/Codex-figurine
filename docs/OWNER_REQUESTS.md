@@ -306,3 +306,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - Photo of a printed Matte Beige bust: "This how pla matte beige looks after print" -> measured median lit skin
   #C1A084; previews now use it (rules.PREVIEW_HEX, preview_sheets + job.py), slicer swatch stays #B79A77. Customer
   skin-option hero re-rendered.
+- "Add lights so it looks like art for customer" -> Blender studio-lit front hero of the joined couple in both skins
+  (`projects/couple_green_saree/hero_r1f/studio.py` + `prep_studio.py`).
