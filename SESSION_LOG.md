@@ -2747,3 +2747,10 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   readback, autocheck 0 undeclared, hair_edge, print_gate, fragile, verify PASS. objects: white-07 (upper teeth row)
   failed on the intended fill (area 16 -> 21.8 mm2, wiggle 0.45 from the scalloped crown tops) -> range [18.5, 26.2],
   max_wiggle 0.55 with _why -> 0/67. NO READY built: owner rule "Always ask me before going for print ready file".
+- football_dad_son teeth circles + READY (owner: "Check only theeth with circle leak detector then make"): 7 new
+  circles.json fixtures from the b14 diff (4 crown tops white, 3 gum spots not white; each placed at the point deepest
+  inside its changed region, radius <= 0.7 x distance to the other label: the first try at the centroid sat on edges
+  and failed 2). 16/16 PASS on the new 3MF, the 7 new all FAIL on t13 (9/16). READY rebuilt (old_r1b_v2 = previous
+  sent), ONE slice: check_ready PASS, M600 130.40 (22 h 56) / 145.76 (25 h 16), 28 h 47, 357 g, 1 lost-branch warning
+  (same as v2). Owner also asked about local "h13d" (Hunyuan3D / Hi3DGen class): this PC has an RTX 3050 Laptop 4 GB;
+  Hunyuan3D needs ~6 GB shape-only, 16+ GB with texture -> not practical locally; test on a rented GPU, compare clay.
