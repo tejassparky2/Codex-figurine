@@ -2754,3 +2754,21 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   sent), ONE slice: check_ready PASS, M600 130.40 (22 h 56) / 145.76 (25 h 16), 28 h 47, 357 g, 1 lost-branch warning
   (same as v2). Owner also asked about local "h13d" (Hunyuan3D / Hi3DGen class): this PC has an RTX 3050 Laptop 4 GB;
   Hunyuan3D needs ~6 GB shape-only, 16+ GB with texture -> not practical locally; test on a rented GPU, compare clay.
+- football_dad_son edges round (owner Orca close-ups: "Checker not detecting not smooth and not colored fully
+  properly": teeth edges, boy forehead hairline spikes, dad eye corners; then circles on our render: dad lash|iris skin
+  sliver, lash ends at the inner corners). Final candidate = work/t16b.npz (t14 = the sent READY, kept).
+  NEW CHECKERS: scripts/edge_sawtooth.py (3D: chain vs its Gaussian-smoothed self + clay-piece coverage) - over-flags
+  crease-traced edges whose 3D polyline zigzags in depth (invisible), so NOT the gate. scripts/view_sawtooth.py (what
+  the owner sees: per close-up view, disc mode filter r 0.2 mm on the label image, changed-pixel blobs >= 0.006 mm2,
+  silhouettes excluded = faces not sharing a vertex; --fix relabels flagged faces). Calibration: r 0.08 flagged
+  nothing (spikes are triangle-sized 0.1-0.2 mm); r 0.2: teeth t14 6 spots -> t16 0; dad eyes 25 -> 7; fringe 2 -> 4
+  (geometry moved). Its blind spot: paint ON a silhouette (curl outlines over the forehead) is excluded.
+  FIXES: b15_edges.py = specks 0.08 + dad eye gap rule (3D, eye-black above + below within 0.15 mm; 1st try 0.25 mm /
+  any black painted the upper lid up to the brow -> discarded) + front-view sandwich (the lash|iris sliver is the
+  socket under the lid, no black within 0.3 mm in 3D) 1.05 mm2 + lash-end black<->skin ring majority 0.65 + csmooth
+  (teeth 0.15, fringe 0.2, eyes 0.18 ramp 0.06, dad hairline/goatee 0.2) -> t15; view_sawtooth --fix eyes (36 faces)
+  + fringe -> t15c; b16_thorns.py = the forehead "spikes" are Tripo GEOMETRY (thorn fins on the curl undersides, a
+  torn curl tip): Taubin 20 rounds on hair vertices + skin within 0.6 mm in the fringe box (24k vertices, max 0.44 mm;
+  unreferenced vertices / long edges excluded: they jumped 152 mm) -> t16; view --fix fringe -> t16b.
+  Left: torn curl tip (12.2,-35.5,148.6) still shows skin inside the tear; small fins remain; dad iris|sclera wedge
+  corners. Teeth: smooth. Waiting for the owner's look; no export / READY (ask first).
