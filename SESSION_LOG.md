@@ -2606,3 +2606,12 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   from +-60, eyes broken into pieces, brows blobs; bride bangles wobble across the sculpted rings; one mala bead half green.
   -> r1d brief (color_r1d/BRIEF.md): frame by geometry, smooth fill, eyes RULES 4.10, brows pads, bangles per sculpted ring,
   mala by relief, stole inner border, then detectors + 41-view sweep to clean, gate.
+
+## 2026-12-08 ~07:20 couple_green_saree r1d done -> r1e (coordinator)
+- r1d (Opus high, 2 h 24 min): both parts 0 undeclared autocheck leaks, print_gate --slice PASS, verify PASS, fragile
+  PASS (glasses 100 % joined). Bangles by sculpted steps (plane cuts), mala by relief, glasses frame by geometry,
+  designed brows, new weld patch `g11b_patch.py` (the first export had 94 non-manifold edges after the slicer weld).
+  Report: `projects/couple_green_saree/color_r1d/REPORT.md`.
+- My own 50 px/mm sweep (`color_r1d/coord_sweep.py`) still found 8 faults (wall-eyed groom, rim teeth, fill blobs,
+  stole/collar edges, blouse hems, bangle stack ends, nath outline). Round r1e brief: `color_r1e/BRIEF.md`.
+- Lesson: "mirrored" eyes must mirror the SHAPE, not the iris offset; same gaze = same direction in the face frame.
