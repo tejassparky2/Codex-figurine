@@ -28,7 +28,7 @@ Detail and sources:
 |---|---|---|---|
 | C1 | Every edge | Trace to the SCULPT crease (conforming, watertight cut). Where there is no crease, draw a designed line (plane cut or csmooth). Render each change next to the grey sculpt. | family 70th r14/r15; docs/SCULPT_TRACE_METHOD.md |
 | C2 | Eyes, Pixar | RULES 4.9: white socket, BIG black iris, one catchlight on the art's side (both eyes the same), thick upper lash. | owner prints in style_reference/ |
-| C3 | Eyes, semi-real | RULES 4.10, designed in each face frame with glasses hidden: iris 0.8 x opening (0.58 x + 0.4 mm lash under 1.8 mm), clipped by the lids, no catchlight, mirrored, the same gaze. | LESSONS #2 |
+| C3 | Eyes, semi-real | RULES 4.10, designed in each face frame with glasses hidden: iris 0.8 x opening (0.58 x + 0.4 mm lash under 1.8 mm), clipped by the lids, no catchlight. Mirror the SHAPE, never the iris offset: same gaze = both irises shifted the same way (centred when the art looks at the camera), white on BOTH sides. Lash = designed constant-width band (0.40-0.45 mm, square ends), never the serrated lid sculpt. Start from `projects/couple_green_saree/color_r1e/e2_eyes.py`. Brows: match the ART shape (thin arched brows stay thin, >= 0.42 mm), not texture blobs. | LESSONS #2; couple_green_saree r1d was wall-eyed (mirrored offset), fixed in r1e; owner approved the groom r1e eyes |
 | C4 | Mouth | Lips skin, no black inside, one teeth crescent if teeth show. | RULES 4.3 |
 | C5 | Hair, brows, beard edges | Min-cut on the creases, then csmooth (sigma 0.35-0.5). Brows on the clay plateau including the pad walls. Then `hair_edge_score`, and `face_trace.py --polish-only` if it flags. | couple r6-r8: notches 81 -> 0 |
 | C6 | Jewellery, buttons, watch, buckles | By SHAPE, never texture colour: height above a fitted surface (Gemini locks), relief trace (necklaces, mala), `sp_earring`, wrist-axis fit + groove bands (bangles, cuffs). | F1 small_parts; docs/GEMINI_METHOD.md |
@@ -52,6 +52,14 @@ Detail and sources:
 | F3 | READY check | `check_ready.py --expect Z:HEAD` (pauses + layers). Fragile gate on the READY file. | 2026-12-05/06 |
 | F4 | A1 files | Bambu Studio CLI, `warning_message` empty. If its CLI crashes (2026-12-08), use Orca's BBL A1 profiles and SAY the Bambu check did not run. Decimate over-dense small parts first, with the colour borders locked. | bases; watch A1 |
 | F5 | Soles | Flat for gluing; measure per person; a cut over 1.5 mm needs the owner. | RULES 5.7 |
+
+## Speed (owner 2026-12-08: "keep improving and speeding up")
+| id | what | default method |
+|---|---|---|
+| T1 | First pass covers every designed feature | Before round 1, list every designed feature (eyes, brows, lash, glasses, jewellery, borders, bindi, nath) with its PROVEN row and do them all in the first colouring pass. Each round that only discovers the next feature costs 1-2.5 h (couple_green_saree: r1b -> r1f). |
+| T2 | Small change = small round | A change to one feature: crop-local fix, crop renders at >= 50 px/mm, then ONE export + gate + sweep at the end. Target 30-45 min. No variant zoo: at most 2 tries per method, then the next method. |
+| T3 | Coordinator sweep before the worker's final | The coordinator runs `color_r1d/coord_sweep.py`-style close-ups (50 px/mm faces, wrists, body sheets) on the worker's mid-round npz, so faults come back inside the round, not as a new round. |
+| T4 | Heavy steps in the background, one at a time | export, gate --slice, fragile, sweep: background + `waitfor --ram 3`; never re-run a finished chain (read its log first). |
 
 ## Before sending
 | id | what | default method |

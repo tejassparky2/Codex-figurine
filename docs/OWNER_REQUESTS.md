@@ -291,3 +291,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 ## 2026-12-08 couple_green_saree, after the r1e renders
 - "Please match her eyes and eyebrows to art grooms looks ok" -> groom approved as r1e; round r1f redesigns only the
   bride's eyes (smaller centred iris, white both sides, thin lash) and brows (thin arched, as in the art).
+- "But why single model taking hours before the pixar of tee jeans and bust ... was not taking this much time" /
+  "And please keep improving and speeding up" -> PROVEN_METHODS speed rows T1-T4; C3 now says mirror the shape, not
+  the iris offset.

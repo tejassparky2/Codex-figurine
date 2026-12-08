@@ -23,3 +23,8 @@ any of that bought with worse colour.
 always go towards improving and perfecting". Adopt a tool, idea or agent change into the pipeline only after it is
 measured equal-or-better on every job; anything that does not help stays out (reference only, or dropped), and the
 test numbers are logged. Example: leak_fix's crease-fraction check was tested and kept out of the pipeline.
+
+**Owner, 2026-12-08** (couple_green_saree took r1 -> r1f, hours per round, vs tee-jeans/bust in 1-2 rounds):
+"And please keep improving and speeding up". Speed rows T1-T4 in docs/PROVEN_METHODS.md: every designed feature in
+the first pass, small changes as 30-45 min crop-local rounds, coordinator close-up sweep inside the round, heavy steps
+in the background once. Quality still first.
