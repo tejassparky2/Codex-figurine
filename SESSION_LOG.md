@@ -2701,3 +2701,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   paint == labels. objects 7/66 FAIL: skin-04/white-05 already failed in r1 (wrong must_touch), the other 5 (teeth,
   dad lash x2, sideburn hair, boy fringe gap) are r1 snapshots of features r1b changed on purpose: refresh the
   fixtures from r1b next time. circles.json: none for this job (owner circles were images).
+- football_dad_son READY r1b: tilt_project (-45, pauses 130.36:2 144.78:3, support base 2) + ready_place 35 0 15 140 ->
+  ONE slice check_ready PASS: M600 at 130.40 (23 h 14) / 144.80 (25 h 31), all 0.16 mm, 1158 layers, 29 h 12 min,
+  365 g, 1 lost-branch warning. Sent to the owner. Old r1 READY moved to print_ready/old_r1/.
