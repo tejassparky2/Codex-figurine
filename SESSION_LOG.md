@@ -2615,3 +2615,9 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - My own 50 px/mm sweep (`color_r1d/coord_sweep.py`) still found 8 faults (wall-eyed groom, rim teeth, fill blobs,
   stole/collar edges, blouse hems, bangle stack ends, nath outline). Round r1e brief: `color_r1e/BRIEF.md`.
 - Lesson: "mirrored" eyes must mirror the SHAPE, not the iris offset; same gaze = same direction in the face frame.
+
+## 2026-12-08 couple_green_saree r1e done; renders to the owner
+- r1e fixed the 8 sweep faults (eyes centred, frame teeth, nath = its body, bangle fringes, hems, stole). 0 undeclared
+  leaks both, print_gate PASS both, fragile PASS. Report `projects/couple_green_saree/color_r1e/REPORT.md`.
+- Rejected: csmooth on the glasses frame (spikes on the nose); plane cut at the bangle stack ends (ate a gold bangle).
+- Waiting for the owner's OK on the renders; then READY files (tilt_project + check_ready + fragile on READY).
