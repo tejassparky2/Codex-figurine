@@ -9,8 +9,40 @@ Designed objects are exact geometry. There is no AI 3D model and nothing to pay 
 straight from the text or the artwork, so the print matches it exactly. Everything here was built, sliced and checked.
 The numbers are measurements, not guesses.
 
+**Make it beautiful, not a plain box with text.** The default is: DESIGN the object as a picture first (ChatGPT or any
+image model, section 0), then build it from that picture. The plain templates are only for fits and simple parts.
+
 **Scripts are in `scripts/` and templates are in `templates/` next to this file.** They need Python 3 with numpy, plus
 scipy and Pillow for images. Optional tools are OpenSCAD (2021.01 works) and Blender (4.5+ for the Manifold boolean).
+
+## 0. Design first: ChatGPT draws it, the relief builds it (the default for keychains, name boards, logos, signs)
+
+1. Ask an image model (ChatGPT, in the user's own account) for a **flat vector design made for multi-colour 3D
+   printing**. The prompt carries the print rules, or the art comes back unprintable. Template that worked first try
+   (peacock name keychain):
+
+   > Create an image: a flat vector design for a 3D-printed multi-colour NAME KEYCHAIN, top-down view, on a pure white
+   > background. The name is "ALEX" in big, bold, chunky rounded letters across the middle. Theme: an elegant
+   > peacock - two stylised peacock feathers curling round the ends of the name, with a feather 'eye' at each end. One
+   > closed outer silhouette (like a die-cut sticker) with a thick black border all round, and a round keyring hole
+   > (empty white circle) inside the black border at the left end. STRICT RULES because it becomes a 3D print: use
+   > EXACTLY 4 solid flat colours and nothing else - black #0E0E10 (border and base), royal blue #01387B, grass green
+   > #00B51B, golden yellow #FFCC33 (the name letters). No gradients, no shading, no shadows, no outlines thinner than
+   > 2% of the width, no tiny dots or speckles, no texture, no text other than the name, crisp hard edges between
+   > colours. Wide format about 3:1, the keychain filling the image.
+
+   Change the theme (mandala, florals, flames, cricket, unicorn, rangoli, a logo...) and keep the STRICT RULES block.
+   Name the colours as the filaments actually on the shelf. 3-4 colours. The base/border colour = the plate.
+2. Look at it before building: every colour region wider than ~0.5 mm at the final size, the hole really empty, the
+   name spelled right (image models misspell; regenerate or edit if wrong).
+3. Build: `image_relief.py design.png -o x.3mf --width 70 --palette <the same hexes> --heights "#name:1.6:1.0,..."`
+   (raise the most important colour highest: the name). Then `top_view.py` and `blender_render_3mf.py` for the preview.
+4. Measured on the peacock keychain: 69.5 x 22.8 x 4.6 mm, 4 colours, 0 open edges, sliced (Orca, A1 0.20) 37 min,
+   4.2 + 0.4 + 0.8 + 1.4 g. Never printed yet.
+
+Other objects the same way: a design picture for the FRONT of a pen stand, a coaster, a door sign, a logo plaque, a
+fridge magnet, a bookmark. Ask for the object's outline in the prompt ("round coaster 90 mm", "door sign with two
+screw holes").
 
 ## 1. Pick the route
 
@@ -19,8 +51,10 @@ scipy and Pillow for images. Optional tools are OpenSCAD (2021.01 works) and Ble
 | Name keychain, name tag, simple plate with raised text | OpenSCAD | `templates/name_keychain.scad` |
 | Plaque, sign, coaster, dial, anything flat with coloured inlays | OpenSCAD pocket + plug | `templates/inlay_plaque.scad` |
 | Round display base: cobblestone top, standing 3D name, quote round the side | Blender (bpy) | `scripts/blender_round_base.py` |
+| Keychain, name board, logo, sign, coaster, magnet: anything that should look GOOD | ChatGPT design -> relief | section 0 |
 | Logo / cartoon / name ART given as an image (PNG, JPG) | Python relief | `scripts/image_relief.py` |
-| Mechanical part (clock, pen stand, box, holder) | OpenSCAD, parametric | section 5 |
+| Pen / brush cup with a name | OpenSCAD | `templates/pen_stand.scad` |
+| Mechanical part (clock, box, holder, clicker) | OpenSCAD, parametric | section 5 |
 | Sculpted figure or person | not this skill | image-to-3D + painting |
 
 Rule of thumb: **OpenSCAD** for anything you can describe with numbers (fits, holes, text on flat faces).
@@ -176,6 +210,11 @@ python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A
   - **Close colours get confused.** Letter red and skin both pass "r - g > 55"; they separate on green (26 vs 153).
     Give `--palette` explicitly when two colours are close.
   - **Corner-only pixel contacts become non-manifold edges.** `depinch` opens them out.
+  - **A keyring hole drawn inside the outline was FILLED** (the first peacock build): a white area enclosed by the
+    art is part of the object unless it is big (`--min-hole`) AND really the background colour. Now it stays open.
+  - **Ring wall:** art draws the loop round the hole ~1-2 mm; `--ring-wall 2` (default) grows the plate to 2 mm.
+  - **Pixel-stair edges** made the walls look furry in renders: outline and colour-edge nodes are smoothed in XY (4
+    gentle passes, top and back together, still 0 open edges).
 - **Image-to-3D AI cannot rebuild art that is cut off** (a figure hidden behind lettering): it invents a lump.
   A relief built from the image is the right tool for flat merchandise art.
 
@@ -202,5 +241,7 @@ python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A
 | `scripts/image_relief.py` | image -> moulded multi-colour relief 3MF + top preview |
 | `scripts/blender_round_base.py` | round cobblestone base, standing name, side quote; STL per colour + render |
 | `scripts/top_view.py` | straight-down (or front) view of a paint_color 3MF in its filament colours |
+| `scripts/blender_render_3mf.py` | product-photo render of any paint_color 3MF (Cycles, studio sweep, filament colours) |
+| `templates/pen_stand.scad` | hex pen cup + inlaid name, dividers; parts add up to the fused body (91270.8 mm3) |
 | `templates/name_keychain.scad` | name keychain, auto-fit name, OpenSCAD 2021+ |
 | `templates/inlay_plaque.scad` | pocket + plug plaque / sign / dial pattern, three colours |

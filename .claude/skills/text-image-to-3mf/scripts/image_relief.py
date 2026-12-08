@@ -72,6 +72,7 @@ def main():
     ap.add_argument("--min-area", type=float, default=0.3, help="colour islands below this mm2 merge into neighbours")
     ap.add_argument("--snap-tol", type=float, default=60, help="RGB distance under which a pixel surely is a palette colour")
     ap.add_argument("--min-width", type=float, default=0.45, help="thinnest stroke kept in its own colour, mm")
+    ap.add_argument("--ring-wall", type=float, default=2.0, help="solid plate kept round every hole, mm (0 = as drawn)")
     ap.add_argument("--hole", default=None, help="punch a round hole: x,y,d in mm from the TOP-LEFT of the art")
     g = ap.parse_args()
 
@@ -91,15 +92,31 @@ def main():
     border = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
     background = np.isin(lab, list(border))
     obj = ~background
-    holes = ndi.binary_fill_holes(obj) & ~obj
-    hl, hn = ndi.label(holes)
+    # enclosed background-coloured areas: a real hole (keyring) is big AND really the background colour; near-white
+    # parts of the art (a white bag, an eye) are only near it, so they stay solid
+    dbg = np.linalg.norm(rgb - bgc, axis=2)
+    hl, hn = ndi.label(near & ~background)
     if hn:
-        sizes = ndi.sum(holes, hl, range(1, hn + 1)) * mm * mm
-        obj |= np.isin(hl, [i + 1 for i, s in enumerate(sizes) if s < g.min_hole])
+        sizes = ndi.sum(np.ones_like(hl), hl, range(1, hn + 1)) * mm * mm
+        means = ndi.mean(dbg, hl, range(1, hn + 1))
+        cut = [i + 1 for i in range(hn) if sizes[i] >= g.min_hole and means[i] < g.bg_tol / 2]
+        obj &= ~np.isin(hl, cut)
+        if cut:
+            print(f"kept {len(cut)} enclosed hole(s) open: " + ", ".join(f"{sizes[i - 1]:.1f} mm2" for i in cut))
+    hole_m = np.isin(hl, cut) if hn else np.zeros_like(obj)
     if g.hole:
         hx, hy, hd = map(float, g.hole.split(","))
         yy, xx = np.mgrid[0:H, 0:W]
-        obj &= ((xx + 0.5) * mm - hx) ** 2 + ((yy + 0.5) * mm - hy) ** 2 > (hd / 2) ** 2
+        hole_m |= ((xx + 0.5) * mm - hx) ** 2 + ((yy + 0.5) * mm - hy) ** 2 <= (hd / 2) ** 2
+    # a keyring hole needs a solid ring round it: art often draws it ~1 mm (snaps). Grow the plate to --ring-wall mm.
+    added = np.zeros_like(obj)
+    if hole_m.any() and g.ring_wall > 0:
+        rr = int(np.ceil(g.ring_wall / mm))
+        ring = (ndi.distance_transform_edt(~hole_m) * mm <= g.ring_wall) & ~hole_m
+        added = ring & ~obj
+        obj = (obj | ring) & ~hole_m
+        if added.any():
+            print(f"ring wall thickened to {g.ring_wall} mm round the hole(s): +{added.sum() * mm * mm:.1f} mm2")
     lab, n = ndi.label(obj)
     if n > 1:                                   # keep the biggest piece; floating bits cannot print attached
         sz = ndi.sum(obj, lab, range(1, n + 1)); obj = lab == (1 + int(np.argmax(sz)))
@@ -147,7 +164,8 @@ def main():
         if not changed:
             break
     rim = obj & ~ndi.binary_erosion(obj)
-    plate_c = int(np.bincount(col[rim], minlength=len(pal)).argmax())
+    plate_c = int(np.bincount(col[rim & ~added], minlength=len(pal)).argmax())
+    col[added] = plate_c
     hexes = ["#%02X%02X%02X" % tuple(int(round(x)) for x in p) for p in pal]
     spec = {}
     for item in filter(None, g.heights.split(",")):
@@ -175,6 +193,22 @@ def main():
     NN = (H + 1) * (W + 1); gi, gj = np.mgrid[0:H + 1, 0:W + 1]
     V = np.zeros((2 * NN, 3)); V[:NN, 0] = V[NN:, 0] = (gj * mm).ravel(); V[:NN, 1] = V[NN:, 1] = ((H - gi) * mm).ravel()
     V[:NN, 2] = nh.ravel()
+    # smooth the pixel staircase: outline nodes and colour-edge nodes slide toward their own kind's neighbours (XY only,
+    # top and back together, so the mesh stays closed); a few gentle passes move a node < 1 cell
+    pc = np.full((H + 2, W + 2), -1); pc[1:-1, 1:-1] = np.where(obj, col, -1)
+    q = [pc[:-1, :-1], pc[:-1, 1:], pc[1:, :-1], pc[1:, 1:]]                 # the 4 cells round each node
+    outline = (cnt > 0) & (cnt < 4)
+    cedge = (cnt == 4) & ~((q[0] == q[1]) & (q[0] == q[2]) & (q[0] == q[3]))
+    XY = np.stack([gj * mm, (H - gi) * mm], -1).astype(float)
+    for kind in (outline, cedge):
+        k = kind.astype(float)
+        for _ in range(4):
+            num = ndi.convolve(XY * k[..., None], np.ones((3, 3, 1)), mode="constant") - XY * k[..., None]
+            den = ndi.convolve(k, np.ones((3, 3)), mode="constant") - k
+            avg = num / np.maximum(den, 1)[..., None]
+            m = kind & (den >= 2)
+            XY[m] = 0.5 * XY[m] + 0.5 * avg[m]
+    V[:NN, :2] = V[NN:, :2] = XY.reshape(-1, 2)
     ci, cj = np.nonzero(obj); nid = lambda i, j: i * (W + 1) + j
     tl, tr, bl, br = nid(ci, cj), nid(ci, cj + 1), nid(ci + 1, cj), nid(ci + 1, cj + 1)
     cc = col[ci, cj]

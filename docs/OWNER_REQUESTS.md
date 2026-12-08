@@ -351,3 +351,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "Even I created this wonderful base with claude with blender it can make any name board Keychain logo pen stands
   anything expect figurine" (photo: round cobblestone base, standing red name, white quote round the side) -> the
   skill's Blender route re-creates that style (`blender_round_base.py`).
+- "Peoples can make anything and most of things on MakerWorld like clickers pen stand name plate logos many more"
+- "Make beautiful things not simple like this use chatgpt for image" -> skill section 0: ChatGPT design first, then the
+  relief (memory designed-objects-beautiful).

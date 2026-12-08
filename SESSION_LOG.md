@@ -2874,3 +2874,12 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   (light 2.5e6 W) -> 2.5e5 W, world 0.12.
 - Owner showed a round base he made with Claude in Blender (cobblestone top, standing red name, white quote round the
   side); his own script/.blend was not found on this PC, so blender_round_base.py re-creates the style from the photo.
+- 2026-12-09 text-image-to-3mf r2 (owner: "Peoples can make anything ... clickers pen stand name plate logos", then
+  "Make beautiful things not simple like this use chatgpt for image"): DESIGN-FIRST route added as section 0. ChatGPT
+  (owner account, Chrome) drew a peacock "ALEX" keychain from a prompt carrying the print rules (exactly 4 shelf
+  colours, no gradients, thick strokes, die-cut outline, keyring hole) -> image_relief -> 69.5 x 22.8 x 4.6 mm, 4
+  colours, 0 open edges, Orca A1 0.20: 37 min, 4.2/0.4/0.8/1.4 g; Blender render looks like a product (local:
+  projects/skill_demo/design/). New: blender_render_3mf.py (product render of any paint_color 3MF), pen_stand.scad
+  (parts = fused 91270.8 mm3). FAILED and fixed: the keyring hole was FILLED (enclosed white counted as object) -> holes
+  = big AND background-coloured; pixel-stair walls looked furry -> XY smoothing of outline/colour-edge nodes; ring wall
+  grown to 2 mm (--ring-wall). desk_nameplate.scad dropped (text sank into the slope; plain anyway).
