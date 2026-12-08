@@ -322,3 +322,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-08 football: "Even boy hair edges and theeth looks weird" (circles on the forehead under the curls) -> r1b:
   boy fringe strands black on the clay crease, stray clay flattened; teeth clay smoothed to one even row, white only on
   tooth clay.
+- 2026-12-08: "Our previous pipeline was quick it was doing full model in 20 minutes I don't know what we made in name of
+  improvements to become this slow" -> plan: one-script fast chain, agent only for circles ("Yes let's try this").
+  Then: "do slice only at last when i approve" / "don't do full only after I approve slice" -> PROVEN T5, memory
+  slice-only-after-approval: fix rounds = renders only.
