@@ -2677,3 +2677,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   Parallel heavy steps hit MemoryError in print_gate / sweep (15.7 GB RAM, commit 34 GB): parallel helps, but not
   several 1.2 M-face loaders at once.
 - Owner circle: "Fix dad upper beard match to photo" -> worker: one soul patch + goatee piece, no dot.
+- football_dad_son READY with beard fix SENT ~17:48 (before the owner's 6 pm): check_ready PASS, pauses 130.40 (23 h 12)
+  / 144.80 (25 h 29), 29 h 14 min, 363 g. Report `projects/football_dad_son/color_r1/REPORT.md`. Open: jaw wisps at
+  +-35 (worker follow-up), gate on the final export not finished, edge sweep not done, boy hairline WARN.
