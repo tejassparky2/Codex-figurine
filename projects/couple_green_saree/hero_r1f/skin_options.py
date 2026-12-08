@@ -1,5 +1,5 @@
-"""Customer hero in two skin filaments (owner 2026-12-08): Numakers PLA+ Apricot Skin (#DEA485 as printed) and
-PLA Matte Beige (#C9AE8F shelf estimate). usage: skin_options.py groom.npz bride.npz outdir"""
+"""Customer hero in two skin filaments (owner 2026-12-08): Numakers PLA+ Apricot Skin (#E6BAA8, owner)
+PLA Matte Beige (#B79A77, owner 2026-12-08). usage: skin_options.py groom.npz bride.npz outdir"""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "color_r1d"))
 import numpy as np
@@ -9,7 +9,7 @@ g, b, out = sys.argv[1:4]; os.makedirs(out, exist_ok=True)
 G, B = r1d.load(g, "groom"), r1d.load(b, "bride")
 V = np.vstack([G["V"], B["V"]]); F = np.vstack([G["f"], B["f"] + len(G["V"])]); L = np.concatenate([G["l"], B["l"]])
 lo, hi = V.min(0), V.max(0); c = (lo + hi) / 2; half = float(hi[2] - lo[2]) / 2 * 1.04
-opts = [("Numakers PLA+ Apricot Skin", "#DEA485", "apricot"), ("Numakers PLA Matte Beige", "#C9AE8F", "matte_beige")]
+opts = [("Numakers PLA+ Apricot Skin", "#E6BAA8", "apricot"), ("Numakers PLA Matte Beige", "#B79A77", "matte_beige")]
 tiles = []
 for name, hx, tag in opts:
     pal = list(rv.HEXPV); pal[0] = hx

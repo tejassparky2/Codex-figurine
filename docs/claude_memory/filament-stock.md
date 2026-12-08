@@ -98,3 +98,7 @@ Print palette for figurines by default:
 **UPDATE 2026-12-04 (teal bust):** owner sent a spool photo: "We using this for skin because his photo is dark skin".
 Dark-skinned clients print skin in the **Tan** spool, not Apricot. CORRECTION same day (owner "tab is pla mate beinge?"): the Tan spool on the shelf IS **PLA Matte Beige** (light milk-brown), NOT Numakers Tan #976E52 (too dark). SHELF "Tan" / "Matte Beige" = #C9AE8F, estimated from a shadowed photo, owner to confirm. Previews
 use the Tan hex directly (SKIN_PREVIEW_HEX only replaces Apricot).
+
+**OWNER HEXES 2026-12-08 (override the estimates above):** "Apricot Skin: #E6BAA8", "Matte beige: #B79A77".
+Use these for customer skin-option renders and the 3MF swatch (pipeline/rules.py SHELF updated: Tan / Matte Beige
+#B79A77). The old #C9AE8F estimate is retired.

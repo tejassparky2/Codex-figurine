@@ -301,3 +301,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   down (no flick), longer thin arched brows. Groom (r1e) already close: unchanged. No catchlight (too small to print).
 - "Give in 2 skin color for only to show for this customer: Numakers pla + Apricot Skin / Numakers pla matte beige" ->
   joined hero in both skins (`hero_r1f/skin_options.py`; preview hexes Apricot #DEA485, Matte Beige #C9AE8F estimate).
+- "Apricot Skin: #E6BAA8 / Matte beige :#B79A77" -> skin-option hero re-rendered with these; pipeline/rules.py SHELF
+  Matte Beige (and Tan) = #B79A77 (was the estimate #C9AE8F); selftest_pipeline 99/99, build 49/49, hair_edge 9/9.

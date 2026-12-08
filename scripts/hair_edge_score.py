@@ -119,7 +119,7 @@ def _resolve_indices(hexes: list[str], names_map: dict[str, list[str]] | None, e
             if len(cand):
                 white_i = int(cand[np.argmax(lum[cand])])
         if skin_i is None:
-            # Typical apricot / warm beige skin target (#DEA485 / #E6BAA8 / #C9AE8F)
+            # Typical apricot / warm beige skin target (#DEA485 / #E6BAA8 / #B79A77 Matte Beige)
             ref = np.array([220.0, 175.0, 145.0])
             d = np.linalg.norm(rgbs - ref[None], axis=1)
             k = int(np.argmin(d))
