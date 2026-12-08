@@ -2836,3 +2836,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   -> one body, 0 open edges, 0 figure verts inside (median filter first left 48 verts up to 0.1 mm inside: use a min
   filter). A1 (Orca BBL profiles, Bambu CLI still crashing): 3 h 49, 133.6 + 0.7 g, no supports; re-sliced on its own
   settings identical; verify PASS. Sent base_r2/FootballDadSon-base-r2-A1.3mf + preview. PROVEN_METHODS F6 added.
+- football base: owner refused the pads/post ("Why its so wide", then "I don't want pad just do the same as another leg",
+  "Check how we made previously base"). Previous method (family 70th make_base.py = basekit): pockets from every foot
+  within 1.5 mm of the floor. On this figure that covers the dad's front shoe, his knee and both boy shoes; the dad's
+  back toe is 7.5 mm up in the printed model, so the method leaves it free. => base r1 (base/FootballDadSon-base-A1.3mf)
+  is the one; base_r2/base_r3 (pads) dropped. PROVEN_METHODS F6 rewritten: no pads/posts.
