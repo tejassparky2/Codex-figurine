@@ -2850,3 +2850,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Checks: verify_3mf PASS, sliced with Orca 2.4.2 BBL A1 profiles (3 h 40, 132.4 g + 0.7 g). Bambu Studio CLI still
   crashes, so the Bambu warning check did not run: owner presses Slice in Bambu Studio before printing.
 - Next: nothing on this base. Bust (seated_sweatshirt_mala): waiting for the skin pick, then the Tripo HD spend OK.
+- seated_sweatshirt_mala: owner "For bust matte beige prepare model" -> skin Matte Beige (JOB.yaml, validate 0/0).
+  Tripo Studio task **f7638c8c-3146-4269-8234-04e086d411e9** started from approved/seated_sweatshirt_mala_bust_v2.png:
+  H3.5 Preview, HD, Ultra Mesh, 2 M polycount, 4K, Remove Lighting, PBR; 70 cr (700 -> 630). Id in models/tasks.json.
+  Next: download the original GLB, mesh checks, fig.py measure, plan at -45 (4 colours, 0 pauses expected).
