@@ -2805,3 +2805,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   First recolour used the slicer swatch #E6BAA8 (too pink) and the recorded #C1A084 (too grey vs the photos).
   Measured face skin in the photos (Lab; chroma stable ~14-21, L depends on exposure) -> preview Apricot #C7AB91,
   Matte Beige #AA8A6D, sheet with real-print crops under each render. Not yet adopted in pipeline/rules.py.
+- seated_sweatshirt_mala: owner "Still not matching use chatgpt" -> ChatGPT recolour with real-print skin strips:
+  Apricot (2 versions) + Matte Beige (2nd try; 1st was pale grey and changed the face: say "start again from my FIRST
+  image" and give a hex). Sheet art/bust_v2_chatgpt_skin_options.jpg sent. ChatGPT Download froze the Chrome tab
+  (twice, no file): workaround = canvas -> postMessage -> localhost relay window opened by a real click. Waiting for
+  the skin pick, then Tripo spend OK. No credits spent.
