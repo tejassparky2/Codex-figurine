@@ -313,3 +313,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-08: "Now laptop has swap to support heavy task and no other agents running so there is no need for 1 heavy
   task at once we can speed up using all avaible gpu cpu ram swap" -> PROVEN T4 + memory pc-memory-crashes updated;
   football worker told to run heavy steps in parallel.
+- 2026-12-08 football: no pause plan with all art colours (dad's black watch at the height of ball/trims/blue/skin);
+  owner chose "Orange watch" (dad's watch prints orange; -45, 2 stops).

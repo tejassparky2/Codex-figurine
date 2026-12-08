@@ -2665,3 +2665,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   Owner: Royal Blue kit, Apricot skin, boy watch -> orange, boy boots -> white (5 filaments). Soles 43 % (kneeling),
   no cut <= 1.5 mm reaches 80 %. Worker r1 (Opus high) started on `color_r1/BRIEF.md`: pause plan first, every
   feature in one pass, mid-round checkpoint MID_READY.txt.
+- football_dad_son r1: pause plan with all art colours: NONE at any turn x tilt (dad's black watch / boy's teeth
+  collide with 4 other colours). Owner: dad's watch prints orange -> -45, turn -15, 2 stops (windows 126.5-134.2,
+  141.2-148.5). Mid-round checkpoint work/clean.npz (1,248,574 faces): coordinator sent 6 fixes (boot flecks, dad brows,
+  dad right eye lid, boy mouth flecks, watch outline by shape, ball pentagon edges).
