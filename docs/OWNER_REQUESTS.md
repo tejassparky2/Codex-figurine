@@ -341,3 +341,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   Screenshots kept locally in projects/football_dad_son/owner_feedback/ (not pushed).
 - 2026-12-08 ~21:45 new job (seated man, white sweatshirt, red mala; projects/seated_sweatshirt_mala): "It's bust model",
   "Yes 130mm" (bust art via ChatGPT approved to make; Tripo spend not yet approved).
+- 2026-12-08 ~22:05 seated_sweatshirt_mala: "Keep same as photo and only remove red dot", then "2nd version ok give
+  with red bindi to show to customer for changes" (v2 bust approved as art; customer preview with the bindi).
