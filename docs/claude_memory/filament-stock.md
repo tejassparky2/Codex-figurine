@@ -105,3 +105,11 @@ Use these for customer skin-option renders and the 3MF swatch (pipeline/rules.py
 **Matte Beige AS PRINTED (owner photo of his printed green-shirt bust, 2026-12-08, "This how pla matte beige looks
 after print"):** median lit skin #C1A084 (Lab 68 / 7.5 / 18.6; highlights #E1C2AC, shadows #A28469). Use #C1A084 for
 previews/renders (pipeline/rules.py PREVIEW_HEX), #B79A77 stays the slicer swatch.
+
+**PHOTO-MEASURED PRINTED SKIN, 2026-12-08 (owner sent real prints: "1 and 2 is pla Apricot Skin 3 and 4 are matte
+beige", + TejasSparky (Apricot) and Harshvardhan baby (assumed Matte Beige, unconfirmed)).** Face-skin median Lab per
+photo (exposure varies, L unreliable; chroma is the stable part): Apricot a 3.5-8, b 13-20 (L 61-74); Matte Beige
+a 5.5-10, b 19-20 (L 50-71). Both print LOW chroma (~14-21), far below the slicer swatches. Customer-preview recolour
+used Apricot Lab 72/6/17 = #C7AB91 and Matte Beige Lab 60/8/20 = #AA8A6D (projects/seated_sweatshirt_mala/
+art/bust_v2_skin_options.jpg, crops of the real prints under each). Owner has NOT yet confirmed these as the new
+preview hexes; pipeline/rules.py PREVIEW_HEX still #DEA485 / #C1A084. Photos: projects/seated_sweatshirt_mala/skin_ref/.

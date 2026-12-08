@@ -2800,3 +2800,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   art OK + Tripo spend. No credits spent.
 - seated_sweatshirt_mala: owner refused the frontal v1 ("Na keep the same style"); v2 keeps the art's head angle,
   tilt, smile and body turn (prompt must say "do NOT turn him to face the front"). Sent, waiting OK + Tripo spend.
+- seated_sweatshirt_mala skin options: owner sent real prints per spool (Apricot: family 70th, one-year-of-us-three,
+  TejasSparky; Matte Beige: "My Handsome" green bust, the customer's one-year photo; Harshvardhan baby assumed beige).
+  First recolour used the slicer swatch #E6BAA8 (too pink) and the recorded #C1A084 (too grey vs the photos).
+  Measured face skin in the photos (Lab; chroma stable ~14-21, L depends on exposure) -> preview Apricot #C7AB91,
+  Matte Beige #AA8A6D, sheet with real-print crops under each render. Not yet adopted in pipeline/rules.py.
