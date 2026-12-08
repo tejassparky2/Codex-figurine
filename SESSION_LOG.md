@@ -2621,3 +2621,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   leaks both, print_gate PASS both, fragile PASS. Report `projects/couple_green_saree/color_r1e/REPORT.md`.
 - Rejected: csmooth on the glasses frame (spikes on the nose); plane cut at the bangle stack ends (ate a gold bangle).
 - Waiting for the owner's OK on the renders; then READY files (tilt_project + check_ready + fragile on READY).
+
+## 2026-12-08 couple_green_saree r1f started (owner: bride eyes + brows to the art; groom OK)
+- Brief `projects/couple_green_saree/color_r1f/BRIEF.md`. Art bride: thin arched brows, iris ~0.5 x eye width with
+  white both sides, thin upper lash. r1e had a big iris and thick straight brows.
