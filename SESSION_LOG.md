@@ -2625,3 +2625,9 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 ## 2026-12-08 couple_green_saree r1f started (owner: bride eyes + brows to the art; groom OK)
 - Brief `projects/couple_green_saree/color_r1f/BRIEF.md`. Art bride: thin arched brows, iris ~0.5 x eye width with
   white both sides, thin upper lash. r1e had a big iris and thick straight brows.
+
+## 2026-12-08 couple_green_saree r1f done (bride eyes + brows), 47 min
+- Iris 0.405 x eye width centred, white both sides, thin lash with an outer lift; thin brows on the sculpted pads.
+  Gate --slice PASS, 0 undeclared leaks, outside the eye box identical to r1e. Report `color_r1f/REPORT.md`.
+- T3 worked: my mid-round check caught hooked brow tails at y+-35 and the worker fixed them inside the round.
+- Sent to the owner for OK; READY files after that.
