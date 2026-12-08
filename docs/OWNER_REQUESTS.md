@@ -332,3 +332,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-08 19:07, football (Orca close-ups of the boy's mouth): "theeth dont look perfectly colored there are patches".
 - 2026-12-08 ~19:30, football (Orca from below): "theeth not colored properly and why inside has white"; then "trace the clay geometry and color", "the thheth have leaks trace and color", "also 3 all the diamention and edges"; then interrupted the READY build and circled the upper crowns on the 15-view teeth sweep (skin bands on the crown tops, notches between crowns).
 - 2026-12-08 ~19:45, owner rule: "Always ask me before going for print ready file" (ask before any READY build, even right after a fix he asked for).
+- 2026-12-08 football_dad_son, after the b16 edge round renders (teeth smooth, dad eye sliver fixed, hairline thorns
+  partly smoothed): "not still pefect but i give will fix by hand this is urgent order" -> OK to build READY from
+  t16b; the owner hand-finishes the remaining hairline fins / torn curl tip.
