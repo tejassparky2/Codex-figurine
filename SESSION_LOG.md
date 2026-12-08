@@ -2669,3 +2669,11 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   collide with 4 other colours). Owner: dad's watch prints orange -> -45, turn -15, 2 stops (windows 126.5-134.2,
   141.2-148.5). Mid-round checkpoint work/clean.npz (1,248,574 faces): coordinator sent 6 fixes (boot flecks, dad brows,
   dad right eye lid, boy mouth flecks, watch outline by shape, ball pentagon edges).
+- football_dad_son READY v1 (pre-beard-fix): tilt_project (-45, turn 0, pauses 130.36:2 144.78:3, support base 2.0).
+  check_ready FAILED first: "gcode path conflicts found between WipeTower and football_dad_son-r1" (151.5 x 150.5 mm
+  footprint over the template's tower at x 37). `color_r1/ready_place.py` moves the object +35 mm X and the tower to
+  (15, 140) -> check_ready PASS: 2 M600 at 130.40 / 144.80, all 0.16 mm, 29 h 12 min with the owner's template
+  (gate preset said 18 h 45), 363 g; 2 "potentially lost branch" tree-support warnings.
+  Parallel heavy steps hit MemoryError in print_gate / sweep (15.7 GB RAM, commit 34 GB): parallel helps, but not
+  several 1.2 M-face loaders at once.
+- Owner circle: "Fix dad upper beard match to photo" -> worker: one soul patch + goatee piece, no dot.
