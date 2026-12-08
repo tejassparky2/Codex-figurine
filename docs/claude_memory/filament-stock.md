@@ -125,3 +125,8 @@ projects/seated_sweatshirt_mala/tools/skin_shift.py shifts that skin to Matte Be
 Owner then: "Apricot should be still more brighter" -> Apricot preview = ChatGPT Apricot shifted dL +11 da -3 db -7
 (mid Lab 76/9/20, pale peach; art/bust_v2_apricot_v3.png). So in a bright studio render: Apricot ~Lab 76/9/20,
 Matte Beige ~Lab 55/8/22.
+**OWNER-APPROVED SKIN LOOK (2026-12-08, "This 3d model shows both well"): the couple_green_saree hero render
+(hero_r1f/skin_options.py) = flat Apricot #E6BAA8 and Matte Beige #C1A084 under studio light.** On screen the skin
+mid-tone is Lab 83.5/14/15.7 (Apricot) and 72.4/8.4/19.1 (Matte Beige). Use THESE for every skin preview: 3D renders
+with #E6BAA8 / #C1A084; 2D art recolours with skin_shift.py --target <those Lab> --lscale 0.6 --cscale 0.5. The darker
+photo-measured values above (L 51-62) read too dark to the owner; phone photos of prints are underexposed.

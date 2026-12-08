@@ -2818,3 +2818,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - seated_sweatshirt_mala: owner "Apricot should be still more brighter" -> skin_shift dL +11 da -3 db -7 on the
   ChatGPT Apricot (mid Lab 76/9/20) -> art/bust_v2_apricot_v3.png; sheets bust_v2_skin_options_v4.jpg (customer),
   skin_check_vs_real_prints_v4.jpg (owner only). Waiting for the owner's OK on both skins.
+- seated_sweatshirt_mala: owner sent the couple_green_saree two-skin hero ("This 3d model shows both well") = the
+  reference look: flat #E6BAA8 / #C1A084 render -> skin mid-tone Lab 83.5/14/15.7 and 72.4/8.4/19.1. skin_shift.py got
+  --target/--lscale/--cscale and keeps the bindi, lips red and dark brows/moustache out of the mask (1st pass washed the
+  bindi pink). -> art/bust_v2_apricot_v5.png, bust_v2_matte_beige_v5.png, sheet bust_v2_skin_options_v5.jpg. Rule in
+  memory filament-stock: previews use those two render tones, not photo-measured ones (phone photos underexpose).
