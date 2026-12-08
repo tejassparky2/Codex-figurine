@@ -319,3 +319,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   Then (circles on the sculpted strands above the goatee and the painted soul patch): "But it's not following the clay
   edges i want all hairs beard all to follow clay and clay edited correctly" -> round r1b: paint on the clay crease;
   where the clay differs from the photo, edit the clay (raise the soul patch, flatten stray strands); same for all hair.
+- 2026-12-08 football: "Even boy hair edges and theeth looks weird" (circles on the forehead under the curls) -> r1b:
+  boy fringe strands black on the clay crease, stray clay flattened; teeth clay smoothed to one even row, white only on
+  tooth clay.
