@@ -315,3 +315,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   football worker told to run heavy steps in parallel.
 - 2026-12-08 football: no pause plan with all art colours (dad's black watch at the height of ball/trims/blue/skin);
   owner chose "Orange watch" (dad's watch prints orange; -45, 2 stops).
+- 2026-12-08 football: "Fix dad upper beard match to photo" (circle under nose to chin) -> soul patch joined to goatee.
+  Then (circles on the sculpted strands above the goatee and the painted soul patch): "But it's not following the clay
+  edges i want all hairs beard all to follow clay and clay edited correctly" -> round r1b: paint on the clay crease;
+  where the clay differs from the photo, edit the clay (raise the soul patch, flatten stray strands); same for all hair.

@@ -2680,3 +2680,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - football_dad_son READY with beard fix SENT ~17:48 (before the owner's 6 pm): check_ready PASS, pauses 130.40 (23 h 12)
   / 144.80 (25 h 29), 29 h 14 min, 363 g. Report `projects/football_dad_son/color_r1/REPORT.md`. Open: jaw wisps at
   +-35 (worker follow-up), gate on the final export not finished, edge sweep not done, boy hairline WARN.
+- football_dad_son: owner rejected painting beard shape on smooth skin: "it's not following the clay edges i want all
+  hairs beard all to follow clay and clay edited correctly". Round r1b (same worker): clay edits (raise soul patch,
+  flatten strays) + every hair/beard/brow edge on the clay crease. RULE: a designed hair shape that the clay does not
+  carry is made in the CLAY first, then painted on its crease.
