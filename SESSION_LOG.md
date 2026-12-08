@@ -2656,3 +2656,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Sent to the owner. Waiting: customer's skin choice; then READY files (groom -45 1 stop, bride -25 2 stops).
 - Leftover: empty folders C:\color_r1g\studio from the first render's relative path (deletion blocked); studio.py now
   resolves the output path.
+
+## 2026-12-08 NEW URGENT job projects/football_dad_son (owner: "urgent order please use fatest pipeline")
+- 180 mm (owner), semi-real dad kneeling + son with sunglasses and ball, one piece. Art enhanced 4x with fal AuraSR
+  (faithful; ESRGAN broke the boy's teeth) per owner "Enhance it ... but model should be same".
+- Tripo Studio H3.5 Preview (owner chose) task a47868ea-2049-472a-8d16-01baedd5b9cd, 70 cr, 770 -> 700, 2 M polycount.

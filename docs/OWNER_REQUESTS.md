@@ -308,3 +308,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   skin-option hero re-rendered.
 - "Add lights so it looks like art for customer" -> Blender studio-lit front hero of the joined couple in both skins
   (`projects/couple_green_saree/hero_r1f/studio.py` + `prep_studio.py`).
+- 2026-12-08 football dad + son: "Now this is an urgent order please use fatest pipeline i want this quick as possible";
+  size "180 mm"; "Enhance it using chatgpt or any but model should be same"; Tripo "Yes, use H3.5".
