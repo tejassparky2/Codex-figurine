@@ -343,3 +343,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   "Yes 130mm" (bust art via ChatGPT approved to make; Tripo spend not yet approved).
 - 2026-12-08 ~22:05 seated_sweatshirt_mala: "Keep same as photo and only remove red dot", then "2nd version ok give
   with red bindi to show to customer for changes" (v2 bust approved as art; customer preview with the bindi).
+- 2026-12-08 seated_sweatshirt_mala: customer choice "V2" (head turned as in the photo) -> approved/ art.
