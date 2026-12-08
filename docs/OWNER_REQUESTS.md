@@ -335,3 +335,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-08 football_dad_son, after the b16 edge round renders (teeth smooth, dad eye sliver fixed, hairline thorns
   partly smoothed): "not still pefect but i give will fix by hand this is urgent order" -> OK to build READY from
   t16b; the owner hand-finishes the remaining hairline fins / torn curl tip.
+- 2026-12-08 ~21:15, football READY b18 (print started 21:10): 4 Orca screenshots (back collar orange|blue edge jagged,
+  sleeve band orange|blue edge, boy front collar skin|orange notches/flecks, teeth from an earlier file at 19:26):
+  "there were still leaks i corrected them by hand dont fix now this is input so the system keep improving".
+  Screenshots kept locally in projects/football_dad_son/owner_feedback/ (not pushed).

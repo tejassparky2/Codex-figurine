@@ -2784,3 +2784,12 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   28 h 45, 356 g, 1 lost-branch warning. Previous sent (b14) in print_ready/old_r1b_v3/.
   Lesson: object_score wiggle rises on csmooth conforming cuts even when the view looks smoother: judge with
   view_sawtooth + renders, declare with numbers.
+- football_dad_son print STARTED 21:10 (b18 READY; pauses ~20:21 / ~22:42 Wed 9 Dec, finish ~02:15 Thu 10 Dec).
+  Owner hand-painted remaining leaks in Orca before printing ("dont fix now this is input so the system keep
+  improving"): back collar orange|blue edge jagged, sleeve band edge, boy front collar skin|orange notches/flecks.
+  Checker test on the sent model (t18): view_sawtooth flags boy collar 16 spots (0.32 mm2), dad collar 18 (0.19 mm2)
+  -> the checker WOULD have caught them; they slipped because b15 csmooth + view_sawtooth ran only on the circled
+  zones (teeth, eyes, fringe). Also: long low-amplitude sawtooth along a band (each tooth < 0.006 mm2) is visible on
+  the marks sheet but under-counted as blobs: add a per-edge measure (changed px per mm of boundary).
+  RULE added to PROVEN_METHODS B4: view_sawtooth on every head AND every band edge; csmooth every designed band edge
+  by default. Next job: run both on all boundaries before the first owner review.
