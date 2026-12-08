@@ -2743,3 +2743,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   Unverified READY from b13 parked as print_ready/_UNCHECKED_teeth_v3.3mf (owner interrupted its slice).
   Lesson: crown pieces need the crease threshold where the UPPER row separates from the gum (10 deg here); check the
   piece table per row before filling.
+- football_dad_son b14 export + gate (no slice): pauses unchanged 130.36:T2, 145.74:T3, hand-paint 0. circles 9/9,
+  readback, autocheck 0 undeclared, hair_edge, print_gate, fragile, verify PASS. objects: white-07 (upper teeth row)
+  failed on the intended fill (area 16 -> 21.8 mm2, wiggle 0.45 from the scalloped crown tops) -> range [18.5, 26.2],
+  max_wiggle 0.55 with _why -> 0/67. NO READY built: owner rule "Always ask me before going for print ready file".
