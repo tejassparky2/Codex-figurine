@@ -2641,3 +2641,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 
 ## 2026-12-08 couple_green_saree r1g started (owner reference for the eyes)
 - Brief `projects/couple_green_saree/color_r1g/BRIEF.md`; reference stays local (customer-derived).
+
+## 2026-12-08 couple_green_saree r1g done (bride eyes like the owner's reference), ~95 min (target 45)
+- Rounder almond (h/W 0.375), iris 0.45 W centred, lash curving down, longer arched brows. Gate PASS, 0 undeclared.
+  Joined hero re-rendered (`color_r1g/hero/`). Report `color_r1g/REPORT.md`.
+- Speed note: the mid-round brow fix cost a second final chain; next time ask for the mid crops BEFORE any export.
