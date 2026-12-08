@@ -61,3 +61,8 @@ Art: art/client_art_v1.png (owner chat 2026-12-08 21:xx, "Now for this"). NOT ap
   Pure White, Red; validate 0/0). Tripo Studio task f7638c8c-3146-4269-8234-04e086d411e9 started from
   approved/seated_sweatshirt_mala_bust_v2.png: H3.5 Preview, HD, Ultra Mesh, 2 M polycount, 4K, Remove Lighting, PBR;
   70 cr (700 -> 630). Id in models/tasks.json. Next: download the original GLB (Chrome), weld/open-edge check, fig.py measure.
+- Tripo f7638c8c done in ~4 min: original GLB Downloads/f7638c8c-...glb (63 MB) -> models/bust_h35.glb, sha1 16118fd4.
+  fig.py measure: 1,997,432 faces, 112.3 x 89.3 x 130.0 mm, 0 open edges, 0 non-manifold, 2 bodies (main + a 4,638-face
+  floating speck left of the shoulder: delete), bottom 32 % on the floor (plane-cut 0.4 mm -> 80 %), head yaw 12 roll
+  -12, eye openings 1.52 / 1.60 mm, mouth closed. Sculpt: face, moustache, 1 bead loop, crew-neck rib match the art.
+  Sheet renders/model_vs_art.jpg sent. Free retry (x1) still unused. Next after owner OK: plan at -45 + colour round.

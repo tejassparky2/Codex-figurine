@@ -2854,3 +2854,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   Tripo Studio task **f7638c8c-3146-4269-8234-04e086d411e9** started from approved/seated_sweatshirt_mala_bust_v2.png:
   H3.5 Preview, HD, Ultra Mesh, 2 M polycount, 4K, Remove Lighting, PBR; 70 cr (700 -> 630). Id in models/tasks.json.
   Next: download the original GLB, mesh checks, fig.py measure, plan at -45 (4 colours, 0 pauses expected).
+- seated_sweatshirt_mala: Tripo f7638c8c done (~4 min). models/bust_h35.glb sha1 16118fd4, 1.997 M faces, 112 x 89 x
+  130 mm, watertight, 2 bodies (a 4.6 k-face floating speck to delete), base plane-cut 0.4 mm. Sculpt matches the art.
+  Sent model_vs_art + turnaround; waiting for the owner's OK to colour (free retry x1 unused).
