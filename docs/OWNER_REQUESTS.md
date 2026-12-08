@@ -310,3 +310,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   (`projects/couple_green_saree/hero_r1f/studio.py` + `prep_studio.py`).
 - 2026-12-08 football dad + son: "Now this is an urgent order please use fatest pipeline i want this quick as possible";
   size "180 mm"; "Enhance it using chatgpt or any but model should be same"; Tripo "Yes, use H3.5".
+- 2026-12-08: "Now laptop has swap to support heavy task and no other agents running so there is no need for 1 heavy
+  task at once we can speed up using all avaible gpu cpu ram swap" -> PROVEN T4 + memory pc-memory-crashes updated;
+  football worker told to run heavy steps in parallel.

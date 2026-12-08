@@ -1,6 +1,6 @@
 ---
 name: pc-memory-crashes
-description: "Claude Code crashed twice on 2026-12-05 with 3 teams + couple gate running (commit memory nearly full); page file raised to 16-32 GB; one heavy job at a time, gates in background, read every log before re-running"
+description: "2026-12-05 crashes at full commit memory -> page file 16-32 GB; owner 2026-12-08: big swap now, use ALL CPU/GPU/RAM in parallel when no other agents run; gates in background, read logs before re-running"
 metadata:
   node_type: memory
   type: project
@@ -17,8 +17,14 @@ owner clicked); active after a restart.
 **Why:** a crash kills the session's foreground work; a worker's gate looked lost but had in fact finished (it logged
 to gate_r6c.log, not gate_r6b.log).
 
+**UPDATE 2026-12-08 (owner):** "Now laptop has swap to support heavy task and no other agents running so there is no
+need for 1 heavy task at once we can speed up using all avaible gpu cpu ram swap". When only one team works, run
+independent heavy steps in PARALLEL (gate slices, fragile, renders, pmap over views/parts) on all CPU/GPU/RAM.
+Fall back to one heavy job at a time only when several teams/agents run together.
+
 **How to apply:**
-- Start heavy steps with `scripts/f1/waitfor.py --ram 3` (and `--orca` before slicing); one heavy job per team.
+- Single team: parallel heavy steps, no `waitfor --ram 3` gate. Several teams at once: `scripts/f1/waitfor.py --ram 3`
+  (and `--orca` before slicing), one heavy job per team.
 - Run gates and slices with `run_in_background` so a session crash does not stop them.
 - After a crash, `ls -t` the output folder and read every log before re-running anything.
 - Details: docs/SCULPT_TRACE_METHOD.md section 4. Related: [[taskstop-leaves-children-windows]], [[gpu-render-nvidia]].

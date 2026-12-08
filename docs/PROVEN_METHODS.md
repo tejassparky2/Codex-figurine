@@ -59,7 +59,7 @@ Detail and sources:
 | T1 | First pass covers every designed feature | Before round 1, list every designed feature (eyes, brows, lash, glasses, jewellery, borders, bindi, nath) with its PROVEN row and do them all in the first colouring pass. Each round that only discovers the next feature costs 1-2.5 h (couple_green_saree: r1b -> r1f). |
 | T2 | Small change = small round | A change to one feature: crop-local fix, crop renders at >= 50 px/mm, then ONE export + gate + sweep at the end. Target 30-45 min. No variant zoo: at most 2 tries per method, then the next method. |
 | T3 | Coordinator sweep before the worker's final | The coordinator runs `color_r1d/coord_sweep.py`-style close-ups (50 px/mm faces, wrists, body sheets) on the worker's mid-round npz, so faults come back inside the round, not as a new round. |
-| T4 | Heavy steps in the background, one at a time | export, gate --slice, fragile, sweep: background + `waitfor --ram 3`; never re-run a finished chain (read its log first). |
+| T4 | Heavy steps in the background, in parallel when one team runs | export, gate --slice, fragile, sweep: background. One team (owner 2026-12-08, big swap): run independent heavy steps at the same time on all CPU/GPU/RAM. Several teams: `waitfor --ram 3`, one at a time. Never re-run a finished chain (read its log first). |
 
 ## Before sending
 | id | what | default method |
