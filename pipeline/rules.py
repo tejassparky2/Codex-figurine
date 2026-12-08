@@ -18,6 +18,9 @@ SHELF = {
 }
 SKIN_SLICER_HEX = "#E6BAA8"     # RULES 9.10 (OWNER TO CONFIRM)
 SKIN_PREVIEW_HEX = "#DEA485"    # RULES 9.10 (OWNER TO CONFIRM)
+# skin spools as they look PRINTED (median lit skin from the owner's print photos) -> used for previews only
+PREVIEW_HEX = {"Apricot": SKIN_PREVIEW_HEX,
+               "Matte Beige": "#C1A084"}   # owner's printed bust photo 2026-12-08 (Lab 68 / 7.5 / 18.6); slicer #B79A77
 
 HEADS = 4                       # RULES 9.14
 NOZZLE_MM = 0.4

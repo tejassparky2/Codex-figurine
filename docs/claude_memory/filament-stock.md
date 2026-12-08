@@ -102,3 +102,6 @@ use the Tan hex directly (SKIN_PREVIEW_HEX only replaces Apricot).
 **OWNER HEXES 2026-12-08 (override the estimates above):** "Apricot Skin: #E6BAA8", "Matte beige: #B79A77".
 Use these for customer skin-option renders and the 3MF swatch (pipeline/rules.py SHELF updated: Tan / Matte Beige
 #B79A77). The old #C9AE8F estimate is retired.
+**Matte Beige AS PRINTED (owner photo of his printed green-shirt bust, 2026-12-08, "This how pla matte beige looks
+after print"):** median lit skin #C1A084 (Lab 68 / 7.5 / 18.6; highlights #E1C2AC, shadows #A28469). Use #C1A084 for
+previews/renders (pipeline/rules.py PREVIEW_HEX), #B79A77 stays the slicer swatch.

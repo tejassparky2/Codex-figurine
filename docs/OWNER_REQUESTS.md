@@ -303,3 +303,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   joined hero in both skins (`hero_r1f/skin_options.py`; preview hexes Apricot #DEA485, Matte Beige #C9AE8F estimate).
 - "Apricot Skin: #E6BAA8 / Matte beige :#B79A77" -> skin-option hero re-rendered with these; pipeline/rules.py SHELF
   Matte Beige (and Tan) = #B79A77 (was the estimate #C9AE8F); selftest_pipeline 99/99, build 49/49, hair_edge 9/9.
+- Photo of a printed Matte Beige bust: "This how pla matte beige looks after print" -> measured median lit skin
+  #C1A084; previews now use it (rules.PREVIEW_HEX, preview_sheets + job.py), slicer swatch stays #B79A77. Customer
+  skin-option hero re-rendered.

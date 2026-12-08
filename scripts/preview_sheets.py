@@ -46,8 +46,9 @@ def load_all(paths, palette, slicer_hex):
             raise SystemExit(f"{p}: no palette (pass --palette for .npz)")
         pal = np.stack([MD.hex_rgb(h) for h in m.hexes])
         if not slicer_hex:
-            skin = MD.hex_rgb(R.SKIN_SLICER_HEX)
-            pal[np.linalg.norm(pal - skin[None], axis=1) < 12] = MD.hex_rgb(R.SKIN_PREVIEW_HEX)
+            for spool, prev in R.PREVIEW_HEX.items():     # skin spools as printed
+                sl = MD.hex_rgb(R.SKIN_SLICER_HEX if spool == "Apricot" else R.SHELF[spool])
+                pal[np.linalg.norm(pal - sl[None], axis=1) < 12] = MD.hex_rgb(prev)
         Vs.append(m.V); Fs.append(m.F + off); Cs.append(pal[np.clip(m.L, 0, len(pal) - 1)].astype(np.uint8))
         off += len(m.V)
     return np.concatenate(Vs), np.concatenate(Fs), np.concatenate(Cs)

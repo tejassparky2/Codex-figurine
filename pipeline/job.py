@@ -141,8 +141,8 @@ def palette_hexes(d):
         hx = [R.SHELF.get(sp, "#FF00FF")]
         if isinstance(spool, dict):
             hx += [v for k, v in spool.items() if k.endswith("hex")]
-        if sp == "Apricot":
-            hx.append(R.SKIN_PREVIEW_HEX)
+        if sp in R.PREVIEW_HEX:
+            hx.append(R.PREVIEW_HEX[sp])
         out[name] = sorted(set(hx))
     return out
 
