@@ -2891,3 +2891,10 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   just-add-z: Claude plugin for game characters (picture -> 3D via TRELLIS.2/Pixal3D, rigging, animation; GLB/FBX/USDZ;
   no 3MF, no colour painting). Not useful for figurine colouring; local picture-to-3D needs >= 16 GB VRAM, this PC has
   an RTX 3050 Laptop 4 GB -> cannot run; Tripo H3.5 stays.
+- 2026-12-09 text-image-to-3mf r3 (owner: "Everyone won't be having claude for chrome ... give chatgpt prompt then they
+  give you it's image"): section 0 is now a HAND-OFF: Claude asks object/text/theme/colours/size, runs
+  scripts/design_prompt.py (9 object presets; print rules built in; min line = 1.2 mm at the finished size), the person
+  pastes it into any image AI and sends the picture back; Claude checks it, then image_relief -> top_view -> render ->
+  slice. Chrome automation is only an optional shortcut. Background colour is chosen far from every filament (white,
+  else magenta/cyan) so a white PART is never cut as a hole: tested (magenta bg, white panel kept 46.8 %, real hole
+  19.5 mm2 open, 0 open edges).

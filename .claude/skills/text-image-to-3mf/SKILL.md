@@ -15,34 +15,34 @@ image model, section 0), then build it from that picture. The plain templates ar
 **Scripts are in `scripts/` and templates are in `templates/` next to this file.** They need Python 3 with numpy, plus
 scipy and Pillow for images. Optional tools are OpenSCAD (2021.01 works) and Blender (4.5+ for the Manifold boolean).
 
-## 0. Design first: ChatGPT draws it, the relief builds it (the default for keychains, name boards, logos, signs)
+## 0. Design first: the person gets the picture from ChatGPT, Claude builds it (default for keychains, name boards, logos, signs, coasters)
 
-1. Ask an image model (ChatGPT, in the user's own account) for a **flat vector design made for multi-colour 3D
-   printing**. The prompt carries the print rules, or the art comes back unprintable. Template that worked first try
-   (peacock name keychain):
+Nobody needs browser automation. The person talks to Claude, Claude hands them a prompt, they bring back the picture.
 
-   > Create an image: a flat vector design for a 3D-printed multi-colour NAME KEYCHAIN, top-down view, on a pure white
-   > background. The name is "ALEX" in big, bold, chunky rounded letters across the middle. Theme: an elegant
-   > peacock - two stylised peacock feathers curling round the ends of the name, with a feather 'eye' at each end. One
-   > closed outer silhouette (like a die-cut sticker) with a thick black border all round, and a round keyring hole
-   > (empty white circle) inside the black border at the left end. STRICT RULES because it becomes a 3D print: use
-   > EXACTLY 4 solid flat colours and nothing else - black #0E0E10 (border and base), royal blue #01387B, grass green
-   > #00B51B, golden yellow #FFCC33 (the name letters). No gradients, no shading, no shadows, no outlines thinner than
-   > 2% of the width, no tiny dots or speckles, no texture, no text other than the name, crisp hard edges between
-   > colours. Wide format about 3:1, the keychain filling the image.
+1. **Ask what they want** (one short message, skip what they already said): the object (keychain, name board, door
+   sign, coaster, logo plaque, magnet, bookmark, pen-stand panel, base front), the exact text and spelling, the theme or
+   look ("peacock", "cricket", "mandala", "cute unicorn", their logo), 3-4 filament colours they own (the first is the
+   base and border), and the finished width in mm.
+2. **Write the prompt for them**:
+   `python scripts/design_prompt.py --object keychain --text "ALEX" --theme "peacock feathers curling round the name" --colors "black,royal blue,grass green,golden yellow" --style elegant --size 70`
+   and give it back in a code block, with: "Paste this into ChatGPT (or Gemini, Copilot, any image AI). Download the
+   picture and send it here. If it looks wrong, ask the AI to fix that one thing, or press regenerate."
+   The prompt carries the print rules that make the picture printable: exactly those solid colours, no gradients or
+   shading, lines at least ~1.2 mm at the finished size, one die-cut outline with a border, holes drawn as empty
+   background. It picks the background (white, or magenta / cyan when a filament is close to white) so a white PART is
+   never mistaken for a hole.
+3. **When the picture arrives** (an attached image: use the saved file path the message gives; or a path they type),
+   look at it first: text spelled right, only the asked colours, every colour area wide enough, the hole really empty,
+   nothing cut off at the image edge. If something is wrong, tell them the ONE fix to ask the AI for. Do not build a
+   bad picture.
+4. **Build**: `image_relief.py design.png -o x.3mf --width 70 --palette <the same hexes, base first>
+   --heights "#<text colour>:1.6:1.0,..."` (the text highest). Then `top_view.py`, `blender_render_3mf.py` for the
+   preview they see, and a slice (section 7). Send the render and say the size, colours, time and grams.
+5. Optional shortcut: if Claude in Chrome is connected and they ask for it, Claude can paste the prompt into their
+   ChatGPT and download the result itself. Same prompt, same checks.
 
-   Change the theme (mandala, florals, flames, cricket, unicorn, rangoli, a logo...) and keep the STRICT RULES block.
-   Name the colours as the filaments actually on the shelf. 3-4 colours. The base/border colour = the plate.
-2. Look at it before building: every colour region wider than ~0.5 mm at the final size, the hole really empty, the
-   name spelled right (image models misspell; regenerate or edit if wrong).
-3. Build: `image_relief.py design.png -o x.3mf --width 70 --palette <the same hexes> --heights "#name:1.6:1.0,..."`
-   (raise the most important colour highest: the name). Then `top_view.py` and `blender_render_3mf.py` for the preview.
-4. Measured on the peacock keychain: 69.5 x 22.8 x 4.6 mm, 4 colours, 0 open edges, sliced (Orca, A1 0.20) 37 min,
-   4.2 + 0.4 + 0.8 + 1.4 g. Never printed yet.
-
-Other objects the same way: a design picture for the FRONT of a pen stand, a coaster, a door sign, a logo plaque, a
-fridge magnet, a bookmark. Ask for the object's outline in the prompt ("round coaster 90 mm", "door sign with two
-screw holes").
+Measured on the peacock keychain (prompt above, ChatGPT got it right first time): 69.5 x 22.8 x 4.6 mm, 4 colours,
+0 open edges, sliced (Orca, A1 0.20) 37 min, 4.2 + 0.4 + 0.8 + 1.4 g. Not printed yet.
 
 ## 1. Pick the route
 
@@ -252,6 +252,7 @@ python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A
 | `scripts/parts_to_3mf.py` | STL per colour -> one paint_color 3MF (numpy only); per-part open edges + volumes |
 | `scripts/image_relief.py` | image -> moulded multi-colour relief 3MF + top preview |
 | `scripts/blender_round_base.py` | round cobblestone base, standing name, side quote; STL per colour + render |
+| `scripts/design_prompt.py` | writes the ChatGPT / image-AI prompt (object, text, theme, colours, size) with the print rules built in |
 | `scripts/top_view.py` | straight-down (or front) view of a paint_color 3MF in its filament colours |
 | `scripts/blender_render_3mf.py` | product-photo render of any paint_color 3MF (Cycles, studio sweep, filament colours) |
 | `templates/pen_stand.scad` | hex pen cup + inlaid name, dividers; parts add up to the fused body (91270.8 mm3) |

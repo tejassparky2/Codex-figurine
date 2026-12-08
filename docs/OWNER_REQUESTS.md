@@ -354,3 +354,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "Peoples can make anything and most of things on MakerWorld like clickers pen stand name plate logos many more"
 - "Make beautiful things not simple like this use chatgpt for image" -> skill section 0: ChatGPT design first, then the
   relief (memory designed-objects-beautiful).
+- "Everyone won't be having claude for chrome to run it make this user text something they want you give chatgpt prompt
+  then they give you it's imagd" -> skill section 0 hand-off + scripts/design_prompt.py.
