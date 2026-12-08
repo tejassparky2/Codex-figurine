@@ -2798,3 +2798,5 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   thumbs, dot); as a bust only the dot remains. ChatGPT (Chrome) bust edit v1 -> art/bust_chatgpt_v1.png; JOB.yaml
   bust/semi_real/130. 4 colours planned (Apricot, Black, Pure White, Red), 0 pauses expected. Waiting for the owner's
   art OK + Tripo spend. No credits spent.
+- seated_sweatshirt_mala: owner refused the frontal v1 ("Na keep the same style"); v2 keeps the art's head angle,
+  tilt, smile and body turn (prompt must say "do NOT turn him to face the front"). Sent, waiting OK + Tripo spend.
