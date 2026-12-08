@@ -12,7 +12,7 @@ The numbers are measurements, not guesses.
 **Make it beautiful, not a plain box with text.** The default is: DESIGN the object as a picture first (ChatGPT or any
 image model, section 0), then build it from that picture. The plain templates are only for fits and simple parts.
 
-**Scripts are in `scripts/` and templates are in `templates/` next to this file.** They need Python 3 with numpy, plus
+**Scripts are in `scripts/` and templates are in `templates/` next to this file.** They need Python 3.10+ with numpy, plus
 scipy and Pillow for images. Optional tools are OpenSCAD (2021.01 works) and Blender (4.5+ for the Manifold boolean).
 
 ## 0. Design first: the person gets the picture from ChatGPT, Claude builds it (default for keychains, name boards, logos, signs, coasters)
@@ -35,7 +35,7 @@ Nobody needs browser automation. The person talks to Claude, Claude hands them a
    look at it first: text spelled right, only the asked colours, every colour area wide enough, the hole really empty,
    nothing cut off at the image edge. If something is wrong, tell them the ONE fix to ask the AI for. Do not build a
    bad picture.
-4. **Build**: `image_relief.py design.png -o x.3mf --width 70 --palette <the same hexes, base first>
+4. **Build**: `image_to_3mf.py design.png -o x.3mf --width 70 --palette <the same hexes, base first>
    --heights "#<text colour>:1.6:1.0,..."` (the text highest). Then `top_view.py`, `blender_render_3mf.py` for the
    preview they see, and a slice (section 7). Send the render and say the size, colours, time and grams.
 5. Optional shortcut: if Claude in Chrome is connected and they ask for it, Claude can paste the prompt into their
@@ -48,11 +48,12 @@ Measured on the peacock keychain (prompt above, ChatGPT got it right first time)
 
 | The job | Route | Start from |
 |---|---|---|
-| Name keychain, name tag, simple plate with raised text | OpenSCAD | `templates/name_keychain.scad` |
+| Name keychain, name tag, door sign, desk sign from TEXT (fastest, pure Python, any font) | Python text | `scripts/text_to_3mf.py` |
+| Name keychain with exact numeric fits (OpenSCAD users) | OpenSCAD | `templates/name_keychain.scad` |
 | Plaque, sign, coaster, dial, anything flat with coloured inlays | OpenSCAD pocket + plug | `templates/inlay_plaque.scad` |
 | Round display base: cobblestone top, standing 3D name, quote round the side | Blender (bpy) | `scripts/blender_round_base.py` |
 | Keychain, name board, logo, sign, coaster, magnet: anything that should look GOOD | ChatGPT design -> relief | section 0 |
-| Logo / cartoon / name ART given as an image (PNG, JPG) | Python relief | `scripts/image_relief.py` |
+| Logo / cartoon / name ART given as an image (PNG, JPG) | Python relief | `scripts/image_to_3mf.py` |
 | Pen / brush cup with a name | OpenSCAD | `templates/pen_stand.scad` |
 | Mechanical part (clock, box, holder, clicker) | OpenSCAD, parametric | section 5 |
 | Sculpted figure or person | not this skill | image-to-3D + painting |
@@ -70,18 +71,41 @@ the delivery to match:
 |---|---|---|
 | Multi-material with automatic switching (AMS / AMS lite, Prusa MMU, tool changers, IDEX, multi-head printers) | the slicer swaps per layer from the painted 3MF | the painted 3MF as built. More colours = more swaps, purge and time: say the estimate |
 | More colours than the printer has slots | the slicer pauses for a manual swap where a colour is needed and no slot holds it | the painted 3MF + the swap list from the slicer, or design fewer colours |
-| Single nozzle, no switching (most printers) | change filament at set heights (pause / M600) | `image_relief.py --swap-step 0.6`: each colour, in palette order with the base first, is a flat layer 0.6 mm higher. The script prints the exact heights to change filament at. Any number of colours works, one change per colour. |
+| Single nozzle, no switching (most printers) | change filament at set heights (pause / M600) | `image_to_3mf.py --swap-step 0.6`: each colour, in palette order with the base first, is a flat layer 0.6 mm higher. The script prints the exact heights to change filament at. Any number of colours works, one change per colour. |
 | One colour only | - | any route, one filament; the raised design still reads by shadow |
 
 - Hard limit: the painted 3MF format holds 16 colours (the scripts refuse more).
 - Slicers: the painted 3MF opens coloured in Bambu Studio, OrcaSlicer and its forks (Snapmaker Orca, ...).
-  PrusaSlicer stores paint under a different attribute (`slic3rpe:mmu_segmentation`). That was not tested here:
-  PrusaSlicer users can open the file in OrcaSlicer, or load the per-colour STLs as parts of one object.
+  **PrusaSlicer, Cura, Simplify3D, any slicer:** add `--stl-dir parts/` to `image_to_3mf.py` / `text_to_3mf.py`. It
+  writes ONE CLOSED STL PER COLOUR (pocket + plug, each colour sunk `--inlay-depth` 0.6 mm into the plate; volumes add
+  up exactly to the painted body, tested). PrusaSlicer: select all the STLs, drag them in together, answer "Yes" to
+  "load as a single object with multiple parts", then set each part's extruder. Cura: load all, select all,
+  Ctrl+Alt+G (merge), then set each part's extruder.
 - Image AIs blend or drop colours past about 8: check every colour is really in the picture.
 - In single-nozzle mode the preview and the 3MF are coloured by height band, exactly as the printer lays them down. The
   sides of the taller layers show stripes of the lower colours, the usual look of a filament-swap print.
 - Tested: the peacock design with `--swap-step 0.6` gave 4 flat layers with changes at Z 3.00, 3.60 and 4.20 mm,
   0 open edges, and a top view identical to the multi-material version.
+
+## 1b. Text route: a name in one command (pure Python)
+
+```sh
+python scripts/text_to_3mf.py "ALEX" -o alex.3mf                                    # black plate, white letters
+python scripts/text_to_3mf.py "Maya" -o maya.3mf --colors "navy,white,pink" --font "Comic Sans MS" --hole top
+python scripts/text_to_3mf.py "Dr. Rao
+Room 12" -o door.3mf --shape rounded --hole none --width 110
+```
+- Colours: plate, letters[, outline]. Names (`black, white, red, royal blue, golden yellow, ...`) or hexes.
+- `--shape outline` (plate hugs the letters, die-cut sticker look) or `rounded` (rounded rectangle sign).
+- `--hole left|top|none`: the keyring hole sits just OUTSIDE the letters with a 2 mm ring.
+- `--font`: a .ttf path or a family name; the Bold style is picked when it exists. Default: a chunky system font.
+- The plate comes out exactly `--width` mm wide. Every `image_to_3mf.py` option passes through (`--glb`, `--stl-dir`,
+  `--swap-step`, `--plate`, ...). It saves `<name>_design.png`: edit that picture and run `image_to_3mf.py` on it for
+  anything the options do not cover.
+- Tested: "ALEX" in black / white / red, 60 x 16 mm, 0 open edges; sliced in OrcaSlicer (0.4 mm nozzle, 0.20 mm
+  layers): 23 min, 3.32 + 0.31 + 0.55 g. Two-line door sign 110 x 44 mm, 0 open edges.
+- Complex scripts (Devanagari, Arabic, Thai): Pillow shapes them only when it has libraqm. Check the design PNG, or use
+  OpenSCAD / Blender with a font that has the script.
 
 ## 2. Rules that apply to every route
 
@@ -145,8 +169,8 @@ python scripts/top_view.py keychain.3mf keychain_top.png
 - **Export every part in one go from one params file.** Exporting the letters, nudging a size, then exporting the body
   gives pockets that no longer line up.
 - **Logos:** trace to SVG (Inkscape: Path > Object to Path, Plain SVG), then `import()`. To copy a logo already printed
-  on a model, project its coloured faces onto a plane, close and smooth the mask, and trace the contours. The repo's
-  base work did this with `cv2.findContours` at 40 px/mm.
+  on a model, project its coloured faces onto a plane, close and smooth the mask, and trace the contours
+  (`cv2.findContours` at about 40 px/mm works).
 
 ## 4. Blender route (bpy, headless)
 
@@ -226,7 +250,7 @@ built-in render, driven by a short pipe language (`forma spec` prints all of it)
 ## 6. Image -> relief route
 
 ```sh
-python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A1A1A,#F5F5F5,#D62828" [--hole x,y,d]
+python scripts/image_to_3mf.py art.png -o keychain.3mf --width 60 --palette "#1A1A1A,#F5F5F5,#D62828" [--hole x,y,d]
 ```
 
 - **Height field:** plate in the art's outline, each colour rising from its own edge with a circular-cap profile.
@@ -249,12 +273,16 @@ python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A
   - **Ring wall:** art draws the loop round the hole ~1-2 mm; `--ring-wall 2` (default) grows the plate to 2 mm.
   - **Pixel-stair edges** made the walls look furry in renders: outline and colour-edge nodes are smoothed in XY (4
     gentle passes, top and back together, still 0 open edges).
+  - **Transparent PNGs:** Pillow's resize turns fully transparent pixels BLACK, so a black plate vanished as
+    "background". A PNG whose border is transparent now uses its alpha alone to find the background.
+  - **A white part on a white background** (a white disc inside the art) was cut out as a hole. An enclosed light area
+    is now a hole only when its colour is closer to the background than to every `--palette` colour.
 - **Image-to-3D AI cannot rebuild art that is cut off** (a figure hidden behind lettering): it invents a lump.
   A relief built from the image is the right tool for flat merchandise art.
 
 ## 7. Check and slice (every file, every time)
 
-1. `parts_to_3mf.py` / `image_relief.py` print the size, open edges (must be 0), volumes and the colour share.
+1. `parts_to_3mf.py` / `image_to_3mf.py` print the size, open edges (must be 0), volumes and the colour share.
 2. `top_view.py` (and `--front`): every letter is present, the right colour, and nothing bleeds.
 3. Slice headless before calling it done, and read the G-code:
    - every filament is used, and each one only where expected;
@@ -277,7 +305,7 @@ the object before printing, or to put a spinning preview on a listing.
 
 ```sh
 python scripts/export_glb.py keychain.3mf keychain.glb              # any paint_color 3MF, from any route
-python scripts/image_relief.py art.png -o keychain.3mf --width 70 --glb keychain.glb    # or straight from a builder
+python scripts/image_to_3mf.py art.png -o keychain.3mf --width 70 --glb keychain.glb    # or straight from a builder
 python scripts/parts_to_3mf.py body.stl:#8C979D name.stl:#BB1E10 -o base.3mf --glb base.glb
 ```
 - One material per filament (named `filament N #HEX`, matte plastic), so the colours are exactly the 3MF's.
@@ -294,12 +322,14 @@ python scripts/parts_to_3mf.py body.stl:#8C979D name.stl:#BB1E10 -o base.3mf --g
 | File | What it does |
 |---|---|
 | `scripts/parts_to_3mf.py` | STL per colour -> one paint_color 3MF (numpy only); per-part open edges + volumes |
-| `scripts/image_relief.py` | image -> moulded multi-colour relief 3MF + top preview |
+| `scripts/text_to_3mf.py` | text -> keychain / name tag / sign, any font, 2-3 colours (pure Python) |
+| `scripts/image_to_3mf.py` | image -> moulded multi-colour relief 3MF + top preview; `--glb`, `--stl-dir` (one STL per colour) |
 | `scripts/blender_round_base.py` | round cobblestone base, standing name, side quote; STL per colour + render |
 | `scripts/design_prompt.py` | writes the ChatGPT / image-AI prompt (object, text, theme, colours, size) with the print rules built in |
 | `scripts/top_view.py` | straight-down (or front) view of a paint_color 3MF in its filament colours |
 | `scripts/blender_render_3mf.py` | product-photo render of any paint_color 3MF (Cycles, studio sweep, filament colours) |
 | `scripts/export_glb.py` | paint_color 3MF -> coloured GLB for browsers, phones/AR, Blender, shop previews (`--glb` on both builders does the same) |
+| `tests/selftest.py` | 24 checks through every Python route; no network, no slicer; run after any change |
 | `templates/pen_stand.scad` | hex pen cup + inlaid name, dividers; parts add up to the fused body (91270.8 mm3) |
 | `templates/name_keychain.scad` | name keychain, auto-fit name, OpenSCAD 2021+ |
 | `templates/inlay_plaque.scad` | pocket + plug plaque / sign / dial pattern, three colours |

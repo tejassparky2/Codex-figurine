@@ -64,11 +64,12 @@ def main():
     far = lambda b: min([sum((x - y) ** 2 for x, y in zip(rgb(b[1]), k)) for k in known if k] or [1e9]) ** 0.5
     bg_name, bg_hex = next((b for b in bgs if far(b) > 150), max(bgs, key=far))   # white unless a colour is near it
     art = "an" if g.style[:1].lower() in "aeiou" else "a"
+    where = "round the text" if g.text else "to fill the shape"
     text = (f'The text is "{g.text}" in big, bold, chunky, very readable letters, spelled exactly like that. '
             if g.text else "No text at all. ")
     p = (f"Create an image: a flat vector design for {what}, to be 3D printed in {len(cols)} filament colours. "
          f"Top-down, straight-on view, on a {bg_name} background ({bg_hex}), used ONLY for the background and holes. {text}"
-         f"Theme and decoration: {g.theme}, in {art} {g.style} style, arranged {"round the text" if g.text else "to fill the shape"} so the whole thing reads as "
+         f"Theme and decoration: {g.theme}, in {art} {g.style} style, arranged {where} so the whole thing reads as "
          f"one object. Shape: {shape}; one closed outer silhouette like a die-cut sticker, with a thick "
          f"{cols[0]} border all round; {holes}.\n\n"
          f"STRICT RULES, because this becomes a multi-colour 3D print:\n"

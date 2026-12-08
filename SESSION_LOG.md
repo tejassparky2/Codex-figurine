@@ -2911,3 +2911,22 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   tri -> 0.77 MB, 3 materials; trimesh and Blender's own glTF importer both read them back at 69.5 x 22.8 x 4.2 mm and
   90 x 90.8 x 24.5 mm, base at Z 0. SKILL.md section 7 "Share it as a coloured GLB" + Files row. Not tested: phone AR
   viewers, marketplaces' previews (iPhone needs USDZ). GLB files stay local (never pushed).
+- 2026-12-09 text-image-to-3mf PUBLISHED as its own public repo https://github.com/tejassparky2/Image-Text-to-3mf-Glb
+  (owner: "Push to this repo with friendly and helpful Readme ... add all seo"; "think ... what all features fixes
+  advancements we can make"). Local clone C:\Users\tejas\Documents\Image-Text-to-3mf-Glb (branch main, commit 409cead).
+  Audit + fixes found while preparing it:
+  * BUG design_prompt.py: nested quotes in an f-string = SyntaxError on Python 3.10/3.11 (works only on 3.12+). Fixed.
+  * BUG image_relief (now image_to_3mf.py): Pillow resizes RGBA premultiplied, so fully transparent pixels became
+    BLACK and a transparent PNG with a black plate lost the plate as "background" (kept 86 of 308 mm2). Now a PNG
+    whose border is transparent uses alpha alone.
+  * BUG a white part on a white background (white disc) was cut out as a hole. Enclosed light areas are holes only if
+    closer to the background than to every --palette colour.
+  * BUG export_glb.load_3mf left the zip open (Windows file lock). Fixed with `with`.
+  New: text_to_3mf.py (pure Python names/tags/signs, any font by family name, outline/rounded, hole left/top/none,
+  plate exactly --width; ALEX 3 colours sliced Orca 0.4/0.20: 23 min, 3.32+0.31+0.55 g); image_to_3mf --stl-dir
+  (one CLOSED STL per colour, pocket+plug, --inlay-depth 0.6, walls split at the floor so every edge is shared;
+  peacock 4 STLs sum 4150.2 = painted body 4150.2 mm3, 0 open edges each) for PrusaSlicer/Cura; tests/selftest.py
+  24 checks (PASS on fresh Python 3.10 venv and e3d); GitHub Actions matrix Win/mac/Linux x 3.10/3.13; MIT licence;
+  README (gallery, quick start, printers table, GLB, Claude Code install, FAQ, honest test status, roadmap, keywords);
+  repo description + 20 topics + social preview (1280x640 banner) set via Chrome. image_relief.py renamed
+  image_to_3mf.py here too. Not tested: STL parts loaded by hand in PrusaSlicer/Cura; phone AR.

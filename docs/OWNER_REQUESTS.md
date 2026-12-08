@@ -358,3 +358,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   then they give you it's imagd" -> skill section 0 hand-off + scripts/design_prompt.py.
 - "And this skill if for community so all won't be doing for snapmaker u1 or bambu lab a1 so no 4 color limits it's users wish of colors" -> skill section 2a: any number of colours (2-16), any printer, single-nozzle swap mode.
 - "Also add glb export it helps peoples" -> scripts/export_glb.py + `--glb` on the builders (coloured GLB to preview/share; print from the 3MF).
+- "https://github.com/tejassparky2/Image-Text-to-3mf-Glb Before push think use deep intelligent what all futures fixees advancements we can make to this repo so people actually use and it helps them. Push to this repo with friendly and helpful Readme write like a human and add all seo to get it in top so people use it" -> published there (text route, STL per colour, selftest + CI, README, topics, social preview).

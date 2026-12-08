@@ -24,21 +24,22 @@ PAINT = ["4", "8", "0C", "1C", "2C", "3C", "4C", "5C", "6C", "7C", "8C", "9C", "
 
 
 def load_3mf(path):
-    z = zipfile.ZipFile(path)
+    """painted 3MF -> V (n,3) mm, F (m,3), S (m,) filament slot per face (0 = slot 1), filament colours"""
     V, F, S, off = [], [], [], 0
-    for n in [n for n in z.namelist() if n.endswith(".model")]:
-        s = z.read(n).decode("utf-8", "replace")
-        v = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', s), float)
-        if not len(v):
-            continue
-        tri = re.findall(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"([^/]*)/>', s)
-        F.append(np.array([t[:3] for t in tri], np.int64) + off); V.append(v); off += len(v)
-        for t in tri:
-            m = re.search(r'paint_color="([^"]+)"', t[3])
-            S.append(PAINT.index(m.group(1)) if m and m.group(1) in PAINT else 0)
     cols = ["#808080"]
-    if "Metadata/project_settings.config" in z.namelist():
-        cols = json.loads(z.read("Metadata/project_settings.config")).get("filament_colour", cols)
+    with zipfile.ZipFile(path) as z:
+        for n in [n for n in z.namelist() if n.endswith(".model")]:
+            s = z.read(n).decode("utf-8", "replace")
+            v = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', s), float)
+            if not len(v):
+                continue
+            tri = re.findall(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"([^/]*)/>', s)
+            F.append(np.array([t[:3] for t in tri], np.int64) + off); V.append(v); off += len(v)
+            for t in tri:
+                m = re.search(r'paint_color="([^"]+)"', t[3])
+                S.append(PAINT.index(m.group(1)) if m and m.group(1) in PAINT else 0)
+        if "Metadata/project_settings.config" in z.namelist():
+            cols = json.loads(z.read("Metadata/project_settings.config")).get("filament_colour", cols)
     return np.concatenate(V), np.concatenate(F), np.array(S), cols
 
 

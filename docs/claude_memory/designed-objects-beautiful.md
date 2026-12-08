@@ -16,6 +16,7 @@ logos"); a black plate with white Arial text does not sell. His own example: a r
 red name and a quote round the side, made with Claude in Blender.
 **How to apply:** first get a flat-vector design from ChatGPT (owner's account in Chrome) with the print rules in the
 prompt (exactly 3-4 shelf colours, no gradients/shading, thick strokes, die-cut outline, keyring hole), then
-`image_relief.py` -> `top_view.py` -> `blender_render_3mf.py`, slice. Prompt template and numbers in
+`image_to_3mf.py` (or `text_to_3mf.py` for plain names) -> `top_view.py` -> `blender_render_3mf.py`, slice. Prompt template and numbers in
 `.claude/skills/text-image-to-3mf/SKILL.md` section 0. Plain templates only for fits/mechanical parts.
-Related: [[base-no-heart-unless-asked]], [[bases-on-a1]], [[renders-no-props]].
+Public copy of the skill (community, MIT): https://github.com/tejassparky2/Image-Text-to-3mf-Glb (local clone C:SERS	EJASDOCUMENTSIMAGE-TEXT-TO-3MF-GLB); KEEP BOTH IN STEP.
+RELATED: [[BASE-NO-HEART-UNLESS-ASKED]], [[bases-on-a1]], [[renders-no-props]].
