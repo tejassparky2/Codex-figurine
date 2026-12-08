@@ -60,6 +60,7 @@ Detail and sources:
 | T2 | Small change = small round | A change to one feature: crop-local fix, crop renders at >= 50 px/mm, then ONE export + gate + sweep at the end. Target 30-45 min. No variant zoo: at most 2 tries per method, then the next method. |
 | T3 | Coordinator sweep before the worker's final | The coordinator runs `color_r1d/coord_sweep.py`-style close-ups (50 px/mm faces, wrists, body sheets) on the worker's mid-round npz, so faults come back inside the round, not as a new round. |
 | T4 | Heavy steps in the background, in parallel when one team runs | export, gate --slice, fragile, sweep: background. One team (owner 2026-12-08, big swap): run independent heavy steps at the same time on all CPU/GPU/RAM. Several teams: `waitfor --ram 3`, one at a time. Never re-run a finished chain (read its log first). |
+| T5 | One slice per fix round | A fix round slices ONCE: `check_ready.py` on the READY file (pauses + layers + G-code). The colour gate runs without `--slice`; no `print_gate --declared --slice` on top. Each Orca slice of a 1.2 M-face model costs ~2-6 min (owner 2026-12-08: "45-60 minutes only to fix 3-4 things but why"). |
 
 ## Before sending
 | id | what | default method |
