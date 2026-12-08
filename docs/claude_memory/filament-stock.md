@@ -113,3 +113,12 @@ a 5.5-10, b 19-20 (L 50-71). Both print LOW chroma (~14-21), far below the slice
 used Apricot Lab 72/6/17 = #C7AB91 and Matte Beige Lab 60/8/20 = #AA8A6D (projects/seated_sweatshirt_mala/
 art/bust_v2_skin_options.jpg, crops of the real prints under each). Owner has NOT yet confirmed these as the new
 preview hexes; pipeline/rules.py PREVIEW_HEX still #DEA485 / #C1A084. Photos: projects/seated_sweatshirt_mala/skin_ref/.
+
+**SKIN PREVIEWS THAT WORKED vs FAILED (2026-12-08, bust seated_sweatshirt_mala).** Owner rejected: flat local Lab
+recolours (#C7AB91 / #AA8A6D with a/b deviations squashed x0.4: looked grey and flat, "Still not matching") and
+ChatGPT's own Matte Beige (two tries: first pale grey, second orange, mid Lab 65/15/33: "Matte beige one still looks
+wrong"). ChatGPT's APRICOT edit was not refused (mid Lab 68/12/27). Owner then sent close-ups of real Matte Beige faces
+(mom + boy figure). Measured by hue mask, mid-tone Lab L 51-62, a 6-9, b 15-24: a MUTED TAN, less orange than
+Apricot and darker. Method now: ChatGPT recolours to Apricot from real-print skin refs, then
+projects/seated_sweatshirt_mala/tools/skin_shift.py shifts that skin to Matte Beige: dL -10, da -4, db -5.5
+(mid Lab 55/8/22), full shading kept. Owner's verdict on this version: pending.

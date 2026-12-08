@@ -2810,3 +2810,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   image" and give a hex). Sheet art/bust_v2_chatgpt_skin_options.jpg sent. ChatGPT Download froze the Chrome tab
   (twice, no file): workaround = canvas -> postMessage -> localhost relay window opened by a real click. Waiting for
   the skin pick, then Tripo spend OK. No credits spent.
+- seated_sweatshirt_mala: owner "Matte beige one still looks wrong" (+3 close-ups of real Matte Beige faces). ChatGPT's
+  beige was too orange (mid Lab 65/15/33); real prints measure L 51-62, a 6-9, b 15-24 (muted tan). New
+  tools/skin_shift.py moves the ChatGPT Apricot skin by dL -10 da -4 db -5.5 (shading kept) ->
+  art/bust_v2_matte_beige_v3.png, sheets bust_v2_skin_options_v3.jpg (customer) + skin_check_vs_real_prints.jpg (owner
+  only: other customers' prints). Waiting for the owner's verdict. Memory filament-stock updated.
