@@ -2772,3 +2772,15 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   unreferenced vertices / long edges excluded: they jumped 152 mm) -> t16; view --fix fringe -> t16b.
   Left: torn curl tip (12.2,-35.5,148.6) still shows skin inside the tear; small fins remain; dad iris|sclera wedge
   corners. Teeth: smooth. Waiting for the owner's look; no export / READY (ask first).
+- football_dad_son READY b18 SENT (owner: "not still pefect but i give will fix by hand this is urgent order").
+  gate7 on t16b: circles 14/16 (crown-top-2 0.007 mm2 skin moved in by csmooth; fringe-edge 0.02 mm2 island),
+  objects 5/67 (black-04/06/07, skin-12, white-12: wiggle 0.28-0.47 rad/mm; per-step object_score on the npz showed
+  the rise comes from b15 csmooth, not the view --fix or b16), autocheck 2 strands 0.55 mm2 = the boy's torn curl tip.
+  b17_circles.py (crown top -> white 0.009 mm2, fringe specks 0.02) + b18_tear.py (skin pieces < 2 mm2 inside the torn
+  curl tip -> black, 2.05 mm2: the tip now reads as one solid curl, check/lk_tear.png). Objects: 6 edges declared
+  (max_wiggle 0.5 + _why_b15, rms 0.023-0.037 mm; view_sawtooth = the owner-view measure improved). gate8: objects 0/67,
+  autocheck 0, all PASS except circle r1b-boy-fringe-edge (2 fragments rms 0.053 at the filled tear: accepted, owner's
+  hand touch-up spot). verify PASS. READY: ONE slice check_ready PASS, M600 130.40 (22 h 53) / 145.76 (25 h 14),
+  28 h 45, 356 g, 1 lost-branch warning. Previous sent (b14) in print_ready/old_r1b_v3/.
+  Lesson: object_score wiggle rises on csmooth conforming cuts even when the view looks smoother: judge with
+  view_sawtooth + renders, declare with numbers.
