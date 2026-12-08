@@ -299,3 +299,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - Sent a reference render of the couple (local only: `projects/couple_green_saree/approved/eye_ref/`): "Please make
   eyes like this" -> round r1g on the bride: rounder almond, iris ~0.45 W with white both sides, thin lash curving
   down (no flick), longer thin arched brows. Groom (r1e) already close: unchanged. No catchlight (too small to print).
+- "Give in 2 skin color for only to show for this customer: Numakers pla + Apricot Skin / Numakers pla matte beige" ->
+  joined hero in both skins (`hero_r1f/skin_options.py`; preview hexes Apricot #DEA485, Matte Beige #C9AE8F estimate).
