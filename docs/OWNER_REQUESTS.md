@@ -339,3 +339,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   sleeve band orange|blue edge, boy front collar skin|orange notches/flecks, teeth from an earlier file at 19:26):
   "there were still leaks i corrected them by hand dont fix now this is input so the system keep improving".
   Screenshots kept locally in projects/football_dad_son/owner_feedback/ (not pushed).
+- 2026-12-08 ~21:45 new job (seated man, white sweatshirt, red mala; projects/seated_sweatshirt_mala): "It's bust model",
+  "Yes 130mm" (bust art via ChatGPT approved to make; Tripo spend not yet approved).

@@ -2793,3 +2793,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   the marks sheet but under-counted as blobs: add a per-edge measure (changed px per mm of boundary).
   RULE added to PROVEN_METHODS B4: view_sawtooth on every head AND every band edge; csmooth every designed band edge
   by default. Next job: run both on all boundaries before the first owner review.
+- NEW JOB seated_sweatshirt_mala (owner art: semi-real seated man, white sweatshirt, red bead mala, red forehead dot,
+  phone, ring). Owner: "It's bust model", "Yes 130mm". Art checklist on the seated art failed (hidden feet, hidden
+  thumbs, dot); as a bust only the dot remains. ChatGPT (Chrome) bust edit v1 -> art/bust_chatgpt_v1.png; JOB.yaml
+  bust/semi_real/130. 4 colours planned (Apricot, Black, Pure White, Red), 0 pauses expected. Waiting for the owner's
+  art OK + Tripo spend. No credits spent.
