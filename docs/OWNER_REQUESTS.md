@@ -327,3 +327,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   Then: "do slice only at last when i approve" / "don't do full only after I approve slice" -> PROVEN T5, memory
   slice-only-after-approval: fix rounds = renders only.
 - 2026-12-08 ~18:25, football_dad_son r1b approved: "Good look for any color leaks uncolored edges and give me".
+- 2026-12-08 ~18:50, owner circled the "Still open" list of the football READY report: "And what said you still open for this file" (the fast-chain test run was stopped: owner "Why when the model is already colored?").
+- 2026-12-08 18:55, football (Orca screenshot upright): "lets print this straight because this dont have proper leve;l foots". Straight has no 4-head plan (5 colours at 123-127.6 mm: boy teeth white, boy nape hair black, orange collars, blue, skin); offered straight + hand-painted teeth (50 mm2), tilt 20 deg, or keep 45 -> owner: "Keep the 45° file".

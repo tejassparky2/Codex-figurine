@@ -2704,3 +2704,20 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - football_dad_son READY r1b: tilt_project (-45, pauses 130.36:2 144.78:3, support base 2) + ready_place 35 0 15 140 ->
   ONE slice check_ready PASS: M600 at 130.40 (23 h 14) / 144.80 (25 h 31), all 0.16 mm, 1158 layers, 29 h 12 min,
   365 g, 1 lost-branch warning. Sent to the owner. Old r1 READY moved to print_ready/old_r1/.
+- football_dad_son "still open" items closed (owner circled them), model + READY UNCHANGED:
+  - circles.json (job root) made from the three owner circles: dad soul patch black + lower lip skin, goatee side edges
+    clean, boy teeth upper/lower white, no black in the mouth, fringe curl tip clean: 8/8 PASS on the sent 3MF.
+  - objects.json redrafted from the APPROVED r1b npz (object_score init; r1 draft kept in color_r1b/check/objects_r1.json):
+    the r1 draft failed 7 because it described pre-r1b shapes (teeth one crescent, fringe gap, goatee without the soul
+    patch) + 2 wrong must_touch (knee|sock). Lashes black-06/07: smooth only vs white (iris clipped by the lids makes
+    sub-1 mm skin fragments, fragment rule false positive). object_fail 0/68 on the sent 3MF.
+  - Gate (no slice): spec, circles, readback, autocheck 0 undeclared, hair_edge, print_gate, fragile PASS.
+  - Tried and DISCARDED: b9_small.py vertex-ring mode filter round the dad's eyes (2 iterations) made the iris edge
+    ragged; the "teeth sliver" is the real last tooth at the mouth corner; curl-tip opening only 0.43 mm2.
+  - Fast-chain test (fast_chain.sh, GLB -> READY, every r1/r1b stage in order, timed) STOPPED after the labels stage on
+    the owner's question: decimate 21 s, lab 1 s, s0 2 s, s1 8 s. Script kept for the next order.
+- football_dad_son STRAIGHT (owner asked; feet not level when tilted): NO 4-head plan upright (fig.py export --upright):
+  5 colours at 123.0-127.6 mm (boy teeth white 123.4-127.3, boy nape hair black from 123.2, dad collar orange
+  122.1-139.3, blue, skin). Note: `fig.py export --tilt 0` does NOT mean upright (0 is the "auto" fallthrough: it chose
+  turn 10 / tilt -55): use --upright. Straight works only with the teeth in skin (2 stops, 50.1 mm2 hand-paint);
+  smallest face-up tilt with a plan -20 deg (2 stops). Owner: keep the 45 deg file.
