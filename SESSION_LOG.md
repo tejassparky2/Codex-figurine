@@ -2904,3 +2904,10 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   -> image_relief --swap-step: each colour a flat layer, prints the filament-change heights; tested on the peacock: Z
   3.00/3.60/4.20, 0 open edges). A1/U1 wording replaced by generic printer advice; PrusaSlicer paint attribute noted as
   untested.
+- 2026-12-09 text-image-to-3mf r5 GLB (owner: "Also add glb export it helps peoples"): new scripts/export_glb.py
+  (numpy only; any paint_color 3MF -> glTF 2.0 binary, one primitive + material per filament named "filament N #HEX",
+  sRGB -> linear baseColor, mm -> m, Z-up -> Y-up, centred, on the floor, no normals = flat shading) and `--glb out.glb`
+  on image_relief.py and parts_to_3mf.py. Tested: peacock keychain 282 k tri -> 5.14 MB, 4 materials; round base 42.6 k
+  tri -> 0.77 MB, 3 materials; trimesh and Blender's own glTF importer both read them back at 69.5 x 22.8 x 4.2 mm and
+  90 x 90.8 x 24.5 mm, base at Z 0. SKILL.md section 7 "Share it as a coloured GLB" + Files row. Not tested: phone AR
+  viewers, marketplaces' previews (iPhone needs USDZ). GLB files stay local (never pushed).

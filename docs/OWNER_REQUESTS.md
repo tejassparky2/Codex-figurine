@@ -356,3 +356,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   relief (memory designed-objects-beautiful).
 - "Everyone won't be having claude for chrome to run it make this user text something they want you give chatgpt prompt
   then they give you it's imagd" -> skill section 0 hand-off + scripts/design_prompt.py.
+- "And this skill if for community so all won't be doing for snapmaker u1 or bambu lab a1 so no 4 color limits it's users wish of colors" -> skill section 2a: any number of colours (2-16), any printer, single-nozzle swap mode.
+- "Also add glb export it helps peoples" -> scripts/export_glb.py + `--glb` on the builders (coloured GLB to preview/share; print from the 3MF).

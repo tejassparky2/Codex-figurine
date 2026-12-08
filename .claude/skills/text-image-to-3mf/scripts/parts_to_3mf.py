@@ -116,6 +116,7 @@ def main():
     ap.add_argument("-o", "--out", required=True)
     ap.add_argument("--name", default="part")
     ap.add_argument("--layer", type=float, default=None, help="layer height to embed (e.g. 0.2)")
+    ap.add_argument("--glb", default=None, help="also write a coloured GLB (browser / phone / AR / Blender preview)")
     g = ap.parse_args()
     hexes, parts, ok, tot = [], [], True, 0.0
     for spec in g.parts:
@@ -134,6 +135,10 @@ def main():
     ar = area(v, f); codes = np.array(paint)
     share = {hx: 100 * ar[codes == (PAINT[i] if i else "")].sum() / ar.sum() for i, hx in enumerate(hexes)}
     write_3mf(g.out, v, f, paint, hexes, g.name, g.layer)
+    if g.glb:
+        from export_glb import write_glb
+        n = write_glb(g.glb, v, f, np.array([PAINT.index(p) if p else 0 for p in paint]), hexes, g.name)
+        print(f"-> {g.glb}: GLB {n / 1e6:.2f} MB")
     ext = v.max(0) - v.min(0)
     print(f"-> {g.out}: {len(f)} tri, {ext[0]:.2f} x {ext[1]:.2f} x {ext[2]:.2f} mm, volume sum {tot:.1f} mm3, "
           f"filaments {len(hexes)}: " + ", ".join(f"{h} {s:.1f}%" for h, s in share.items()))

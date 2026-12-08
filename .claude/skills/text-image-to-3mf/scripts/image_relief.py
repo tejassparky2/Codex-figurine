@@ -76,6 +76,7 @@ def main():
                     "base first) is a flat layer this many mm higher; prints the heights to change filament (0 = off)")
     ap.add_argument("--ring-wall", type=float, default=2.0, help="solid plate kept round every hole, mm (0 = as drawn)")
     ap.add_argument("--hole", default=None, help="punch a round hole: x,y,d in mm from the TOP-LEFT of the art")
+    ap.add_argument("--glb", default=None, help="also write a coloured GLB (browser / phone / AR / Blender preview)")
     g = ap.parse_args()
 
     im = Image.open(g.image).convert("RGBA")
@@ -246,6 +247,10 @@ def main():
     slot = {c: i for i, c in enumerate(order)}
     paint = [PAINT[slot[c]] if slot[c] else "" for c in fc]
     write_3mf(g.out, v, f, paint, [hexes[c] for c in order], Path(g.out).stem)
+    if g.glb:
+        from export_glb import write_glb
+        n = write_glb(g.glb, v, f, np.array([slot[c] for c in fc]), [hexes[c] for c in order], Path(g.glb).stem)
+        print(f"-> {g.glb}: GLB {n / 1e6:.2f} MB")
     oe = open_edges(f); ext = v.max(0) - v.min(0)
     area = obj.sum()
     print(f"-> {g.out}: {ext[0]:.2f} x {ext[1]:.2f} x {ext[2]:.2f} mm, {len(f)} tri, open edges {oe}, cell {mm:.3f} mm")

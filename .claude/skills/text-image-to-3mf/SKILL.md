@@ -1,6 +1,6 @@
 ---
 name: text-image-to-3mf
-description: Make printable multi-colour objects from TEXT or a flat IMAGE - name boards, keychains, display bases and plinths, plaques, logo signs, coasters, pen stands, clock dials and other mechanical parts - in OpenSCAD, Blender (bpy) or Python, and deliver ONE 3MF that opens already coloured in Bambu Studio / OrcaSlicer / Snapmaker Orca. Use when asked for a name keychain, name plate, base with text, logo sign, "make this image 3D printable in colours", a round base with standing letters, or any designed (not scanned, not AI-sculpted) object. Not for figurines or sculpted people/animals (that needs image-to-3D and colour painting).
+description: Make printable multi-colour objects from TEXT or a flat IMAGE - name boards, keychains, display bases and plinths, plaques, logo signs, coasters, pen stands, clock dials and other mechanical parts - in OpenSCAD, Blender (bpy) or Python, and deliver ONE 3MF that opens already coloured in Bambu Studio / OrcaSlicer / Snapmaker Orca (plus an optional coloured GLB to preview or share). Use when asked for a name keychain, name plate, base with text, logo sign, "make this image 3D printable in colours", a round base with standing letters, or any designed (not scanned, not AI-sculpted) object. Not for figurines or sculpted people/animals (that needs image-to-3D and colour painting).
 ---
 
 # Text / image -> coloured 3MF
@@ -268,6 +268,27 @@ python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A
 4. Report: path, W x D x H, filament count with hexes, open edges / bodies, time and grams, which checks ran, and
    plainly anything NOT checked (for example "not printed yet").
 
+### Share it as a coloured GLB (for looking; print from the 3MF)
+
+A 3MF opens only in a slicer. A **GLB** (glTF 2.0 binary) opens almost everywhere, in colour: web browsers
+(drag into gltf-viewer.donmccurdy.com, or `<model-viewer>` on a shop page), Windows 3D Viewer, Android Scene Viewer
+(AR on a phone), Blender, game engines, and the 3D preview on most marketplaces. Use it to show a customer or a friend
+the object before printing, or to put a spinning preview on a listing.
+
+```sh
+python scripts/export_glb.py keychain.3mf keychain.glb              # any paint_color 3MF, from any route
+python scripts/image_relief.py art.png -o keychain.3mf --width 70 --glb keychain.glb    # or straight from a builder
+python scripts/parts_to_3mf.py body.stl:#8C979D name.stl:#BB1E10 -o base.3mf --glb base.glb
+```
+- One material per filament (named `filament N #HEX`, matte plastic), so the colours are exactly the 3MF's.
+- Real size: millimetres become glTF's metres, Z-up becomes Y-up, the model is centred and stands on the floor.
+  Checked: Blender's own glTF importer brings both test files back at 69.5 x 22.8 x 4.2 mm and 90 x 90.8 x 24.5 mm,
+  base at Z 0, materials intact.
+- No normals are written: viewers shade it flat, which keeps edges crisp and the file small (the 282 k-triangle
+  peacock keychain is 5.1 MB, the 42.6 k-triangle round base 0.8 MB).
+- Needs only numpy. iPhone AR (Quick Look) wants USDZ: convert the GLB with Apple's Reality Converter or Blender.
+- A GLB is not a print file: slicers ignore its colours. Always print from the 3MF.
+
 ## Files
 
 | File | What it does |
@@ -278,6 +299,7 @@ python scripts/image_relief.py art.png -o keychain.3mf --width 60 --palette "#1A
 | `scripts/design_prompt.py` | writes the ChatGPT / image-AI prompt (object, text, theme, colours, size) with the print rules built in |
 | `scripts/top_view.py` | straight-down (or front) view of a paint_color 3MF in its filament colours |
 | `scripts/blender_render_3mf.py` | product-photo render of any paint_color 3MF (Cycles, studio sweep, filament colours) |
+| `scripts/export_glb.py` | paint_color 3MF -> coloured GLB for browsers, phones/AR, Blender, shop previews (`--glb` on both builders does the same) |
 | `templates/pen_stand.scad` | hex pen cup + inlaid name, dividers; parts add up to the fused body (91270.8 mm3) |
 | `templates/name_keychain.scad` | name keychain, auto-fit name, OpenSCAD 2021+ |
 | `templates/inlay_plaque.scad` | pocket + plug plaque / sign / dial pattern, three colours |
