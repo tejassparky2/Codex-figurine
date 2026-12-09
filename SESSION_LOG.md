@@ -2949,3 +2949,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-09 owner: reuse scripts that passed on >= 3 models. Scan of every job's script use -> docs/SCRIPT_REGISTRY.md
   (A = >= 3 models, B = 2, C = 1, GAP). Finding: the same tools (rv, hmap, ffcam, relief, plan_check, s1_label) are
   copied into every job and diverge only in palette constants (relief.py: 5 versions) -> next speed-up = one shared lib.
+- 2026-12-09 couple_green_saree r1h DONE (brows traced on the sculpt with s_brows2): sculpted pads are 1.6-2.5x wider
+  than the art brows, so the whole-pad brows look heavier than r1e/r1g and farther from the art; the groom's brow has no
+  sculpted gap to the frame. Recommendation: bride keep r1g; groom = owner picks r1e / whole pad / thin ~0.7 mm band.
+  s_brows2 fix: seed from each brow's own paint (the seed ball grabbed hair). Report color_r1h/REPORT.md.
