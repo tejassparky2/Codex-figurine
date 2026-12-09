@@ -2930,3 +2930,12 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   README (gallery, quick start, printers table, GLB, Claude Code install, FAQ, honest test status, roadmap, keywords);
   repo description + 20 topics + social preview (1280x640 banner) set via Chrome. image_relief.py renamed
   image_to_3mf.py here too. Not tested: STL parts loaded by hand in PrusaSlicer/Cura; phone AR.
+- 2026-12-09 seated_sweatshirt_mala: owner "for bust go for v2 matte beige" -> colour round r1 brief
+  projects/seated_sweatshirt_mala/color_r1/BRIEF.md (PROVEN_METHODS rows, teal_shirt_bust precedent, semi-real eyes,
+  flat bindi at the art position, plan at -45 before colouring, renders only). One Opus xhigh worker running.
+- 2026-12-09 couple_green_saree: owner "customer said to match face as close as possible". Sheet
+  renders/face_match_check.jpg (art vs studio hero). Differences: groom brows a heavy black band on the frame top (art:
+  thin brows behind the glasses), groom irises look to the side (art: straight ahead), groom jaw wider; bride face
+  thinner/older, nose bigger, mouth narrower, eyes smaller than the art (sculpt), plus bindi + nath from the photo.
+  Colour can fix gaze, brows, eye size; face shape needs sculpt or a new Tripo. Art cheek skin Lab L 76-81 (a 17-26,
+  b 35-45, warm-lit art) vs as-printed Apricot L 79 / Matte Beige L 68: lightness says Apricot. Waiting for the pick.
