@@ -2953,3 +2953,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   than the art brows, so the whole-pad brows look heavier than r1e/r1g and farther from the art; the groom's brow has no
   sculpted gap to the frame. Recommendation: bride keep r1g; groom = owner picks r1e / whole pad / thin ~0.7 mm band.
   s_brows2 fix: seed from each brow's own paint (the seed ball grabbed hair). Report color_r1h/REPORT.md.
+- 2026-12-09 couple_green_saree r1h verdict: whole-pad brows too heavy (pads 1.6-2.5x the art). r1i started with the Gemini family-00025 brow method (neon works/family-00025-v7 05 step 3 + 06 smooth_binary_contour); brief color_r1i/BRIEF.md. Registry row added.

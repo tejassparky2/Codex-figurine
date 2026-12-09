@@ -59,7 +59,8 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 ## Proven on 1-2 models (reuse when the case matches)
 | Step | Script | Status | Passed on |
 |---|---|---|---|
-| Brows on the sculpted plateau | `projects/couple_gown_sherwani/color_r8/s_brows2.py` (+ relief, hmap, r6) | B | cgs (4 brows), cgr r1h (running) |
+| Brows: natural width + sculpted bevel + smooth outline (DEFAULT) | `Codex-figurine/neon works/family-00025-v7/05_build_v10_polish.py` step 3 (0.35 mm wrap + top shelf 0.68 mm, n_z > 0.45, 0.95 mm off other black) + `06_build_v11_macro_hairlines.py` `smooth_binary_contour` (14 passes, 1.35 mm halo, exact zero-contour split) | C | family of 3 #00025 (printed); cgr r1i running |
+| Brows on the WHOLE sculpted plateau (only when the art brow is as wide as the pad) | `projects/couple_gown_sherwani/color_r8/s_brows2.py` (+ relief, hmap, r6) | B | cgs (4 brows), cgr r1h (running) |
 | Earrings / medallions by shape | `projects/couple_gown_sherwani/f1/claude_parts/sp_earring.py` | B | cgs cgr |
 | Pixar face design on a front camera | `projects/white_tee_jeans/color/tools/design_fig.py` + `grow_features.py` + `protect_fig.py` | C | wtj (owner OK in 1-2 rounds) |
 | Glasses strength | `.../family_70th_birthday/color/tools_ac/deepen_frame.py`, `color/glasses_fuse/fuse70.py`, `tools_ac/block_lens_supports.py` | B | f70 cgr |
