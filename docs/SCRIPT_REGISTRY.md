@@ -59,7 +59,8 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 ## Proven on 1-2 models (reuse when the case matches)
 | Step | Script | Status | Passed on |
 |---|---|---|---|
-| Brows: natural width + sculpted bevel + smooth outline (DEFAULT) | `Codex-figurine/neon works/family-00025-v7/05_build_v10_polish.py` step 3 (0.35 mm wrap + top shelf 0.68 mm, n_z > 0.45, 0.95 mm off other black) + `06_build_v11_macro_hairlines.py` `smooth_binary_contour` (14 passes, 1.35 mm halo, exact zero-contour split) | C | family of 3 #00025 (printed); cgr r1i running |
+| Brows: natural width + sculpted bevel + smooth outline (only if the art brow is >= ~0.7 mm, no glasses within 0.8 mm, no slivers; FAILED on cgr r1i: 2.5x too wide) | `Codex-figurine/neon works/family-00025-v7/05_build_v10_polish.py` step 3 (0.35 mm wrap + top shelf 0.68 mm, n_z > 0.45, 0.95 mm off other black) + `06_build_v11_macro_hairlines.py` `smooth_binary_contour` (14 passes, 1.35 mm halo, exact zero-contour split) | C | family of 3 #00025 (printed) |
+| Brows: designed ART-width band (signed-distance field to a drawn curve on the pad's upper edge) + `pipeline/conforming_cut.py` (DEFAULT for thin art brows) | `projects/couple_green_saree/color_r1i/i1_seed.py` + `i5_groom_cut.py`; bust `seated_sweatshirt_mala/color_r1b` | B | cgr groom r1i (0.67 mm, art 0.65-0.86), ssm r1b (pending) |
 | Brows on the WHOLE sculpted plateau (only when the art brow is as wide as the pad) | `projects/couple_gown_sherwani/color_r8/s_brows2.py` (+ relief, hmap, r6) | B | cgs (4 brows), cgr r1h (running) |
 | Earrings / medallions by shape | `projects/couple_gown_sherwani/f1/claude_parts/sp_earring.py` | B | cgs cgr |
 | Pixar face design on a front camera | `projects/white_tee_jeans/color/tools/design_fig.py` + `grow_features.py` + `protect_fig.py` | C | wtj (owner OK in 1-2 rounds) |
