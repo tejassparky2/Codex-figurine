@@ -1,0 +1,79 @@
+# Script registry: which script to run for each step (reuse first, write new code only for a GAP)
+
+Owner 2026-12-09: "use script which passed atlest 3 models so it reusable ... only make new script which didn't got
+fixed from those". Built from a scan of every job under `projects/` (which scripts each job calls) plus the job
+outcomes (printed / sent / approved). Pairs with `docs/PROVEN_METHODS.md` (the WHAT); this file is the WHICH FILE.
+
+## Rules for every worker
+1. For each step, run the script in this table. Change only the numbers for the new mesh (centres, sizes, palette,
+   frame). Do not rewrite it, do not "improve" it inside a round.
+2. A new script is allowed only for a row marked **GAP**, or after the listed script was run and failed on this model
+   (say how, with numbers, in the report). Keep it under the job folder and add a row here when it works.
+3. Copy job-local tools from the path given here (the newest copy that passed), not from a random older job.
+4. Report: list every step with the script used. A step with a new script needs its GAP / failure reason.
+5. Time box: ~45 min per round, checkpoint render at ~20 min (memory time-box-workers).
+
+Status: **A** = passed on >= 3 models, reuse as-is. **B** = passed on 2 models, reuse, it becomes A on the 3rd.
+**C** = proven on 1 model, reuse when the case matches. **GAP** = no proven tool yet.
+Models: tb = teal_shirt_bust (printed), wtj = white_tee_jeans (sent, approved), f70 = family_70th (printed),
+cgs = couple_gown_sherwani (r5u-r8 sent), fds = football_dad_son (READY), cgr = couple_green_saree (rounds),
+ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna, greenshirt, ...).
+
+## Shared scripts (`scripts/`, `pipeline/`): already one source
+| Step | Script | Status | Passed on |
+|---|---|---|---|
+| Job file, measure, plan, parts, export, gate, base | `scripts/fig.py` (init/validate/measure/plan/parts/export/gate/base) | A | cgs cgr f70 fds ssm tb wtj |
+| Intake (GLB measure, frames, eye/brow uv) | `scripts/intake.py` / `pipeline/intake.py` | A | cgs cgr ssm tb wtj |
+| Pause plan + stop count | `scripts/pause_plan.py` (`assign_heads_min_pauses`, `count_stops`) | A | cgs cgr f70 fds ssm |
+| Turn x tilt scan | `projects/couple_gown_sherwani/tools/orient_scan.py` | B | cgs cgr |
+| Mesh decimate to the P3 edge | `scripts/f1/bambu_simplify.py` (Bambu QEC) | C | ssm (Hausdorff p99 0.005 mm) |
+| Conforming cut (watertight contour split) | `pipeline/conforming_cut.py` (`split`); weld check `scripts/weld_safe.py` | A | f70 r14, cgs r6-r8, cgr, fds |
+| Raised parts by shape (buttons, bangles, chains) | `scripts/f1/relief_lock.py` (Gemini locks) | B | cgs fds |
+| Small fine designs (irises, teeth) at sub-triangle size | `scripts/decal_refine.py` | A | tb wtj f70 cgs cgr ssm + 4 older |
+| Edge polish on hair/brow/beard | `scripts/face_trace.py --polish-only` | A | cgs cgr fds ssm |
+| Speck cleanup with protect masks | `scripts/colour_cleanup.py` | A | cgs cgr fds ssm |
+| Leak check | `scripts/autocheck.py` (report only; never `--fix` near eyes) | A | 7 jobs |
+| Hair/brow edge wiggle + notches | `scripts/hair_edge_score.py` | A | cgr fds ssm |
+| Thin parts | `scripts/fragile_gate.py` | A | cgr f70 ssm + family_portrait |
+| Close-up sawtooth (what Orca shows) | `scripts/view_sawtooth.py` (pass `--views=-35,...` with `=`) | C | ssm (arg bug fixed by `=`) |
+| Preview sheets from a 3MF | `scripts/preview_sheets.py` | A | cgs cgr tb wtj |
+| 3MF check | `scripts/verify_3mf.py` | A | 30 jobs |
+| READY file (tilt, pauses, support enforcer, 0.16 mm) | `projects/family_70th_birthday/color/tools_ac/tilt_project.py` | A | 7 jobs |
+| READY check (pauses + layers, one slice) | `scripts/check_ready.py --expect Z:HEAD` | A | cgs cgr f70 fds |
+| Glue caps / split pinches | `scripts/f1/cap_fill.py --mode all`, `.../tools_ac/split_pinch.py` | A | cgs cgr fds / cgr f70 fds |
+
+## Job-local tools that passed on >= 3 models (copy from THIS path)
+| Step | Script (newest passing copy) | Status | Passed on |
+|---|---|---|---|
+| Face-frame camera (look along -normal, glasses hidden) | `projects/couple_green_saree/color_r1/face/ffcam.py` (identical in 4 copies) | A | cgr fds ssm |
+| Face-frame height map (a, b, h per pixel) | `projects/couple_green_saree/color_r1/face/hmap.py` (identical in 4 copies) | A | cgr fds ssm |
+| Close-up renders, flat filament colours + grey sculpt | `projects/couple_green_saree/color_r1/rv.py` (edit HEX/NAMES only) | A | cgr fds ssm |
+| Quick 8-yaw + face sheet | `projects/seated_sweatshirt_mala/color_r1/tools/look.py` | A | cgs fds ssm + family_portrait |
+| Embree ortho close-ups | `projects/couple_green_saree/color_r1/glasses/raycam.py` (identical in 3) | A | f70 cgr + family_portrait |
+| Base labels (Lab graph cut, cheap on creases) | `projects/seated_sweatshirt_mala/color_r1/s1_label.py` (edit prototypes/rules) | A | cgr fds ssm |
+| Plan before colouring with designed features | `projects/seated_sweatshirt_mala/color_r1/plan_check.py` | A | cgr fds ssm |
+| Relief map (height above smoothed self) | `projects/couple_green_saree/color_r1/work/relief.py` | A | cgs cgr wtj ssm |
+| Designed smooth line on a boundary | `projects/couple_gown_sherwani/color_r8/csmooth.py` (+ `r6.py`) | A | cgs cgr fds ssm |
+| Semi-real eyes on the sculpted opening | `projects/couple_green_saree/color_r1e/e2_eyes.py` (bride: `color_r1g/g1_design.py`) | A | cgr fds ssm |
+
+## Proven on 1-2 models (reuse when the case matches)
+| Step | Script | Status | Passed on |
+|---|---|---|---|
+| Brows on the sculpted plateau | `projects/couple_gown_sherwani/color_r8/s_brows2.py` (+ relief, hmap, r6) | B | cgs (4 brows), cgr r1h (running) |
+| Earrings / medallions by shape | `projects/couple_gown_sherwani/f1/claude_parts/sp_earring.py` | B | cgs cgr |
+| Pixar face design on a front camera | `projects/white_tee_jeans/color/tools/design_fig.py` + `grow_features.py` + `protect_fig.py` | C | wtj (owner OK in 1-2 rounds) |
+| Glasses strength | `.../family_70th_birthday/color/tools_ac/deepen_frame.py`, `color/glasses_fuse/fuse70.py`, `tools_ac/block_lens_supports.py` | B | f70 cgr |
+| Coordinator close-up sweep | `projects/couple_green_saree/color_r1d/coord_sweep.py` | C | cgr |
+| Bead necklace / mala by sphere fit | `projects/seated_sweatshirt_mala/color_r1/s2_mala.py` | C | ssm (59 beads, rms 0.098) |
+| Dense -> light mesh colour transfer | `scripts/f1/transfer_cut.py`, `scripts/f1/carry_mask.py` | C | cgs |
+| Gemini-style face trace | `scripts/face_trace_gemini.py` | C | cgr |
+| Codex wedding flow (texture -> U1 tools) | skill `wedding-figurine-u1` (`../Codex-figurine/wedding-u1-skill`, PLAYBOOK.md) | C | Codex wedding couple |
+
+## GAPs (new code allowed here; add a row when it works)
+| Gap | Seen on | Note |
+|---|---|---|
+| Iris outline polygonal on a ~0.22 mm mesh | ssm r1 | try `decal_refine.refine()` 2 levels in the eye window first (A tool), then label faces by the mean vertex field |
+| Hair-to-cloth edge at the nape (csmooth finds 0 black/white chains) | ssm r1 | |
+| Neckline rib traced to its crease | ssm r1 | |
+| Art-thin brows on a thick sculpted pad | cgr, ssm | owner picks: whole pad vs designed thin band on the pad |
+| One shared library for the copied tools (palette from JOB.yaml) | all | the copies above differ only in palette constants; merging them is the next speed-up |

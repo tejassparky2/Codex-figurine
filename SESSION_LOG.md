@@ -2941,3 +2941,11 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   b 35-45, warm-lit art) vs as-printed Apricot L 79 / Matte Beige L 68: lightness says Apricot. Waiting for the pick.
 - 2026-12-09 couple_green_saree r1h started: brows (both people) measured + traced on the sculpt plateau with the couple_gown_sherwani r6 s_brows2 method; brief color_r1h/BRIEF.md; one Opus xhigh worker, in parallel with the bust r1 worker.
 - 2026-12-09 couple_green_saree: customer picked APRICOT skin (not Matte Beige). JOB.yaml note; r1h worker renders Apricot only.
+- 2026-12-09 bust (seated_sweatshirt_mala) colour r1 DONE (worker ~68 min, renders only): 4 colours, 0 stops at -45,
+  1.17 M faces, mala 59 beads by sphere fit, flat bindi, semi-real eyes. Open faults: polygonal irises + white spikes
+  (1 mm iris on 0.225 mm triangles; fix = decal_refine 2 levels in the eye window), turnaround crops shoulders,
+  view_sawtooth arg bug (`--views=`), nape notches. Coordinator look: brows/moustache much heavier than the art (they
+  follow the thick sculpt), gaze reads sideways from the bust front. Report color_r1/REPORT.md.
+- 2026-12-09 owner: reuse scripts that passed on >= 3 models. Scan of every job's script use -> docs/SCRIPT_REGISTRY.md
+  (A = >= 3 models, B = 2, C = 1, GAP). Finding: the same tools (rv, hmap, ffcam, relief, plan_check, s1_label) are
+  copied into every job and diverge only in palette constants (relief.py: 5 versions) -> next speed-up = one shared lib.

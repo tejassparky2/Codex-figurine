@@ -16,4 +16,4 @@ still hold ([[quality-first-then-speed]]): no skipped checks, but no method deve
 **How to apply:** every brief states (1) a time box (about 45 min per round), (2) "reuse the precedent job's scripts as-is,
 change only the numbers for this mesh", (3) a checkpoint render to the coordinator at about 20 min. Coordinator
 checks progress at the time box and tells the worker to wrap up with what it has. Say the expected time to the owner
-when starting. Related: [[fable-improves-opus-runs]], [[apply-proven-methods-by-default]].
+when starting. The per-step script list is `docs/SCRIPT_REGISTRY.md` (owner 2026-12-09: "use script which passed atlest 3 models"; new code only for GAP rows). Related: [[fable-improves-opus-runs]], [[apply-proven-methods-by-default]].

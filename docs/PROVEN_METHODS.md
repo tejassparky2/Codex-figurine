@@ -3,6 +3,8 @@
 Owner, 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries".
 
 ## How to use this list
+- **Which script to run for each row: `docs/SCRIPT_REGISTRY.md`** (owner 2026-12-09: reuse scripts that passed on
+  >= 3 models; write new code only for a GAP row). Briefs link both files.
 - Every coordinator brief links this file. Every worker applies every row that fits the job **without being asked**.
 - Every round report ends with a table: row id, done / not done, evidence (a number or a render), and the reason for
   anything not done.
