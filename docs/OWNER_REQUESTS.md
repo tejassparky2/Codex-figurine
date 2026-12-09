@@ -363,3 +363,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   -> bust (seated_sweatshirt_mala): colour round r1 started (Matte Beige, v2 model; brief color_r1/BRIEF.md, one Opus
   xhigh worker, renders only). Couple (couple_green_saree): art-vs-model face sheet renders/face_match_check.jpg sent
   with options (colour-only round / sculpt / new Tripo) and the skin measurement; waiting for the owner's pick.
+- 2026-12-09 (couple_green_saree): "Couple one eyebrows please trace geometry and color it measure and colors eyebrows with geom6" -> round r1h: both brows measured and traced on the sculpted plateau (couple r6 s_brows2 method, PROVEN C5; "geom6" read as that geometry method), renders only. Brief color_r1h/BRIEF.md, one Opus xhigh worker.

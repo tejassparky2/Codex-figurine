@@ -2939,3 +2939,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   thinner/older, nose bigger, mouth narrower, eyes smaller than the art (sculpt), plus bindi + nath from the photo.
   Colour can fix gaze, brows, eye size; face shape needs sculpt or a new Tripo. Art cheek skin Lab L 76-81 (a 17-26,
   b 35-45, warm-lit art) vs as-printed Apricot L 79 / Matte Beige L 68: lightness says Apricot. Waiting for the pick.
+- 2026-12-09 couple_green_saree r1h started: brows (both people) measured + traced on the sculpt plateau with the couple_gown_sherwani r6 s_brows2 method; brief color_r1h/BRIEF.md; one Opus xhigh worker, in parallel with the bust r1 worker.
