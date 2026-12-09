@@ -74,8 +74,8 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 ## GAPs (new code allowed here; add a row when it works)
 | Gap | Seen on | Note |
 |---|---|---|
-| Iris outline polygonal on a ~0.22 mm mesh | ssm r1 | try `decal_refine.refine()` 2 levels in the eye window first (A tool), then label faces by the mean vertex field |
-| Hair-to-cloth edge at the nape (csmooth finds 0 black/white chains) | ssm r1 | |
+| SOLVED: iris outline polygonal on a ~0.22 mm mesh | ssm r1 -> r1b | `decal_refine.refine()` 2 levels in the eye window + conforming_cut + mean-vertex labels (`seated_sweatshirt_mala/color_r1b/b1_fix.py`): lash notches 7 -> 0 |
+| SOLVED: nape hair edge (it is hair|skin) | ssm r1 -> r1b | Gemini `smooth_binary_contour` 6 passes, 1.35 mm halo, only > 20 mm behind the face plane: notches 6 -> 0 |
 | Neckline rib traced to its crease | ssm r1 | |
 | Art-thin brows on a thick sculpted pad | cgr, ssm | owner picks: whole pad vs designed thin band on the pad |
 | One shared library for the copied tools (palette from JOB.yaml) | all | the copies above differ only in palette constants; merging them is the next speed-up |
