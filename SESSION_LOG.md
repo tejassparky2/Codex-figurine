@@ -3047,3 +3047,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   -> a11_render.py): sclera white out to the lash ring per art (L 9.09, R 4.54 mm2 black->white); 3 checks 0.000 mm2
   per eye. Shoulder edge gold trim 5.43 mm2, 0.7 mm wide, collar -> shoulder button (owner "Gold"). Sent art_vs_model,
   face_front, shoulder. Waiting owner OK -> then cleanup/gate/READY (ask first).
+- 2026-12-10 anime A12 (work/figure_a12.npz, 2.890 M faces, 0 open; a12_merge.py -> a10_islands.py -> a12_check.py
+  --fix -> a12_render.py): A10 lash outline all black + A11 white eyeball; 4 checks 0.000 mm2. LESSON: a new round
+  must keep what the owner accepted in the last one (A11 undid A10's black wings) -> check the previous round's
+  accepted regions as a fixture before sending.
