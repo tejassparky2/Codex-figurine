@@ -17,7 +17,7 @@ _VS = """#version 330
 uniform mat4 mvp; in vec3 pos; out vec3 wp;
 void main(){ wp = pos; gl_Position = mvp * vec4(pos, 1.0); }"""
 _FS = """#version 330
-uniform usampler2D lab; uniform vec3 pal[32]; uniform vec3 eye; uniform int texw; uniform int mode;
+uniform usampler2D lab; uniform vec3 pal[32]; uniform int metal[32]; uniform vec3 eye; uniform int texw; uniform int mode;
 in vec3 wp; out vec4 o;
 void main(){
   if (mode == 2) {
@@ -35,8 +35,19 @@ void main(){
   vec3 L1 = normalize(vec3(-0.45, -0.75, 0.55)), L2 = normalize(vec3(0.7, -0.5, 0.1)), L3 = normalize(vec3(0.0, 0.6, 0.8));
   float d = 0.30 + 0.62 * max(dot(n, L1), 0.0) + 0.22 * max(dot(n, L2), 0.0) + 0.12 * max(dot(n, L3), 0.0);
   float s = pow(max(dot(n, normalize(L1 + v)), 0.0), 40.0) * 0.12;
+  if (metal[min(int(k), 31)] == 1) {      // silk / metallic filament (silk gold): the blind-test shading, in display space
+    float l = max(dot(n, L1), 0.0);
+    float sp = pow(max(dot(n, normalize(L1 + v)), 0.0), 36.0) + 0.5 * pow(max(dot(n, normalize(L2 + v)), 0.0), 30.0);
+    float rim = pow(1.0 - max(dot(n, v), 0.0), 2.0);
+    vec3 c = a * (0.50 + 0.50 * l) + vec3(1.0, 0.96, 0.82) * 0.60 * sp - a * 0.25 * rim;
+    o = vec4(pow(clamp(c, 0.0, 1.0), vec3(2.2)), 1.0);
+    return;
+  }
   o = vec4(pow(a, vec3(2.2)) * d + s, 1.0);
 }"""
+
+
+METALLIC_HEX = {"D4AF37", "EFC13A"}     # silk gold (render / slicer swatch)
 
 
 def _ctx():
@@ -69,6 +80,12 @@ class Renderer:
         self.prog["lab"] = 0
         self.prog["texw"] = self.texw
         self.prog["pal"].value = pal
+        # silk filaments render metallic (owner 2026-12-11: the test renders' gold "looks same like spool and shines
+        # where ours look like yellow"); MEM filament-stock: Silk Gold = #EFC13A slicer, #D4AF37 renders
+        met = [1 if str(h).upper().lstrip("#") in METALLIC_HEX else 0 for h in hexes][:32]
+        met += [0] * (32 - len(met))
+        if "metal" in self.prog:
+            self.prog["metal"].value = met
         self.vbo = self.ctx.buffer(np.ascontiguousarray(model.V, np.float32).tobytes())
         self.ibo = self.ctx.buffer(np.ascontiguousarray(model.F, np.uint32).tobytes())
         self.vao = self.ctx.vertex_array(self.prog, [(self.vbo, "3f", "pos")], index_buffer=self.ibo,
