@@ -3043,3 +3043,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   a10_render.py): OWNER RULE lash outline = all black, eye opening = all white. Checks per eye: skin in opening 0.000,
   skin+white in lash outline 0.000 mm2. L white triangle -> black (straight designed lower edge). Open: black speck on
   hair right of R eye (yaw +35), chest ridge colour (asked). Sent a10_face_front + a10_eye_close.
+- 2026-12-10 anime A11 (work/figure_a11.npz, 2.880 M faces, 0 open; tools a11_eyes.py DEEP_eye_R=0.6 -> a11_shoulder.py
+  -> a11_render.py): sclera white out to the lash ring per art (L 9.09, R 4.54 mm2 black->white); 3 checks 0.000 mm2
+  per eye. Shoulder edge gold trim 5.43 mm2, 0.7 mm wide, collar -> shoulder button (owner "Gold"). Sent art_vs_model,
+  face_front, shoulder. Waiting owner OK -> then cleanup/gate/READY (ask first).
