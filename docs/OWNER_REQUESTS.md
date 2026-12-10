@@ -443,3 +443,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11: "Give bust base text Happy Birthday"; "Bust base socket matches?"
 - 2026-12-11: "Only face turns body be straight like art"; "Same like this body base" (screenshot of the bust at the art angle)
 - 2026-12-11: "Let body be straight"
+- 2026-12-11: "Na revert to 2nd try like this one"
