@@ -453,3 +453,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11 (elf, line under the left eye): "Cut that extending black lashes on the line i draw no more black after that line"
 - 2026-12-11 (elf, past the line): "Not skin white as opposite eye"
 - 2026-12-11 (elf): "Smooth the lower eye edges of that space of both eyes they looks jagged"; circled left eye lower part: "Please make this same as opposite eye"
+- 2026-12-11 (pet order #00037, red poodle, 13 cm, base "Kylo"): "Which color to use for this dog?"; Numakers site: "Can't find the orange you said" (Terracotta + Rust Copper out of stock there); "Deadline is 19"; found Numakers Rust Copper in stock at another shop: "Rust copper matches so me the art with rust copper and white real one seems white"
