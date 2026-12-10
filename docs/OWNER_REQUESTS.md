@@ -440,3 +440,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11: "man when i print tilted it goes good when i print upfront all thos problems comes" (upright first layer = whole 112x89 mm bust bottom, exposes bed/z-offset unevenness; tilted starts on small support feet) -> "i will let it print lets see" (upright v2 running).
 - 2026-12-11 on wand A17x: "Red ball to close" -> A17y: ball moved off the left horn / out of the arc to the art gaps (measured), hidden contact at the bottom only.
 - 2026-12-11 (circle on the viewer-left eye, A17z hero): "Last one fix this make like right eye" -> A18: mirror the good (viewer-right) eye outer corner / lower lash / lower white onto the viewer-left eye (ANIME_METHOD 8b, a16d_mirror). Wand A17z taken as accepted for now ("Last one").
+- 2026-12-11: "Give bust base text Happy Birthday"; "Bust base socket matches?"
