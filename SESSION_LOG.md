@@ -3039,3 +3039,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   fill: the watershed snapped to sculpted hair grooves). Clay-check render empty. L eye upper-outer white triangle lies
   ON the eyeball sphere (0.1 mm) -> stays white unless owner says black. OpenCV 5.1: cast to float64 before
   cv2.Laplacian. SAM cross-check skipped (sam_lift.py hard-codes family eye positions).
+- 2026-12-10 anime A10 (work/figure_a10.npz, 2.848 M faces, 0 open; tools a10_eyes.py -> a10_islands.py ->
+  a10_render.py): OWNER RULE lash outline = all black, eye opening = all white. Checks per eye: skin in opening 0.000,
+  skin+white in lash outline 0.000 mm2. L white triangle -> black (straight designed lower edge). Open: black speck on
+  hair right of R eye (yaw +35), chest ridge colour (asked). Sent a10_face_front + a10_eye_close.
