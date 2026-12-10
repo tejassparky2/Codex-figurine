@@ -309,7 +309,9 @@ Xp = np.array([[1, -half, half ** 2], [1, 0, 0], [1, half, half ** 2]])
 uL, uR = mL[0] - ac, mR[0] - ac
 Xp = np.array([[1, uL, uL ** 2], [1, 0, 0], [1, uR, uR ** 2]])
 cpar = np.linalg.solve(Xp, [mL[1], b_low_c, mR[1]])
-us = np.linspace(-half, half, 500); sN = np.abs(us) / half
+EXL = float(os.environ.get('M_EXT_L', '0')); EXR = float(os.environ.get('M_EXT_R', '0'))   # r1i: per-side end extension (img-left = -a)
+hL, hR = half + EXL, half + EXR
+us = np.linspace(-hL, hR, 500); sN = np.where(us < 0, -us / hL, us / hR)
 up_ = HM_C + (HM_MAX - HM_C) * np.sin(np.pi / 2 * np.clip(sN / HM_TP, 0, 1))
 dn_ = HM_END + (HM_MAX - HM_END) * np.cos(np.pi / 2 * np.clip((sN - HM_TP) / (1 - HM_TP), 0, 1)) ** 1.2
 th = np.where(sN < HM_TP, up_, dn_)
@@ -317,12 +319,24 @@ bl = cpar[0] + cpar[1] * us + cpar[2] * us ** 2 + GAP
 xs_ = (ac + us - ka[1]) / ka[0]; ys_ = (bl + th / 2 - kb[1]) / kb[0]
 Dm = stroke(np.c_[xs_, ys_], th / 2 * PPM, M.shape) / PPM
 Dm = 0.5 * (Dm + Dm[:, ::-1]) if os.environ.get("MIRM", "0") == "1" else Dm
+if os.environ.get("MCLAY", "0") == "1":
+    # r1i: keep the CLAY moustache outline (its drooping ends, owner: "Match moustache") but thin it from the top:
+    # keep the r1f pixels within th(u) of the LOWER boundary of the clay moustache (rows grow downward in the grid)
+    low = M & ~np.vstack([M[1:], np.zeros((1, M.shape[1]), bool)])
+    dlow = ndi.distance_transform_edt(~low) / PPM
+    Jc = np.arange(M.shape[1]); uc = np.polyval(ka, Jc) - ac; sc = np.clip(np.abs(uc) / half, 0, 1)
+    upc = HM_C + (HM_MAX - HM_C) * np.sin(np.pi / 2 * np.clip(sc / HM_TP, 0, 1))
+    dnc = HM_END + (HM_MAX - HM_END) * np.cos(np.pi / 2 * np.clip((sc - HM_TP) / (1 - HM_TP), 0, 1)) ** 1.2
+    thc = np.where(sc < HM_TP, upc, dnc)
+    keepm = M & (dlow < thc[None, :])
+    keepm = 0.5 * (keepm.astype(float) + keepm[:, ::-1].astype(float)) if os.environ.get("MIRM", "0") == "1" else keepm.astype(float)
+    Dm = 0.5 - ndi.gaussian_filter(keepm, float(os.environ.get("MSIG", "0.25")) * PPM)
 Sg = ndi.gaussian_filter(Dm, 0.05 * PPM)
 B = (Sg < 0) & ok & ~block
 B = ndi.binary_opening(B, structure=disk(0.1 * PPM))
 B_all = B.copy(); B &= ndi.binary_dilation(M, structure=disk(0.05 * PPM))   # stay ON the sculpted moustache (no paint onto the lip)
 info["moustache"]["design_clipped_to_r1f_projected_mm2"] = round(float((B_all & ~B).sum()) / PPM ** 2, 3)
-info["moustache"].update({"design_half_width_mm": round(float(half), 2), "design_thick_mm_centre_max_end": [round(HM_C, 2), round(HM_MAX, 2), round(HM_END, 2)],
+info["moustache"].update({"design_half_width_mm": round(float(half), 2), "ends_ext_LR": [EXL, EXR], "design_thick_mm_centre_max_end": [round(HM_C, 2), round(HM_MAX, 2), round(HM_END, 2)],
                           "lower_edge_parabola": [round(float(x), 4) for x in cpar]})
 zone = ndi.binary_dilation(B | old, structure=disk(0.6 * PPM)) & ~block & ok & (~steep if STEEPZ else True)
 debug(g, old, B, block, "moustache")

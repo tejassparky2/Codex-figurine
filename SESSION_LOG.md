@@ -2987,3 +2987,15 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime: silver scan (a4_silver_scan.py, staff separate): silver hair + gold trims NO plan (5 colours z 27-90 at -45; 37-102 straight; belt merge does not help, black spans eyes..boots); silver + trims->silver 0 stops; silver + trims->white 0 stops. A4 (eyes to art, circles, silver variant renders) running.
 - 2026-12-10 bust r1g: brows/moustache sized from the art (brows 13 / 13 mm², moustache 34 mm²); sent to owner.
 - 2026-12-10 bust: owner "Very bad i said to reduce little" on r1g -> r1h keeps ~60 % of r1f brows/moustache (brows 2.1 mm, moustache 2.9-3.2 mm); sent.
+
+## 2026-12-10 ~18:05 bust r1i moustache tips + anime A4 sent
+- Bust "Match moustache" (owner circled the clay tips beside both mouth corners: "Art has until here ... there is already
+  clay correctly"): `color_r1g/i2_tips.py` grows the moustache black onto the RAISED clay tips (height > 0.10 mm above the
+  1.5 mm neighbourhood mean, connected to the moustache black, region 4.2 mm round each mouth corner) + 8-ring face
+  closing/opening: 19.5 mm2 skin -> black. The front head grid (g1) cannot see these steep tips.
+- FINDING (bug): `i5_specks.py` (and the g5/h5 copies) reloaded a stale `work/*_premerge.npz` if it existed, so every
+  g1 re-run after the first was silently thrown away (that is why "M_EXT_R -2.2 changed nothing"). Fixed in i5: always
+  refresh the copy. Check h5/g5 before reusing them.
+- Anime A4 worker done (A4_REPORT.md): liner on iris top, belt/buckle, sleeve patch, silver-hair mask; V1 white+gold vs
+  V2 silver+silver sent. Lash spikes / lower lashes not done (need geometry).
+- Next: owner answers (bust OK? anime V1 or V2? eyes OK?). Print files only after OK.
