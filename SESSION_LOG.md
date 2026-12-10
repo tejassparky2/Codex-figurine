@@ -3054,3 +3054,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime A13 (work/figure_a13.npz, 2.896 M faces, 0 open): full A10 lash outline (upper+lower, both corners)
   + A11 white eyeball; A10-black-now-skin 0.000 mm2 (all faces incl hidden); 4 checks 0. Chain: a12_merge.py
   (IN=figure_a12 OUT=figure_a13 LOWB=99) -> a10_islands.py -> a13_restore3d.py --fix -> a12_check.py -> a13_render.py.
+- 2026-12-10 anime A14 (work/figure_a14.npz from a6/figure_a14_v10.npz; tools/a14_fix2.py): R outer spike 2.06 + corner
+  pocket 5.31 mm2 -> black, R inner-lower eyeball -> white to the traced lower-lid crease 5.56, L outer pocket -> black
+  0.87. Ran over its 10-min box; checks NOT re-run (4 checks, A10-black, islands, spike-tip scan) -> run before export.
+  Known: tiny skin specks inside the R spike, white hairline at the L pocket edge (cleanup step).
