@@ -28,6 +28,7 @@ Job folder: `projects/anime_elf_staff/` (tools in `work/tools/`, briefs/reports 
 |---|---|---|
 | 1 | Intake, 150 mm, fragile audit at -45, pause plan; ask the owner about merges/splits | `a1_probe.py`, `a1_pause.py`, `a1_merge_scan.py` |
 | 2 | Thin props (staff): separate part, round rod 4.0 mm + round sockets 4.3 mm, hidden collar stop + key, fit coupon. D-flats and sleeves were refused (visible, "look like mugs") | `a2c_build.py`, `a2c_coupon.py` |
+| 2b | Multi-colour props (A17i, wand): join red and gold parts with ONE plain union and colour faces by source part. Never cut a pocket into one colour (red - gold) and union it back: the pocket walls coincide with the other surface and leave 0.001-0.3 mm slivers at every colour joint (ray check showed 50-200 thin faces, all gone with the plain union) | `a17i_build.py`, `a17i_thin.py` |
 | 3 | Strength add-ons: hair tips >= 3.5 mm2 (shells, tips 0.5 mm blunter), cape/skirt thickened inside | `a2d_build.py` |
 | 4 | Grey-clay sheet of face, buttons, buckles, trims at yaw 0/+-35 next to the art; mark each SCULPTED or SMOOTH | `chest_q.py` (CLAY / NOW panels), `rv.py` |
 | 5 | Face frame + height map 80 px/mm (relief = h - grey_opening 0.7 mm) | `a6_probe.py`, `a6_eyes.py` |
