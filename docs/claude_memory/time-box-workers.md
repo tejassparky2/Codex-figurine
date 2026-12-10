@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 5fae27c3-ba11-4497-b57c-ccb48bc875c2
-  modified: 2026-12-09T10:59:51.279Z
+  modified: 2026-12-10T13:28:42.858Z
 ---
 
 Owner 2026-12-09, after the bust colour worker ran 63+ min: "single job is taking more then hours even after I said
@@ -16,4 +16,8 @@ still hold ([[quality-first-then-speed]]): no skipped checks, but no method deve
 **How to apply:** every brief states (1) a time box (about 45 min per round), (2) "reuse the precedent job's scripts as-is,
 change only the numbers for this mesh", (3) a checkpoint render to the coordinator at about 20 min. Coordinator
 checks progress at the time box and tells the worker to wrap up with what it has. Say the expected time to the owner
-when starting. The per-step script list is `docs/SCRIPT_REGISTRY.md` (owner 2026-12-09: "use script which passed atlest 3 models"; new code only for GAP rows). Related: [[fable-improves-opus-runs]], [[apply-proven-methods-by-default]].
+when starting. Owner 2026-12-10: "Making model taking a full day ... I can't wait full day for model while printer is
+idel". That day went on 5+ owner rounds for one moustache and 4+ for anime eyes, because each round fixed only the spot
+circled and the colour did not follow the clay. Do: colour sculpted features (lashes, moustache, buttons) by the CLAY
+relief from round 1 (2D front-view SDF cut); self-check every face feature at yaw 0/+-35/+-60 next to the art BEFORE
+sending; send ONE complete face sheet per round; get an approved job printing first while the next is fixed. The per-step script list is `docs/SCRIPT_REGISTRY.md` (owner 2026-12-09: "use script which passed atlest 3 models"; new code only for GAP rows). Related: [[fable-improves-opus-runs]], [[apply-proven-methods-by-default]].
