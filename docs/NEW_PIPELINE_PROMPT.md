@@ -1,5 +1,67 @@
 # Prompt: build a figurine colouring pipeline from scratch (Gemini / Codex / Claude)
 
+> 2026-12-10: the owner started the three teams with HIS OWN shorter prompt (in docs/OWNER_REQUESTS.md), not the
+> long one below. The ADDENDUM right after this note fills its gaps; paste it into each team's session as a message.
+
+## ADDENDUM (paste as a follow-up message)
+
+```text
+Extra facts for the pipeline (add to your plan; these are fixed rules, not suggestions):
+
+1. OUTPUT FILE: a 3MF that Snapmaker Orca / OrcaSlicer opens WITH the colours. Use per-triangle multi-material painting, stored the way the slicer stores its own painted models; read the slicer's source code for the exact attribute. Material/colour-group 3MFs open UNCOLOURED in these slicers, so do not deliver those. Prove every file by slicing it from the slicer's command line.
+2. PRINT SETUP:
+   - Snapmaker U1: 4 heads, 0.4 mm nozzle, 0.16 mm layers for the whole print.
+   - Figures print TILTED BACK 45 degrees, face up, so supports never touch the face. Compute every pause/swap height at that tilt.
+   - Tilt only if the plan needs 0-2 stops; with more, print upright.
+   - Smallest colour detail: about 0.5 mm wide and 0.5 mm2.
+3. SIZES:
+   - Anime elf: 150 mm.
+   - Family of 6: 150 mm.
+   - Semi-realistic couple: 200 mm.
+   - Only 130 / 150 / 180 mm exist, plus 200 mm for semi-realistic full body.
+4. SPOOLS (slicer hex):
+   - Shelf spools:
+     - Apricot #E6BAA8
+     - Matte Beige #B79A77
+     - Black #0E0E10
+     - Pure White #FFFFFF
+     - Silk Gold #EFC13A (render it as metallic gold #D4AF37, never flat yellow)
+     - Yellow #FFCC33
+     - Red #BB1D11
+     - Grass Green #00B51B
+     - Light Blue #7FB2E5
+     - Simply Silver #8C979D
+     - Dark Brown #4C2C21
+     - Pink #F1B3C0
+     - Purple #854C83
+     - Royal Blue #01387B
+     - Orange #F9A800
+   - Elf: Matte Beige skin, Black, Pure White (hair too), Silk Gold. Her staff is printed separately in Red + Silk Gold.
+   - Couple: Apricot skin, Black, Pure White, Yellow (borders, jewellery, shoes), Grass Green, Red.
+   - Family: Apricot skin, Black, Pure White, Light Blue, Simply Silver, Dark Brown, Red, Yellow, Matte Beige, Pink.
+5. EYES (the one place where we do NOT copy the art 1:1):
+   - Pixar/anime: the eyeball is white; a BIG BLACK iris, even when the art's iris is brown; ONE white catchlight dot on the side the art has it, the same side on both eyes; a thick black upper lash. Sculpted lashes are ALL black, including both corners and the pockets between spikes; no skin inside the eye.
+   - Semi-realistic: the iris is clipped by the lids, with no catchlight dot.
+   - Teeth: one clean shape.
+6. CLEAN COLOUR RULES:
+   - Hair, beard and brows are solid, with no strands, dots or speckle.
+   - Baked shadows in the texture must never become black paint.
+   - A bindi or mole is a flat round dot.
+   - Raised things (buttons, trims, jewellery, frames) are ONE colour, walls included.
+   - The sides of spikes and undercuts take their object's colour.
+7. SPLITTING: never split a couple or a small group without asking me first; plan pauses on the whole piece. The family of 6 may be split. Glue seams always at the BACK, never visible from the front.
+8. PRIVACY AND MONEY: the family and couple are REAL CUSTOMERS. Never upload their models, art or renders to any online service, API, website, forum or GitHub; process them only on this PC. No paid service without my OK. Keys only in a .env file.
+9. PROOF:
+   - For every model:
+     - renders in the filament colours, flat light;
+     - the front;
+     - 4 sides;
+     - every face close up at yaw 0 / +-35 / +-60 / +-90;
+     - the art next to the model at the art's angle.
+   - End every report with a table: requirement | done / not done | evidence. Say plainly what you did not check.
+```
+
+
 Owner, 2026-12-10: "Now I want to create a new pipeline from scratch give prompt for gemini codex and claude in
 different session ... everything from scratch it can use any programing language any softwares any opensouce ...
 final goal is to color model perfectly ... auto leak detect everything and it should be speed effective with deep
