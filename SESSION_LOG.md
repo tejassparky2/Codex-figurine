@@ -3027,3 +3027,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   (design_fig.py + grow_features.py). ANIME (A1-A7, ~80 new a*_ scripts): reused NONE of color_r14 or the jeans pad
   cover; designed lashes from art then texture; fixed only circled spots; no full turnaround by me before sending.
   Brows/chest/buckle now told to use jeans pad cover + family brow_trace/s2_brows/s5_skin + turnaround.
+- 2026-12-10 anime A7 (work/figure_a7.npz, 2.71 M faces, 0 open): eyes + brow inner ends on clay only, boot buckle by
+  shape; chest ridge collar->button NOT coloured (asked owner: gold or white). Sent a7_face_front.png + a7_body.png.
+  Tool scan -> docs/TOOL_WATCH.md (PartField worth one test; Tripo seg v1 retired).
