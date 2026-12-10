@@ -412,3 +412,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (spool photo): "And turn yellow to gold" -> gold = Silk Gold spool: rules.py SHELF #EFC13A, PREVIEW_HEX #D4AF37; anime rv.py + JOB.yaml updated.
 - 2026-12-10 (design-studio picture of the elf, wand with a red BOW under the crescent): "Want more like this" -> wand target = approved/wand_ref_owner.jpg (bow + 2 short tails at the top of a long gold neck, gold cylinder cap at the bottom), replaces the art for the wand.
 - 2026-12-10 (wand rounds): "Why taking so much time the wand is seperate printed and glued right then make in blender od forma" -> separate props/accessories are MODELLED in Blender (designed parts), not edited as Tripo mesh in numpy.
+- 2026-12-10: "Make like how you made stone letter raised base in blender make sure hand fits" -> wand = one parametric bpy script like blender_round_base.py (Manifold, pocket = plug), fit to the fist sockets + coupon.
