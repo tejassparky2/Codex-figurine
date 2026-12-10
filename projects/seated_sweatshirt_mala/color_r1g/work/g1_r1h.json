@@ -1,0 +1,170 @@
+{
+ "params": {
+  "CAP": 1.08,
+  "STEEPZ": false,
+  "TP": 0.3,
+  "P0": 0.9,
+  "PT": 0.5,
+  "Q": 0.65,
+  "EXCL": 0.04,
+  "SIG_M": 0.45,
+  "DIL": 0.15,
+  "MIRW": 0.5,
+  "NP": 95.0,
+  "TR": [
+   0.05,
+   0.9
+  ]
+ },
+ "brow_img_left": {
+  "centre_ab": [
+   -8.054,
+   4.253
+  ],
+  "length_mm": 13.94,
+  "r1d_width_mm_median": 2.62,
+  "r1d_width_mm_max": 2.94,
+  "r1f_a_range": [
+   -1.12,
+   -15.06
+  ],
+  "g_a_range": [
+   -3.03,
+   -11.28
+  ],
+  "design_projected_mm2": 9.46,
+  "r1d_projected_mm2": 33.22,
+  "r1d_covered_projected_pct": 28.49,
+  "design_width_mm_median": 1.231,
+  "design_width_mm_max": 1.34,
+  "max_curvature_per_mm": 3.45,
+  "cut_faces": 332,
+  "skin_to_black_mm2_3d": 0.0,
+  "black_to_skin_mm2_3d": 39.68,
+  "grazing_black_to_skin_mm2_3d": 0.0
+ },
+ "brow_img_right": {
+  "centre_ab": [
+   9.764,
+   3.878
+  ],
+  "length_mm": 11.76,
+  "r1d_width_mm_median": 2.58,
+  "r1d_width_mm_max": 2.94,
+  "r1f_a_range": [
+   4.1,
+   15.87
+  ],
+  "g_a_range": [
+   4.74,
+   12.99
+  ],
+  "design_projected_mm2": 9.45,
+  "r1d_projected_mm2": 27.24,
+  "r1d_covered_projected_pct": 34.71,
+  "design_width_mm_median": 1.231,
+  "design_width_mm_max": 1.34,
+  "max_curvature_per_mm": 3.56,
+  "cut_faces": 406,
+  "skin_to_black_mm2_3d": 0.0,
+  "black_to_skin_mm2_3d": 28.468,
+  "grazing_black_to_skin_mm2_3d": 0.0
+ },
+ "brow_midline": {
+  "a_mid": 0.855,
+  "coef_c0..cDEG_side": [
+   3.5183,
+   0.001,
+   0.0272,
+   -0.0018,
+   -0.2549
+  ],
+  "rms_mm": 0.016
+ },
+ "brow_r1f_R_mm": 1.546,
+ "brow_profile": {
+  "R_mm": 0.67,
+  "widest_mm": 1.34,
+  "inner_end_width_mm": 1.206,
+  "tail_tip_width_mm": 0.67,
+  "peak_t": 0.3
+ },
+ "moustache": {
+  "mouth_centre_a": 1.556,
+  "moustache_centroid_a": 1.266,
+  "r1f_a_range": [
+   -9.1,
+   11.65
+  ],
+  "r1f_b_range": [
+   -19.01,
+   -12.06
+  ],
+  "r1f_height_centre_mm": 3.98,
+  "r1f_drop_below_corner_mm": 1.18,
+  "mouth_corners_ab": [
+   [
+    -6.83,
+    -17.64
+   ],
+   [
+    9.94,
+    -18.02
+   ]
+  ],
+  "lip_edge_b_centre": -15.78,
+  "design_clipped_to_r1f_projected_mm2": 2.467,
+  "design_half_width_mm": 8.39,
+  "design_thick_mm_centre_max_end": [
+   1.34,
+   1.76,
+   0.7
+  ],
+  "lower_edge_parabola": [
+   -15.7844,
+   -0.0224,
+   -0.0291
+  ],
+  "axis_a": 1.266,
+  "grid_a_flip_check": 0.016,
+  "design_projected_mm2": 23.73,
+  "r1d_projected_mm2": 69.16,
+  "r1d_covered_projected_pct": 33.77,
+  "max_curvature_per_mm": 3.68,
+  "cut_faces": 850,
+  "skin_to_black_mm2_3d": 0.511,
+  "black_to_skin_mm2_3d": 71.468,
+  "grazing_black_to_skin_mm2_3d": 0.013
+ },
+ "coverage_3d": {
+  "brows": {
+   "r1f_black_mm2": 94.104,
+   "r1f_black_still_black_pct": 27.58,
+   "skin_to_black_mm2": 0.0,
+   "black_to_skin_mm2": 68.148
+  },
+  "moustache": {
+   "r1f_black_mm2": 105.148,
+   "r1f_black_still_black_pct": 32.02,
+   "skin_to_black_mm2": 0.511,
+   "black_to_skin_mm2": 71.482
+  }
+ },
+ "final": {
+  "mesh": {
+   "faces": 1445886,
+   "open": 0,
+   "nonmanifold": 0
+  },
+  "bodies": 1,
+  "changed_mm2_total": 140.141,
+  "changed_mm2_other_labels": 0.0,
+  "label_pct": {
+   "skin": 13.83,
+   "black": 25.03,
+   "white": 57.03,
+   "red": 4.11
+  },
+  "seconds": 35.1
+ }
+}

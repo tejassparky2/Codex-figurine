@@ -12,3 +12,12 @@ mean-vertex labels. Run: TAILB=0 PT=0.5 HM_C=1.34 HM_MAX=1.76 HM_END=0.7. Tries:
 Checks: specks 15 merged (0.028 mm²); head sawtooth FAIL 2 spots 0.014 mm² (r1f 3). Faults: clay strands outside the
 shapes now skin (texture shows); image-right moustache end droops slightly (M_EXT=-0.5 shortens); brow inner ends moved
 out 1.9 / 0.6 mm.
+
+## r1h (coordinator, ~10 min): owner on r1g "Very bad i said to reduce little so it matches art"
+r1g took the art proportions literally (brows 1.34 mm, moustache 34 mm²) = far too thin. r1h = same g1_smooth.py,
+reduced only a little: `TAILB=0 PT=0.5 R_MM=1.05 GAPF=0.52 LEN_EW=1.55 HM_C=2.9 HM_MAX=3.2 HM_END=1.3 M_EXT=-0.3
+OUT=final_r1h.npz` (35 s) + h5_specks.py (18 pieces, 0.035 mm²) + h6_renders.py.
+Brows 2.1 mm max (r1f 2.94), length ~10.9 mm, 60 % of the r1f brow black kept; moustache 2.9/3.2/1.3 mm
+(r1f 3.98 centre), 62 % of the r1f moustache black kept, ends 0.3 mm shorter (no droop past the corner).
+Mesh 1,446,724 faces, 0 open, 1 body; only brows/moustache changed (78.5 mm²). work/g1_r1h.json.
+LESSON: "reduce a little so it matches the art" = keep ~60-75 % of the current feature, not the art's raw proportions.

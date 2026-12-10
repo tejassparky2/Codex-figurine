@@ -381,3 +381,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (seated_sweatshirt_mala): "For bust reduce the eyebrows and mustag so it looks like art" -> r1g: brows + moustache sized to the art (strands outside the new shape become skin).
 - 2026-12-10 (anime_elf_staff): on the customer hero "The head position don't match art?" -> answered with the art-angle render.
 - 2026-12-10 (anime_elf_staff): circled eyes art|model: "Please match eye shape, pupils and lashes close to the art and can we make hairs and eyebrows silver instead of white?" + circled raised-arm sleeve patch and belt middle.
+- 2026-12-10 (seated_sweatshirt_mala): on r1g "Bust Very bad i said to reduce little so it matches art" -> r1h.
