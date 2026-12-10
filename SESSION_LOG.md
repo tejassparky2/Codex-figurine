@@ -3058,3 +3058,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   pocket 5.31 mm2 -> black, R inner-lower eyeball -> white to the traced lower-lid crease 5.56, L outer pocket -> black
   0.87. Ran over its 10-min box; checks NOT re-run (4 checks, A10-black, islands, spike-tip scan) -> run before export.
   Known: tiny skin specks inside the R spike, white hairline at the L pocket edge (cleanup step).
+- 2026-12-10 anime A15 (work/figure_a15.npz; tools/a15_corner.py, a15_restore3d.py): L outer corner black|white line =
+  one smoothed cut on the A9 sphere silhouette, hairline gone. Checks: 4 checks 0.000 except L check3 0.693 mm2 = the
+  accepted A14 lash-clay pocket (by design); A10-black-now-skin 0.000 (2D+3D); islands 0.168 mm2 -> black; R lash edge
+  0.05 mm2 -> black. Sent face_front + corner. Waiting owner OK -> cleanup/gate/READY (ask first).
