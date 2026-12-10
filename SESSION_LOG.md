@@ -3003,3 +3003,14 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   (R 0.8 mm, 3 passes, NDOT -0.2 so the strand ridges and grooves vote together; with NDOT 0.5 the fringe stayed) on
   skin <-> moustache black near both mouth corners: L +0.69/-1.07 mm2, R +0.78/-1.62 mm2. Order: g1_smooth -> i2_tips ->
   i3_smooth_tips -> i5_specks -> i6_renders / i7_mouth. Sent; waiting for the owner's OK.
+- 18:50 owner: "Still color jagged just follow opposite side" (circles on both ends). Final chain for r1i:
+  g1_smooth (r1i params) -> i2_tips (raised clay tips) -> i5_specks -> `i4_sym_tips.py COPY=left RAD=5 INW=3.5`
+  (left end = own 3D-smoothed field + conforming cut: clean) -> `i9_mirror2d.py INW=6.5 RAD=7.5` (right end = FRONT-VIEW
+  2D mirror of the left silhouette, z-buffer visibility, SDF conforming cut; to-skin only above the shape's centre line
+  so the designed lower edge stays; small enclosed skin islands filled) -> i5_specks -> i6/i7/i8 renders. Sent.
+  FAILED on the way (numbers in chat): 3D majority filter (i3) left a fringe on strand grooves; 3D mirror + average (i4)
+  stayed ragged (mirror mismatch p50 0.6 mm); second 3D smoothing made blobs and region-edge steps; growing onto raised
+  clay over a 5.5 mm region painted the upper lip (closing filled the notch under the overhang).
+  LESSON: on strand-carved clay, cut colour edges from a smooth 2D front-view shape (z-buffer visible faces), not from
+  per-face 3D labels; mirror the good side in 2D when the owner asks for symmetry.
+- Anime: owner circled 5 spots on A4 V1 (orb, ribbon, both eyes, chest, shoulder; no words). A5 worker running (A5_BRIEF.md).

@@ -17,7 +17,7 @@ SC = job.s0()["scale"]; mi = json.load(open(job.JOBD / "intake/measure.json"))["
 C = V[F].mean(1); q = C - o; a, b = q @ eu, q @ ev
 N = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); A = 0.5 * np.linalg.norm(N, axis=1); N /= 2 * A[:, None] + 1e-12
 out = {}
-for nm, key, sg in (("img_left", "left_uv", -1), ("img_right", "right_uv", 1)):
+for nm, key, sg in [t for t in (("img_left", "left_uv", -1), ("img_right", "right_uv", 1)) if t[0] in os.environ.get("SIDES", "img_left,img_right")]:
     cn = np.array(mi["mouth"][key]) * SC
     reg = (np.hypot(a - cn[0], b - cn[1]) < RAD) & (sg * (a - cn[0]) > -INW) & (b > cn[1] - BLO)
     pool = np.flatnonzero(np.hypot(a - cn[0], b - cn[1]) < RAD + 1.0)
