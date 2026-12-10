@@ -13,6 +13,7 @@ Check this list at the start of each month; add what is new, with a one-line ver
 | 2026-12-10 | SAM 3 / 3.1 (Meta, facebookresearch/sam3, text-prompt segmentation) | masks from the APPROVED ART by words ("eyelash", "eyebrow", "gold trim", "buckle") -> automatic art-vs-render check (T9) and exact 2D feature shapes | TEST after PartField (same torch venv). Checkpoint needs a Hugging Face access request (owner accepts the SAM licence). 4 GB VRAM may be tight |
 | 2026-12-10 | MeshLib (Python bindings) | fast decimate / remesh / boolean | Maybe: only if a mesh step is slow; our time is rounds |
 | 2026-12-10 | CuMesh / TorchMesh / DiGeo (GPU mesh, torch) | GPU remesh / geodesics | Skip for now |
+| 2026-12-10 | Bambu Studio Texture-to-Color (since 2.7.1; we have 2.9.2) | GUI: GLB/OBJ/FBX texture -> colour painting; 1-32 colours (clustering), Boundary Smoothness 0-10, Gap Area 0-5 % (merges small regions), filament matching / CMYKW mixing | TEXTURE ONLY (no clay/geometry), so faces get the same off-clay lashes as our texture step; GUI only (no CLI documented); Draco GLB unsupported (Tripo GLBs may be Draco). Use at most as a 5-min look at a new model's clothes blocks; not for faces. Owner link wiki.bambulab.com/en/software/bambu-studio/texture-to-color |
 Main lesson stands: our time goes on rounds, not on tools (docs/PROVEN_METHODS.md T7-T9).
 
 ## Updating (owner 2026-12-10: "always update all tools we using to lastest versions")
