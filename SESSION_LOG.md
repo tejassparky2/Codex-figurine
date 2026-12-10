@@ -2973,3 +2973,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime A2b: natural grip OK, but D-flat visible at y270 + tan plates of the old rod; -> A2c round 4.0 rod + hidden shoulder key, A2d strength add-ons in parallel.
 - 2026-12-10 anime A2d done: hair tips >= 3.5 mm² (shells, tips 0.5 mm blunter), ears OK, skirt/cape thickened inside; sheets still fail on free span.
 - 2026-12-10 anime A2c done (round 4.0 rod, round 4.3 sockets, hidden collar stop + key, clean fists, coupon a2c). A3 started: union A2d add-ons, decimate, colour figure (hair white, gems gold default) + staff.
+- 2026-12-10 anime A3: geometry final (1 body, 1.0 M), first colour pass; eyes from texture rejected by coordinator (double lash, specks) -> A3b eyes/brows on the sculpt running.
