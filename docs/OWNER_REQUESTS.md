@@ -418,3 +418,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10: "Create 3 folder 1 claude 3d model color 2 codex 3d model color 3 gemini 3d model color Only put tripo model and art of anime one this and family of 6"
 - 2026-12-10 (A17h wand, circles, no words): on the ref, the ribbon tied OVER the moon base at the left and hanging down; the ref neck (gold collar under the moon, long slim gold cylinder, ring band at the bottom into the red). On ours: the red wrap band + ring stack. -> no red band round the neck: ribbon loops over the moon base on the left; neck slimmer like the ref.
 - 2026-12-10: "Customer wants red on button can make it white will paint red" -> shoulder button prints WHITE, owner hand-paints red (owner choice; area goes in the print notes).
+- 2026-12-10: "3 buttons" (circled collar-front gem, raised-arm cuff gem, shoulder button) -> all 3 print white, owner paints red.
