@@ -10,3 +10,16 @@ Check this list at the start of each month; add what is new, with a one-line ver
 | 2026-12-10 | Texture to Filament / Chroma 3MF (Blender add-ons) | texture -> paint_color 3MF | Same as our texture step, which is not the slow part; skip |
 | 2026-12-10 | Meshy multi-color print API | hosted, paid | Skip (our export already does this) |
 Main lesson stands: our time goes on rounds, not on tools (docs/PROVEN_METHODS.md T7-T9).
+
+## Updating (owner 2026-12-10: "always update all tools we using to lastest versions")
+1. Apps: `winget list --upgrade-available`, then `winget upgrade --id <id> --silent --accept-package-agreements`
+   (BlenderFoundation.Blender, SoftFever.OrcaSlicer, Bambulab.Bambustudio, Git.Git, OpenJS.NodeJS.24).
+   Snapmaker Orca is not in winget: compare `C:\Program Files\Snapmaker_Orca\snapmaker-orca.exe` with
+   github.com/Snapmaker/OrcaSlicer/releases.
+2. e3d venv: `pip freeze > backup.txt`; `pip install -U <outdated>`; run all 7 selftests; roll back only a package
+   that breaks a selftest (`pip install pkg==old`) and log it here.
+3. Never while a worker or gate uses that venv/app. Re-run `selftest_gate.py` after a slicer update.
+
+| Date | Updated | Result |
+|---|---|---|
+| 2026-12-10 | Snapmaker Orca 2.4.2 (latest), Bambu Studio 2.9.2.65 (latest): no change. Blender 5.3.0->5.3.1, OrcaSlicer 2.4.2->2.5.3, Node 24.11->24.22 started. e3d pip (37 outdated incl. numpy 2.5, trimesh 5, pillow 13, manifold3d 4) + Git: after the running workers finish | pending |
