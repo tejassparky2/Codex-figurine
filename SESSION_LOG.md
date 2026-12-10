@@ -2968,3 +2968,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 bust r1d done: all circled strands black via top-hat strand energy (band-pass failed: creases), curls traced from below. hair_edge OK; sawtooth 3 flecks. Sent to owner.
 - 2026-12-10 anime: owner chose STAFF SEPARATE, "fit perfectly" -> A2 brief (split, D-keyed rod + sockets, clearance from a fit coupon).
 - 2026-12-10 bust r1e started (owner: r1d ragged, "not smooth and even"): smooth designed outlines covering the strands. Anime A2 running (staff separate, keyed sockets, fit coupon).
+- 2026-12-10 anime A2 done: staff separate + D-socket (0.15) + fit coupon; sleeves rejected (look like mugs), flat visible from the right -> A2b running.
