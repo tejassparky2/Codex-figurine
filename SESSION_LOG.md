@@ -2977,3 +2977,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime A3b: iris on the sculpted dish + catchlight good; lash rim, brows (5.3 vs 11.0 mm²) still wrong -> A3c running.
 - 2026-12-10 owner: bust r1e OK except pupil sizes differ -> r1f running; anime gems print gold.
 - 2026-12-10 anime A3c: brows match (9.9/11.0), R eye white strip back; relief-mask lashes ragged with holes -> A3d designed lashes on the sculpt running. Bust r1f (equal pupils) running.
+- 2026-12-10 bust r1f: pupils equal (visible iris 5.47 / 5.58 mm², 2.1 % vs 13.4 %), nothing else changed; sent to owner.
