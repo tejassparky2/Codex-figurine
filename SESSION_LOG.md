@@ -3034,3 +3034,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   surface): outer wings both eyes + R inner lid ridge black. NOT fixed: L inner lid white strip on the ridge (eyeball
   mask swallowed it; a fit pushed black into R sclera, discarded), L brow inner tip (0.04 mm2 only). Sent a8_face_front.
   PartField: skip. SAM 2.1 runs in .venvs/partfield. e3d pip upgrade + 7 selftests started.
+- 2026-12-10 anime A9 (work/figure_a9.npz, 2.806 M faces, 0 open; tools/a9_clay.py): family eyeball sphere fit
+  (0.2 mm; eye_R seeded from mirrored eye_L, sclera points only) + brow_trace.trace whole brows (plateau core + hole
+  fill: the watershed snapped to sculpted hair grooves). Clay-check render empty. L eye upper-outer white triangle lies
+  ON the eyeball sphere (0.1 mm) -> stays white unless owner says black. OpenCV 5.1: cast to float64 before
+  cv2.Laplacian. SAM cross-check skipped (sam_lift.py hard-codes family eye positions).
