@@ -2967,3 +2967,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime A1 done: staff rebuilt 4.5 mm fused through both fists, orb (was a loose shell) fused, ribbon fused; fragile 5 FAIL -> 2 (cape/skirt sheet spans). NO 4-head pause plan for 6 colours at any tilt; merge scan in A1_REPORT.md; asking the owner which look change to accept.
 - 2026-12-10 bust r1d done: all circled strands black via top-hat strand energy (band-pass failed: creases), curls traced from below. hair_edge OK; sawtooth 3 flecks. Sent to owner.
 - 2026-12-10 anime: owner chose STAFF SEPARATE, "fit perfectly" -> A2 brief (split, D-keyed rod + sockets, clearance from a fit coupon).
+- 2026-12-10 bust r1e started (owner: r1d ragged, "not smooth and even"): smooth designed outlines covering the strands. Anime A2 running (staff separate, keyed sockets, fit coupon).
