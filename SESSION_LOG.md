@@ -2999,3 +2999,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Anime A4 worker done (A4_REPORT.md): liner on iris top, belt/buckle, sleeve patch, silver-hair mask; V1 white+gold vs
   V2 silver+silver sent. Lash spikes / lower lashes not done (need geometry).
 - Next: owner answers (bust OK? anime V1 or V2? eyes OK?). Print files only after OK.
+- 18:20 owner on the r1i right tip: "This side jagged". `color_r1g/i3_smooth_tips.py` = 3D area-weighted majority filter
+  (R 0.8 mm, 3 passes, NDOT -0.2 so the strand ridges and grooves vote together; with NDOT 0.5 the fringe stayed) on
+  skin <-> moustache black near both mouth corners: L +0.69/-1.07 mm2, R +0.78/-1.62 mm2. Order: g1_smooth -> i2_tips ->
+  i3_smooth_tips -> i5_specks -> i6_renders / i7_mouth. Sent; waiting for the owner's OK.
