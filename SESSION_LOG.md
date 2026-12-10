@@ -3084,3 +3084,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   modelled in Blender, unioned. LESSON (PROVEN T12): separately printed props (wands, staffs, swords, signs) = design
   them in Blender from the reference in ONE pass (shape list from the ref, proportions as fractions); never several
   numpy edit rounds on the Tripo prop mesh (A17 -> A17c cost ~1.5 h).
+- 2026-12-10 anime A17d: wand fully designed in one parametric Blender script (tools/a17d_wand.py -> a17d_build.py, Manifold, pocket=plug), fit r 2.000 both sockets, overlap 0.00002 mm3, sweep 1/1, coupon_a17d. Not sent: looks CAD (flat moon, washer bow, stick tails) + red ring tab above the upper fist. A17e: bevels, upright loops, curved tails, hide tab, fix thin spots.
