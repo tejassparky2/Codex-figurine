@@ -387,3 +387,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (anime, circles on upper lash spikes + outer lower lids): "Even clay geometry not colored properly on eyes" -> colour every sculpted lash ridge black, following the clay.
 - 2026-12-10 (anime A5, circles on both outer eyes): "So much jagged please follow the clay geometry" -> A6: black edge = clay relief foot line (A6_BRIEF.md).
 - 2026-12-10: "Making model taking a full day I want to speed up it i can't wait full day for model while printer is idel"
+- 2026-12-10 (anime A6, circles: top of L liner, L lower-outer, R outer corner, R lower): "Don't need extended one follow until the clay has" -> black ONLY on clay relief, whole eye, no designed extensions.
