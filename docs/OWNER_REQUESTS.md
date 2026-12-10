@@ -392,3 +392,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10: "Always use learning from preview models which we spent day fixing" -> PROVEN_METHODS: precedent table in every brief, T0 grey clay first, C11 moustache, C12 reduce a little, T6 cached copies.
 - 2026-12-10: "Look how we can speedup what gemini and Codex gave and see how we can achieve quickly don't overdo" -> PROVEN_METHODS T7 one chain script, T8 geometry locks once, T9 approved_match loop before sending.
 - 2026-12-10: "Like just tracking the clay and coloring taking this huge time I can't understand I think we are overdoing everything" -> stop polishing below print resolution; 1 face + 1 body render; short reports.
+- 2026-12-10: "Bust wanting for customer to approve should we use rust to fastup things?" -> bust waits on the CUSTOMER (do not ask the owner again); Rust: no (time is rounds, not compute).
