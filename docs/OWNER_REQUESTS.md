@@ -432,3 +432,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10: "why its rotated wieredlly dont unnsessarly increase print time"; "tilt is ok to block supoort from face but why its rotated when no pause".
 - 2026-12-10/11: "touching ear is not a problem"; "ok do it quick" (join the forehead hair lock, tilted file).
 - 2026-12-11 on bust v2 READY: "why its upfront and not tilited as i showed you in scrennshot for now i will tilt myself dont do for this now" -> next time match the owner's own tilt from his screenshot/G-code (ask the angle) before sending.
+- 2026-12-11: "what to set support z for easy support removal so support wont sit drank even if i print upfront" -> "give with this support settings upfront lets see".
