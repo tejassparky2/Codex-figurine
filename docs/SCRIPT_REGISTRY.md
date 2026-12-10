@@ -79,3 +79,5 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Neckline rib traced to its crease | ssm r1 | |
 | Art-thin brows on a thick sculpted pad | cgr, ssm | owner picks: whole pad vs designed thin band on the pad |
 | One shared library for the copied tools (palette from JOB.yaml) | all | the copies above differ only in palette constants; merging them is the next speed-up |
+
+| SAM 2.1 object lift (C13) | `projects/family_70th_birthday/color/sam_lift.py`, `apply_sam.py`; Gemini `Codex-figurine/neon works/pipeline/sam2_lift.py` | family 70th r9, Gemini couples | needs torch (reinstall 2026-12-10) |
