@@ -67,3 +67,4 @@
 - [Keep tools latest](keep-tools-latest.md) — owner 2026-12-10: update every tool to latest; winget apps + e3d pip with freeze backup + 7 selftests; never mid-run
 - [Anime sculpted eyes A-Z](anime-sculpted-eyes-method.md) — docs/ANIME_METHOD.md: eyeball sphere white, lash clay all black, 6 checks, never undo accepted regions (owner "workable" 2026-12-10)
 - [READY files fast](ready-files-fast.md) — print-ready on an accepted model = me: export + tilt_project + ONE check_ready slice, minutes; name the job back first (owner 2026-12-10)
+- [Fragile check once](fragile-check-once.md) — fragile-parts check on EVERY job, once, after the owner OKs the look, before READY; report each thin feature with numbers (owner 2026-12-11)

@@ -122,6 +122,7 @@ How to read it:
 | 6.3 | Print notes state the tilt and the pause heights at that tilt. | CLAUDE.md |
 | 6.4 | Before calling anything done: render the EXPORTED file from every side and show large face close-ups. | MEM/verify-before-declaring-done |
 | 6.5 | Never sign off from `colorize_3mf.py --preview` or from slicer screenshots. | EXP-020; CLAUDE.md |
+| 6.6 | **Fragile-parts check: ALWAYS, ONCE per job**, right after the owner approves the model's look and before any READY file: `fig.py gate --fragile --slice` (or `fragile_gate.py`, with supports, at the print tilt). Fix what fails (glasses, locks, strands: docs/FRAGILE_PARTS.md), then report every thin feature in plain words with numbers: joined %, free span, thinnest section, reach (bust mala example: 100 % joined, 0 mm free, >= 12 mm2, reach 3.7 mm). Not repeated on every colour round; repeat only if the geometry changes. | Owner 2026-12-11 (after "The bust's Mala is strong and won't break?"): "Always run this all check fragile parts check only once after art approved" |
 
 ## 7. Previews for the customer
 
