@@ -2981,3 +2981,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 owner OK on bust r1f pupils; hero/art/turnaround sent (f6_hero.py). Owner asked why anime is slow: lash rounds A3-A3d each failed on the eyes; A3d told to finish in 10 min.
 - 2026-12-10 anime A3d: designed lashes clean and matching (20.3 / 20.2 mm²), 3 spikes each; refine-before-cut finding. A3e (15 min) cleans 3 small eye spots.
 - 2026-12-10 bust: owner wants brows + moustache reduced to the art -> r1g running (25 min).
+- 2026-12-10 anime A3e: R tab + eye-white slivers fixed; L spike flecks visible only from the side remain. Preview sent to owner.
