@@ -12,6 +12,11 @@ Owner, 2026-12-08: "Please don't keep forgetting things what we got from so many
   - "Report only" is not a reason when a proven fix exists. Apply the fix, measure it, and show it on renders.
 - Experimental tools stay opt-in, each marked "owner OK first" below. Everything else is the default.
 - After every round, add or update the row with numbers when something new is proven or fails.
+- **Owner 2026-12-10: "Always use learning from previous models which we spent day fixing".** Every brief starts with a
+  PRECEDENT TABLE: each feature of the new model (eyes, lashes, brows, moustache, beard, buttons, trims, buckle, base)
+  -> the earlier job that solved it -> its script and numbers (from this file + SCRIPT_REGISTRY). A feature with no
+  precedent is a GAP: say so to the owner before round 1. When a job ends (or a round costs > 2 owner circles), its
+  lesson becomes a row here the same day.
 
 Detail and sources:
 - `projects/couple_green_saree/color_r1/LESSONS.md` (every job, per feature, ranked);
@@ -31,6 +36,8 @@ Detail and sources:
 | C1 | Every edge | Trace to the SCULPT crease (conforming, watertight cut). Where there is no crease, draw a designed line (plane cut or csmooth). Render each change next to the grey sculpt. | family 70th r14/r15; docs/SCULPT_TRACE_METHOD.md |
 | C2 | Eyes, Pixar | RULES 4.9: white socket, BIG black iris, one catchlight on the art's side (both eyes the same), thick upper lash. | owner prints in style_reference/ |
 | C2b | Eyes, anime / sculpted lashes | FIRST check the grey clay: if Tripo SCULPTED the lashes (spikes, lower bumps, lid ridge), black = ONLY the clay relief: face-frame height map (80 px/mm), relief = h - grey_opening 0.7 mm, smooth SDF + conforming cut, hidden spike sides from nearest face. NO designed liner width, NO art strokes, NO texture lashes (texture lashes sit beside the clay). Same for any sculpted moustache/beard tip: 2D front-view SDF of the clay shape. Start from `projects/anime_elf_staff/work/tools/a6_probe.py` + `a6_eyes.py` (A7). | anime_elf_staff A1-A5 failed 5 owner rounds (designed/texture lashes: "jagged", "follow the clay"); A6/A7 clay-traced; bust r1i moustache (i9_mirror2d.py) |
+| C11 | Sculpted moustache / beard tips | Colour by the CLAY shape in a 2D front view (z-buffer-visible faces), Gaussian-smooth, SDF, conforming cut, fill small skin islands. Symmetry wanted: mirror the clean side in 2D about the mouth centre (`projects/seated_sweatshirt_mala/color_r1g/i9_mirror2d.py`). Per-face 3D labels, 3D majority filters and 3D mirroring all left jagged fringes. | bust r1i (owner: "Still color jagged just follow opposite side" -> fixed) |
+| C12 | "Reduce so it matches the art" | Keep ~60-75 % of the shape, never the art's raw proportions. | bust r1g "Very bad", r1h OK |
 | C3 | Eyes, semi-real | RULES 4.10, designed in each face frame with glasses hidden: iris 0.8 x opening (0.58 x + 0.4 mm lash under 1.8 mm), clipped by the lids, no catchlight. Mirror the SHAPE, never the iris offset: same gaze = both irises shifted the same way (centred when the art looks at the camera), white on BOTH sides. Lash = designed constant-width band (0.40-0.45 mm, square ends), never the serrated lid sculpt. Start from `projects/couple_green_saree/color_r1e/e2_eyes.py`. Brows: match the ART shape (thin arched brows stay thin, >= 0.42 mm), not texture blobs. | LESSONS #2; couple_green_saree r1d was wall-eyed (mirrored offset), fixed in r1e; owner approved the groom r1e eyes |
 | C4 | Mouth | Lips skin, no black inside, one teeth crescent if teeth show. | RULES 4.3 |
 | C5 | Hair, brows, beard edges | Min-cut on the creases, then csmooth (sigma 0.35-0.5). Brows on the clay plateau including the pad walls. Then `hair_edge_score`, and `face_trace.py --polish-only` if it flags. | couple r6-r8: notches 81 -> 0 |
@@ -60,6 +67,8 @@ Detail and sources:
 ## Speed (owner 2026-12-08: "keep improving and speeding up")
 | id | what | default method |
 |---|---|---|
+| T0 | Look at the grey clay FIRST | Before any colour: a grey-clay sheet of every face feature (and buttons/buckles) at yaw 0/+-35, next to the art. Mark each feature SCULPTED (colour by relief: C2b, C6, C11) or SMOOTH (designed: C2, C3). The anime lost ~5 owner rounds by designing over sculpted lashes. |
+| T6 | Cached copies | A parameter change that "does nothing" = check stale intermediate copies first (bust i5_specks kept a premerge copy that undid every g1 rerun). Scripts that keep a copy must refresh it. |
 | T1 | First pass covers every designed feature | Before round 1, list every designed feature (eyes, brows, lash, glasses, jewellery, borders, bindi, nath) with its PROVEN row and do them all in the first colouring pass. Each round that only discovers the next feature costs 1-2.5 h (couple_green_saree: r1b -> r1f). |
 | T2 | Small change = small round | A change to one feature: crop-local fix, crop renders at >= 50 px/mm, then ONE export + gate + sweep at the end. Target 30-45 min. No variant zoo: at most 2 tries per method, then the next method. |
 | T3 | Coordinator sweep before the worker's final | The coordinator runs `color_r1d/coord_sweep.py`-style close-ups (50 px/mm faces, wrists, body sheets) on the worker's mid-round npz, so faults come back inside the round, not as a new round. |
