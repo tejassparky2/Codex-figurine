@@ -1,0 +1,28 @@
+seated_sweatshirt_mala BUST 130 mm - Snapmaker U1 - READY file (2026-12-10)
+File: models/print_ready/Bust-130mm-U1-tilt45-READY.3mf
+Source: color_r1g/final_r1i_ready.npz = owner-picked r1i (reduced brows, mirrored moustache tips). Paint is identical
+        to r1i (0 faces changed); only 21 slicer-weld micro edges were collapsed (max vertex move 0.0007 mm).
+
+Size (model, upright): W x D x H = 112.67 x 89.55 x 130.00 mm
+On the plate at the tilt:            112.7 x 126.0 x 141.1 mm, centre (135.5, 136.0)
+
+TILT: -45 deg about X, face to the sky (4 colours, 0 stops -> tilt rule: 0-2 stops = tilt 45 face up).
+PAUSES: NONE (0 M600 in the check slice). No filament swaps during the print.
+
+Heads (filament -> head):
+  T1  Pure White   #FFFFFF  sweatshirt, eye whites          z  0.0 - 120.4 mm at the tilt
+  T2  Red          #BB1D11  mala beads + string, flat bindi z 50.0 - 126.2 mm
+  T3  Matte Beige  #B79A77  skin                            z 60.9 - 129.6 mm
+  T4  Black        #0E0E10  hair, brows, moustache, irises/lash z 64.4 - 141.1 mm
+
+Settings (owner template Family70-Grandpa-U1.3mf): 0.16 mm layers for the WHOLE print (881 layers, all 0.16),
+gyroid 10 %, 3 walls, tree(auto) supports anywhere, threshold 30 deg.
+Support ENFORCER painted on the flat bust bottom: 28,687 faces, 5,788 mm2 (rule 5.12).
+
+Hand-paint: NONE (0 mm2).
+
+Slicer check (Snapmaker Orca CLI, headless, owner settings; scripts/check_ready.py): PASS
+  estimated print time 15 h 14 min
+  filament: T1 White 121.05 g, T2 Red 10.47 g, T3 Matte Beige 37.86 g, T4 Black 40.93 g = 210.3 g
+  805 tool changes; tree-support "lost branch" warnings: none reported.
+Not opened in the Snapmaker Orca GUI: check the supports there before printing.
