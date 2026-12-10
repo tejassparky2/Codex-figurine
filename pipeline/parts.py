@@ -440,8 +440,11 @@ def check_part(part, max_bodies=1):
         rep["problems"].append(f"volume {vol:.1f} mm3 is not positive (inside out or empty)")
     try:
         import manifold3d as m3
-        st = m3.Manifold(m3.Mesh(vert_properties=np.ascontiguousarray(V, np.float32),
-                                 tri_verts=np.ascontiguousarray(F, np.uint32))).status().name
+        try:
+            st = m3.Manifold(m3.Mesh(vert_properties=np.ascontiguousarray(V, np.float32),
+                                     tri_verts=np.ascontiguousarray(F, np.uint32))).status().name
+        except Exception as e:            # manifold3d >= 4.0 raises ManifoldError instead of returning a status
+            st = type(e).__name__ + ": " + str(e).replace(" ", "")
         rep["manifold"] = st
         if st != "NoError":
             rep["problems"].append(f"manifold3d status {st}")

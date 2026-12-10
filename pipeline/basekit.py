@@ -49,6 +49,14 @@ class BaseError(RuntimeError):
 
 
 # ---------------------------------------------------------------- figure footprint
+
+def _round_q(n):
+    """manifold3d >= 4.0: offset(..., quality=CircularQuality); 3.x: circular_segments=n."""
+    import manifold3d as m3
+    if hasattr(m3, "CircularQuality"):
+        return {"quality": m3.CircularQuality.for_divisions(n, 360.0)}
+    return {"circular_segments": n}
+
 def measure_fit(V, F, ppm=4.0):
     """Bounds, the flat-bottom contact patch and the top-down silhouette of a standing figure (x right, y back)."""
     import cv2
@@ -170,7 +178,7 @@ def min_stroke_mm(cs, step=0.05, limit=1.5, loss=0.05):
         return 0.0
     d = step
     while d < limit:
-        op = cs.offset(-d, m3.JoinType.Round, circular_segments=16).offset(d, m3.JoinType.Round, circular_segments=16)
+        op = cs.offset(-d, m3.JoinType.Round, **_round_q(16)).offset(d, m3.JoinType.Round, **_round_q(16))
         if op.area() < (1 - loss) * a0:
             return round(2 * d, 2)
         d += step
@@ -222,7 +230,7 @@ def build(fit, spec=None, log=print):
 
     def rrect(w, h, r):
         r = max(min(r, w / 2 - 0.01, h / 2 - 0.01), 0.05)
-        return m3.CrossSection.square([w - 2 * r, h - 2 * r], True).offset(r, m3.JoinType.Round, circular_segments=64)
+        return m3.CrossSection.square([w - 2 * r, h - 2 * r], True).offset(r, m3.JoinType.Round, **_round_q(64))
 
     def slab(cs, z0, z1):
         return cs.extrude(z1 - z0).translate([0, 0, z0])

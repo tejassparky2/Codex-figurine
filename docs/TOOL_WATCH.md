@@ -26,4 +26,6 @@ Main lesson stands: our time goes on rounds, not on tools (docs/PROVEN_METHODS.m
 
 | Date | Updated | Result |
 |---|---|---|
-| 2026-12-10 | Snapmaker Orca 2.4.2 (latest), Bambu Studio 2.9.2.65 (latest): no change. Blender 5.3.0->5.3.1, OrcaSlicer 2.4.2->2.5.3, Node 24.11->24.22 started. e3d pip (37 outdated incl. numpy 2.5, trimesh 5, pillow 13, manifold3d 4) + Git: after the running workers finish | pending |
+| 2026-12-10 | Snapmaker Orca 2.4.2 (latest), Bambu Studio 2.9.2.65 (latest): no change. Blender 5.3.0->5.3.1, OrcaSlicer 2.4.2->2.5.3, Node 24.11->24.22 started. e3d pip: 37 packages upgraded (trimesh 5.2.4, scipy 1.18.1, pillow 13.0, matplotlib 3.11, reportlab 5.1, networkx 3.7 ...). Git still to do | 7/7 selftests PASS |
+| 2026-12-10 | numpy | pip pulled 2.6.0rc1 (pre-release); cupy 14.2 + numba 0.68 need < 2.6 | PINNED numpy 2.5.5 (latest stable) |
+| 2026-12-10 | manifold3d 4.0.0 | API break: ManifoldError raised instead of status(); offset(circular_segments=) -> quality=CircularQuality.for_divisions(n, 360); FillRule removed | ROLLED BACK to 3.5.5. parts.py + basekit.py made 4.x-ready (try/except, _round_q); FillRule still to port before upgrading |
