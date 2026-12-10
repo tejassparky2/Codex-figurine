@@ -27,6 +27,9 @@ def shot(yaw, elev=8, px=1100):
     sh = 0.55 + 0.30 * np.abs(n @ d) + 0.2 * np.clip(n @ L, 0, 1)
     img = np.full((len(org), 3), 246.0); img[hit] = np.clip(CC[pid] * sh[:, None], 0, 255)
     return Image.fromarray(img.reshape(px, px, 3).astype(np.uint8))
+import sys as _s
+if len(_s.argv) > 1:
+    shot(float(_s.argv[1]), float(_s.argv[2]), 1300).save(_s.argv[3]); print("ok one"); raise SystemExit
 W = Image.new("RGB", (2200, 1100), "white")
 W.paste(shot(0), (0, 0)); W.paste(shot(-35), (1100, 0))
 W.save("renders/bust_on_base.png"); print("ok", lo.round(1), hi.round(1))
