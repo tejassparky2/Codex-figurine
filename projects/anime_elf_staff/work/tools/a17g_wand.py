@@ -1,0 +1,173 @@
+"""A17g: no slanted stem (moon sits in the block top, buried >= 1 mm), orb 0.3 mm clear of the moon inner edge (no tangent slivers), from A17f: ref neck (turned gold baluster + red ribbon wrap with a small side knot, no loop bow), orb sunk 0.5 into the moon, cap plug r 1.1 (no 0.4 wall). From A17e (soft look: plump lens moon, upright rounded bow loops, rounded S tails, no ring segment) from A17d. A17d wand, fully DESIGNED in Blender (owner: "make in Blender ... like the stone-letter base ... make sure hand fits").
+One parametric bpy script: every size is a named number below, every part a primitive / extruded outline, placed in the
+staff frame (a2c_frame.json: axis m + t d, U = body side, B) and the moon/bow frame (a17d_frame.json). No Tripo mesh.
+One STL per PART in work/a17g_parts/ (+ parts.json with colour per part); a17d_build.py unions them with Manifold
+(pocket = plug: red parts minus gold), cuts the key notch, labels by part and runs the fit checks.
+    blender --background --factory-startup --python tools/a17d_wand.py      (cwd work/)"""
+import bpy, bmesh, json, math, os
+from mathutils import Matrix, Vector
+G = json.load(open("a2c_frame.json")); FR = json.load(open("a17d_frame.json"))
+# ---------------- every size (mm, t = position along the staff axis) ----------------
+ROD_R = 2.0            # rod in the sockets (sockets 2.15 = 4.3 mm)
+SHAFT_R = 2.25         # visible shaft above the upper fist (as A17b/c)
+T_TIP = G["t_tip"]     # -53.57: bottom end
+T_SEAT = G["t_seat"]   # 26.22: landing on the upper fist
+LEN = 141.94
+CAP_L = 0.05 * LEN; CAP_GROOVE_R = 1.7; CAP_RING = (3.6, 4.6)      # gold cap: dome + one raised ring between grooves
+CAP_PLUG_R = 1.1       # A17f: red wall round the plug 0.9 mm (A17e r 1.6 left 0.4)
+ORB_GAP = 0.3          # A17g: orb kept 0.3 mm clear of the moon inner edge (A17f contact left tangent slivers)
+ORB_SINK = 0.5         # A17f: orb 0.5 mm deeper into the moon cradle (thin sliver at the contact)
+# A17f turned neck (owner ref): (r, t) profile from the shaft top up; rounded corners NECK_FIL
+NECK_PROF = [(0.0, 49.0), (1.2, 49.0), (1.2, 49.85), (2.25, 49.85),   # A17g: neck sits on the shaft top (coplanar, same polygon) + r 1.2 plug (red wall 1.05)
+              (3.3, 51.0), (3.7, 51.2), (3.7, 52.3), (3.0, 52.5), (3.0, 61.0), (3.55, 61.15), (3.55, 62.05), (2.4, 62.2), (2.4, 65.2), (3.35, 65.3), (3.35, 67.2), (2.0, 67.4), (0.0, 67.4)]   # A17g: block top +0.3 -> moon bottom (t 66.2 near the axis) buried >= 1 mm
+NECK_FIL = 0.3; NECK_BANDS = ((58.7, 3.0, 0.32), (59.9, 3.0, 0.32))   # two thin ring bands near the top (t, R, r)
+WRAP_T0, WRAP_T1, WRAP_R, WRAP_FIL = 62.3, 65.1, 3.6, 0.5            # red ribbon wrap (1.2 x neck dia, 2.8 tall)
+KNOT2_R, KNOT2_OUT = 1.45, 3.9                                         # small knot on the viewer's left of the wrap
+RING = False          # A17e: no ring segment (showed above the upper fist); the shaft shoulder (r 2.0 -> 2.25) on the landing is the stop
+T_COLLAR = 88.37 - 0.27 * LEN; COLLAR_R, COLLAR_H = 2.95, 1.5         # gold collar band at 0.27
+T_FLARE, FLARE_R, FLARE_H = 54.2, 3.1, 1.8                            # gold flare band
+BULGES = ((58.6, 2.75, 0.85), (61.3, 2.55, 0.75))                     # gold neck rings (t, major R, minor r)
+T_NTOP = 62.8; NECK_R = 2.25                                           # gold neck cylinder T_COLLAR..T_NTOP
+STEM_R, OSTEM_R = 2.0, 1.4                                             # neck->moon stem, moon->orb stem
+MOON_T, MOON_BEV, MOON_SEG = 3.6, 1.25, 6               # lens section: rim edges rounded 1.25 mm                                            # broad flat moon: thickness, bevel
+KNOT_R = 2.3; LOOP_R, LOOP_r, LOOP_SX, LOOP_SY, LOOP_SZ, LOOP_DOWN = 3.2, 0.85, 1.3, 1.0, 1.2, 16.0   # bow: torus loops facing the viewer
+TAILS = ((25.0, 3.0, 1.7, -0.45), (28.0, 8.5, 2.1, 1.1))   # A17g: inner edges r 3.8 (clear of the collar disk r 3.55), bands 0.05 apart in depth, tops in the knot
+TAIL_W0, TAIL_W1, TAIL_T, NOTCH, PRONG, TAIL_BEV, TAIL_S = 3.6, 3.0, 1.5, 1.6, 0.8, 0.55, 1.0   # rounded edges, S amplitude
+# -------------------------------------------------------------------------------------
+m, d, U, B = (Vector(G[k]) for k in ("m", "d", "U", "B"))
+O = Vector(FR["O"]); RORB = FR["R_ORB"]; EL, UPC, NC, NF, K0 = (Vector(FR[k]) for k in ("e_lat", "up_c", "n_c", "n_f", "K0p"))
+os.makedirs("a17g_parts", exist_ok=True)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+PARTS = {}
+def M4(ex, ey, ez, o):
+    M = Matrix.Identity(4)
+    for i in range(3): M[i][0], M[i][1], M[i][2], M[i][3] = ex[i], ey[i], ez[i], o[i]
+    return M
+AX = lambda t: M4(U, B, d, m + d * t)                     # staff frame at height t
+CRES = M4(EL, UPC, NC, O); BOWF = M4(EL, UPC, NC, K0)
+def finish(ob, M, colour):
+    bpy.context.view_layer.objects.active = ob; bpy.ops.object.select_all(action="DESELECT"); ob.select_set(True)
+    ob.modifiers.new("tri", "TRIANGULATE")
+    for md in list(ob.modifiers): bpy.ops.object.modifier_apply(modifier=md.name)
+    ob.data.transform(M @ ob.matrix_world); ob.matrix_world = Matrix.Identity(4); ob.data.update()
+    PARTS[ob.name] = colour
+def cyl(name, r, t0, t1, colour, seg=96):
+    seg = 96 if abs(r - ROD_R) < 1e-6 else 160          # the rod keeps 96 (same polygon as A2c sockets/coupon)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=seg, radius=r, depth=t1 - t0, location=(0, 0, (t0 + t1) / 2)); ob = bpy.context.active_object; ob.name = name
+    finish(ob, AX(0), colour)
+def seg_cyl(name, p, q, r, colour):          # cylinder between two world points
+    v = q - p; L = v.length; z = v.normalized(); x = z.orthogonal().normalized(); y = z.cross(x)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=r, depth=L, location=(0, 0, L / 2)); ob = bpy.context.active_object; ob.name = name
+    finish(ob, M4(x, y, z, p), colour)
+def sphere(name, c, r, colour):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=128, ring_count=64, radius=r); ob = bpy.context.active_object; ob.name = name
+    finish(ob, M4(Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)), c), colour)
+def prism(name, pts, z0, z1, M, colour, bevel=0.0, segs=3, rim_only=False):
+    me = bpy.data.meshes.new(name); ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob)
+    bm = bmesh.new(); vs = [bm.verts.new((x, y, z0)) for x, y in pts]; f = bm.faces.new(vs); bmesh.ops.recalc_face_normals(bm, faces=[f])
+    if f.normal.z > 0: f.normal_flip()
+    ex = bmesh.ops.extrude_face_region(bm, geom=[f]); nv = [g for g in ex["geom"] if isinstance(g, bmesh.types.BMVert)]
+    bmesh.ops.translate(bm, verts=nv, vec=(0, 0, z1 - z0)); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if rim_only:                       # bevel only the rim edges of the two caps (outline corners stay sharp)
+        bw = bm.edges.layers.float.get("bevel_weight_edge") or bm.edges.layers.float.new("bevel_weight_edge")
+        for e in bm.edges:
+            zs = [v.co.z for v in e.verts]; e[bw] = 1.0 if abs(zs[0] - zs[1]) < 1e-6 else 0.0
+    bm.to_mesh(me); bm.free()
+    if bevel > 0:
+        bv = ob.modifiers.new("bev", "BEVEL"); bv.width = bevel; bv.segments = segs; bv.use_clamp_overlap = True
+        if rim_only: bv.limit_method = "WEIGHT"; bv.use_clamp_overlap = False   # clamp shrank the rim bevel to ~0.1 mm (short outline edges)
+        else: bv.limit_method = "ANGLE"; bv.angle_limit = math.radians(30)
+    finish(ob, M, colour)
+# ---- rod + shaft (red), cap (gold)
+cyl("rod", ROD_R, T_TIP + CAP_L, T_SEAT + 0.5, "red")      # touches the cap top: no coincident walls
+# shaft: lathe (same 160-gon phase as the neck), below
+cyl("cap_core", CAP_GROOVE_R, T_TIP + ROD_R, T_TIP + CAP_L, "gold")
+cyl("cap_ring", ROD_R, T_TIP + CAP_RING[0], T_TIP + CAP_RING[1], "gold")
+cyl("cap_top", ROD_R, T_TIP + 5.2, T_TIP + CAP_L, "gold")
+cyl("cap_plug", CAP_PLUG_R, T_TIP + CAP_L - 0.5, T_TIP + CAP_L + 1.5, "gold")   # joins the cap to the rod (pocket = plug)
+# ---- ring stop sectors (red), notch cut later in Manifold
+prof = G["collar_profile"]
+def allowed(a):
+    best = min(prof, key=lambda q: abs(((q[0] - a) + 180) % 360 - 180)); return best[1]
+pts = [(0.0, 0.0)] + [(allowed(a) * math.cos(math.radians(a)), allowed(a) * math.sin(math.radians(a))) for a in [-25.0 + i * 45.0 / 24 for i in range(25)]]
+if RING: prism("ring", pts, 0.0, 0.6, AX(T_SEAT), "red")
+# ---- gold neck
+def fillet(P, f, n=5):
+    out = [P[0]]
+    for i in range(1, len(P) - 1):
+        p0, p1, p2 = (Vector((x, y)) for x, y in (P[i - 1], P[i], P[i + 1]))
+        a_, b_ = p1 + (p0 - p1).normalized() * min(f, (p0 - p1).length / 2), p1 + (p2 - p1).normalized() * min(f, (p2 - p1).length / 2)
+        for k in range(n + 1):
+            u = k / n; q = a_ * (1 - u) ** 2 + p1 * 2 * u * (1 - u) + b_ * u * u; out.append((q.x, q.y))
+    return out + [P[-1]]
+def lathe(name, prof, colour, steps=160):
+    me = bpy.data.meshes.new(name); ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob)
+    bm = bmesh.new(); inner = prof[1:-1]
+    rings = [[bm.verts.new((r * math.cos(2 * math.pi * k / steps), r * math.sin(2 * math.pi * k / steps), t)) for k in range(steps)] for r, t in inner]
+    vb, vt = bm.verts.new((0, 0, prof[0][1])), bm.verts.new((0, 0, prof[-1][1]))
+    for r0, r1 in zip(rings[:-1], rings[1:]):
+        for k in range(steps): bm.faces.new((r0[k], r0[(k + 1) % steps], r1[(k + 1) % steps], r1[k]))
+    for k in range(steps): bm.faces.new((vb, rings[0][(k + 1) % steps], rings[0][k])); bm.faces.new((vt, rings[-1][k], rings[-1][(k + 1) % steps]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); finish(ob, AX(0), colour)
+lathe("neck", NECK_PROF[:4] + fillet(NECK_PROF[3:], NECK_FIL)[1:], "gold")
+lathe("shaft", [(0.0, T_SEAT), (SHAFT_R, T_SEAT), (SHAFT_R, 49.85), (0.0, 49.85)], "red")
+# A17f cap: one revolved dome + low band (A17e sphere r 1.998 + cylinder r 2.0 left a 0.6 mm sliver ring)
+lathe("cap_low", [(0.0, T_TIP)] + [(ROD_R * math.sin(math.pi / 2 * k / 24), T_TIP + ROD_R * (1 - math.cos(math.pi / 2 * k / 24))) for k in range(1, 25)] + [(ROD_R, T_TIP + 3.0), (0.0, T_TIP + 3.0)], "gold", steps=96)
+for i, (tb, R_, r_) in enumerate(NECK_BANDS):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R_, minor_radius=r_, major_segments=160, minor_segments=32, location=(0, 0, tb)); ob = bpy.context.active_object; ob.name = "band%d" % i
+    finish(ob, AX(0), "gold")
+# ---- stems, orb, moon
+bot = O + UPC * (FR["LIFT"] - FR["R_O"] + 3.0)
+# A17g: no neck->moon stem (r 2.0 > half the 3.6 moon: it poked out of both moon faces)
+cI2 = Vector((FR["DX"], FR["C"])); o2 = Vector((0.0, -ORB_SINK)); D_ = FR["R_I"] - RORB - ORB_GAP
+o2 = cI2 + (o2 - cI2).normalized() * D_; OC = O + EL * o2.x + UPC * o2.y      # A17g orb centre: ORB_GAP clear of the inner edge
+print("A17g orb centre (crescent 2D) %.2f %.2f" % (o2.x, o2.y))
+seg_cyl("orb_stem", OC - UPC * (RORB - 0.8), bot, OSTEM_R, "gold")
+sphere("orb", OC, RORB, "red")
+# lens moon: lofted crescent rings, each ring = outer circle (R_O - delta) minus inner circle (R_I + delta), so the
+# section is rounded (radius MOON_BEV) while the outline tips stay sharp
+def ring(delta, N=140):
+    cO, cI = Vector((0, FR["LIFT"])), Vector((FR["DX"], FR["C"])); ro, ri_ = FR["R_O"] - delta, FR["R_I"] + delta
+    dv = cI - cO; dd = dv.length; a = (ro * ro - ri_ * ri_ + dd * dd) / (2 * dd); h = math.sqrt(max(ro * ro - a * a, 1e-9))
+    pm = cO + dv * (a / dd); q = Vector((-dv.y, dv.x)) / dd; A_, B_ = pm + q * h, pm - q * h
+    tR, tL = (A_, B_) if A_.x < B_.x else (B_, A_)
+    def arc(c, r, p0, p1, n):
+        a0, a1 = math.atan2(p0.y - c.y, p0.x - c.x), math.atan2(p1.y - c.y, p1.x - c.x)
+        for a1_ in (a1, a1 + 2 * math.pi, a1 - 2 * math.pi):
+            qs = [a0 + (a1_ - a0) * k / (n - 1) for k in range(n)]
+            if any(abs(((qq + math.pi / 2) + math.pi) % (2 * math.pi) - math.pi) < 0.05 for qq in qs): return [(c.x + r * math.cos(qq), c.y + r * math.sin(qq)) for qq in qs]
+    return arc(cO, ro, tR, tL, N) + arc(cI, ri_, tL, tR, N)[1:-1]
+h0 = MOON_T / 2 - MOON_BEV; levels = []
+for k in range(MOON_SEG + 1):
+    th = math.pi / 2 * k / MOON_SEG; levels.append((-h0 - MOON_BEV * math.cos(th), MOON_BEV * (1 - math.sin(th))))
+for k in range(MOON_SEG + 1):
+    th = math.pi / 2 * k / MOON_SEG; levels.append((h0 + MOON_BEV * math.sin(th), MOON_BEV * (1 - math.cos(th))))
+me = bpy.data.meshes.new("moon"); ob = bpy.data.objects.new("moon", me); bpy.context.collection.objects.link(ob)
+bm = bmesh.new(); rings = [[bm.verts.new((x, y, z)) for x, y in ring(dl)] for z, dl in levels]
+n_ = len(rings[0])
+for r0, r1 in zip(rings[:-1], rings[1:]):
+    for k in range(n_): bm.faces.new((r0[k], r0[(k + 1) % n_], r1[(k + 1) % n_], r1[k]))
+bm.faces.new(list(reversed(rings[0]))); bm.faces.new(rings[-1])
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+finish(ob, CRES, "gold")
+# ---- bow: knot + two folded ribbon loops (band LOOP_W wide, LOOP_T thick, open hole)
+lathe("wrap", fillet([(0.0, WRAP_T0), (WRAP_R, WRAP_T0), (WRAP_R, WRAP_T1), (0.0, WRAP_T1)], WRAP_FIL, 6), "red")
+ELp = (EL - d * EL.dot(d)).normalized(); KN = m + d * ((WRAP_T0 + WRAP_T1) / 2) + ELp * KNOT2_OUT
+sphere("knot", KN, KNOT2_R, "red")
+# ---- tails: flat ribbons with a V notch, hanging (world -z) and drifting to the viewer's left, top buried in the knot
+zW = Vector((0, 0, 1.0))
+for i, (L_, drift, x0, back) in enumerate(TAILS):
+    top = KN + ELp * x0 + zW * 0.5 - NF * back; botc = top - zW * L_ + EL * drift   # A17f: tops buried >= 1.5 mm in the knot/wrap
+    ld = (top - botc).normalized(); w = EL - ld * EL.dot(ld); w.normalize(); n = w.cross(ld)
+    Lt = (top - botc).length; NS = 40
+    def sx(y): return TAIL_S * math.sin(2 * math.pi * y / Lt) * (1 - y / Lt) * (1 if i == 0 else -1)
+    def hw(y): return (TAIL_W1 + (TAIL_W0 - TAIL_W1) * y / Lt) / 2
+    right = [(sx(y) + hw(y), y) for y in [Lt * k / NS for k in range(NS + 1)]]
+    left = [(sx(y) - hw(y), y) for y in [Lt * k / NS for k in range(NS, -1, -1)]]
+    pts = [(sx(0) - hw(0) + PRONG, 0.0), (sx(NOTCH), NOTCH), (sx(0) + hw(0) - PRONG, 0.0)] + right + left
+    prism("tail%d" % i, pts, -TAIL_T / 2, TAIL_T / 2, M4(w, ld, n, botc), "red", bevel=TAIL_BEV, segs=4, rim_only=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("tools/a17g_wand.blend"))
+for name in PARTS:
+    bpy.ops.object.select_all(action="DESELECT"); bpy.data.objects[name].select_set(True)
+    bpy.ops.wm.stl_export(filepath=os.path.abspath(f"a17g_parts/{name}.stl"), export_selected_objects=True, apply_modifiers=True)
+json.dump(PARTS, open("a17g_parts/parts.json", "w"), indent=1); print("A17d parts:", len(PARTS))
