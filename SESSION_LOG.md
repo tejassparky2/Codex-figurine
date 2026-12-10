@@ -2976,3 +2976,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime A3: geometry final (1 body, 1.0 M), first colour pass; eyes from texture rejected by coordinator (double lash, specks) -> A3b eyes/brows on the sculpt running.
 - 2026-12-10 anime A3b: iris on the sculpted dish + catchlight good; lash rim, brows (5.3 vs 11.0 mm²) still wrong -> A3c running.
 - 2026-12-10 owner: bust r1e OK except pupil sizes differ -> r1f running; anime gems print gold.
+- 2026-12-10 anime A3c: brows match (9.9/11.0), R eye white strip back; relief-mask lashes ragged with holes -> A3d designed lashes on the sculpt running. Bust r1f (equal pupils) running.
