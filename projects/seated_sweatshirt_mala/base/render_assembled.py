@@ -3,7 +3,8 @@ import sys, numpy as np
 from PIL import Image
 sys.path.insert(0, r"C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\color\glasses_fuse")
 import raycam
-a = np.load("base/assembled.npz"); z = np.load("color_r1g/final_r1i_fuse.npz")
+import os
+a = np.load(os.environ.get("ASM", "base/assembled.npz")); z = np.load(os.environ.get("FIG", "color_r1g/final_r1i_fuse.npz"))
 FIG = {0: (183,154,119), 1: (20,20,22), 2: (250,250,250), 3: (187,29,17)}
 V = [z["v"] + a["fig_off"], a["bv"], a["pv"]]; F = [z["f"], a["bf"], a["pf"]]
 C = [np.array([FIG[int(l)] for l in range(4)])[np.clip(z["l"], 0, 3)],

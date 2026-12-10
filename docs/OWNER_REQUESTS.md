@@ -442,3 +442,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11 (circle on the viewer-left eye, A17z hero): "Last one fix this make like right eye" -> A18: mirror the good (viewer-right) eye outer corner / lower lash / lower white onto the viewer-left eye (ANIME_METHOD 8b, a16d_mirror). Wand A17z taken as accepted for now ("Last one").
 - 2026-12-11: "Give bust base text Happy Birthday"; "Bust base socket matches?"
 - 2026-12-11: "Only face turns body be straight like art"; "Same like this body base" (screenshot of the bust at the art angle)
+- 2026-12-11: "Let body be straight"
