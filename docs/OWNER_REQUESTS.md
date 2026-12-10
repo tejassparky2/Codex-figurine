@@ -388,3 +388,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (anime A5, circles on both outer eyes): "So much jagged please follow the clay geometry" -> A6: black edge = clay relief foot line (A6_BRIEF.md).
 - 2026-12-10: "Making model taking a full day I want to speed up it i can't wait full day for model while printer is idel"
 - 2026-12-10 (anime A6, circles: top of L liner, L lower-outer, R outer corner, R lower): "Don't need extended one follow until the clay has" -> black ONLY on clay relief, whole eye, no designed extensions.
+- 2026-12-10 (photo of the printed white tee + jeans on its base): "This model came of quick and well why anime one taking so time I we build and improved so many things on family model and previous model it's not helping speed up?" -> PROVEN_METHODS C2b (sculpted lashes = clay relief) added.
