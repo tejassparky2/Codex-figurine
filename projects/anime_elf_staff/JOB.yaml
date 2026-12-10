@@ -1,0 +1,38 @@
+# JOB.yaml - one spec per job (docs/WORKFLOW_V2.md S0).  No customer names here: job ids only.
+job: anime_elf_staff
+product: figure          # figure | couple | figure_group | bust | idol | cake_topper | base | keychain | clock
+style: pixar              # pixar | semi_real | statue  (ask the owner when the job does not say)
+height_mm: 150.0
+approved: approved/         # the approved render file; the only input to 3D
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
+palette:                    # colour name -> spool on the shelf (pipeline/rules.py SHELF); hexes are filled in
+  skin: Matte Beige         # art skin is tan; OWNER CONFIRM (Apricot = paler)
+  black: Black
+  white: Pure White
+  silver: Simply Silver     # hair + brows
+  gold: Yellow              # trims, crescent, staff ends (silk gold PLA prints this)
+  red: Red                  # staff rod, ribbon, orb, small gems
+people:
+  - id: person1
+    objects:                # every object the customer would name, with its colour
+      skin: skin
+      hair: silver
+      brows: silver
+      eyes: {style: pixar}   # RULES 4.9: big BLACK iris + one catchlight on the art's side (art irises are brown)
+      mouth: {teeth: false}
+      garments:
+        - {name: coat_and_cape, colour: white}
+        - {name: trims_cuffs_hem, colour: gold}
+        - {name: belt, colour: black}
+        - {name: tights_and_boots, colour: black}
+      props:
+        - {name: staff_rod_and_ribbon, colour: red, fragile: true}
+        - {name: staff_crescent_and_tips, colour: gold, fragile: true}
+        - {name: staff_orb, colour: red}
+base: {text: [], heart: false, flat_top: false}   # kit.py base; more keys: pipeline/basekit.py DEFAULTS
+soles: {max_cut_mm: 1.5}     # kit.py soles: plane cut when under 80 % of the footprint touches (RULES 5.7)
+parts: {island_share: 0.05}  # kit.py split: one part per entry of `people`, in that order
+measured: {}                # filled by tools: eyes: {person1: {left_opening_mm: 0.0, right_opening_mm: 0.0}}
+files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
+decisions:
+  - "2026-12-10 owner: 'next this anime one is urgent order make sure all overhangs are strong enough to survive support removals and shipping'"               # dated owner rulings for this job
