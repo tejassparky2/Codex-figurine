@@ -3079,3 +3079,8 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 gold -> SILK GOLD everywhere: pipeline/rules.py SHELF "Silk Gold" #EFC13A + PREVIEW_HEX #D4AF37 (renders/gold_options.png: #FFCC33 vs 3 golds), anime rv.py + JOB.yaml; selftest 25/25. Other jobs still name "Yellow" for gold: switch them when touched.
 - 2026-12-10 anime A17b redirected: owner wand reference approved/wand_ref_owner.jpg (bow at neck top, short tails to ~0.39, gold neck to ~0.27, cylinder cap tip). A17 (tip teardrop, slab ribbons) not sent.
 - 2026-12-10 anime A17b (staff_a17b + figure_a17: key tab moved to the back inside the socket, labels identical outside): bow at 0.17, gold neck to 0.27 + collar, cylinder cap tip, ring hidden. NOT sent: tails held by 10 round bridges read as a ladder. A17c: wide flat free tails (>= 4.5 mm2, root in the knot, no bridges), bigger flat bow, U crescent cradling the orb like the owner ref.
+- 2026-12-10 anime A17c sent (U crescent cradling the orb, bow, 2 wide free tails >= 4.5 mm2, gold neck, cap): bow reads as
+  propeller, moon thinner than ref. Owner: "why so much time ... make in blender or forma". A17d = moon + folded bow
+  modelled in Blender, unioned. LESSON (PROVEN T12): separately printed props (wands, staffs, swords, signs) = design
+  them in Blender from the reference in ONE pass (shape list from the ref, proportions as fractions); never several
+  numpy edit rounds on the Tripo prop mesh (A17 -> A17c cost ~1.5 h).
