@@ -407,3 +407,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (A13, circles: R eye upper-outer spike, L eye outer corner, line under R eye inner-lower): "The right eye one lashes spike still has skin color and right eye below eye white painted as skin"
 - 2026-12-10 (A14, circle L eye outer corner): "Almost fixed just the line is not in correct" -> A15: black|white line at the L outer corner pocket = smooth eyeball contour, no white hairline; run all checks.
 - 2026-12-10 (A15): "Not perfect but workable please save how we made a-z all lessons so we can do quickly in next models" -> docs/ANIME_METHOD.md, PROVEN C2c/T10/T11, registry rows.
+- 2026-12-10 (A15 hero, circles both eyes outer corners): "It's not seems like connected same and smooth see art" -> A16: one smooth connected black liner round the outer corner (upper lash -> lower lash) on both eyes, same shape, as the art.
