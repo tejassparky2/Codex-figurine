@@ -3051,3 +3051,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   --fix -> a12_render.py): A10 lash outline all black + A11 white eyeball; 4 checks 0.000 mm2. LESSON: a new round
   must keep what the owner accepted in the last one (A11 undid A10's black wings) -> check the previous round's
   accepted regions as a fixture before sending.
+- 2026-12-10 anime A13 (work/figure_a13.npz, 2.896 M faces, 0 open): full A10 lash outline (upper+lower, both corners)
+  + A11 white eyeball; A10-black-now-skin 0.000 mm2 (all faces incl hidden); 4 checks 0. Chain: a12_merge.py
+  (IN=figure_a12 OUT=figure_a13 LOWB=99) -> a10_islands.py -> a13_restore3d.py --fix -> a12_check.py -> a13_render.py.

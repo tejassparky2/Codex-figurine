@@ -1,7 +1,7 @@
 """A12 checks per eye (faces seen by the face-frame view, within 0.8 mm of the surface):
 1 skin inside the A11 ring (eyeball white + iris, holes filled), 2 skin+white inside the lash (A12 black outline outside
 the ring), 3 black inside the ring that is not iris, 4 skin inside the A10 lash outline (upper part, b > ic_b - 1.5)."""
-import sys, json
+import sys, json, os
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as ndi
@@ -11,7 +11,7 @@ import hmap
 SK, BK, WH = 0, 1, 2; PPM = 60; TOL = 0.8; OUT = {}
 J = json.load(open("a3_color.json"))["face_frame"]; o, eu, ev, en = (np.array(J[k], float) for k in ("o", "right", "up", "normal"))
 EJ = json.load(open("a3b_eyes.json"))["eyes"]
-M = {k: np.load(f) for k, f in (("a10", "figure_a10.npz"), ("a11", "figure_a11.npz"), ("a12", "figure_a12.npz"))}
+M = {k: np.load(f) for k, f in (("a10", "figure_a10.npz"), ("a11", "figure_a11.npz"), ("a12", os.environ.get("CHK", "figure_a12.npz")))}
 V = M["a12"]["v"].astype(float); F = M["a12"]["f"].astype(np.int64); lb = M["a12"]["l"].astype(int)
 ar = np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1) / 2
 
@@ -30,7 +30,7 @@ for nm, e in EJ.items():
     rr = np.hypot(AA - ic[0], BB - ic[1]); iris = rr < Ri + 0.1
     wl, _ = ndi.label((L11 == WH) & (rr < 7.5) & ~iris); t = np.unique(wl[ndi.binary_dilation(iris, iterations=3)]); white11 = np.isin(wl, t[t > 0])
     RING = ndi.binary_fill_holes(white11 | iris) & ~iris
-    LASH10 = (L10 == BK) & ~iris & (rr < 8.0) & (BB > ic[1] - 1.5)
+    LASH10 = (L10 == BK) & ~iris & (rr < 8.0) & (BB > ic[1] - float(os.environ.get("LOWB", "1.5")))
     LASH12 = (L12 == BK) & ~iris & (rr < 8.0) & ~RING
     hfi = np.where(g["fid"] >= 0, g["h"], -99.0); cF = V[F].mean(1)
     vis = ((cF - o) @ en > hmap.sample(hfi, g, cF, -99.0) - TOL)
@@ -45,7 +45,12 @@ for nm, e in EJ.items():
     if len(sys.argv) > 1 and sys.argv[1] == "--fix":   # boundary leftovers (smoothed cut vs raw mask) -> black
         fx = (inside(LASH10) & ~irF & (lb == SK)) | (inside(LASH12) & ~irF & np.isin(lb, [SK, WH]))
         OUT[nm]["fixed_to_black_mm2"] = round(float(ar[fx].sum()), 4); lb[fx] = BK
+    B10all = (L10 == BK) & ~iris & (rr < 8.0)
+    side = (AA - ic[0]) * out
+    for reg, m in (("upper", BB >= ic[1]), ("lower", BB < ic[1])):
+        for sd_, ms in (("inner", side < -1.5), ("mid", np.abs(side) <= 1.5), ("outer", side > 1.5)):
+            OUT[nm][f"A10black_now_skin_{reg}_{sd_}"] = round(float(ar[inside(B10all & m & ms) & ~irF & (lb == SK)].sum()), 4)
     print(nm, OUT[nm], flush=True)
-json.dump(OUT, open("a12_checks.json", "w"), indent=1)
+json.dump(OUT, open(os.environ.get("CHK", "figure_a12.npz").replace("figure_", "").replace(".npz", "_checks.json"), "w"), indent=1)
 if len(sys.argv) > 1 and sys.argv[1] == "--fix":
-    d = dict(M["a12"]); d["l"] = lb.astype(np.int16); np.savez("figure_a12.npz", **d); print("fixed saved")
+    d = dict(M["a12"]); d["l"] = lb.astype(np.int16); np.savez(os.environ.get("CHK", "figure_a12.npz"), **d); print("fixed saved")

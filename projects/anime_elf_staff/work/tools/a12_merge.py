@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts")); sys.pa
 import hmap
 from pipeline import conforming_cut as CC
 SK, BK, WH = 0, 1, 2; PPM = 60; TOL = 0.8; INFO = {}
-z = np.load("figure_a11.npz"); r = np.load("figure_a10.npz")
+z = np.load(os.environ.get("IN", "figure_a11.npz")); r = np.load("figure_a10.npz")
 V = z["v"].astype(np.float64); F = z["f"].astype(np.int64); lb = z["l"].astype(np.int64)
 V0 = r["v"].astype(np.float64); F0 = r["f"].astype(np.int64); L0 = r["l"].astype(np.int64)
 RGB, PAR, KIND, PROT = z["rgb"], z["parent"].astype(np.int64), z["kind"].astype(np.int64), z["protect"].astype(bool)
@@ -37,7 +37,7 @@ for nm, e in EJ.items():
     rr = np.hypot(AA - ic[0], BB - ic[1]); iris = rr < Ri + 0.1
     LASH10 = h0 & (LB0 == BK) & ~iris & (rr < 8.0)
     LASH10 = ndi.binary_opening(LASH10, iterations=1)
-    APPLY = LASH10 & (BB > ic[1] - 1.5)
+    APPLY = LASH10 & (BB > ic[1] - float(os.environ.get("LOWB", "1.5")))   # A13: LOWB=99 = whole outline
     SL = sd(APPLY); hfi = np.where(hit, g["h"], -99.0)
     nearf = ndi.binary_dilation(APPLY, iterations=int(0.3 * PPM)).astype(np.float32)
 
@@ -50,5 +50,5 @@ for nm, e in EJ.items():
     lb[tob] = BK; PROT[tob] = True
     INFO[nm] = dict(skin_to_black_mm2=round(float(ar[tob].sum()), 3))
     print(nm, INFO[nm], flush=True)
-np.savez("figure_a12.npz", v=V.astype(np.float32), f=F.astype(np.int32), l=lb.astype(np.int16), rgb=RGB, parent=PAR.astype(np.int32), kind=KIND.astype(np.int8), protect=PROT)
-json.dump(INFO, open("a12_merge.json", "w"), indent=1)
+np.savez(os.environ.get("OUT", "figure_a12.npz"), v=V.astype(np.float32), f=F.astype(np.int32), l=lb.astype(np.int16), rgb=RGB, parent=PAR.astype(np.int32), kind=KIND.astype(np.int8), protect=PROT)
+json.dump(INFO, open(os.environ.get("OUT", "figure_a12.npz").replace("figure_", "").replace(".npz", "_merge.json"), "w"), indent=1)
