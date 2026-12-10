@@ -406,3 +406,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (A12, circles no words: L eye lower-outer lashes, R eye inner-lower corner, R eye lower-outer spikes) -> A12 restored only the UPPER A10 lash outline; A13 = full A10 lash outline (lower too) + A11 eyeball.
 - 2026-12-10 (A13, circles: R eye upper-outer spike, L eye outer corner, line under R eye inner-lower): "The right eye one lashes spike still has skin color and right eye below eye white painted as skin"
 - 2026-12-10 (A14, circle L eye outer corner): "Almost fixed just the line is not in correct" -> A15: black|white line at the L outer corner pocket = smooth eyeball contour, no white hairline; run all checks.
+- 2026-12-10 (A15): "Not perfect but workable please save how we made a-z all lessons so we can do quickly in next models" -> docs/ANIME_METHOD.md, PROVEN C2c/T10/T11, registry rows.

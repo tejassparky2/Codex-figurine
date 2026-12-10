@@ -81,3 +81,5 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | One shared library for the copied tools (palette from JOB.yaml) | all | the copies above differ only in palette constants; merging them is the next speed-up |
 
 | SAM 2.1 object lift (C13) | `projects/family_70th_birthday/color/sam_lift.py`, `apply_sam.py`; Gemini `Codex-figurine/neon works/pipeline/sam2_lift.py` | family 70th r9, Gemini couples | needs torch (reinstall 2026-12-10) |
+| Anime sculpted eyes (C2c, docs/ANIME_METHOD.md) | `projects/anime_elf_staff/work/tools/`: a9_clay.py (sphere + brows), a11_eyes.py, a12_merge.py LOWB=99, a13_restore3d.py --fix, a10_islands.py, a14_fix2.py, a15_corner.py, a12_check.py, a13_render.py | anime_elf_staff A9-A15 (owner "workable") | 1 model only: copy and change numbers; make one chain script on the next job (T7) |
+| Clay vs colour picture for owner questions | `projects/anime_elf_staff/work/tools/chest_q.py` (CLAY / NOW panels; add a red line) | anime chest/shoulder question | |

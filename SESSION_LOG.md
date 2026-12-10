@@ -3062,3 +3062,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   one smoothed cut on the A9 sphere silhouette, hairline gone. Checks: 4 checks 0.000 except L check3 0.693 mm2 = the
   accepted A14 lash-clay pocket (by design); A10-black-now-skin 0.000 (2D+3D); islands 0.168 mm2 -> black; R lash edge
   0.05 mm2 -> black. Sent face_front + corner. Waiting owner OK -> cleanup/gate/READY (ask first).
+- 2026-12-10 owner on anime A15: "Not perfect but workable" (eyes accepted). Saved the A-Z: docs/ANIME_METHOD.md (order of
+  work, tools to copy, 6 checks, what failed, coordinator rules), PROVEN_METHODS C2c + T10 (never undo accepted
+  regions) + T11 (time box, checks never skipped), SCRIPT_REGISTRY rows, memory anime-sculpted-eyes-method.
+  Next: ASK the owner before READY (export/cleanup/gate/fragile, hair speck, check_ready). Bust waits on the customer.
