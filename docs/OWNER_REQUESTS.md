@@ -385,3 +385,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (bust r1h, circles on both moustache tips): "Match moustache"; then "Art has until here so make the same there is already clay correctly" -> r1i tips black.
 - 2026-12-10 (anime A4): "Please match amine eyes lashes 1:1 with art" -> A5 worker: art lash strokes traced and counted per eye.
 - 2026-12-10 (anime, circles on upper lash spikes + outer lower lids): "Even clay geometry not colored properly on eyes" -> colour every sculpted lash ridge black, following the clay.
+- 2026-12-10 (anime A5, circles on both outer eyes): "So much jagged please follow the clay geometry" -> A6: black edge = clay relief foot line (A6_BRIEF.md).
