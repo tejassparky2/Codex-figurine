@@ -377,3 +377,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (seated_sweatshirt_mala): r1d "Not smooth and even see photo and other bust model" -> r1e: smooth, even, symmetric designed outlines that still cover the r1d clay strands (brief color_r1e/BRIEF.md).
 - 2026-12-10 (seated_sweatshirt_mala): r1e "ok but pupil size are different on 2 eyes" -> r1f: one shared iris size, visible iris areas equal (only the irises change).
 - 2026-12-10 (anime_elf_staff): gems "print gold".
+- 2026-12-10 (seated_sweatshirt_mala): r1f "Ok send me bust hero render". (anime_elf_staff): "why it's taking so long even after I said use script and fast".
