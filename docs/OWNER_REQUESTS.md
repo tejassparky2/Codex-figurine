@@ -446,3 +446,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11: "Na revert to 2nd try like this one"
 - 2026-12-11: "Slight turn not matching art"; "Art looking front"
 - 2026-12-11: "Ok give base for this"
+- 2026-12-11: "The base can be can smaller or shorter?"
