@@ -3020,3 +3020,10 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 19:40 anime A6 (A6_REPORT.md): eye lash black traced from the clay relief (height map minus grey opening, SDF cut).
   Sent hero, eye close, corner sheet + the Tripo texture comparison (renders/tripo_texture_face.png). TODO: make the
   clay-relief painter a shared tool (scripts/) so lashes/moustache/buttons are 1 step on the next job (owner: speed).
+- 2026-12-10 owner "See how the last round of family model worked and other models". Comparison:
+  family 70th r13->r15 (approved in 3 rounds): ONE worker traced EVERY feature from the sculpt in one pass
+  (color_r14 s1_eyes incl. sculpted lash teeth, s2_brows, s3_teeth, s4_hair, s5_skin, cut.py), coordinator checked all
+  angles (tools_ac/turnaround.py) before sending. white_tee_jeans (2 rounds): reused the bust chain; r2 brow "pad cover"
+  (design_fig.py + grow_features.py). ANIME (A1-A7, ~80 new a*_ scripts): reused NONE of color_r14 or the jeans pad
+  cover; designed lashes from art then texture; fixed only circled spots; no full turnaround by me before sending.
+  Brows/chest/buckle now told to use jeans pad cover + family brow_trace/s2_brows/s5_skin + turnaround.
