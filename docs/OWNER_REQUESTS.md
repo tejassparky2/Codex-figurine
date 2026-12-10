@@ -450,3 +450,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11: "Always go smaller shorter and as minimus bases can go it will be easy to pack and ship"
 - 2026-12-11: "The bust's Mala is strong and won't break?"; "Always run this all check fragile parts check only once after art approved"
 - 2026-12-11: "Only after model coloring is approved by me"
+- 2026-12-11 (elf, line under the left eye): "Cut that extending black lashes on the line i draw no more black after that line"
