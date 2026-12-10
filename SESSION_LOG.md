@@ -3066,3 +3066,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   work, tools to copy, 6 checks, what failed, coordinator rules), PROVEN_METHODS C2c + T10 (never undo accepted
   regions) + T11 (time box, checks never skipped), SCRIPT_REGISTRY rows, memory anime-sculpted-eyes-method.
   Next: ASK the owner before READY (export/cleanup/gate/fragile, hair speck, check_ready). Bust waits on the customer.
+- 2026-12-10 anime A15 hero sent (tools/a15_hero.py: renders/a15_hero_front.png + a15_hero_art_angle.png, staff_a5). Seen: white flecks on the gold cape edge at her left hip -> clean-up step.
