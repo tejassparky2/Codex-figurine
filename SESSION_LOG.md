@@ -2960,3 +2960,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 bust r1c started (sculpt-traced eyes/brows/moustache, like the family 70th glasses frames). New URGENT job anime_elf_staff: JOB.yaml (6 colours, validate warns), PLAN.md strength plan from art measurements; no Tripo yet (needs owner OK + height).
 - 2026-12-10 anime_elf_staff: owner chose ONE piece (strongest staff in place), 150 mm, Matte Beige, Tripo approved. Generating via Tripo Studio (Chrome), H3.5 ~2 M.
 - 2026-12-10 anime_elf_staff Tripo step BLOCKED: Claude in Chrome not connected; the built-in browser pane is not signed in to Tripo Studio (and its downloads need a Save dialog). Waiting for the owner to reconnect Chrome. No credits spent.
+- 2026-12-10 anime_elf_staff: Tripo H3.5 task 863eeb4f-e2bf-4280-bac4-dfd70e806b4e started (2 M, Ultra, 4K, Remove Lighting), 70 credits (630 -> 560). Saved in models/tasks.json.
