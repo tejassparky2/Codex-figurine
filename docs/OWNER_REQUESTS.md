@@ -403,3 +403,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (A10, circles no words: L eye black area left of iris, R eye outer skin patch) -> per art (both eyes big white sclera on the outer side up to the lashes): A11 = white eyeball up to the lash ring; black only iris disc + lash object.
 - 2026-12-10: shoulder edge (collar -> shoulder button, renders/chest_question_marked.png): "Gold"
 - 2026-12-10 (A11, circles no words: L eye outer lash wing, R eye upper-outer spikes) -> skin came back between the spikes (A11 returned lid clay to skin): A12 = A10 lash outline all black + A11 white eyeball.
+- 2026-12-10 (A12, circles no words: L eye lower-outer lashes, R eye inner-lower corner, R eye lower-outer spikes) -> A12 restored only the UPPER A10 lash outline; A13 = full A10 lash outline (lower too) + A11 eyeball.
