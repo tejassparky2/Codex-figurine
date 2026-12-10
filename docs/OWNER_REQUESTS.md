@@ -431,3 +431,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10: "See how stick is joined to moon" (A17o circles) -> the moon keeps its crescent; the stick ends in a revolved BELL/cup the moon sits into (ferrule), then ring / bead / ring; A17p measured against the ref trace (width per feature within 10 %).
 - 2026-12-10: "why its rotated wieredlly dont unnsessarly increase print time"; "tilt is ok to block supoort from face but why its rotated when no pause".
 - 2026-12-10/11: "touching ear is not a problem"; "ok do it quick" (join the forehead hair lock, tilted file).
+- 2026-12-11 on bust v2 READY: "why its upfront and not tilited as i showed you in scrennshot for now i will tilt myself dont do for this now" -> next time match the owner's own tilt from his screenshot/G-code (ask the angle) before sending.
