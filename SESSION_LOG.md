@@ -2984,3 +2984,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime A3e: R tab + eye-white slivers fixed; L spike flecks visible only from the side remain. Preview sent to owner.
 - 2026-12-10 anime: customer hero (lit, front, a3e + staff) sent: renders/customer_hero_front.png (a3e_customer.py).
 - 2026-12-10 anime: owner "The head position dont match art?" -> the art camera is ~20 deg to her right; the model matches at yaw -20 (customer_art_vs_model.png); straight-front hero shows the head turned. Sent the art-angle hero.
+- 2026-12-10 anime: silver scan (a4_silver_scan.py, staff separate): silver hair + gold trims NO plan (5 colours z 27-90 at -45; 37-102 straight; belt merge does not help, black spans eyes..boots); silver + trims->silver 0 stops; silver + trims->white 0 stops. A4 (eyes to art, circles, silver variant renders) running.

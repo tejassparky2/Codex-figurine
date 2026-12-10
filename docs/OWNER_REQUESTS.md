@@ -380,3 +380,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (seated_sweatshirt_mala): r1f "Ok send me bust hero render". (anime_elf_staff): "why it's taking so long even after I said use script and fast".
 - 2026-12-10 (seated_sweatshirt_mala): "For bust reduce the eyebrows and mustag so it looks like art" -> r1g: brows + moustache sized to the art (strands outside the new shape become skin).
 - 2026-12-10 (anime_elf_staff): on the customer hero "The head position don't match art?" -> answered with the art-angle render.
+- 2026-12-10 (anime_elf_staff): circled eyes art|model: "Please match eye shape, pupils and lashes close to the art and can we make hairs and eyebrows silver instead of white?" + circled raised-arm sleeve patch and belt middle.
