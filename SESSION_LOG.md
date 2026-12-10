@@ -2961,3 +2961,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime_elf_staff: owner chose ONE piece (strongest staff in place), 150 mm, Matte Beige, Tripo approved. Generating via Tripo Studio (Chrome), H3.5 ~2 M.
 - 2026-12-10 anime_elf_staff Tripo step BLOCKED: Claude in Chrome not connected; the built-in browser pane is not signed in to Tripo Studio (and its downloads need a Save dialog). Waiting for the owner to reconnect Chrome. No credits spent.
 - 2026-12-10 anime_elf_staff: Tripo H3.5 task 863eeb4f-e2bf-4280-bac4-dfd70e806b4e started (2 M, Ultra, 4K, Remove Lighting), 70 credits (630 -> 560). Saved in models/tasks.json.
+- 2026-12-10 bust r1c DONE (~34 min): eyes on the sculpted eyeball with the SCULPTED iris (r 1.7-1.8 mm, art-like big dark irises), lash = lid margin; brows = whole sculpted pad (2.3-2.4 mm wide); moustache = band + raised strands. hair_edge OK; view_sawtooth 3+3 tiny flecks. Report color_r1c/REPORT.md.
