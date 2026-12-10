@@ -1,0 +1,41 @@
+"""A2c fit coupon (old coupons void): 4 ROUND socket channels (clearance 0.10/0.15/0.20/0.25 radial = 4.20/4.30/4.40/
+4.50 mm, notches 1-4) leaning as the real socket at -45, plus a 33 mm ROUND rod stub (4.0 mm) lying as the staff prints
+(axis height from staff_print_a2c.json; end block = handle) and a key test: a 1.0 x 1.0 x 1.2 tab on block 2 and a
+collar disc with the +0.15 notch on the stub end.  Single colour.  -> fit_coupon_a2c.3mf + .npz"""
+import json, sys, numpy as np, manifold3d as mf
+sys.path.insert(0, "../../../scripts"); import mesh3mf, pause_plan as PP
+G = json.load(open("a2c_frame.json")); d, U = np.array(G["d"]), np.array(G["U"])
+def Rx(v):
+    T = PP.tilt(np.array([[0, 0, 0], v], float), -45.0); return T[1] - T[0]
+dt, Ut = Rx(d), Rx(U); Ut -= (Ut @ dt) * dt; Ut /= np.linalg.norm(Ut); Bt = np.cross(dt, Ut)
+print("socket axis at -45: %.1f deg from vertical" % np.degrees(np.arccos(abs(dt[2]))))
+R = G["rod_r"]; mf.set_circular_segments(96)
+blocks = []
+for i, cl in enumerate((0.10, 0.15, 0.20, 0.25)):
+    cx = i * 12.0
+    box = mf.Manifold.cube((12.02, 11.0, 10.0)).translate((cx - 6.01, -5.5, 0))
+    ch = mf.Manifold.cylinder(40, R + cl, R + cl, 96).translate((0, 0, -20)).transform(np.c_[Ut, Bt, dt, [cx, 0, 5.0]])
+    blk = box - ch
+    for k in range(i + 1):
+        blk = blk - mf.Manifold.cube((0.8, 1.2, 1.2)).translate((cx - 4.5 + k * 1.6, -5.5 - 0.6, 10.0 - 0.6))
+    blocks.append(blk)
+# key tab test on the top of block 2 (clearance 0.15 channel), beside the channel mouth: 1.0 x 1.0 x 1.2
+TB = G["tab"]; tab = mf.Manifold.cube((1.0, 1.0, TB["h"] + 0.4)).translate((12.0 + 3.6, 3.2, 10.0 - 0.4))
+coupon = mf.Manifold.batch_boolean(blocks + [tab], mf.OpType.Add)
+H = json.load(open("staff_print_a2c.json"))["rod_axis_z"]
+rod = mf.Manifold.cylinder(33.0, R, R, 96).transform(np.c_[[0, 0, -1.0], [0, 1.0, 0], [1.0, 0, 0], [0, 0, 0]]).translate((0, 0, H))
+blockh = mf.Manifold.cube((3.0, 2 * R, H)).translate((30.0, -R, 0))
+# collar disc (r collar) with the +0.15 notch on its face, standing on the plate at the stub's far end
+NT = G["notch"]; RC = G["collar_r"]
+disc = mf.Manifold.cylinder(3.0, RC, RC, 96)
+notch = mf.Manifold.cube((NT["r1"] - NT["r0"], 2 * NT["half_w"], NT["h"] + 0.01)).translate((NT["r0"], -NT["half_w"], 3.0 - NT["h"]))
+disc = (disc - notch).translate((-RC - 3.0, 0, 0))
+stub = (rod + blockh + disc).translate((0, 18.0, 0))
+for nm, man in (("coupon block", coupon), ("rod stub + notch disc", stub)):
+    print(nm, "bodies", len(man.decompose()), "vol %.0f mm3" % man.volume(), "bbox", np.round(man.bounding_box(), 2), man.status())
+def arr(man):
+    mg = man.to_mesh(); return np.asarray(mg.vert_properties)[:, :3].astype(float), np.asarray(mg.tri_verts).astype(np.int64)
+(Vc, Fc), (Vs, Fs) = arr(coupon), arr(stub)
+np.savez("fit_coupon_a2c.npz", v_block=Vc.astype(np.float32), f_block=Fc.astype(np.int32), v_stub=Vs.astype(np.float32), f_stub=Fs.astype(np.int32))
+mesh3mf.write_bambu_project("fit_coupon_a2c.3mf", [(Vc, Fc, None), (Vs, Fs, None)], ["#FFFFFF"], name="fit_coupon_a2c")
+print("wrote fit_coupon_a2c.3mf + fit_coupon_a2c.npz")
