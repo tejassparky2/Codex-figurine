@@ -103,6 +103,7 @@ Cite sources. Benchmark the top 2-3 options per stage on synthetic tests before 
 - M7 End-to-end on a sample model, timed, with the full report and renders.
 
 # Rules
+- This PC is SHARED with two other teams running at the same time. Before any heavy job (GPU models, renders of 1 M+ triangles, big booleans, slicing), check free RAM >= 6 GB and free GPU memory >= 1.5 GB. If either is short, wait and re-check every 30 s. Run at most one heavy job at a time, and free GPU memory when done. Never stop or kill processes you did not start.
 - Paid services or credits: never without the owner's explicit approval. Keys go in a .env file, never in code or git.
 - Never upload customer photos or models to public places.
 - Log what FAILED as well as what worked, with numbers.
