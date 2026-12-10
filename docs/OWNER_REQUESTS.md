@@ -397,3 +397,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10: "And always update all tools we using to lastest versions" -> memory keep-tools-latest, TOOL_WATCH.md Updating procedure.
 - 2026-12-10: "after this see what other tools will helps us to perfect and speedup with good vision" -> SAM 3 (art masks by text) to test after PartField; TOOL_WATCH.md.
 - 2026-12-10: "Already gemini or codex used sam3 and you also used on some model why you keep forgetting may be I need to increase context window from 400k to 1m?" -> it was SAM 2.1 (family r9 sam_lift.py, Gemini sam2_lift.py); now PROVEN_METHODS C13 + SCRIPT_REGISTRY; torch missing on this PC.
+- 2026-12-10: "Why we used sam.2.1 when 3 is there any reason?" -> SAM 2.1 = Apache-2.0 + tiny (0.43 GB VRAM); SAM 3 gated licence, bigger; asked owner to request HF access if he wants a test.

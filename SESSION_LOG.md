@@ -3030,3 +3030,7 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime A7 (work/figure_a7.npz, 2.71 M faces, 0 open): eyes + brow inner ends on clay only, boot buckle by
   shape; chest ridge collar->button NOT coloured (asked owner: gold or white). Sent a7_face_front.png + a7_body.png.
   Tool scan -> docs/TOOL_WATCH.md (PartField worth one test; Tripo seg v1 retired).
+- 2026-12-10 anime A8 (work/figure_a8.npz, 2.756 M faces, 0 open): lash clay as whole 3D objects (height above opened
+  surface): outer wings both eyes + R inner lid ridge black. NOT fixed: L inner lid white strip on the ridge (eyeball
+  mask swallowed it; a fit pushed black into R sclera, discarded), L brow inner tip (0.04 mm2 only). Sent a8_face_front.
+  PartField: skip. SAM 2.1 runs in .venvs/partfield. e3d pip upgrade + 7 selftests started.
