@@ -2970,3 +2970,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 bust r1e started (owner: r1d ragged, "not smooth and even"): smooth designed outlines covering the strands. Anime A2 running (staff separate, keyed sockets, fit coupon).
 - 2026-12-10 anime A2 done: staff separate + D-socket (0.15) + fit coupon; sleeves rejected (look like mugs), flat visible from the right -> A2b running.
 - 2026-12-10 bust r1e done: designed stroke brows (one mirrored profile) + mirrored smoothed moustache, wiggle 0.27 -> 0.05; sent to owner.
+- 2026-12-10 anime A2b: natural grip OK, but D-flat visible at y270 + tan plates of the old rod; -> A2c round 4.0 rod + hidden shoulder key, A2d strength add-ons in parallel.
