@@ -13,9 +13,9 @@ free span; a 66 mm free rod of 2.5 mm is far weaker than the glasses that broke)
 
 ## Strength plan (proposed; owner decides the split)
 1. Staff = clean designed geometry, not Tripo's lumpy rod: rod 4.5 mm, orb, crescent >= 3 mm section, end caps.
-   - Option A (recommended): print the staff SEPARATELY lying flat (layers run along the rod = strongest), glue it into
+   - Option A (NOT chosen): print the staff SEPARATELY lying flat (layers run along the rod = strongest), glue it into
      both fists (sockets in the hands; the joint hides inside the fist). Also takes red + gold off the figure plate.
-   - Option B: keep it one piece: rod 4.5 mm fused to both hands, fragile gate with supports at the tilt.
+   - Option B (OWNER CHOSE 2026-12-10, "try to print together and make it strongest"): keep it one piece: rod 4.5 mm fused to both hands, fragile gate with supports at the tilt.
 2. Ribbon: fused to the rod along its whole length, >= 1.5 mm thick, no free tail.
 3. Twin tails: joined to the back/cape where they touch, tips >= 2 mm thick; no free hanging tip.
 4. Ears: tips rounded to >= 1.9 mm² section.

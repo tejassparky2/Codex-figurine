@@ -6,7 +6,7 @@ height_mm: 150.0
 approved: approved/         # the approved render file; the only input to 3D
 printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
 palette:                    # colour name -> spool on the shelf (pipeline/rules.py SHELF); hexes are filled in
-  skin: Matte Beige         # art skin is tan; OWNER CONFIRM (Apricot = paler)
+  skin: Matte Beige         # owner 2026-12-10: "yes matte"
   black: Black
   white: Pure White
   silver: Simply Silver     # hair + brows
@@ -36,3 +36,4 @@ measured: {}                # filled by tools: eyes: {person1: {left_opening_mm:
 files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
 decisions:
   - "2026-12-10 owner: 'next this anime one is urgent order make sure all overhangs are strong enough to survive support removals and shipping'"               # dated owner rulings for this job
+  - "2026-12-10 owner: staff 'try to print together and make it strongest so it won't break' (ONE piece, no split); height 150 mm; Tripo spend 'ok'; skin 'yes matte' (Matte Beige)"
