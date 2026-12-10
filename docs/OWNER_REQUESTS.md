@@ -395,3 +395,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10: "Bust wanting for customer to approve should we use rust to fastup things?" -> bust waits on the CUSTOMER (do not ask the owner again); Rust: no (time is rounds, not compute).
 - 2026-12-10 (anime A7, 5 circles: eye corners, inner upper lids, L brow tip): "Where the clay are still skin please see how we traced and colord frame spacs correctly in family and 3 of family" -> A8: lash clay as ONE connected object (frames.py / thin_network_lock cone thickness), all faces incl. walls, applied last.
 - 2026-12-10: "And always update all tools we using to lastest versions" -> memory keep-tools-latest, TOOL_WATCH.md Updating procedure.
+- 2026-12-10: "after this see what other tools will helps us to perfect and speedup with good vision" -> SAM 3 (art masks by text) to test after PartField; TOOL_WATCH.md.

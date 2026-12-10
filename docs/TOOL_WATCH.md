@@ -9,6 +9,9 @@ Check this list at the start of each month; add what is new, with a one-line ver
 | 2026-12-10 | OrcaSlicer 2.4.2 / 2.5 RC; Snapmaker Orca 2.4.2 | no paint changes; Snapmaker 2.4.2 fixed CLI 3MF version-mismatch rejection | Keep Snapmaker Orca current |
 | 2026-12-10 | Texture to Filament / Chroma 3MF (Blender add-ons) | texture -> paint_color 3MF | Same as our texture step, which is not the slow part; skip |
 | 2026-12-10 | Meshy multi-color print API | hosted, paid | Skip (our export already does this) |
+| 2026-12-10 | SAM 3 / 3.1 (Meta, facebookresearch/sam3, text-prompt segmentation) | masks from the APPROVED ART by words ("eyelash", "eyebrow", "gold trim", "buckle") -> automatic art-vs-render check (T9) and exact 2D feature shapes | TEST after PartField (same torch venv). Checkpoint needs a Hugging Face access request (owner accepts the SAM licence). 4 GB VRAM may be tight |
+| 2026-12-10 | MeshLib (Python bindings) | fast decimate / remesh / boolean | Maybe: only if a mesh step is slow; our time is rounds |
+| 2026-12-10 | CuMesh / TorchMesh / DiGeo (GPU mesh, torch) | GPU remesh / geodesics | Skip for now |
 Main lesson stands: our time goes on rounds, not on tools (docs/PROVEN_METHODS.md T7-T9).
 
 ## Updating (owner 2026-12-10: "always update all tools we using to lastest versions")
