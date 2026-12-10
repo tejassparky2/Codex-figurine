@@ -7,7 +7,7 @@
 - [Tripo crumpled cheek bands](tripo-crumpled-cheek-bands.md) — crumpled face bands that smoothing cannot repair; regenerate instead
 - [Figurine faces need scale](figurine-faces-need-scale.md) — 20 mm heads cannot carry a face in 6 filaments; print busts large
 - [Verify before declaring done](verify-before-declaring-done.md) — show a large flat-shaded face close-up before calling a figurine finished
-- [Filament stock](filament-stock.md) — spools on the shelf; real skin prints pale peach-beige ~#E2C4A6, NOT #E8A87C
+- [Filament stock](filament-stock.md) — shelf spools; skin Apricot #E6BAA8 / Matte Beige #C1A084 renders; GOLD = silk gold (#EFC13A slicer, #D4AF37 renders, never yellow)
 - [Always ship a 4-side turnaround](always-four-side-turnaround.md) — front/right/back/left on every figurine, one locked lens across all four
 - [Hero render = FRONT](hero-render-recipe.md) — "hero render" always means the straight-front full figure, never 3/4; Blender mm scenes need clip_end raised
 - [Blender GPU needs driver 580](blender-gpu-driver.md) — Cycles fell back to CPU on driver 577; fixed with 621.24 on 2026-11-17
@@ -49,12 +49,21 @@
 - [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py, GMAX_ARM/LOW/UP joins where supports touch; no skin fins); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
 - [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file
 - [Push everything useful to GitHub](push-everything-to-github.md) — after EVERY step push code, what worked, findings, fixes, rules, gates, pipelines, owner chat decisions (docs/OWNER_REQUESTS.md) so another account can continue to tejassparky2/Codex-figurine (master -> branch `figurines`); NEVER models, Tripo files, meshes, renders, photos
-- [Sizes 130/150/180 only](sizes-130-150-180.md) — never deliver 120 mm; ask which of the three; export does not rescale
+- [Sizes 130/150/180 (+200 semi-real)](sizes-130-150-180.md) — never 120; 200 mm for semi-realistic full body (face detail); ask which; export does not rescale
 - [Check the sides, not only the front](check-sides-not-only-front.md) — close-ups at yaw 0/±35/±60/±90 of every head + hand before sending; front-only missed side faults (RULES 4.8c)
 - [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap, crop/splice); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)
 - [Printproof 3MF decoder](printproof-3mf-decoder.md) — installed C:\Users\tejas\tools\printproof: independent 3MF paint -> GLB check (matched our labels exactly) + G-code as-printed GLB; DitherForge rejected (dithers)
-- [PC memory crashes](pc-memory-crashes.md) — 2026-12-05 two Claude Code crashes at ~full commit memory; page file 16-32 GB; waitfor --ram 3, one heavy job each, gates in background, read all logs before re-running
+- [PC memory + parallel](pc-memory-crashes.md) — big swap now (2026-12-08): one team = use ALL CPU/GPU/RAM in parallel; several teams = waitfor --ram 3, one heavy job each; gates in background, read logs before re-running
 - [Quality first, then speed](quality-first-then-speed.md) — owner 2026-12-05: never trade a fixture/leak/edge for seconds; quality items first in every prompt
 - [Never split; one piece](pause-before-split.md) — owner 2026-12-05: NEVER split without asking; couples/families print as ONE PIECE as Tripo made it (no separate objects, no moving people); find the plan by turn+tilt scan (orient_scan.py)
 - [Glue joints behind](glue-joints-behind.md) — split/glued models: every glue seam at the BACK, never visible from the front (owner 2026-12-06); family 70th stays as printed
 - [Bases on A1, figurines on U1](bases-on-a1.md) — every base/plaque = Bambu A1 project 3MF (Bambu CLI check, warning empty); figurines = Snapmaker U1 (owner 2026-12-06)
+- [Bases: smallest](bases-smallest.md) — always the smallest, shortest base (15 mm tall, ~2.8 mm rim), easy to pack and ship (owner 2026-12-11)
+- [Apply proven methods by default](apply-proven-methods-by-default.md) — docs/PROVEN_METHODS.md in every brief; workers apply every row unasked + report a row table; never downgrade a known fix to "just report" (owner 2026-12-08)
+- [Slice only after approval](slice-only-after-approval.md) — fix rounds = renders only; ALWAYS ASK before building a READY file; export + gate + ONE slice (check_ready) only after the owner's OK (2026-12-08)
+- [Designed objects: beautiful first](designed-objects-beautiful.md) — keychains/name boards/signs: ChatGPT flat-vector design first, then image_relief; never plain box+text (owner 2026-12-09)
+- [Time-box workers](time-box-workers.md) — owner 2026-12-09: rounds took hours; briefs need a ~45 min time box, reuse precedent scripts as-is, checkpoint at 20 min
+- [Reduce a little, not literal](reduce-a-little-not-literal.md) — "reduce so it matches art" = keep ~60-75 %, never the art's raw proportions (bust r1g "Very bad", r1h OK)
+- [Keep tools latest](keep-tools-latest.md) — owner 2026-12-10: update every tool to latest; winget apps + e3d pip with freeze backup + 7 selftests; never mid-run
+- [Anime sculpted eyes A-Z](anime-sculpted-eyes-method.md) — docs/ANIME_METHOD.md: eyeball sphere white, lash clay all black, 6 checks, never undo accepted regions (owner "workable" 2026-12-10)
+- [READY files fast](ready-files-fast.md) — print-ready on an accepted model = me: export + tilt_project + ONE check_ready slice, minutes; name the job back first (owner 2026-12-10)

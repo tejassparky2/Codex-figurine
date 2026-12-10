@@ -34,10 +34,10 @@ OPENSCAD = [r"C:\Program Files\OpenSCAD\openscad.exe", r"C:\Program Files\OpenSC
             r"C:\Program Files (x86)\OpenSCAD\openscad.exe", "/usr/bin/openscad", "/usr/local/bin/openscad"]
 
 DEFAULTS = dict(
-    text=[], heart=False, flat_top=False, width_mm=None, height_mm=22.0, setback_mm=14.5, corner_r_mm=9.0,
-    top_margin_mm=9.0, pocket_depth_mm=1.0, pocket_clear_mm=0.8, raise_mm=0.85, plaque_t_mm=1.5,
-    ink_height_mm=9.5, font=None, shaped_font="Nirmala UI:style=Bold", ordinal_superscript=True,
-    colours=["Black", "Pure White", "Red"], width_step_mm=5.0, bed=[270.0, 270.0])
+    text=[], heart=False, flat_top=False, width_mm=None, height_mm=15.0, setback_mm=10.0, corner_r_mm=6.0,
+    top_margin_mm=4.0, pocket_depth_mm=1.0, pocket_clear_mm=0.8, raise_mm=0.85, plaque_t_mm=1.5,
+    ink_height_mm=7.5, font=None, shaped_font="Nirmala UI:style=Bold", ordinal_superscript=True,
+    colours=["Black", "Pure White", "Red"], width_step_mm=1.0, bed=[270.0, 270.0])
 # pocket on the slope: side inset, top/bottom inset, depth, entry chamfer, corner radius; plaque clearance
 REC_SIDE, REC_TB, REC_DEPTH, REC_CHAMFER, REC_R, PLAQUE_CLEAR = 3.0, 0.9, 1.7, 0.8, 2.6, 0.35
 LINE_GAP, LINE_MARGIN, TEXT_SIDE = 1.4, 1.6, 4.0
@@ -249,7 +249,9 @@ def build(fit, spec=None, log=print):
     sil = np.concatenate([np.array(q) for q in fit["silhouette"]])
     smin, smax = sil.min(0), sil.max(0)
     need_text = 0.0 if plain else wmax * k0 + extra + 2 * TEXT_SIDE + 2 * (CR + REC_SIDE + REC_CHAMFER + PLAQUE_CLEAR)
-    need_fig = (smax[0] - smin[0]) + 12.0
+    # smallest base that keeps a ~2.8 mm rim round the pocket (owner 2026-12-11: "Always go smaller shorter and as
+    # minimus bases can go it will be easy to pack and ship"); was +12 mm, 22 mm tall, 9 mm top margin
+    need_fig = (smax[0] - smin[0]) + 2 * float(p["pocket_clear_mm"]) + 5.6
     step = float(p["width_step_mm"])
     BW = float(p["width_mm"]) if p["width_mm"] else float(np.ceil(max(need_text, need_fig) / step) * step)
     if smax[0] - smin[0] + 6 > BW:
