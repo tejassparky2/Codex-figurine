@@ -405,3 +405,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (A11, circles no words: L eye outer lash wing, R eye upper-outer spikes) -> skin came back between the spikes (A11 returned lid clay to skin): A12 = A10 lash outline all black + A11 white eyeball.
 - 2026-12-10 (A12, circles no words: L eye lower-outer lashes, R eye inner-lower corner, R eye lower-outer spikes) -> A12 restored only the UPPER A10 lash outline; A13 = full A10 lash outline (lower too) + A11 eyeball.
 - 2026-12-10 (A13, circles: R eye upper-outer spike, L eye outer corner, line under R eye inner-lower): "The right eye one lashes spike still has skin color and right eye below eye white painted as skin"
+- 2026-12-10 (A14, circle L eye outer corner): "Almost fixed just the line is not in correct" -> A15: black|white line at the L outer corner pocket = smooth eyeball contour, no white hairline; run all checks.
