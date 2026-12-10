@@ -10,7 +10,7 @@ palette:                    # colour name -> spool on the shelf (pipeline/rules.
   black: Black
   white: Pure White
   silver: Simply Silver     # hair + brows
-  gold: Yellow              # trims, crescent, staff ends (silk gold PLA prints this)
+  gold: Silk Gold           # owner 2026-12-10 "turn yellow to gold": silk gold PLA (#EFC13A slicer, #D4AF37 renders)
   red: Red                  # staff rod, ribbon, orb, small gems
 people:
   - id: person1

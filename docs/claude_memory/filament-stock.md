@@ -130,3 +130,7 @@ Matte Beige ~Lab 55/8/22.
 mid-tone is Lab 83.5/14/15.7 (Apricot) and 72.4/8.4/19.1 (Matte Beige). Use THESE for every skin preview: 3D renders
 with #E6BAA8 / #C1A084; 2D art recolours with skin_shift.py --target <those Lab> --lscale 0.6 --cscale 0.5. The darker
 photo-measured values above (L 51-62) read too dark to the owner; phone photos of prints are underexposed.
+
+**GOLD = SILK GOLD, shown as GOLD (owner 2026-12-10, spool photo: "And turn yellow to gold").** Trims/crescents/
+jewellery print in the SILK GOLD PLA spool: slicer swatch #EFC13A (pipeline/rules.py SHELF "Silk Gold"), renders
+#D4AF37 (PREVIEW_HEX "Silk Gold"). Never render gold as flat yellow #FFCC33 (reads "yellow" to the owner).

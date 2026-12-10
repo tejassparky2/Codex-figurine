@@ -3076,3 +3076,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   LESSON (ANIME_METHOD): outer-corner liner = designed band in the corner frame on the GOOD eye, then 2D mirror to the
   other eye; never a front-view closing (merges spikes).
 - 2026-12-10 anime A17 started (wand to art, renders/wand_cmp.png): ribbons short + flat-cut, fit collar/key visible above fist, blunt gold tip vs art pointed ferrule, crescent thicker. Worker 35 min box.
+- 2026-12-10 gold -> SILK GOLD everywhere: pipeline/rules.py SHELF "Silk Gold" #EFC13A + PREVIEW_HEX #D4AF37 (renders/gold_options.png: #FFCC33 vs 3 golds), anime rv.py + JOB.yaml; selftest 25/25. Other jobs still name "Yellow" for gold: switch them when touched.

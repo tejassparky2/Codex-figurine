@@ -409,3 +409,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (A15): "Not perfect but workable please save how we made a-z all lessons so we can do quickly in next models" -> docs/ANIME_METHOD.md, PROVEN C2c/T10/T11, registry rows.
 - 2026-12-10 (A15 hero, circles both eyes outer corners): "It's not seems like connected same and smooth see art" -> A16: one smooth connected black liner round the outer corner (upper lash -> lower lash) on both eyes, same shape, as the art.
 - 2026-12-10 (A16d sent): "Match wand close to photo" -> A17 staff: long twin ribbons with notched ends, hide the visible fit collar + key above the fist, gold pointed tip, slimmer crescent; shaft 4.0 mm kept.
+- 2026-12-10 (spool photo): "And turn yellow to gold" -> gold = Silk Gold spool: rules.py SHELF #EFC13A, PREVIEW_HEX #D4AF37; anime rv.py + JOB.yaml updated.

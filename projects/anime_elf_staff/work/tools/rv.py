@@ -13,8 +13,8 @@ from pipeline import model as M
 from pipeline.camera import Camera
 from pipeline.render import Renderer
 
-HEX3MF = ["#E6BAA8", "#0E0E10", "#FFFFFF", "#FFCC33", "#00B51B", "#BB1D11"]
-HEXPV = ["#D2B48C", "#141416", "#F4F4F4", "#FFCC33", "#B9B9B9", "#BB1D11", "#9A9A9A", "#2050E0", "#E020E0",
+HEX3MF = ["#E6BAA8", "#0E0E10", "#FFFFFF", "#EFC13A", "#00B51B", "#BB1D11"]
+HEXPV = ["#D2B48C", "#141416", "#F4F4F4", "#D4AF37", "#B9B9B9", "#BB1D11", "#9A9A9A", "#2050E0", "#E020E0",
          "#20D0D0", "#FF8C00"]
 NAMES = ["skin", "black", "white", "gold", "silver", "red"]
 GREY = 6

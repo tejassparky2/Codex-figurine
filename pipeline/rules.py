@@ -12,6 +12,7 @@ SHELF = {
     "Apricot": "#E6BAA8", "Black": "#0E0E10", "Pure White": "#FFFFFF", "Tan": "#B79A77", "Dark Brown": "#4C2C21",
     "Simply Silver": "#8C979D", "Royal Blue": "#01387B", "Orange": "#F9A800", "Yellow": "#FFCC33", "Red": "#BB1D11",
     "Pink": "#F1B3C0", "Purple": "#854C83", "Light Blue": "#7FB2E5", "Grass Green": "#00B51B",
+    "Silk Gold": "#EFC13A",   # owner 2026-12-10 "turn yellow to gold": silk gold PLA (slicer swatch)
     "Matte Beige": "#B79A77",  # owner 2026-12-04: the "Tan" spool on the shelf IS PLA Matte Beige (light milk-brown);
                                # hex given by the owner 2026-12-08 (was the estimate #C9AE8F). Skin for dark-skinned clients.
     "Army Green": "#4B5320",   # owner 2026-12-03 (bust shirt): on the shelf; hex = standard army green, OWNER CONFIRM swatch
@@ -20,7 +21,8 @@ SKIN_SLICER_HEX = "#E6BAA8"     # RULES 9.10 (OWNER TO CONFIRM)
 SKIN_PREVIEW_HEX = "#DEA485"    # RULES 9.10 (OWNER TO CONFIRM)
 # skin spools as they look PRINTED (median lit skin from the owner's print photos) -> used for previews only
 PREVIEW_HEX = {"Apricot": SKIN_PREVIEW_HEX,
-               "Matte Beige": "#C1A084"}   # owner's printed bust photo 2026-12-08 (Lab 68 / 7.5 / 18.6); slicer #B79A77
+               "Matte Beige": "#C1A084",   # owner's printed bust photo 2026-12-08 (Lab 68 / 7.5 / 18.6); slicer #B79A77
+               "Silk Gold": "#D4AF37"}    # renders: silk gold reads metallic gold, never flat yellow (owner 2026-12-10)
 
 HEADS = 4                       # RULES 9.14
 NOZZLE_MM = 0.4
