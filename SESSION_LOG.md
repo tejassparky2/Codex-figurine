@@ -3017,3 +3017,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 19:00 anime A5 done (A5_REPORT.md): clay lashes black via the 2D-SDF method from the bust, orb red, cuff + button by sculpt.
   Sent hero + eye close-ups. Open: ribbon length (geometry), cuff white stripe, compact_paint, gate. Bust hero r1i sent;
   waiting for the owner's OK on both.
+- 19:40 anime A6 (A6_REPORT.md): eye lash black traced from the clay relief (height map minus grey opening, SDF cut).
+  Sent hero, eye close, corner sheet + the Tripo texture comparison (renders/tripo_texture_face.png). TODO: make the
+  clay-relief painter a shared tool (scripts/) so lashes/moustache/buttons are 1 step on the next job (owner: speed).
