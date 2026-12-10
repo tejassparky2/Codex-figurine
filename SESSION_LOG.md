@@ -3075,3 +3075,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   0. Grey look on eye_L corner = lit shading (labels plain black, flat render renders/a16d_eyes_flat.png).
   LESSON (ANIME_METHOD): outer-corner liner = designed band in the corner frame on the GOOD eye, then 2D mirror to the
   other eye; never a front-view closing (merges spikes).
+- 2026-12-10 anime A17 started (wand to art, renders/wand_cmp.png): ribbons short + flat-cut, fit collar/key visible above fist, blunt gold tip vs art pointed ferrule, crescent thicker. Worker 35 min box.
