@@ -34,6 +34,7 @@ Job folder: `projects/anime_elf_staff/` (tools in `work/tools/`, briefs/reports 
 | 6 | Eyeball sphere fit per eye (iterated, tol 0.3 -> 0.08 mm; seed the 2nd eye from the mirrored 1st; sclera points only). Opening = within 0.2 mm of the sphere (0.6 mm where the fit is poor, e.g. eye_R outer/inner-lower) | `a9_clay.py` (family `color_r14/eyemap.fit_sphere`) |
 | 7 | Lash object = off-sphere raised clay connected to the lash line, closed 0.3 mm; ring interior = fill-holes(lash + sclera + iris) closed 0.8 mm | `a11_eyes.py` |
 | 8 | Paint: eyeball white out to the lash ring, iris disc + one catchlight on the art's side, lash object all black (A10 outline incl. lower lashes + both corners) | `a12_merge.py` (`LOWB=99` = whole outline), `a13_restore3d.py --fix` (hidden walls), `a14_fix2.py` (spike + corner pocket) |
+| 8b | OUTER CORNER liner (owner: "connected same and smooth see art"): one solid black shape from the upper wing round the corner into the lower lashes, bumps sticking out. Designed band in a frame turned to the corner normal (~yaw +-35): inner edge = sphere silhouette, width 1.0 mm at the apex, cosine taper to 0.3 mm at 70 deg down, 0 at the wing; fill enclosed pockets. Do it on the eye with the better sphere fit, then MIRROR it in 2D to the other eye (fit by iris centre + apex). Failed: band on the sphere edge only (no visible change), front-view closing 1.1 mm (merged the upper spikes) | `a16c_liner.py`, `a16d_mirror.py` |
 | 9 | Black/white line at a corner pocket = one smoothed cut on the sphere silhouette (no hairline) | `a15_corner.py` |
 | 10 | Brows: family `brow_trace.trace` (membrane base, plateau core + hole fill); every plateau face incl. walls white | `a9_clay.py` (brow part), `a7_brows.py` |
 | 11 | Trims / borders / buttons / buckles by shape (PROVEN C6/C7): shoulder edge = 0.7 mm gold along the raised clay edge, joined at both ends | `a11_shoulder.py`, `a7_buckle.py`, `a5_cuff.py`, `a5_button.py` |
@@ -59,6 +60,7 @@ Checks count only faces the front view sees within 0.8 mm of the surface; step 4
 | Relief mask alone (no sphere) | ragged with holes (A3c) |
 | Sphere rule applied before the lash object | eye white turned skin (A9 circles) |
 | "Lid clay outside the ring -> skin" | undid accepted black wings (A11 -> A12) |
+| Front-view morphological closing of the corner | merged the upper spikes, pockets stayed (A16b) |
 | Restoring only the UPPER lash outline | lower lashes + corners stayed skin (A12 -> A13) |
 | Telling the worker a white triangle is black without checking the sphere | it was eyeball; owner circled it (A10) |
 | PartField for features | big regions only; skip (TOOL_WATCH) |

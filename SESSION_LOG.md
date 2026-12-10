@@ -3067,3 +3067,11 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   regions) + T11 (time box, checks never skipped), SCRIPT_REGISTRY rows, memory anime-sculpted-eyes-method.
   Next: ASK the owner before READY (export/cleanup/gate/fragile, hair speck, check_ready). Bust waits on the customer.
 - 2026-12-10 anime A15 hero sent (tools/a15_hero.py: renders/a15_hero_front.png + a15_hero_art_angle.png, staff_a5). Seen: white flecks on the gold cape edge at her left hip -> clean-up step.
+- 2026-12-10 anime A16 (outer corners connected + smooth, owner circles on a15 hero): A16 band on the sphere edge = no
+  visible change (not sent); A16b 2D closing 1.1 mm merged the UPPER spikes, pockets stayed (failed, not sent); A16c
+  designed band in the corner frame (1.0 mm apex, cosine taper to 0.3 at 70 deg) worked on eye_L only (eye_R poor
+  sphere -> wing angle wrong); A16d = eye_L corner MIRRORED to eye_R in 2D (i9_mirror2d method, fit by iris + apex,
+  scale 0.90, rot -9.6 deg, mismatch p50 0.05 / p95 0.52 mm) -> both corners one solid liner. Checks 1/2/4 0, fixture
+  0. Grey look on eye_L corner = lit shading (labels plain black, flat render renders/a16d_eyes_flat.png).
+  LESSON (ANIME_METHOD): outer-corner liner = designed band in the corner frame on the GOOD eye, then 2D mirror to the
+  other eye; never a front-view closing (merges spikes).
