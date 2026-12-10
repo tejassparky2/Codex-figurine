@@ -3014,3 +3014,6 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   LESSON: on strand-carved clay, cut colour edges from a smooth 2D front-view shape (z-buffer visible faces), not from
   per-face 3D labels; mirror the good side in 2D when the owner asks for symmetry.
 - Anime: owner circled 5 spots on A4 V1 (orb, ribbon, both eyes, chest, shoulder; no words). A5 worker running (A5_BRIEF.md).
+- 19:00 anime A5 done (A5_REPORT.md): clay lashes black via the 2D-SDF method from the bust, orb red, cuff + button by sculpt.
+  Sent hero + eye close-ups. Open: ribbon length (geometry), cuff white stripe, compact_paint, gate. Bust hero r1i sent;
+  waiting for the owner's OK on both.
