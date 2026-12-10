@@ -375,3 +375,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-10 (seated_sweatshirt_mala): r1c "Better but still not colored full correctly to clay mainly mustage" + 5 circles (brow ends, both moustache curls) -> r1d: every sculpted strand black (top-hat strand energy), sent.
 - 2026-12-10 (anime_elf_staff): customer cosplay photo sent "for your reference" (local only) -> staff shapes. A1 found no 4-head plan for 6 colours in one piece; owner: "Ok let's print staff seperate but i want it to fit perfectly" -> A2: staff separate with keyed sockets through both fists + fit coupon; hair Pure White.
 - 2026-12-10 (seated_sweatshirt_mala): r1d "Not smooth and even see photo and other bust model" -> r1e: smooth, even, symmetric designed outlines that still cover the r1d clay strands (brief color_r1e/BRIEF.md).
+- 2026-12-10 (seated_sweatshirt_mala): r1e "ok but pupil size are different on 2 eyes" -> r1f: one shared iris size, visible iris areas equal (only the irises change).
+- 2026-12-10 (anime_elf_staff): gems "print gold".

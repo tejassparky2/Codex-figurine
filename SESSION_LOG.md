@@ -2975,3 +2975,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-10 anime A2c done (round 4.0 rod, round 4.3 sockets, hidden collar stop + key, clean fists, coupon a2c). A3 started: union A2d add-ons, decimate, colour figure (hair white, gems gold default) + staff.
 - 2026-12-10 anime A3: geometry final (1 body, 1.0 M), first colour pass; eyes from texture rejected by coordinator (double lash, specks) -> A3b eyes/brows on the sculpt running.
 - 2026-12-10 anime A3b: iris on the sculpted dish + catchlight good; lash rim, brows (5.3 vs 11.0 mm²) still wrong -> A3c running.
+- 2026-12-10 owner: bust r1e OK except pupil sizes differ -> r1f running; anime gems print gold.
