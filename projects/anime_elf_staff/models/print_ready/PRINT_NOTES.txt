@@ -1,14 +1,16 @@
 Elf with wand (anime_elf_staff) - 150 mm - Snapmaker U1 - TILTED -45 deg face up, support enforcer on the base, 0.16 mm all layers
 Wand = customer's Option 1 (A19). Two plates, NO colour swaps on either:
   Elf-Figure-150mm-U1-tilt45-READY.3mf  T1 Black #0E0E10, T2 Pure White, T3 Silk Gold #EFC13A, T4 Matte Beige #B79A77
-     0 pauses, 11 h 37 min, 683 layers, 33.3 + 55.5 + 16.7 + 18.8 g. Support BLOCKERS painted inside both wand tunnels.
+     0 pauses, 11 h 39 min, 683 layers, 33.6 + 55.6 + 16.7 + 18.8 g. Support BLOCKERS painted inside both wand tunnels.
   Elf-Wand-150mm-U1-tilt45-READY.3mf    T1 Silk Gold, T2 Red #BB1D11 - pieces A (top) + B (bottom ferrule) on one plate
-     0 pauses, 2 h 00 min, 463 layers, 5.3 + 13.2 g.
+     0 pauses, 2 h 00 min, 463 layers, 5.4 + 13.2 g.
 Assembly: slide A DOWN through both fists (key tab into the slot on the upper fist), then push B UP from below onto A's
 two pins inside the lower fist (a drop of glue on the pins). Gap rod-to-tunnel 0.25 mm all round (simulated).
-Hand-paint (unchanged plan): collar gem + cuff gem red, printed white, ~13 mm2 (+ small gems, total 41.4 mm2 in earlier notes).
-Shipping strength (owner 2026-12-11): weak points thickened on hidden sides only (front view 0.05 % of pixels changed);
-  weakest free section now 2.12 mm2 (hair tip), fist lips 3.7 mm2, moon horn 3.9 mm2, ribbon tail 7.5 mm2.
+Hand-paint (unchanged plan): collar gem + cuff gem red, printed white (41.4 mm2 in earlier notes).
+Shipping strength (owner 2026-12-11, incl. "make the hair tip and horn tips stronger too but should look same like art"):
+  weak points thickened on hidden sides only (front view 0.07 % of pixels changed);
+  weakest free section now 2.96 mm2 (ribbon tail), hair tip 2.12 -> 3.28 mm2, fist lips 3.7, moon horn 3.0-3.2 mm2;
+  moon horn points: wall 0.68 -> 1.22 mm (0.22 mm even offset, shape unchanged).
+  Red ball: one solid piece with the moon (watertight, 1 body), cradled on several sides, ~17-31 mm2 contact, ball ~0.8 g.
 Checks: gate PASS (figure); wand gate flags 16 microscopic boolean slivers (0.0004 mm, Orca welds them, slice PASS);
-  verify_3mf 2/2; check_ready PASS both; fragile gate on the real slices: no section below 1.9 mm2, 0 thin parts broken;
-  remaining flags = supports touching skirt/cape hems and hair tips (normal tree-support removal, take care there).
+  verify_3mf 2/2; check_ready PASS both; fragile gate (sections): nothing below 2.9 mm2.

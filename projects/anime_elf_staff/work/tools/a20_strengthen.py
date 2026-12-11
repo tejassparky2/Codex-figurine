@@ -219,3 +219,104 @@ def knuckle(src, dst, p, grow=0.6, sigma=1.5, iters=20):
     mag *= clr
     z["v"] = (V + N * mag[:, None]).astype(z["v"].dtype); np.savez(dst, **z)
     print(f"knuckle: {np.count_nonzero(mag > 1e-3)} verts, max {mag.max():.3f} mm")
+
+
+def horn_tips(src, dst, wall=1.2, max_grow=0.3, iters=15):
+    """Moon horn tips (owner 2026-12-11 "make the hair tip and horn tips stronger too but should look same like art"):
+    every moon face thinner than `wall` (ray thickness) grows on both sides by (wall - th)/2 (<= max_grow), smoothed
+    over the moon only (t > 38 mm, > 3 mm from the axis); fit zones (rod, key tab, pin sockets) untouched."""
+    import trimesh, scipy.sparse as sp
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    z = dict(np.load(src)); V = z["v"].astype(float); F = z["f"]; n = len(V)
+    me = trimesh.Trimesh(V, F, process=False); c = me.triangles_center; fn = me.face_normals
+    o = c - fn * 1e-4; loc, ir, _ = RayMeshIntersector(me).intersects_location(o, -fn, multiple_hits=False)
+    th = np.full(len(F), 99.0); th[ir] = np.linalg.norm(loc - o[ir], axis=1)
+    t = (c - C0) @ AX; moon_f = (t > 38) & (radial(c) > 3.0)
+    g = np.where(moon_f & (th < wall), np.minimum((wall - th) / 2, max_grow), 0.0)
+    vg = np.zeros(n)
+    for k in range(3):
+        np.maximum.at(vg, F[:, k], g)
+    I = np.r_[F[:, 0], F[:, 1], F[:, 2], F[:, 1], F[:, 2], F[:, 0]]; J = np.r_[F[:, 1], F[:, 2], F[:, 0], F[:, 0], F[:, 1], F[:, 2]]
+    A = sp.coo_matrix((np.ones(len(I)), (I, J)), shape=(n, n)).tocsr(); A.data[:] = 1.0
+    Wm = sp.diags(1.0 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+    vt = (V - C0) @ AX; moon_v = (vt > 37) & (radial(V) > 2.8)
+    for _ in range(iters):
+        vg = np.maximum(vg * 0.6, 0.5 * vg + 0.5 * (Wm @ vg)); vg[~moon_v] = 0
+    N = vnormals(V, F)
+    z["v"] = V + N * vg[:, None]; np.savez(dst, **z)
+    print(f"horn: {int((moon_f & (th < wall)).sum())} thin moon faces (min {th[moon_f].min():.2f} mm) -> grew {np.count_nonzero(vg > 1e-3)} verts, max {vg.max():.3f} mm")
+
+
+def horn_core(src, dst, near, length=5.0, rmin=0.62, r_tip=0.35, slab=0.25):
+    """Thicken a horn tip around its centreline (normal-offset folds at a point): vertices within `length` of the tip,
+    per cross-section slab: centre = slab centroid, every vertex closer than rmin(s) to the centre moves out to rmin(s);
+    rmin tapers from r_tip at the tip to `rmin` at 1.5 mm.  Outline shape kept (only the thin direction grows)."""
+    z = dict(np.load(src)); V = z["v"].astype(float); F = z["f"]; L = z["l"]
+    gold = np.unique(F[L == 0]); P = V[gold]
+    near = np.asarray(near, float); loc = gold[np.linalg.norm(P - near, axis=1) < 8]
+    Q = V[loc]; c0 = Q.mean(0); d = np.linalg.svd(Q - c0)[2][0]
+    s = (Q - c0) @ d; tip_end = 1 if np.abs(s.max()) > np.abs(s.min()) else -1
+    d = d * tip_end; s = (Q - c0) @ d; tip = Q[np.argmax(s)]
+    st = (V[loc] - tip) @ (-d)                          # distance from the tip along the horn
+    sel = loc[st < length]; st = st[st < length]
+    # re-fit the axis on the last `length` mm only (horn curves)
+    Q = V[sel]; d2 = np.linalg.svd(Q - Q.mean(0))[2][0]; d2 = d2 * np.sign(d2 @ d)
+    st = (tip - V[sel]) @ d2
+    moved = 0; Vn = V.copy()
+    for s0 in np.arange(0, length, slab):
+        k = sel[(st >= s0) & (st < s0 + slab)]
+        if len(k) < 4:
+            continue
+        cen = V[k].mean(0); rr = V[k] - cen; rr -= np.outer(rr @ d2, d2); r = np.linalg.norm(rr, axis=1)
+        sm = s0 + slab / 2; want = r_tip + (rmin - r_tip) * min(1.0, sm / 1.5)
+        m = (r < want) & (r > 1e-6)
+        Vn[k[m]] = cen + np.outer((V[k[m]] - cen) @ d2, d2) + rr[m] * (want / r[m])[:, None]
+        moved += int(m.sum())
+    z["v"] = Vn; np.savez(dst, **z)
+    print(f"horn core: tip at {tip.round(2)}, {len(sel)} verts in the last {length} mm, moved {moved}, max {np.linalg.norm(Vn - V, axis=1).max():.3f} mm")
+
+
+def horn_medial(src, dst, wall=1.2, max_move=0.3, passes=3):
+    """Thin moon walls: per vertex, ray along -normal to the opposite face; medial point m = midpoint; move the vertex
+    away from m to wall/2 (both faces move symmetrically, so a point cannot fold).  Moon only; fit zones untouched."""
+    import trimesh
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    z = dict(np.load(src)); V = z["v"].astype(float); F = z["f"]
+    for p in range(passes):
+        me = trimesh.Trimesh(V, F, process=False); N = vnormals(V, F)
+        vt = (V - C0) @ AX; cand = np.flatnonzero((vt > 37) & (radial(V) > 2.8))
+        o = V[cand] - N[cand] * 1e-4
+        loc, ir, _ = RayMeshIntersector(me).intersects_location(o, -N[cand], multiple_hits=False)
+        th = np.full(len(cand), np.inf); hit = np.zeros((len(cand), 3)); th[ir] = np.linalg.norm(loc - o[ir], axis=1); hit[ir] = loc
+        k = np.isfinite(th) & (th < wall) & (th > 1e-3)
+        # only where the opposite face points the other way (a true thin wall, not a crease)
+        m = (V[cand[k]] + hit[k]) / 2; dirv = V[cand[k]] - m; dl = np.linalg.norm(dirv, axis=1)
+        move = np.minimum(np.maximum(wall / 2 - dl, 0), max_move)
+        newp = V[cand[k]] + dirv / (dl[:, None] + 1e-12) * move[:, None]
+        V = V.copy(); V[cand[k]] = newp
+        print(f"pass {p + 1}: thin moon vertices {int(k.sum())} (min wall {th[k].min() if k.any() else 0:.2f} mm), max move {move.max(initial=0):.3f} mm")
+    z["v"] = V; np.savez(dst, **z)
+
+
+def horn_dilate(src, dst, wall=1.2, grow=0.22, fade=1.5):
+    """Horn tips, final method: ONE uniform outward offset `grow` along smoothed vertex normals on the thin tip region
+    (moon faces with ray wall < `wall`), fading to 0 over `fade` mm.  The tips are convex, so a uniform offset cannot
+    fold (thickness-driven growth repeated per pass folded the point: walls went 0.68 -> 0.03)."""
+    import trimesh, scipy.sparse as sp
+    from scipy.spatial import cKDTree
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    z = dict(np.load(src)); V = z["v"].astype(float); F = z["f"]; n = len(V)
+    me = trimesh.Trimesh(V, F, process=False); c = me.triangles_center; fn = me.face_normals
+    o = c - fn * 1e-4; loc, ir, _ = RayMeshIntersector(me).intersects_location(o, -fn, multiple_hits=False)
+    th = np.full(len(F), 99.0); th[ir] = np.linalg.norm(loc - o[ir], axis=1)
+    t = (c - C0) @ AX; thin = (t > 38) & (radial(c) > 3.0) & (th < wall)
+    d = cKDTree(c[thin]).query(V, distance_upper_bound=fade + 0.01)[0]
+    w = np.clip(1 - d / fade, 0, 1); w = w * w * (3 - 2 * w)
+    I = np.r_[F[:, 0], F[:, 1], F[:, 2], F[:, 1], F[:, 2], F[:, 0]]; J = np.r_[F[:, 1], F[:, 2], F[:, 0], F[:, 0], F[:, 1], F[:, 2]]
+    A = sp.coo_matrix((np.ones(len(I)), (I, J)), shape=(n, n)).tocsr(); A.data[:] = 1.0
+    Wm = sp.diags(1.0 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A
+    N = vnormals(V, F)
+    for _ in range(5):
+        N = Wm @ N; N /= np.linalg.norm(N, axis=1)[:, None] + 1e-30
+    z["v"] = V + N * (grow * w)[:, None]; np.savez(dst, **z)
+    print(f"horn dilate: {int(thin.sum())} thin tip faces (min {th[thin].min():.2f} mm), {np.count_nonzero(w > 0)} verts moved, max {grow:.2f} mm")
