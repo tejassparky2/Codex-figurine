@@ -14,3 +14,11 @@ Shipping strength (owner 2026-12-11, incl. "make the hair tip and horn tips stro
   Red ball: one solid piece with the moon (watertight, 1 body), cradled on several sides, ~17-31 mm2 contact, ball ~0.8 g.
 Checks: gate PASS (figure); wand gate flags 16 microscopic boolean slivers (0.0004 mm, Orca welds them, slice PASS);
   verify_3mf 2/2; check_ready PASS both; fragile gate (sections): nothing below 2.9 mm2.
+
+WAND ON THE BAMBU A1 (owner 2026-12-11: print it on the A1 while the U1 prints the figure) - replaces the U1 wand file:
+  models/print_ready_a1/Elf-Wand-150mm-A1-flat.3mf  slot 1 Silk Gold #EFC13A, slot 2 Red #BB1D11 (AMS lite)
+  Lying FLAT, front face UP, back down: tree supports (from the build plate only) touch only the back/underside;
+  layers run along the rod (strongest way for a 4 mm rod). 0.16 mm, 3 walls, 15 % infill, supports printed in red.
+  Bambu Studio CLI: Success, warning empty, 2 h 05 min (65 min of it is colour-change flushing), 60 colour changes,
+  7.7 g gold + 9.4 g red. Flat with NO support is not possible: the 10.7 mm ball is wider than the 4 mm rod (rod floats
+  3.3 mm up) - measured 183-298 mm2 hanging + 2-9 mid-air starts in every lying pose (work/tools/a21_flat_scan.py).

@@ -473,3 +473,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11 (Kylo): "Yes make print files"; "No tilt for this"; "And that no tilt bust gone well no problem on face with support settings"; "Also give render with this orange i will send both for customer to select".
 - 2026-12-11 (elf): "Elf selected option 1" (customer wand pick = A19).
 - 2026-12-11 (Kylo): "Dog one selected orange". (elf): "If any part week make it strong enough to survive shipping"; "Yes make print files tilted".
+- 2026-12-11 elf: "Make the hair tip and horn tips stronger too but should look same like art"; "The ball is moon is attached properly and won't fall or break off?"; "Why tilt for want? It should print flat without support"; "what the best and little suport and prints right do that let me print that in bambu lab a1 while u1 prints figurine"; "what was figurine size? 150mm right?"
