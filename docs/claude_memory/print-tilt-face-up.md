@@ -1,6 +1,6 @@
 ---
 name: print-tilt-face-up
-description: "OWNER RULE 2026-12-03: tilt ~45 deg face up ONLY when the tilted print needs 0-2 printer stops; 3+ stops -> print STRAIGHT. Plans at the tilt; multi-person: split per person + glue"
+description: "OWNER RULE 2026-12-03: tilt ~45 deg face up ONLY when 0-2 stops; 3+ -> STRAIGHT. 2026-12-11: upright + set_support.py printed the bust with no face marks; Kylo pet upright by owner (ask tilt or upright)"
 metadata:
   node_type: memory
   type: feedback
@@ -59,3 +59,5 @@ Owner (2026-11-22, barista in Snapmaker Orca): "always tilt model like this so s
 
 
 Infill for figurines (owner 2026-12-07, "Go for gyroid"): **Gyroid, 3 walls** at **10 %** (owner 2026-12-07 chose 10 over 15); tilt_project.py writes it by default (RULES 5.16). Gyroid 10 % = +5 min vs Cross Hatch; 15 % = +13-15 min more.
+
+**UPDATE 2026-12-11 (owner):** the 130 mm bust printed UPRIGHT (no tilt) "gone well no problem on face with support settings" (the easy-removal set: `projects/seated_sweatshirt_mala/color_r1g/fuse/set_support.py`: top/bottom Z 0.2, XY 0.5, 2 interface layers at 0.3, tree(auto) organic, support walls 0). Then for the Kylo pet: "No tilt for this". So upright + set_support.py is a proven option with no face marks; it saves hours (bust 11 h 47 upright vs 15 h 14 tilted). Ask "tilt or upright?" when the job does not say; default upright + set_support.py for busts and pets now.

@@ -60,6 +60,7 @@ Detail and sources:
 | id | what | default method | proven by |
 |---|---|---|---|
 | F1 | Tilt | About -45 face up with 0-2 stops, else straight. A support enforcer on the base of every tilted file. | owner rules 2026-12-03/04 |
+| F1b | Upright option (no tilt) | Upright (tilt 0, no base enforcer) + `projects/seated_sweatshirt_mala/color_r1g/fuse/set_support.py` (top/bottom Z 0.2, XY 0.5, 2 interface layers at 0.3, tree(auto) organic, support walls 0). Ask tilt or upright when the job does not say. | 130 mm bust printed upright 2026-12-11, owner: "gone well no problem on face with support settings" (11 h 47 vs 15 h 14 tilted); Kylo pet upright on request |
 | F2 | Layers and infill | 0.16 mm for the whole figurine; Gyroid 10 %, 3 walls. Bases on the A1 at 0.20 mm, crosshatch 10 %. | RULES 5.13, 5.16 |
 | F3 | READY check | `check_ready.py --expect Z:HEAD` (pauses + layers). Fragile gate on the READY file. | 2026-12-05/06 |
 | F4 | A1 files | Bambu Studio CLI, `warning_message` empty. If its CLI crashes (2026-12-08), use Orca's BBL A1 profiles and SAY the Bambu check did not run. Decimate over-dense small parts first, with the colour borders locked. | bases; watch A1 |

@@ -1,0 +1,14 @@
+Kylo (pet_kylo_poodle) - 130 mm - Snapmaker U1 - UPRIGHT (owner 2026-12-11 "No tilt for this")
+Files (same model, only the coat colour differs - send the one the customer picks):
+  Kylo-130mm-U1-upright-READY.3mf         T1 Rust Copper #8D4931 (Numakers PLA+)
+  Kylo-130mm-U1-upright-ORANGE-READY.3mf  T1 Orange #E5792A (owner's orange spool, hex estimated from his photo)
+  T2 Pure White #FFFFFF (muzzle, chest, eye whites, catchlights)   T3 Black #0E0E10 (nose, mouth, irises)
+Size 85.2 x 95.3 x 130.0 mm, tilt 0, no base enforcer. 0 pauses, 0 hand-painting.
+Layers 0.16 mm all (812), Gyroid 10 %, 3 walls.
+Supports: tree(auto) organic, top/bottom Z 0.2, XY 0.5, 2 interface layers at 0.3, support walls 0
+  (= the settings the upright bust printed with, no face marks).
+check_ready PASS: 11 h 17 min, 99.4 g coat + 24.7 g white + 7.7 g black, 0 M600.
+Fragile gate (on that slice): PASS, 39 thin features, 0 failing, 0 supports on free material, 0 trapped.
+Base: ../../base/Kylo-base-A1.3mf - Bambu A1, 0.20 mm, Black base + White letters,
+  Bambu Studio re-slice: Success, warning empty, 1 h 41 min, 52.6 g + 0.4 g.
+  Glue the dog's feet into the 1.0 mm pocket on top; plaque into the front pocket.
