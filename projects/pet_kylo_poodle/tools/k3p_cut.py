@@ -14,10 +14,13 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, r"C:/Users/tejas/Documents/figurines/scripts"); sys.path.insert(0, r"C:/Users/tejas/Documents/figurines")
 import decal_refine, meshops
 from pipeline import conforming_cut as CC
-GAZE_OVER = 0.90   # owner 2026-12-11 "make it look same side as art eyes": iris pushed to the SCREEN-RIGHT edge of both openings (art), overlapping it by this much
+GAZE_OVER = 0.25   # owner 2026-12-11 "make it look same side as art eyes": iris pushed to the SCREEN-RIGHT edge of both openings (art), overlapping it by this much
 SR = -1.0          # screen right = -face-frame X (rv/front camera: screen right = world +x; face X runs the other way). CHECKED on a render.
-SMOOTH = 0.30; INNER2 = 0.30   # opening outline: 2D mask blurred (sigma mm) + 0.30 mm inside = the white edge
-LASH_OUT = 0.30; INNER = 0.25; K_IRIS = 0.52; K_CATCH = 0.30; OFF = 0.42; PPM = 50
+SMOOTH = 0.30; INNER2 = 0.30; EDGE_OUT = 0.05; SLIVER = 0.45
+LASH = False   # owner 2026-12-11 'Clear black anything after that outline': no lash, the only black is the iris circle   # opening outline: 2D mask blurred (sigma mm) + 0.30 mm inside = the white edge
+LASH_SIDE = 0.85; TAPER = 0.30   # lash full width up to 0.55 R screen-left of the iris centre, tapering to 0 at 0.85 R
+LASH_OUT = 0.30; INNER = 0.25; K_IRIS = 0.48;   # owner 2026-12-11 'iris don't seems like right round': 0.52 needed a 0.9 mm side clip to show the art's crescent (flat side); 0.48 + 0.25 clip keeps it round, still touching both lids
+K_CATCH = 0.30; OFF = 0.42; PPM = 50
 z = np.load("intake/mesh.npz"); V = z["v"].astype(float); F = z["f"].astype(np.int64)
 lab = np.load("work/lab_s2.npy").astype(np.int64); E = json.load(open("work/eyes.json")); ball = np.load("work/ball2.npy")   # k2b_ball: grown to the sculpted opening
 nrm, area = meshops.face_normals_areas(V, F); C = V[F].mean(1)
@@ -52,7 +55,7 @@ for k, n in enumerate(names):
     info[n] = dict(c2=c2, h=h, w=w, mask=M, lo=lo, Ht=Ht, sdf=sdf)
     print(n, "opening w %.2f x h %.2f mm (at the iris column), centre (%.2f, %.2f)" % (w, h, *c2))
 R = K_IRIS * min(info[n]["h"] for n in names)
-print("iris radius %.2f mm (0.52 x %.2f), catchlight r %.2f mm" % (R, min(info[n]["h"] for n in names), K_CATCH * R))
+print("iris radius %.2f mm (K_IRIS x %.2f), catchlight r %.2f mm" % (R, min(info[n]["h"] for n in names), K_CATCH * R))
 for n in names:
     I = info[n]; M = I["mask"]; row = int(round(I["Ht"] - 1 - (I["c2"][1] - I["lo"][1]) * PPM))
     inner = np.nonzero(I["sdf"][row] > INNER2)[0]
@@ -83,11 +86,17 @@ a = meshops.face_adjacency(F2, len(V2)); ei, ej = a[0], a[1]
 x = bf[ei] != bf[ej]
 bverts = np.unique(np.intersect1d(F2[ei[x]].ravel(), F2[ej[x]].ravel()))
 bown = np.argmin(np.linalg.norm(V2[bverts][:, None] - cen[None], axis=2), 1)
-upper = np.zeros(len(bverts), bool); corners = {}
+upper = np.zeros(len(bverts), bool); ab = np.zeros(len(bverts), bool); lw = np.zeros(len(bverts)); corners = {}
 for k, n in enumerate(names):
     q = XY(V2[bverts[bown == k]]); i0, i1 = q[:, 0].argmin(), q[:, 0].argmax()
     a0, a1 = q[i0], q[i1]; t = (q[:, 0] - a0[0]) / (a1[0] - a0[0]); yl = a0[1] + t * (a1[1] - a0[1])
-    upper[np.where(bown == k)[0]] = q[:, 1] > yl; corners[n] = [a0.tolist(), a1.tolist()]
+    # owner 2026-12-11 "Clean that back line on side with white": the lash stops where the white crescent starts
+    # (screen-left of the iris), so it only runs over the iris; no black down the crescent side
+    wv = np.clip((SR * (q[:, 0] - info[n]["c2"][0]) + LASH_SIDE * R) / (TAPER * R), 0, 1)   # lash width taper
+    above = q[:, 1] > yl
+    ab[np.where(bown == k)[0]] = above; upper[np.where(bown == k)[0]] = above & (wv > 0); lw[np.where(bown == k)[0]] = np.where(above, wv, 0)
+    corners[n] = [a0.tolist(), a1.tolist()]
+if not LASH: upper[:] = False; lw[:] = 0
 tree = cKDTree(V2[bverts])
 inb = np.zeros(len(V2), bool); inb[F2[bf].ravel()] = True
 s = np.full(len(V2), np.nan)
@@ -103,6 +112,10 @@ s = np.full(len(V2), np.nan)
 for k, n in enumerate(names):
     m = ballverts(F2, arrs, k); s[m] = sdf_at(V2[m], n) - INNER2
 V2, F2, arrs, ncut = CC.split(V2, F2, s, arrs); print("cut white edge (2D smoothed opening)", ncut)
+s = np.full(len(V2), np.nan)
+for k, n in enumerate(names):
+    m = ballverts(F2, arrs, k); s[m] = sdf_at(V2[m], n) - EDGE_OUT
+V2, F2, arrs, ncut = CC.split(V2, F2, s, arrs); print("cut crescent outer edge (smoothed opening)", ncut)
 l3, p3, b3, o3 = arrs; b3 = b3 == 1
 Cf = V2[F2].mean(1); L = l3.copy(); Q = XY(Cf)
 zf = np.zeros(len(F2), bool)
@@ -111,15 +124,30 @@ for k, n in enumerate(names):
     bb = b3 & (o3 == k)
     L[bb] = 2
     L[bb & (np.linalg.norm(Q - info[n]["c2"], axis=1) < R)] = 1
+    # thin white (< SLIVER mm) between the iris and the lids, away from the crescent -> coat (unprintable hairline)
+    rr = np.linalg.norm(Q - info[n]["c2"], axis=1) - R
+    L[bb & (rr >= 0) & (rr < SLIVER) & (SR * (Q[:, 0] - info[n]["c2"][0]) > -0.5 * R)] = 0   # hairline -> lid colour
     L[bb & (np.linalg.norm(Q - info[n]["hc2"], axis=1) < K_CATCH * R)] = 2
 bi = np.where(b3)[0]; band = np.zeros(len(bi), bool)
 for k, n in enumerate(names):
     m = o3[bi] == k; band[m] = sdf_at(Cf[bi[m]], n) < INNER2
 _, jb = tree.query(Cf[bi])
-L[bi[band & upper[jb]]] = 1          # upper arc: lash
-L[bi[band & ~upper[jb]]] = 0         # lower arc: coat (smooth white edge, no line)
+sd = np.zeros(len(bi))
+for k, n in enumerate(names):
+    m = o3[bi] == k; sd[m] = sdf_at(Cf[bi[m]], n)
+blk = band & upper[jb] & (sd < INNER2 * lw[jb])
+L[bi[blk]] = 1          # upper arc: lash (tapered at the crescent end)
+band = band & ~blk
+# crescent side (screen-left of the iris): WHITE out to the sculpted opening (owner 2026-12-11 circles: no brown or
+# black strip beside the white); under the iris: coat (smooth edge, no line)
+side = np.zeros(len(bi), bool)
+for k, n in enumerate(names):
+    m = o3[bi] == k; lim = np.where(ab[jb[m]], LASH_SIDE - TAPER, LASH_SIDE) * R   # top: white under the fading lash too
+    side[m] = SR * (Q[bi[m], 0] - info[n]["c2"][0]) < -lim
+L[bi[band & side]] = np.where(sd[band & side] > EDGE_OUT, 2, 0)   # crescent: white to the smoothed socket outline
+L[bi[band & ~side]] = 0
 idx = np.where(zf & ~b3)[0]; dd, jj = tree.query(Cf[idx])
-lash = (dd < LASH_OUT) & upper[jj]
+lash = (dd < LASH_OUT * lw[jj]) & upper[jj]
 L[idx[lash]] = 1
 L[idx[~lash & np.isin(L[idx], [1, 2])]] = 0     # old rim / stray eye paint on the lids -> coat
 print("open edges", meshops.open_edge_count(F2, len(V2)), "faces", len(F2))
