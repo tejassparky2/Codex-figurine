@@ -18,3 +18,9 @@ opensource tools ... always stay updated").
 e3d venv: `pip freeze` backup -> `pip install -U` -> all 7 selftests -> on failure roll back only the package that
 broke and log it. Never upgrade while a worker is running in that venv or app. The gate slices with Snapmaker Orca:
 re-run `selftest_gate.py` after a slicer update. Related: [[gpu-render-nvidia]], [[quality-first-then-speed]].
+
+2026-12-11 lessons: winget installs that need admin CANCEL when the owner is away (Git, 7-Zip): list them for him.
+npm 12 moved the global prefix into the nvm folder and blocks install scripts: keep `prefix=%APPDATA%\npm` (MCP
+configs point there) and pass `--allow-scripts=<pkg>`. OrcaSlicer 2.5.x packs presets into binary .opc, which
+breaks slice_cli/gate slicing; a portable 2.4.2 copy sits in C:\Users\tejas\tools\OrcaSlicer-2.4.2-cli. Changing the
+gate's slicer needs the owner's OK first. e3d stays on Python 3.13 until cupy + pymeshlab ship 3.15 wheels.
