@@ -467,3 +467,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11: "Customer want this check what it is and how much to price" (Blender OBJ + MTL "Beach theme doughnut")
 - 2026-12-11 (Kylo): "Make dog 3d model let me print it" (= OK to spend Tripo credits on the order art)
 - 2026-12-11 (Kylo): "Check" (Tripo result) -> model downloaded + coloured; renders sent for OK
+- 2026-12-11 (Kylo): "Try to match eyes closer and the head size and orientation matches art?" / "Fix the eyes correctly" / "Use our pixar eyes" / "Clean eyes edges and make it look same side as art eyes" (circled: the art shows a white crescent on the left of BOTH eyes; ours lacked it on one eye) -> Pixar eyes with the iris on the art's side.

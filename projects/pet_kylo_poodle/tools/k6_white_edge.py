@@ -1,6 +1,6 @@
 """Kylo s6: light smoothing of every white/coat edge (spikes are triangle-sized): band = faces within BAND mm of a
 white/coat edge, away from the eyes and black; vertex white-indicator Laplacian-smoothed ITER passes; conforming cut
-at 0.5; band faces take white (>0) or coat (<0).  in -> out npz"""
+at 0.5; band faces take white (>0) or coat (<0).  in -> out npz  [ITER] [eyes]"""
 import sys, json, numpy as np
 sys.path.insert(0, r"C:/Users/tejas/Documents/figurines/scripts"); sys.path.insert(0, r"C:/Users/tejas/Documents/figurines")
 import meshops
@@ -15,8 +15,11 @@ x = ((L[ei] == 0) & (L[ej] == 2)) | ((L[ei] == 2) & (L[ej] == 0))
 seed = np.unique(np.r_[ei[x], ej[x]])
 d, _ = cKDTree(C[seed]).query(C, distance_upper_bound=BAND)
 band = np.isfinite(d) & (L != 1)
+EYES = len(sys.argv) > 4 and sys.argv[4] == "eyes"     # 'eyes': smooth ONLY the eye whites' coat edges
+near = np.zeros(len(F), bool)
 for e in json.load(open("work/eyes.json")).values():
-    band &= np.linalg.norm(C - np.array(e["iris_c"]), axis=1) > 7.5
+    near |= np.linalg.norm(C - np.array(e["iris_c"]), axis=1) <= 7.5
+band &= near if EYES else ~near
 bv = np.zeros(len(V), bool); bv[F[band].ravel()] = True
 fixed = np.zeros(len(V), bool); fixed[F[~band].ravel()] = True          # band border vertices keep their value
 cnt = np.bincount(F.ravel(), minlength=len(V)).astype(float)

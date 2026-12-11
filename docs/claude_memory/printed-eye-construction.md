@@ -35,3 +35,5 @@ Tool: projects/family_70th_birthday/color/eyes_pixar.py (design map + decal_refi
 2026-12-03 (teal bust, owner: "Is head direction is different from eyes direction i want them to be same"): the iris
 gaze must follow the HEAD direction measured on the mesh (fit the face's mirror plane; irises mirror-symmetric about
 it), not a sideways fraction copied from the art. See docs/RULES.md 4.10.
+
+**Gaze on the ART's side when the owner asks (Kylo poodle, 2026-12-11: "make it look same side as art eyes", circled the missing white crescent).** Keep 4.9 sizes (iris 0.52 x opening height, catchlight 0.3 R on the art's side, upper lash only) but push BOTH irises the same way to where the art has them, so the white crescent sits where the art shows it (Kylo: left of both eyes; iris clipped 0.9 mm by the right edge). Check screen directions on a render: in rv/front camera screen-right = world +x; a wrong sign put the catchlight on the wrong side in round 1. Tools: projects/pet_kylo_poodle/tools/k2b_ball.py + k3p_cut.py.
