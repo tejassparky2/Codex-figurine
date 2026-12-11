@@ -469,3 +469,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11 (Kylo): "Check" (Tripo result) -> model downloaded + coloured; renders sent for OK
 - 2026-12-11 (Kylo): "Try to match eyes closer and the head size and orientation matches art?" / "Fix the eyes correctly" / "Use our pixar eyes" / "Clean eyes edges and make it look same side as art eyes" (circled: the art shows a white crescent on the left of BOTH eyes; ours lacked it on one eye) -> Pixar eyes with the iris on the art's side.
 - 2026-12-11 (Kylo eyes, circled renders): "Clean that back line on side with white"; "And iris don't seems like right round"; "Clear black anything after that outline" -> no lash, black only inside the round iris, white crescent to the socket edge.
+- 2026-12-11 (Kylo eyes): "I said clear black replace with white not with copper" -> eye opening white all round the iris.

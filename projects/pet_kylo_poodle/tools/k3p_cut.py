@@ -126,7 +126,7 @@ for k, n in enumerate(names):
     L[bb & (np.linalg.norm(Q - info[n]["c2"], axis=1) < R)] = 1
     # thin white (< SLIVER mm) between the iris and the lids, away from the crescent -> coat (unprintable hairline)
     rr = np.linalg.norm(Q - info[n]["c2"], axis=1) - R
-    L[bb & (rr >= 0) & (rr < SLIVER) & (SR * (Q[:, 0] - info[n]["c2"][0]) > -0.5 * R)] = 0   # hairline -> lid colour
+    # (owner 2026-12-11 "clear black replace with white not with copper": the eye white goes all round the iris; no sliver rule)
     L[bb & (np.linalg.norm(Q - info[n]["hc2"], axis=1) < K_CATCH * R)] = 2
 bi = np.where(b3)[0]; band = np.zeros(len(bi), bool)
 for k, n in enumerate(names):
@@ -144,8 +144,8 @@ side = np.zeros(len(bi), bool)
 for k, n in enumerate(names):
     m = o3[bi] == k; lim = np.where(ab[jb[m]], LASH_SIDE - TAPER, LASH_SIDE) * R   # top: white under the fading lash too
     side[m] = SR * (Q[bi[m], 0] - info[n]["c2"][0]) < -lim
-L[bi[band & side]] = np.where(sd[band & side] > EDGE_OUT, 2, 0)   # crescent: white to the smoothed socket outline
-L[bi[band & ~side]] = 0
+# whole opening: keep the white / iris labels out to the smoothed socket outline; only the last EDGE_OUT -> lid colour
+L[bi[band & (sd <= EDGE_OUT)]] = 0
 idx = np.where(zf & ~b3)[0]; dd, jj = tree.query(Cf[idx])
 lash = (dd < LASH_OUT * lw[jj]) & upper[jj]
 L[idx[lash]] = 1
