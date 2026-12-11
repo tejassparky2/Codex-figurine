@@ -472,3 +472,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-11 (Kylo eyes): "I said clear black replace with white not with copper" -> eye opening white all round the iris.
 - 2026-12-11 (Kylo): "Yes make print files"; "No tilt for this"; "And that no tilt bust gone well no problem on face with support settings"; "Also give render with this orange i will send both for customer to select".
 - 2026-12-11 (elf): "Elf selected option 1" (customer wand pick = A19).
+- 2026-12-11 (Kylo): "Dog one selected orange". (elf): "If any part week make it strong enough to survive shipping"; "Yes make print files tilted".

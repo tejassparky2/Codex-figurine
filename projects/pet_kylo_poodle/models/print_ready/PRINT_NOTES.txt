@@ -1,3 +1,4 @@
+CUSTOMER PICKED ORANGE (2026-12-11): print Kylo-130mm-U1-upright-ORANGE-READY.3mf
 Kylo (pet_kylo_poodle) - 130 mm - Snapmaker U1 - UPRIGHT (owner 2026-12-11 "No tilt for this")
 Files (same model, only the coat colour differs - send the one the customer picks):
   Kylo-130mm-U1-upright-READY.3mf         T1 Rust Copper #8D4931 (Numakers PLA+)

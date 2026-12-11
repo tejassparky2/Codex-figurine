@@ -26,6 +26,7 @@ parts: {island_share: 0.05}  # kit.py split: one part per entry of `people`, in 
 measured: {}                # filled by tools: eyes: {person1: {left_opening_mm: 0.0, right_opening_mm: 0.0}}
 files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
 decisions:                  # dated owner rulings for this job
+  - "2026-12-11 customer picked ORANGE coat (owner spool, #E5792A est.) -> print models/print_ready/Kylo-130mm-U1-upright-ORANGE-READY.3mf"
   - "2026-12-11 owner: coat Rust Copper (matches the real dog better than the art); 3 colours only (Rust Copper, Pure White, Black); muzzle white like the real dog"
   - "2026-12-11 owner: order 13 cm, base text Kylo, delivery 19 Dec"
   - "2026-12-11 owner: \"No tilt for this\" - print UPRIGHT (0 deg)"
