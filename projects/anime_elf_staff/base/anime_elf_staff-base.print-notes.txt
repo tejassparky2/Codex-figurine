@@ -1,0 +1,4 @@
+Snapmaker U1: PLAIN display base for anime_elf_staff (no text, no plaque).
+One object: base 76 x 74.8 x 15 mm.
+T1 Black #0E0E10. No pauses, no supports, upright (0 deg tilt).
+Figure: glue the feet into the 1.0 mm pocket on top (it is shaped like the feet: each part drops in at its own place).

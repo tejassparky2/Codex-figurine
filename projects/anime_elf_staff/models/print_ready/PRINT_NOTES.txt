@@ -22,3 +22,12 @@ WAND ON THE BAMBU A1 (owner 2026-12-11: print it on the A1 while the U1 prints t
   Bambu Studio CLI: Success, warning empty, 2 h 05 min (65 min of it is colour-change flushing), 60 colour changes,
   7.7 g gold + 9.4 g red. Flat with NO support is not possible: the 10.7 mm ball is wider than the 4 mm rod (rod floats
   3.3 mm up) - measured 183-298 mm2 hanging + 2-9 mid-air starts in every lying pose (work/tools/a21_flat_scan.py).
+
+UPDATE 2026-12-11 (owner: only one gold spool, it is in the U1 -> wand prints on the U1 AFTER the figure):
+  Elf-Wand-150mm-U1-flat-READY.3mf  lying FLAT, front up, tree supports from the build plate only (back/underside),
+    gold = HEAD 3 (stays loaded from the figure), red = HEAD 4 (swap the Matte Beige spool for Red). Heads 1-2 unused.
+    check_ready PASS: 44 min, 67 layers all 0.16, 0 M600, 2.9 g gold + 4.7 g red. Same shape as the fitted wand
+    (rigid move, 0.00000 mm change): rod gap 0.25 mm in both fists, pin gap 0.33 mm, A/B slide-in CLEAR.
+  The tilted U1 wand file is deleted; the A1 wand file (print_ready_a1) is not needed.
+BASE (A1): base/Elf-base-A1.3mf  plain black, 76 x 74.8 x 15 mm (smallest), 1.0 mm foot pocket made from the FINAL
+  figure; Bambu re-slice Success, warning empty, 0.20 mm, 54 min, 27.8 g. Glue the feet into the pocket.
