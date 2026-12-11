@@ -35,6 +35,7 @@ parts: {island_share: 0.05}  # kit.py split: one part per entry of `people`, in 
 measured: {}                # filled by tools: eyes: {person1: {left_opening_mm: 0.0, right_opening_mm: 0.0}}
 files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
 decisions:
+  - "2026-12-11 customer picked wand OPTION 1 = A19 (work/staff_a19b.npz: kept Tripo sculpt top + our shaft, 2 pieces A/B joined by pins in the lower fist); figure = work/figure_a18l.npz"
   - "2026-12-10 owner: 'next this anime one is urgent order make sure all overhangs are strong enough to survive support removals and shipping'"               # dated owner rulings for this job
   - "2026-12-10 owner: staff 'try to print together and make it strongest so it won't break' (ONE piece, no split); height 150 mm; Tripo spend 'ok'; skin 'yes matte' (Matte Beige)"
   - "2026-12-10 owner, after the 4-head scan (6 colours at the waist, no one-piece plan without a look change): 'Ok let's print staff seperate but i want it to fit perfectly'. Staff = separate print (red rod + gold, lying flat), glued into both fists through keyed sockets; figure hair prints Pure White (silver cannot fit with 4 heads); figure 0 stops at -45."
