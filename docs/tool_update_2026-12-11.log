@@ -1,0 +1,393 @@
+﻿=== Git.Git 22:35:29
+
+Found Git [Git.Git] Version 2.56.1.2
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Successfully verified installer hash
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+You cancelled the installation.
+Installer failed with exit code: 2
+
+
+exit -1978334964
+=== Python.Python.3.12 22:37:33
+
+Found Python 3.12 [Python.Python.3.12] Version 3.12.10
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Python.Launcher 22:39:00
+
+Found Python Launcher [Python.Launcher] Version 3.15.2
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://www.python.org/ftp/python/3.15.2/win32/launcher.msi
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Gyan.FFmpeg 22:39:18
+
+Found FFmpeg [Gyan.FFmpeg] Version 9.1
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build.zip
+Successfully verified installer hash
+Extracting archive...
+Successfully extracted archive
+Starting package install...
+Review PATH for 
+'C:\Users\tejas\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe'. Existing 
+entries were preserved because WinGet cannot establish their ownership. Remove them manually only if they are no 
+longer needed.
+Review PATH for 'C:\Users\tejas\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bb
+we\ffmpeg-9.0.2-full_build\bin'. Existing entries were preserved because WinGet cannot establish their ownership. 
+Remove them manually only if they are no longer needed.
+Path environment variable modified; restart your shell to use the new value.
+Command line alias added: "ffmpeg"
+Command line alias added: "ffplay"
+Command line alias added: "ffprobe"
+Successfully installed
+
+
+exit 0
+=== yt-dlp.yt-dlp 22:40:00
+
+Found yt-dlp [yt-dlp.yt-dlp] Version 2026.12.06
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.exe
+Successfully verified installer hash
+Starting package install...
+Review PATH for 
+'C:\Users\tejas\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.yt-dlp_Microsoft.Winget.Source_8wekyb3d8bbwe'. Existing 
+entries were preserved because WinGet cannot establish their ownership. Remove them manually only if they are no 
+longer needed.
+Command line alias added: "yt-dlp"
+Successfully installed
+
+
+exit 0
+=== yt-dlp.FFmpeg 22:41:25
+
+Found FFmpeg for yt-dlp [yt-dlp.FFmpeg] Version N-128251-g6d1bfd7609-20261031
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/yt-dlp/FFmpeg-Builds/releases/download/autobuild-2026-10-31-18-18/ffmpeg-N-128251-g6d1bf
+d7609-win64-gpl.zip
+Successfully verified installer hash
+Extracting archive...
+Successfully extracted archive
+Starting package install...
+Review PATH for 
+'C:\Users\tejas\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe'. Existing 
+entries were preserved because WinGet cannot establish their ownership. Remove them manually only if they are no 
+longer needed.
+Review PATH for 'C:\Users\tejas\AppData\Local\Microsoft\WinGet\Packages\yt-dlp.FFmpeg_Microsoft.Winget.Source_8wekyb3d8
+bbwe\ffmpeg-N-127043-g5a54fcf75e-win64-gpl/bin'. Existing entries were preserved because WinGet cannot establish their 
+ownership. Remove them manually only if they are no longer needed.
+Path environment variable modified; restart your shell to use the new value.
+Command line alias added: "ffmpeg"
+Command line alias added: "ffplay"
+Command line alias added: "ffprobe"
+Successfully installed
+
+
+exit 0
+=== DenoLand.Deno 22:43:08
+
+Found Deno [DenoLand.Deno] Version 2.9.9
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/denoland/deno/releases/download/v2.9.9/deno-x86_64-pc-windows-msvc.zip
+Successfully verified installer hash
+Extracting archive...
+Successfully extracted archive
+Starting package install...
+Review PATH for 
+'C:\Users\tejas\AppData\Local\Microsoft\WinGet\Packages\DenoLand.Deno_Microsoft.Winget.Source_8wekyb3d8bbwe'. Existing 
+entries were preserved because WinGet cannot establish their ownership. Remove them manually only if they are no 
+longer needed.
+Command line alias added: "deno"
+Successfully installed
+
+
+exit 0
+=== 7zip.7zip 22:44:35
+
+Found 7-Zip [7zip.7zip] Version 26.06
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe
+Successfully verified installer hash
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+An unexpected error occurred while executing the command: 
+0x800704c7 : The operation was canceled by the user.
+
+
+exit -2147023673
+=== Microsoft.VCRedist.2015+.x64 22:47:59
+
+Found Microsoft Visual C++ v14 Redistributable (x64) [Microsoft.VCRedist.2015+.x64] Version 14.52.37029.0
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://download.visualstudio.microsoft.com/download/pr/78d061c5-9ef3-42ab-98ed-3309d1095dc4/9C02C9ED120F67
+1B900E6B9471D890E3B2414117A7E53F4AE2E855466FA2B7C9/VC_redist.x64.exe
+Successfully verified installer hash
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+Successfully installed
+
+
+exit 0
+=== Microsoft.VCRedist.2015+.x86 23:02:18
+
+Found Microsoft Visual C++ v14 Redistributable (x86) [Microsoft.VCRedist.2015+.x86] Version 14.52.37029.0
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://download.visualstudio.microsoft.com/download/pr/78d061c5-9ef3-42ab-98ed-3309d1095dc4/7B0117E6E20E9E
+349029C000A8A2715A52CF37C15B6BB697B2908E8BC7066CDF/VC_redist.x86.exe
+Successfully verified installer hash
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+Successfully installed
+
+
+exit 0
+=== Microsoft.VCRedist.2013.x64 23:07:19
+
+Found Microsoft Visual C++ 2013 Redistributable (x64) [Microsoft.VCRedist.2013.x64] Version 12.0.40664.0
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading 
+https://download.visualstudio.microsoft.com/download/pr/10912041/cee5d6bca2ddbcd039da727bf4acb48a/vcredist_x64.exe
+Successfully verified installer hash
+Starting package uninstall...
+Successfully uninstalled
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+Successfully installed
+
+
+exit 0
+=== Microsoft.VCRedist.2013.x86 23:10:21
+
+Found Microsoft Visual C++ 2013 Redistributable (x86) [Microsoft.VCRedist.2013.x86] Version 12.0.40664.0
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading 
+https://download.visualstudio.microsoft.com/download/pr/10912113/5da66ddebb0ad32ebd4b922fd82e8e25/vcredist_x86.exe
+Successfully verified installer hash
+Starting package uninstall...
+Successfully uninstalled
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+Successfully installed
+
+
+exit 0
+=== Microsoft.GameInput 23:10:42
+
+Found Microsoft GameInput [Microsoft.GameInput] Version 4.1.324
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://globalcdn.nuget.org/packages/microsoft.gameinput.4.1.324.nupkg
+Successfully verified installer hash
+Extracting archive...
+Successfully extracted archive
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+Successfully installed
+
+
+exit 0
+=== Audacity.Audacity 23:11:08
+
+Found Audacity [Audacity.Audacity] Version 3.7.9
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/audacity/audacity/releases/download/Audacity-3.7.9/audacity-win-3.7.9-64bit.exe
+Successfully verified installer hash
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+Successfully installed
+
+
+exit 0
+=== PortSwigger.BurpSuite.Community 23:12:44
+
+Found Burp Suite Community Edition [PortSwigger.BurpSuite.Community] Version 2026.3.3
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://portswigger-cdn.net/burp/releases/download?product=community&version=2026.3.3&type=WindowsX64
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Tonec.InternetDownloadManager 23:13:53
+
+Found Internet Download Manager [Tonec.InternetDownloadManager] Version 6.43.20
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://download.internetdownloadmanager.com/idman643build20.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Microsoft.Teams 23:14:50
+
+Found Microsoft Teams [Microsoft.Teams] Version 26304.1215.5447.8183
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Microsoft.Teams.Free 23:15:57
+
+Found Microsoft Teams [Microsoft.Teams.Free] Version 26149.701.4759.8860
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Microsoft.Outlook 23:16:36
+
+Found Outlook for Windows [Microsoft.Outlook] Version 1.2026.1026.100
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== PuTTY.PuTTY 23:16:49
+
+Found PuTTY [PuTTY.PuTTY] Version 0.85.0.0
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://the.earth.li/~sgtatham/putty/0.85/w64/putty-64bit-0.85-installer.msi
+Successfully verified installer hash
+Starting package uninstall...
+Uninstall failed with exit code: 1603
+
+
+exit -1978335184
+=== Telegram.TelegramDesktop 23:16:53
+
+Found Telegram Desktop [Telegram.TelegramDesktop] Version 7.5.3
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://td.telegram.org/win-x64/td-setup-win-x64-7.5.3.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Termius.Termius 23:19:35
+
+Found Termius [Termius.Termius] Version 10.4.1
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://autoupdate.termius.com/windows/Install%20Termius.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== ClockworkMod.UniversalADBDriver 23:20:54
+
+Found Universal Adb Driver [ClockworkMod.UniversalADBDriver] Version 1.0.4
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://github.com/koush/adb.clockworkmod.com/releases/download/v1.0.0/UniversalAdbDriverSetup.msi
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== RARLab.WinRAR 23:22:24
+
+Found WinRAR [RARLab.WinRAR] Version 7.23.0
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://www.rarlab.com/rar/winrar-x64-723.exe
+Successfully verified installer hash
+Starting package install...
+The installer will request to run as administrator. Expect a prompt.
+Successfully installed
+
+
+exit 0
+=== JetBrains.Air.Preview 23:27:23
+
+Found Air (Public Preview) [JetBrains.Air.Preview] Version 262.834.70
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://download.jetbrains.com/air/installers/windows_x64/Air-262.834.70.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Microsoft.WSL 23:28:29
+
+Found Windows Subsystem for Linux [Microsoft.WSL] Version 3.0.5
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Successfully verified installer hash
+Starting package install...
+Installer failed with exit code: 0x80072ee2 : The operation timed out
+
+
+exit -2147012894
+=== Microsoft.VisualStudio.2022.BuildTools 23:29:38
+
+Found Visual Studio BuildTools 2022 [Microsoft.VisualStudio.2022.BuildTools] Version 17.14.46
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://download.microsoft.com/download/f3f04bbe-7fdf-4462-9a07-dc3fb104a498/8931e33d-d3b2-4d9b-aa9b-571d83
+fa39fb/vs_BuildTools.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+=== Python 3.15 install
+
+Found Python 3.15 [Python.Python.3.15] Version 3.15.2
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+
+exit 0
+ALL DONE
