@@ -77,7 +77,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | SOLVED: iris outline polygonal on a ~0.22 mm mesh | ssm r1 -> r1b | `decal_refine.refine()` 2 levels in the eye window + conforming_cut + mean-vertex labels (`seated_sweatshirt_mala/color_r1b/b1_fix.py`): lash notches 7 -> 0 |
 | SOLVED: nape hair edge (it is hair|skin) | ssm r1 -> r1b | Gemini `smooth_binary_contour` 6 passes, 1.35 mm halo, only > 20 mm behind the face plane: notches 6 -> 0 |
 | Neckline rib traced to its crease | ssm r1 | |
-| Art-thin brows on a thick sculpted pad | cgr, ssm | owner picks: whole pad vs designed thin band on the pad |
+| Art-thin brows on a thick sculpted pad | cgr, ssm | owner picks: whole pad vs designed thin band on the pad  cgr 2026-12-12 owner: "trace the geometry and color as we do" = WHOLE pad, finished with crease min-cut + csmooth (`projects/couple_green_saree/color_r1j/j1_maps.py`..`j3_cut.py`; bride wiggle 0.267 -> 0.101). Single-projection crease cut FAILS on mala beads, step-shaped hems, necklines (r1j k7: 17/25 reverted). |
 | One shared library for the copied tools (palette from JOB.yaml) | all | the copies above differ only in palette constants; merging them is the next speed-up |
 
 | SAM 2.1 object lift (C13) | `projects/family_70th_birthday/color/sam_lift.py`, `apply_sam.py`; Gemini `Codex-figurine/neon works/pipeline/sam2_lift.py` | family 70th r9, Gemini couples | needs torch (reinstall 2026-12-10) |
