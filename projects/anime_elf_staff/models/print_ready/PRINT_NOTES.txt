@@ -1,3 +1,6 @@
+UPDATE 2026-12-12 15:06 - lower lashes: black kept only 3.0 mm at the outer corner of BOTH eyes, inner part white
+  (owner circles). Same geometry as the strong-neck file; check_ready PASS 12 h 24, 0 M600; neck band 60-72 mm all solid.
+
 UPDATE 2026-12-12 - FIGURE REBUILT after the first print's neck snapped during support removal:
   Elf-Figure-150mm-U1-tilt45-READY.3mf (same name, new file; the old one is work/..._OLD_neck_snapped.3mf)
   * neck: smooth skin column merged into the bare neck, collar untouched: narrowest neck 58.5 -> 79.6 mm2; front 0.1 % pixels
