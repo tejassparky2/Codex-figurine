@@ -1,0 +1,19 @@
+{
+ "prints": [
+  {
+   "job": "pet_kylo_poodle",
+   "hours": 11.28,
+   "file": "Kylo-130mm-U1-upright-ORANGE-READY.3mf",
+   "date": "2026-12-12",
+   "status": "printing"
+  },
+  {
+   "job": "anime_elf_staff",
+   "hours": 12.39,
+   "file": "Elf-Figure-150mm-U1-tilt45-READY.3mf",
+   "date": "2026-12-12",
+   "status": "planned"
+  }
+ ],
+ "maintenance": []
+}
