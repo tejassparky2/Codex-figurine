@@ -240,3 +240,16 @@ One piece, tilt 60 face up, tree supports, blockers on the front and lens walls,
 >= 3 mm from the lens openings (`new_frames/export7.py --enf-margin 3`), rims 3.76 / 3.97 mm2, Bambu A1 at 0.16 mm
 layers with top Z distance 0.20 mm. Owner: "removed all support carefully it's intact". First separate pair to
 survive (v3 and v4 broke / printed as spaghetti). Gluing to the figure not yet reported.
+
+## Necks of big-head (chibi / anime) figures (2026-12-12, elf neck snapped while the owner removed supports)
+- The fragile gate hunts THIN features (sections < 12 mm2); it cannot see a heavy head on a narrow neck. Measure the
+  bare neck between collar and chin on every chibi figure: `projects/anime_elf_staff/work/tools/a22_neck.py fig.npz Z0 Z1 0.5`
+  (horizontal sections, area + inscribed width per region).
+- Elf at 137 mm: neck 58.5 mm2 (8.3 x 8.8 mm) with 3 walls + 10 % gyroid and supports at Z 0.16 = snapped. Fixed print:
+  neck 79.6 mm2 (`a22_neck_column.py`: smooth skin column, ring radii capped inside the collar and domed inside the
+  head, front 0.1 % pixels) + `a22_solid_band.py` (Orca height range: 100 % infill + 6 walls over the neck's plate-Z
+  band) + set_support.py easy-removal supports (Z 0.2, interface 2 x 0.3, organic).
+- FAILED: normal-offset growth of the neck (crumpled surface, +19 % only); hidden-side growth of hair tips at TARGET 7
+  (crinkled rim visible from the front) - hair tips left at 3.3 / 4.5 mm2.
+- Default from now on for every big-head figure: solid neck band + easy-removal supports, and tell the owner to cut
+  supports under the head with flush cutters while holding the head.
