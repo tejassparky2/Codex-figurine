@@ -14,8 +14,9 @@ Per view (yaw, elev) the silhouette is tiled at --ppm px/mm (near-orthographic f
       spill      = its colour on FLAT clay within --ring mm outside the blob   (gold round beads, black round brows)
   2 OFF-CREASE EDGES  colour boundaries that run beside a sculpted crease (valley: Laplacian of the smoothed height >
     --k-crease) at --tol < distance <= --reach instead of on it: hairlines, collar / cuff seams, garment borders.
-  3 RELIEF-ONLY COLOURS  --relief-labels 3,..: that colour may only sit on raised clay (gold jewellery); a flat
-    patch of it larger than --min-area away from any raised blob of it is a finding (gold patches on a white collar).
+  3 RELIEF-ONLY COLOURS  --relief-labels 3,..: that colour should sit on raised clay (gold jewellery); a flat patch
+    of it (> --min-area, < --flat-max mm2, more than --ring from raised clay of it) is a finding (gold on a white
+    collar). Bigger flat pieces are designed flat parts (stole border, shoes) and are not flagged.
 Findings = connected flagged pixels >= --min-area mm2 (or crease runs >= --min-len mm), merged across views by 3D
 position (0.6 mm). --circles owner circles [{"name","at":[x,y,z],"radius"}] -> flagged mm2 inside each (fixtures:
 the start mesh must FLAG them, the fixed mesh must PASS). --declared same format: findings inside are not counted.
@@ -135,7 +136,15 @@ def analyse(ids, P, cosv, F, L, d, a):
     for rl in a.relief_labels:
         rr = raised & (lab == rl)
         dr = ndi.distance_transform_edt(~rr) if rr.any() else np.full(ids.shape, 1e9)
-        out["flatrelief"] |= judged & (lab == rl) & ~raised & (dr > ring)
+        fl = ok & (lab == rl) & ~raised & (dr > ring)
+        # a big flat piece of that colour is a DESIGNED flat part (stole border, shoe), not a patch: keep only pieces
+        # smaller than --flat-max mm2 in this view (collar patches 1-10 mm2; borders are long strips far bigger)
+        pc, pn = ndi.label(fl, structure=np.ones((3, 3)))
+        if pn:
+            sz = np.bincount(pc.ravel(), minlength=pn + 1) / ppm ** 2
+            small = sz < a.flat_max; small[0] = False
+            fl &= small[pc]
+        out["flatrelief"] |= judged & fl
     # off-crease colour edges
     lap = cv2.Laplacian(cv2.GaussianBlur(Hf, (0, 0), max(0.7, 0.06 * ppm)), cv2.CV_32F) * ppm
     crease = ok & (lap > a.k_crease)
@@ -159,6 +168,8 @@ def main():
     ap.add_argument("--max-slope", type=float, default=60.0); ap.add_argument("--min-blob", type=float, default=0.02)
     ap.add_argument("--min-area", type=float, default=0.03); ap.add_argument("--min-len", type=float, default=0.8)
     ap.add_argument("--relief-labels", default="", help="labels that may only sit on raised clay, e.g. 3 (gold)")
+    ap.add_argument("--flat-max", type=float, default=15.0,
+                    help="mm2: flat pieces of a relief-only colour bigger than this are designed (borders, shoes)")
     ap.add_argument("--circles"); ap.add_argument("--declared"); ap.add_argument("--box")
     ap.add_argument("--no-crease-gate", action="store_true", help="report off-crease edges but do not HOLD on them")
     a = ap.parse_args()
