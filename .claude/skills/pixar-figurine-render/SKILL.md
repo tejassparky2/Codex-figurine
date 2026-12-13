@@ -40,7 +40,7 @@ approves both.
 - 5 fingers on every hand, counted in the art (3.4).
 - Nothing cropped: Tripo cannot rebuild a figure the art cuts off (3.5).
 - Remove bindi, tilak, kaala tika and moles from the art; they are painted flat later, never a bump (3.6).
-- Bride: hair pulled back, long thick jasmine veni down her back; never a bun, never a plait in front (3.7).
+- Bride hair as in the customer photo (bun, veni or open); no fixed style; never a plait over the front unless the photo shows it (3.7).
 - Couples facing each other: front + back views only. Groups: front only. ChatGPT side views re-pose people (3.8).
 - Do not change the Studio art prompts (`website/yourideas3d/lib/ai/render.ts`) without asking (1.5). The
   prompts in `generate_render.py` differ from them (memory: studio-pixar-prompts).

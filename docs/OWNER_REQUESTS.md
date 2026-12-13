@@ -506,3 +506,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-14: "Why earrings changed? I said only for nose ring" -> v7 front + side v5: earrings restored to v5 design (pasted back), only the small nath kept.
 - 2026-12-14: "Make it 4k and improve details so tripo sees and does all small details better" -> 4096 px upscale + scripts/detail_enhance.py (edge sharpening only).
 - 2026-12-14: "Do the nose ring close up first" -> v8 front 4K with the detailed nath; "See upto how much mb and does this really helps tripo?"
+- 2026-12-14: "Yes front + side, keep the bun why long jasmine veni... please do as real photo there is no fixed rule for hair" -> Tripo 70 cr approved (front + side); RULES 3.7 changed: hair as the photo.

@@ -45,7 +45,7 @@ How to read it:
 | 3.4 | 5 fingers per hand, checked in the art and again on the mesh. | SESSION_LOG.md "Rules learned" 2026-11-30 |
 | 3.5 | Nothing cropped (Tripo cannot rebuild a cut-off figure). | MEM/tripo-fails-truncated-crops |
 | 3.6 | Remove bindi, tilak, kaala tika and moles from the art; paint them flat after. Never a bump. | MEM/bindi-always-flat-paint; EXP-093 |
-| 3.7 | Bride: hair pulled back, long thick jasmine veni down her back. No bun, no plait in front. | MEM/bride-hair-jasmine-veni |
+| 3.7 | Bride hair = as in the customer photo (bun, veni or open); no fixed style. Long hair hangs behind, never a plait over the front unless the photo shows it. (Was "always jasmine veni, no bun" until 2026-12-14.) | Owner 2026-12-14: "keep the bun why long jasmine veni... please do as real photo there is no fixed rule for hair" |
 | 3.8 | Couples facing each other: front + back views only. Groups: front only. ChatGPT side views re-pose people. | MEM/chatgpt-side-views-lose-pose; P/family_70th_birthday/README.md |
 | 3.9 | Bad hands: add the missing finger to the original Tripo hand, or regenerate. No SDF hands, no procedural re-poses. | MEM/fix-hands-add-finger; P/family_70th_birthday/README.md "DECISION, keep Tripo's original arms" |
 | 3.10 | Crumpled cheek bands on a Tripo face cannot be smoothed out; regenerate. | MEM/tripo-crumpled-cheek-bands |

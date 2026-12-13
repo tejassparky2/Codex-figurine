@@ -1,15 +1,16 @@
 ---
 name: bride-hair-jasmine-veni
-description: "Default bride hairstyle for every couple figurine: hair pulled back, long thick jasmine veni (gajra) hanging from the back of the head down behind the shoulder"
+description: Bride hair = what the customer's photo shows (bun, veni, open...); NO fixed style. Jasmine veni only when the photo/order has it (owner 2026-12-14 replaced the old "always veni" rule)
 metadata:
-  node_type: memory
   type: feedback
-  originSessionId: 09f8783b-2c19-4dc1-befb-3e4947af5e67
-  modified: 2026-11-17T14:24:54.643Z
 ---
+Bride hair follows the customer's real photo. There is no fixed hairstyle rule: a bun in the photo stays a bun, a
+veni stays a veni, open hair stays open. Ask only when the photo does not show the back of the head.
 
-Bride hair is ALWAYS this style unless the customer says otherwise: hair pulled back smoothly with a centre parting (maang tikka on it), and a long, thick white jasmine veni (gajra) starting at the back of the head and hanging down her back, past and behind the shoulder. From the front only a little of it shows behind the neck and ear. From the bride's side it reads as a thick white flower rope down her back. Not a round bun. Not a plait over the front.
+**Why:** owner 2026-12-14 (couple green saree, photo shows a bun): "keep the bun why long jasmine veni... please do as
+real photo there is no fixed rule for hair". This REPLACES the 2026-11-17 rule "Always bride hair this" (long jasmine
+veni, never a bun), which came from one reference print and must not be applied to other customers.
 
-**Why:** on 2026-11-17 the user sent the reference pair `couple_likeness/input/real_prints` style (real photo + the user's own printed kiss bust, bride with a long jasmine veni) and said "Always bride hair this". They had already rejected a plait in front ("Long hair comes behind not front") and bun versions.
-
-**How to apply:** write it into every ChatGPT prompt for brides, front and all side and back views, and check the side and back views for it before spending Tripo credits. Reference image: `projects/couple_standing_v2/input/hair_reference_veni.png`. Related: [[previews-in-slicer-colours]], [[filament-stock]].
+**How to apply:** in ChatGPT prompts describe the hair as in the photo (front, side and back views alike). Still
+true from earlier rounds: long hair hangs behind, never a plait over the front, unless the photo shows it.
+Related: [[change-only-what-asked]], [[plain-dress-with-borders]].
