@@ -277,3 +277,172 @@ Next after the owner's OK: re-export + verify_3mf + one check_ready slice (geome
 | T10 never undo accepted | done | changes only in the 5 boxes (+32 split-only faces at their edges) |
 | watertight | done | 0 open / 0 non-manifold, 1 body |
 | export / slice | NOT done (rule) | after the owner's OK |
+
+## r1l (both people; owner: "use our tools which we made to trace clay geometry there all un colored edges and uneven eyebrows and ires")
+Checkpoint (23:22, 10 min in): start = r1j READY finals. New check `l1_clay.py` (uncoloured clay from the sculpt only: brow pad =
+j2-style crease min-cut on the relief, eye opening = watershed of the crease map between the iris centre and the
+raised lid arcs) + `l1_view.py`. r1j baseline: bride brows uncoloured 0.12 / 0.21 mm2 (pad already traced; the
+remaining clay is the tail crests), eyes white on lid 0.62 / 0.62 mm2, lash gap at the corners 0.32-0.43 mm, iris
+visible area L/R 0.89 (fails 5 %), both irises looking outward. Groom numbers need the glasses-occlusion mask (next).
+Next: l2_fix.py (opening / shared-radius iris / lash band into the corners, bride tails + nath tick + corner).
+
+### r1l outputs (renders only; no export / slice / git)
+- `work/groom_l.npz`, `work/bride_l.npz` = full r1l (clay-traced eyes + brows + irises), with `_parent`, `_box`, `_masks`.
+- `work/groom_li.npz`, `work/bride_li.npz` = VARIANT li: the r1j eye whites and lashes kept, only the irises evened (one
+  radius, centred in the eye, same visible area); bride brows + nath tick as r1l. Made at the end because the full
+  r1l eyes look less clean than r1j in the front render (see below).
+- Renders: `renders/l_owner_view.jpg` (yaw +35: r1j | r1l | clay), `renders/l_faces_vs_art.jpg`,
+  `renders/l_zoom_groom.jpg`, `renders/l_zoom_bride.jpg` (120 px/mm, clay | r1j | r1l, magenta = uncoloured clay, cyan =
+  overpaint / white on the lid, green = the sculpt outline), `renders/l_bride_brow_ends.jpg` (brow ends y0 / y+35),
+  `renders/li_faces_vs_art.jpg`, `renders/li_owner_view.jpg` (r1j | r1l | li), `renders/li_hero_studio_apricot_gold.png`
+  (li, Blender studio gold). `renders/l_hero_studio_apricot_gold.png` is from an EARLIER r1l iteration (try 4), not the
+  final r1l.
+- Tools: `l1_clay.py` (the new uncoloured-clay check) + `l1_view.py`, `l2_fix.py` (L_MODE=clay -> _l, L_MODE=iris -> _li),
+  `l3_renders.py`, `l4_checks.py who [l|li]`, `l5_checks*.sh` (hair_edge, view_sawtooth, autocheck), `l6_ac_compare*.py`,
+  `l7_hero*.sh`, `l8_tail.py`, `l9_li.py`. Checks in `check/clay_<who>_<r1j|r1l|r1li>.json`, `check/checks_<l|li>_<who>.json`,
+  `check/checks_l.log`, `check/checks_li.log`.
+
+### Method (reused tools; model-specific code only for the eye opening)
+1. Uncoloured-clay check (`l1_clay.py`, front height map of the face frame, 60 px/mm, glasses hidden, pixels behind the
+   frame not counted). Brow pad = the j2 crease min-cut (row 80): thin-plate relief under the brow, core = relief > 0.45 x
+   plateau, watershed of the crease map out to the foot ring (<= 0.45 mm). Eye opening = watershed of the crease map between
+   the iris centre and the raised lid arcs (relief > 0.03 vs gaussian 0.5 mm), guarded to <= 0.25 mm from the r1j eye,
+   lower lid no deeper than the shallower of the person's two eyes (groom L leaked onto the lower lid without it), grown
+   along the eye axis past the corners through recessed clay (the watershed closed ~0.5 mm short of the groom R corner).
+   Seeds (camera, core) come from the r1j labels through the face parent, so r1j and r1l are measured on the same masks.
+2. Brows (bride; `l2_fix.brow_cut`): conforming cut along the pad itself (opening 0.06 mm, contour sigma 0.10 mm), black
+   in, black off the pad in the zone (pad + 0.6 mm, no hair) -> skin. k15.fix_tail (r1k3) replaced: on the r1j whole pad
+   it found no crest on R and a 0.137 mm stub on L. Groom brows NOT changed (see failures).
+3. Eyes (both people): white = opening; white outside -> black on the upper lid margin (<= 0.25 mm), skin elsewhere; lash =
+   ONE piece (r1j lash + upper-margin white + 0.12 mm band on the upper contour + 0.08 mm round both corners, closed,
+   smoothed 0.05 mm); white left on unseen lid undersides -> black/skin by centroid. Irises: one radius per person (mean of
+   the two r1j irises), centred across the opening, height set so both show the same visible area (search +-0.3 mm).
+4. Kept from r1k3: nath tick (34 faces, 0.017 mm2 gold -> skin). Dropped: the R inner-corner ridge lash (k15.fix_corner)
+   left a detached 0.1 mm2 blob past the corner once the lash band reaches the corner.
+
+### Numbers, r1j -> r1l (-> li) (clay check, mm2 / mm, front)
+| feature | r1j | r1l | li |
+|---|---|---|---|
+| bride brow R uncoloured / overpaint | 0.12 / 0.17 | 0.01 / 0.00 | same as r1l |
+| bride brow L uncoloured / overpaint | 0.21 / 0.33 | 0.06 / 0.00 | same as r1l |
+| bride brows L/R length, area, mean width (painted) | 0.94, 0.92, 0.98 | 1.00, 0.93, 0.93 | same |
+| bride pads L/R (the sculpt) length, area, mean width | 1.02, 0.94, 0.92 | (same clay) | |
+| bride eye R/L white on lid | 0.57 / 0.56 | 0.00 / 0.00 | 0.56 / 0.55 (r1j whites kept) |
+| bride eye R/L skin in opening | 0.03 / 0.04 | 0.00 / 0.01 | 0.03 / 0.04 |
+| bride eye R/L lid gap (upper contour without lash) | 1.70 / 1.65 mm | 0.00 / 0.00 | 1.70 / 1.60 |
+| bride eye R/L corner gaps | 0.20, 0.37 / 0.39, 0.02 | 0.00, 0.00 / 0.02, 0.02 | as r1j |
+| bride iris R/L visible area, L/R | 1.22 / 1.09, 0.89 (FAIL 5 %) | 1.26 / 1.25, 0.99 | 1.22 / 1.19, 0.98 |
+| bride iris radius (shared) / gaze R, L (opening half-widths) | 0.788, 0.765 / -0.10, +0.16 | 0.777 / -0.01, +0.03 | 0.777 / -0.14, +0.13 |
+| groom eye R/L white on lid | 0.52 / 0.21 | 0.00 / 0.00 | 0.51 / 0.20 |
+| groom eye R/L skin in opening | 0.03 / 0.29 | 0.01 / 0.01 | 0.03 / 0.29 |
+| groom eye R/L lid gap | 1.47 / 1.47 mm | 0.25 / 0.00 | 1.32 / 1.40 |
+| groom iris R/L visible, L/R | 1.05 / 1.09, 1.04 | 1.17 / 1.23, 1.05 | 1.16 / 1.22, 1.05 |
+| groom iris radius (shared) / gaze R, L | 0.669, 0.726 / -0.13, +0.13 | 0.698 / +0.04, +0.00 | 0.698 / -0.13, +0.14 |
+| groom brows | uncoloured 1.23 / 0.78, overpaint 0.71 / 0.35 (NOT trusted, see failures) | unchanged | unchanged |
+li gaze: centred in the r1j white (both eyes the same, mirrored), which sits ~0.13 half-widths outward of the sculpted opening.
+
+### Geometry / change checks (l4_checks.py)
+| check | groom r1l | bride r1l | groom li | bride li |
+|---|---|---|---|---|
+| faces | 1,436,658 -> 1,439,722 | 1,230,404 -> 1,234,588 | -> 1,438,008 | -> 1,233,256 |
+| open / non-manifold after | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| bodies | 6 -> 6 | 1 -> 1 | 6 -> 6 | 1 -> 1 |
+| old vertices bit-exact | yes | yes | yes | yes |
+| glasses frame faces split / relabelled | 0 / 0 | - | 0 / 0 | - |
+| faces changed outside the boxes | 0 | 10, split only, 0 relabelled (0.024 mm2) | 0 | 0 |
+| label change in boxes mm2 | eye R 2.04, L 1.73 | eye R 1.61, L 2.04, brow R 0.84, L 1.58, nath 0.02 | eye R 0.28, L 0.23 | eye R 0.21, L 0.19, brows as r1l |
+| whole-part white mm2 (bride has white only in the eyes) | - | 4.26 -> 1.96 | - | 4.26 -> 4.09 |
+
+### What I saw in the renders (looked at every sheet)
+- Bride brows (`l_zoom_bride.jpg`, `l_bride_brow_ends.jpg`, `l_owner_view.jpg`): R = the whole pad, clean outline on the
+  crease, uncoloured 0.12 -> 0.01 mm2. L = the whole pad incl. the pointed head; BUT the L tail now follows Tripo's
+  serrated crest: the upper edge of the last ~1 mm shows 3-4 teeth at 120 px/mm and is visible at yaw +35 (r1j had a
+  smooth taper and left the serrated crest skin, 0.21 mm2 magenta). Following the sculpt exactly = following its teeth.
+  Options for the owner: (a) keep (traced), (b) smooth that 1 mm of crest geometry (sculpt change, needs OK), (c) r1j
+  tail (smooth, leaves ~0.1 mm2 of the crest uncoloured). R head has one small spike (0.1 mm).
+- Eyes r1l: lash follows the sculpted lid into both corners, no white on the lid, no skin rim in the opening, irises the
+  same size and centred. But in the flat front render (`l_faces_vs_art.jpg`) the eyes read SMALLER and a little ragged:
+  the sculpted opening is smaller than r1j's painted white (bride white 4.26 -> 1.96 mm2 total), the lower contour
+  follows the faceted lower lid (small steps), and a few white tips / skin notches remain at corners (groom R outer
+  corner hook; bride L inner corner). At yaw +35 (`li_owner_view.jpg`) r1l reads fine but with the "heavier lash" look.
+- Variant li (`li_faces_vs_art.jpg`, `li_owner_view.jpg`): r1j eyes with only the irises evened. Reads closest to r1j and
+  the art (open eyes, big whites, clean contours), irises now equal (L/R 0.98 bride, 1.05 groom visible area, one
+  radius) and centred in the white; it does NOT fix the white on the lid margins (0.55 mm2 per bride eye, measured).
+- Groom brows: the clay check pad is wrong for him (`l_zoom_groom.jpg`: the pad runs into the glasses-frame gap under
+  the brow and climbs the hair-fringe bumps), so its 1.23 / 0.78 mm2 "uncoloured" is a measuring artifact, not paint.
+  Groom brows left as r1j (row 80 whole pads). Groom eye L in the sculpt is ~40 % bigger than R (opening 2.68 vs 1.92
+  mm2); r1j painted them uneven too (white 1.13 vs 0.76). r1l follows the sculpt (white 1.35 vs 0.61) = the groom's
+  eyes look MORE uneven in r1l; li keeps r1j's (1.02 vs 0.64).
+
+### Failures and dead ends (r1l, with numbers)
+- Clay-check brow pad v1 (relief > t0 component): took in the forehead slope above the pad; replaced by the j2 crease
+  watershed. Hair locks joined the pad: fixed by keeping only the core piece nearest the r1j paint (+ pieces <= 0.4 mm).
+- Eye opening: watershed from the iris leaked through the corners; crease-ring thresholds leaked onto the lower lid; ridge
+  markers found 0.75 mm2 openings; long lid-arc markers broke the bride; groom L leaked onto the lower lid (2.9 vs 1.8
+  mm2), only partly fixed by the guard and the shared lower-lid depth (2.68 mm2). Corner growth first drew white spikes
+  down the lower-lid crease (fixed: +-0.13 mm of the eye axis + opening).
+- Eye fix v1 turned white past the corners into black wedges; a separate lash band left a skin sliver + black flecks;
+  fixed by the one-piece closed + smoothed lash target.
+- k15.fix_tail (r1k3) on the r1j pads: no crest found on R, 0.137 mm stub on L: replaced. k15.fix_corner: detached
+  0.1 mm2 black blob past the corner: dropped. BROW_SIG 0.2 rounded off the bride L head (0.50 mm2 uncoloured): 0.10 +
+  opening 0.06 -> 0.06 mm2.
+- Iris area planned on the full opening but measured on the eroded one (groom L/R 1.06): planning on the eroded window
+  -> 1.05 / 0.99.
+- Groom brows: no fix made (check unreliable behind the glasses, see above). Not done, by decision.
+- `renders/l_hero_studio_apricot_gold.png` was rendered from try 4 of r1l (before the last eye clean-up and the bride
+  brow sigma change); not re-rendered for the final r1l (time box). li has its own hero.
+
+### Shared checks (l5/l6; r1j numbers from color_r1k/check/*, same tools and cameras)
+- hair_edge (`color_r1c/c12_hair.py`): groom r1l OK (brows wig 0.090, 0 notches). Bride r1l OK overall, brows wig 0.101
+  -> 0.154 and 0 -> 1 notch (the L tail teeth), eye_lash wig 0.238 -> 0.145 (better).
+- view_sawtooth (7 views, half 8 mm): groom r1l PASS (0 spots). Bride r1l FAIL 0.108 mm2 / 9 spots; r1j FAIL 0.0705 / 6
+  (bindi 5->0 x5 + earring 0->3, unchanged). NEW in r1l: 1->0 at (19.81,-11.03,179.93) 0.011 + (20.45,-10.43,179.27) 0.020
+  in the -30 view = the bride L brow tail teeth; 1->0 at (8.83,-8.48,179.41) 0.007 in the +60 view = the R brow outer end.
+  (sawtooth positions are in the tool's own frame, ~3-5 mm off the part mesh, so "brow ends" is from the offsets to
+  the bindi spot, not a mapped face.)
+- autocheck (`color_r1/leaks.py`, -75 / -30), findings within 0.6 mm of the r1l boxes:
+  groom r1j 39 / 6.13 mm2 (1 >= 0.5) -> r1l 50 / 6.81 (0 >= 0.5); new vs gone: 19 new 1.59 mm2, 18 gone 2.66 mm2; the
+  new ones are white/black islands + strands at the eye corners seen at +40/+90 (eye R inner corner a=-2.86, 0.23 mm2).
+  bride r1j 50 / 7.72 (0 >= 0.5) -> r1l 76 / 9.40 (1 >= 0.5); 26 new 3.76 mm2, 21 gone 2.86 mm2. The largest new ones:
+  black island 0.574 + strands 0.34 / 0.27 at the L brow TAIL (box 21, a=5.4-5.6, b=2.3-2.7: the crest teeth), white
+  islands 0.37 / 0.35 / 0.33 at the R eye (a=-4.9, b=-0.5, side views) and 0.27 at the L eye (a=2.8).
+- li: hair_edge groom OK (brows 0.080), bride OK, brows 0.152 / 1 notch (same brows as r1l), eye_lash wig 0.086 (r1j
+  0.238 per the r1k3 run; r1l 0.145). li sawtooth / autocheck: below; li hero `renders/li_hero_studio_apricot_gold.png` done
+  (looked at it: full figure reads clean, faces small at that scale).
+
+### Opinion
+r1l does what was asked on the clay numbers (bride: uncoloured clay 0.33 -> 0.07 mm2 on the brows, white on the lid
+1.13 -> 0.00, lid gaps 3.35 mm -> 0, irises one radius and equal within 1 %, centred), but two things make it NOT a
+clear win for the owner: (1) the bride L brow tail now copies Tripo's serrated crest (sawtooth + autocheck both flag it);
+(2) eyes painted to the sculpted opening read smaller and less clean than r1j in a flat front view. My recommendation
+to show the owner: bride brows r1l (with the L tail choice a/b/c above) + eyes as li (r1j eyes, irises evened), or the
+full r1l, side by side (`renders/li_faces_vs_art.jpg`, `renders/li_owner_view.jpg`). Groom: li (irises only) is the
+safer change; r1l makes his eyes more uneven because his sculpted L eye is bigger.
+
+### PROVEN-row table (r1l)
+| row / item | done? | evidence | reason / note |
+|---|---|---|---|
+| Start from READY finals r1j (not r1k2/k3 thin bands) | done | l2_fix loads `color_r1j/ready/final/*.npz`; old vertices bit-exact | coordinator |
+| Row 80 brows = whole sculpted pad on the clay crease (j2 crease min-cut) | done, bride | pad = j2-style watershed; brow uncoloured R 0.12 -> 0.01, L 0.21 -> 0.06 mm2, overpaint 0.17/0.33 -> 0.00 | groom not changed: check unreliable behind the frame |
+| Brow head + tail to the sculpt's end (r1k3 keep) | done, bride | L head follows the pointed pad, L tail to the crest end | L tail copies the crest teeth (FAIL visually; sawtooth + autocheck) |
+| Even L/R brows | measured | bride painted L/R length 1.00, area 0.93, width 0.93; the sculpt's pads 1.04 / 0.96 / 0.92 | L pad ~8 % narrower in the sculpt: followed it |
+| Uncoloured-clay check (NEW tool) | done | `l1_clay.py` + `check/clay_*_{r1j,r1l,r1li}.json`, magenta/cyan in `l_zoom_*.jpg` | groom brow pads mis-measured (glasses gap, fringe) |
+| Lash follows the sculpted lid into both corners | done (r1l) | lid gap bride 1.70/1.65 -> 0/0 mm, groom 1.47/1.47 -> 0.25/0; corner gaps <= 0.03 except groom R outer 0.25 | li keeps r1j lash (gaps as r1j) |
+| Eye white = sculpted opening (no white on lid, no skin rim) | done (r1l) | white on lid bride 0.57/0.56 -> 0/0, groom 0.52/0.21 -> 0/0; skin in opening groom L 0.29 -> 0.005 | eyes read smaller in front; li = not done there |
+| Irises: one radius, area within 5 %, same gaze (ssm r1f precedent) | done | bride r 0.7765, visible 1.26/1.25 (0.99); groom r 0.6975, 1.17/1.23 (1.05 = at the limit); gaze <= 0.04 | li: 0.98 / 1.05, centred in the r1j white |
+| Nath tick removed (r1k3 keep) | done | 34 faces, 0.017 mm2 gold -> skin | |
+| Inner-corner ridge lash (k15.fix_corner) | dropped | left a detached 0.1 mm2 black blob | the corner cap of the new lash covers it |
+| Glasses frame untouched | done | frame faces split 0 / relabelled 0 (l4) | |
+| Watertight, 0 open / non-manifold, bodies same | done | l4: 0/0, groom 6 -> 6, bride 1 -> 1, cap same | |
+| Faces changed outside the boxes | done | groom 0; bride 10 split-only (0.024 mm2), 0 relabelled; li 0 / 0 | |
+| hair_edge | done | OK both; bride brows 0 -> 1 notch (L tail) | regression = the tail |
+| view_sawtooth | done | groom PASS; bride FAIL 0.108 (r1j 0.0705), +3 brow-end spots | bindi/earring spots pre-existing |
+| autocheck vs r1j | done | in-box groom 39 -> 50, bride 50 -> 76 (L brow tail 0.574 island) | |
+| Renders: owner view, faces vs art, 120 px/mm zooms with masks, hero | done | `renders/l_*`, `renders/li_*`; looked at all | r1l hero is from try 4 (not the final r1l) |
+| Time box ~45 min | over by ~10 min | started 23:12, hand-back ~23:55 + li extras | li variant added at the end |
+- li view_sawtooth: groom PASS; bride FAIL 0.120 / 10 spots = the r1l spots (same brows) + one more 1->0 0.012 mm2 at
+  (20.57,-10.64,177.26) in the -30 view, ~2 mm below the L brow tail spots (probably the L eye outer lash end; NOT
+  explained: li changes only the iris inside the r1j white).
+- li autocheck (in boxes): groom 39 / 6.13 mm2 -> 43 / 6.78 (>= 0.5: 1 -> 1, all big ones also in r1j: eye-white
+  islands split by the iris at side views); bride 50 / 7.72 -> 56 / 9.78 (>= 0.5: 0 -> 3): the L brow tail island 0.574
+  (new, the r1l brows), eye L white island 0.531 (also in r1j, front view) and 0.519 (same place, +90 view, new).
