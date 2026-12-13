@@ -203,3 +203,77 @@ labels.npy (2,675,492 faces), renders/k2_*.jpg / .png, check/*.
 | geometry only in the boxes, watertight | done | 0 open / 0 non-manifold, bodies 6 / 1 unchanged |
 | renders before reporting | done | I looked at k2_faces_vs_art, k2_faces_yaw, k2_zoom (all 8 rows), spot zooms, hero |
 | export / slice | NOT done (rule) | READY geometry changed -> re-export + verify_3mf + one check_ready after the owner's OK |
+
+---------------------------------------------------------------------------------------------------------------------
+# ROUND r1k3 (owner circled 4 spots on the BRIDE, r1j front-lit view; coordinator brief 22:20)
+Checkpoint (~22:27, 7 min in; my clock note said 22:38 by mistake): diagnosis on the r1k2 bride with relief maps (k14_relief.py: front height map minus a 0.45 mm
+gaussian base, crease map, paint outlines on top; work/k14_relief.jpg) and spot sheets (k13_spots.py; grey | flat |
+lit at yaw 0 and the owner's yaw +35; work/k13_before.jpg).  Found:
+1. R brow head: the sculpted pad's foot ring runs ~0.15-0.2 mm past the painted head (the r1k2 band is centred with a
+   0.06+ mm skin margin, and at the head that margin shows on the steep head wall from the owner's side view).
+   The bindi is ~1.5 mm from the brow head (not touching).
+2. R eye inner corner: the sculpted upper lid wraps down round the inner corner (crease map); the lash stops with a
+   square end ~0.1 mm before the corner, the sculpted lid round the corner is skin.
+3. L brow tail: the sculpted brow ridge (between its two foot creases) continues ~1-1.5 mm past the painted tail,
+   curving down toward the temple; r1j's pad (= my band's limit) stopped at the same place.  R tail: same check open.
+4. Nath: gold covers the beads; one gold fleck on the skin under the top-left bead (seen at yaw +35); exact foot line
+   vs gold to be measured on a relief-above-base field.
+Plan: brow head = full sculpted pad (band -> pad over ~0.8 mm); tails extended along the traced ridge, >= 0.45 mm;
+inner corner = lash continued along the sculpted lid to the corner tip; nath = gold exactly where the sculpt stands
+> t0 above the skin base (conforming cut on the relief iso-line).  Groom tails: check only.
+
+## r1k3 RESULT (22:41, ~21 min): 4 circles cut on the sculpt (bride only).  Renders only, no export / slice.
+Deliverable: work/bride_k3.npz (v f l cap; r1k2 vertices bit-exact, new cut vertices appended), work/bride_k3_parent.npy
+(face -> r1k2 face), _kind.npy, _box.npy (1 head, 2 corner, 3 L tail, 4 nath, 5 R tail).  No groom_k3: both groom
+tails end at the glasses frame / temple with no sculpted crest past the paint (renders/k3_groom_tails_check.jpg).
+Script: k15_fix.py (all fixes, ~30 s; `notails` = without the tail extensions), k16_checks.py, k17_renders.py.
+Renders: renders/k3_bride_owner_view.jpg (owner's side camera yaw +35, lit: r1k2 | r1k3 | grey clay, circles 1-4 + 3b
+marked), renders/k3_zoom.jpg (120 px/mm, yaw 0 and +35: grey | r1k2 | r1k3 | r1k3 lit, per circle + R tail),
+renders/k3_faces_vs_art.jpg (art | r1k2 | r1k3), renders/k3_hero_studio_apricot_gold.png (couple = groom_k + bride_k3).
+Method: front height map in the face frame (hmap.Proj from couple_gown_sherwani/color_r6), the target region drawn on
+the map, its SDF sampled at each vertex -> pipeline/conforming_cut.split (weld-safe), labels by face; faces the map
+does not see are labelled by centroid when within 1 mm behind the visible surface (the far side of a sharp crest).
+
+| circle | what was wrong (traced on the clay) | fix | numbers |
+|---|---|---|---|
+| 1 R brow head + bindi | the r1k2 band is centred in the pad: a 0.15-0.3 mm skin rim between the band and the pad's foot at the head, seen on the steep head wall from the owner's side | head = the FULL sculpted pad, ramping back to the r1k2 band 0.35 -> 0.95 mm from the head | +0.305 mm2 black; bindi 1.4 mm away, untouched (red faces changed 0) |
+| 2 R eye inner corner | the sculpted upper lid wraps ~0.63 mm down round the inner corner past the lash's square end; it was skin | lash continued along the lid ridge (smooth fitted path, width 0.26 -> 0.14 mm) to its end | +0.171 mm2 black |
+| 3 L brow tail | the sculpted brow crest runs ~1.2 mm past the painted tail, curving down to the temple (r1j and r1k2 both stopped short) | tube >= 0.46 mm along the crest (smooth fitted path from inside the band tail), reach capped at 1.25 mm past the tail | +3.40 mm2 black (3D; ~0.9 mm2 seen from the front, the rest is the crest's far side) |
+| 3b R brow tail (check) | same crest, same length | same fix, for symmetry | +2.84 mm2 black (3D) |
+| 4 nath | gold matched the beads; a gold TICK on the skin left of the top bead (seen at yaw +35) and 2 tiny gold flecks | tick = gold that is thin in the front map (outside a 0.05 mm opening) AND at skin level (< 0.05 mm above the base) -> skin; flecks by the island clean-up | -0.019 mm2 gold (42 faces changed, 34 of them the tick) |
+
+Checks (check/checks_k3.json, check/checks_k3.log): faces 1,234,956 -> 1,236,380, verts 617,380 -> 618,092; r1k2
+vertices bit-exact; 0 open / 0 non-manifold (before 0 / 0); bodies 1 -> 1; cap carried.  Faces changed 3,730, of
+which 32 lie just outside my box masks: SPLIT only (they share a cut edge), label unchanged, 0.23 mm2 total.
+hair_edge_score semi_real: OK, 0 flagged (brows wig 0.186 maxLW 0.54, eye_lash wig 0.046).  view_sawtooth face:
+FAIL 12 / 0.127 mm2 (r1k2: 6 / 0.0705 = bindi + earring, unchanged); the 6 new spots are the blunt TAIL TIPS
+(L a +6.0..6.3, R a -6.95; 0.006-0.019 mm2 each, seen at yaw +-30..60): the crest is serrated (Tripo sawtooth) and the
+tube's round end crosses the teeth.  Not fixed in the time box.
+
+What failed (r1k3):
+- Nath by relief iso-line (gold = sculpt > 0.05 mm above a biharmonic skin base, cut on the iso-line): the base sits
+  too high on the cheek side of the chain, so it stripped gold off the real beads' right walls (0.36 mm2 "gold on
+  skin" were mostly bead walls).  Reverted to the minimal tick fix.  work/k13_try1.jpg.
+- Tails, try 1 (tube along the raw skeleton, vertex depth tol 0.10): knobs on the band and a skin crack along the
+  crest; try 2 (fitted path, tol 0.35): still split into two strips (the crest's far-side faces unseen).  Fixed with
+  tol 1.0 + unseen faces by centroid.  work/k13_tails_try2.jpg.
+- Corner try 1 (tube along the raw skeleton): wobbly worm shape with a spur; fixed with a fitted path.
+
+Opinion (honest): circles 1, 2 and 4 now follow the clay and the edges are clean at 120 px/mm (k3_zoom).  Circle 3:
+the tail now follows the sculpted crest and is >= 0.46 mm (fixes the thin-tail print risk), but the tips are blunt
+with small notches (view_sawtooth spots above), and from the FRONT both tails now hook down toward the temples (the
+art's tails end with a gentler drop): k3_faces_vs_art.jpg.  In the hero (front, 3/4 of her face) the L tail reads as a
+natural arch.  If the owner finds the hooks too long: EXT_MAX 1.25 -> 0.8 mm (one 30 s run) or `notails`.
+The R brow head is now a full rounded head (the sculpted pad end), heavier than r1k2 in the front view.
+Next after the owner's OK: re-export + verify_3mf + one check_ready slice (geometry changed).
+
+### PROVEN rows (r1k3)
+| row | done? | evidence / reason |
+|---|---|---|
+| T0 grey clay first | done | k13_before.jpg, k14_relief.jpg, k3_bride_owner_view grey, k3_zoom grey |
+| trace the sculpt, then colour (owner's standing ask) | done | head pad, lid ridge, brow crest from the height map; nath tick by thinness + height |
+| C5 smooth edges | done for 1, 2, 4; tails: smooth sides, notched tips | k3_zoom; view_sawtooth 6 new tip spots |
+| C9 protect / specks | done | bindi, gold (except the tick), eye white untouched; islands < 0.06 mm2 merged |
+| T10 never undo accepted | done | changes only in the 5 boxes (+32 split-only faces at their edges) |
+| watertight | done | 0 open / 0 non-manifold, 1 body |
+| export / slice | NOT done (rule) | after the owner's OK |
