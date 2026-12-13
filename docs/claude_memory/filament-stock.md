@@ -134,3 +134,8 @@ photo-measured values above (L 51-62) read too dark to the owner; phone photos o
 **GOLD = SILK GOLD, shown as GOLD (owner 2026-12-10, spool photo: "And turn yellow to gold").** Trims/crescents/
 jewellery print in the SILK GOLD PLA spool: slicer swatch #EFC13A (pipeline/rules.py SHELF "Silk Gold"), renders
 #D4AF37 (PREVIEW_HEX "Silk Gold"). Never render gold as flat yellow #FFCC33 (reads "yellow" to the owner).
+
+**Current gold spool = Haiteng Silk PLA Gold 1 kg (Amazon, last bought 1 Jun 2026; owner 2026-12-13, almost empty).**
+Shop-photo colour ~#CC9D3D (Lab-cv 172/136/181) — a warm deep gold. #EFC13A in the slicer is only a swatch, NOT measured.
+Replacement: rebuy the same Haiteng listing (exact match). Of Numakers Silk: Antique Gold ~#BF9C3E is the near match;
+Molten Gold ~#EFC304 is much brighter, lemon-yellow (would not match earlier prints).
