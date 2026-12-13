@@ -489,3 +489,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-13 (Amazon photo, Haiteng Silk PLA Gold, last bought 1 Jun 2026): "This is the gold i previously used and currently little left" -> rebuy Haiteng; Numakers Antique (~#BF9C3E) matches its photo (~#CC9D3D), Molten (#EFC304) does not. Earlier "Molten" answer withdrawn (it compared against the slicer swatch, not the real spool).
 - 2026-12-13: "I decided molten gold brass gold looks too dull now any other colors to add together so it comes together?" -> next gold = Numakers Silk Molten Gold.
 - 2026-12-13: "Krishna skin Apricot".
+- 2026-12-13: "Send couple reference render" -> hero re-rendered with metallic silk gold (hero_r1f/studio_gold.py). "Couple eyebrows and eyes not looking good" -> round r1k (labels-only, brows ~60-75 % width, calmer semi-real eyes, bride thin lash no wing), one Opus xhigh worker, brief color_r1k/BRIEF.md.

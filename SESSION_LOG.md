@@ -3184,3 +3184,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-13 gold spool buy: Molten Gold matches current Silk Gold (#EFC304 vs #EFC13A, Lab L 205 vs 204); Antique #BF9C3E darker. Krishna height 130 mm.
 - 2026-12-13 current gold = Haiteng Silk Gold (~#CC9D3D in its photo); rebuy it, or Numakers Antique as the near match; Molten too bright.
 - 2026-12-13 krishna: Tripo d6bebe37 done, GLB saved (68 MB, 2.0 M tris); JOB.yaml semi_real 130 mm Apricot, validate 0 errors (5+ colours on 4 heads -> pause plan needed); intake running.
+- 2026-12-13 couple r1k started (brows/eyes vs art; labels-only so the READY files can be patched in place). Gold hero render: color_r1j/renders/j_hero_studio_apricot_gold.png. Krishna intake: soles 25 % on the floor (plane-cut 1.3 mm for 80 %), face yaw 3.4 roll 14.2.
