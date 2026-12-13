@@ -24,3 +24,5 @@ together the glue faces meet with 0.00 mm gap (wrist joint max 0.16 mm); both so
   Order: dry-fit him + her -> CA glue the big side face + arm -> wrist -> hold 1 min -> glue both feet into the 1.0 mm
   foot pocket of the base (base_txt1 A1 file or base_txt2; same pocket). 96 % of the foot points fall inside the
   pocket outline at the art's front view.
+
+SUPERSEDED 2026-12-14: do NOT print these files. They contain known colour faults (collar gold, stole edges, hairlines, faces). New READY files follow round r1m after the owner approves the renders.
