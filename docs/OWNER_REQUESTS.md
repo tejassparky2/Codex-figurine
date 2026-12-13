@@ -505,3 +505,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-14: "I think art has little gap to mouth" (circled the nath tip vs lip) / "It should be still smaller and end above" / "Please measure should be like real photo" -> measured vs pupil distance P: photo nath h 0.47 P, w ~0.25, lip gap 0.06 P; earrings 0.70 P long, 0.25 P wide. v6: nath 0.43 / 0.19 / gap 0.065; earrings 0.85 x 0.26. Side v4 matched.
 - 2026-12-14: "Why earrings changed? I said only for nose ring" -> v7 front + side v5: earrings restored to v5 design (pasted back), only the small nath kept.
 - 2026-12-14: "Make it 4k and improve details so tripo sees and does all small details better" -> 4096 px upscale + scripts/detail_enhance.py (edge sharpening only).
+- 2026-12-14: "Do the nose ring close up first" -> v8 front 4K with the detailed nath; "See upto how much mb and does this really helps tripo?"
