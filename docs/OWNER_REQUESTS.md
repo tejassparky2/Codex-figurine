@@ -490,3 +490,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-13: "I decided molten gold brass gold looks too dull now any other colors to add together so it comes together?" -> next gold = Numakers Silk Molten Gold.
 - 2026-12-13: "Krishna skin Apricot".
 - 2026-12-13: "Send couple reference render" -> hero re-rendered with metallic silk gold (hero_r1f/studio_gold.py). "Couple eyebrows and eyes not looking good" -> round r1k (labels-only, brows ~60-75 % width, calmer semi-real eyes, bride thin lash no wing), one Opus xhigh worker, brief color_r1k/BRIEF.md.
+- 2026-12-13 (couple bride face, r1j front-lit view, 4 red circles, no words): her R brow inner end by the bindi; her R eye inner corner; her L brow tail (uncoloured sculpted ridge beyond the paint); the nath -> round r1k3: colour follows the sculpt at each circle (on top of r1k2).
