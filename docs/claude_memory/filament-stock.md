@@ -139,3 +139,6 @@ jewellery print in the SILK GOLD PLA spool: slicer swatch #EFC13A (pipeline/rule
 Shop-photo colour ~#CC9D3D (Lab-cv 172/136/181) — a warm deep gold. #EFC13A in the slicer is only a swatch, NOT measured.
 Replacement: rebuy the same Haiteng listing (exact match). Of Numakers Silk: Antique Gold ~#BF9C3E is the near match;
 Molten Gold ~#EFC304 is much brighter, lemon-yellow (would not match earlier prints).
+**DECISION 2026-12-13: next gold = Numakers Silk Molten Gold** (owner: "brass gold looks too dull"; Haiteng out of stock).
+Brighter/more lemon than Haiteng (~#DAB610 vs ~#D09A2E in the same screenshot). When it arrives, measure a print and
+update rules.py SHELF/PREVIEW_HEX "Silk Gold" if renders no longer match the spool.
