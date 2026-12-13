@@ -1,0 +1,79 @@
+color_v8x checkpoint (worker started 03:56; box ~170 min -> ~06:45)
+DONE
+- harness lib/common.py + lib/score.py: head crops of color_v8/work/final_p.npz (03:58) -> base/<who>.npz
+  (groom 171,851 faces, bride 215,766); art registration = MediaPipe 478 landmarks on the art + the 3D landmarks of
+  color_v8 (ray-cast) projected into the front render, thin-plate warp (base/art_reg_*.png, looks right on both).
+  Metrics: per-feature IoU + bidirectional contour error (median/p95 mm), islands < 0.5 mm2, lash width
+  (min/p05/median/p95/max/std-mean/gaps), edge quality (p95 lateral residual vs local quadratic over 0.4 mm),
+  view_sawtooth (7 head-relative yaws) + hair_edge_score as a separate slow batch.
+- Methods run: m8_gate (incidence-gated art projection + crease Potts alpha-expansion, 4 s), m7_sdf (signed geodesic
+  fields + opening/closing 0.22 + argmax + one cut, 2 s; also m7 on m8), m9_curvenet (curve network DP fit to art +
+  valley, pinned ends, compiled once, 4 s), m1_ridge (valley min-cut +-0.4 mm), m5_geodesic (lash band + brow opening).
+- FINDINGS so far: potpourri3d heat method (use_robust) useless on these crops (0.91 mm error AT the sources; mean edge
+  0.21, min 0.0003 mm) -> edge-graph Dijkstra used instead.  m8 raises brow IoU 0.47->0.62 (groom), 0.17->0.54
+  (bride) and hair IoU 0.79->0.90 / 0.93->0.98, but leaves 47/56 islands (raw MRF specks).  m7 on m8 removes the
+  specks but its 0.22 mm opening erases the groom's thin brows (0.62 -> 0.48).  m9: 0 islands groom, hair IoU
+  0.79->0.84 / 0.93->0.98, brows unchanged (base groom has almost no brow paint to move).  m5 v1 BROKE the irises
+  (eyeball-sphere opening: iris faces sit -0.86..+0.32 mm off the sphere fitted to the sclera, lids overlap) ->
+  rewriting the opening as the white region's parabolic lid envelope.  heads.json eye corners are ~0.3-0.8 mm off.
+NEXT: m5 v2 lash, m2 hair height, m4 art curves, m3 torch soft labels, hybrid m7+m9, m6 G-code, sheets, REPORT.
+
+checkpoint 04:28
+- Added per coordinator: m7_sdf, m8_gate, m9_curvenet, hybrids (A = m7 -> m9 -> lash band, B = m8 -> m9 -> lash band),
+  m10_harmonic (dental-CAD harmonic margin), m11_logmap (vector-heat log-map decal of the art brows), m3 (torch
+  per-face soft labels on GPU, 81-92 MB peak, 6 s; nvdiffrast impossible: no nvcc / cl.exe, partfield venv has no pip).
+- Art brow mask: bride brows are thin BROWN lines (L 38-50) -> per-head Otsu inside the brow ROI (36 missed them:
+  IoU 0.17 was a threshold artefact); groom keeps 36 (black brows + glasses frame in the ROI).
+- Lash band v2 (lib/common.lash_band2): locked opening = the sclera's lash-touching top edge, bridged over the iris
+  (RANSAC iris circle 0.99-1.00 mm, 98-119 inliers), cut along it, then one-sided +W geodesic band (Dijkstra), cut
+  at W.  v1 (eyeball sphere) failed: deleted the irises.  Lid envelope v1 (quadratic over the whole width) failed.
+- m2 FAILS on this sculpt: hair is flush with the skin at the hairline (local quadric scalp: hair median height
+  +0.01 mm vs skin -0.006 mm; radial RBF scalp residual p90 0.85 mm).
+- m11 log maps valid on the bride (|log|/euclid median 1.01, p95 1.13-1.18; affine fit 3.2 px = 0.2 mm), not on the
+  groom's right brow behind the glasses (fit 24.7 px).
+NEXT: scores (running), sawtooth + hair_edge batch, sheets, m6 slice (base / lash 0.425 / lash 0.50 / best), REPORT.
+
+checkpoint 04:49
+- All methods re-run on one art cache (brow Otsu only for brown brows; art eye whites = per-eye Otsu in the eye contour).
+- m6 DONE: check.3mf (8 tilted heads: base / lash 0.425 / lash 0.50 / hybB, both people) sliced ONCE with Snapmaker
+  Orca U1 0.16 mm + tree supports (first tries without supports exited -100 = no G-code: slicer refuses unsupported
+  overhangs on these head crops; "Snapmaker PLA Basic @U1" preset does not exist -> "Generic PLA @U1 0.4 nozzle").
+  Orca RE-ARRANGED and ROTATED the objects (90/180 deg): m6_gcode now maps objects by EXCLUDE_OBJECT labels and
+  aligns by 4 rotations + ICP (p50 0.29-0.31 mm = wall centreline inset). Snapmaker Orca writes ;Z: / ;HEIGHT:.
+  Lash black survival as printed: groom 0.69 (0.425) vs 0.68 (0.50); bride 0.863 vs 0.863 -> 0.50 does NOT print
+  better than 0.425 (report only). Bride brow black survival 0.65-0.71 (thin brown brows lose ~30 % of their wall).
+- Decoded 3MF: slot round trip exact (1.0); islands base groom 16/0.80 mm2 -> 2/0.002 after pruning.
+- NEW: geodesic lash band (m5 / ChatGPT one-sided geodesic +0.425) looks SPIKY from the front (climbs over sculpted
+  lash clumps) and is only 0.15-0.30 mm wide from the front (lid slopes away). PLANAR offset in the face frame
+  (lash_band2(planar=True), = RULES 4.9 "perpendicular in a FRONT camera") gives 0.42-0.46 mm, std/mean 0.04-0.11.
+- Best so far: hybD = m4 (art SDF cut, cap 0.40) -> m9 (curve network smoothing) -> planar lash 0.425.
+  Bride brows IoU 0.602 -> 0.868, contour p95 0.59 -> 0.21 mm, hair 0.931 -> 0.983, visually smooth.
+  m8 (incidence-gated votes) scores well on IoU but its edges are ragged (necks 60 -> 85, hybB bride brows jagged).
+NEXT: sawtooth/hair batch (running), sheets, REPORT.md.
+
+checkpoint 04:59
+- REPORT.md: the harness refuses report .md files from a subagent -> the full report goes in the handback message.
+- hair_edge_score (repo gate) on the candidates: base OK on both heads. hybD (m4 -> m9 -> planar lash): groom WARN
+  (fringe-tip notches where m4 trims strands toward the art, temple / behind-ear wiggle), bride WARN 9 notches = the 4
+  tapered ends of the thin art brows (2 mm quadratic fit cannot follow a 0.5 mm wide brow end) + 2 hairline spots at
+  the parting.  m9 --freeze (skip chains without art weight) and m4 --wmin 0.5 did not clear it.
+- Planar lash ALONE: hair_edge OK, 0 notches on both heads.
+- Adopted chain now per head (lib/adopt.sh): groom = planar lash only (hair_edge OK, islands 27 -> 0);
+  bride = m4 -> m9 -> planar lash (brows 0.602 -> 0.868, hair p95 0.27 -> 0.14 mm; hair_edge WARN at the brow ends:
+  owner look).  Ran on color_v8 final_p.npz 04:29: 0 open / 0 non-manifold edges.
+- m6 --visible (walls + top surface + gap infill + bridge): lash survival groom 0.85 base / 0.72 lash 0.425 /
+  0.80 lash 0.50; bride 0.85 / 0.89 / 0.885 -> mixed, 0.50 better on the groom only; report only.
+
+checkpoint 05:08 FINAL
+- Tables: scores/summary.md (full), scores/summary_short.md (compact), scores/summary.json.
+- Sheets: sheets/<who>_{front,p60,m60}.png (art | base | m1 m2 m3 m4 m5 m7 m8 m9 m10 m11 hybA hybB hybD lashP adopted0429).
+- Verdict: ADOPT planar lash 0.425 on both heads (hair_edge OK, 0 notches; front width 0.42-0.46, std/mean 0.04-0.11).
+  Bride brows + hairline: m4 -> m9 (brows IoU 0.60 -> 0.87, p95 0.59 -> 0.21 mm, sawtooth 12 -> 6 spots) BUT the
+  hair_edge gate WARNs on the 4 tapered brow ends (0.15-0.20 mm notch) -> owner look before adopting.
+  Groom hair: keep color_v8 (m4 notches his fringe tips, hair_edge WARN).  lib/adopt.sh does exactly this.
+- m7 SDF re-cut (r 0.12) after m4 -> m9 made it worse: 33 notches, wiggle up to 0.80 (hybrid H, discarded).
+- REPORT.md could not be written (harness blocks report files from subagents): the report is in the handback.
+- 05:09 extra: m4 --brow-open 0.10 --brow-smooth 0.06 (art brow mask opened before the SDF) -> hair_edge OK
+  (brows 1 notch) BUT the bride's right brow loses its tail (IoU 0.868 -> 0.78, p95 0.21 -> 0.66 mm) -> not adopted;
+  owner decides between hybD (art-shaped tails, gate WARN at the 4 brow ends) and this (gate OK, shorter tail).
+DONE.
