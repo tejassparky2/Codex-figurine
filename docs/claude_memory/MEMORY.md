@@ -7,7 +7,7 @@
 - [Tripo crumpled cheek bands](tripo-crumpled-cheek-bands.md) — crumpled face bands that smoothing cannot repair; regenerate instead
 - [Figurine faces need scale](figurine-faces-need-scale.md) — 20 mm heads cannot carry a face in 6 filaments; print busts large
 - [Verify before declaring done](verify-before-declaring-done.md) — show a large flat-shaded face close-up before calling a figurine finished
-- [Filament stock](filament-stock.md) — shelf spools; skin Apricot #E6BAA8 / Matte Beige #C1A084 renders; GOLD = silk gold (#EFC13A slicer, #D4AF37 renders, never yellow)
+- [Filament stock](filament-stock.md) — shelf spools; skin Apricot #E6BAA8 / Matte Beige #C1A084 renders; GOLD = Haiteng silk gold, next spool Numakers Silk Molten Gold (owner choice 2026-12-13)
 - [Always ship a 4-side turnaround](always-four-side-turnaround.md) — front/right/back/left on every figurine, one locked lens across all four
 - [Hero render = FRONT](hero-render-recipe.md) — "hero render" always means the straight-front full figure, never 3/4; Blender mm scenes need clip_end raised
 - [Blender GPU needs driver 580](blender-gpu-driver.md) — Cycles fell back to CPU on driver 577; fixed with 621.24 on 2026-11-17
@@ -31,7 +31,7 @@
 - [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot on the ART's side (same both eyes) + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Normal previews, not shadow](previews-normal-not-shadow.md) — send flat-lit front/hero renders; make features read without AO (e.g. dark inside a mouth cut)
-- [Print tilted face-up](print-tilt-face-up.md) — tilt ~45° face up only if 0-2 stops, else STRAIGHT; count pauses with a minimising planner; multi-person: ONE PIECE as from Tripo, never split without asking; ALWAYS paint a support enforcer on the base of tilted files; 0.16 mm for the WHOLE print (owner 2026-12-05, replaces the 0.20 body / 0.16 face split); layer_height differing from the preset must be in different_settings_to_system (verify_3mf checks)
+- [Print tilted face-up](print-tilt-face-up.md) — 2026-12-11: UPRIGHT + set_support.py printed the bust clean (no face marks), Kylo upright on request: ask tilt or upright; tilt ~45° face up only if 0-2 stops, else STRAIGHT; count pauses with a minimising planner; multi-person: ONE PIECE as from Tripo, never split without asking; ALWAYS paint a support enforcer on the base of tilted files; 0.16 mm for the WHOLE print (owner 2026-12-05, replaces the 0.20 body / 0.16 face split); layer_height differing from the preset must be in different_settings_to_system (verify_3mf checks)
 - [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
 - [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
 - [Fit geometry per model](fit-geometry-per-model.md) — re-fit glass radius/head pose on every new mesh; decal_refine for irises and teeth
@@ -68,3 +68,7 @@
 - [Anime sculpted eyes A-Z](anime-sculpted-eyes-method.md) — docs/ANIME_METHOD.md: eyeball sphere white, lash clay all black, 6 checks, never undo accepted regions (owner "workable" 2026-12-10)
 - [READY files fast](ready-files-fast.md) — print-ready on an accepted model = me: export + tilt_project + ONE check_ready slice, minutes; name the job back first (owner 2026-12-10)
 - [Fragile check once](fragile-check-once.md) — fragile-parts check on EVERY job, once, only after the owner approves the colouring, before READY; report each thin feature with numbers (owner 2026-12-11)
+- [Chibi neck: solid band](chibi-neck-solid.md) — elf neck snapped 2026-12-12: measure neck, widen hidden, solid infill band + easy supports on every big-head figure
+- [Paint fix = patch READY in place](paint-fix-patch-ready.md) — colour-only fixes: repaint triangles in the READY 3MF + one check_ready, never re-export (owner 2026-12-12)
+- [U1 maintenance by print hours](u1-maintenance-by-print-hours.md) — log every print the owner reports in scripts/print_hours.py; remind at 300/1000/1500 print h (owner 2026-12-12)
+- [No open rows before sending](no-open-rows-before-sending.md) — never READY/send while the report has OPEN faults; every round ends with the whole-body B4 sweep (owner 2026-12-14, couple collar/stole leaks shipped)
