@@ -511,3 +511,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-14 (good night): "send renders when done check and keep refining it until it's perfect mainly face eyebrows eyes lashes hair edges eyebrows edges". Also: not buying Tripo Pro now; continue with the first generation (run 2).
 - 2026-12-14 (night): "Ok use graphs any tools any opensouce all to measure and correctly perfectly color all with no leaks and clear edges" (open-source tools allowed when a number improves).
 - 2026-12-14 (night): "do it, send renders when done what else we can use to trace geometry clay perfectly 1:1 and color without leak? And if you want other agents also to brain strome on same give me prompt i will pass them too" -> docs/BRAINSTORM_PROMPT_COLOURING.md; Blender-base-style vector tracing passed to the color_v8 worker.
+- 2026-12-14 (night): "Try all this tonight" (the six tracing methods).
