@@ -1,0 +1,15 @@
+color_v8 checkpoint ~03:52 (started 03:31)
+DONE
+- one-piece scan on the new mesh (tools/rough_scan.py -> scan/scan.log): NO plan at any of 13 turns x 8 tilts (max 6
+  colours at one height upright and at -45) -> split him|her as approved 2026-12-07 (seg/person.npy, segment_couple.py:
+  him 26248 mm2, her 25708 mm2, seam 422 mm, his back arm = his).
+- head frames (frames_v8.py, MediaPipe on texture renders + ray hits): groom IOD 7.80 yaw -20.2; bride IOD 7.88 yaw +4.2
+  (fig.py measure found only one head and called the bride 'groom').
+- nath: Tripo donut removed (n1_ring.py thin-solid ray test 12.1 mm2 + n2_remove.py region delete + pymeshlab fill +
+  bi-harmonic fair; 0 open edges, 1 body). Two failed wing rebuilds logged (mirror projection: 0.7 mm steps; bump transfer:
+  a fin). n3_nath.py: paisley crescent + 6 beads + hook + pearl, h 3.07 mm (0.39 P), w 1.66 mm (0.21 P), lip gap
+  0.56 mm (0.071 P), fused 100 %, pearl 40 % sunk, one body, 0 bad edges. renders/n3_nath.png
+- s1 labels (graph cut, prototypes + new texture centroids), s2 lift + contour split (2,097,322 faces, watertight 1 body),
+  face_trace semi_real eyes/brows/hairline (ft.npz 2,105,330 faces). Groom brow eye_l SKIPPED by face_trace -> fix next.
+NEXT: face close-ups (both, every yaw) -> groom brows/eyes, bride eyes/lash, hairlines (min-cut + csmooth), bindi,
+glasses by thickness, cleanup, plan per person, checks (autocheck, hair_edge_score, view_sawtooth, clay_check), renders.

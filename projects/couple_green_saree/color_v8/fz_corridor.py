@@ -1,0 +1,99 @@
+"""color_v8 regression freeze check (coordinator 2026-12-14, ChatGPT/Gemini brainstorm): after every stage, the labels
+may change ONLY inside that stage's edit corridor.  Faces of the stage output are matched to the stage input by the
+nearest face centroid (cKDTree; cut faces map to the face they were cut from, < 0.05 mm); a face whose label differs
+from its source is a change; the change area outside the corridor must be 0.  Frozen regions (face_trace protect:
+eyes, lash band, brows, lips; the nath) are reported on their own.
+usage: fz_corridor.py   -> work/fz.json + table on stdout"""
+import sys, json
+from pathlib import Path
+H = Path(__file__).resolve().parent
+sys.path.insert(0, str(H))
+import numpy as np, v8
+from scipy.spatial import cKDTree
+
+W = H / "work"
+hd = {w: v8.frame(w) for w in ("groom", "bride")}
+um = json.load(open(W / "n1.json"))["umid"]
+
+
+def load(p):
+    z = np.load(W / p); V = z["v"].astype(float); F = z["f"].astype(np.int64)
+    c = V[F].mean(1); a = np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1) / 2
+    return dict(c=c, a=a, l=z["l"].astype(int), per=z["person"].astype(int) if "person" in z.files else None,
+                prot=z["protect"].astype(bool) if "protect" in z.files else None)
+
+
+def hf(c, who):
+    o, R, U, N, D = hd[who]; r = c - o
+    return r @ R, r @ U, r @ N, D
+
+
+def box(c, per, who, u0, u1, v0, v1, n0=-99, n1=99, mirror=False):
+    u, v, n, D = hf(c, who); pid = 0 if who == "groom" else 1
+    uu = np.abs(u) if mirror else u
+    return (per == pid) & (uu > u0) & (uu < u1) & (v > v0) & (v < v1) & (n > n0) & (n < n1)
+
+
+def corr_design(A):     # s3: bindi + sindoor on her forehead midline
+    return box(A["c"], A["per"], "bride", -2.5, 3.0, 0.8, 13.0)
+
+
+def corr_glasses(A):    # s4: his frame + the eye openings behind it
+    return box(A["c"], A["per"], "groom", 0, 14, -6, 6, mirror=True)
+
+
+def corr_clean(A):      # colour_cleanup: anywhere NOT protected
+    return ~A["prot"]
+
+
+def corr_ear(A):        # e1: her earring boxes (both ears)
+    return box(A["c"], A["per"], "bride", 5.0, 11.5, -15, -2, -15.5, -5.0, mirror=True)
+
+
+def corr_pearl(A):      # n4: the pearl
+    nj = json.load(open(W / "nath.json")); pu, pv = nj["pearl"]
+    u, v, n, D = hf(A["c"], "bride")
+    return (A["per"] == 1) & (np.hypot(u - um - pu, v - pv) < 0.6)
+
+
+def corr_g1(A):         # g1: his brow boxes above the frame (both sides: mirror target + sliver strip)
+    return box(A["c"], A["per"], "groom", 0, 0.98 * 7.80, 0.05 * 7.80, 0.66 * 7.80, -0.5 * 7.80, 99, mirror=True)
+
+
+def corr_x1(A):         # x1: her skin pieces low on the back (z < 62 mm)
+    return (A["per"] == 1) & (A["c"][:, 2] < 62.0)
+
+
+STAGES = [("s3 design (bindi, sindoor)", "ft.npz", "design.npz", corr_design),
+          ("s4 glasses by thickness", "design.npz", "glasses.npz", corr_glasses),
+          ("colour_cleanup", "glasses.npz", "clean.npz", corr_clean),
+          ("e1 earrings gold", "clean.npz", "ear.npz", corr_ear),
+          ("n4 pearl", "ear.npz", "pearl.npz", corr_pearl),
+          ("g1 his brow mirror + slivers", "pearl.npz", "g1out.npz", corr_g1),
+          ("x1 her back-leg skin -> saree", "g1out.npz", "final.npz", corr_x1)]
+FROZEN = {"eyes+lash (bride)": ("bride", 0, 6.5, -2.2, 1.6), "brows (bride)": ("bride", 0.3, 7.5, 1.6, 4.8),
+          "lips (bride)": ("bride", 0, 3.6, -8.2, -5.9), "eyes (groom)": ("groom", 0, 6.5, -2.2, 1.6),
+          "nath": None}
+rep = []
+print(f"{'stage':32s} {'changed mm2':>11s} {'outside corridor mm2':>21s} {'protected changed mm2':>22s} frozen changed mm2")
+for name, a, b, corr in STAGES:
+    A0, B = load(a), load(b)
+    t = cKDTree(A0["c"]); d, j = t.query(B["c"], k=1)
+    ch = (B["l"] != A0["l"][j])
+    cor = corr(B)
+    tot = float(B["a"][ch].sum()); out = float(B["a"][ch & ~cor].sum())
+    pr = float(B["a"][ch & B["prot"]].sum()) if B["prot"] is not None and name != "colour_cleanup" else float(B["a"][ch & B["prot"]].sum()) if B["prot"] is not None else None
+    fz = {}
+    for k, spec in FROZEN.items():
+        if spec is None:
+            nj = json.load(open(W / "nath.json")); u, v, n, D = hf(B["c"], "bride")
+            m = (B["per"] == 1) & (u - um > 1.2) & (u - um < 3.4) & (v > -6.2) & (v < -3.0) & (n > -2) & ~corr_pearl(B)
+        else:
+            who, u0, u1, v0, v1 = spec; m = box(B["c"], B["per"], who, u0, u1, v0, v1, mirror=True)
+        fz[k] = round(float(B["a"][ch & m & ~cor].sum()), 4)
+    r = {"stage": name, "in": a, "out": b, "changed_mm2": round(tot, 3), "outside_corridor_mm2": round(out, 4),
+         "protected_changed_mm2": None if pr is None else round(pr, 4), "frozen_changed_outside_corridor_mm2": fz,
+         "unmatched_faces_gt_0p05mm": int((d > 0.05).sum())}
+    rep.append(r)
+    print(f"{name:32s} {tot:11.3f} {out:21.4f} {('-' if pr is None else f'{pr:.4f}'):>22s} {fz}")
+json.dump(rep, open(W / "fz.json", "w"), indent=1)
