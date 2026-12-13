@@ -1,0 +1,205 @@
+# couple_green_saree r1k: brows + eyes closer to the art (worker, 2026-12-13, labels only)
+
+Checkpoint (~20 min, 21:53): inputs loaded (color_r1j/ready/final, groom 1,436,658 / bride 1,230,404 faces), masks
+transferred from color_r1j/work/<who>_j2_{eye,frame,protect}.npy. Triangle size (k0_measure.py, work/k0_measure.json):
+groom brows/eyes median edge 0.040 mm (p90 0.11-0.12); bride eyes 0.064 (white 0.040, lash 0.058), bride brows 0.103
+(black 0.088, p90 0.28): bride brow is the coarse one -> the new brow edge is measured against the design line before
+accepting. Plan: brows = band inside the old pad (black->skin only), groom anchored on the pad foot at the frame (a centred
+band would leave a 0.1-0.2 mm skin sliver between brow and frame), bride centred; eyes = designed lids in the face frame.
+
+## RESULT (22:23, ~50 min): STOP. Labels only cannot give a clean edge on these meshes. Not shippable, not for the READY patch.
+The design (shape) is right, but every NEW line runs across the old long triangles inside the r1j brow pads and eye
+paint and comes out serrated (teeth 0.1-0.3 mm, visible at 55 and 120 px/mm). Per the brief: stop and report, no
+re-meshing done.
+
+### Triangle size (k0_measure.py, k6_numbers.py)
+| region | median edge | p90 | max |
+|---|---|---|---|
+| groom brow + eye region (all faces) | 0.040 mm | 0.11-0.12 | 0.79 |
+| bride eye region | 0.064 (white 0.040, lash 0.058, skin 0.091) | 0.235 | 0.85 |
+| bride brow region | 0.103 (pad paint 0.074-0.082) | 0.28 (pad 0.18-0.21) | 0.82 |
+| faces the NEW lines run through (longest edge per face) | groom 0.100 / bride 0.121 | 0.243 / 0.240 | 0.42 / 0.50 |
+The medians look fine, but the pad/lash interiors are long slivers and fans left by the earlier conforming cuts: the
+new lines cross them, so the face-edge boundary zig-zags. Brow new edge vs the design line (vertices on it): p95
+0.056-0.075 mm, max 0.076-0.145 mm; eyes worse (iris side / lash top teeth up to ~0.3 mm in the 120 px/mm crops).
+An ICM regulariser (k4_regular.py, area mismatch + LAM x boundary length, LAM 0.02 and 0.08) removed only the worst
+single slivers (106 + 74 faces flipped); the teeth stay (renders/k_zoom_final_lam08.jpg: r1j | LAM 0.02 | LAM 0.08).
+
+### What the labels-only try did (work/<who>_k_try.npz = same v, f, cap; l = LAM 0.02) - shape numbers
+| brow | length | area mm2 before -> after | mean w (area/len) | max w (projected) |
+|---|---|---|---|---|
+| groom R | 6.10 -> 6.10 | 7.74 -> 4.67 (60 %) | 1.27 -> 0.77 | 1.38 -> 0.87 |
+| groom L | 5.41 -> 5.41 | 6.84 -> 4.01 (59 %) | 1.26 -> 0.74 | 1.29 -> 0.88 |
+| bride R | 5.02 -> 5.02 | 6.15 -> 3.09 (50 %) | 1.22 -> 0.62 | 1.32 -> 0.81 |
+| bride L | 4.57 -> 4.57 | 5.48 -> 2.66 (49 %) | 1.20 -> 0.58 | 1.14 -> 0.72 |
+(3D area includes the pad walls, so the bride's centred band loses more 3D area than its projected width: projected
+band = 0.72 -> 0.56 x the pad's vertical extent, head fuller, tail thinner, min 0.42 mm.)  L/R area ratio: groom
+0.86 (r1j 0.88), bride 0.86 (r1j 0.89): the pads' own difference.
+Groom band anchored on the pad foot (ALPHA 0): a centred band leaves a 0.1-0.2 mm skin sliver between brow and frame.
+Groom L still shows a thin skin streak + black slivers where its pad foot meets the frame top (k_zoom rows 2, 4).
+Eye white (eye boxes): groom 4.59 -> 2.35 mm2 (lids lowered 0.30 mm at the centre, lower lid +0.04, corners trimmed
+0.12), bride 4.26 -> 3.00 mm2 (lid -0.16, lower lid +0.06, corners 0.10); lash = band 0.38-0.44 mm, square ends, no
+wing; iris = the r1j iris faces (its old cut kept) clipped by the new lids, same gaze; no catchlight.
+Changed faces: groom 7,611 (12.11 mm2), bride 6,838 (11.84 mm2); outside the brow + eye may-sets 0 / 0; glasses frame
+0 / 0; gold / green / red faces (nath, bindi, jewellery, clothes) 0 / 0; hair 0 (only brow-pad and eye-paint faces were
+allowed to change).
+
+### Opinion
+Shapes: closer to the art (bride: thin arched brows, almond eyes, thin lash, no wing; groom: thinner brows on the
+frame, calmer lids). Edges: worse than r1j - the brows read hairy/serrated and the eyes ragged; the owner would see
+it. Do NOT patch the READY files with this.
+
+### Options for the coordinator (need the owner's word: they break "labels only")
+1. Re-cut the same designs with a conforming cut (face_trace cut_split / relief.paint_h as r1g/r1j did) on the brow
+   pads + eye paint only, then re-export + one check_ready (the READY files change geometry: re-slice needed).
+2. Keep r1j geometry and only do the parts that reuse OLD cut lines (e.g. remove the bride's wing = old lash faces past
+   the white corner, keep the iris): small gain, still not the thin brows.
+The design code (k1_brows.py, k2_eyes.py: parameters per person at the top) is ready to feed a conforming cut.
+
+### Files (color_r1k/)
+Tools: k_common.py, k0_measure.py, k1_brows.py, k2_eyes.py, k3_renders.py, k4_regular.py, k5_zoom.py, k6_numbers.py.
+work/: <who>_k_try.npz (labels-only try, NOT shippable), <who>_final.npy / _lam08.npy (labels), brows_<who>.json,
+eyes_<who>.json, numbers_final.json, k0_measure.json, design pictures brow_design_*.png.
+renders/: k_faces_vs_art.jpg (art | r1j | r1k, 55 px/mm), k_faces_yaw.jpg (yaw 0 / -30 / +30: grey | r1k),
+k_zoom_final_lam08.jpg (120 px/mm per brow / eye: grey | r1j | LAM 0.02 | LAM 0.08), k_faces_*_eyes.jpg (first try).
+Studio hero NOT rendered (result not shippable).
+
+### PROVEN rows
+| row | done? | evidence / reason |
+|---|---|---|
+| T0 grey clay first | done | k0_<who>_front.png, k_zoom grey column, k_faces_yaw grey |
+| C3 eyes semi-real | design done, edges NOT clean | iris clipped by lids, no catchlight, same gaze, lash 0.38-0.44 band, square ends; teeth from labels-only |
+| C5 brows smooth edges | NOT met | new top edges serrated (labels only); min-cut + csmooth need re-triangulation |
+| C9 protect masks | done | frame / gold / red / hair changes = 0 faces (numbers_final.json) |
+| T10 never undo accepted | done | 0 faces changed outside the brow + eye sets |
+| labels-only constraint | kept | same v, f, cap; STOP reported instead of re-meshing |
+
+---------------------------------------------------------------------------------------------------------------------
+# ROUND r1k2 (coordinator: option 1 = re-cut the r1k designs with a conforming cut; geometry may change only in the
+# brow + eye boxes)
+Note: the clock times written above in the labels-only part were my estimates; the real run was 21:33-21:42.
+
+Checkpoint (21:54, ~12 min into r1k2): k7_cut.py cuts the r1k designs with pipeline/conforming_cut.split (weld-safe):
+groom 1,436,658 -> 1,440,516 faces, bride 1,230,404 -> 1,234,956; 0 open / 0 non-manifold edges, bodies 6 -> 6 /
+1 -> 1, old vertices bit-exact, 0 faces changed outside the boxes, 0 on frame / gold / green / red. Edges now lie
+on the designed curves (renders/k2_zoom.jpg). Groom eye white 4.59 -> ~3.3 mm2. Fixed on the way: blunt white ends
+(lids now meet: corner lift), tall square lash ends (tapered), a 2nd cut pass (re-cut tmin-clipped crossings into
+slivers: dropped). Next: checks (hair_edge_score, view_sawtooth, autocheck), hero, report.
+
+## r1k2 RESULT (22:03): designs cut into the mesh; edges clean at 120 / 312 px/mm. Renders only (no export, no slice).
+Deliverables: work/groom_k.npz, work/bride_k.npz (keys v f l cap; old vertices bit-exact, cut vertices appended),
+work/<who>_k_parent.npy (new face -> READY-final face), work/<who>_k_kind.npy (0 untouched, 1/2 brow R/L pad,
+3/4 eye R/L zone), work/cut_<who>.json. Renders: renders/k2_faces_vs_art.jpg (art | r1j | r1k2, 55 px/mm),
+renders/k2_faces_yaw.jpg (yaw 0 / -30 / +30: grey | r1k2), renders/k2_zoom.jpg (120 px/mm per brow / eye:
+grey | r1j | r1k2), renders/k2_hero_studio_apricot_gold.png (hero_r1f/studio_gold.py, couple via
+hero_r1f/prep_studio.py into color_r1k/studio/, palette color_r1j/studio/pal_apricot_gold.json).
+Re-run: `python k7_cut.py` (both people, ~15 s) -> k9_checks.py -> k8_renders.py -> k10_checks.sh.
+
+### Method (k7_cut.py; reuses pipeline/conforming_cut.split = the weld-safe split r1g/r1j used)
+- Designs = the r1k ones, now as analytic curves; each curve is one conforming cut of a per-vertex field (brow plane
+  s/t, or face-frame a/b), so every new colour edge lies ON its designed curve (no staircase).  Only vertices of
+  brow-pad faces / eye-zone faces carry the field (frame / gold / green / red face vertices frozen), so only those faces
+  and the ones sharing a cut edge split.  Labels = design evaluated at each new face centroid (exact after the cut).
+- Min-cut on creases is not used for the NEW lines: inside the plateau / on the eyeball there is no crease to follow;
+  the new lines are designed curves already smoothed (brow envelopes Gaussian sigma 0.30 mm along s; eye lids = cubic /
+  quartic fits of the r1j opening, iris = circle).  The rest of each brow outline is r1j's min-cut + csmooth line,
+  untouched.
+- Brows: groom = pad below t_hi (top lowered; brow meets the frame at the pad foot, no skin streak), bride = band
+  centred on the plateau; width f = 0.72 (head) -> 0.58 / 0.56 (tail) x pad width, >= 0.42 mm, <= pad - 0.12 mm.
+- Eyes (C3 semi-real): groom lids lowered 0.13 mm at the centre, lower lid kept (corners pinched), iris r 0.70 (mean
+  of the two r1j irises 0.67 / 0.73), CENTRED in both eyes (art looks at the camera; r1j had the L iris 0.07 mm toward
+  the nose), bottom on the lower lid, clipped only by the upper lid; lash 0.40 mm.  Bride = r1k shape: lid -0.16,
+  lower lid +0.06, iris r 0.78 (same gaze as r1j: both shifted +a 0.05-0.07), lash 0.38 -> 0.42 mm, no wing.
+  Lash ends square but tapered (inner end to ~0.20 mm over 0.45 mm, outer to ~0.29 mm over 0.30 mm) - the plain
+  square ends read as tall blocks.  Corner lift on the lower lid (decay 0.12 mm) so the lids meet: pointed white
+  corners, no blunt white ends.
+- Two clean-ups (model-specific, in k7): lash-band faces HIDDEN from the front under the serrated lid fold -> skin
+  (groom 87, bride 355 faces; they made a detached black sliver + skin crack at the bride's R outer corner at yaw -30:
+  work/spot_bR_out.png before, work/spot_both.png after); then zone islands < 0.04 mm2 -> their longest-border label
+  (groom 15 pieces, max 0.023 mm2; bride 10, incl. one 0.048 mm2 black flick in the bride's L outer lid fold that
+  hair_edge_score flagged as a sliver and that showed as a tiny wing at yaw +30: work/spot_bLo.png before,
+  work/spot_bLo_y2.png after; limit raised 0.04 -> 0.06 mm2 for it).
+
+### Numbers (check/checks_k.json, work/cut_<who>.json)
+| item | groom | bride |
+|---|---|---|
+| faces / verts | 1,436,658 -> 1,440,536 / 718,279 -> 720,218 | 1,230,404 -> 1,234,956 / 615,104 -> 617,380 |
+| old vertices moved | 0 (bit-exact) | 0 (bit-exact) |
+| open / non-manifold edges | 0 / 0 (before 0 / 0) | 0 / 0 (before 0 / 0) |
+| bodies | 6 -> 6 | 1 -> 1 |
+| faces changed (split or relabelled) | 10,791 | 12,936 |
+| changed outside the brow + eye boxes | 0 | 0 |
+| changed on glasses frame / gold / green / red faces | 0 | 0 |
+| cap array carried | yes | yes |
+| eye white R / L mm2 (r1j -> r1k2) | 2.362 -> 1.682 / 2.232 -> 1.586 (total 4.59 -> 3.27) | 2.045 -> 1.334 / 2.215 -> 1.445 (total 4.26 -> 2.78) |
+| brow R black mm2 (pad, 3D) | 7.74 -> 4.69 (61 %) | 6.15 -> 2.95 (48 %) |
+| brow L black mm2 (pad, 3D) | 6.84 -> 4.23 (62 %) | 5.48 -> 2.56 (47 %) |
+| brow width, projected mean (pad -> band) | R 1.01 -> 0.66, L 0.96 -> 0.63 (66 %) | R 0.80 -> 0.54, L 0.80 -> 0.53 (66-67 %) |
+| brow length | unchanged (R 6.10, L 5.41) | unchanged (R 5.02, L 4.57; tail tip ~0.1 mm shorter) |
+| L / R brow area | 0.90 (r1j 0.88) | 0.87 (r1j 0.89) |
+(bride 3D area drops more than the projected width: the centred band leaves the pad walls.)
+Residual: faces still straddling the iris circle by > 5 um (tmin-clipped crossings): 20-26 per eye, max 0.017-0.037
+mm, total 0.03-0.06 mm2 per eye: sub-nozzle, invisible at 120 px/mm, faint ticks at 500 px/mm.
+
+### What failed or was dropped in r1k2 (numbers)
+- A 2nd cut pass (to catch crossings clipped by tmin 0.03): it re-cut the clipped points into 0.003-0.01 mm slivers;
+  dropped (single pass + crossings within 1e-6 mm of an existing line are not re-cut).
+- Corner-lift decay 0.22 mm made both bride eyes round (lost the almond); 0.12 mm kept the almond and still closes
+  the corners.
+- Groom iris at the fitted r1j centres: the L iris sat 0.07 mm toward the nose (cross-eyed look at 55 px/mm);
+  centred in the eye opening instead (C3 same gaze).  Bride kept the fitted centres: both shift the same way
+  (+0.05 / +0.07 mm in a), one consistent gaze as in r1j.
+- Lash-band faces in the HIDDEN lid fold: first "hidden -> black" (filled the crack but made a black flag, 623 / 932
+  faces), then "hidden by +0.04 mm depth -> skin" (cut real lash faces: 532 / 440, lash broke at the bride R corner),
+  final = not seen by the front camera AND > 0.06 mm behind the front surface -> skin (87 / 355 faces).
+- Residual, NOT fixed (sub-nozzle): iris-circle straddlers 20-26 faces per eye, max 0.017-0.037 mm off the circle,
+  0.03-0.06 mm2 per eye; faint ticks only at 312-500 px/mm.  Lash ends are square cuts (tapered height) - at 120 px/mm
+  the bride L outer end shows 2-3 ticks of ~0.02 mm.
+
+### Opinion (honest)
+- Edges: clean now.  Every new colour edge lies on a designed curve; at 120 px/mm the brows and eyes have no
+  staircase / serration (renders/k2_zoom.jpg), unlike the labels-only try.  Only sub-0.04 mm ticks at 300+ px/mm.
+- Shape vs art: closer than r1j on all four points the owner raised.  Groom brows 61-62 % of r1j area (66 % width),
+  straight, L brow meets the frame without the streak; groom eyes calmer (white 3.27 mm2, in the 3.2-3.5 target),
+  round centred iris on the lower lid, clipped by the upper lid only.  Bride brows thin arch with a fuller head and a
+  tapered tail (66-67 % width); bride eyes almond, thin lash, no wing, white 4.26 -> 2.78 mm2.
+- Watch: the bride white (2.78 mm2) is below the groom's; if the owner finds her eyes too narrow, BRIDE DROP 0.16 ->
+  0.12 gives ~3.1 mm2 (one k7 run, 15 s).  Lash ends are square (tapered), not pointed.
+- Not done (rules): no export, no READY patch, no slice.  READY geometry changed (cut triangles), so the next step
+  after the owner's OK is re-export + verify_3mf + ONE check_ready slice of the READY files (not a paint-only patch).
+
+### Checks on the final meshes (check/checks_k.log 22:10, check/checks_k.json, check/ac_compare.json)
+| check | groom r1j -> r1k2 | bride r1j -> r1k2 |
+|---|---|---|
+| open / non-manifold / bodies | 0 / 0 / 6 -> 0 / 0 / 6 | 0 / 0 / 1 -> 0 / 0 / 1 |
+| hair_edge_score semi_real (groom via c12_hair.py) | OK 0 flagged -> OK 0 flagged (glasses_frame 4 notches, not counted, as r1j) | OK -> OK 0 flagged (brows wig 0.113, eye_lash 0 slivers after the 0.048 mm2 flick fix) |
+| view_sawtooth face, 7 views | PASS 0 -> PASS 0 | FAIL 7 / 0.083 mm2 -> FAIL 6 / 0.0705 mm2: 5 on the bindi (red, protected, untouched) + 1 earring (gold, protected); the r1j lash-tip spot is gone |
+| autocheck (color_r1/leaks.py, report only, never --fix) | 406 findings / 10 >= 0.5 mm2 -> 407 / 13 | 393 / 4 -> 404 / 7 |
+New >= 0.5 mm2 findings, all on the NEW DESIGN, none a leak (looked at each):
+- groom: 4 x "island white -> black" 0.50-0.57 mm2 at a -3.1 / +3.1 / +5.0, b -0.4, view a+40: the eye-white halves
+  beside the iris; smaller now (white 3.27 mm2 total) so each half falls under the island size (r1j already had one,
+  0.56 at a -5.0).
+- bride: "island white -> black" 0.55 at a -5.2 b -0.5 (R eye outer white half, same reason) and 2 x "strand black ->
+  skin" 0.59 / 0.66 mm2, 2.0 mm long at a -5.4 b +2.2, view a+90 = the R brow TAIL seen side-on.  Real point for
+  printing: the tail is thinner than the nozzle near its tip (band = pad - 0.12 mm where the pad is < 0.54 mm wide;
+  autocheck mean 0.33 mm over 2 mm).  The tip may print slightly short.  If wanted: at bins with pad < 0.54 mm use the
+  full r1j pad width there (the tail keeps the r1j tip; one k7 run).
+- To declare at export (declared.json): the eye-white halves (both people) and the bride R brow tail, with this reason.
+
+### Files (color_r1k/, all r1k2)
+k7_cut.py (cut + labels; ENV: G_DROP, G_CT, ISLAND), k8_renders.py, k9_checks.py, k10_checks.sh, k11_straddle.py,
+k12_ac_compare.py, work/spot.py (500 px/mm spot zoom), work/groom_k.npz, work/bride_k.npz, work/<who>_k_parent.npy,
+work/<who>_k_kind.npy, work/cut_<who>.json, work/<who>_k_wf.npz (view_sawtooth input), studio/couple.npz +
+labels.npy (2,675,492 faces), renders/k2_*.jpg / .png, check/*.
+
+### PROVEN rows (r1k2)
+| row | done? | evidence / reason |
+|---|---|---|
+| T0 grey clay first | done | k2_zoom grey column (r1k2 mesh), k2_faces_yaw grey |
+| C3 eyes semi-real | done | iris clipped by the upper lid only, no catchlight, same gaze (groom centred), lash 0.38-0.42 mm, lids meet at pointed corners; groom white 3.27 mm2 (target 3.2-3.5) |
+| C5 smooth edges (min-cut + csmooth, hair_edge_score, face_trace --polish-only if flagged) | done | new lines are designed smoothed curves cut conforming (no staircase); old outline = r1j min-cut line; hair_edge OK both; face_trace not needed (nothing flagged) |
+| C9 protect masks / specks | done | 0 faces changed on frame / gold / green / red; zone islands < 0.06 mm2 merged (15 + 10) |
+| T10 never undo accepted | done | 0 faces changed outside the brow + eye boxes; old vertices bit-exact |
+| geometry only in the boxes, watertight | done | 0 open / 0 non-manifold, bodies 6 / 1 unchanged |
+| renders before reporting | done | I looked at k2_faces_vs_art, k2_faces_yaw, k2_zoom (all 8 rows), spot zooms, hero |
+| export / slice | NOT done (rule) | READY geometry changed -> re-export + verify_3mf + one check_ready after the owner's OK |
