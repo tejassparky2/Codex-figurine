@@ -1,0 +1,26 @@
+couple_green_saree, 200 mm, semi-realistic, Apricot skin. Built 2026-12-13 from colour round r1j (traced brows +
+leak/edge sweep), owner "give couple print ready". Two parts (him | her split, owner OK 2026-12-07), glued together,
+then into the base pocket. Gold = Silk Gold #EFC13A (owner rule 2026-12-10; was Yellow in r1e/r1g).
+All 0.16 mm layers, gyroid 15 %, organic tree supports (easy removal: Z gap 0.2, 2 interface layers), support
+enforcer painted on the base.
+
+GROOM  CoupleGreenSaree-Groom-200mm-U1-tilt45-READY.3mf   tilt -45 (face up), 15 h 26 min, 985 layers
+  Load: T1 Silk Gold #EFC13A | T2 Grass Green #00B51B | T3 Apricot #E6BAA8 | T4 Pure White
+  STOP 1 at 128.16 mm (13 h 21 min): T2 Grass Green -> Black
+  filament 40.6 / 53.7 / 15.0 / 74.4 g
+BRIDE  CoupleGreenSaree-Bride-200mm-U1-tilt25-READY.3mf   tilt -25 (2 stops), 14 h 45 min, 1095 layers
+  Load: T1 Silk Gold #EFC13A | T2 Red #BB1D11 | T3 Grass Green #00B51B | T4 Apricot #E6BAA8
+  STOP 1 at 148.48 mm (13 h 01 min): T3 Grass Green -> Black AND T2 Red -> Pure White (both at this one stop)
+  STOP 2 at 165.28 mm (14 h 15 min): T1 Silk Gold -> Red
+  filament 16.4 / 53.4 / 79.3 / 27.4 g
+Checks: verify_3mf PASS both; check_ready PASS both (pauses exactly as planned, every layer 0.16); fragile gate PASS
+(groom 12 thin features, bride 13, 0 failing: glasses, nath); hand-painting 0 mm2.
+
+GLUE (checked 2026-12-13): the parts are cut from one model, so they fit one way only = the art pose. Put back
+together the glue faces meet with 0.00 mm gap (wrist joint max 0.16 mm); both soles on one plane.
+  Glue faces: 899 mm2 body side | 152 mm2 arm/shoulder | 33 mm2 his wrist behind her shoulder | 3 mm2 touch point.
+  The bride's 33 mm2 wrist face prints facing down at -25 -> tree supports touch it: after removing supports, file/sand
+  it flat lightly and dry-fit before glue. All other glue faces print facing up or vertical (no support marks).
+  Order: dry-fit him + her -> CA glue the big side face + arm -> wrist -> hold 1 min -> glue both feet into the 1.0 mm
+  foot pocket of the base (base_txt1 A1 file or base_txt2; same pocket). 96 % of the foot points fall inside the
+  pocket outline at the art's front view.
