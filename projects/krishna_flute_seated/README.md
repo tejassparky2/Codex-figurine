@@ -8,4 +8,5 @@ Thin/fragile: peacock feather, flute ends, dangling earrings, bead strands.
 Colours (art): skin (yellow statue tone in the art: Apricot or Matte Beige, owner to pick), black (hair, beard, brows),
 yellow dhoti, gold jewellery/crown/flute, green stole + feather, white eyes. Gold: Silk (owner buying Antique Gold).
 Tripo: task d6bebe37-0c09-4c62-9c46-00794929f025 (H3.5, 2 M, Ultra, 4K, Remove Lighting, PBR), 70 credits, 490 -> 420.
-Height: 130 mm (owner 2026-12-13). Open: skin spool.
+Height: 130 mm (owner 2026-12-13). Skin: Apricot (owner 2026-12-13).
+Tripo GLB: models/krishna_textured.glb, 68.0 MB, sha1 33e08526..., 1,998,440 tris. JOB.yaml: semi_real, 130 mm, palette skin Apricot / black / white / Silk Gold / Yellow / Grass Green (6 colours).

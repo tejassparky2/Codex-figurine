@@ -3183,3 +3183,4 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-13 krishna_flute_seated: tilak removed (ChatGPT forehead-only + paste-back), Tripo H3.5 task d6bebe37-0c09-4c62-9c46-00794929f025 started (2 M, Ultra, 4K, Remove Lighting, PBR), 70 cr, 490 -> 420. Owner gold question: recommended Numakers Silk Antique Gold over Molten Gold (Molten reads lemon-yellow in the product photo).
 - 2026-12-13 gold spool buy: Molten Gold matches current Silk Gold (#EFC304 vs #EFC13A, Lab L 205 vs 204); Antique #BF9C3E darker. Krishna height 130 mm.
 - 2026-12-13 current gold = Haiteng Silk Gold (~#CC9D3D in its photo); rebuy it, or Numakers Antique as the near match; Molten too bright.
+- 2026-12-13 krishna: Tripo d6bebe37 done, GLB saved (68 MB, 2.0 M tris); JOB.yaml semi_real 130 mm Apricot, validate 0 errors (5+ colours on 4 heads -> pause plan needed); intake running.
