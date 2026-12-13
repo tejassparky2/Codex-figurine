@@ -67,6 +67,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Glasses strength | `.../family_70th_birthday/color/tools_ac/deepen_frame.py`, `color/glasses_fuse/fuse70.py`, `tools_ac/block_lens_supports.py` | B | f70 cgr |
 | Coordinator close-up sweep | `projects/couple_green_saree/color_r1d/coord_sweep.py` | C | cgr |
 | Bead necklace / mala by sphere fit | `projects/seated_sweatshirt_mala/color_r1/s2_mala.py` | C | ssm (59 beads, rms 0.098) |
+| Whole-body clay-vs-paint check (magenta sheets, HOLD exit 2, circle fixtures) | `scripts/clay_check.py` | B (new 2026-12-14; 1 model) | cgr groom li trial |
 | Dense -> light mesh colour transfer | `scripts/f1/transfer_cut.py`, `scripts/f1/carry_mask.py` | C | cgs |
 | Gemini-style face trace | `scripts/face_trace_gemini.py` | C | cgr |
 | Codex wedding flow (texture -> U1 tools) | skill `wedding-figurine-u1` (`../Codex-figurine/wedding-u1-skill`, PLAYBOOK.md) | C | Codex wedding couple |
