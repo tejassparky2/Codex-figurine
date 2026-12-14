@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # color_v8 chain (T7: one chain script, numbers at the top of each step script).  From the repo root:
-#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|parts|p3
+#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|parts|p3
 # ring: n1 ring faces -> n2 remove + fair | nath: n3 designed nath (manifold union) | label: s1 graph cut (texture)
 # whole: s2 lift + mouth rules + contour split | face: face_trace semi_real (eyes, brows, hairline)
 # design: s3 bindi + sindoor, s4 glasses by thickness | clean: s6 cfg + colour_cleanup | ear: e1 earrings all gold
@@ -47,8 +47,22 @@ if run backleg; then "$PY" $C/x1_backleg.py $W/k2.npz $W/s2final.npz; fi
 #   (rejected, not run: e4_wings, f2_frame, c4_hair, e3_corners)
 if run s3; then "$PY" $C/l1_lashends.py $W/s2final.npz $W/l1.npz
   "$PY" $C/c5_spots.py $W/l1.npz $W/final.npz 60 "-14.35,7.68,172.69,3.0,0,3,2"; fi
+# s4 (stage 4, owner "fix eyes ebrowe and Haier exges", coordinator: CLAY IS THE TARGET): frame mask carried ->
+#   bride brows = whole clay ridge + tails (s4_brows) -> eyes both (s4_eyes: ball sphere, crease opening, clay lid lash,
+#   C3 iris) -> his fringe strands black by thickness (s4_strands) -> her hairline crease min-cut windows (s4_hairline;
+#   his windows REJECTED: frame holes) -> final_s4.npz.  parts then read FINAL (default final_s4.npz once s4 ran).
+if run s4; then "$PY" $C/s4_frame.py $W/final.npz $W/s4_0.npz
+  S4_SIG=0.5 "$PY" $C/s4_brows.py $W/s4_0.npz $W/s4a.npz bride
+  "$PY" $C/s4_eyes.py $W/s4a.npz $W/s4b.npz bride          # groom eyes REJECTED (as-printed lash 0.856 -> 0.793)
+  "$PY" $C/s4_eyefill.py $W/s4b.npz $W/s4b2.npz
+  # s4_strands (his fringe tips black) REJECTED: hair_edge OK -> WARN (2 notches at the fused tips; caps variant worse)
+  cp $W/s4b2.npz $W/s4c.npz
+  S4H_ONLY=bride_rtemple,bride_rtemple2 "$PY" $C/s4_hairline.py $W/s4c.npz $W/s4d.npz   # bride_top: parting speck, dropped
+  "$PY" $C/s4_done.py $W/s4d.npz $W/final_s4.npz; fi
+FINAL=${FINAL:-$( [[ -s $W/final_s4.npz ]] && echo $W/final_s4.npz || echo $W/final.npz )}
 if run parts; then rm -f $W/compact.npz $W/final_p.npz $W/soled.npz
-  wf; "$PY" scripts/compact_paint.py $W/final.npz $W/compact.npz
+  echo "parts from $FINAL"
+  wf; "$PY" scripts/compact_paint.py $FINAL $W/compact.npz
   "$PY" -c "import numpy as np; z=dict(np.load('$W/compact.npz')); z['tparent']=z.pop('parent'); np.savez('$W/final_p.npz', **z)"
   "$PY" scripts/fig.py soles $J $W/final_p.npz $W/soled.npz --cut 1.0 || test -s $W/soled.npz
   "$PY" $C/s7_microedge.py $W/soled.npz $W/soled_m.npz 1.5e-4 && mv -f $W/soled_m.npz $W/soled.npz

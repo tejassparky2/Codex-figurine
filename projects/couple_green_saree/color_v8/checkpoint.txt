@@ -54,3 +54,36 @@ STAGE 3 done (06:45): parts/ rebuilt (groom 1,185,098 / bride 1,482,828 faces); 
   gone); clay HOLD, groom 15.10/12.81, bride 8.71/13.32 (slightly lower); qa_az without the regression check: groom
   103 -> 104 spots, bride 194 -> 193; her lash-corner spot rank 2 (7.09) -> rank 58 (1.28).  qa_az regression check
   flags 45-60 single-probe (0.14 mm2) changes outside the zones where nothing changed: probe noise, reported.
+
+STAGE 4 checkpoint (~12:00, worker): owner "fix eyes ebrowe and Haier exges" + coordinator "CLAY IS THE TARGET".
+  s4_brows.py (b1 whole-pad tracer + tails): 0.5 mm top-hat ridge UNION the face_trace brow where it sits on the 1.0 mm
+     top-hat pad; eye object = white + protect-black within 2.3 mm of the iris (face_trace protect band covered the
+     tails); WMIN 0.42 medial axis; SIG 0.35.  Bride L 6.02 -> 6.78 mm long, R -> 6.54 mm; tails now on the clay.
+  s4_eyes.py (C2c on a semi-real eye): eyeball sphere fit (r 1.71 / 1.40, resid 0.043 / 0.034 mm), opening = crease
+     watershed + hull; white = 3D sphere-distance iso-cut (d < 0.08) inside the opening grown 0.30 mm (no more wings /
+     white on the lower lid); iris C3 0.58 x h + 0.4 (1.20 / 1.09 mm), centred, upper lid clips; lash = the clay upper
+     lid object (crease watershed, projected sdf cut).  r1 (front-visible vertices only) REJECTED: teeth on lid walls.
+  next: bride eye_r check, groom (eyes wings, brows variant), hairlines, chain s4, parts, checks, lit renders.
+
+STAGE 4 checkpoint FACES (~12:22, worker) -- renders ready for the owner (lit stage3 / lit stage4 / grey clay rows)
+- SHIPPED in work/final_s4.npz (run_v8.sh stage s4, parts/ rebuilt from it; stage-3 parts kept in qa/accepted/parts_s3/):
+  her brows = whole clay ridge incl. tails (s4_brows, S4_SIG 0.5, WMIN 0.42); her eyes = clay (s4_eyes: sphere-fit ball
+  white inside the crease opening, black = whole clay upper lid + corner tails, iris 0.8 x opening clipped, same gaze)
+  + s4_eyefill (skin wedge enclosed under her L lid tail -> black, 0.296 mm2); her R temple hairline crease min-cut.
+- Freeze FZ_SET=s4: 0.0000 mm2 outside the corridors, 0 mm2 involving gold/green/red (nath, bindi, lips, clothes).
+- REJECTED (not shipped): his eyes by clay (as-printed lash survival 0.856 -> 0.793); his fringe strands black
+  (hair_edge OK -> WARN 2 notches at fused tips; caps variant worse); his hairline windows (sideburn notch near hinge,
+  frame holes); her parting window bride_top (speck at the parting); occlusion rule for lid underside (jagged teeth).
+- Renders: renders/s4_ba_bride_{face,eyeL,eyeR,browL,browR,cornerL,cornerR,rtemple}.jpg (>= 45 px/mm),
+  renders/s4_groom_brows_noframe.jpg (his brow clay behind the bar is already black: unchanged).
+- Checks running: s4_all.sh (sawtooth, hair_edge, leaks, clay_check, qa_az) + as-printed m6 (check/m6_s4).
+STAGE 4 checks (~12:31): freeze 0.0000 mm2 outside corridors; hair_edge groom OK (unchanged) / bride OK 0 notches
+  (specks 0 -> 1 at her R brow tail end, wiggle 0.150 -> 0.168); sawtooth bride 9 -> 6 spots (0.1156 -> 0.0503 mm2),
+  groom 7 = 7 (unchanged); autocheck leaks >= 0.5 mm2 groom 15 = 15, bride 28 -> 27; clay_check groom identical;
+  c8 bride: sclera_skin_upper_lid 0.096 -> 0.0 mm, white L/R 1.035 -> 1.419 (clay openings differ), gaze diff 0.042;
+  as-printed (m6 --visible, tilt -45): bride lash 0.865 -> 0.907, brow 0.762 -> 0.865, hairline 0.930 -> 0.933.
+STAGE 4 final (~12:34): clay_check bride uncoloured 8.71 -> 7.56 mm2 (35 -> 29), spill 13.32 -> 12.53 (67 -> 60);
+  qa_az face spots groom 24 -> 22 (labels identical), bride 27 -> 23 but score 55.2 -> 77.8 (jagged iris edge
+  black|white 0.034-0.066 mm, lid/brow tail skin|black 0.044-0.057 mm, separate iris discs = 'islands');
+  qa regression red->skin 0.14 mm2 at z 37 (saree, NOT in final_s4: freeze 0 -> from the parts rebuild, to check).
+  s5 whole-body pass NOT started (time box). No commits, no READY/export/gate.

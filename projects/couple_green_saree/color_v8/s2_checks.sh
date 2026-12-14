@@ -10,7 +10,7 @@ mkdir -p $C/saw_$T
 $PY scripts/f1/waitfor.py --ram 3 > /dev/null
 $PY scripts/hair_edge_score.py $P/groom.npz --job projects/couple_green_saree/JOB.yaml --style semi_real --glasses groom --report $C/hair_groom_$T.json --sheet $C/hair_sheet_groom_$T > $C/hair_$T.log 2>&1
 $PY scripts/hair_edge_score.py $P/bride.npz --job projects/couple_green_saree/JOB.yaml --style semi_real --report $C/hair_bride_$T.json --sheet $C/hair_sheet_bride_$T >> $C/hair_$T.log 2>&1
-run() { $PY scripts/view_sawtooth.py $K/work/final.npz --at=$1 --half $2 "--views=$3" --json $C/saw_$T/$4.json --marks $C/saw_$T/$4.png --name $4 2>&1 | grep -v "Warning\|a = op" | head -14; }
+run() { $PY scripts/view_sawtooth.py ${SAWNPZ:-$K/work/final.npz} --at=$1 --half $2 "--views=$3" --json $C/saw_$T/$4.json --marks $C/saw_$T/$4.png --name $4 2>&1 | grep -v "Warning\|a = op" | head -14; }
 ( run -6.3,-12.6,180.3 8 "-20,0;10,0;-50,0;-80,0;40,0;-20,35;-20,-35" groom_face
   run 15.8,-5.1,172.3 8 "4,0;34,0;-26,0;64,0;-56,0;94,0;4,35;4,-35" bride_face ) > $C/saw_$T/saw.log 2>&1
 $PY $K/leaks.py $P/groom.npz 0 $C/leaks_groom_$T > $C/leaks_groom_$T.log 2>&1

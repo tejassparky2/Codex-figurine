@@ -114,6 +114,43 @@ def corr_c5(A):         # stage 3 c5: the back-collar ball
 if os.environ.get("FZ_SET") == "s3":
     STAGES = [("l1 lash ends (both)", "s2final.npz", "l1.npz", corr_l1),
               ("c5 back-collar tooth", "l1.npz", "final.npz", corr_c5)]
+def corr_s4brow(A):     # stage 4 s4_brows: her brow boxes (same terms as s4_brows.py: 0.2-1.0 D, v 0.08-0.7 D, n > -0.6 D)
+    u, v, n, D = hf(A["c"], "bride")
+    return (A["per"] == 1) & (np.abs(u) > 0.2) & (np.abs(u) < 1.0 * D) & (v > 0.08 * D) & (v < 0.7 * D) & (n > -0.6 * D)
+
+
+def corr_s4eye(A):      # stage 4 s4_eyes: 2.9 mm (ZONE) round each iris point of work/frames.json, both heads
+    fr = json.load(open(W / "frames.json")); m = np.zeros(len(A["c"]), bool)
+    for who, pid in (("groom", 0), ("bride", 1)):
+        for k in ("eye_l_3d", "eye_r_3d"):
+            m |= (A["per"] == pid) & (np.linalg.norm(A["c"] - np.asarray(fr[who][k], float), axis=1) < 2.95)
+    return m
+
+
+def corr_s4strand(A):   # stage 4 s4_strands: his hair region above VMIN 4.6 mm in the head frame
+    u, v, n, D = hf(A["c"], "groom")
+    return (A["per"] == 0) & (v > 4.6)
+
+
+def corr_s4hl(A):       # stage 4 s4_hairline: her three windows (HALF 2.6 mm square -> 3.7 mm ball)
+    m = np.zeros(len(A["c"]), bool)
+    for p in ((23.5, -1.7, 176.9), (22.7, -3.2, 179.1)):
+        m |= (A["per"] == 1) & (np.linalg.norm(A["c"] - np.asarray(p), axis=1) < 3.7)
+    return m
+
+
+def corr_s4all(A):
+    return corr_s4brow(A) | corr_s4eye(A) | corr_s4hl(A)
+
+
+if os.environ.get("FZ_SET") == "s4":
+    STAGES = [("s4 frame mask (no paint)", "final.npz", "s4_0.npz", lambda A: np.zeros(len(A["c"]), bool)),
+              ("s4 her brows (clay ridge)", "s4_0.npz", "s4a.npz", corr_s4brow),
+              ("s4 eyes (both heads)", "s4a.npz", "s4b.npz", corr_s4eye),
+              ("s4 eye enclosed-skin fill", "s4b.npz", "s4b2.npz", corr_s4eye),
+              ("s4 (strands rejected: copy)", "s4b2.npz", "s4c.npz", lambda A: np.zeros(len(A["c"]), bool)),
+              ("s4 her hairline windows", "s4c.npz", "s4d.npz", corr_s4hl),
+              ("s4 whole: final -> final_s4", "final.npz", "final_s4.npz", corr_s4all)]
 FROZEN = {"eyes+lash (bride)": ("bride", 0, 6.5, -2.2, 1.6), "brows (bride)": ("bride", 0.3, 7.5, 1.6, 4.8),
           "lips (bride)": ("bride", 0, 3.6, -8.2, -5.9), "eyes (groom)": ("groom", 0, 6.5, -2.2, 1.6),
           "nath": None}
@@ -134,9 +171,11 @@ for name, a, b, corr in STAGES:
         else:
             who, u0, u1, v0, v1 = spec; m = box(B["c"], B["per"], who, u0, u1, v0, v1, mirror=True)
         fz[k] = round(float(B["a"][ch & m & ~cor].sum()), 4)
+    ow = ch & ~(np.isin(B["l"], [0, 1, 2]) & np.isin(A0["l"][j], [0, 1, 2]))
+    fz["gold/green/red involved (must be 0)"] = round(float(B["a"][ow].sum()), 4)
     r = {"stage": name, "in": a, "out": b, "changed_mm2": round(tot, 3), "outside_corridor_mm2": round(out, 4),
          "protected_changed_mm2": None if pr is None else round(pr, 4), "frozen_changed_outside_corridor_mm2": fz,
          "unmatched_faces_gt_0p05mm": int((d > 0.05).sum())}
     rep.append(r)
     print(f"{name:32s} {tot:11.3f} {out:21.4f} {('-' if pr is None else f'{pr:.4f}'):>22s} {fz}")
-json.dump(rep, open(W / (f"fz_{os.environ['FZ_SET']}.json" if os.environ.get("FZ_SET") in ("s2", "s3") else "fz.json"), "w"), indent=1)
+json.dump(rep, open(W / (f"fz_{os.environ['FZ_SET']}.json" if os.environ.get("FZ_SET") in ("s2", "s3", "s4") else "fz.json"), "w"), indent=1)
