@@ -28,3 +28,8 @@ checkpoint 2 (16:56)
   rebuilt under a new name, regate.
 final (17:01): groom STRONG READY built + gates PASS + glue PASS; bride earrings + pallu fold FAIL (reported, not
 changed: no hidden join exists); details STRONG_NOTES.txt.
+17:26 earrings v2 (S1 way): final/bride_ep.npz (= strong_e/b_rp.npz, deepen_stem.py, no lip) stems 2.05 / 1.98 mm2,
+  yaw-0 gold +0.000 mm2; glue vs g_D PASS 0.08; renders/earrings_strong.jpg (before / round / deep) redone;
+  r7_bride_strong.sh SRC=bride_ep running -> overwrites my own ...-tilt15-STRONG-READY.3mf (FIT-READY untouched).
+17:38 earrings v3 SHIPPED in ...-tilt15-STRONG-READY.3mf: rising bars (b_tp), stems >= 2.14 / 2.81, yaw-0 +0.03/+0.02,
+  glue PASS, check_ready PASS, gate: earrings fail only on the drop ball (0 trapped).  Level alternative kept.

@@ -1,0 +1,10 @@
+BRIDE CLEAN checkpoint (worker, 2026-12-14 ~19:17): ROUND 2 DONE, handed back.
+Output  models/print_ready/CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-CLEAN-READY.3mf (from final/bride_clean.npz = cleanb/r12g.npz)
+        build: bash color_v8/ready/r10_bride_clean.sh (log cleanb/r12_build.log)
+Chain:  ... f9j (instep, opened) -> f9k (cleanb/r2/snap_fold.py: back pallu boundary onto the fold) -> r12 refine2 pair mode
+        (+ EXTRA 0-3 feet) -> r12g ear_budget 0.15:0.12.  Rim geometry NOT changed (smoothing within 1 mm / 0.3 mm cannot
+        lower the 0.7 mm teeth).  Back neckline kept (on the clay edge 90-100 %).
+Previous: cleanb/bride_clean_r11g.npz (round 1 final), cleanb/alt_no_instep/ (no instep; not to ship: coordinator keeps the instep).
+Notes:  color_v8/ready/CLEAN_NOTES.txt (round 1 + ROUND 2).  Sheets: renders/clean_bride_round2_*.jpg.
+Checks: check_ready PASS, verify PASS, printproof exact, glue_fit PASS 0.08 mm3, autocheck 24 (same list), clay_check same,
+        fragile same rows as FIT/STRONG (earring drop balls, #8 pre-existing).

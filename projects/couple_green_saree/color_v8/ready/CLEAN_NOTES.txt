@@ -1,0 +1,147 @@
+v8 BRIDE CLEAN-READY  (2026-12-14 ~19:05; coordinator 18:05 correction: the owner asked about the BRIDE, the groom is printing)
+Owner 17:48 / 18:00: "perfect glue fit color leak free ... use checkers all" / "all edges smooth no jagged no color leaks
+zoom and check all spots with all checker".  The groom was NOT touched (his STRONG-D file is printing; groom scratch is
+in ready/clean_groom_stopped/).
+
+FILE  models/print_ready/CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-CLEAN-READY.3mf
+  source   color_v8/ready/final/bride_clean.npz  (cleanb/r11g.npz; parent map to bride_cv1 faces: cleanb/r11g_parent.npy)
+  build    color_v8/ready/r10_bride_clean.sh  (= r9 + export_paint with the STRONG head layout), log cleanb/r11_build.log
+  print    tilt -15 deg about X, 0.16 mm all layers, gyroid 15 %, tree(auto), support enforcer on the base 10,410 faces / 540.1 mm2
+  size     model 53.16 x 45.37 x 189.56 mm; on the plate 53.2 x 85.2 x 185.2 mm
+  heads    T1 #EFC13A Silk Gold -> Pure White at 171.43 mm (M600 at layer Z 171.36, 15 h 09 into the print)
+           T2 #BB1D11 Red
+           T3 #00B51B Grass Green -> Black at 153.50 mm (M600 at layer Z 153.44, 13 h 42 into the print)
+           T4 #E6BAA8 Skin (same head as the groom's skin, T4)
+           NOTE: fig.py's own planner wanted skin on T3 and green on T4 after the instep (same pause, other head);
+           r10_bride_clean.sh re-exports with --to-slot 3,2,0,0,2,1 so the layout equals FIT/STRONG.  The fig.py
+           plan text in cleanb/build/parts/*.plan.json still says T4 green: ignore it.
+  time     15 h 49 m; filament g 16.12 / 72.76 / 80.69 / 27.01; 1157 layers, 0 not 0.16 mm
+  mesh     827,792 v / 1,656,112 f; open edges 0, non-manifold 251 (bride_cv1 316), 1 body
+  shares   gold 14.80 %, red 33.91 %, green 38.25 %, skin 13.03 % (faces)
+
+COLOUR CHAIN (all in color_v8/ready/cleanb/, start bride_cv1 = STRONG colour without the rejected rising bars)
+  f1-f4  clay_fix uncoloured / vote 0.34 below z 163.5 and the ear boxes ............ 8.7 mm2
+  f5b    necklace halos (only within 0.7 mm of non-gold paint) ......................... 26.2 mm2
+  f7     islands (hem skin 4.0 + olive 2.8, blouse back skin 1.8/1.2, saree skin 1.5/1.2,
+         arm gold 1.5, sleeve skin specks; 24 islands) ................................. 17.7 mm2
+  f8     crease_fix bangles .............................................................. 0.56 mm2
+  f9     scripts/colour_cleanup.py + work/cleanup.json (specks) ......................... 12.9 mm2
+  f9h2   halo_normal bangle box, host GREEN only (gold halo on the green glass bangles) .. 25.8 mm2
+  f9s2   colour_cleanup specks again ................................................... 2.2 mm2
+  f9i    instep2.py: shoe instep gold -> skin (ZMIN 3.6, T 0.05, RMIN 1, DMAX 3, SM 40) .. 84.1 mm2
+  f9j    instep_open.py R 0.45 (thin slivers between rim and hem back to gold) ........... -7.9 mm2
+  r11    refine2.py pair mode 0-5,4-5,0-4 in z 0.5-163 + EXTRA 0-3 at the feet (contour split, ~1 mm smoothing)
+  r11g   ear_budget.py 0.15:0.12 (invisible earring stem fill)
+  Total vs bride_cv1: 180.5 mm2 changed (head z > 163: 1.15 mm2, feet: 75.8, body 103.5).
+  Protected face (eyes, brows, nose, bindi, sindoor, nath/mouth boxes, 38,953 faces): 7 zero-area split slivers on
+  the box borders, 0.0006 mm2 in all.  No face colour changed.
+
+DEVIATION FROM THE APPROVED v8 COLOUR (owner / coordinator may veto)
+  Shoe insteps gold -> skin, 76 mm2 (both feet): the clay has the foot between the mojari rim piping and the hem and
+  the art shows skin there; the owner painted the SAME change on the groom's shoes himself at 17:45 (gold -> skin
+  124.8 / 109.9 mm2 in his STRONG-D file).  Sheet renders/clean_bride_instep.jpg.
+  Without it: cleanb/alt_no_instep/CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-CLEAN-READY.3mf (built 18:38 from
+  bride_clean_no_instep.npz = everything above except f9i/f9j; check_ready PASS: M600 T3 at 153.44 (13 h 31),
+  T1 at 171.36 (14 h 59), 15 h 40, 1157 layers all 0.16; same fragile rows; build log cleanb/r9_build.log).
+
+EARRINGS (coordinator: strengthen only where invisible, <= 0.1 mm2 per view, no bars, keep the drop ball)
+  stem min section (ear_check): earR 0.48 -> 0.61 mm2, earL 0.34 -> 0.44 mm2 (voxel 0.51 -> 0.66, 0.37 -> 0.46)
+  seen change per view (13 views: yaw 0/+-35/+-60/+-90/180, 25 deg below, 25 above): worst 0.086 mm2 (earL yaw -60)
+  1.9 mm2 is not reachable invisibly (hidden-only fill gave 0.056 mm3 / 0); this is the most the budget allows.
+  Rising bars and level bars: rejected, not in the file.  Drop ball kept.
+
+CHECKS ON THE FINAL
+  verify_3mf (part + READY) ....... PASS x2; trimesh loads 827,792 v / 1,656,112 f; filament_colour 4 hexes
+  printproof (independent decode) . triangles per filament = ours exactly: green+black 633,493, red 561,629,
+                                    gold+white 245,164, skin 215,826
+  check_ready ..................... PASS: 2 M600 as planned, 1157 layers all 0.16 mm
+  glue_fit vs g_D ................. PASS: overlap 0.08 mm3 (<= 0.5), floors 0.00 / 0.00, caps p95 0.00.
+                                    The owner's printing groom = g_D: same F, build coords vs STRONG-D max diff
+                                    0.000012 mm, rigid fit residual 0.00001 mm.
+  neck section .................... 152.8 mm2 at 13.0 mm below the eyes (unchanged)
+  clay_check (cv1 -> final) ....... uncoloured 7.62 -> 1.12 mm2 (27 -> 6); spill 12.55 -> 6.83 (57 -> 47);
+                                    flatrelief 143.2 -> 118.4 (294 -> 264); offcrease 17.9 -> 10.3 (17 -> 10)
+  autocheck leaks.py .............. 986 / 25 leaks >= 0.5 mm2 (cv1) -> 963 / 24 (final).  Every one rendered
+                                    (renders/clean_bride_leaks_final.jpg, clean_bride_instep_leaks*.jpg): designed
+                                    features, see OPEN below.
+  hair_edge_score ................. OK 0/1 flagged (notches 2, specks 1)
+  eye_rules ....................... same 10 rows as bride_cv1 (rules are for designed groom-style eyes; the bride's
+                                    eyes are the approved ones, 0 label changes)
+  boundary wiggle / sawtooth ...... every pair worst <= 0.12 mm (cv1 the same order); feet skin|gold 68 mm, wiggle 1.66
+                                    rad/mm, 0 teeth > 0.10 mm
+  fig.py gate (cleanb/build_v1/gate.log) spec PASS, readback paint == labels PASS, hair_edge PASS; FAIL rows:
+                                    circles.json / objects.json do not exist for this job; autocheck 23 leaks (the
+                                    designed list below); print_gate --slice cannot run here (slice_cli "preset not
+                                    found: machine/Snapmaker U1 (0.4 nozzle)", known, STRONG_NOTES line 33): the
+                                    check_ready slice with the owner's settings replaces it.
+  fragile gate head (vox 0.15) .... FAIL 2/5 = the two earrings, 0 trapped: earR free section 1.0 mm2 (FIT 0.81),
+                                    71 % of 182 touches on joined; earL 0.92 (FIT 0.76), 29 % of 88.  Same rows as
+                                    FIT and STRONG: the drop-ball support the owner flush-cuts.
+  fragile gate whole (vox 0.25) ... FAIL 3/8: #3 earR (72 % joined), #7 earL free 0.99 mm2, 4 touches trapped (head
+                                    gate at vox 0.15: 0 trapped); #8 red at build [158.5,163.9,144.7] 205 trapped
+                                    (FIT 216, STRONG 216: geometry, pre-existing).
+  B4 sweep ........................ 18 region sheets before | after | changed: renders/clean_bride_<region>.jpg
+                                    (face, eyes, mouth_nose, brows_bindi, hairline, hair_back, earR, earL, necklaces,
+                                    neck_blouse, hand_L, hand_R, hand_front, waist, saree_front, pallu, hem_feet, whole)
+                                    + spots1-7, bangles, shoes, instep, earrings_seen.
+
+OPEN ITEMS (none printable that is a colour leak)
+  designed, flagged by autocheck: sindoor strands in the parting [16,-4.4,185]; eye white island [19,-5.1,175.3];
+    nath gold [17.7,-7.3,170.3]; gold sleeve piping rope [-3..-5, 147-156] + its end [-5.7,-9.2,143.3]; green between
+    the bead chains [24.8,-7.6,145.1]; green glass bangles [17.1,-21.8,113.5], [16.3,-18.9,107.3]; pleat edges
+    [37.7,-5.5,69.6], [16.5,-16.8,52.4]; pallu behind the fingers [16.4,-16,101]; blouse crease [11.9,-11.8,143.4];
+    instep skin between rim and hem on the inner side of the right shoe [22.4,-8.0,6.3] (clay foot, seen only
+    between the feet); a 0.55 mm2 skin piece at [12.6,-13.9,6.2] facing into the hem gap (hidden).
+  BELOW PRINT RESOLUTION: boundary teeth <= 0.12 mm on every pair; 2 spills 0.14 / 0.11 mm2 at the shoe rim
+    [11.5,-14.3,5.1], [12.5,-13.2,5.6]; the 7 zero-area slivers at the face box borders.
+  GEOMETRY, not colour: serrated sleeve edge (spill 1.87 mm2 band at [-9.6,-15.9,133.6]) and the pallu layer edge:
+    the lit spikes are the same in every version.  Pallu back has a straight green/red step at yaw 135/180 (same in
+    bride_cv1, the approved v8 colour; left as is: change only what was asked).
+  Fragile: earring drop-ball supports (owner flush-cuts), #8 trapped touches (pre-existing geometry).
+
+REJECTED (not in the file)
+  colour_cleanup ball-majority smooth: triangle-scale teeth on red|green -> replaced by refine2 pair mode.
+  clay_fix flatrelief in the bangle box: green noise in the gold rims.  clay_fix in the necklace box un-restricted:
+    turned pendant insides skin (kept only changes within 0.7 mm of non-gold).
+  halo_normal with all hosts: 184 mm2, gold bangle rims went green; with red+green hosts (f9h): put red into a
+    right-wrist bangle (1.2 mm2 at [36,-10.7,109]) -> redone with the green host only (f9h2).
+  second contour split on a split mesh: non-manifold 316 -> 2085.
+  instep v1 (ridge T 0.02): patchy gold islands in the skin; instep without ZMIN: skin between the shoes down to the
+    sole (8.9 mm2 at z 1-3.5); instep without the opening: 3 skin strands 0.66-0.85 mm2 under the hem.
+  rising earring bars, level bars (coordinator).
+  fig.py planner head order after the instep (skin T3 / green T4): replaced by the STRONG layout.
+
+SHARED-SCRIPT BUG (from the groom work, not fixed): scripts/orca_paint_decode.py misses
+  <triangle paint_supports=... v1=...> (attributes in another order): it decoded 1,313,718 of 1,326,266 faces.
+
+ROUND 2 (coordinator review ~19:03: back pallu step, back neckline, serrated rim, instep KEEP; same READY name rebuilt)
+  Tools: cleanb/r2/step_test.py (image-space test: is an A|B boundary on a clay step? depth step > 0.3 mm OR soft crease =
+  5x5-mean normals differing > 10 deg across 0.6 mm; overlay black = clay step, cyan = boundary on it <= 0.3 mm, magenta
+  = off), snap_fold.py, rim_smooth.py, ev.py (colour | clay | creases), ba.py (BEFORE | AFTER lit close-ups).
+  1 BACK PALLU STEP: the green strip is a flat clay PANEL (the hanging pallu end): its side edge and its bottom hem are
+    clay edges (y135 / y180 / y90: 85 / 97 / 90 % of the green|red boundary within 0.3 mm of a clay step; the notch top
+    = the panel hem, 100 % on it).  Off the clay: 5 mm below the notch, 0.3-0.6 mm left of the fold that runs down from
+    the panel corner.  snap_fold.py (f9j -> f9k, 3.6 mm2 green -> red in box x -5..2 y -1..10 z 56.5..64) moved it onto the
+    fold: notch zone on-clay 80 -> 93 % (y135), 82 -> 92 % (y110); the corner is now a curve along the panel hem into the
+    fold.  Back pallu green|red (x -6..10, z 40..80): wiggle 1.235 -> 1.128 rad/mm, teeth > 0.05 mm 7 -> 5, worst 0.057 mm.
+    Sheets: renders/clean_bride_round2_pallu_notch.jpg, _pallu_back.jpg (BEFORE | AFTER), evidence _pallu_ev0.jpg,
+    _notch_ev.jpg, _pallu_steps.jpg, _notch_steps_final.jpg (before), _notch_steps_r12g.jpg (after).
+  2 BACK NECKLINE skin|red: ON the clay edge (the blouse neckline cut): 90 % (y180), 100 % (y135), 100 % (y-135) within
+    0.3 mm of a clay step.  The waviness is the Tripo neckline geometry; moving the paint off it would put skin on the
+    blouse rim or red on the back.  Kept.  Wiggle 2.41 rad/mm, 0 teeth > 0.10 mm (worst 0.091).  Evidence
+    _neck_steps.jpg; sheet _neck_back.jpg.  The light sliver beside the green patch = a lit highlight on a red clay ridge:
+    flat render shows red only, no skin/white/gold within 1 mm of the patch (_greenpatch_ev.jpg): nothing prints.
+  3 SERRATED RIM (left shoulder, gold piping): geometry, scalloped rim; tooth height = rim line vs a 1.2 mm-sigma smooth:
+    median 0.27, p95 0.71, max 1.11 mm (> 0.3).  rim_smooth.py (Taubin 0.5/-0.53, rim band 1.0 mm, every vertex clamped
+    <= 0.3 mm; topology, labels untouched): K 5 -> p95 0.69, K 15 -> 0.74, K 200 -> 0.70 mm (max move 0.30 mm): the teeth
+    are ~0.7 mm high and ~1.5 mm long, so a 1 mm band with a 0.3 mm clamp cannot remove them.  Geometry LEFT as it was;
+    the gold piping colour follows every scallop (_rim.jpg).  Two gold dots 0.014 mm2 / < 0.005 mm2 on the rim: BELOW
+    PRINT RESOLUTION.
+  4 Instep skin: kept.
+  Rebuild (cleanb/r12_build.log; final/bride_clean.npz = cleanb/r12g.npz, previous final kept as cleanb/bride_clean_r11g.npz):
+    check_ready PASS: M600 T3 at Z 153.44 (13 h 41), T1 at Z 171.36 (15 h 08); 1157 layers all 0.16; 15 h 49 m;
+    filament g 16.12 / 72.78 / 80.68 / 27.01.  verify_3mf PASS x2 (open 0, non-manifold 251, 1 body).
+    printproof = ours exactly: green+black 633,377, red 561,681, gold+white 245,164, skin 215,826.
+    glue_fit vs g_D PASS (overlap 0.08 mm3, floors 0/0, caps p95 0.00).  neck 152.8 mm2.  earrings 0.61 / 0.44 mm2, seen
+    worst 0.086 mm2.  autocheck 963 / 24 leaks >= 0.5 mm2: the same list as round 1 (no new leak).  clay_check
+    unchanged (uncoloured 1.12, spill 6.83, flatrelief 118.4, offcrease 10.3 mm2).  hair_edge OK.  Fragile: same rows.

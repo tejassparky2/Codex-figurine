@@ -3235,3 +3235,26 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - 2026-12-14 ~16:20 glue check (owner 'Glue parts position height all fit perfectly and hidden?'): caps match 0.000 mm (2248.8 mm2 each), both on z 0; seams in the side crevice + behind her shoulder (renders/glue_seams.jpg). BUT Tripo's fused contact crosses itself next to the caps: bride up to 1.18 mm inside groom (705 verts, median 0.27 mm from cap), groom up to 0.87 inside bride. manifold3d boolean failed (coincident caps / self-intersecting input: 88 bodies). Fix = ready/push_out.py alternated x4 -> <= 0.05 mm both ways (groom 743 verts max 0.92, bride 1888 max 1.14), r3_refit.sh rebuilt both READY (check_ready PASS, same pauses). Owner had ALREADY hand-painted the groom READY in Orca and saved it at 16:17 (old geometry) and is printing: keep his file. With his groom + the 16:14 bride: one spot, 28 pts up to 0.87 mm at z 131-136 (his hand on her arm, front) -> scrape at dry fit. RULE: run glue_check.py (overlap <= 0.1 mm) BEFORE READY on split jobs; owner paints READY files in Orca right away.
 - 2026-12-14 16:35 owner 'no fix it i want it to glue perfetly' (groom already hand-painted in Orca + printing): bride = bride_up MINUS painted groom (carve.py, groom caps recessed 0.04, keep largest body; 113 zero-volume slivers dropped). Exact overlap (manifold) 4.25 -> 0.077 mm3. FINDING: push_out.py (16:14 file) only looked clean to the trimesh ray test; exact volume still 3.77 mm3 -> glue_fit.py now decides on the manifold overlap volume (> 0.5 mm3 FAIL), ray hits only locate. dent.py (press bride under groom) FAILED (stuck 828 verts, 1185 flipped). New READY CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-FIT-READY.3mf: check_ready PASS, pauses 153.50:3 171.43:1, 15h46. Glasses (owner asked): sliced fragile gate at -45 head box 0.15 vox: 0 support touches; frame #5 86 % joined, free span 1.6 mm, section 0.43 mm2 (< 1.9 -> FAIL row); #7 = collar cut by the box (artefact). Advice: CA drop behind the frame.
 - 2026-12-14 17:25 groom FINAL = STRONG-D (deepen_frame level front + fuse_r1b arm joins only, GMAX_RIM=0; A2 rim-to-cheek joins rejected: black wedges in lenses at 3/4 and below). Gates: head + whole sliced PASS (0 free touches, 0 trapped), glue_fit 0.08 mm3, check_ready PASS 129.63:2. Bride round Ø1.6 stems rejected by coordinator (bullet look) -> deepen behind, in progress. Saint job: art v3 (serpent separate, as photo; owner OK split).
+
+## 2026-12-14 ~19:40 couple_green_saree v8: bride CLEAN-READY (owner: "perfect colored model with all edges smooth no jagged no color leaks zoom and check all spots with all checker")
+- The groom STRONG-D is printing. The owner hand-painted it in Orca and saved over our file at 17:45; backup in `models/print_ready/owner_painted_groom_1745/`, local.
+- Bride CLEAN-READY `models/print_ready/CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-CLEAN-READY.3mf`, built from `final/bride_clean.npz`. Full notes: `color_v8/ready/CLEAN_NOTES.txt`.
+- Colour: 180 mm² fixed:
+  - necklace / bangle gold halos;
+  - 24 islands;
+  - specks, plus uncoloured faces from clay_fix;
+  - contour split with ~1 mm pair smoothing;
+  - instep gold -> skin, 76 mm², the same change the owner made by hand on the groom.
+- Round 2, the back pallu notch: snapped onto the fold, 3.6 mm². The green strip is a clay panel (evidence in `step_test.py`).
+  - Back neckline: the paint already lies on the clay edge (90-100 %).
+  - Serrated shoulder rim: teeth p95 0.7 mm. Taubin smoothing on a 1 mm band cannot remove them, so the geometry was left alone.
+- Earring stems: 0.48 -> 0.61 / 0.34 -> 0.44 mm², grown only where it stays invisible (each view's change <= 0.086 mm²). 1.9 mm² cannot be reached invisibly; rising and level bars were rejected.
+- Checks:
+  - check_ready PASS: M600 at 153.44 (T3 green -> black) and 171.36 (T1 gold -> white); all layers 0.16; 15 h 49.
+  - verify_3mf PASS; printproof decode identical.
+  - glue_fit vs g_D 0.08 mm³ PASS. The printing groom = g_D (vertices within 0.000012 mm).
+  - boundary teeth <= 0.12 mm; autocheck 24 leaks, all designed or hidden; clay_check improved.
+  - fig.py gate FAIL only on missing circles.json / objects.json and print_gate's slice (U1 preset name); check_ready is the slice.
+  - Fragile: the same rows as before (earring drop balls, pallu #8 trapped touches).
+- Shared-script bug, not fixed: `scripts/orca_paint_decode.py` misses `<triangle paint_supports=... v1=...>` when the attributes come in a different order.
+- Open: the owner checks the CLEAN file; earrings get flush-cut supports + a drop of thin glue.
