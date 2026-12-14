@@ -28,3 +28,9 @@ Fall back to one heavy job at a time only when several teams/agents run together
 - Run gates and slices with `run_in_background` so a session crash does not stop them.
 - After a crash, `ls -t` the output folder and read every log before re-running anything.
 - Details: docs/SCULPT_TRACE_METHOD.md section 4. Related: [[taskstop-leaves-children-windows]], [[gpu-render-nvidia]].
+
+2026-12-14: the PC froze again with three heavy jobs (saint voxel fill + ML features + Codex). Hardware: ASUS TUF F15 FX506HC, i7-11600H, 16 GB (2x8 DDR4-3200, 2 slots), RTX 3050 4 GB. The owner said "no ram upgrades for now". So plan for 16 GB:
+- at most 2 heavy local jobs;
+- wait while free RAM is under 3 GB;
+- one big mesh in memory at a time;
+- code-only work goes to a Claude Code cloud session; big GPU work goes to vast.ai, with the owner OK each time.
