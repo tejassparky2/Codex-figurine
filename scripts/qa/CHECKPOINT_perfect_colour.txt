@@ -157,3 +157,9 @@ NEW (experimental, default OFF): scripts/ml/edge_model.py learns P(accepted edge
 PAST LESSONS survey (Opus): accepted edges came from RELIEF over a grey opening in a face frame (brow pad > 0.30 mm
   over 2 mm, necklace > 0.07 mm over 1 mm disc), min-cut in a 3 mm band + csmooth sigma 0.35-0.5 for hairlines,
   designed plane cuts where no crease; smoothing with shortest-boundary "destroyed eyebrows"; lash < 0.40 mm vanishes.
+
+CHECKPOINT 7 (2026-12-15 night): clay lines found. Chain for a face = auto_colour -> face_features (design + clay_snap +
+edge_cut). Tools: scripts/qa/clay_lines.py, scripts/auto/clay_snap.py, scripts/auto/edge_cut.py, scripts/qa/zoom_sheet.py.
+Saree bride: skin|hair edge on a clay valley 16 % -> 76-90 %, rim gone, 18 s. Accepted paint is NOT a clean truth at
+hairline / eye corners / brow tails (owner circled it). Running: bench rule_ff5; Opus runner on circle recall.
+Work dir W = %TEMP%/claude/s/388240270332/scratchpad/pc (ff3/, zoom5/, bench/rule_ff5, circle_recall/). Details: SESSION_LOG.

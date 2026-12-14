@@ -3350,3 +3350,54 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - DEAD: generic clay signals for face edges (crease / relief gradient: 1-24 % of accepted face-edge length above the 90th percentile; proud-ness AUC 0.5-0.78).
 - First-pass error is 96-99 % whole wrong pieces >= 5 mm2, not edge shifts.
 - Running / next: learned edge price (`scripts/ml/edge_model.py`, leave-one-figurine-out) in the bench; bench the existing `face_trace.py`; family run alone.
+
+## 2026-12-15 night (session "Figurine color agent", Fable builds, Opus runs): face step + clay lines
+Owner tonight (words in docs/OWNER_REQUESTS.md): use art + clay + texture to check; brows and lashes follow the texture;
+circled the saree bride twice (accepted paint AND my tries): pale skin rim along the whole hairline, eye corners, brow
+tails; "see all my previous circles"; "don't hallucinate ... go through full folder"; "checker should catch and fix a-z";
+reuse the previous agent's checker; use graphs/tools to measure; Fable builds, Opus runs. Saree BRIDE is not printed.
+
+**What exists now (all reusable, no per-model code, committed c3b7a97):**
+- `scripts/qa/clay_lines.py`: curvature of heat-smoothed normals (sigma 0.12 mm) -> valley / ridge per face and edge.
+  Triangle angles miss soft sculpted edges (faces are 0.03-0.05 mm); this shows them: the hairline foot is one continuous
+  valley, the brow pad a ridge between two valleys, the lid rim a ridge. Seen on the saree bride (zoom_sheet --clay).
+- `scripts/auto/clay_snap.py`: per colour pair, binary min-cut in a 0.9 mm band; cutting along a valley is nearly free,
+  cores of both sides fixed (thin parts keep their middle 40 %). Saree bride face: skin|hair edge on a valley 16-17 % ->
+  76-90 % of its length, pale hairline rim gone at forehead and both temples, brows fill the clay pad. 5 s.
+  FAILED first: with nothing protected, black flooded the lid and the eye white (designed iris/lash have no clay line).
+  Fix: nothing within 1 mm of a designed shape is snapped except the skin|white edge (eye corners -> lid valley).
+- `scripts/auto/edge_cut.py`: smooth every colour edge by a conforming cut along the heat-smoothed signed distance
+  (pins at creases). Bride: 2,095-2,767 triangles cut, watertight (0 open edges before and after), area unchanged, 5-6 s.
+  Selftest: staircase edge max deviation 0.040 -> 0.012 mm.
+- `scripts/auto/face_features.py`: MediaPipe landmarks on texture renders (turned heads: best of yaw 0/+-20/40/60) ->
+  eyes (white, iris, lash from texture darkness, min 0.45 mm), brows from texture darkness, hairline by texture vote in
+  3 views, per-face texture gate at lift (kills smear on oblique faces), then clay_snap + edge_cut by default.
+  Writes `protect` (iris, lash, catchlight, teeth) and `parent`. Saree bride 17-18 s in all.
+- `scripts/qa/zoom_sheet.py`: zoomed crops per face part (eyes+brows, each eye, mouth, forehead hairline, both temples)
+  in columns texture | clay | clay lines | each paint. This is how every claim above was inspected.
+- `scripts/qa/face_art_check.py` (art warped to the model by landmarks; compares art and texture with paint): written,
+  NOT yet run or scored.
+- selftest_spec 32/32 (5 new edge_cut cases).
+
+**Scoreboard (truth = accepted paint; CAUTION: the owner circled the accepted saree bride hairline, eye corners and
+brow tails, so this truth is wrong exactly where the new tools act; use it for gross errors only):**
+face F@0.4, 11 figurines: rule .711, rule_ff (first face step) .730, rule_ff2 .730, rule_ff3 (texture brows/lashes +
+hairline) .731, em_rep_g2 .724. Face F@0.2: rule .572, rule_ff3 .574. Face F@0.8: rule .832, rule_ff2 .870, rule_ff3 .867.
+Learned edge model variants, 12 figurines, all F@0.4: rule .709, em_rep_g2 .720, em_min_g2 .720, em_rep_g1 .721,
+em_rep_g4 .716, em_g2_lam12 .729, em_g1_lam12 .735, em_g2_lam25 .738; face F@0.4 .688 -> .706 best. Small gain only.
+rule_ff5 (face step with clay_snap + cut) is running; results go in the next entry.
+
+**Deep read (owner asked): `docs/perfect_colour/DEEP_READ_2026-12-15.md`** (logs, 12 job folders, all colour/check
+scripts) + `docs/perfect_colour/circles_inventory.json` (113 owner circles with an existing BEFORE mesh).
+An Opus runner is measuring qa_az / wrong_colour / hair_edge_score recall on those circles (not finished).
+
+**PROVEN_METHODS check (owner asked):** C1 (trace to the sculpt crease, else a designed smooth line, conforming cut) and C5
+(brows on the clay plateau) are what clay_snap + edge_cut now do automatically. CONFLICT to settle with the owner: C3 says
+semi-real brows match the ART shape and the lash is a designed constant band; tonight the owner said brows and lashes
+should follow the texture. face_features has both (`--brow-shape texture|band`, `--lash-shape texture|band`), default
+texture; the clay pad then decides the brow edge.
+
+**Open faults seen on the bride zoom (not fixed):** left brow tail (clay pad continues, paint stops) + a notch at its
+outer end; iris edge not round where the eye white meets it; bindi, sindoor and nose ring are not made by the face step
+(body pass + art check must flag them). Next: score rule_ff5 on all figurines, truth-free measures (edge share on a clay
+valley, jaggedness, rim area), circles recall of the existing checker + a clay-line check, face_art_check run.
