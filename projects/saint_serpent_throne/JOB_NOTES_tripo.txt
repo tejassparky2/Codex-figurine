@@ -1,3 +1,3 @@
 2026-12-14 ~20:30 owner "Yes": approved spend of ~60 credits, one Tripo Studio H3.5 model from approved/saint_optionA_pot.png.
 Settings: H3.5, ~2 M polycount, Ultra, 4K texture, Remove Lighting on. Export GLB.
-Task id: (record here as soon as Tripo shows it)
+Task id: de7b1f5e-a572-4fa4-9e87-8d0d6c5221d3 (studio.tripo3d.ai/workspace/generate/de7b1f5e-a572-4fa4-9e87-8d0d6c5221d3), started ~20:35, 70 credits (owner OK 70), balance 580 -> 510
