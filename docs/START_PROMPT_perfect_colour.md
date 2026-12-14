@@ -19,7 +19,7 @@ FIRST:
    - docs/PROVEN_METHODS.md.
 3. Python: C:\Users\tejas\.venvs\e3d\Scripts\python.exe. Run the selftests before changing shared code and after.
 
-GOAL (owner): "perfect coloring". The measure is owner review rounds per job: today 3-5, target 1 round with nothing circled. Focus on SEMI-REALISTIC (wedding couples, faces, jewellery, borders): that is where most rounds go.
+GOAL (owner): "perfect coloring" = every colour stays exactly in its region with clean, non-jagged edges, MAINLY THE FACE: eyelashes, eyebrows, hair edges, teeth (lips, eye corners). Which spool a slot prints does NOT matter (owner: "blue model, green spool in the blue toolhead, no problem"). Score with region purity and edge metrics, independent of which colour a region has. The measure is owner review rounds per job: today 3-5, target 1 round with nothing circled. Focus on SEMI-REALISTIC (wedding couples, faces, jewellery, borders): that is where most rounds go.
 
 OWNER RULES you must keep:
 - The ART decides which colour each sculpted part gets; the CLAY decides every edge.
@@ -41,7 +41,7 @@ WORK, in this order:
    - #2 art pixels: the couple_gown_sherwani bride gold area. Are the art pixels nearer gold than skin? Pass >= 80 %.
    - #3 disagreement: the rule-based vs the LightGBM output (scripts/ml, `auto_colour.py --ml`), against the owner circles (cgs 55 circles, football 16, family). Pass: >= 70 % of circle area within <= 10 % of the surface.
    - #1 per-part ceiling: clay_parts with each part's true majority label, on the 13 figurines. Pass: cgs bride >= 85 %, family >= 80 %, mean >= 97 %.
-3. Draft colour_spec.json for each finished job (the 13 in scripts/ml), from the approved art + palette + final npz. Show the owner ONE example table to confirm the format before doing all of them.
+3. FACE EDGE KIT first (the owner priority): for the semi-real faces (saree bride/groom, cgs bride/groom, family), measure the lash, brow, hairline, teeth, lip and eye-corner boundaries against the clay crease (mm) and their wiggle at 0.4 mm, then improve the shared tools (decal_refine, face_primitives, r2_eyes-style fits) until the edges sit on the clay and are smooth. Render 3x close-ups at yaw 0/±35 and look at every one. (A light part -> slot colour_spec is optional, only to keep regions separate.)
 4. Injected-fault calibration:
    - inject faults into accepted finals;
    - score wrong_colour.py and colour_spec check per fault class;

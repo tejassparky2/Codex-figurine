@@ -76,3 +76,19 @@ clay geometry --> sculpted parts (crease-bounded regions + SAM 2 parts) --> ONE 
 6. Confirm UI (8).
 
 **Privacy:** customer art and models stay on the PC. Real-data experiments run locally; the cloud session works on code, docs and synthetic data. No Google Drive links of customer art to cloud sessions without the owner's explicit decision. The ChatGPT "Improve the model for everyone" setting should be OFF (the owner to check).
+
+## OWNER CORRECTION (2026-12-15), this overrides the colour-spec emphasis above
+"It won't matter if the model colour is blue and I use a green spool in the blue toolhead. The ultimate thing is: colours stay perfectly in their regions, no jagged edges, clear edges. Mainly the face: eyelashes, eyebrows, hair edges, teeth."
+- The target is REGIONS and EDGES, not colour identity. The spool for each slot is chosen at print time.
+- Metrics, which ignore which colour a region has:
+  - region purity: leaks and bleed;
+  - correct splits/merges of sculpted parts;
+  - boundary distance to the clay crease (mm, p50/p95);
+  - edge wiggle at 0.4 mm;
+  - face features scored on their own.
+- The colour spec shrinks to a light part -> slot map, used only to keep regions separate.
+- Re-score ML stage 1 with region/edge metrics. Teal is no longer "poison" once remaps are ignored.
+- Priority order:
+  1. face edge kit: lashes, brows, hairline, teeth, lips, eye corners, snapped to the clay and smoothed to print resolution;
+  2. region purity / leak gate (injected faults);
+  3. everything else.
