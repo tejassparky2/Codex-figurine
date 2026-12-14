@@ -65,3 +65,10 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
 ## Art round 7: gold pot added to both options (owner circled the kamandalu in the earlier art)
 - `renders/option_A_red_borders_pot.png`, `renders/option_B_gold_borders_pot.png` (ChatGPT, from `input/owner_pot_ref.jpg`).
 - Pot = Silk Gold. In option A the robe has no gold, so print the pot as its own small single-colour part and glue it onto the seat. That keeps the saint at 4 heads. In option B it can print with the saint, or separately.
+
+## Chosen render (owner, 2026-12-14 ~19:45): `approved/saint_optionA_pot.png`
+- Option A: red borders, orange marigolds, gold pot.
+- Owner asked for the pot in orange, then took it back: "Na let it be gold no swap possible for it?". The pot stays GOLD.
+- A swap cannot carry it: at pot height the saint already has skin, orange, red and white (garland, hands), so gold would be a 5th colour at the same heights.
+- The pot prints as its own small object ON THE SERPENT PLATE, in the free 4th head (serpent: Black / Orange / White + Silk Gold pot). No extra print; glued onto the seat.
+- Still waiting for: the Tripo spend OK (about 35 credits) and the size (180 or 200 mm).
