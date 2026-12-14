@@ -94,3 +94,28 @@ OPEN-SOURCE CHECK (web, 2026-12-15): face PARSING nets (BiSeNet, SegFormer face-
   necklace classes) are all trained on CelebAMask-HQ (non-commercial data) -> not for a paid product; MediaPipe
   landmarks + SAM 2.1 (both Apache-2.0, both already used here) are the safe pair.  Multi-view render -> 2D masks ->
   vote per face through the face-id buffer (SAMesh / GeoSAM2) is the method we already use in sam_lift.py.
+
+checkpoint 4 (2026-12-15)
+FACE FAULT INJECTION on 4 accepted figurines (Opus runner; report <work dir>/face_inject_report.md): wrong_colour.py
+catches 72 of 206 face faults as printable = 35 %.
+  class    faults caught recall      per figurine (cgs_bride / saree_bride / saree_groom / football)
+  leak       48     19    .40         .17 / .25 / .50 / .67
+  halo       48     20    .42         .42 / .50 / .58 / .17
+  jitter     48     23    .48         .08 / .83 / .50 / .50
+  strand     48      7    .15         .08 / .17 / .08 / .25
+  deleted    14      3    .21
+  Halo and jitter are missed at every size; missed leaks are about half the area of the caught ones.
+  The ACCEPTED models themselves carry 29 / 127 / 72 / 83 printable findings (mostly "halo"): the gate is noise there.
+Owner (same day): the pipeline must colour perfectly from art + Tripo model + texture, colours LOCKED in their clay
+region, no leaks, no uncoloured edges, no jagged lines; which spool is irrelevant.  "Make it the perfect best tool ...
+use all our previous models to test, score, rank, run experiments."
+NEW experimental tool scripts/auto/edge_lock.py (band graph cut: crease-weighted edge length; optional texture
+evidence learned per model from its own paint; then heat-smoothed signed-distance redraw).  Its scoring method =
+REPAIR TEST: inject faults into an accepted final, run the tool, compare with the accepted paint
+(--truth GOOD.npz --faults truth.json --cls CLASS); on GOOD itself everything it changes is damage.
+First numbers, cgs_bride face zone (Pixar, designed face):
+  geometry only (--no-tex): damage on GOOD 6.4 mm2; repaired share jitter .47, strand .59, halo .07, leak .05
+  with texture (tau 20, stay 1): damage on GOOD 67 mm2 (FAIL: the accepted designed face is not the texture);
+     repaired share jitter .57, strand .59, halo .77, leak .67
+  READING: texture evidence is what repairs leaks and halos (5-7 % -> 67-77 %) but must not override designed
+  faces; the 9-variant grid on 4 figurines is running (Opus runner): <work dir>/lock_grid.sh -> lock_grid.tsv.
