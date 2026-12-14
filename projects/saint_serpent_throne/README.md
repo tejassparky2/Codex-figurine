@@ -29,3 +29,15 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
   cobra eyes), Gold -> Red (tilak line).
 - Base: dark brown slab on the A1.
 - The hood U marks are white on white, so only the sculpt shows.
+
+## Art round 3 (owner: "Let's prinr snake body seperate and glue snake should be as in photo")
+- SPLIT APPROVED by the owner: the serpent throne and the saint print as separate parts and are glued together. The
+  joint goes at his back and seat (RULES 5.14).
+- `renders/simplified_v3.png`: the serpent is as in the original photo. The saint keeps the v2 simplification (gold
+  borders, all white namam marks, garland).
+- Serpent part: Simply Silver (grey body), Tan (belly scales), Pure White (hood marks), Black (eyes). 4 heads, 0 stops.
+- Saint part: Apricot skin, Orange, Gold, Pure White. 1 stop above the shoulders: Orange -> Black, Gold -> Red.
+- Pot: gold, with the saint part (or as a separate small print).
+- Base slab: on the A1.
+- After Tripo (one model, owner OK on the spend): split along the contact, `scripts/qa/glue_fit.py` PASS, joint check
+  from the front.
