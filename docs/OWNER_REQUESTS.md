@@ -546,3 +546,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-14 ~21:55: "Perfect no new script unless strong need ... let's keep improving and advancing reusable scrips" (memory reusable-scripts-first).
 - 2026-12-14 ~22:30 saint r2 review: "Eye color like art with all edges correctly colored and hand still has leak". My r1 reading ("lids skin") was WRONG. In the art each eye is ONE white almond including the lid rims (pointed corners), joined to the namam V at the inner upper corners. His r1 complaint was the ragged edges. r3 traces the white mask from the clay outer rim crease and compares it with the art mask (IoU); the hand gets skin up to the clay finger silhouette, with a 3x sweep. LESSON: when a circle is ambiguous, compare it with the ART first, before deciding what to change.
 - 2026-12-14 ~22:45: "Actually tripo does very good geometry clay you don't need art you can just see art colors and trace geometry and paint accordingly" (memory clay-is-the-target updated; the saint r3 worker was briefed).
+- 2026-12-14 ~22:50: "Keep training our script with intelligent like ml so it get perfect use anything needed like how tripo perfectly sulp". Started an ML worker:
+  - a shared `scripts/ml/` module (per-face features from texture + clay geometry; LightGBM, or torch on the GPU if it wins);
+  - a colour model for auto_colour (art/texture = which colour, a crease-aware graph cut = edges);
+  - a fault ranker for wrong_colour (trained on the owner circles and repaints);
+  - leave-one-figurine-out evaluation only.
