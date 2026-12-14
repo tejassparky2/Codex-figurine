@@ -258,6 +258,13 @@ def design_face(img, lab_img, ok, L, ppm, K, style, parts, a, rep):
     Lab = colorspace.srgb_to_lab(img.reshape(-1, 3)).astype(np.float64).reshape(img.shape)
     iod_px = np.linalg.norm(L[EYE["R"]].mean(0) - L[EYE["L"]].mean(0))
     sig = a.sigma * ppm
+    # the label the first pass gave the HAIR of this head (it may have named it after another dark spool: teal bust,
+    # hair came out as "shirt" and both eyes were skipped as "covered").  Colour names do not matter, regions do.
+    dk = ok & (Lab[..., 0] < 30) & ~np.isin(lab_img, [sk, wh])
+    if dk.sum() > 300:
+        cnt = np.bincount(lab_img[dk]); top = int(cnt.argmax())
+        if top != bk and cnt[top] > 0.6 * dk.sum():
+            rep["hair_label"] = top; bk = top; K["black"] = top
     skin_px = ok & (lab_img == sk)
     eye_masks = {}
     if "eyes" in parts:
@@ -286,7 +293,9 @@ def design_face(img, lab_img, ok, L, ppm, K, style, parts, a, rep):
             band = np.asarray(m) > 0
             lash_src = "designed band"
             if a.lash_shape == "texture" and skin_px.sum() > 50:
-                near = ndi.binary_dilation(band, iterations=max(int(0.05 * iod_px), 2)) & ok & ~ndi.binary_erosion(op, iterations=2)
+                # the texture decides where the lash is thick and where it ends, but never more than --lash-max above the lid
+                # (teal bust: the shaded eye socket made a 1.7 mm band over the whole lid)
+                near = ndi.binary_dilation(band, iterations=max(int(round((a.lash_max - a.lash) * ppm)), 1)) & ok & ~ndi.binary_erosion(op, iterations=2)
                 Lsk = np.median(Lab[..., 0][skin_px & ndi.binary_dilation(op, iterations=int(0.4 * iod_px))]) if (skin_px & ndi.binary_dilation(op, iterations=int(0.4 * iod_px))).any() else np.median(Lab[..., 0][skin_px])
                 dk = Lsk - ndi.gaussian_filter(Lab[..., 0], max(sig * 0.4, 0.8))
                 v = dk[near]
@@ -420,6 +429,7 @@ def mesh_smooth(P, L0, L_new, protect, sigma=0.15, drift=0.2, reach=1.0, log=pri
 def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth"), a=None, log=print, debug=None):
     from qa_az import render as RD
     K = {n: names.index(n) for n in ("skin", "black", "white") if n in names}
+    K0 = K
     if len(K) < 3:
         raise SystemExit("face_features: the palette needs skin, black and white")
     det, mp = _detector()
@@ -437,6 +447,7 @@ def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth
         ok = ids >= 0
         lab_img = np.where(ok, L_new[np.clip(ids, 0, None)], -1)
         rep = dict(at=[round(float(x), 2) for x in f["p"]], iod_mm=round(f["iod"], 2), view_yaw=yaw)
+        K = dict(K0)
         shapes = design_face(img, lab_img, ok, Lm, ppm, K, style, parts, a, rep)
         n_set = _lift(P, fr, ids, ok, shapes, L_new, protect, a.depth, labf)
         if "hair" in parts:                                     # the temples: two more views, hairline only
@@ -467,12 +478,56 @@ def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth
     return L_new, protect, report
 
 
+def prerefine(inp, tmp, a, log=print):
+    """Triangles on a face that are longer than --refine-edge are split (conforming 1 -> 4, surface unchanged) BEFORE the
+    design is painted: a 2.5 mm iris on 0.2-0.3 mm triangles comes out as a polygon with spikes, and no edge smoothing
+    brings the circle back (saree bride, 307 k faces).  The proven decal_refine step, done automatically.
+    -> path of the refined npz, or None when nothing needed refining."""
+    import clay_parts as CP
+    import decal_refine as DR
+    from qa_az import render as RD
+    P = CP.load_part(inp)
+    z = np.load(inp)
+    rgb = (z["frgb"] if "frgb" in z.files else z["rgb"]).astype(np.float64)
+    det, mp = _detector()
+    found = find_faces(RD, RD.EmbreeIds(P.V, P.F), P, rgb, det, mp, log=lambda *_: None)
+    if not found:
+        return None
+    V, F = P.V.copy(), P.F.copy()
+    par = np.arange(len(F))
+    n0 = len(F)
+    for level in range(a.refine_levels):
+        tri = V[F]; cent = tri.mean(1)
+        el = np.maximum.reduce([np.linalg.norm(tri[:, i] - tri[:, (i + 1) % 3], axis=1) for i in range(3)])
+        sel = np.zeros(len(F), bool)
+        for f in found:
+            sel |= np.linalg.norm(cent - f["p"], axis=1) < a.refine_reach * f["iod"]
+        sel &= el > a.refine_edge
+        if sel.sum() < 50 or sel.sum() > 700_000:
+            break
+        V, F, _, par = DR.refine(V, F, np.zeros(len(F), np.int8), par, sel)
+    if len(F) == n0:
+        return None
+    keep = {}
+    vk = "v" if "v" in z.files else "vertices"; fk = "f" if "f" in z.files else "faces"
+    for k in z.files:
+        v = z[k]
+        keep[k] = v[par] if (k not in (vk, fk) and getattr(v, "shape", None) and len(v) == n0) else v
+    keep[vk] = V.astype(z[vk].dtype); keep[fk] = F.astype(z[fk].dtype)
+    if "parent" not in z.files:
+        keep["parent"] = par
+    np.savez(tmp, **keep)
+    log(f"  refined the faces: {n0} -> {len(F)} triangles (edges > {a.refine_edge} mm within {a.refine_reach} eye distances)")
+    return tmp
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inp"); ap.add_argument("out"); ap.add_argument("--palette", required=True)
     ap.add_argument("--style", default="semi_real", choices=["semi_real", "pixar"])
     ap.add_argument("--parts", default="hair,brows,eyes,teeth"); ap.add_argument("--ppm", type=float, default=40.0)
     ap.add_argument("--sigma", type=float, default=0.12, help="edge smoothing of every shape, mm")
+    ap.add_argument("--lash-max", type=float, default=0.75, help="mm, widest texture-following lash")
     ap.add_argument("--lash", type=float, default=0.45, help="upper lash width, mm (0.40-0.50 prints; thinner vanishes)")
     ap.add_argument("--min-w", type=float, default=0.45, help="minimum brow width, mm")
     ap.add_argument("--brow-min-dl", type=float, default=6.0, help="a texture brow must be this much darker (L) than the skin around")
@@ -488,12 +543,19 @@ def main(argv=None):
     ap.add_argument("--no-clay-snap", action="store_true", help="do not move the face edges to the clay valleys (clay_snap.py)")
     ap.add_argument("--no-cut", action="store_true", help="do not cut the triangles along the smoothed edges (edge_cut.py)")
     ap.add_argument("--face-reach", type=float, default=2.6, help="snap and cut within this many eye distances of a face")
+    ap.add_argument("--refine-edge", type=float, default=0.09, help="split face triangles longer than this, mm (0 = off)")
+    ap.add_argument("--refine-levels", type=int, default=2); ap.add_argument("--refine-reach", type=float, default=1.7)
     ap.add_argument("--report"); ap.add_argument("--debug")
     a = ap.parse_args(argv)
     import clay_parts as CP
     from qa_az.core import Palette
     t0 = time.time()
     names = list(Palette.parse(a.palette).names)
+    tmp = None
+    if a.refine_edge > 0:
+        tmp = prerefine(a.inp, str(a.out) + ".refined.tmp.npz", a)
+        if tmp:
+            a.inp = tmp
     P = CP.load_part(a.inp)
     z = np.load(a.inp)
     rgb = (z["frgb"] if "frgb" in z.files else z["rgb"]).astype(np.float64)
@@ -526,7 +588,11 @@ def main(argv=None):
             rep["clay_snap"] = srep; keep[lk] = L.astype(z[lk].dtype)
         if not a.no_cut:
             nF = len(F_)
-            V2, F2, L2, par = EC.cut_region(V_, F_, L, zone)
+            # pass 1: take out the triangle / pixel staircase everywhere (small, cannot leave a valley: drift 0.12 mm);
+            # pass 2: the real smoothing, pinned where the edge lies in a clay valley
+            V1, F1, L1, par1 = EC.cut_region(V_, F_, L, zone, sigma=0.10, drift=0.12, band=0.4, valley_k0=0)
+            V2, F2, L2, par = EC.cut_region(V1, F1, L1, zone[par1])
+            par = par1[par]
             for k in list(keep):
                 v = keep[k]
                 if k not in ("v", "f") and getattr(v, "shape", None) and len(v) == nF:
@@ -536,6 +602,8 @@ def main(argv=None):
             keep["parent"] = z["parent"][par] if "parent" in z.files and len(z["parent"]) == nF else par
             rep["faces_out"] = int(len(F2))
     np.savez(a.out, **keep)
+    if tmp:
+        z.close(); Path(tmp).unlink(missing_ok=True)
     rep["seconds"] = round(time.time() - t0, 1); rep["changed_faces"] = int((L != P.L).sum())
     print(f"{a.out}: {len(rep['faces'])} faces, {rep['changed_faces']} mesh faces repainted, {rep['seconds']} s")
     if a.report:

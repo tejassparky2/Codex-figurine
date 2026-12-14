@@ -3430,3 +3430,30 @@ and the gain is >= 10 points. Truth-free measure on the saree bride face, skin|h
 (12 pieces), first pass 14.3 mm2, new 1.2 mm2 (3 pieces); edge on a valley 20 % / 35 % / 72 %.
 New: `scripts/auto/clay_vote.py` (one colour per sculpted piece between clay lines): on white_tee only 19 pieces voted,
 1.4 mm2; no visible gain yet (hair texture splits the surface into 324 k pieces). Kept as experimental.
+
+### 2026-12-15 night, later still: clay-line check on the owner circles + what fixed the jagged eyes
+**Clay-line check (`clay_snap.py IN - --dry --no-protect --findings F.json`) on 144 circles / 37 meshes (Opus runner,
+results.json key "clay_snap"):** circles hit 105/144 with the finding's spread (76 strict); eye 11/11, lash 2/2, teeth
+20/23, brow 10/12, hairline 15/22, beard 9/16, jewellery 4/12, border 3/10. It finds 18 of the 34 circles the three old
+checkers missed -> union of all four 128/144 (89 %; green saree 41/41). Load 30 findings per circle hit (old: 43-129),
+5-31 s per mesh. STILL NO GATE: fixed meshes are not cleaner than rejected ones (fewer findings in 12 of 23 pairs);
+64-430 mm2 flagged per mesh; on football it flags big cloth edges (skin|orange) where the clay line and the region edge
+differ. Still missed (16): whole regions in the wrong colour (bangles, thumb, bodice side), soul patch, goatee edges,
+mala brow ends, moustache corner. So: usable as a fixer inside the face zone (bride hairline), not yet as a pass/fail.
+**Face step fixes tonight (all in scripts/auto/face_features.py, reusable):**
+- teal bust: both eyes were skipped as "covered" because the first pass named the hair "shirt". Now the hair label of
+  each head is read from the dark texture pixels (`hair_label` in the report). Eyes + teeth now made.
+- texture-following lash capped at `--lash-max 0.75` mm (teal: the shaded socket gave a 1.7 mm band over the lid).
+- clay_snap guard: a colour pair moves only if >= 60 % of the new edge is on a valley and it gains >= 10 points
+  (white tee iris edge 29 -> 43 %: left alone).
+- edge_cut: two passes (staircase pass sigma 0.10 / drift 0.12, then the valley-pinned pass).
+- ROOT CAUSE of spiky irises / lashes / brow edges on the saree bride: its face triangles are 0.15-0.3 mm, so a 1.4 mm
+  iris is ~8 triangles across; per-triangle paint gives a polygon and smoothing cannot bring the circle back. FIX:
+  `prerefine` (default on, `--refine-edge 0.09`): triangles on the face longer than 0.09 mm are split 1 -> 4 (conforming,
+  scripts/decal_refine.refine, the proven decal step) before the design is painted. Bride 1,656,048 -> 2,217,724 -> out
+  2,227,424 faces, 0 open edges, 37 s. High zoom (130 px/mm): irises round, lash arcs and eye whites clean.
+  Lesson for zoom sheets: at 60 px/mm shrunk to 470 px the difference was invisible; inspect eyes at >= 110 px/mm.
+- FAILED / no gain: clay_vote on white tee (19 pieces, 1.4 mm2); rule_ff6 (guard only) face F@0.2 .579 vs ff5 .584.
+- Open on the bride: outer end of the left brow ragged; brows follow the faint texture so the tails are shorter than
+  the accepted (designed) ones: owner to choose texture vs designed (PROVEN_METHODS C3).
+Running: bench rule_ff7 (all of the above) on 11 figurines + zoom sheets at 110 px/mm in W/zoom7/.
