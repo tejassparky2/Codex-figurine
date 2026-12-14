@@ -3330,3 +3330,13 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Learning curve: flat after about 5 figurines. WHICH data matters more than how much.
 - Next useful data: painted multi-colour 3MFs WITH their art (MakerWorld, by the owner); clean accepted rounds of our own.
 - Stage 2: PointNet++ mixed; PartField non-commercial. Codex round 3 prompt is ready (SAM 2 multi-view lifting, licence-checked): codex folder PROMPT_part_models_round3_2026-12-15.md.
+
+## 2026-12-15 perfect colouring: kill tests on the real figurines (numbers in scripts/qa/CHECKPOINT_perfect_colour.txt)
+- No `origin/cloud/fable-round2`. Owner: do NOT follow the cloud Fable round-2 brief. Built only the test tools the real-data tests need: `scripts/qa/clay_parts.py`, `inject_faults.py`, `disagreement.py`, `art_pixel_test.py`; `scripts/selftest_spec.py` 21/21. `colour_spec.py` not built (colour identity does not matter, owner 2026-12-15).
+- Kill test #2 (art pixels, cgs bride gown): FAIL, 0 % nearer gold than skin (need 80 %). The gown is a remap; art-pixel palette snapping is dead for such parts.
+- Kill test #1 (one colour per clay part, 13 figurines): default 25 deg FAILS (58-94 %). Best sweep setting (8 deg, no smoothing, close 0.25 mm; 2-15 k parts): cgs bride 98.4 % (pass), family 97.3 % (pass), mean 96.9 % (need 97). But only 27-61 % of the accepted colour-edge LENGTH lies within 0.15 mm of a crease: creases give the areas, not the face edges.
+- Kill test #3 (rule vs held-out ML disagreement vs owner circles): football 13/16 circles on 1.7 % of the surface, cgs bride 15/33 (1.8 %), cgs groom 21/42 (2.1 %); circle-area share 0.46-0.64 (need 0.70) = FAIL on the mark, but far above every detector so far (wrong_colour gate 0/16 and 8/55).
+- Face fault injection, cgs bride (12 faults per class in the face box): wrong_colour catches 8-42 % as printable; counting sub-printable findings 100 %, among ~300 findings. Clustering findings (0.8 mm) lifts recall to 50-100 % but the ACCEPTED face then raises 28 alarms (target <= 3). FAILED idea: a reference-free checker for the face.
+- MediaPipe landmarks on texture renders of our own models: face found 6/6 (semi-real and Pixar); eyes 89-100 % right, lips right, semi-real brows located (63-76 %), Pixar brows NOT (0-41 %). Landmarks = locator, not edge.
+- Roles (owner): Fable builds and improves, Opus 5.5 agents run and report. Running: Opus face-injection runs on saree bride / saree groom / football; Opus survey of the proven per-job face scripts.
+- Next: shared face-edge kit = landmark locator -> clay relief / designed smooth line -> conforming cut -> check paint == design (plan in docs/PERFECT_COLOUR_ROADMAP.md, section "2026-12-15 results").

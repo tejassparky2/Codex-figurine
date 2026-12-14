@@ -92,3 +92,21 @@ clay geometry --> sculpted parts (crease-bounded regions + SAM 2 parts) --> ONE 
   1. face edge kit: lashes, brows, hairline, teeth, lips, eye corners, snapped to the clay and smoothed to print resolution;
   2. region purity / leak gate (injected faults);
   3. everything else.
+
+## 2026-12-15 results on the real figurines, and the plan they lead to
+Numbers: `scripts/qa/CHECKPOINT_perfect_colour.txt`.
+
+| Idea | Test | Result | Verdict |
+|---|---|---|---|
+| Project the art and snap its pixels to the palette | bride gown: nearer gold than skin? | 0 % (need 80 %) | DEAD for remapped parts |
+| One colour per crease-bounded clay part | 13 figurines, majority label per part | areas 91-99 % (mean 96.9 %); only 27-61 % of true edge length on a crease | KEEP for body regions; NOT enough for face edges |
+| Rule vs ML disagreement as a review map | owner circles hit | 13/16, 15/33, 21/42 on ~2 % of the surface | KEEP as a "look here" map (no other detector came close) |
+| Reference-free leak checker on the face | 51 injected faults, accepted bride | 8-42 % caught as printable; 28 alarms on the accepted face when made sensitive | DEAD as a face gate |
+| MediaPipe landmarks on our own texture renders | 2 brides x 3 yaws | face found 6/6; eyes and lips right; semi-real brows located; Pixar brows not | KEEP as the automatic face locator |
+
+**Plan (face first):** correct by construction, then check against the construction.
+1. **Locate** every face feature automatically: landmarks on 3-5 texture renders, lifted to the mesh (no typed boxes).
+2. **Shape** each feature from the clay where the clay has it (relief above the smoothed face: brow pads, lash ridges, lips, hair mass, glasses frames), otherwise a designed line with the RULES 4.9 / 4.10 sizes (iris, lash >= 0.45 mm).
+3. **Edge**: one smooth signed-distance curve per feature (print resolution, sigma ~0.35 mm), cut exactly into the triangles (`pipeline/conforming_cut.py`), so no edge is ever triangle-jagged.
+4. **Check paint == design** per feature (the design is the reference the checkers lacked) + the injected-fault recall on every release of the kit.
+5. Body: clay parts for regions + texture vote; fingers and jewellery by shape (relief lock, SAM 2.1 lift); the rule-vs-ML disagreement map picks the few spots a person should look at.

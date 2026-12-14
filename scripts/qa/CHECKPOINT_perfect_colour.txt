@@ -48,3 +48,49 @@ TRUE colour-edge length within 0.15 mm of a part edge).  cmd: python scripts/qa/
   LENGTH lies on a crease the dihedral test finds; the rest are designed / smooth-surface edges (eyes, brows on a pad,
   hairlines, flat borders).  So "one colour per clay part" can do the body regions; face edges need designed lines.
   Sweep detail: crease 18/smooth 1 = 382 parts .870 (football); crease 12 = 1.2-5 k parts .91-.95; crease 8 = .94-.97.
+
+checkpoint 2 (2026-12-15)
+KILL TEST #3 (rule-based auto_colour vs the HELD-OUT LightGBM model lofo_models_all/colour_<group>.txt, both run on the
+cached final mesh with its texture; disagreement cleaned at >= 0.5 mm2 and >= 0.3 mm wide; a circle is HIT when a
+disagreement face lies within max(radius, 1 mm) of its centre):  FAIL on the pass mark, useful as a review map.
+  figurine    surface share  pieces  circles hit  circle-area share of the hit circles  (need >= .70 at <= .10)
+  football       1.7 %        136      13/16            .46
+  cgs_bride      1.8 %         78      15/33            .58
+  cgs_groom      2.1 %         64      21/42            .64
+  For comparison (ML stage 1, CHECKPOINT of scripts/ml): the wrong_colour gate caught 0/16 football circles and 8/55
+  cgs circles; the Codex detector 1/16.  So the disagreement map finds far more owner circles than any detector we
+  have, on ~2 % of the surface, but misses about half of the cgs FACE circles (brow tails, lash ends, eye corners).
+  cmd: auto_colour.py IN.npz rule.npz --palette P ; auto_colour.py IN.npz ml.npz --palette P --ml MODEL ;
+       disagreement.py rule.npz ml.npz --circles CIRCLES.json [--part bride]
+
+FACE FAULT INJECTION, first figurine (cgs_bride, accepted r8; 12 faults per class inside the face box, seed 1;
+wrong_colour.py defaults; glue: <work dir>/face_inject.sh):
+  class    faults  caught as PRINTABLE  caught counting sub-printable findings  false alarms (new / already in GOOD)
+  leak       12        2  (17 %)              12                                    32 (6 / 26)
+  halo       12        5  (42 %)              12                                    24 (2 / 22)
+  jitter     12        1  ( 8 %)              12                                    30 (10 / 20)
+  strand     12        1  ( 8 %)              12                                    27 (5 / 22)
+  deleted     3        0                       3                                    27 (7 / 20)
+  The accepted bride itself: 29 undeclared printable findings (whole model), 589 findings in all; jagged check 161
+  findings, 0 printable.  READING: every fault is SEEN, but as several pieces each under the 0.5 mm2 printable bar.
+  Trial (work dir cluster_eval.py): single-linkage clusters of ALL findings, radius 0.8 mm, cluster printable when
+  summed area >= 0.5 mm2: recall leak .50, halo .92, jitter 1.00, strand .83, deleted 1.00; but the ACCEPTED face
+  zone then has 28 such clusters (16 with >= 2 checks agreeing): target is <= 3.  A reference-free checker cannot
+  be both sensitive and quiet on the face -> build face edges as DESIGNED lines and check paint == design.
+
+checkpoint 3 (2026-12-15)
+LANDMARK KILL TEST (MediaPipe FaceLandmarker 1.3.0, Apache-2.0, already in the e3d venv; model tools/models/
+face_landmarker.task; glue <work dir>/lm_test.py): front TEXTURE render of the cached final at 24 px/mm (ortho,
+qa_az.render), yaw 0 / -20 / +20, landmarks -> polygons -> mesh faces through the face-id buffer -> the accepted labels
+inside each polygon.  A face was found in 6/6 renders (semi-real saree bride AND Pixar cgs bride).
+  saree_bride (semi-real, IOD 7.5 mm): eye polygons 89-95 % white+black, lips 100 % skin, brow polygons 63-76 % black
+    (the brow is found; the landmark polygon is fatter than the painted brow).
+  cgs_bride (Pixar, IOD 10.9 mm): eye polygons 96-100 % black+white; brow polygons 0-41 % black (Pixar brows sit
+    higher than a human face model expects); lips polygon 63 % skin + 37 % white (the teeth).
+  READING: landmarks are a reliable LOCATOR of every face feature on our own models with no typed coordinates
+  (replaces the per-job boxes / frames.json), good to ~1 mm on semi-real; they are NOT the edge.  Edges still come
+  from the clay (relief / crease) or a designed smooth line.  For Pixar the brow must be searched above the landmark.
+OPEN-SOURCE CHECK (web, 2026-12-15): face PARSING nets (BiSeNet, SegFormer face-parsing: brows / glasses / earrings /
+  necklace classes) are all trained on CelebAMask-HQ (non-commercial data) -> not for a paid product; MediaPipe
+  landmarks + SAM 2.1 (both Apache-2.0, both already used here) are the safe pair.  Multi-view render -> 2D masks ->
+  vote per face through the face-id buffer (SAMesh / GeoSAM2) is the method we already use in sam_lift.py.
