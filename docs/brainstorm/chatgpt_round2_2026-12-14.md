@@ -1,0 +1,27 @@
+# ChatGPT, brainstorm round 2 (2026-12-14), as pasted by the owner (download files NOT received yet)
+
+- It compared Gemini's recommendations with its own round-1 plan, merged them into one design, and wrote three runnable prototype modules.
+  The modules are C++ and Python, with pinned dependencies, install notes and tests.
+- Status it reports:
+  - exact multi-label mesh cutting: implemented;
+  - triple-junction handling: implemented;
+  - four-tool G-code reconstruction: implemented for the commands it supports;
+  - multi-view edge and contour checker: implemented;
+  - island and forbidden-contact detection: implemented;
+  - A-Z automatic reviewer: 26 checks specified;
+  - learning from earlier human corrections: regression method specified.
+- Benchmarks it reports:
+  - synthetic 2 M-triangle torus: 3.03 s, peak memory 545 MiB;
+  - 10/10 unit tests passed;
+  - the stricter sphere test rejected a sliver triangle.
+- Its verdict on Gemini:
+  - adopt signed distance fields, incidence gating and TPS registration, combined with shared surface boundaries;
+  - keep the approved 0.40-0.45 mm lash width;
+  - Gemini's widening and its unrestricted morphological clean-up could damage real details.
+- Its own caveat: the code has only passed synthetic tests and a clean rebuild. It has not been tried on real Tripo models, the Orca profile, past corrections or U1 G-code.
+
+Our notes (2026-12-14):
+- Today's lesson: SCULPTED features follow the clay (memory clay-is-the-target). Art SDF and TPS registration apply only to SMOOTH designed features (bindi, borders, irises), not to brows, lids or hair.
+- The most useful new piece is exact multi-label cutting with triple junctions. Our `pipeline/conforming_cut.py` cuts two labels at a time.
+- The C++ part needs a compiler, which this PC lacks (cl.exe). That is the same blocker as nvdiffrast and PyTorch3D. Check whether it has a pure-Python fallback.
+- Our equivalents: `scripts/qa_az.py` (14 checks) and `projects/lash_coupon/tools/gcode_predict.py`.
