@@ -19,7 +19,7 @@ We print multi-colour figurines on a Snapmaker U1: 4 tool heads, FDM, 0.16 mm la
 - an A-Z reviewer (14 checks);
 - a G-code as-printed reconstruction.
 
-**There is NO C++ compiler on the PC** (no MSVC; WSL being set up). Python-only answers run today.
+**C++ is allowed** (owner 2026-12-14): g++ via MSYS2/MinGW on Windows, or Linux (WSL), with GMP. Python wrappers are preferred so we can call it from the pipeline.
 
 ## What went wrong in round 2 (real results, 2026-12-14)
 
@@ -47,7 +47,7 @@ What failed:
 
 ## What we want from you this round
 
-Give working PYTHON (numpy / scipy / numba; optional CuPy or moderngl). Use this data contract: npz with `v (N,3) float mm`, `f (M,3) int`, `l (M,) int labels`, `person (M,)`. Every module needs a synthetic test we can run, and a timing estimate for 2 M faces.
+Give working code: Python (numpy / scipy / numba; optional CuPy or moderngl), with C++ for hot loops where it pays off (state the build line for MSYS2 g++ on Windows). Use this data contract: npz with `v (N,3) float mm`, `f (M,3) int`, `l (M,) int labels`, `person (M,)`. Every module needs a synthetic test we can run, and a timing estimate for 2 M faces.
 
 1. **Relief segmentation of sculpted facial features.** Write a function that returns per-face masks for `brow_ridge`, `upper_lid` (lash clay), `lower_lid_rim`, `eyeball`, `hair_mass`, `hair_strand` (a strand hanging free of the scalp) and `scalp_boundary`.
    - Input: a head mesh plus 3-5 landmarks (eye centres, nose tip, mouth corners, face normal).
@@ -66,10 +66,9 @@ Give working PYTHON (numpy / scipy / numba; optional CuPy or moderngl). Use this
    - Problems: staircases where the clay itself steps (hairline at the temple), and teeth at the ends of features.
    - Wanted:
      - an active-contour or geodesic-snake formulation ON the surface that trades crease attraction against curvature;
-     - pinned end points (lid corners, brow tips) and an explicit end shape (taper vs square);
-     - Python only.
+     - pinned end points (lid corners, brow tips) and an explicit end shape (taper vs square).
 5. **Near-degenerate triangles.** What is the right gate on real Tripo meshes for the exact cut:
-   - a local remesh only along the cut corridor (which library works on Windows without a compiler? pymeshlab? the gpytoolbox wheels?);
+   - a local remesh only along the cut corridor (which library: CGAL, geometry-central, pymeshlab, gpytoolbox?);
    - or a sliver rule that ignores input slivers and only rejects slivers created by the cut?
 6. **"Paint follows clay" check (your spec item N), as code.**
    - Raised clay that is unpainted (mm2), paint off the relief (mm2), and signed crest/foot offset p95 per feature.
