@@ -4,7 +4,7 @@ Paste everything below the line. If the session can read files, point it at the 
 
 ---
 
-I run a small business that makes multi-colour 3D-printed figurines (Pixar/chibi, semi-realistic, anime, deity statues) from customer photos. I want to reach PERFECT automatic colouring: the customer approves the result in one review round, with nothing to correct. Brainstorm with me like a senior research engineer. Be creative: any tool, model, service or method is allowed (open-source, paid APIs, cloud GPUs, Blender, game engines, image AI, manual-assist UIs). Then be rigorous: rank the ideas by expected gain against effort, and give each one a cheap experiment that proves or kills it within a day.
+I run a small business that makes multi-colour 3D-printed figurines (mostly SEMI-REALISTIC wedding couples and families; also Pixar/chibi, anime, deity statues) from customer photos. I want to reach PERFECT automatic colouring: the customer approves the result in one review round, with nothing to correct. Brainstorm with me like a senior research engineer. Be creative: any tool, model, service or method is allowed (open-source, paid APIs, cloud GPUs, Blender, game engines, image AI, manual-assist UIs). Then be rigorous: rank the ideas by expected gain against effort, and give each one a cheap experiment that proves or kills it within a day.
 
 ## How a job works today
 1. Customer photo -> stylised ART (ChatGPT image edit), approved by me. Usually a front view, sometimes a back view.
@@ -13,6 +13,32 @@ I run a small business that makes multi-colour 3D-printed figurines (Pixar/chibi
    - Printer: Snapmaker U1, 4 toolheads, extra colours by pause/swap; 0.4 mm nozzle, 0.16 mm layers, prints tilted 45°.
    - Output: a 3MF with per-triangle paint.
 4. Checks, then my review on lit renders. I circle faults (leaks, jagged edges, wrong-coloured parts, eye details). Then fix rounds, then print.
+
+## Where we struggle most: SEMI-REALISTIC (focus your answer here)
+Pixar/chibi jobs mostly work: big simple shapes, designed eyes. **Semi-realistic is where most of the rounds and time go.** Examples: wedding couples in saree / sherwani, 150-200 mm full body, faces that must match the approved render exactly.
+
+Why it is harder:
+- Faces are small and natural: about 15-20 mm tall on a 200 mm figure.
+  - The eyes are a real iris clipped by the lids, with NO catchlight dot.
+  - The eyelid line, eye corners, lips, teeth, eyebrows and the nostril shadow all sit at or near print resolution.
+  - A one-triangle mistake reads as a "wrong face".
+- Indian bridal detail:
+  - jewellery: necklaces, nath (nose ring), earrings, maang tikka, bangles;
+  - saree borders and pleats; dupatta and stole edges; jasmine hair flowers.
+  - These are thin, layered features, mostly gold on skin or on cloth.
+  - The texture bleeds there, and the sculpt edges are faint.
+- Realistic skin and hair:
+  - shading baked into the texture reads as a different colour;
+  - the hairline, the parting and the beard edge must be smooth and solid, with no stray strands or dots.
+- Several real colours sit close in hue (two greens, maroon vs red, gold vs skin). Picking the spool by eye cost a whole print once; we now match spools by measured ΔE to the photo.
+- My circles on semi-real jobs: leaks at the collar and stole edges, jewellery merging into skin, jagged lip and eye edges, wrong colour on small parts (nath, earrings), the hairline.
+
+Measured numbers above come mostly from these jobs: the couple bride at 62 % and the saree couple's many rounds.
+
+Give semi-realistic its own section in your answer:
+- what changes for faces and jewellery at 0.4 mm;
+- whether the art should be generated differently (palette-locked, simplified jewellery, borders exaggerated to printable widths);
+- which tools handle realistic faces: face landmarks / face parsing models that run on renders and are lifted to the mesh.
 
 ## My rules
 - The ART decides WHICH colour each sculpted part gets; the CLAY decides WHERE every edge goes. The texture is only a helper.
