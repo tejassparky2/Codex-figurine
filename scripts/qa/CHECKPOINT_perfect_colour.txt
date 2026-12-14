@@ -119,3 +119,15 @@ First numbers, cgs_bride face zone (Pixar, designed face):
      repaired share jitter .57, strand .59, halo .77, leak .67
   READING: texture evidence is what repairs leaks and halos (5-7 % -> 67-77 %) but must not override designed
   faces; the 9-variant grid on 4 figurines is running (Opus runner): <work dir>/lock_grid.sh -> lock_grid.tsv.
+
+checkpoint 5 (2026-12-15 night; owner asleep: "keep working without me ... 1st is quality perfect coloring speed is
+secondary but needed", "tool should be reusable on other model", "use opus helper agents to run while you improve")
+edge_lock.py texture safeguards (both default OFF), face zone, stay 5:
+  --trust (texture only where the paint already follows it, heat-smoothed agreement 2.5 mm):
+     cgs_bride  damage on GOOD 17.2 mm2 (was 60.8), leak repaired .13, halo .31
+     saree_bride damage on GOOD 17.7 mm2 (was 83.2), leak .11, halo .19          -> safer but repairs little
+  --max-len 9 (put back changed pieces longer than 9 mm): puts back 0-6 mm2 only -> the damage is many SHORT pieces
+  FAILED / LESSON: within 1.6 mm of the face edges the Tripo texture disagrees with the ACCEPTED paint by 60-83 mm2 on
+  BOTH the Pixar bride and the semi-real saree bride.  Accepted faces are designed, not textured.  Texture evidence
+  must not drive face edges (body: still to be measured).  Next: a richer CLAY edge signal (relief gradient at
+  0.3-1 mm, as the proven brow scripts use in image space) as the pull for face edges.

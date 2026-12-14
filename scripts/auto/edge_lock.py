@@ -158,6 +158,48 @@ def snap_cut(c, L, free, dist, la, lb, band, snap, lam=1.0, passes=3, tex=None, 
     return out
 
 
+def tex_trust(c, L, dist, idx, tex, radius=2.5, lo=0.7, hi=0.9, edge_mm=0.3):
+    """0..1 per band face: does the CURRENT paint follow the texture around here?  Agreement (texture's best label ==
+    the paint) of the faces away from every edge, heat-smoothed over `radius` mm.  Where the paint was DESIGNED (Pixar
+    eyes, drawn brows) or the texture is misregistered the agreement is low and the texture gets no say."""
+    P = c.P
+    far = dist[idx] > edge_mm
+    agree = (tex.argmin(1) == L[idx]).astype(np.float64)
+    loc = np.full(len(L), -1, np.int64); loc[idx] = np.arange(len(idx))
+    ke = (loc[c.fa] >= 0) & (loc[c.fb] >= 0)
+    fa, fb = loc[c.fa[ke]], loc[c.fb[ke]]
+    wl = c.el[ke] / c.dc[ke]; n = len(idx)
+    Lap = sparse.coo_matrix((np.r_[wl, wl, -wl, -wl], (np.r_[fa, fb, fa, fb], np.r_[fa, fb, fb, fa])), shape=(n, n)).tocsr()
+    A = P.area[idx] * np.where(far, 1.0, 1e-3)
+    M = sparse.diags(A + 1e-12) + (radius ** 2 / 2.0) * Lap
+    num, _ = cg(M, A * agree, maxiter=300, rtol=1e-4)
+    den, _ = cg(M, A, maxiter=300, rtol=1e-4)
+    return np.clip((num / np.maximum(den, 1e-9) - lo) / (hi - lo), 0, 1)
+
+
+def revert_long(c, L0, L, max_len):
+    """a LOCAL anomaly gets fixed; a change that runs on for more than max_len mm is a systematic difference between
+    paint and evidence (a design, a registration offset): put those pieces back."""
+    ch = L != L0
+    if not ch.any():
+        return L
+    both = ch[c.fa] & ch[c.fb] & (L[c.fa] == L[c.fb])
+    from qa_az.core import components
+    nc, comp = components(len(L), c.fa[both], c.fb[both])
+    idx = np.flatnonzero(ch)
+    cid = comp[idx]
+    P = c.P
+    ext = np.zeros(nc)
+    for k in range(3):
+        lo = np.full(nc, np.inf); hi = np.full(nc, -np.inf)
+        np.minimum.at(lo, cid, P.cent[idx, k]); np.maximum.at(hi, cid, P.cent[idx, k])
+        ext = np.maximum(ext, np.where(np.isfinite(lo), hi - lo, 0))
+    out = L.copy()
+    bad = ext[comp] > max_len
+    out[ch & bad] = L0[ch & bad]
+    return out
+
+
 def smooth_pairs(c, L, free, band, sigma, drift, min_len=1.0, pin_mm=0.12):
     P = c.P
     L = L.copy()
@@ -235,7 +277,7 @@ def roughness(c, L, sigma=0.3, band=0.5):
 
 
 def edge_lock(P, protect=None, zone=None, band=0.6, snap=0.17, sigma=0.3, drift=0.25, crease_deg=18.0, do_snap=True,
-              do_smooth=True, log=print, use_tex=None, tex_band=1.6, tau=20.0, stay=1.0):
+              do_smooth=True, log=print, use_tex=None, tex_band=1.6, tau=20.0, stay=1.0, trust=False, max_len=0.0):
     t0 = time.time()
     c = Ctx(P, crease_deg)
     L0 = P.L.copy()
@@ -254,7 +296,15 @@ def edge_lock(P, protect=None, zone=None, band=0.6, snap=0.17, sigma=0.3, drift=
         if use_tex:
             idx = np.flatnonzero(np.isfinite(dist) & (dist <= tb))
             tex = tex_terms(P, L, dist, idx)
+            if trust:
+                tr = tex_trust(c, L, dist, idx, tex)
+                tex = tex * tr[:, None]
+                log(f"  texture trust: mean {tr.mean():.2f}, trusted (> 0.5) {float((tr > 0.5).mean()):.2f} of the band")
         L = snap_cut(c, L, free, dist, la, lb, tb, snap, tex=tex, tau=tau, stay=stay)
+        if max_len:
+            Lr = revert_long(c, L0, L, max_len)
+            log(f"  long pieces put back: {P.area[Lr != L].sum():.2f} mm2")
+            L = Lr
         log(f"  snap + de-strand: {int((L != L0).sum())} faces, {P.area[L != L0].sum():.2f} mm2, {time.time() - t0:.1f} s")
     if do_smooth:
         L1 = L
@@ -305,6 +355,8 @@ def main(argv=None):
     ap.add_argument("--tex-band", type=float, default=1.6, help="with texture: faces this far from an edge may change")
     ap.add_argument("--tau", type=float, default=20.0, help="weight of the texture evidence (per mm2; edge length = 1 per mm)")
     ap.add_argument("--stay", type=float, default=1.0, help="cost per mm2 of leaving the current colour")
+    ap.add_argument("--trust", action="store_true", help="texture evidence only where the paint already follows the texture")
+    ap.add_argument("--max-len", type=float, default=0.0, help="put back changed pieces longer than this (mm); 0 = off")
     ap.add_argument("--no-protect", action="store_true", help="ignore the input's protect mask")
     ap.add_argument("--truth"); ap.add_argument("--faults"); ap.add_argument("--cls")
     ap.add_argument("--json"); ap.add_argument("--dry", action="store_true", help="report only, write no OUT.npz")
@@ -313,7 +365,8 @@ def main(argv=None):
     zone = [float(x) for x in a.zone.split(",")] if a.zone else None
     prot = P.extra["protect"].astype(bool) if ("protect" in P.extra and not a.no_protect) else None
     L, c = edge_lock(P, prot, zone, a.band, a.snap, a.sigma, a.drift, a.crease_deg, not a.no_snap, not a.no_smooth,
-                      use_tex=False if a.no_tex else None, tex_band=a.tex_band, tau=a.tau, stay=a.stay)
+                      use_tex=False if a.no_tex else None, tex_band=a.tex_band, tau=a.tau, stay=a.stay, trust=a.trust,
+                      max_len=a.max_len)
     rep = dict(inp=str(a.inp), faces=int(len(P.F)), changed_faces=int((L != P.L).sum()), changed_mm2=float(P.area[L != P.L].sum()),
                params=dict(band=a.band, snap=a.snap, sigma=a.sigma, drift=a.drift, crease_deg=a.crease_deg))
     if a.truth:
