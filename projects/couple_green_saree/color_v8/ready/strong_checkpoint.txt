@@ -1,0 +1,30 @@
+STRONG round (owner 2026-12-14 16:40 "both perfectly glue and glass everything very strong survive shipping and support removal")
+checkpoint 1 (~20 min)
+- tools copied to color_v8/ready/glasses/ (fuse_r1b.py -> color_v8/work/frames.json; front_diff.py -> color_v8, his face-on yaw -20.2).
+- his frame on groom_up: 15,152 black faces on the s4 glasses surface (143.7 mm2); seed bridge [-5.241,-15.293,182.779].
+- variant N (CHOSEN): deepen_frame --front = his face normal (0.3445,-0.9384,-0.0261), depth 2.6 (air-limited: median
+  0.74 -> 1.46 mm) -> fuse_r1b GMAX_ARM=5 GMAX_LOW=4 GMAX_UP=4 ARM_MIN=2.2 INSET=0.15 (default 0.5 > his 0.58 mm rim
+  width: nothing joined) -> ready/glasses/g_fuse.npz.  rims joined to skin 21 % of centre line (was 3 %), arms 99 %.
+- voxel gate (head box, vox 0.15, NOT sliced): before FAIL (#5 free section 0.53 mm2, joined 81 %, free span 2.5;
+  #1 free section 0.40); after PASS: all 5 features joined 100 %, free span 0 (no free stretch left; section min 1.44 /
+  1.8 / 0.86 at joined points).
+- front_diff (black gained mm2): his face-on +0.26, art front (yaw 0) +7.14, below25 +9.7, 3q right +10.8, left +16.3.
+  variant A (along the art front, r1 precedent) REJECTED: art front +6.28 AND face-on +12.6.
+- next: glue_fit vs bride_cv1, READY STRONG chain, sliced fragile gates both, necks, renders.
+checkpoint 2 (16:56)
+- CHOSEN variant changed to A2 (level front, the coordinator's criterion "level front unchanged"):
+  deepen_frame --front 0 -1 0 (rim depth 0.76 -> 1.88 mm median) + fuse_r1b --fwd 0 -1 0 TFMAX=3.5 (new knob: his head is
+  turned 20 deg, so the outer rims sit > 2.5 mm deeper and were cut out of the rim mask -> the lens was open and an arm
+  join showed through his left lens) INSET=0.15 -> glasses/g_strong.npz.  front_diff black gained: art front +0.70 mm2,
+  his face-on +8.57 (inner rim walls), below25 +9.71, 3q -50 +21.5, 3q +40 +13.9; lost 0 everywhere.
+  variant N (his face normal) REJECTED: art front +7.14 (inner walls seen through the lenses from the art front).
+- glue_fit g_strong vs bride_cv1: PASS, overlap 0.08 mm3, caps p95 0.00, floors 0/0.
+- STRONG READY rebuilt: models/print_ready/CoupleGreenSaree-Groom-200mm-U1-v8-tilt45-STRONG-READY.3mf, pause 129.63:2
+  (T2 green -> black, M600 at 129.60, 12 h 47), lens blockers 151,871 faces, verify passed (non_manifold 15 warn),
+  check_ready PASS (1002 layers all 0.16).
+- bride sliced fragile gate (check_ready slice, owner settings) FAILS: both earrings (gold, stem free section 0.76-0.81
+  mm2, 33-71 % of support touches on joined material) + red pallu fold: 216 support touches trapped in an opening
+  (section 12 mm2, joined 100 %).  Next: hidden earring-to-neck join inside both earring silhouettes (S3), bride
+  rebuilt under a new name, regate.
+final (17:01): groom STRONG READY built + gates PASS + glue PASS; bride earrings + pallu fold FAIL (reported, not
+changed: no hidden join exists); details STRONG_NOTES.txt.
