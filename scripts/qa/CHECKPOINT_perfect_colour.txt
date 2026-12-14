@@ -1,0 +1,50 @@
+CHECKPOINT perfect colouring (docs/START_PROMPT_perfect_colour.md), newest at the bottom.  Another account can continue from here.
+
+checkpoint 1 (2026-12-15, session "Figurine color agent")
+- origin/cloud/fable-round2 does NOT exist.  Owner, same day: "don't follow that fable round 2 prompt, that was for
+  Claude cloud Fable; follow the perfect colouring one" -> no synthetic-only work, no cloud branch.  Only the small
+  test tools the start prompt's real-data tests need were built (scripts/qa/): clay_parts.py, inject_faults.py,
+  disagreement.py, art_pixel_test.py; selftest scripts/selftest_spec.py 21/21 (2 M faces: clay_parts 2.4 s).
+  colour_spec.py was NOT built (owner 2026-12-15: colour identity does not matter, regions + edges do).
+- Owner, same day: "ultimate goal is perfectly color ... any tools any methods any opensource ... with speed ...
+  main is face eyebrows eyelashes eyes hairs edges"; and "You build, Opus agents run: you are main builder /
+  improver, Opus 5.5 is worker runner reporter".
+- Data: the 13 cached labelled figurines of ML stage 1 are still on disk (not in git):
+  C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/ml/cache/<name>.npz (v f l frgb ignore protect)
+  + .json (names, hexes, group).  Rebuild: python scripts/ml/data.py <dir>.  LOFO colour models:
+  .../scratchpad/ml/lofo_models_all/colour_<group>.txt.
+  Work dir of this session: C:/Users/tejas/AppData/Local/Temp/claude/s/388240270332/scratchpad/pc
+
+KILL TEST #2 (art pixels, cgs bride gown, mask = skirt + bodice polygon on approved/couple_v2.png): FAIL.
+  41,752 px, median Lab [77.6, 9.4, 28.7]; nearer gold than skin 0.000 (need >= 0.80); nearest spool = skin for 99.2 %.
+  The art's champagne gown is a REMAP to the gold spool: no pixel source contains it.  -> projecting art pixels and
+  snapping them to the palette is DEAD for remapped parts.  (Regions could still be separated: gown b* 28.7 vs skin
+  spool b* 15.1, not tested.)
+  cmd: python scripts/qa/art_pixel_test.py ART MASK --palette skin=#E6BAA8,black=#0E0E10,white=#FFFFFF,gold=#FFCC33,purple=#854C83 --a gold --b skin
+
+KILL TEST #1 (per-part ceiling: every clay part takes its majority TRUE label; area accuracy; and the share of the
+TRUE colour-edge length within 0.15 mm of a part edge).  cmd: python scripts/qa/clay_parts.py X.npz parts.npz --ceiling X.npz
+  default (crease 25 deg, smooth 1, close 0.15 mm; 135-704 parts per figurine): FAIL
+    saint .675  serpent .889  football .838  saree_groom .666  mala .864  saree_bride .576  cgs_bride .936
+    teal .895  kylo .938  white_tee .836  elf .856  cgs_groom .894  family .772   (edges on a part edge .14-.53)
+  best of a 36-setting sweep on football + saree_groom (--crease-deg 8 --smooth 0 --close-mm 0.25; 1,869-15,046 parts):
+    figurine      acc    parts  edge<=0.15  p50 mm  p95 mm
+    saint        .9672   5410    .611       .088    2.857
+    serpent      .9762   5701    .574       .117     .535
+    football     .9738  10211    .588       .111    1.118
+    saree_groom  .9498   1869    .343       .249    1.571
+    mala         .9878   7120    .512       .144     .724
+    saree_bride  .9147   2127    .271       .328    1.299
+    cgs_bride    .9840   3149    .458       .179    1.782
+    teal_bust    .9753   2279    .398       .229    1.715
+    kylo         .9912  12595    .285       .269    1.400
+    white_tee    .9617   3181    .412       .198    1.708
+    elf          .9808   4359    .508       .145     .767
+    cgs_groom    .9588   1968    .429       .190    1.981
+    family       .9726  15046    .488       .157    2.690
+    mean         .9688
+  Pass marks: cgs bride >= .85 PASS (.984), family >= .80 PASS (.973), mean >= .97 FAIL by a hair (.9688).
+  READING: local creases give the AREAS (which part is which colour) but only 27-61 % of the accepted colour-edge
+  LENGTH lies on a crease the dihedral test finds; the rest are designed / smooth-surface edges (eyes, brows on a pad,
+  hairlines, flat borders).  So "one colour per clay part" can do the body regions; face edges need designed lines.
+  Sweep detail: crease 18/smooth 1 = 382 parts .870 (football); crease 12 = 1.2-5 k parts .91-.95; crease 8 = .94-.97.
