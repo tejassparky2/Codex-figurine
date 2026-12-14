@@ -1,0 +1,15 @@
+{
+ "THIN": 2.2,
+ "BAND": 0.3,
+ "PIECE": 3.0,
+ "frame_mm2": 143.98,
+ "notch_skin_to_black_mm2": 0.0,
+ "notch_faces": 0,
+ "spill_black_to_skin_mm2": 3.3928,
+ "spill_faces": 339,
+ "spill_at": [
+  -11.37,
+  -13.09,
+  185.51
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "iters": 48,
+ "pairs": {
+  "p0 skin|black": {
+   "valid_vertices": 18056,
+   "cut_faces": 507,
+   "changed_mm2": 6.078
+  },
+  "p1 skin|black": {
+   "valid_vertices": 17847,
+   "cut_faces": 463,
+   "changed_mm2": 1.703
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "K_lines": 24,
+ "band_mm": 0.25,
+ "faces_cut": 705,
+ "red_before_mm2": 0.3331,
+ "red_after_mm2": 0.398,
+ "disc_mm2": 0.3848,
+ "boundary_edges": 140,
+ "max_chord_err_mm": 0.00075,
+ "faces": 2109674
+}

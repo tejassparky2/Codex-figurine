@@ -1,0 +1,34 @@
+{
+ "L": {
+  "length_mm": 5.8,
+  "width_min_mm": 0.04,
+  "width_mean_mm": 0.479,
+  "width_max_mm": 0.578,
+  "taper_mm": 0.5,
+  "rtip_mm": 0.08,
+  "target_2d_mm2": 2.86,
+  "stroke_2d_mm2": 3.098,
+  "iou_stroke_vs_target_2d": 0.913,
+  "old_2d_mm2": 3.292,
+  "old_brow_mm2": 3.959,
+  "new_brow_mm2": 3.767,
+  "to_skin_faces": 359,
+  "cut_faces": 255
+ },
+ "R": {
+  "length_mm": 5.79,
+  "width_min_mm": 0.04,
+  "width_mean_mm": 0.441,
+  "width_max_mm": 0.54,
+  "taper_mm": 0.5,
+  "rtip_mm": 0.08,
+  "target_2d_mm2": 2.267,
+  "stroke_2d_mm2": 2.751,
+  "iou_stroke_vs_target_2d": 0.819,
+  "old_2d_mm2": 2.879,
+  "old_brow_mm2": 3.311,
+  "new_brow_mm2": 3.012,
+  "to_skin_faces": 305,
+  "cut_faces": 223
+ }
+}

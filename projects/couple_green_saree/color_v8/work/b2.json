@@ -1,0 +1,26 @@
+{
+ "bride_L": {
+  "plateau_mm": 0.236,
+  "old_outer_end_a_mm": 2.63,
+  "tail_geodesic_mm": 1.42,
+  "r0_mm": 0.322,
+  "rtip_mm": 0.07,
+  "tail_added_mm2": 0.898,
+  "tail_faces_added": 181,
+  "cut_faces": 85,
+  "ridge_tail_2d_mm2": 0.617,
+  "stroke_beyond_old_2d_mm2": 0.51
+ },
+ "bride_R": {
+  "plateau_mm": 0.303,
+  "old_outer_end_a_mm": 2.49,
+  "tail_geodesic_mm": 1.65,
+  "r0_mm": 0.253,
+  "rtip_mm": 0.07,
+  "tail_added_mm2": 0.588,
+  "tail_faces_added": 237,
+  "cut_faces": 153,
+  "ridge_tail_2d_mm2": 0.79,
+  "stroke_beyond_old_2d_mm2": 0.48
+ }
+}

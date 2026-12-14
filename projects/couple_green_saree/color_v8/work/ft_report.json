@@ -1,0 +1,193 @@
+{
+ "style": "semi_real",
+ "rgb_source": "explicit_rgb:nm_rgb.npy",
+ "heads_detected": [
+  "groom",
+  "bride"
+ ],
+ "glasses_faces": 10044,
+ "hair_faces": 225081,
+ "eyes": {
+  "groom": {
+   "eye_l": {
+    "open_w": 3.23,
+    "open_h": 1.71,
+    "area_mm2": 4.12,
+    "iris_r": 0.99,
+    "dot_r": 0.0,
+    "catch_x": 0.0,
+    "lash_w": 0.4,
+    "wing_mm2": 0.0,
+    "used_sphere": false,
+    "sym_dev_mm": 0.312
+   },
+   "eye_r": {
+    "open_w": 3.23,
+    "open_h": 1.72,
+    "area_mm2": 4.12,
+    "iris_r": 0.99,
+    "dot_r": 0.0,
+    "catch_x": 0.0,
+    "lash_w": 0.4,
+    "wing_mm2": 0.0,
+    "used_sphere": true,
+    "sym_dev_mm": 0.234
+   }
+  },
+  "bride": {
+   "eye_l": {
+    "open_w": 3.25,
+    "open_h": 1.69,
+    "area_mm2": 4.04,
+    "iris_r": 0.78,
+    "dot_r": 0.0,
+    "catch_x": 0.0,
+    "lash_w": 0.4,
+    "wing_mm2": 0.01,
+    "used_sphere": true,
+    "sym_dev_mm": 0.056
+   },
+   "eye_r": {
+    "open_w": 3.25,
+    "open_h": 1.69,
+    "area_mm2": 4.04,
+    "iris_r": 0.78,
+    "dot_r": 0.0,
+    "catch_x": 0.0,
+    "lash_w": 0.4,
+    "wing_mm2": 0.01,
+    "used_sphere": true,
+    "sym_dev_mm": 0.057
+   }
+  }
+ },
+ "brows": {
+  "groom": {
+   "eye_l": {
+    "status": "skipped"
+   },
+   "eye_r": {
+    "len_mm": 3.63,
+    "area_2d_mm2": 2.94,
+    "plateau_mm": 0.0,
+    "wall_faces_added": 0,
+    "area_3d_mm2": 8.53,
+    "wiggle": 0.002
+   }
+  },
+  "bride": {
+   "eye_l": {
+    "len_mm": 5.05,
+    "area_2d_mm2": 3.12,
+    "plateau_mm": 0.41,
+    "wall_faces_added": 0,
+    "area_3d_mm2": 3.96,
+    "wiggle": 0.08
+   },
+   "eye_r": {
+    "len_mm": 5.05,
+    "area_2d_mm2": 3.12,
+    "plateau_mm": 0.33,
+    "wall_faces_added": 0,
+    "area_3d_mm2": 3.31,
+    "wiggle": 0.089
+   },
+   "asym_pct": 0.0
+  }
+ },
+ "hairline": {
+  "groom": {
+   "status": "traced",
+   "hair_label": 1,
+   "holes_3d_filled": 298,
+   "specks_3d_cleaned": 4,
+   "cut_tris": 994,
+   "to_hair": 1531,
+   "to_skin": 969,
+   "glasses_touched": 0,
+   "hairline_wiggle_rad_mm": 0.083
+  },
+  "bride": {
+   "status": "traced",
+   "hair_label": 1,
+   "holes_3d_filled": 0,
+   "specks_3d_cleaned": 0,
+   "cut_tris": 704,
+   "to_hair": 942,
+   "to_skin": 575,
+   "glasses_touched": 0,
+   "hairline_wiggle_rad_mm": 0.129
+  }
+ },
+ "micro_slivers_cleaned": 2,
+ "stage_hygiene": {
+  "groom": {
+   "eyes": {
+    "isl_before": 2,
+    "isl_after": 1,
+    "crumbs_before": 0,
+    "crumbs_after": 0,
+    "swept_faces": 0
+   },
+   "brows": {
+    "isl_before": 1,
+    "isl_after": 1,
+    "crumbs_before": 0,
+    "crumbs_after": 0,
+    "swept_faces": 0
+   },
+   "hairline": {
+    "isl_before": 4,
+    "isl_after": 0,
+    "crumbs_before": 1,
+    "crumbs_after": 1,
+    "swept_faces": 0
+   }
+  },
+  "bride": {
+   "eyes": {
+    "isl_before": 4,
+    "isl_after": 4,
+    "crumbs_before": 7,
+    "crumbs_after": 7,
+    "swept_faces": 2
+   },
+   "brows": {
+    "isl_before": 0,
+    "isl_after": 0,
+    "crumbs_before": 0,
+    "crumbs_after": 0,
+    "swept_faces": 0
+   },
+   "hairline": {
+    "isl_before": 4,
+    "isl_after": 4,
+    "crumbs_before": 7,
+    "crumbs_after": 7,
+    "swept_faces": 0
+   }
+  }
+ },
+ "topology": {
+  "faces": 2105364,
+  "vertices": 1052556,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "micro_faces": 56
+ },
+ "self_audit": {
+  "ok": true,
+  "flags": []
+ },
+ "timings_s": {
+  "init_gpu_geom": 0.709,
+  "stage0_heads": 0.0,
+  "eyes": 2.967,
+  "brows": 2.345,
+  "hairline": 0.342,
+  "crop_splice": 0.851,
+  "hygiene": 0.358,
+  "final_audit": 0.953
+ },
+ "elapsed_s": 8.55
+}

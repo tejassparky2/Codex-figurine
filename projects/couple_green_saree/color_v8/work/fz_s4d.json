@@ -1,0 +1,87 @@
+[
+ {
+  "stage": "4d his temples (csmooth)",
+  "in": "s4d.npz",
+  "out": "s4e5.npz",
+  "changed_mm2": 0.709,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0,
+   "gold/green/red involved (must be 0)": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 110
+ },
+ {
+  "stage": "4d his nape (smooth_binary)",
+  "in": "s4e5.npz",
+  "out": "s4e6.npz",
+  "changed_mm2": 0.047,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0,
+   "gold/green/red involved (must be 0)": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 5
+ },
+ {
+  "stage": "4d kurta green -> white",
+  "in": "s4e6.npz",
+  "out": "s4e8.npz",
+  "changed_mm2": 80.274,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0,
+   "gold/green/red involved (must be 0)": 80.2744
+  },
+  "unmatched_faces_gt_0p05mm": 0
+ },
+ {
+  "stage": "4d body windows (limits)",
+  "in": "final_s4d.npz",
+  "out": "final_s5d.npz",
+  "changed_mm2": 0.464,
+  "outside_corridor_mm2": 0.0001,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0,
+   "gold/green/red involved (must be 0)": 0.4643
+  },
+  "unmatched_faces_gt_0p05mm": 27
+ },
+ {
+  "stage": "4d whole: final_s4_4c -> final_s4",
+  "in": "final_s4_4c.npz",
+  "out": "final_s4.npz",
+  "changed_mm2": 81.495,
+  "outside_corridor_mm2": 0.0001,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0,
+   "gold/green/red involved (must be 0)": 80.7386
+  },
+  "unmatched_faces_gt_0p05mm": 142
+ }
+]

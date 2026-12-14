@@ -1,0 +1,41 @@
+{
+ "eyes": {
+  "groom_eye_l_3d": {
+   "white_mm2": 2.67,
+   "hidden_mm2": 0.0,
+   "grazing_mm2": 0.405,
+   "off_faces": 78,
+   "off_outer_mm2": 0.123,
+   "lash_side_added_mm2": 0.323
+  },
+  "groom_eye_r_3d": {
+   "white_mm2": 2.616,
+   "hidden_mm2": 0.0,
+   "grazing_mm2": 0.391,
+   "off_faces": 63,
+   "off_outer_mm2": 0.324,
+   "lash_side_added_mm2": 0.106
+  },
+  "bride_eye_l_3d": {
+   "white_mm2": 3.127,
+   "hidden_mm2": 0.0,
+   "grazing_mm2": 0.013,
+   "off_faces": 16,
+   "off_outer_mm2": 0.009,
+   "lash_side_added_mm2": 0.314
+  },
+  "bride_eye_r_3d": {
+   "white_mm2": 3.366,
+   "hidden_mm2": 0.0,
+   "grazing_mm2": 0.196,
+   "off_faces": 31,
+   "off_outer_mm2": 0.0,
+   "lash_side_added_mm2": 0.023
+  }
+ },
+ "white_to": {
+  "skin": 0.459,
+  "black": 0.42
+ },
+ "graze": 0.25
+}

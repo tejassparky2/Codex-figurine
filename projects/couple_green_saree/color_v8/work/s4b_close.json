@@ -1,0 +1,10 @@
+{
+ "eye_l_3d": {
+  "to_black_mm2": 0.3513,
+  "faces": 158
+ },
+ "eye_r_3d": {
+  "to_black_mm2": 0.3562,
+  "faces": 181
+ }
+}

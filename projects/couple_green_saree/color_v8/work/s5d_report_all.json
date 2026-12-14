@@ -1,0 +1,936 @@
+{
+ "groom_island_skin_gold_z141_1": {
+  "before": {
+   "comps": {
+    "0": 1,
+    "3": 2
+   },
+   "blen": 1.976
+  },
+  "tries": {
+   "crease": {
+    "area": 0.424,
+    "comps": {
+     "0": 1,
+     "3": 2
+    },
+    "blen": 2.148,
+    "ok": false,
+    "why": [
+     "boundary 1.98 -> 2.15 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.243,
+    "comps": {
+     "0": 1,
+     "3": 2
+    },
+    "blen": 3.178,
+    "ok": false,
+    "why": [
+     "boundary 1.98 -> 3.18 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "groom_strand_gold_white_z136_2": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "2": 1
+   },
+   "blen": 5.136
+  },
+  "tries": {
+   "crease": {
+    "area": 0.546,
+    "comps": {
+     "3": 1,
+     "2": 3
+    },
+    "blen": 6.001,
+    "ok": false,
+    "why": [
+     "components {3: 1, 2: 1} -> {3: 1, 2: 3}",
+     "boundary 5.14 -> 6.00 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.077,
+    "comps": {
+     "3": 2,
+     "2": 5
+    },
+    "blen": 6.573,
+    "ok": false,
+    "why": [
+     "components {3: 1, 2: 1} -> {3: 2, 2: 5}",
+     "boundary 5.14 -> 6.57 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "groom_strand_skin_gold_z135_3": {
+  "before": {
+   "comps": {
+    "0": 1,
+    "3": 2
+   },
+   "blen": 4.061
+  },
+  "tries": {
+   "crease": {
+    "area": 0.594,
+    "comps": {
+     "0": 1,
+     "3": 2
+    },
+    "blen": 4.647,
+    "ok": false,
+    "why": [
+     "boundary 4.06 -> 4.65 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.065,
+    "comps": {
+     "0": 1,
+     "3": 2
+    },
+    "blen": 4.254,
+    "ok": false,
+    "why": [
+     "boundary 4.06 -> 4.25 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "groom_island_skin_white_z129_4": {
+  "before": {
+   "comps": {
+    "0": 1,
+    "2": 1
+   },
+   "blen": 1.456
+  },
+  "tries": {
+   "crease": {
+    "area": 0.294,
+    "comps": {
+     "0": 1,
+     "2": 1
+    },
+    "blen": 2.277,
+    "ok": false,
+    "why": [
+     "boundary 1.46 -> 2.28 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.065,
+    "comps": {
+     "0": 1,
+     "2": 1
+    },
+    "blen": 1.97,
+    "ok": false,
+    "why": [
+     "boundary 1.46 -> 1.97 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "groom_strand_gold_white_z110_5": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "2": 1
+   },
+   "blen": 6.62
+  },
+  "tries": {
+   "crease": {
+    "area": 1.379,
+    "comps": {
+     "3": 1,
+     "2": 1
+    },
+    "blen": 7.426,
+    "ok": false,
+    "why": [
+     "boundary 6.62 -> 7.43 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.069,
+    "comps": {
+     "3": 1,
+     "2": 1
+    },
+    "blen": 7.208,
+    "ok": false,
+    "why": [
+     "boundary 6.62 -> 7.21 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "groom_strand_gold_white_z103_6": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "2": 1
+   },
+   "blen": 5.373
+  },
+  "tries": {
+   "crease": {
+    "area": 2.619,
+    "comps": {
+     "3": 1,
+     "2": 1
+    },
+    "blen": 7.065,
+    "ok": false,
+    "why": [
+     "area 2.62 > 2.0",
+     "boundary 5.37 -> 7.07 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.05,
+    "comps": {
+     "3": 1,
+     "2": 1
+    },
+    "blen": 5.505,
+    "ok": false,
+    "why": [
+     "boundary 5.37 -> 5.51 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "groom_strand_green_white_z101_7": {
+  "before": {
+   "comps": {
+    "4": 1,
+    "2": 1
+   },
+   "blen": 7.075
+  },
+  "tries": {
+   "crease": {
+    "area": 1.923,
+    "comps": {
+     "4": 2,
+     "2": 1
+    },
+    "blen": 8.567,
+    "ok": false,
+    "why": [
+     "components {4: 1, 2: 1} -> {4: 2, 2: 1}",
+     "boundary 7.07 -> 8.57 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.057,
+    "comps": {
+     "4": 1,
+     "2": 2
+    },
+    "blen": 7.97,
+    "ok": false,
+    "why": [
+     "components {4: 1, 2: 1} -> {4: 1, 2: 2}",
+     "boundary 7.07 -> 7.97 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "groom_strand_green_gold_z14_8": {
+  "before": {
+   "comps": {
+    "4": 1,
+    "3": 2
+   },
+   "blen": 12.469
+  },
+  "tries": {
+   "crease": {
+    "area": 3.171,
+    "comps": {
+     "4": 2,
+     "3": 2
+    },
+    "blen": 13.63,
+    "ok": false,
+    "why": [
+     "area 3.17 > 2.0",
+     "components {4: 1, 3: 2} -> {4: 2, 3: 2}",
+     "boundary 12.47 -> 13.63 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.182,
+    "comps": {
+     "4": 2,
+     "3": 2
+    },
+    "blen": 12.653,
+    "ok": false,
+    "why": [
+     "components {4: 1, 3: 2} -> {4: 2, 3: 2}"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "groom_strand_green_gold_z12_9": {
+  "before": {
+   "comps": {
+    "4": 1,
+    "3": 3
+   },
+   "blen": 5.908
+  },
+  "tries": {
+   "crease": {
+    "area": 0.013,
+    "comps": {
+     "4": 2,
+     "3": 3
+    },
+    "blen": 5.981,
+    "ok": false,
+    "why": [
+     "components {4: 1, 3: 3} -> {4: 2, 3: 3}"
+    ]
+   },
+   "csmooth": {
+    "area": 0.013,
+    "comps": {
+     "4": 2,
+     "3": 3
+    },
+    "blen": 5.981,
+    "ok": false,
+    "why": [
+     "components {4: 1, 3: 3} -> {4: 2, 3: 3}"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_red_black_z187_1": {
+  "result": "skipped (sindoor at the parting, by design)"
+ },
+ "bride_strand_red_black_z186_2": {
+  "result": "skipped (sindoor at the parting, by design)"
+ },
+ "bride_strand_red_gold_z157_3": {
+  "before": {
+   "comps": {
+    "5": 1,
+    "3": 1
+   },
+   "blen": 2.886
+  },
+  "tries": {
+   "crease": {
+    "area": 0,
+    "ok": false,
+    "why": "no change"
+   },
+   "csmooth": {
+    "area": 0.0,
+    "comps": {
+     "5": 1,
+     "3": 1
+    },
+    "blen": 2.886,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (csmooth)"
+ },
+ "bride_island_gold_red_z156_4": {
+  "before": {
+   "comps": {
+    "3": 2,
+    "5": 1
+   },
+   "blen": 5.088
+  },
+  "tries": {
+   "crease": {
+    "area": 0.459,
+    "comps": {
+     "3": 2,
+     "5": 1
+    },
+    "blen": 6.196,
+    "ok": false,
+    "why": [
+     "boundary 5.09 -> 6.20 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.933,
+    "comps": {
+     "3": 2,
+     "5": 3
+    },
+    "blen": 8.009,
+    "ok": false,
+    "why": [
+     "components {3: 2, 5: 1} -> {3: 2, 5: 3}",
+     "boundary 5.09 -> 8.01 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_gold_red_z155_5": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "5": 1
+   },
+   "blen": 2.945
+  },
+  "tries": {
+   "crease": {
+    "area": 0.248,
+    "comps": {
+     "3": 1,
+     "5": 1
+    },
+    "blen": 4.044,
+    "ok": false,
+    "why": [
+     "boundary 2.94 -> 4.04 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.028,
+    "comps": {
+     "3": 1,
+     "5": 1
+    },
+    "blen": 2.996,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (csmooth)"
+ },
+ "bride_strand_skin_gold_z154_6": {
+  "before": {
+   "comps": {
+    "0": 1,
+    "3": 2
+   },
+   "blen": 0.0
+  },
+  "tries": {
+   "crease": {
+    "area": 0,
+    "ok": false,
+    "why": "no change"
+   },
+   "csmooth": {
+    "area": 0,
+    "ok": false,
+    "why": "no change"
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_gold_red_z153_7": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "5": 1
+   },
+   "blen": 6.414
+  },
+  "tries": {
+   "crease": {
+    "area": 0.964,
+    "comps": {
+     "3": 1,
+     "5": 1
+    },
+    "blen": 7.22,
+    "ok": false,
+    "why": [
+     "boundary 6.41 -> 7.22 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.122,
+    "comps": {
+     "3": 1,
+     "5": 1
+    },
+    "blen": 6.669,
+    "ok": false,
+    "why": [
+     "boundary 6.41 -> 6.67 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_gold_red_z150_8": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "5": 1
+   },
+   "blen": 8.002
+  },
+  "tries": {
+   "crease": {
+    "area": 3.288,
+    "comps": {
+     "3": 4,
+     "5": 3
+    },
+    "blen": 17.42,
+    "ok": false,
+    "why": [
+     "area 3.29 > 2.0",
+     "components {3: 1, 5: 1} -> {3: 4, 5: 3}",
+     "boundary 8.00 -> 17.42 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.173,
+    "comps": {
+     "3": 1,
+     "5": 2
+    },
+    "blen": 8.599,
+    "ok": false,
+    "why": [
+     "components {3: 1, 5: 1} -> {3: 1, 5: 2}",
+     "boundary 8.00 -> 8.60 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_gold_red_z148_9": {
+  "before": {
+   "comps": {
+    "3": 2,
+    "5": 1
+   },
+   "blen": 3.617
+  },
+  "tries": {
+   "crease": {
+    "area": 0.929,
+    "comps": {
+     "3": 2,
+     "5": 1
+    },
+    "blen": 4.956,
+    "ok": false,
+    "why": [
+     "boundary 3.62 -> 4.96 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.087,
+    "comps": {
+     "3": 2,
+     "5": 3
+    },
+    "blen": 4.192,
+    "ok": false,
+    "why": [
+     "components {3: 2, 5: 1} -> {3: 2, 5: 3}",
+     "boundary 3.62 -> 4.19 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_green_gold_z145_10": {
+  "before": {
+   "comps": {
+    "4": 3,
+    "3": 1
+   },
+   "blen": 5.693
+  },
+  "tries": {
+   "crease": {
+    "area": 1.681,
+    "comps": {
+     "4": 3,
+     "3": 1
+    },
+    "blen": 7.138,
+    "ok": false,
+    "why": [
+     "boundary 5.69 -> 7.14 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.119,
+    "comps": {
+     "4": 3,
+     "3": 1
+    },
+    "blen": 5.839,
+    "ok": false,
+    "why": [
+     "boundary 5.69 -> 5.84 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_red_skin_z144_11": {
+  "before": {
+   "comps": {
+    "5": 1,
+    "0": 0
+   },
+   "blen": 0.0
+  },
+  "tries": {
+   "crease": {
+    "area": 0,
+    "ok": false,
+    "why": "no change"
+   },
+   "csmooth": {
+    "area": 0,
+    "ok": false,
+    "why": "no change"
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_gold_skin_z144_12": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "0": 1
+   },
+   "blen": 1.706
+  },
+  "tries": {
+   "crease": {
+    "area": 0.052,
+    "comps": {
+     "3": 1,
+     "0": 1
+    },
+    "blen": 1.932,
+    "ok": false,
+    "why": [
+     "boundary 1.71 -> 1.93 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.019,
+    "comps": {
+     "3": 1,
+     "0": 2
+    },
+    "blen": 1.952,
+    "ok": false,
+    "why": [
+     "components {3: 1, 0: 1} -> {3: 1, 0: 2}",
+     "boundary 1.71 -> 1.95 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_gold_skin_z137_13": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "0": 1
+   },
+   "blen": 2.624
+  },
+  "tries": {
+   "crease": {
+    "area": 0.486,
+    "comps": {
+     "3": 1,
+     "0": 3
+    },
+    "blen": 4.348,
+    "ok": false,
+    "why": [
+     "components {3: 1, 0: 1} -> {3: 1, 0: 3}",
+     "boundary 2.62 -> 4.35 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.072,
+    "comps": {
+     "3": 1,
+     "0": 1
+    },
+    "blen": 2.763,
+    "ok": false,
+    "why": [
+     "boundary 2.62 -> 2.76 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_skin_red_z131_14": {
+  "before": {
+   "comps": {
+    "0": 1,
+    "5": 1
+   },
+   "blen": 4.294
+  },
+  "tries": {
+   "crease": {
+    "area": 0.142,
+    "comps": {
+     "0": 1,
+     "5": 1
+    },
+    "blen": 5.015,
+    "ok": false,
+    "why": [
+     "boundary 4.29 -> 5.01 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.018,
+    "comps": {
+     "0": 1,
+     "5": 1
+    },
+    "blen": 4.312,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (csmooth)"
+ },
+ "bride_strand_gold_green_z115_15": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "4": 2
+   },
+   "blen": 7.768
+  },
+  "tries": {
+   "crease": {
+    "area": 1.305,
+    "comps": {
+     "3": 1,
+     "4": 2
+    },
+    "blen": 8.634,
+    "ok": false,
+    "why": [
+     "boundary 7.77 -> 8.63 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.156,
+    "comps": {
+     "3": 1,
+     "4": 4
+    },
+    "blen": 8.225,
+    "ok": false,
+    "why": [
+     "components {3: 1, 4: 2} -> {3: 1, 4: 4}",
+     "boundary 7.77 -> 8.22 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_green_gold_z108_16": {
+  "before": {
+   "comps": {
+    "4": 1,
+    "3": 3
+   },
+   "blen": 2.048
+  },
+  "tries": {
+   "crease": {
+    "area": 0.197,
+    "comps": {
+     "4": 2,
+     "3": 3
+    },
+    "blen": 3.039,
+    "ok": false,
+    "why": [
+     "components {4: 1, 3: 3} -> {4: 2, 3: 3}",
+     "boundary 2.05 -> 3.04 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.06,
+    "comps": {
+     "4": 2,
+     "3": 4
+    },
+    "blen": 3.696,
+    "ok": false,
+    "why": [
+     "components {4: 1, 3: 3} -> {4: 2, 3: 4}",
+     "boundary 2.05 -> 3.70 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_island_gold_skin_z105_17": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "0": 2
+   },
+   "blen": 4.089
+  },
+  "tries": {
+   "crease": {
+    "area": 0.391,
+    "comps": {
+     "3": 1,
+     "0": 2
+    },
+    "blen": 3.713,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (crease)"
+ },
+ "bride_strand_green_red_z71_18": {
+  "before": {
+   "comps": {
+    "4": 1,
+    "5": 0
+   },
+   "blen": 0.0
+  },
+  "tries": {
+   "crease": {
+    "area": 0,
+    "ok": false,
+    "why": "no change"
+   },
+   "csmooth": {
+    "area": 0,
+    "ok": false,
+    "why": "no change"
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_strand_red_green_z53_19": {
+  "before": {
+   "comps": {
+    "5": 1,
+    "4": 1
+   },
+   "blen": 1.946
+  },
+  "tries": {
+   "crease": {
+    "area": 0.005,
+    "comps": {
+     "5": 2,
+     "4": 1
+    },
+    "blen": 1.946,
+    "ok": false,
+    "why": [
+     "components {5: 1, 4: 1} -> {5: 2, 4: 1}"
+    ]
+   },
+   "csmooth": {
+    "area": 0.007,
+    "comps": {
+     "5": 1,
+     "4": 1
+    },
+    "blen": 2.203,
+    "ok": false,
+    "why": [
+     "boundary 1.95 -> 2.20 mm"
+    ]
+   }
+  },
+  "result": "REJECTED"
+ },
+ "bride_island_skin_green_z36_20": {
+  "before": {
+   "comps": {
+    "0": 1,
+    "4": 1
+   },
+   "blen": 5.45
+  },
+  "tries": {
+   "crease": {
+    "area": 0.047,
+    "comps": {
+     "0": 1,
+     "4": 1
+    },
+    "blen": 5.433,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (crease)"
+ },
+ "bride_strand_green_red_z20_21": {
+  "before": {
+   "comps": {
+    "4": 1,
+    "5": 1
+   },
+   "blen": 3.45
+  },
+  "tries": {
+   "crease": {
+    "area": 0.39,
+    "comps": {
+     "4": 1,
+     "5": 1
+    },
+    "blen": 3.028,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (crease)"
+ }
+}

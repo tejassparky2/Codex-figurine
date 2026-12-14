@@ -1,0 +1,15 @@
+{
+ "region_u_v": [
+  1.5,
+  3.6,
+  -5.8,
+  -2.2
+ ],
+ "gain": 0.0,
+ "bump_max_mm": 0.0,
+ "faces": 1997204,
+ "patch_faces": 2855,
+ "open_edges": 0,
+ "nonmanifold": 0,
+ "bodies": 1
+}

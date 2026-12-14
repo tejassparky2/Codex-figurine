@@ -19,7 +19,7 @@ from scipy.ndimage import map_coordinates
 from skimage.segmentation import watershed
 from face_trace import cut_split
 
-PPM, HALF, BAND, SIG, VIS, EDGE = 50, 2.6, float(os.environ.get("S4H_BAND", "0.30")), 0.40, 0.08, 0.5
+PPM, HALF, BAND, SIG, VIS, EDGE = 50, 2.6, float(os.environ.get("S4H_BAND", "0.30")), float(os.environ.get("S4H_SIG", "0.40")), 0.08, 0.5
 # name: (who, point) -- stage-3 qa_az spots on the hair edge (clay / roughness / sawtooth)
 WIN = {
     "bride_rtemple": ("bride", (23.5, -1.7, 176.9)), "bride_rtemple2": ("bride", (22.7, -3.2, 179.1)),
@@ -27,6 +27,12 @@ WIN = {
     "groom_fringe": ("groom", (-8.723, -15.562, 189.533)),   # 4b: the 2 notches at his fused strand tips (hair_edge)
     "groom_lsideburn": ("groom", (-14.5, -12.0, 185.3)), "groom_lside2": ("groom", (-15.6, -10.2, 186.4)),
 }
+# 4d: extra windows from a JSON file {name: [who, [x, y, z]]} (S4H_WINS) and a frozen band round his frame (S4H_FRAMEBAND
+# mm, default 0 = as before): pixels / vertices within that distance of a frame vertex are never changed and carry no marker
+# (the 4b temple windows notched at the frame holes because they included them).
+if os.environ.get("S4H_WINS"):
+    WIN.update({k: (w, tuple(pt)) for k, (w, pt) in json.load(open(os.environ["S4H_WINS"])).items()})
+FRB = float(os.environ.get("S4H_FRAMEBAND", "0"))
 ONLY = os.environ.get("S4H_ONLY", "").split(",") if os.environ.get("S4H_ONLY") else list(WIN)
 z = dict(np.load(sys.argv[1])); OUT = sys.argv[2]
 V = z["v"].astype(np.float64); F = z["f"].astype(np.int64); L = z["l"].astype(np.int64)
@@ -64,14 +70,25 @@ for name in ONLY:
     hair = ok & (Lim == v8.BLACK) & ~prot[fc]
     skin = ok & (Lim == v8.SKIN)
     other = ok & ~hair & ~skin
+    fz = np.zeros(Hm.shape, bool); fzv = None
+    if FRB > 0 and (GL & (per == pid)).any():
+        from scipy.spatial import cKDTree
+        kt = cKDTree(V[np.unique(F[GL & (per == pid)])])
+        hp = p + A.ravel()[:, None] * ea + B.ravel()[:, None] * eb + np.nan_to_num(Hm.ravel(), nan=-99)[:, None] * n
+        dfr, _ = kt.query(hp, distance_upper_bound=FRB + 0.01, workers=-1)
+        fz = ok & (dfr.reshape(Hm.shape) < FRB)
+        fzv = kt
+        hair &= ~fz; skin &= ~fz
     dH = ndi.distance_transform_edt(~hair) / PPM; dS = ndi.distance_transform_edt(hair) / PPM
-    band = ok & (np.where(hair, dS, dH) < BAND) & ~ndi.binary_dilation(other, iterations=int(0.2 * PPM))
+    band = ok & (np.where(hair, dS, dH) < BAND) & ~ndi.binary_dilation(other & ~fz, iterations=int(0.2 * PPM)) & ~fz
     Hf = np.where(ok, Hm, np.nanmin(Hm)); cr = ndi.laplace(ndi.gaussian_filter(Hf, 0.06 * PPM))
-    mk = np.zeros(Hm.shape, np.int32); mk[skin & ~band] = 1; mk[hair & ~band] = 2; mk[other] = 1
+    mk = np.zeros(Hm.shape, np.int32); mk[skin & ~band] = 1; mk[hair & ~band] = 2; mk[other & ~fz] = 1
     Wh = watershed(cr, mk) == 2
+    if os.environ.get("S4H_NOCREASE") == "1":     # 4d: csmooth only (no min-cut): smooth the CURRENT edge
+        Wh = hair | (fz & (Lim == v8.BLACK))
     # smoothed line (csmooth in 2D): blur-threshold of the min-cut mask (Gaussian SIG/2 mm), keeps the topology
     Sm = ndi.gaussian_filter(Wh.astype(np.float32), SIG / 2 * PPM) > 0.5
-    Sm = np.where(band, Sm, hair)            # change only inside the band
+    Sm = np.where(band, Sm, hair | (fz & (Lim == v8.BLACK)))            # change only inside the band
     sd = (ndi.distance_transform_edt(~Sm) - ndi.distance_transform_edt(Sm)) / PPM
     inner = np.zeros(Hm.shape, bool); e_ = int(EDGE * PPM); inner[e_:-e_, e_:-e_] = True
     zone = band & inner
@@ -88,6 +105,8 @@ for name in ONLY:
     # only vertices of skin/black, unprotected faces
     bad = np.unique(F[~np.isin(L, [v8.SKIN, v8.BLACK]) | prot | GL])
     s[bad] = np.nan
+    if fzv is not None:
+        dv_, _ = fzv.query(V[vs], distance_upper_bound=FRB + 0.01, workers=-1); s[vs[dv_ < FRB]] = np.nan
     extra = [L, per, prot] + [z[k].astype(np.int64) for k in akeys]
     V, F, outa, ncut = cut_split(V, F, s, extra)
     L, per, prot = outa[0], outa[1].astype(np.int64), outa[2].astype(bool)
@@ -105,11 +124,11 @@ for name in ONLY:
     tl = []
     for img in (Hm, np.clip(cr, -0.02, 0.05)):
         im = cv2.cvtColor(norm8(img), cv2.COLOR_GRAY2BGR)
-        for mk_, col in ((hair, (0, 0, 255)), (Sm, (255, 255, 0)), (band, (0, 160, 0))):
+        for mk_, col in ((hair, (0, 0, 255)), (Sm, (255, 255, 0)), (band, (0, 160, 0)), (fz, (255, 0, 255))):
             cn2, _ = cv2.findContours(mk_.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
             cv2.drawContours(im, cn2, -1, col, 1)
         tl.append(im)
     cv2.imwrite(str(H0 / f"renders/s4probe/hl_{name}.png"), np.hstack(tl))
 z.update(v=V.astype(np.float32), f=F.astype(np.int32), l=L.astype(np.uint8), person=per.astype(np.int8), protect=prot)
 np.savez(OUT, **z)
-json.dump(rep, open(H0 / "work/s4_hairline.json", "w"), indent=1)
+json.dump(rep, open(H0 / os.environ.get("S4H_REP", "work/s4_hairline.json"), "w"), indent=1)

@@ -1,0 +1,11 @@
+{
+ "dhoti_mm2": 5275.5,
+ "strip_components": {
+  "169205": 78.3,
+  "336980": 1.98
+ },
+ "tongue_faces_mm2_before_cut": 0.0,
+ "cut": 0,
+ "tongue_to_white_mm2": 0.0,
+ "strip_to_white_mm2": 80.274
+}

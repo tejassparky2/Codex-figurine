@@ -1,0 +1,65 @@
+{
+ "iters": 24,
+ "pairs": {
+  "p0 green|white": {
+   "valid_vertices": 215606,
+   "cut_faces": 3199,
+   "changed_mm2": 18.796
+  },
+  "p0 gold|white": {
+   "valid_vertices": 277097,
+   "cut_faces": 6901,
+   "changed_mm2": 30.909
+  },
+  "p0 gold|green": {
+   "valid_vertices": 240523,
+   "cut_faces": 4945,
+   "changed_mm2": 23.936
+  },
+  "p0 skin|white": {
+   "valid_vertices": 135150,
+   "cut_faces": 507,
+   "changed_mm2": 3.454
+  },
+  "p0 skin|green": {
+   "valid_vertices": 94948,
+   "cut_faces": 0,
+   "changed_mm2": 0.0
+  },
+  "p0 skin|gold": {
+   "valid_vertices": 156684,
+   "cut_faces": 444,
+   "changed_mm2": 2.223
+  },
+  "p1 red|green": {
+   "valid_vertices": 340463,
+   "cut_faces": 5969,
+   "changed_mm2": 26.191
+  },
+  "p1 gold|red": {
+   "valid_vertices": 252217,
+   "cut_faces": 2879,
+   "changed_mm2": 11.185
+  },
+  "p1 gold|green": {
+   "valid_vertices": 267815,
+   "cut_faces": 3755,
+   "changed_mm2": 9.7
+  },
+  "p1 skin|red": {
+   "valid_vertices": 228419,
+   "cut_faces": 4929,
+   "changed_mm2": 26.809
+  },
+  "p1 skin|green": {
+   "valid_vertices": 240438,
+   "cut_faces": 1323,
+   "changed_mm2": 6.673
+  },
+  "p1 skin|gold": {
+   "valid_vertices": 155597,
+   "cut_faces": 4578,
+   "changed_mm2": 12.716
+  }
+ }
+}

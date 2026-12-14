@@ -1,0 +1,40 @@
+{
+ "bride_eye_l_3d": {
+  "sphere_r": 1.71,
+  "sphere_resid": 0.0426,
+  "opening_h": 1.375,
+  "opening_w": 2.988,
+  "iris_d": 1.198,
+  "iris_cu": -0.163,
+  "open_mm2": 3.092,
+  "lash_mm2": 2.718,
+  "old_white_mm2": 2.162,
+  "cut_white": 277,
+  "cut_iris": 98,
+  "cut_lash": 500,
+  "lid_under_mm2": 0.0,
+  "white_before_mm2": 3.093,
+  "white_after_mm2": 2.388,
+  "lash_after_mm2": 7.786,
+  "changed_mm2": 8.187
+ },
+ "bride_eye_r_3d": {
+  "sphere_r": 1.401,
+  "sphere_resid": 0.0336,
+  "opening_h": 1.188,
+  "opening_w": 2.513,
+  "iris_d": 1.089,
+  "iris_cu": 0.138,
+  "open_mm2": 2.202,
+  "lash_mm2": 2.692,
+  "old_white_mm2": 2.091,
+  "cut_white": 239,
+  "cut_iris": 93,
+  "cut_lash": 484,
+  "lid_under_mm2": 0.0,
+  "white_before_mm2": 3.318,
+  "white_after_mm2": 1.664,
+  "lash_after_mm2": 7.268,
+  "changed_mm2": 7.954
+ }
+}

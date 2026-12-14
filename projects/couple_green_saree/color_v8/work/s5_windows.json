@@ -1,0 +1,363 @@
+{
+ "_doc": "s5 windows from check/leaks_{who}_s4r3.log (autocheck leaks >= 0.5 mm2, body only: face spots are stage 4/4b; p = part coords + 1.0 mm z = whole coords; a = the leaking label, b = the label it would become)",
+ "groom_island_skin_gold_z141_1": {
+  "who": "groom",
+  "p": [
+   -7.5,
+   -11.6,
+   140.6
+  ],
+  "a": 0,
+  "b": 3,
+  "half": 1.6,
+  "area": 0.55
+ },
+ "groom_strand_gold_white_z136_2": {
+  "who": "groom",
+  "p": [
+   -11.1,
+   -16.1,
+   135.8
+  ],
+  "a": 3,
+  "b": 2,
+  "half": 3.65,
+  "area": 1.35
+ },
+ "groom_strand_skin_gold_z135_3": {
+  "who": "groom",
+  "p": [
+   -10.3,
+   -17.4,
+   134.9
+  ],
+  "a": 0,
+  "b": 3,
+  "half": 2.2,
+  "area": 0.77
+ },
+ "groom_island_skin_white_z129_4": {
+  "who": "groom",
+  "p": [
+   -11.6,
+   -12.9,
+   128.6
+  ],
+  "a": 0,
+  "b": 2,
+  "half": 1.6,
+  "area": 0.51
+ },
+ "groom_strand_gold_white_z110_5": {
+  "who": "groom",
+  "p": [
+   -26.1,
+   -19.8,
+   109.5
+  ],
+  "a": 3,
+  "b": 2,
+  "half": 4.0,
+  "area": 1.67
+ },
+ "groom_strand_gold_white_z103_6": {
+  "who": "groom",
+  "p": [
+   -34.2,
+   10.6,
+   102.8
+  ],
+  "a": 3,
+  "b": 2,
+  "half": 3.1,
+  "area": 0.95
+ },
+ "groom_strand_green_white_z101_7": {
+  "who": "groom",
+  "p": [
+   -33.8,
+   -18.0,
+   100.8
+  ],
+  "a": 4,
+  "b": 2,
+  "half": 1.8,
+  "area": 0.52
+ },
+ "groom_strand_green_gold_z14_8": {
+  "who": "groom",
+  "p": [
+   -22.4,
+   8.5,
+   13.8
+  ],
+  "a": 4,
+  "b": 3,
+  "half": 3.7,
+  "area": 1.83
+ },
+ "groom_strand_green_gold_z12_9": {
+  "who": "groom",
+  "p": [
+   -14.8,
+   3.5,
+   12.3
+  ],
+  "a": 4,
+  "b": 3,
+  "half": 1.85,
+  "area": 0.66
+ },
+ "bride_strand_red_black_z187_1": {
+  "who": "bride",
+  "p": [
+   16.0,
+   -4.4,
+   186.8
+  ],
+  "a": 5,
+  "b": 1,
+  "half": 1.6,
+  "area": 0.57
+ },
+ "bride_strand_red_black_z186_2": {
+  "who": "bride",
+  "p": [
+   16.0,
+   -4.4,
+   186.2
+  ],
+  "a": 5,
+  "b": 1,
+  "half": 1.9,
+  "area": 0.5
+ },
+ "bride_strand_red_gold_z157_3": {
+  "who": "bride",
+  "p": [
+   -3.1,
+   -1.7,
+   157.1
+  ],
+  "a": 5,
+  "b": 3,
+  "half": 1.6,
+  "area": 0.67
+ },
+ "bride_island_gold_red_z156_4": {
+  "who": "bride",
+  "p": [
+   -3.0,
+   -1.5,
+   156.4
+  ],
+  "a": 3,
+  "b": 5,
+  "half": 1.6,
+  "area": 0.55
+ },
+ "bride_strand_gold_red_z155_5": {
+  "who": "bride",
+  "p": [
+   -4.0,
+   -4.5,
+   155.2
+  ],
+  "a": 3,
+  "b": 5,
+  "half": 1.8,
+  "area": 0.83
+ },
+ "bride_strand_skin_gold_z154_6": {
+  "who": "bride",
+  "p": [
+   11.6,
+   -4.0,
+   154.5
+  ],
+  "a": 0,
+  "b": 3,
+  "half": 1.6,
+  "area": 0.69
+ },
+ "bride_strand_gold_red_z153_7": {
+  "who": "bride",
+  "p": [
+   -4.2,
+   -5.4,
+   152.8
+  ],
+  "a": 3,
+  "b": 5,
+  "half": 3.1,
+  "area": 0.58
+ },
+ "bride_strand_gold_red_z150_8": {
+  "who": "bride",
+  "p": [
+   -4.7,
+   -6.6,
+   150.2
+  ],
+  "a": 3,
+  "b": 5,
+  "half": 4.0,
+  "area": 1.93
+ },
+ "bride_strand_gold_red_z148_9": {
+  "who": "bride",
+  "p": [
+   -5.1,
+   -7.6,
+   148.2
+  ],
+  "a": 3,
+  "b": 5,
+  "half": 1.65,
+  "area": 0.64
+ },
+ "bride_strand_green_gold_z145_10": {
+  "who": "bride",
+  "p": [
+   24.6,
+   -8.1,
+   145.2
+  ],
+  "a": 4,
+  "b": 3,
+  "half": 2.6,
+  "area": 1.29
+ },
+ "bride_strand_red_skin_z144_11": {
+  "who": "bride",
+  "p": [
+   11.9,
+   -11.8,
+   144.4
+  ],
+  "a": 5,
+  "b": 0,
+  "half": 1.6,
+  "area": 0.51
+ },
+ "bride_strand_gold_skin_z144_12": {
+  "who": "bride",
+  "p": [
+   -5.7,
+   -9.2,
+   144.3
+  ],
+  "a": 3,
+  "b": 0,
+  "half": 1.75,
+  "area": 0.59
+ },
+ "bride_strand_gold_skin_z137_13": {
+  "who": "bride",
+  "p": [
+   -9.8,
+   -11.7,
+   137.0
+  ],
+  "a": 3,
+  "b": 0,
+  "half": 1.75,
+  "area": 0.71
+ },
+ "bride_strand_skin_red_z131_14": {
+  "who": "bride",
+  "p": [
+   -2.7,
+   -4.7,
+   131.4
+  ],
+  "a": 0,
+  "b": 5,
+  "half": 1.75,
+  "area": 0.57
+ },
+ "bride_strand_gold_green_z115_15": {
+  "who": "bride",
+  "p": [
+   16.8,
+   -21.9,
+   114.6
+  ],
+  "a": 3,
+  "b": 4,
+  "half": 2.65,
+  "area": 0.67
+ },
+ "bride_strand_green_gold_z108_16": {
+  "who": "bride",
+  "p": [
+   16.3,
+   -18.9,
+   108.3
+  ],
+  "a": 4,
+  "b": 3,
+  "half": 1.6,
+  "area": 0.51
+ },
+ "bride_island_gold_skin_z105_17": {
+  "who": "bride",
+  "p": [
+   26.9,
+   -20.3,
+   104.8
+  ],
+  "a": 3,
+  "b": 0,
+  "half": 1.6,
+  "area": 0.54
+ },
+ "bride_strand_green_red_z71_18": {
+  "who": "bride",
+  "p": [
+   37.6,
+   -5.6,
+   70.8
+  ],
+  "a": 4,
+  "b": 5,
+  "half": 2.45,
+  "area": 0.83
+ },
+ "bride_strand_red_green_z53_19": {
+  "who": "bride",
+  "p": [
+   16.5,
+   -16.8,
+   53.4
+  ],
+  "a": 5,
+  "b": 4,
+  "half": 2.6,
+  "area": 0.76
+ },
+ "bride_island_skin_green_z36_20": {
+  "who": "bride",
+  "p": [
+   -1.4,
+   0.4,
+   36.4
+  ],
+  "a": 0,
+  "b": 4,
+  "half": 1.6,
+  "area": 0.6
+ },
+ "bride_strand_green_red_z20_21": {
+  "who": "bride",
+  "p": [
+   11.5,
+   -13.4,
+   20.0
+  ],
+  "a": 4,
+  "b": 5,
+  "half": 1.6,
+  "area": 0.5
+ }
+}

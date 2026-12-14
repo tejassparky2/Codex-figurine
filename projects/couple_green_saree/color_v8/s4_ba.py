@@ -10,7 +10,7 @@ out, who, u, v, half = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.a
 views = [tuple(float(x) for x in t.split(":")) for t in sys.argv[6].split(",")]
 paths = sys.argv[7:9]; nof = "--noframe" in sys.argv
 hd = v8.heads()[who]; o = np.asarray(hd["origin"]); R = np.asarray(hd["right"]); U = np.asarray(hd["up"])
-p = o + u * R + v * U
+p = o + u * R + v * U + float(os.environ.get("BA_N", "0")) * np.asarray(hd["normal"])   # 4d: depth offset (temples)
 W = int(max(480, min(760, 2 * half * 45)))
 rows = []
 for k, path in enumerate(paths):

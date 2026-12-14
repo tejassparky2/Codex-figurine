@@ -1,0 +1,11 @@
+{
+ "groom": {
+  "thin_skin_mm2": 6.141,
+  "to_black_mm2": 6.139,
+  "not_connected_mm2": 0.002,
+  "cut_faces": 1017,
+  "caps_mm2": 0.0,
+  "THIN": 1.4,
+  "VMIN": 4.6
+ }
+}

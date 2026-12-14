@@ -1,0 +1,98 @@
+[
+ {
+  "stage": "s3 design (bindi, sindoor)",
+  "in": "ft.npz",
+  "out": "design.npz",
+  "changed_mm2": 3.031,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 3.0306,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 107
+ },
+ {
+  "stage": "s4 glasses by thickness",
+  "in": "design.npz",
+  "out": "glasses.npz",
+  "changed_mm2": 50.096,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 50.0959,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 0
+ },
+ {
+  "stage": "colour_cleanup",
+  "in": "glasses.npz",
+  "out": "clean.npz",
+  "changed_mm2": 19.93,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 0
+ },
+ {
+  "stage": "e1 earrings gold",
+  "in": "clean.npz",
+  "out": "ear.npz",
+  "changed_mm2": 13.512,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 0
+ },
+ {
+  "stage": "n4 pearl",
+  "in": "ear.npz",
+  "out": "pearl.npz",
+  "changed_mm2": 0.625,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 0
+ },
+ {
+  "stage": "g1 his brow mirror + slivers",
+  "in": "pearl.npz",
+  "out": "final.npz",
+  "changed_mm2": 3.545,
+  "outside_corridor_mm2": 0.0002,
+  "protected_changed_mm2": 2.6117,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 205
+ }
+]

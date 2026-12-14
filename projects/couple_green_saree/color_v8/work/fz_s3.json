@@ -1,0 +1,34 @@
+[
+ {
+  "stage": "l1 lash ends (both)",
+  "in": "s2final.npz",
+  "out": "l1.npz",
+  "changed_mm2": 2.67,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 2.5009,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 57
+ },
+ {
+  "stage": "c5 back-collar tooth",
+  "in": "l1.npz",
+  "out": "final.npz",
+  "changed_mm2": 1.021,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 81
+ }
+]

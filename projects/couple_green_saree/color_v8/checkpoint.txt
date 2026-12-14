@@ -132,3 +132,20 @@ STAGE 4b chain shipped to work/final_s4.npz (~12:50; stage-4 r3 kept as work/fin
   OPEN: R outer-corner notch (y-60), L brow tail 0.3-0.4 mm short of the clay ridge end (grey dot in lit y35/y60), rim white at the
   outer corner seen from e-35, groom fringe 0.093 mm black sliver (e+30) + y-35 wedge + 0.167 mm notch, groom wings (rejected),
   s5 whole body (s5_crease rejected), bride hairline IoU 0.739 -> 0.726.
+~13:18 STAGE 4d start (coordinator: groom temples+nape, groom wings via lid opening, bride L brow tail + R corner notch, body leaks per-window limits)
+~13:29 4d item1: temples crease min-cut (frame band 0.3) REJECTED (sideburn bottom pointed, notches: renders/s4d_REJECTED_crease_tL/tR.jpg); smooth_binary_contour 6/20 passes = too weak (boundary len L 20.90->20.85); 2D csmooth only (S4H_NOCREASE=1, band 0.3, frame band 0.3) on 7 windows ACCEPTED -> work/s4e5.npz (dropped tL2 ear spur, tL6 skin islands at the fringe, tR8 black specks at the ear top; small comps 0 -> 0). nape smooth_binary_contour 6 passes 1.35 halo, n<-15.5 v<-3 (the face front is ~n+4): +0.028/-0.039 mm2, boundary 11.95 -> 11.61 mm -> work/s4e6.npz
+~13:31 4d item2 groom wings by the clay lid opening (s4d_gwings2.py): the crease watershed does not find his opening (opening 0.32 / 0.94 mm2 vs front white 1.28 / 1.26 mm2; probe renders/s4probe/gw2_eye_*.png) -> would turn 0.84 / 1.00 mm2 of front-visible white to skin: NOT APPLIED (rejected before cutting).
+~13:33 4d item3 bride L brow tail (s4d_browtail.py, raised clay beyond the painted end): +0.072 mm2 but it drew a thin black spike down the left edge, not the clay curl -> REJECTED (renders/s4d_ba_bride_browtailL_REJECTED.jpg). R outer-corner notch: not attempted (time box; owner's kurta decision first).
+~13:40 checkpoint: 4d items 1 done (temples csmooth + nape), 2 wings not applied, 3 brow tail rejected / R notch not attempted; now the owner's kurta green -> white (s4d_kurta.py): locating the 2.4 mm tongue; wavy strip = groom green comp 78.3 mm2 (u 12.8-20.9, z 64.6-119.1) touching the bride's green saree
+~13:37 4d kurta (owner): s4d_kurta.py -> work/s4e8.npz: the wavy groom-green strip on the bride-facing kurta edge (78.3 mm2) + the green spike at its top (1.98 mm2) -> white (80.27 mm2); the dhoti green in his LEFT front slit (164 mm2 above the hem) left as is (KU_TONGUE=1 would whiten it). render renders/s4d_ba_groom_kurta.jpg, _top.jpg
+~13:45 4d kurta accepted (s4e8, 80.27 mm2 green->white); body windows (s5d_driver, limits area<=2, no new comp, boundary not longer): 6 of 30 passed, z20_21 then rejected on the lit render (red notch) -> 5 accepted (all bride, <= 0.39 mm2 each) -> final_s5d.npz = final_s4.npz (4c kept as final_s4_4c.npz). parts rebuilding (check/parts_s4d.log)
+~13:47 coordinator: STOP new fixes (owner 'do what 0.4 nozzle / 0.16 layer can print'). NOT applied: his left-front kurta SLIT green above the hem (dhoti seen through the slit, u -16..-7, z 64.5-102.4, ~183 mm2; likely the owner's 'tongue') -> open item. Finishing parts, quick checks, m6, report.
+~13:50 4d WRAP: parts rebuilt from final_s4.npz (= final_s5d: 4c + temples + nape + kurta strip + 5 body windows; 4c kept as
+  work/final_s4_4c.npz). fz (check/fz_s4d.log): 0.0001 mm2 outside corridors, protected 0, eyes/brows/lips/nath frozen 0.
+  autocheck (check/leaks_*_s4d.log): groom 15 -> 16 (+ island black->skin 0.58 at his R temple a+9.5 b-1.5; black is one
+  piece in a 3 mm ball in 4c and 4d, csmooth removed a 0.295 skin island there), bride 25 -> 24 (z104 gold island gone).
+  m6 (check/m6_s4d): groom -45 lash 0.835 (4c) / 0.815 (4d), brow 0.986/0.985, hair 0.891/0.870 (eye paint unchanged);
+  bride at turn +15 / tilt -15: ALIGNMENT FAILED (p50 1.19 mm, agree 78 % for both 4c and 4d) -> no valid bride number.
+  r_lit set renders/s4d_*. Open-item print classification: check/s4d_open_leaks_class.json.
+  OPEN, PRINTS: his left-front kurta SLIT green above the hem (~183 mm2, u -16..-7, z 64.5-102.4; autocheck z100 green->white
+  2.4 mm strand = its tip = the owner's "tongue"), not fixed (found after the stop).

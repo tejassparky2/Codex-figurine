@@ -22,6 +22,11 @@ c, s = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
 objs = []; meta = []
 ncol = 3
 for i, (name, who, path) in enumerate(specs):
+    # 4d: per-object pose NAME@TILT,TURN (turn about Z first, then the tilt about X; the bride plan: @-15,15)
+    o_tilt, o_turn = tilt, 0.0
+    if "@" in name:
+        name, pose = name.split("@"); o_tilt, o_turn = (float(x) for x in pose.split(","))
+    c, s = math.cos(math.radians(o_tilt)), math.sin(math.radians(o_tilt))
     d = C.load(path)
     V, F, L = d["v"], d["f"], d["l"].astype(np.int64)
     ms = pymeshlab.MeshSet(); ms.add_mesh(pymeshlab.Mesh(V, F))
@@ -60,6 +65,9 @@ for i, (name, who, path) in enumerate(specs):
     hl = (dm < 0.5) & ~ez & ~br
     zone[:len(F)][hl] = 3
     # tilt about X (face up), centre on its own origin
+    if o_turn:
+        ct, st = math.cos(math.radians(o_turn)), math.sin(math.radians(o_turn)); mx, my = V2[:, 0].mean(), V2[:, 1].mean()
+        V2 = np.c_[mx + (V2[:, 0] - mx) * ct - (V2[:, 1] - my) * st, my + (V2[:, 0] - mx) * st + (V2[:, 1] - my) * ct, V2[:, 2]]
     Y = V2[:, 1] * c - V2[:, 2] * s; Z = V2[:, 1] * s + V2[:, 2] * c
     X = V2[:, 0]
     P = np.c_[X - X.mean(), Y - Y.mean(), Z - Z.min()]
@@ -67,7 +75,7 @@ for i, (name, who, path) in enumerate(specs):
     objs.append((P.astype(np.float32), F2.astype(np.int32), codes))
     off = 135.0 + ((i % ncol) - 1) * 45.0, 135.0 + ((i // ncol) - 1.0) * 50.0     # plate centre 135,135 (U1 270 x 270)
     meta.append(dict(name=name, who=who, src=str(path), faces=int(len(F2)), filled=int(len(F2) - len(F)),
-                     shift=[float(-X.mean()), float(-Y.mean()), float(-Z.min())], offset=list(off), tilt=tilt,
+                     shift=[float(-X.mean()), float(-Y.mean()), float(-Z.min())], offset=list(off), tilt=o_tilt, turn=o_turn,
                      bbox=[P.min(0).tolist(), P.max(0).tolist()], same_order=bool(same)))
     np.savez(out.parent / f"{name}_print.npz", v=P, f=F2, l=SLOT[lab], lab_full=lab, zone=zone)
 offsets = [tuple(m_["offset"]) for m_ in meta]

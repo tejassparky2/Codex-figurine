@@ -77,6 +77,8 @@ for name in ONLY:
     Hf = np.where(ok, Hm, np.nanmin(Hm)); cr = ndi.laplace(ndi.gaussian_filter(Hf, 0.06 * PPM))
     mk = np.zeros(Hm.shape, np.int32); mk[skin & ~band] = 1; mk[hair & ~band] = 2; mk[other] = 1
     Wh = watershed(cr, mk) == 2
+    if os.environ.get("S4H_NOCREASE") == "1":     # 4d: csmooth only (no min-cut): smooth the CURRENT A|B edge
+        Wh = hair
     # smoothed line (csmooth in 2D): blur-threshold of the min-cut mask (Gaussian SIG/2 mm), keeps the topology
     Sm = ndi.gaussian_filter(Wh.astype(np.float32), SIG / 2 * PPM) > 0.5
     Sm = np.where(band, Sm, hair)            # change only inside the band
@@ -120,4 +122,4 @@ for name in ONLY:
     cv2.imwrite(str(H0 / f"renders/s4probe/s5_{name}.png"), np.hstack(tl))
 z.update(v=V.astype(np.float32), f=F.astype(np.int32), l=L.astype(np.uint8), person=per.astype(np.int8), protect=prot)
 np.savez(OUT, **z)
-json.dump(rep, open(H0 / "work/s5_crease.json", "w"), indent=1)
+json.dump(rep, open(H0 / os.environ.get("S5_REP", "work/s5_crease.json"), "w"), indent=1)

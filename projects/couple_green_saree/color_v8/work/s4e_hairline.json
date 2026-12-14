@@ -1,0 +1,52 @@
+{
+ "groom_tL0": {
+  "to_black_mm2": 0.5201,
+  "to_skin_mm2": 0.4606,
+  "cut": 72
+ },
+ "groom_tL1": {
+  "to_black_mm2": 0.4065,
+  "to_skin_mm2": 0.5201,
+  "cut": 127
+ },
+ "groom_tL2": {
+  "to_black_mm2": 0.3157,
+  "to_skin_mm2": 0.3093,
+  "cut": 133
+ },
+ "groom_tR3": {
+  "to_black_mm2": 0.0045,
+  "to_skin_mm2": 0.4913,
+  "cut": 44
+ },
+ "groom_tR4": {
+  "to_black_mm2": 0.275,
+  "to_skin_mm2": 0.79,
+  "cut": 63
+ },
+ "groom_tL5": {
+  "to_black_mm2": 1.0786,
+  "to_skin_mm2": 0.0145,
+  "cut": 44
+ },
+ "groom_tL6": {
+  "to_black_mm2": 0.0811,
+  "to_skin_mm2": 1.0407,
+  "cut": 62
+ },
+ "groom_tR7": {
+  "to_black_mm2": 0.0,
+  "to_skin_mm2": 1.2329,
+  "cut": 33
+ },
+ "groom_tR8": {
+  "to_black_mm2": 0.0,
+  "to_skin_mm2": 0.4836,
+  "cut": 54
+ },
+ "groom_tR9": {
+  "to_black_mm2": 0.0,
+  "to_skin_mm2": 0.802,
+  "cut": 61
+ }
+}

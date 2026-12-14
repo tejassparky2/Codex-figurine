@@ -1,0 +1,11 @@
+{
+ "teeth_to_black_mm2": 0.0,
+ "slivers_to_black_mm2": 0.048,
+ "slivers_faces": 9,
+ "source_brow_2d_mm2": 2.822,
+ "mirrored_mm2_2d": 2.86,
+ "cut_faces": 191,
+ "black_before_mm2": 1.637,
+ "new_black_mm2": 3.185,
+ "to_skin_mm2": 0.453
+}

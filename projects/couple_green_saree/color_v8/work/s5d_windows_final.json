@@ -1,0 +1,63 @@
+{
+ "_note": "4d: accepted body windows of the limited pass (work/s5d_report_all.json) minus z20_21 (lit render: red notch bitten into the green tip, worse than before)",
+ "bride_strand_red_gold_z157_3": {
+  "who": "bride",
+  "p": [
+   -3.1,
+   -1.7,
+   157.1
+  ],
+  "a": 5,
+  "b": 3,
+  "half": 1.6,
+  "area": 0.67
+ },
+ "bride_strand_gold_red_z155_5": {
+  "who": "bride",
+  "p": [
+   -4.0,
+   -4.5,
+   155.2
+  ],
+  "a": 3,
+  "b": 5,
+  "half": 1.8,
+  "area": 0.83
+ },
+ "bride_strand_skin_red_z131_14": {
+  "who": "bride",
+  "p": [
+   -2.7,
+   -4.7,
+   131.4
+  ],
+  "a": 0,
+  "b": 5,
+  "half": 1.75,
+  "area": 0.57
+ },
+ "bride_island_gold_skin_z105_17": {
+  "who": "bride",
+  "p": [
+   26.9,
+   -20.3,
+   104.8
+  ],
+  "a": 3,
+  "b": 0,
+  "half": 1.6,
+  "area": 0.54
+ },
+ "bride_island_skin_green_z36_20": {
+  "who": "bride",
+  "p": [
+   -1.4,
+   0.4,
+   36.4
+  ],
+  "a": 0,
+  "b": 4,
+  "half": 1.6,
+  "area": 0.6
+ }
+}

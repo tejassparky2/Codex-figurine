@@ -1,0 +1,114 @@
+[
+ {
+  "stage": "adopt.sh planar lash (both)",
+  "in": "frozen_g1out.npz",
+  "out": "adopt_lash/whole_adopted.npz",
+  "changed_mm2": 3.731,
+  "outside_corridor_mm2": 0.0615,
+  "protected_changed_mm2": 2.6528,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0001
+  },
+  "unmatched_faces_gt_0p05mm": 116
+ },
+ {
+  "stage": "b3 her brows (hybD shape)",
+  "in": "adopt_lash/whole_adopted.npz",
+  "out": "b4.npz",
+  "changed_mm2": 1.49,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.7863,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 121
+ },
+ {
+  "stage": "d1 bindi circle",
+  "in": "b4.npz",
+  "out": "d1b.npz",
+  "changed_mm2": 0.048,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0445,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 569
+ },
+ {
+  "stage": "k1 clothes islands",
+  "in": "d1b.npz",
+  "out": "k1.npz",
+  "changed_mm2": 61.403,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 0
+ },
+ {
+  "stage": "c3 border smoothing",
+  "in": "k1.npz",
+  "out": "c3b.npz",
+  "changed_mm2": 170.488,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 15140
+ },
+ {
+  "stage": "k2 slivers",
+  "in": "c3b.npz",
+  "out": "k2.npz",
+  "changed_mm2": 0.598,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 0
+ },
+ {
+  "stage": "x1 her back-leg skin -> saree",
+  "in": "k2.npz",
+  "out": "final.npz",
+  "changed_mm2": 410.296,
+  "outside_corridor_mm2": 0.0,
+  "protected_changed_mm2": 0.0,
+  "frozen_changed_outside_corridor_mm2": {
+   "eyes+lash (bride)": 0.0,
+   "brows (bride)": 0.0,
+   "lips (bride)": 0.0,
+   "eyes (groom)": 0.0,
+   "nath": 0.0
+  },
+  "unmatched_faces_gt_0p05mm": 0
+ }
+]

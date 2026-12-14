@@ -1,0 +1,10 @@
+{
+ "iters": 60,
+ "pairs": {
+  "-14.35,7.68,172.69 p0 gold|white": {
+   "valid_vertices": 1339,
+   "cut_faces": 46,
+   "changed_mm2": 1.079
+  }
+ }
+}

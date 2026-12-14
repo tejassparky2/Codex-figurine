@@ -1,0 +1,43 @@
+{
+ "corridor_mm": 1.5,
+ "eyes": {
+  "groom eye_l": "no corner found",
+  "groom eye_r": "no corner found",
+  "bride eye_l": {
+   "outer": "u0",
+   "u_end": -1.557,
+   "u_corner": -1.351,
+   "corner_xyz": [
+    10.558,
+    -4.689,
+    175.128
+   ],
+   "fit": [
+    2.9734,
+    4.5363,
+    0.6356
+   ],
+   "cut_faces": 89,
+   "white_to_skin_mm2": 0.5478,
+   "skin_to_white_mm2": 0.0
+  },
+  "bride eye_r": {
+   "outer": "u1",
+   "u_end": 1.56,
+   "u_corner": 1.379,
+   "corner_xyz": [
+    21.139,
+    -5.445,
+    175.38
+   ],
+   "fit": [
+    2.9562,
+    -4.7358,
+    0.8841
+   ],
+   "cut_faces": 76,
+   "white_to_skin_mm2": 0.5361,
+   "skin_to_white_mm2": 0.0
+  }
+ }
+}

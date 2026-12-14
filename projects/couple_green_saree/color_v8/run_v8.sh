@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # color_v8 chain (T7: one chain script, numbers at the top of each step script).  From the repo root:
-#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|parts|p3
+#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|s4d|parts|p3
 # ring: n1 ring faces -> n2 remove + fair | nath: n3 designed nath (manifold union) | label: s1 graph cut (texture)
 # whole: s2 lift + mouth rules + contour split | face: face_trace semi_real (eyes, brows, hairline)
 # design: s3 bindi + sindoor, s4 glasses by thickness | clean: s6 cfg + colour_cleanup | ear: e1 earrings all gold
@@ -62,6 +62,20 @@ if run s4; then "$PY" $C/s4_frame.py $W/final.npz $W/s4_0.npz
   "$PY" $C/s4b_fringefill.py $W/s4c0.npz $W/s4c.npz groom             # 4b: enclosed skin under his strands -> black
   S4H_ONLY=bride_rtemple,bride_rtemple2,groom_fringe "$PY" $C/s4_hairline.py $W/s4c.npz $W/s4d.npz   # + groom_fringe crease cut (4b)
   "$PY" $C/s4_done.py $W/s4d.npz $W/final_s4.npz; fi
+# s4d (stage 4d, 2026-12-14): his temples = 2D csmooth only (S4H_NOCREASE, frame faces + 0.3 mm band excluded; the crease
+#   min-cut REJECTED: pointed sideburn, notches), 7 of 10 windows (tL2 ear spur, tL6 fringe islands, tR8 ear specks dropped);
+#   his nape = smooth_binary_contour 6 passes 1.35 mm halo; owner: kurta green strip facing the bride -> white (s4d_kurta);
+#   body windows with per-window limits (s5d_driver: area <= 2 mm2, no new component, boundary length must not rise).
+#   REJECTED in 4d (not in the chain): groom eye wings by the lid opening (s4d_gwings2), bride L brow tail (s4d_browtail).
+if run s4d; then cp -n $W/final_s4.npz $W/final_s4_4c.npz
+  S4H_NOCREASE=1 S4H_FRAMEBAND=0.3 S4H_BAND=0.3 S4H_WINS=$W/s4d_temple_wins.json S4H_REP=$W/s4d_temples.json \
+    S4H_ONLY=groom_tL0,groom_tL1,groom_tR3,groom_tR4,groom_tL5,groom_tR7,groom_tR9 "$PY" $C/s4_hairline.py $W/s4d.npz $W/s4e5.npz
+  "$PY" $C/s4d_smooth.py $W/s4e5.npz $W/s4e6.npz groom nape 6 1.35
+  "$PY" $C/s4d_kurta.py $W/s4e6.npz $W/s4e8.npz
+  "$PY" $C/s4_done.py $W/s4e8.npz $W/final_s4d.npz
+  "$PY" $C/s5d_driver.py $W/final_s4d.npz $W/final_s5d.npz $W/s5_windows.json && cp $W/s5d_report.json $W/s5d_report_all.json
+  "$PY" $C/s5d_driver.py $W/final_s4d.npz $W/final_s5d.npz $W/s5d_windows_final.json   # minus z20_21 (lit render: notch)
+  cp $W/final_s5d.npz $W/final_s4.npz; fi
 # s5 (whole-body leaks by the clay): s5_crease.py (s4_hairline generalised to any label pair, windows work/s5_windows.json
 # from the leak list) REJECTED 2026-12-14: edges more jagged at z110/z115/z136 and z150 alone turned a bead row red
 # (2.66 mm2) -> not in the chain (work/final_s5_REJECTED_*.npz).

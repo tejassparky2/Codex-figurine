@@ -155,6 +155,38 @@ if os.environ.get("FZ_SET") == "s4":
               ("s4b his enclosed fringe skin", "s4c0.npz", "s4c.npz", corr_s4strand),
               ("s4 hairline windows (+his fringe)", "s4c.npz", "s4d.npz", corr_s4hl),
               ("s4 whole: final -> final_s4", "final.npz", "final_s4.npz", corr_s4all)]
+def corr_4dtemple(A):   # 4d: his accepted temple csmooth windows (work/s4d_temple_wins.json, HALF 2.6 mm -> 3.7 mm ball)
+    wj = json.load(open(W / "s4d_temple_wins.json")); m = np.zeros(len(A["c"]), bool)
+    for k in ("groom_tL0", "groom_tL1", "groom_tR3", "groom_tR4", "groom_tL5", "groom_tR7", "groom_tR9"):
+        m |= (A["per"] == 0) & (np.linalg.norm(A["c"] - np.asarray(wj[k][1], float), axis=1) < 3.7)
+    return m
+
+
+def corr_4dnape(A):     # 4d: his nape region of s4d_smooth.py (n < -15.5, v < -3) + 1.35 mm halo
+    u, v, n, D = hf(A["c"], "groom")
+    return (A["per"] == 0) & (n < -15.5 + 1.4) & (v < -3 + 1.4)
+
+
+def corr_4dkurta(A):    # 4d: his kurta edge facing the bride (u > 12 in his head frame, z 60-125)
+    u, v, n, D = hf(A["c"], "groom")
+    return (A["per"] == 0) & (u > 12) & (A["c"][:, 2] > 60) & (A["c"][:, 2] < 125)
+
+
+def corr_4dbody(A):     # 4d: accepted body windows of work/s5d_report.json (ball half + 0.4 mm)
+    wj = json.load(open(W / "s5_windows.json")); rp = json.load(open(W / "s5d_report.json")); m = np.zeros(len(A["c"]), bool)
+    for k, r in rp.items():
+        if str(r.get("result", "")).startswith("ACC"):
+            w = wj[k]; m |= (A["per"] == (0 if w["who"] == "groom" else 1)) & (np.linalg.norm(A["c"] - np.asarray(w["p"]), axis=1) < float(w.get("half", 1.6)) + 0.45)
+    return m
+
+
+if os.environ.get("FZ_SET") == "s4d":
+    STAGES = [("4d his temples (csmooth)", "s4d.npz", "s4e5.npz", corr_4dtemple),
+              ("4d his nape (smooth_binary)", "s4e5.npz", "s4e6.npz", corr_4dnape),
+              ("4d kurta green -> white", "s4e6.npz", "s4e8.npz", corr_4dkurta),
+              ("4d body windows (limits)", "final_s4d.npz", "final_s5d.npz", corr_4dbody),
+              ("4d whole: final_s4_4c -> final_s4", "final_s4_4c.npz", "final_s4.npz",
+               lambda A: corr_4dtemple(A) | corr_4dnape(A) | corr_4dkurta(A) | corr_4dbody(A))]
 FROZEN = {"eyes+lash (bride)": ("bride", 0, 6.5, -2.2, 1.6), "brows (bride)": ("bride", 0.3, 7.5, 1.6, 4.8),
           "lips (bride)": ("bride", 0, 3.6, -8.2, -5.9), "eyes (groom)": ("groom", 0, 6.5, -2.2, 1.6),
           "nath": None}
@@ -182,4 +214,4 @@ for name, a, b, corr in STAGES:
          "unmatched_faces_gt_0p05mm": int((d > 0.05).sum())}
     rep.append(r)
     print(f"{name:32s} {tot:11.3f} {out:21.4f} {('-' if pr is None else f'{pr:.4f}'):>22s} {fz}")
-json.dump(rep, open(W / (f"fz_{os.environ['FZ_SET']}.json" if os.environ.get("FZ_SET") in ("s2", "s3", "s4") else "fz.json"), "w"), indent=1)
+json.dump(rep, open(W / (f"fz_{os.environ['FZ_SET']}.json" if os.environ.get("FZ_SET") in ("s2", "s3", "s4", "s4d") else "fz.json"), "w"), indent=1)

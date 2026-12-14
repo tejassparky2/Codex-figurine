@@ -1,0 +1,141 @@
+{
+ "bride_strand_red_gold_z157_3": {
+  "before": {
+   "comps": {
+    "5": 1,
+    "3": 1
+   },
+   "blen": 2.886
+  },
+  "tries": {
+   "crease": {
+    "area": 0,
+    "ok": false,
+    "why": "no change"
+   },
+   "csmooth": {
+    "area": 0.0,
+    "comps": {
+     "5": 1,
+     "3": 1
+    },
+    "blen": 2.886,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (csmooth)"
+ },
+ "bride_strand_gold_red_z155_5": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "5": 1
+   },
+   "blen": 2.945
+  },
+  "tries": {
+   "crease": {
+    "area": 0.248,
+    "comps": {
+     "3": 1,
+     "5": 1
+    },
+    "blen": 4.044,
+    "ok": false,
+    "why": [
+     "boundary 2.94 -> 4.04 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.028,
+    "comps": {
+     "3": 1,
+     "5": 1
+    },
+    "blen": 2.996,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (csmooth)"
+ },
+ "bride_strand_skin_red_z131_14": {
+  "before": {
+   "comps": {
+    "0": 1,
+    "5": 1
+   },
+   "blen": 4.294
+  },
+  "tries": {
+   "crease": {
+    "area": 0.142,
+    "comps": {
+     "0": 1,
+     "5": 1
+    },
+    "blen": 5.015,
+    "ok": false,
+    "why": [
+     "boundary 4.29 -> 5.01 mm"
+    ]
+   },
+   "csmooth": {
+    "area": 0.018,
+    "comps": {
+     "0": 1,
+     "5": 1
+    },
+    "blen": 4.312,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (csmooth)"
+ },
+ "bride_island_gold_skin_z105_17": {
+  "before": {
+   "comps": {
+    "3": 1,
+    "0": 2
+   },
+   "blen": 4.089
+  },
+  "tries": {
+   "crease": {
+    "area": 0.391,
+    "comps": {
+     "3": 1,
+     "0": 2
+    },
+    "blen": 3.713,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (crease)"
+ },
+ "bride_island_skin_green_z36_20": {
+  "before": {
+   "comps": {
+    "0": 1,
+    "4": 1
+   },
+   "blen": 5.45
+  },
+  "tries": {
+   "crease": {
+    "area": 0.047,
+    "comps": {
+     "0": 1,
+     "4": 1
+    },
+    "blen": 5.433,
+    "ok": true,
+    "why": []
+   }
+  },
+  "result": "ACCEPTED (crease)"
+ }
+}

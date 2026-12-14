@@ -1,0 +1,17 @@
+{
+ "bride_rtemple": {
+  "to_black_mm2": 0.1365,
+  "to_skin_mm2": 0.1166,
+  "cut": 111
+ },
+ "bride_rtemple2": {
+  "to_black_mm2": 0.0002,
+  "to_skin_mm2": 0.3157,
+  "cut": 175
+ },
+ "groom_fringe": {
+  "to_black_mm2": 0.6403,
+  "to_skin_mm2": 0.009,
+  "cut": 88
+ }
+}

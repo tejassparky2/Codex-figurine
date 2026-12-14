@@ -1,0 +1,16 @@
+{
+ "eye_l_3d": {
+  "r": 1.369,
+  "opening_mm2": 0.315,
+  "white_front_mm2": 1.28,
+  "white_front_outside_mm2": 1.251,
+  "would_skin_mm2": 0.8434
+ },
+ "eye_r_3d": {
+  "r": 1.362,
+  "opening_mm2": 0.936,
+  "white_front_mm2": 1.257,
+  "white_front_outside_mm2": 0.997,
+  "would_skin_mm2": 1.0033
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "bride_L": {
+  "plateau_mm": 0.162,
+  "pad_area_2d_mm2": 3.893,
+  "length_mm": 6.74,
+  "mean_w_mm": 0.578,
+  "max_w_mm": 0.7,
+  "old_brow_mm2": 5.696,
+  "new_brow_mm2": 4.74,
+  "cut_faces": 326,
+  "to_skin_faces": 417
+ },
+ "bride_R": {
+  "plateau_mm": 0.093,
+  "pad_area_2d_mm2": 4.354,
+  "length_mm": 6.54,
+  "mean_w_mm": 0.666,
+  "max_w_mm": 0.88,
+  "old_brow_mm2": 7.383,
+  "new_brow_mm2": 5.062,
+  "cut_faces": 315,
+  "to_skin_faces": 273
+ }
+}

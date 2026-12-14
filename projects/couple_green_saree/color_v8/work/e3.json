@@ -1,0 +1,28 @@
+{
+ "R_mm": 0.06,
+ "eye_r_mm": 3.0,
+ "eyes": [
+  [
+   "bride",
+   "eye_r_3d"
+  ],
+  [
+   "groom",
+   "eye_l_3d"
+  ],
+  [
+   "groom",
+   "eye_r_3d"
+  ]
+ ],
+ "labels": [
+  "black"
+ ],
+ "changed": {
+  "black": {
+   "faces": 1014,
+   "mm2": 1.591,
+   "left": 6
+  }
+ }
+}

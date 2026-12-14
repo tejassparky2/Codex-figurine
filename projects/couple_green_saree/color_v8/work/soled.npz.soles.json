@@ -1,0 +1,24 @@
+{
+ "before": {
+  "footprint_mm2": 937.6,
+  "contact_mm2": 399.2,
+  "contact_share": 0.426,
+  "flat_enough": false,
+  "cut_mm_for_80pct": 0.6
+ },
+ "cut_mm": 1.0,
+ "forced": true,
+ "after": {
+  "footprint_mm2": 1064.4,
+  "contact_mm2": 938.4,
+  "contact_share": 0.882
+ },
+ "faces": 2185482,
+ "cap_faces": 2541,
+ "cap_mm2": 727.4,
+ "loops": 10,
+ "open_edges": 0,
+ "bodies": 1,
+ "open_before": 0,
+ "ok": true
+}
