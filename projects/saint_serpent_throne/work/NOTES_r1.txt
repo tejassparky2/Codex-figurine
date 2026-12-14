@@ -1,0 +1,51 @@
+saint_serpent_throne r1 (worker, 2026-12-14 ~20:40-23:00). Renders only: no export, no READY, no slice.
+Height 150 mm (owner via coordinator; was 200). Scale is applied once, at load (s0_load.py height=150).
+
+CHAIN (work/, run in this order, python = e3d venv)
+  s0_load.py      GLB -> print frame 150 mm, per-face texture (wedge UVs, 4 samples; glbread factor is 0-255 -> /255), weld
+                  1,976,898 faces / 988,385 verts, 0 open edges, 0 non-manifold, 1 body -> no convert, no simplify
+  s1_seed.py      first labels by nearest texture prototype (Lab) -> split seeds
+  s2_split.py 7.0 4 parts by manifold3d booleans (exact; shared cut surface):
+                  serpent + pot = Voronoi of the labelled surface (phi = d_other - d_part, 0.4 mm grid, marching cubes),
+                  seat-base = plane z 7.0 (lowest robe hem bottom z 7.17-7.41; lower tier vertical up to ~7.5, then
+                  the rounded step 8-11 mm). 156 stray saint bodies (506 mm3: hood stripes / strand sides behind him)
+                  moved into the serpent; 23 serpent slivers 0.23 mm3 dropped.
+                  NOTE manifold3d: do NOT call as_original() (it resets face_id); caps = run_original_id != the model's.
+  s3_label.py     per-part alpha-expansion graph cut (seated_sweatshirt_mala s1_label method), allowed colours per part
+  s4_cleanup.py   scripts/colour_cleanup.py (specks 0.5 / 1.0 mm2 face box, eye boxes protected) + autocheck
+  s7_fix.py       skin below z 45 -> neighbour (684 mm2 shadow skin on the cushion foot), thumb-tip orange -> skin
+                  (17.8 mm2 texture bleed). REVERTED: brown->hem colour at the cut (painted an orange line on the plinth).
+  s5_plan.py      pause_plan slot_ranges / band_counts / assign_heads_min_pauses / count_stops at -45 and 0
+  s6_marks.py     face-mark widths at 150 mm;  s9_fit.py exact pairwise overlap;  s8_renders.py renders/r1_*
+  final_<part>.npz = the r1 result (saint = fix_saint.npz, serpent = clean_serpent.npz, pot / base = one colour)
+
+PARTS (all watertight, 0 open edges, 1 body)
+  saint   1,057,736 faces, 255,124 mm3, z 7.0-130.9; outer: skin 29.7 %, orange 40.6 %, red 11.9 %, white 3.6 %,
+          black 15 mm2 (pupils), brown 14.2 % (plinth above the cut)
+  serpent   869,710 faces,  44,839 mm3; black 87.9 %, white 6.8 %, orange 5.3 %
+  pot        65,444 faces,   2,926 mm3; gold 100 %
+  base      125,530 faces,  32,052 mm3, 0-7.0 mm; brown 100 %
+  glue (exact manifold intersection): saint|serpent 0.000 mm3 (2,133 mm2 caps), saint|pot 0.000 (341 mm2),
+  saint|base 0.000 (4,924 mm2 flat plane), all other pairs 0.000 -> PASS. scripts/qa/glue_fit.py itself FAILS on this
+  4-part job (it expects every cap of A to meet B and one floor) and runs out of memory on saint|pot: s9_fit.py does
+  its decisive test per pair.
+
+PAUSE PLAN (4 heads, margin 0.3, min gap 1.0)
+  saint @-45: max 4 colours at one height; 2 swaps = 2 STOPS: T1 Dark Brown -> Pure White in 46.7-50.8 mm,
+              T4 Red -> Black (pupils) in 86.4-99.7 mm; T2 Orange, T3 Rust Copper.
+  saint @0  : 2 stops: brown -> white 18.8-20.2 mm (1.4 mm window), red -> black 94.8-109.3 mm.
+  serpent plate (serpent + pot) @-45 and @0: black / orange / white / gold, 0 stops, max 3 colours at one height.
+  The brief expected 1 stop on the saint: the 2nd stop comes from the brown plinth above the hem cut (owner rule 1c).
+
+FACE MARKS AT 150 mm (front-projected widths; curved sides read narrower than they are)
+  pupils 7.3 / 7.25 mm2, ~2.5 mm across, centres x -3.9 / +4.4 (symmetric about the face centre)
+  namam V + eye whites (one white mask, as the art) 197 mm2, median width 1.75 mm; tips taper (p10 0.58 mm)
+  namam orange centre stripe 42.7 mm2, width 1.94-2.21 mm
+  neck white band 93 mm2, median 1.75 mm (p10 0.84); neck orange stripes 8.2 / 7.4 / 6.4 mm2, median 1.35 / 1.83 /
+  1.05 mm, tapered ends p10 0.39-0.69 mm (tips only; no island < 0.5 mm2)
+  serpent: 25 white stripes 2A/P width 1.07-2.16 mm (median 1.57), 15 orange 1.81-2.05 mm, 0 islands < 0.5 mm2
+
+AUTOCHECK (report only): saint 337 findings, 47 on glue caps, 21 outer >= 0.5 mm2 (namam centre stripe seen edge-on
+  x6, hem tips meeting the cut x8 = 0.2 mm brown sliver below one layer pair, 4 at the back behind the serpent, 3 on
+  the body); serpent 300 findings, 42 outer >= 0.5 mm2 (white hood-stripe outlines at +-40 deg).
+NOT RUN: eye_rules.py (no head frames.json for this job; texture eyes), clay_check.py, B4 8-angle sweep, view_sawtooth.

@@ -1,0 +1,6 @@
+saint_serpent_throne worker checkpoint ~21:10 (30 min)
+- Height changed to 150 mm (coordinator, owner). GLB welded: 1,976,898 faces, 988,385 verts, 0 open edges, 0 non-manifold, 1 body (watertight, no convert needed). Bbox at 150: 105 x 59 x 150 mm, median edge 0.25 mm.
+- Texture is already near the palette (k-means clusters: black, orange, rust skin, dark brown base, red, white).
+- Geometry (slices): fan slab behind (y +17..+29 at 150), touches the head back + upper back; serpent strands are free columns at mid height, rest on the cushion back and plinth. Pot at x -37, free except its foot/side against the cushion. Plinth brown up to ~z 30; robe hems hang over the plinth front.
+- Split plan: Voronoi (distance-field) partition serpent seeds vs saint seeds inside a back box -> marching cubes -> manifold3d M∩R / M−R (exact, shared cut surface = 0 overlap); same for the pot; base = horizontal plane cut under the lowest hem.
+- Next: split, per-part graph-cut labels, cleanup/autocheck, pause plan, renders.

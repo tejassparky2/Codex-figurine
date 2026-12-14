@@ -3258,3 +3258,21 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   - Fragile: the same rows as before (earring drop balls, pallu #8 trapped touches).
 - Shared-script bug, not fixed: `scripts/orca_paint_decode.py` misses `<triangle paint_supports=... v1=...>` when the attributes come in a different order.
 - Open: the owner checks the CLEAN file; earrings get flush-cut supports + a drop of thin glue.
+
+## 2026-12-14 ~23:10 saint_serpent_throne r1 renders (150 mm)
+- Tripo H3.5 de7b1f5e (70 credits): 1.98 M faces, watertight as downloaded. Scaled to 150 mm once, at load.
+- Split with manifold3d, exact overlap per touching pair 0.000 mm³:
+  - saint;
+  - serpent fan, glued at the back;
+  - pot, a separate object on the serpent plate;
+  - a 7 mm base slab cut at z 7.0, just under the hems.
+  - `scripts/qa/glue_fit.py` cannot handle a 4-part split (it expects one shared floor, and hits a memory error on saint|pot). To generalise.
+- Colour, one pass per part:
+  - a graph cut snaps each part to the palette, then colour_cleanup and autocheck;
+  - 684 mm² of skin in the cushion shadow fixed, and the orange thumb tip fixed;
+  - the face comes from Tripo's own eyes and marks;
+  - the namam tips and neck-stripe ends taper below 0.8 mm (proposal: widen the ends only, not applied).
+- Pause plan: saint at -45° has 2 stops (T1 Dark Brown -> White at 46.7-50.8 mm; T4 Red -> Black at 86.4-99.7 mm); serpent plate with the pot has 0.
+- Renders: `renders/r1_hero.jpg`, `r1_turnaround.jpg`, `r1_face.jpg`, `r1_art_vs_model.jpg`, `r1_part_*.jpg`.
+- Chain `work/s0_load.py .. s9_fit.py`; notes in `work/NOTES_r1.txt`.
+- The worker took 2 h 20 against a 75 min time box. This is why the reusable auto_colour and wrong_colour tools are being built.
