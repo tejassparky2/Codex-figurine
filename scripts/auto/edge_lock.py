@@ -313,7 +313,7 @@ def edge_lock(P, protect=None, zone=None, band=0.6, snap=0.17, sigma=0.3, drift=
     return L, c
 
 
-def repair_report(P, L_in, L_out, L_true, faults=None, zone=None, tol=0.5):
+def repair_report(P, L_in, L_out, L_true, faults=None, zone=None, tol=0.5, c=None, print_tol=0.2):
     A = P.area
     m = np.ones(len(A), bool)
     if zone is not None:
@@ -321,6 +321,15 @@ def repair_report(P, L_in, L_out, L_true, faults=None, zone=None, tol=0.5):
         m = ((P.cent >= z[:, 0]) & (P.cent <= z[:, 1])).all(1)
     rep = dict(wrong_before_mm2=float(A[m & (L_in != L_true)].sum()), wrong_after_mm2=float(A[m & (L_out != L_true)].sum()),
                changed_mm2=float(A[L_in != L_out].sum()))
+    if c is not None:
+        # PRINT-RESOLUTION view (owner: only faults a 0.4 mm nozzle prints count): a face that differs from the
+        # accepted paint but lies within print_tol mm of the accepted edge is an edge shift nobody can see.
+        dt = band_of(c, L_true, print_tol)[0]
+        deep = m & ~(np.isfinite(dt) & (dt <= print_tol))
+        rep["print_tol_mm"] = print_tol
+        rep["wrong_before_printable_mm2"] = float(A[deep & (L_in != L_true)].sum())
+        rep["wrong_after_printable_mm2"] = float(A[deep & (L_out != L_true)].sum())
+        rep["damage_printable_mm2"] = float(A[deep & (L_out != L_true) & (L_in == L_true)].sum())
     if faults:
         tree = cKDTree(P.cent)
         nearf = np.zeros(len(A), bool); rows = []
@@ -374,9 +383,11 @@ def main(argv=None):
         faults = None
         if a.faults:
             faults = json.loads(Path(a.faults).read_text())["classes"][a.cls]["faults"]
-        r = repair_report(P, P.L, L, Lt, faults, zone)
+        r = repair_report(P, P.L, L, Lt, faults, zone, c=c)
         rep["repair"] = {k: v for k, v in r.items() if k != "faults"}; rep["repair_faults"] = r.get("faults")
         s = f"  REPAIR: wrong {r['wrong_before_mm2']:.2f} -> {r['wrong_after_mm2']:.2f} mm2"
+        s += (f" (printable, > {r['print_tol_mm']} mm from the accepted edge: {r['wrong_before_printable_mm2']:.2f} -> "
+              f"{r['wrong_after_printable_mm2']:.2f}, new damage {r['damage_printable_mm2']:.2f})")
         if faults:
             s += (f"; faults repaired {r['repaired_share']:.2f} of the area, {r['faults_fixed_ge_80']}/{r['n_faults']} "
                   f"fixed >= 80 %; collateral {r['collateral_mm2']:.2f} mm2 away + {r['collateral_near_mm2']:.2f} near")

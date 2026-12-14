@@ -131,3 +131,29 @@ edge_lock.py texture safeguards (both default OFF), face zone, stay 5:
   BOTH the Pixar bride and the semi-real saree bride.  Accepted faces are designed, not textured.  Texture evidence
   must not drive face edges (body: still to be measured).  Next: a richer CLAY edge signal (relief gradient at
   0.3-1 mm, as the proven brow scripts use in image space) as the pull for face edges.
+
+checkpoint 6 (2026-12-15 ~03:15)
+GRID (edge_lock as a blind repair tool, face zone, stopped at 83 runs because the answer was clear):
+  saree_bride, sum over the fault classes run: geometry snap  wrong 212.9 -> 244.0 mm2 (damage on accepted 6.5 per run)
+     smooth only 212.9 -> 209.1 (damage 0.84)   texture variants 212.9 -> 676..1023 (damage 69..102)
+  saree_groom: geometry 110.1 -> 148.9, smooth only 110.1 -> 122.0, texture 110.1 -> 629
+  -> DEAD as a blind repair tool: every variant adds more wrong paint than it removes, except plain smoothing (~0).
+     Kept: edge_lock --no-snap (smoothing) as a safe polish; its damage on a clean model is below print resolution.
+WHICH CLAY SIGNAL DO ACCEPTED FACE EDGES SIT ON?  share of accepted face-edge length above the signal's 90th
+  percentile (chance = 0.10): saree_bride dihedral .01-.14, relief gradient .17-.18; cgs_bride .07-.13 / .16-.24.
+  Proud-ness (relief vs a 0.5-2 mm smoothed surface) AUC vs skin: black .51-.63, gold .52-.78, white .26-.42.
+  -> generic clay signals do NOT place face edges on these sculpts (smooth faces; features were designed).
+WHERE IS THE FIRST PASS WRONG (auto_colour vs accepted)?  football 9.9 % of area wrong, 96 % of it in pieces >= 5 mm2
+  (40 pieces); cgs_bride 39.7 %, 99.6 % in 19 pieces (gown read as skin).  Edge shifts < 0.2 mm are only 4-6 % of it.
+NEW SCOREBOARD (owner: colour identity does not matter; regions + edges do):
+  scripts/qa/edge_score.py  boundary recall / precision / F at 0.2, 0.4, 0.8 mm vs the accepted paint, missing and
+     extra edge length, region accuracy after the best renaming of colours; whole / face zone / body.
+  scripts/qa/colour_bench.py  run ANY method command on every accepted figurine (never sees the truth), rank methods.
+  First numbers (first pass = auto_colour rule): football F@0.2 all .605 face .486 body .614 (846 mm of edge missing,
+     1216 mm extra); cgs_bride all .254 face .375 body .213; ML unary is WORSE on football (.531) and equal on cgs.
+NEW (experimental, default OFF): scripts/ml/edge_model.py learns P(accepted edge here) per mesh edge from clay +
+  texture cues (20 colour-name-free features), leave-one-figurine-out; auto_colour.py --edge-model uses 1 - P as the
+  cut price.  Rows + LOFO running.  selftest_spec 27/27 (6 new cases: edge_score, edge_lock --no-snap).
+PAST LESSONS survey (Opus): accepted edges came from RELIEF over a grey opening in a face frame (brow pad > 0.30 mm
+  over 2 mm, necklace > 0.07 mm over 1 mm disc), min-cut in a 3 mm band + csmooth sigma 0.35-0.5 for hairlines,
+  designed plane cuts where no crease; smoothing with shortest-boundary "destroyed eyebrows"; lash < 0.40 mm vanishes.

@@ -196,6 +196,9 @@ def main(argv=None):
     ap.add_argument("--check", help="OUT_DIR: run scripts/qa/wrong_colour.py on the result")
     ap.add_argument("--ml", nargs="?", const="default", help="learned per-face unary (scripts/ml/colour_model.py; "
                     "default model scripts/ml/models/colour_lgbm.txt, or a path).  Off by default until it wins on hold-out")
+    ap.add_argument("--edge-model", help="learned edge price (scripts/ml/edge_model.py model file); off by default")
+    ap.add_argument("--edge-mix", default="replace", choices=["replace", "min"], help="replace the crease price, or take the cheaper")
+    ap.add_argument("--edge-gamma", type=float, default=2.0, help="price = (1 - P(edge)) ** gamma")
     a = ap.parse_args(argv)
     t0 = time.time()
     z = np.load(a.inp)
@@ -264,8 +267,8 @@ def main(argv=None):
             allowed[sel(fb_), names.index(fb_["label"])] = False
     allowed[~allowed.any(1), allowed_l[0]] = True
     U = U * area[:, None]
+    sys.path.insert(0, str(ROOT / "scripts"))
     if a.ml:                                                   # learned unary (scripts/ml): P(label | texture, clay)
-        sys.path.insert(0, str(ROOT / "scripts"))
         from ml import colour_model as CM
         mdl = CM.load(a.ml if a.ml != "default" else None)
         style = R.get("style")
@@ -285,6 +288,13 @@ def main(argv=None):
     fa, fb, ev = meshops.face_adjacency(F, len(V))
     EL = np.linalg.norm(V[ev[:, 0]] - V[ev[:, 1]], axis=1)
     w = crease_weights(V, nrm, C, fa, fb, ev, lam)
+    if a.edge_model:                                           # learned edge price (scripts/ml/edge_model.py), default OFF
+        from ml import edge_model as EM
+        pe, geo = EM.predict(a.edge_model, V, F, rgb, hexes, log=lambda m: print(m, flush=True))
+        assert np.array_equal(geo[0], fa) and np.array_equal(geo[1], fb)
+        price = lam * EL * np.maximum((1.0 - pe) ** a.edge_gamma, 0.02)
+        w = np.minimum(w, price) if a.edge_mix == "min" else price
+        print(f"  learned edge price from {a.edge_model} ({a.edge_mix}, gamma {a.edge_gamma}; {time.time() - t0:.0f} s)", flush=True)
     lab_ = expand(U, w, fa, fb, allowed, allowed_l, a.passes, log=lambda m: print(f"{m}  ({time.time() - t0:.0f} s)", flush=True))
     lab_ = merge_specks(lab_, area, fa, fb, EL, K, allowed, a.speck)
     if "cap" in z.files and z["cap"].any():                     # glue caps take the nearest outer face's label

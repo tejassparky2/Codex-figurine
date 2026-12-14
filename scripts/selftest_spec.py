@@ -136,6 +136,37 @@ def main():
     check("gold patch is nearer gold", AP.test(img, m, pal, "gold", "skin")["share_a_nearer"] == 1.0)
     check("skin patch is nearer skin", AP.test(img, ~m, pal, "gold", "skin")["share_a_nearer"] == 0.0)
 
+    print("edge_score + edge_lock")
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "auto"))
+    import edge_score as ES
+    import edge_lock as ELK
+    P0 = Part(V, F, L)
+    r = ES.score(P0, L, L)["all"]
+    check("edge_score: a colouring scores 1.0 against itself", r["F@0.2"] == 1.0 and r["missing_mm@0.4"] == 0 and r["extra_mm@0.4"] == 0)
+    perm = np.array([1, 0, 2, 3, 4, 5, 6, 7])[: int(L.max()) + 1] if L.max() >= 1 else np.arange(int(L.max()) + 1)
+    r = ES.score(P0, L, perm[L])["all"]
+    check("edge_score: renaming the colours changes nothing", r["F@0.2"] == 1.0 and r["region_acc_renamed"] > 0.999,
+          f"F {r['F@0.2']:.3f} regions {r['region_acc_renamed']:.3f} labels {r['label_acc']:.3f}")
+    zs = np.load(tmp / "inj" / truth["classes"]["strand"]["file"])["l"].astype(np.int64)
+    r = ES.score(P0, L, zs)["all"]
+    check("edge_score: strands are EXTRA edge length, nothing missing", r["extra_mm@0.4"] > 1.0 and r["precision@0.2"] < 1.0
+          and r["recall@0.2"] > 0.97, f"extra {r['extra_mm@0.4']:.1f} mm, P {r['precision@0.2']:.3f}, R {r['recall@0.2']:.3f}")
+    zd = np.load(tmp / "inj" / truth["classes"]["deleted"]["file"])["l"].astype(np.int64)
+    r = ES.score(P0, L, zd)["all"]
+    check("edge_score: a deleted part is MISSING edge length", r["missing_mm@0.4"] > 1.0 and r["recall@0.2"] < 1.0,
+          f"missing {r['missing_mm@0.4']:.1f} mm")
+    quiet = lambda *a_, **k_: None
+    zj = np.load(tmp / "inj" / truth["classes"]["jitter"]["file"])["l"].astype(np.int64)
+    Pj = Part(V, F, zj)
+    Lk, cx = ELK.edge_lock(Pj, do_snap=False, log=quiet)
+    rb = ELK.repair_report(Pj, zj, Lk, L, truth["classes"]["jitter"]["faults"], c=cx)
+    check("edge_lock --no-snap: a jagged edge gets nearer the accepted one", rb["wrong_after_mm2"] < rb["wrong_before_mm2"],
+          f"{rb['wrong_before_mm2']:.2f} -> {rb['wrong_after_mm2']:.2f} mm2")
+    Lg_, cg_ = ELK.edge_lock(P0, do_snap=False, log=quiet)
+    rg = ELK.repair_report(P0, L, Lg_, L, c=cg_)
+    check("edge_lock --no-snap: a clean colouring has no printable damage", rg["damage_printable_mm2"] < 0.05,
+          f"{rg['damage_printable_mm2']:.3f} mm2 printable, {rg['wrong_after_mm2']:.2f} mm2 in all")
+
     if "--big" in sys.argv:
         print("timing, 2 M faces")
         Vb, Fb, Lb = sheet(n=1000, h=0.1)
