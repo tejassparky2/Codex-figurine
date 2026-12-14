@@ -166,3 +166,36 @@ STAGE 4b chain shipped to work/final_s4.npz (~12:50; stage-4 r3 kept as work/fin
   "already on the crease", needs a C6 relief lock); autocheck bride 24 -> 27 (+3 = the thin r1g lash / white wedges, design).
   Sheets: renders/p_cmp_bride_face.jpg, p_cmp_bride_neck.jpg, p_cmp_bride_ear.jpg, p_cmp_bride_temple.jpg,
   p_cmp_groom_face.jpg, port_face_bride_lit.jpg (+ r_lit set port_*), probes renders/s4probe/f*_neck*.jpg, k7_ear.jpg, k7_temple.jpg.
+
+checkpoint 14:37 (q-round: coordinator "EYES TOO SMALL" + "TEMPLE / SIDE HAIR PAINTED SKIN")
+- A eyes: clay opening re-measured on the crease map (port_r1g/q_measure.py -> work/port/q_eyes_clay.png): inner crease
+  ring tips L a -5.35..-2.45, R 2.78..5.40 (2.90 / 2.62 mm; the old 2.996/2.467 were from the s4 white paint).
+  pg1 env PORT_EYES (corners 0.15 mm past the ring tips: rendered tips pinch) + SH_IN/SH_OUT 0 + LASH_OUT 0.50 +
+  PORT_EXT_DEG 12 (outer lift like r1j).  White W / iris distance at y0 (q_eyestat.py): r1j 0.356/0.356, old port
+  0.269/0.259, NEW 0.347/0.329 (-2.5 % / -7.6 %).  iris 0.45 W, hidden 17 %.  Sheet renders/q2_head_bride.jpg,
+  renders/q2_eyes_bride.jpg (work/port/q_g3.npz, NOT yet in final_s4).
+- B hair: probe port_r1j/q_hairprobe.py (side height maps, yaw 70): below the hair roll each temple has a sculpted
+  sideburn tongue bounded by creases (V apex at the ear top) left skin; next: watershed on the crease with hair seeds
+  in the tongue, skin seeds on the ear / ear front, add-only (skin -> black), csmooth.
+
+checkpoint 14:55 (q-round result, NOT committed)
+- A eyes final: PORT_EYES corners L -2.30/-5.53, R 2.62/5.58 (clay ring tips + 0.15), SH 0, LASH_OUT 0.50,
+  EXT_DN 0.30 + PORT_EXT_DEG 8 (lift), DEEP 0.35.  White W / iris distance (q_eyestat.py, y0 head sheet): r1j
+  0.356 / 0.356, old port 0.269 / 0.259, NEW 0.347 / 0.329 (-2.5 % / -7.6 %); white height 27 / 26 px vs r1j 26 / 28.
+  REJECTED on the way: EXT 12 deg / 0.50 mm (lash fragments on the lid roll at yaw 60-80, both eyes);
+  DEEP 1.0 (0.18 mm2 hidden faces on her left lid roll black = ragged streak at yaw -60/-80).
+- B hair: port_r1j/q_hair.py (k7 watershed, seeded; bride-only map: the groom head occludes her left temple, first
+  run mapped HIS ear).  Added black: her R (viewer-left) 9.48 mm2 (sideburn tongue to v -3.4 + strip along the
+  hairline crease), her L 6.41 mm2 (tongue), 0.70 mm2 hidden faces under the roll at u +11 (touch the hair).  New edge
+  on crease: median 7.4 / 6.7 (flat skin < 1.5).  Rejected: 3 ear-back silhouette wedges (0.42/0.33/0.23 mm2, not
+  seeded basins).  Specks: 0.02 mm2 black -> skin, 0.05 mm2 skin -> black (whole comps < 0.05 mm2 in the windows).
+- final_s4.npz = q (backup final_s4_port.npz).  Sheets: renders/q2_head_bride.jpg, q2_eyes_bride.jpg,
+  q2_eyeL_bride.jpg, q2_eyeR_bride.jpg, q2_temples_bride.jpg (y0 before | after per temple), q2_hairmap_{l,r}.png.
+  run_v8.sh stage q added.  Parts rebuild running.
+checkpoint 14:52: parts rebuilt 14:47 from final_s4 (= q_h3, verified identical): groom 1,189,416 / bride 1,507,956
+  faces, open edges 0, bodies 1, manifold, soles 88.4 / 87.9 %.  Groom labels unchanged; bride skin -22.05, black
+  +19.62, white +2.43 mm2.  Leaks (leaks.py, bride part): PORT 27 -> q 24 >= 0.5 mm2; the 3 left-eye black->skin
+  strands/islands are gone; white island 0.55 at a+3.2 = the designed inner white segment (PORT had 0.52 at a+4.9);
+  nath gold->skin 0.57 unchanged; nothing new at the temples.  NOTE: run_v8.sh was edited while `run_v8.sh parts`
+  ran; bash read on into the new q lines (q_seeds/q_prep/q_hair/q_hair_specks re-ran, identical outputs) and stopped
+  on the `fi` line: never edit a running bash script.  renders/q2_sides_bride.jpg = yaw 35/80/-60/-80.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # color_v8 chain (T7: one chain script, numbers at the top of each step script).  From the repo root:
-#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|s4d|port|parts|p3
+#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|s4d|port|q|parts|p3
 # ring: n1 ring faces -> n2 remove + fair | nath: n3 designed nath (manifold union) | label: s1 graph cut (texture)
 # whole: s2 lift + mouth rules + contour split | face: face_trace semi_real (eyes, brows, hairline)
 # design: s3 bindi + sindoor, s4 glasses by thickness | clean: s6 cfg + colour_cleanup | ear: e1 earrings all gold
@@ -107,6 +107,23 @@ if run port; then cp -n $W/final_s4.npz $W/final_s4_4d.npz; mkdir -p $W/port
   (cd $C/port_r1j && PORT_BALL=24 K7_WHO=bride "$PY" k7_crease_fix.py k7 k8 ../work/port/item3_spots_d.json)
   (cd $C && "$PY" p_item3_specks.py port_r1j/work/bride_k8.npz work/port/final_port3.npz 0.2 0.05)
   cp $W/port/final_port3.npz $W/final_s4.npz; fi
+# q (2026-12-14 14:25, owner re-circled the PORT face "Same what changed see hair see art see previous model"):
+#   A eyes too small: openings re-measured on the CLAY crease ring (port_r1g/q_measure.py), pg1 PORT_EYES = corners
+#     0.15 mm past the ring tips, SH 0, LASH_OUT 0.50, outer lift PORT_EXT_DEG 8 / EXT_DN 0.30 (12 / 0.50 left lash
+#     fragments on the lid roll at yaw 60-80), DEEP 0.35 (1.0 put 0.18 mm2 of hidden faces on her left lid roll black).
+#   B temple hair: port_r1j/q_hair.py = the k7 crease watershed with hair seeds in the sculpted sideburn tongue and
+#     skin seeds on the ear / ear front / cheek (q_seeds.py), add only, kept only on crease (median 7.4 / 6.7).
+if run q; then cp -n $W/final_s4.npz $W/final_s4_port.npz
+  (cd $C/port_r1g && export PORT_EYES='{"l":[-2.30,-0.13,-5.53,-0.12,-0.64],"r":[2.62,-0.13,5.58,-0.04,-0.55]}' \
+     SH_IN=0 SH_OUT=0 LASH_OUT=0.50 EXT_DN=0.30 PORT_EXT_DEG=8 PORT_RTOP=1.6 DEEP=0.35 \
+     && "$PY" pg1_design.py ../work/final_s4_port.npz ../work/port/q_f1.npz \
+     && "$PY" pg2_ball.py ../work/port/q_f1.npz ../work/port/q_f1_prot.npy ../work/port/q_f2.npz \
+     && "$PY" pg3_specks.py ../work/port/q_f2.npz ../work/port/q_f3.npz)
+  (cd $C/port_r1j && "$PY" q_seeds.py ../work/port/q_f3.npz ../work/port/q_seeds.json \
+     && "$PY" q_prep.py ../work/port/q_f3.npz ../work/port/q_f2_prot.npy r0 \
+     && PORT_BALL=18 "$PY" q_hair.py r0 r1 ../work/port/q_seeds.json)
+  (cd $C && "$PY" q_hair_specks.py work/port/q_f3.npz port_r1j/work/bride_r1.npz port_r1j/work/bride_r1_parent_prev.npy work/port/q_h3.npz 0.05)
+  cp $W/port/q_h3.npz $W/final_s4.npz; fi
 # s5 (whole-body leaks by the clay): s5_crease.py (s4_hairline generalised to any label pair, windows work/s5_windows.json
 # from the leak list) REJECTED 2026-12-14: edges more jagged at z110/z115/z136 and z150 alone turned a bead row red
 # (2.66 mm2) -> not in the chain (work/final_s5_REJECTED_*.npz).

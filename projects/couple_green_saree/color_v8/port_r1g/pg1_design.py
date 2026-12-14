@@ -62,6 +62,16 @@ DEEP = E("DEEP", 1.0)
 _WM = 0.5 * (2.996 + 2.467); _HL = 0.5 * (0.447 + 0.4675); _HU = E("PORT_HW", 0.375) * 0.90 * _WM - _HL
 EYES = {"l": dict(inner=(-2.483, -0.182), outer=(-5.479, -0.378), up=-0.280 + _HU, lo=-0.727),
         "r": dict(inner=(2.823, -0.200), outer=(5.290, -0.063), up=-0.1315 + _HU, lo=-0.599)}
+# PORT q-round (coordinator 14:25 "EYES TOO SMALL ... paint the eye to FILL that opening like r1j"): openings re-measured
+# on the CLAY crease map (port_r1g/q_measure.py: the inner crease ring = upper / lower lid margins on the eyeball, corners
+# = ring tips, interior extent + 0.2 mm), env PORT_EYES = json {"l": [ai, bi, ao, bo, lo], "r": [...]}; upper lid from
+# h/W PORT_HW x designed width (1 - SH_IN - SH_OUT) so the iris (IRIS_F W) stays ~17 % under it.
+if os.environ.get("PORT_EYES"):
+    _pe = json.loads(os.environ["PORT_EYES"])
+    _W = [abs(v[2] - v[0]) for v in _pe.values()]; _WM = float(np.mean(_W))
+    _HL = float(np.mean([0.5 * (v[1] + v[3]) - v[4] for v in _pe.values()]))
+    _HU = E("PORT_HW", 0.375) * (1 - SH_IN - SH_OUT) * _WM - _HL
+    EYES = {k: dict(inner=(v[0], v[1]), outer=(v[2], v[3]), up=0.5 * (v[1] + v[3]) + _HU, lo=v[4]) for k, v in _pe.items()}
 BROW_A = {"l": (E("IN_L", -2.25), E("TAIL_L", -7.0)), "r": (E("IN_R", 2.15), E("TAIL_R", 6.65))}
 if E("PORT_BROWS", 0) == 0:
     BROW_A = {}                                       # PORT: brows = r1j chain (port_r1j)   # r1g: inner end above the sculpted inner corner, tail outer corner + 0.25 W   # inner / tail end along a; r1f-2 (coordinator): tails end where the temple wrap starts (surface > ~45-50 deg, work/p12_wrap.py); was -6.25 / 6.12 (hooked at y+-35)
@@ -153,6 +163,8 @@ def main():
         arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(curve, axis=0), axis=1))]
         kk = int(np.searchsorted(arc, arc[-1] - 0.25))
         tan_o = curve[-1] - curve[kk]; tan_o /= np.linalg.norm(tan_o)
+        if os.environ.get("PORT_EXT_DEG"):          # PORT q-round: r1j outer end runs out along the lid fold, not down
+            th = math.radians(float(os.environ["PORT_EXT_DEG"])); tan_o = np.array([sg * math.cos(th), math.sin(th)])
         ext = curve[-1] + np.outer(np.linspace(0, EXT_DN, 40)[1:], tan_o)
         lc = np.r_[curve, ext]
         sm_ = np.clip((tt - 0.35) / 0.30, 0, 1); sm_ = sm_ * sm_ * (3 - 2 * sm_)
