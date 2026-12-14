@@ -16,7 +16,7 @@ SHELF = {
     "Matte Beige": "#B79A77",  # owner 2026-12-04: the "Tan" spool on the shelf IS PLA Matte Beige (light milk-brown);
                                # hex given by the owner 2026-12-08 (was the estimate #C9AE8F). Skin for dark-skinned clients.
     "Rust Copper": "#8D4931",  # owner 2026-12-11 (Kylo poodle coat): Numakers PLA+ Rust Copper, maker hex
-    "Army Green": "#4B5320",   # owner 2026-12-03 (bust shirt): on the shelf; hex = standard army green, OWNER CONFIRM swatch
+    "Army Green": "#4B5320",   # owner 2026-12-03 (bust shirt): on the shelf; hex = standard army green, OWNER CONFIRM swatch. 2026-12-14: the owner's dark green spool is WOL3D; photo looks bottle/teal green (~#233331 in dim light), NOT olive: measure the real swatch
 }
 SKIN_SLICER_HEX = "#E6BAA8"     # RULES 9.10 (OWNER TO CONFIRM)
 SKIN_PREVIEW_HEX = "#DEA485"    # RULES 9.10 (OWNER TO CONFIRM)
