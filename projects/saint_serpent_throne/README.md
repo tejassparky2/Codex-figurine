@@ -48,3 +48,9 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
   - `renders/chatgpt_serpent_armygreen.png`
 - Bellies stay Tan, the hood U marks stay White.
 - Serpent part palette: Black / Tan / White (3 heads; its eyes are black on black), or Army Green #4B5320 / Tan / White / Black.
+
+## Art round 5 (owner's own art `input/art_owner_v4.jpg`: black serpent with orange + white hood stripes, copper skin, orange robe, maroon borders with gold lines, wooden seat)
+- Owner: "This with colors we have". My local repaint + snap (`renders/owner_v4_shelf.png`) was refused: "Use chatgpt your edits not good".
+- ChatGPT (owner's account, Chrome) repaint in 8 spools -> `renders/saint_v4_chatgpt_spools.png`. Spools: Copper #8D4931, Orange #F9A800, Red #BB1D11, Silk Gold #EFC13A, Black, White, Dark Brown #4C2C21 seat, Grass Green leaves.
+- RULE learned: art repaints to shelf colours go through ChatGPT, not local recolour scripts.
+- Colour count, saint part: skin + orange + red + gold + white at chest height = 5 > 4 heads. Options: plain red borders (drop the gold lines) and orange marigolds, or a pause if the heights allow.
