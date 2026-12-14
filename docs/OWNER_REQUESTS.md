@@ -531,3 +531,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   - The diff between his paint and ours is the list of leaks we missed.
 - 18:05 correction: "Groom? It's already printing am asking about bride". The clean, leak-free, smooth-edge audit is for the BRIDE. Owner, 18:00: "I want perfect colored model with all edges smooth no jagged no color leaks zoom and check all spots with all checker".
 - 2026-12-14 21:00: "Better then doing hours days let's make imprisonment and advance on reusable script and reusable leak wrong color detector making each model own script and lot of agent time didn't worked good". Started building `scripts/qa/wrong_colour.py` (a reusable leak / halo / wrong-colour / jagged-edge detector) and then `scripts/auto/auto_colour.py` (texture -> palette labels in one command). Calibrated on the owner's own hand-paint fixes on the groom, the bride clean diff and the qa_az circles. The saint is the first job to run through them.
+- 2026-12-14 ~21:20 saint r1 renders: "Not bad at all just few fixes". The owner circled three spots:
+  1. orange on the lap-hand fingers;
+  2. both eyes, above, below and at the namam tip. Our reading: white only on the eyeball, lid rims in skin, a skin gap between the namam tip and the eyes;
+  3. a broken white/orange crescent on the outer-left serpent hood.
+  These go to round r2, fixing only those spots.
