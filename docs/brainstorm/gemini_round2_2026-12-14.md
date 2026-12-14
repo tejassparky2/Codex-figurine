@@ -81,3 +81,9 @@ it needs checking.
 6. **Turnaround art before Tripo** (front + side + back): the best upstream fix.
 - **Will NOT work:** neural fields / 3DGS texture recovery (blur, no hard widths); multi-view diffusion for projection
   (shifts features 1-3 mm).
+
+## Gemini round 3 (2026-12-14 afternoon): zip `sculpt_paint_round3`
+- Unpacked locally in `external/gemini_round3/` (git-excluded).
+- 1,872 lines of pure numpy/scipy: relief_seg (socket-safe base surface + relief), eyeball_fit (occluded sphere, lower-lid rule), hair_strands, surface_snake, sliver_gate (ignores input slivers, rejects only slivers created by the cut), paint_follows_clay QA, and a pipeline with locked layers and a regression lock.
+- Its own 7 synthetic tests (28k-face synthetic head) PASS on this PC; I ran them myself.
+- Trial running on the real couple heads: stage 3 (rejected by the owner) vs 4c (clay-traced). Is the check a usable gate?
