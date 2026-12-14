@@ -55,3 +55,24 @@ clay geometry --> sculpted parts (crease-bounded regions + SAM 2 parts) --> ONE 
 - Never train on remapped jobs (teal: the art showed teal, the print used Army Green) unless the remap is declared in JOB.yaml.
 - Print resolution is the bar (0.4 mm nozzle / 0.16 mm layer).
 - Keep every round.
+
+## Fable review (2026-12-15), accepted changes
+- **New first step: a NAMED-PART COLOUR SPEC per job.** A table: part name -> spool. A vision model drafts it from the art; the owner confirms it once, before colouring. It covers remaps (teal -> army green, cream saree -> gold), which no pixel source contains. Colouring then means "find the named part on the clay", and checking means "assert the spec".
+- M1 art projection: used only as a per-PART vote, never per face and never for edges.
+  - First, the 10-min kill test: in the cgs bride's gold area, are the art pixels nearer gold than skin (>= 80 %)?
+  - Better variant: render the textured mesh from 8-16 known cameras -> image-edit repaint in flat palette colours -> project back (no camera fitting).
+- Re-texture the Tripo mesh from palette-locked flat art (the Tripo texture tool; memory retexture-delight-paintcolor).
+- Semi-real faces: a MediaPipe landmark kit (verify the Apache licence) + a mm size table (strokes >= 0.45 mm, blobs >= 0.8 mm), calibrated with a printed face coupon. Jewellery decided in the art (exaggerate to a printable width or drop it).
+- Checker: spec assertions + INJECTED faults on accepted figurines (unlimited calibration data) + rule-vs-ML disagreement as an uncertainty map. This replaces the learned ranker.
+- Confirm UI: show the owner only the low-confidence parts; one click recolours a whole part; every click is saved as data.
+- Dropped / low: M6 own neural net (flat learning curve); MakerWorld (wrong domain for bridal semi-real); Objaverse.
+
+**Order:**
+1. Kill tests 2 (art pixels) and 3 (disagreement covers >= 70 % of circle area in <= 10 % of the surface): free, an afternoon.
+2. Per-part ceiling (1): retro-write the spec for the 13 jobs.
+3. Injected-fault gate (6).
+4. Re-texture from flat art (4).
+5. Face kit (5).
+6. Confirm UI (8).
+
+**Privacy:** customer art and models stay on the PC. Real-data experiments run locally; the cloud session works on code, docs and synthetic data. No Google Drive links of customer art to cloud sessions without the owner's explicit decision. The ChatGPT "Improve the model for everyone" setting should be OFF (the owner to check).
