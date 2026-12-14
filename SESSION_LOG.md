@@ -3457,3 +3457,18 @@ mala brow ends, moustache corner. So: usable as a fixer inside the face zone (br
 - Open on the bride: outer end of the left brow ragged; brows follow the faint texture so the tails are shorter than
   the accepted (designed) ones: owner to choose texture vs designed (PROVEN_METHODS C3).
 Running: bench rule_ff7 (all of the above) on 11 figurines + zoom sheets at 110 px/mm in W/zoom7/.
+
+### 2026-12-15 late night: bench rule_ff7 + brows
+- rule_ff7 (prerefine + hair label + lash cap + guard + two-pass cut), 11 figurines, truth = accepted paint: face F@0.4
+  .732 (ff5 .732, rule .711), face F@0.2 .578 (ff5 .584, rule .572). Flat: this truth cannot see the gain (it is circled
+  itself). Time 933 s for 11 (was 440): refining makes the meshes bigger (mala 104 s, teal 96 s, bride 37 s).
+- High zoom showed what the score did not: MALA brows came out in 6 shreds (texture brow = separate hair strands; the
+  per-triangle darkness test and clay_snap both followed the strands). Fixes: brow darkness blurred at brow scale
+  (0.12 mm) + 0.15 mm closing; per-triangle darkness gate removed; brows are now PROTECTED from clay_snap by default
+  (`--brow-clay` turns the old behaviour on); brows kept off edge-on surface by a facing test on the 0.3 mm-smoothed
+  surface. FAILED on the way: facing test per triangle (< -0.5) cut slits between sculpted strands (mala, teal).
+  Result (W/cv/zoom10_all.jpg): mala and teal brows are one solid smooth shape in the texture's place; bride brows solid.
+- OPEN: bride brow tails are ragged where they reach the hair at the temple; the face finder lists a hand as a second
+  "face" on teal and gown groom (nothing is painted there, but the zoom sheet shows it as face 0 on the groom);
+  moustache / beard are not part of the face step (mala moustache missing in the first pass); bindi, nose ring: not made.
+- selftest_spec 32/32 after all edits.

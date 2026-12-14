@@ -102,6 +102,7 @@ def find_faces(RD, E, P, rgb, det, mp, log=print):
     return found
 
 
+PROTECT_BROWS = True   # brows keep their smooth texture shape: clay_snap chased the strand valleys of sculpted brows (mala, teal: ragged)
 GATES = {}          # tag -> ("dark", L_skin, min_dL) | ("hair"|"skin", proto_skin, proto_hair): per-face texture test at lift time
 
 
@@ -333,7 +334,9 @@ def design_face(img, lab_img, ok, L, ppm, K, style, parts, a, rep):
             if ring.sum() < 50:
                 rep[f"brow_{side}"] = "skipped: no skin around"; continue
             Ls = np.median(Lab[..., 0][ring])
-            dark = Ls - ndi.gaussian_filter(Lab[..., 0], max(sig * 0.5, 1.0))
+            # darkness at BROW scale (0.12 mm blur): a brow drawn as separate hair strands is one shape, not shreds
+            # (mala: strand texture gave a brow in 6 pieces; the accepted one is a solid band)
+            dark = Ls - ndi.gaussian_filter(Lab[..., 0], max(sig * 0.5, 0.12 * ppm, 1.0))
             v = dark[reg]
             hi = np.percentile(v, 92)
             if hi < a.brow_min_dl:
@@ -341,7 +344,7 @@ def design_face(img, lab_img, ok, L, ppm, K, style, parts, a, rep):
                 blob = ndi.binary_erosion(poly, iterations=max(int(0.015 * iod_px), 1)); src = "landmark band (texture brow not visible)"
             else:
                 t = max(0.45 * hi, a.brow_min_dl * 0.6)
-                blob = _largest((dark > t) & reg, must=poly); src = f"texture darkness > {t:.1f} L"
+                blob = _largest(ndi.binary_closing((dark > t) & reg, iterations=max(int(0.15 * ppm), 1)) & reg, must=poly); src = f"texture darkness > {t:.1f} L"
                 if blob.sum() < 0.25 * poly.sum():
                     blob |= ndi.binary_erosion(poly, iterations=max(int(0.02 * iod_px), 1)); src += " + landmark band"
             if a.brow_shape == "band":
@@ -349,10 +352,8 @@ def design_face(img, lab_img, ok, L, ppm, K, style, parts, a, rep):
                 if band is not None:
                     blob = band; src += f"; designed band {t_mm:.2f} mm thick"
             blob = _smooth(ndi.binary_fill_holes(blob), sig, a.min_w * ppm) & ok
-            if a.brow_shape == "texture" and hi >= a.brow_min_dl:
-                GATES[f"brow_{side}"] = ("dark", float(Ls), 0.6 * float(t))
-            else:
-                GATES.pop(f"brow_{side}", None)
+            GATES.pop(f"brow_{side}", None)       # no per-triangle darkness test (it shredded strand brows); _lift keeps
+            #                                       brows off faces that are edge-on to the camera instead
             out.append((blob, bk, f"brow_{side}"))
             rep[f"brow_{side}"] = dict(area_mm2=round(float(blob.sum()) / ppm ** 2, 2), source=src, dL_p92=round(float(hi), 1))
     if "teeth" in parts:
@@ -389,8 +390,17 @@ def _lift(P, fr, ids, ok, shapes, L_new, protect, depth, labf=None, guard=None):
     dep_px = ndi.minimum_filter(dep_px, size=3)
     vis = ((P.cent[cand] - fr["centre"]) @ d - dep_px[px[:, 1], px[:, 0]]) < depth
     cand, px = cand[vis], px[vis]
-    n = 0
+    n = 0; facing = None
     for mask, lab, tag in shapes:
+        if tag.startswith("brow_"):
+            # brows stay off surface that is edge-on to the camera (the temple).  Facing is judged on the SMOOTHED surface
+            # (0.3 mm blur in the image): per-triangle normals cut slits between sculpted brow strands (mala, teal)
+            if facing is None:
+                fimg = np.where(ok, P.normal[np.clip(ids, 0, None)] @ d, 0.0)
+                wgt = ndi.gaussian_filter(ok.astype(float), 0.3 * fr["ppm"]) if "ppm" in fr else None
+                sgm = 0.3 * (fr["ppm"] if "ppm" in fr else ids.shape[1] / (2 * fr["half_w"]))
+                facing = ndi.gaussian_filter(fimg, sgm) / np.maximum(ndi.gaussian_filter(ok.astype(float), sgm), 1e-6)
+            mask = mask & (facing < -0.45)
         hit = mask[px[:, 1], px[:, 0]]
         hit[hit] = _gate(tag, labf, cand[hit])
         if guard is not None:
@@ -400,7 +410,7 @@ def _lift(P, fr, ids, ok, shapes, L_new, protect, depth, labf=None, guard=None):
         L_new[cand[hit]] = lab; n += int(hit.sum())
         # protected = designed shapes the clay has no line for (iris, catchlight, lash, teeth).  Brows, eye whites and
         # the hairline stay free: clay_snap moves their edges to the clay valley beside them
-        if protect is not None and not tag.startswith(("hairline", "brow_")) and not tag.endswith("_white"):
+        if protect is not None and not tag.startswith(("hairline",) if PROTECT_BROWS else ("hairline", "brow_")) and not tag.endswith("_white"):
             protect[cand[hit]] = True
     return n
 
@@ -546,7 +556,10 @@ def main(argv=None):
     ap.add_argument("--refine-edge", type=float, default=0.09, help="split face triangles longer than this, mm (0 = off)")
     ap.add_argument("--refine-levels", type=int, default=2); ap.add_argument("--refine-reach", type=float, default=1.7)
     ap.add_argument("--report"); ap.add_argument("--debug")
+    ap.add_argument("--brow-clay", action="store_true", help="let clay_snap move the brow edge to the clay pad (smooth pads only)")
     a = ap.parse_args(argv)
+    global PROTECT_BROWS
+    PROTECT_BROWS = not a.brow_clay
     import clay_parts as CP
     from qa_az.core import Palette
     t0 = time.time()
