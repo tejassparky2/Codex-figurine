@@ -1,6 +1,6 @@
 ---
 name: previews-normal-not-shadow
-description: "Send the normal flat-lit previews (render_outputs front/hero), not ambient-occlusion \"shadow\" renders; fix the model so it reads right in the normal render"
+description: "Send LIT 3D previews (filament colours + light/shade, rv mode lit), never unlit flat-colour (looks 2D) and never AO shadow; send the normal flat-lit previews (render_outputs front/hero), not ambient-occlusion \"shadow\" renders; fix the model so it reads right in the normal render"
 metadata:
   node_type: memory
   type: feedback
@@ -16,3 +16,7 @@ The owner said (2026-11-20, man_black_polo): "don't send shadow one, normal one 
 - Send the normal renders: `out/<name>-front.png` (the hero, see [[hero-render-recipe]]) and the face close-up.
 - If a feature only reads with shadows (a cut opening, a crease), colour it so it reads in the normal render too, but NEVER black inside a mouth (owner rule); for a mouth opening ask which colour.
 - AO renders are fine for my own checking, but don't send them.
+
+Update 2026-12-14 (couple green saree): the owner said of unlit flat-colour renders (rv.py mode "flat"): "Na renders you sent are 2d".
+- Customer/owner review renders = filament colours WITH plain light and shade (`rv.py` mode "lit"; `projects/couple_green_saree/color_v8/r_lit.py` makes hero + joined + faces + turnarounds).
+- Unlit "flat" renders are for my own label checks only, never the review set.
