@@ -791,6 +791,27 @@ def openness(P, E, findings, a):
             f["printable"] = False; f["hidden"] = True
 
 
+def ml_features(P, findings, pal, tex_lab, a):
+    """scripts/ml ranker features: detector numbers + clay at the finding + learned colour disagreement (texture)."""
+    from ml import colour_model as CM
+    from ml import fault_ranker as FR
+    from ml import features as FT
+    cpath = Path(a.ml_colour) if a.ml_colour else CM.MODEL_DIR / "colour_lgbm.txt"
+    Pcol = None
+    if tex_lab is not None and cpath.exists():
+        style = a.ml_style
+        if not style and a.job:
+            from pipeline import job as J
+            style = J.load(a.job).get("style", "pixar")
+        ctx = CM.Ctx(P.V, P.F, None, list(pal.hexes), lab=tex_lab, log=lambda m: None, style=style or "pixar")
+        Pcol = CM.predict_ctx(CM.load(cpath)["booster"], ctx)
+        G = ctx.G
+    else:
+        G = FT.face_features(FT.Mesh(P.V, P.F), np.zeros((len(P.F), 3)), log=lambda m: None)
+        G[:, [FT.FACE_NAMES.index("L_sd06"), FT.FACE_NAMES.index("C_sd06")]] = np.nan
+    return FR.finding_matrix(findings, P.area, G, Pcol, P.L)
+
+
 # ------------------------------------------------------------------------------------------------ truth / scoring
 def truth_regions(P, after, parent_path=None):
     z = np.load(after)
@@ -1100,6 +1121,13 @@ def main(argv=None):
     ap.add_argument("--front", default="0,-1,0", help="direction from the model to the front viewer (ranking)")
     ap.add_argument("--circles", help='owner circles JSON [{"name", "at": [x,y,z], "radius"}]: caught or not')
     ap.add_argument("--top", type=int, default=24); ap.add_argument("--no-sheet", action="store_true")
+    ap.add_argument("--ml", nargs="?", const="default", help="LEARNED fault ranking (scripts/ml/fault_ranker.py; default "
+                    "model scripts/ml/models/fault_lgbm.txt, or a path): findings sorted by P(real fault), gate = P >= the "
+                    "model's threshold.  Off by default until it wins on hold-out")
+    ap.add_argument("--ml-colour", help="colour model for the ranker's texture-disagreement features (default "
+                    "scripts/ml/models/colour_lgbm.txt when it exists; needs a texture)")
+    ap.add_argument("--ml-dump", help="FILE.npz: ranker feature rows + truth labels per finding (training data)")
+    ap.add_argument("--ml-style", help="pixar | semi_real | statue | anime (default: JOB.yaml style, else pixar)")
     a = ap.parse_args(argv)
     t0 = time.time()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -1166,6 +1194,7 @@ def main(argv=None):
         if len(a._tex_l) != len(P.F):
             raise SystemExit("--tex-labels: not one label per face")
     own_tex = "frgb" in P.extra and not a.tex
+    tex_lab = None
     if a._tex_l is not None and "texture" in checks:
         ok_ = ~P.extra["cap"].astype(bool) if "cap" in P.extra else np.ones(len(P.F), bool)
         run("texture", lambda: check_texture(P, a, ci, np.zeros(len(P.F), bool), None, ok_))   # exact: no crease band
@@ -1182,6 +1211,7 @@ def main(argv=None):
             dist = np.zeros(len(P.F))
         else:
             lab, ok, dist = tex_per_face(P, a)
+        tex_lab = lab
         info["tex_coverage"] = round(float(ok.mean()), 3)
         info["tex_dist_median_mm"] = round(float(np.median(dist)), 4)
         info["tex_icp"] = getattr(a, "_icp", None)
@@ -1230,8 +1260,25 @@ def main(argv=None):
     dec = load_declared(a.declared, a.fixture or Path(a.model).stem)
     for f in findings:
         f["declared"] = declared_for(f, dec) if dec else None
-    findings.sort(key=lambda f: (not (f.get("gate") and not f["declared"]), not (f["printable"] and not f["declared"]),
-                                 -f["severity"] * (0.5 + f.get("openness", 0.5)) * (0.5 + f.get("front", 0.5))))
+    ml_X = None
+    if a.ml or a.ml_dump:
+        t = time.time()
+        ml_X = ml_features(P, findings, pal, tex_lab, a)
+        for i, f in enumerate(findings):
+            f["_mlrow"] = i
+        timing["ml_features"] = round(time.time() - t, 1)
+    if a.ml:
+        from ml import fault_ranker as FR
+        mdl = FR.load(None if a.ml == "default" else a.ml)
+        sc = FR.score(mdl, ml_X); thr = float(mdl.get("threshold", 0.5))
+        for f, v in zip(findings, sc):
+            f["ml_score"] = round(float(v), 4); f["gate_rule"] = f.get("gate", False)
+            f["gate"] = bool(v >= thr and not f.get("hidden"))
+        info["ml_ranker"] = dict(model=mdl["path"], threshold=thr)
+        findings.sort(key=lambda f: (bool(f["declared"]), -f["ml_score"]))
+    else:
+        findings.sort(key=lambda f: (not (f.get("gate") and not f["declared"]), not (f["printable"] and not f["declared"]),
+                                     -f["severity"] * (0.5 + f.get("openness", 0.5)) * (0.5 + f.get("front", 0.5))))
     truth = None
     if a.truth_after:
         regs, ch = truth_regions(P, a.truth_after, a.truth_parent)
@@ -1240,6 +1287,16 @@ def main(argv=None):
               f"recall GATE {truth['recall_gate']} (area {truth['recall_gate_area']}; gate findings {truth['gate_findings']}, "
               f"{truth['gate_on_truth']} on truth), printable {truth['recall_printable']} (area {truth['recall_printable_area']}), any {truth['recall_any']}; "
               f"printable findings {truth['printable_findings']}, on truth {truth['printable_on_truth']}", flush=True)
+    if a.ml_dump:
+        order = [f["_mlrow"] for f in findings]
+        np.savez(a.ml_dump, X=ml_X[order], y=np.array([bool(f.get("truth_regions")) for f in findings]),
+                 mm2=np.array([f["mm2"] for f in findings]), gate=np.array([bool(f.get("gate")) for f in findings]),
+                 printable=np.array([bool(f["printable"]) for f in findings]),
+                 declared=np.array([bool(f.get("declared")) for f in findings]),
+                 at=np.array([f["at"] for f in findings], float).reshape(-1, 3),
+                 check=np.array([f["check"] for f in findings]),
+                 regs=np.array(json.dumps([f.get("truth_regions", []) for f in findings])),
+                 truth=np.array(json.dumps([dict(id=r["id"], mm2=r["mm2"], at=r["at"]) for r in truth["rows"]] if truth else [])))
     circles = None
     rules = None
     if cj is not None and is_rule_circles(cj):
@@ -1279,7 +1336,7 @@ def main(argv=None):
     rep = dict(model=str(a.model), faces=len(F), palette=dict(zip(pal.names, pal.hexes)), summary=summ,
                verdict="FAIL" if bad else "PASS", undeclared_printable=len(bad), info=info, timing_s=timing,
                runtime_s=round(time.time() - t0, 1), truth=truth, circles=circles, rule_circles=rules,
-               findings=[{k: v for k, v in f.items() if k != "_faces"} for f in findings])
+               findings=[{k: v for k, v in f.items() if k not in ("_faces", "_mlrow")} for f in findings])
     (out / "wrong_colour.json").write_text(json.dumps(rep, indent=1, default=float))
     if a.findings_json:
         bf = bench_findings(P, findings, a.fixture or Path(a.model).stem)

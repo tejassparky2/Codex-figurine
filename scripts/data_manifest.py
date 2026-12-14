@@ -28,7 +28,7 @@ def tracked():
 def main():
     tr = tracked()
     rows = []
-    for top in ("projects", "archive"):
+    for top in ("projects", "archive", "scripts/ml/models"):   # ml models: generated, never pushed
         for dp, dn, fn in os.walk(R / top):
             dn[:] = sorted(d for d in dn if d != "__pycache__")
             for f in sorted(fn):

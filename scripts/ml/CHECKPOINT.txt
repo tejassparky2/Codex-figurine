@@ -1,0 +1,166 @@
+scripts/ml checkpoint 1 (2026-12-14 22:28 IST by the PC clock)
+- Installed lightgbm 4.7.0 + scikit-learn 1.10.0 (+ joblib, threadpoolctl, narwhals, cloudpickle); backup
+  scripts/ml/freeze_before.txt; only additions, nothing upgraded.  Selftests after: selftest 25/25, p2 105/105,
+  pipeline 99/99, build 49/49, consolidate 26/26; selftest_gate 15/16 (slice_cli: Orca CLI slice, no python
+  package involved; SESSION_LOG 19:40 already lists print_gate's slice failing on the U1 preset name); fragile running.
+- scripts/ml/data.py: 9 labelled models (6 figurines) cached with per-face texture in the scratchpad (ml/cache):
+  family (parent->printable), football (tparent->e2e-4), mala (parent->base), saint/serpent (r1 frgb, truth r2 final,
+  eyes excluded), green saree bride (ICP) + groom (owner repaint truth, ICP), cgs groom/bride (x150/130 + ICP onto
+  printable; the `src` chain was WRONG: skin texture L 18 -> dropped).  Label-vs-texture medians checked per label.
+- scripts/ml/features.py: per-face mm-scale features (voxel pooling, creases, AO).  Next: colour_model.py + LOFO.
+
+checkpoint 2 (22:31 IST by the PC clock, before widening per the owner's 23:25 message)
+- auto_colour.py refactor: crease_weights / expand / merge_specks / baseline_unary are functions now; output on the
+  saint generic run identical on 1,057,736/1,057,736 faces.  New flag --ml (learned unary), default OFF.
+- wrong_colour.py: --ml (learned ranker), --ml-colour, --ml-dump (training rows); default path unchanged.
+- scripts/ml/{features,colour_model,fault_ranker,data,train}.py written.  ctx (features + 60k sampled faces per
+  model) built for 9 models in 8-158 s each (family 6.8 M faces: 158 s).
+- Widening started: teal bust (printed paint, final == READY paint 100 %), white tee + jeans, kylo READY 3MF (decoded
+  paint + registration onto intake: median 0.08 mm).  FAILED: elf READY 3MF registration (median 0.76 mm, 57 % of
+  faces > 0.6 mm from the intake: the figure was strengthened / re-posed after intake) -> dropped.
+
+checkpoint 3 (22:43 IST by the PC clock; the PC froze and restarted ~22:38, my run was killed)
+- Survived: cache/ (13 models incl. teal, white tee, kylo), ctx/ for cgs_bride, cgs_groom, family, football, kylo,
+  mala, saint, serpent, saree_bride, saree_groom, teal_bust, white_tee: all 12 pass a zip CRC test; lofo_models/colour_cgs.txt; fault_in/ (12 cgs rounds with frgb transferred,
+  median 0.000 mm).  Nothing lost except the running LOFO and the first fault run (restarted).
+- First LOFO row before the freeze (hold out cgs, trained on the 8 other figurines): cgs_bride area accuracy
+  ml_argmax 0.609, today's unary argmin 0.607, today's graph cut 0.604.  Both fail the same way: 33 % of the bride's
+  area is GOLD in the approved final but the Tripo texture there is skin-like (gold texture median Lab 64/13/34,
+  skin 60/23/42): texture says "skin" -> a texture-driven colourer cannot get it.  This is the "art says which colour"
+  gap: the per-face texture is not the art.
+- RAM rules from now on: one large model in memory at a time (del + gc), RAM >= 3 GB free before each load (wait
+  30 s), LightGBM 6 threads, prediction in 100 k-face chunks, graph cut of > 2.5 M-face meshes in x slabs, fault
+  runs one at a time, no GPU.
+
+checkpoint 4 (23:02 IST)
+- ELF ADDED (owner: "Why not elf for training?"): NOT through the READY 3MF (strengthened, re-posed) but through its
+  rounds: work/figure_a18l.npz (the owner-accepted round before the a20 strengthening) carries its own per-face `rgb`
+  -> no registration needed (the rounds sit 4.07 mm from the intake frame; the texture travels with the faces).
+  Labels = the printed Figure_e4 (a18l + owner lower-lash fix) by nearest centroid: 99.59 % of faces within 0.05 mm,
+  2,952,888 faces kept, 0 dropped.  Label 3 = GOLD (JOB slot 3 says silver; the export patched it to Silk Gold).
+  Fault pairs: 11 consecutive elf rounds (a10->a11 ... a18h->a18l, a18l->e4 lower-lash circle).  Style feature added
+  (pixar 0 / semi_real 1 / statue 2 / anime 3; elf = anime, saint = statue).
+- LOFO v1 (every palette colour allowed; cut at scale 12), killed after 3 models to fix the colour list:
+    cgs_bride   ML cut 60.88 %  today's cut 60.37 %  (argmin 60.74)
+    cgs_groom   ML cut 75.39 %  today's cut 78.92 %  (ML WORSE)
+    family      ML cut 57.85 %  today's cut 56.86 %
+  Family diagnosis (confusion on 60 k sampled faces): the circles palette lists BROWN, no final face uses it, and the
+  palette-seeded k-means let brown take the black hair (7,901 of 20,499 black faces) and GOLD take the skin
+  (9,187 of 15,000).  Fix for both tools in the evaluation: candidates = the job's own colour list (the colours the
+  approved model uses = JOB.yaml palette / rules "allowed").  ctx rebuilt with it (v2).
+- GPU: not used.  Feature building is 8-43 s per 1-3.4 M-face model on the CPU (family 6.8 M: 158 s, of which AO
+  24 s); a CuPy port would save < 2 min per full run, not worth the risk while the saint worker renders.
+
+checkpoint 4b (23:14 IST): owner rule "max 2 heavy jobs, Codex is one"
+- Stopped my full-mesh LOFO (lofo-fast) and the fault chain.  Everything now runs ONE job at a time from the cached
+  60 k-face tables (`train.py lofo-table`: no mesh load, ~1.7 GB).  Full-mesh steps (fault-data on the 2.3-3.4 M-face
+  cgs grooms and the 2.95 M-face elf) wait for Codex; fault pairs <= 2 M faces run (`--max-faces 2000000`).
+- All 13 ctx tables rebuilt with each job's own colour list (v2), 11-55 s each (family 6.8 M: built before the rule).
+- Codex features3d (PointNet++ 32 PCA columns per face, float16; data only, their code not used) exist for 9 of my
+  13 models (cgs bride+groom, family, football, mala, saree bride+groom, saint, serpent); none for teal, white_tee,
+  kylo, elf.  Rows read for the sampled faces only (14 s, chunked from the uncompressed npz).  Alignment check
+  (linear R^2 of my normal + height from their 32 columns): 0.21-0.44 aligned vs 0.000-0.001 shuffled on every model
+  -> same face order.  Queue: lofo-table -> fault-data (<= 2 M) -> lofo-fault -> LOFO with/without Codex columns
+  -> LOFO without the elf -> learning curve.
+
+checkpoint 5 (23:29 IST)
+- Codex finished at 23:27 (CHANGES.md "Pretrained features and open-data sample" section; no python from its folder).
+  The saint worker (other session) now runs 2 heavy jobs (glue_fit, assembly_split; ~4 GB) -> free RAM fell to 1.7 GB
+  with 3 of my jobs: I stopped my graph-cut evaluation and the no-palette ablation; ONE heavy job of mine at a time.
+- LOFO on the cached tables (each figurine held out, trained on the other 9 groups, 350 rounds, ~1 min each).
+  Sampled faces = half area-weighted, half within 1 mm of a boundary; "area" = area-weighted over that sample.
+                 sampled-face acc ML / today      area ML / today
+    cgs_bride     0.566 / 0.539                  0.818 / 0.817
+    cgs_groom     0.591 / 0.566                  0.829 / 0.834
+    elf           0.805 / 0.753                  0.977 / 0.886   <- big ML win (anime, own per-face texture)
+    family        0.393 / 0.353                  0.592 / 0.593
+    football      0.741 / 0.755                  0.889 / 0.901   ML worse
+    kylo          0.805 / 0.845                  0.902 / 0.929   ML worse
+    mala          0.816 / 0.801                  0.994 / 0.992
+    saint         0.916 / 0.922                  0.945 / 0.947
+    serpent       0.914 / 0.928                  0.965 / 0.971   ML slightly worse
+    saree_bride   0.606 / 0.820                  0.647 / 0.945   ML MUCH worse
+    saree_groom   0.656 / 0.792                  0.769 / 0.966   ML MUCH worse
+    teal_bust     0.425 / 0.451                  0.152 / 0.153   both fail: owner chose Army Green for a TEAL shirt
+    white_tee     0.887 / 0.879                  0.987 / 0.978
+  Saree diagnosis: prototypes match the texture, but the palette hexes are far from it (green pal L64 vs texture
+  L34, dE ~45) -> the model leans on the absolute palette columns (d_pal, pal_L/a/b/C).  Ablation queued
+  (ML_DROP=d_pal,pal_L,pal_a,pal_b,pal_C).  Teal = a remap case: no texture model can know it; report separately.
+- Mesh-free full check (eval-full, every 5th face of the full mesh): cgs_bride ML 0.626 vs today 0.623 of area, 9 s.
+- Fault data: 13 pairs <= 2 M faces running (105 s each with the ML colour columns); cgs grooms + 11 elf pairs after.
+
+checkpoint 6 (00:01 IST)
+- TEAL POISONS TRAINING (found 23:44): its approved shirt is an owner remap (teal art -> Army Green), its palette-seeded
+  prototypes swap white/shirt, and the model learnt "a good prototype match on green/teal faces is wrong".  Saree
+  hold-out without teal in training: bride 64.7 % -> 89.1 % of area, groom 76.9 % -> 93.9 % (sampled table).
+  Fix in train.py: TRAIN_EXCLUDE_GROUPS = {"teal"} (remap cases are evaluated, never trained on).  All LOFO models
+  retrained without teal (lofo_models_all); the 13 small fault dumps still carry colour columns from the with-teal
+  models (noted, not redone: time box).
+- No-palette ablation (d_pal, pal_L/a/b/C removed): no help (saree bride 64.1 %, cgs/elf within 0.5 %): dropped.
+- Full-mesh LOFO (every 5th face, area accuracy, ML argmax vs today's unary argmin, mesh-free): see evalfull_all.log;
+  elf 96.8 vs 89.6 (+7.2), family 50.2 vs 49.5, mala 98.9 vs 98.8, cgs groom 78.6 vs 78.5, cgs bride 62.1 vs 62.3,
+  kylo 98.6 vs 99.1, saint 96.5 vs 97.1, football 89.0 vs 89.9, saree bride 90.2 vs 96.2 -> MIXED, ML not the default.
+- Fault ranker LOFO, 13 pairs <= 2 M faces: AUC ~0.5 for both orders; the learnt gate passes 5-15x more findings.
+  Codex baselines: bride clean round (saree_bride_cv1) area at the gate today 64.5 % (Codex 54.7 %), ML 44.7 %;
+  football owner circles at the gate today 0/16, ML 1/16 (Codex 1/16).  Groom owner repaint today 12/29 (79.3 %),
+  ML 16/29 (92.5 %) but 241 findings vs 46.
+- Now: 15 big fault pairs (elf a18l->e4 first, then 10 elf rounds, 4 cgs grooms), LOFO with/without Codex columns,
+  without the elf, learning curve; then graph cut on 5 small models and the final fits.
+
+checkpoint 7 (00:11 IST)  [sampled-table numbers; full-mesh eval-full of these runs follows]
+- WITH vs WITHOUT THE ELF in training (all other figurines, teal never trained; area over the sampled faces):
+    saree_bride 0.891 with elf vs 0.711 without | saree_groom 0.939 vs 0.840 | cgs_groom 0.829 vs 0.824
+    cgs_bride 0.817 vs 0.814 | family 0.598 vs 0.598 | football 0.888 vs 0.890 | kylo 0.890 vs 0.895
+    saint 0.933 vs 0.923 | serpent 0.950 vs 0.950 | mala 0.994 vs 0.994
+  -> the elf HELPS (owner was right): +18 pt on the saree bride, +10 pt on the saree groom, +1 pt on the saint.
+- WITH vs WITHOUT Codex features3d columns (9 models that have them; trained on 5 groups):
+    saree_bride 0.890 with vs 0.727 without | saree_groom 0.957 vs 0.940 | cgs_groom 0.836 vs 0.845
+    cgs_bride 0.814 vs 0.813 | family 0.595 vs 0.581 | football 0.894 vs 0.891 | mala 0.994 vs 0.994
+    saint 0.896 vs 0.928 | serpent 0.947 vs 0.949
+  -> mixed: big gain on the saree bride, -3 pt on the saint; they are geometry-only (Codex alone: 19 % area).
+- Big fault pairs: elf a18l->e4, a10->a11, a11->a12 done (~5 min each at 2.9 M faces); stopping at ~00:42.
+
+checkpoint 8 (00:32 IST)  FULL-MESH numbers (every 5th face of each held-out figurine, area accuracy, mesh-free)
+  model        ML (all others) | today's unary | ML without the elf | Codex cols with / without (5-group runs)
+  cgs_bride    0.621 | 0.623 | 0.614 | 0.615 / 0.612
+  cgs_groom    0.786 | 0.785 | 0.780 | 0.791 / 0.800
+  elf          0.968 | 0.896 |   -   |   -
+  family       0.502 | 0.495 | 0.502 | 0.498 / 0.483
+  football     0.890 | 0.899 | 0.891 | 0.894 / 0.892
+  kylo         0.986 | 0.991 | 0.987 |   -
+  mala         0.989 | 0.988 | 0.989 | 0.989 / 0.989
+  saint        0.965 | 0.971 | 0.958 | 0.943 / 0.960
+  saree_bride  0.902 | 0.962 | 0.673 | 0.892 / 0.683
+  saree_groom  0.943 | 0.967 | 0.810 | 0.960 / 0.941
+  serpent      0.960 | 0.987 | 0.965 | 0.967 / 0.967
+  teal_bust    0.262 | 0.264 | 0.262 |   -     (owner remap: evaluated, never trained on)
+  white_tee    0.989 | 0.980 | 0.989 |   -
+  ML better on 5 (elf +7.2, white_tee +0.9, family +0.6, mala +0.1, cgs_groom +0.1), worse on 7 (serpent -2.7,
+  saree -2.4/-6.0, saint -0.6, football -0.9, kylo -0.5, cgs_bride -0.2).  Default stays OFF.
+- LEARNING CURVE (area over the sampled faces, mean of 8 held-out models, 1 random draw each; teal not counted):
+  1 figurine 0.835, 3 -> 0.860, 5-6 -> 0.908, 8 -> 0.903; today's tool 0.908.  It rose to ~5 figurines and is FLAT
+  after; the draw matters more than the count (saree: kylo alone 0.941, football+mala+saint 0.673).
+- Final colour model: scripts/ml/models/colour_lgbm.txt (12 models, teal excluded, 3.4 M rows, 90 s).
+  auto_colour.py --ml smoke test on the saint: runs, 45 s vs 10 s; default path still identical to the earlier
+  generic run on 1,057,736 / 1,057,736 faces.
+
+checkpoint 9 (00:51 IST)  FAULT RANKER, leave-one-figurine-out, 24 pairs (13 small + all 11 elf rounds)
+- Elf rounds a10-a17f crashed the first time (their labels use the JOB's 6 slots, the palette passed had 4 ->
+  index 5 out of range in fault_ranker.finding_matrix): fixed (6-slot elf palette; labels outside the colour model
+  -> NaN) and re-run 2 at a time (owner: full PC; <= 2 big meshes).  All 11 elf pairs in.  The 4 cgs groom pairs
+  (2.3-3.4 M faces) run last.
+- Fair comparison = SAME BUDGET (ML top-N, N = today's gate size).  Today's rule order wins on most pairs:
+    saree bride clean round (Codex baseline 54.7 %): area at the gate today 0.64, ML same budget 0.10, ML gate 0.77
+      (303 findings vs 77)
+    saree groom owner repaint: today 12/29 regions, 0.79 of area; ML same budget 0.26; ML gate 0.94 with 268 findings
+    serpent 0.65 -> 0.39, saint 0.99 -> 0.65, saree r1j 0.67 -> 0.00; cgs r6 bride 0.01 -> 0.99 (ML better);
+    football owner circles (Codex baseline 1/16): today 0/16, ML same budget 1/16, ML gate 3/16 (1,132 findings)
+    elf a18l -> e4 (owner lower-lash circle): 1/7 regions both; area 0.16 both
+  AUC on hold-out 0.41-0.76 for ML vs 0.40-0.90 for today's order: neither ranks well.  -> NOT a gate, default OFF.
+  Elf a10-a18h pairs have ~2,000-2,500 changed regions each (round-to-round redesign, not owner faults): weak truth.
+- Codex round 2 (their numbers): texture alone 40.3 % held-out vs 31.0 % with PointNet++ -> PointNet++ hurts there;
+  in my LOFO the same 32 columns are mixed (saree bride +21 pt, saint -1.7 pt): kept as an optional column, OFF.
+- (00:57) + the 4 cgs groom pairs = 28 pairs.  cgs owner circles (55 in 8 pairs): today's gate 8/55 (237
+  findings); ML same budget 7/55; ML gate 28/55 but 1,941 findings.  Final models: scripts/ml/models/colour_lgbm.txt
+  (12 figurines, teal excluded) and fault_lgbm.txt (28 pairs, threshold 0.426); both flags stay OFF by default.
+  wrong_colour --ml smoke test: serpent 34 s (in-sample, not a hold-out number).

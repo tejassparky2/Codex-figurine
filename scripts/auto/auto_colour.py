@@ -121,6 +121,68 @@ def learn_protos(feat, ok, pal_lab, luma, iters=8, min_share=0.002):
     return cen, share
 
 
+def crease_weights(V, nrm, C, fa, fb, ev, lam):
+    """pairwise cost per face pair: lam x edge length x crease weight (concave exp(-(ang/25)^2), convex
+    exp(-(ang/60)^2)): cheap to cut along the sculpt's creases, dear on smooth surface."""
+    EL = np.linalg.norm(V[ev[:, 0]] - V[ev[:, 1]], axis=1)
+    ang = np.degrees(np.arccos(np.clip(np.einsum("ij,ij->i", nrm[fa], nrm[fb]), -1, 1)))
+    convex = np.einsum("ij,ij->i", C[fb] - C[fa], nrm[fa]) < 0
+    return lam * EL * np.where(convex, np.exp(-(ang / 60.0) ** 2), np.exp(-(ang / 25.0) ** 2))
+
+
+def expand(U, w, fa, fb, allowed, allowed_l, passes=4, log=print):
+    """alpha-expansion graph cut (PyMaxflow): unary U (n, K), Potts pairwise w per face pair."""
+    import maxflow
+    n = len(U)
+    lab_ = np.where(allowed, U, np.inf).argmin(1)
+    energy = lambda lb: U[np.arange(n), lb].sum() + w[lb[fa] != lb[fb]].sum()
+    log(f"  start E={energy(lab_):.0f}")
+    for it in range(passes):
+        changed = 0
+        for k in allowed_l:
+            li, lj = lab_[fa], lab_[fb]
+            A = w * (li != lj); Bc = w * (li != k); Cc = w * (lj != k)
+            lin = U[:, k] - U[np.arange(n), lab_]
+            np.add.at(lin, fa, Cc - A); np.add.at(lin, fb, -Cc)
+            g = maxflow.Graph[float](n, len(fa)); g.add_nodes(n)
+            g.add_edges(fa, fb, Bc + Cc - A, np.zeros(len(fa)))
+            g.add_grid_tedges(np.arange(n), np.maximum(lin, 0), np.maximum(-lin, 0)); g.maxflow()
+            new = np.where(g.get_grid_segments(np.arange(n)), k, lab_)
+            new = np.where(allowed[np.arange(n), new], new, lab_)
+            changed += int((new != lab_).sum()); lab_ = new
+        log(f"  pass {it + 1} E={energy(lab_):.0f} changed {changed}")
+        if not changed:
+            break
+    return lab_
+
+
+def merge_specks(lab_, area, fa, fb, EL, K, allowed, speck):
+    """same-colour pieces < speck mm2 take the label of their longest-border neighbour (5 rounds)."""
+    n = len(lab_)
+    for _ in range(5):
+        same = lab_[fa] == lab_[fb]
+        nc, comp = connected_components(coo_matrix((np.ones(same.sum()), (fa[same], fb[same])), shape=(n, n)), directed=False)
+        small = np.bincount(comp, weights=area, minlength=nc)[comp] < speck
+        d = ~same; a_, b_ = fa[d], fb[d]
+        rows = np.r_[comp[a_], comp[b_]]; nb = np.r_[lab_[b_], lab_[a_]]; ln = np.r_[EL[d], EL[d]]; kk = small[np.r_[a_, b_]]
+        M = coo_matrix((ln[kk], (rows[kk], nb[kk])), shape=(nc, K)).toarray()
+        new = np.where(small & (M[comp].sum(1) > 0), M.argmax(1)[comp], lab_)
+        new = np.where(allowed[np.arange(n), new], new, lab_)
+        step = int((new != lab_).sum()); lab_ = new
+        if not step:
+            break
+    return lab_
+
+
+def baseline_unary(feat, protos, n, K):
+    """today's unary: Lab distance (L weighted by luma) to the nearest prototype of each label (per face, no area)."""
+    U = np.full((n, K), 1e9)
+    for k, pts in protos.items():
+        P_ = np.array(pts)
+        U[:, k] = np.min(np.linalg.norm(feat[:, None] - P_[None], axis=2), 1)
+    return U
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inp"); ap.add_argument("out")
@@ -132,9 +194,10 @@ def main(argv=None):
     ap.add_argument("--passes", type=int, default=4); ap.add_argument("--speck", type=float, default=0.3)
     ap.add_argument("--cleanup", help="job cleanup.json for scripts/colour_cleanup.py"); ap.add_argument("--person")
     ap.add_argument("--check", help="OUT_DIR: run scripts/qa/wrong_colour.py on the result")
+    ap.add_argument("--ml", nargs="?", const="default", help="learned per-face unary (scripts/ml/colour_model.py; "
+                    "default model scripts/ml/models/colour_lgbm.txt, or a path).  Off by default until it wins on hold-out")
     a = ap.parse_args(argv)
     t0 = time.time()
-    import maxflow
     z = np.load(a.inp)
     V = z["v"].astype(np.float64); F = z["f"].astype(np.int64); n = len(F)
     if a.job:
@@ -170,10 +233,7 @@ def main(argv=None):
           "shares", {names[k]: round(float(share[i]), 3) for i, k in enumerate(allowed_l)}, flush=True)
     nrm, area = meshops.face_normals_areas(V, F)
     C = V[F].mean(1)
-    U = np.full((n, K), 1e9)
-    for k, pts in protos.items():
-        P_ = np.array(pts)
-        U[:, k] = np.min(np.linalg.norm(feat[:, None] - P_[None], axis=2), 1)
+    U = baseline_unary(feat, protos, n, K)
     pers = None
     if a.person:
         pers = np.load(a.person).astype(np.int64)
@@ -204,43 +264,29 @@ def main(argv=None):
             allowed[sel(fb_), names.index(fb_["label"])] = False
     allowed[~allowed.any(1), allowed_l[0]] = True
     U = U * area[:, None]
+    if a.ml:                                                   # learned unary (scripts/ml): P(label | texture, clay)
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from ml import colour_model as CM
+        mdl = CM.load(a.ml if a.ml != "default" else None)
+        style = R.get("style")
+        if not style and a.job:
+            from pipeline import job as J
+            style = J.load(a.job).get("style", "pixar")
+        Pm = CM.predict_proba(mdl, V, F, rgb, hexes, allowed_l, luma=luma, log=lambda m: print(m, flush=True),
+                              style=style or "pixar")
+        Uml = CM.unary_from_proba(Pm, area, mdl.get("unary_scale", 10.0))
+        for e in R.get("counts_as", []):
+            if e["label"] in names and e["as"] in names:
+                m = sel(e); k, j = names.index(e["label"]), names.index(e["as"])
+                Uml[m, k] = np.minimum(Uml[m, k], Uml[m, j])
+        U = Uml
+        print(f"  ML unary from {mdl['path']} ({time.time() - t0:.0f} s)", flush=True)
     U[~allowed] = 1e9
     fa, fb, ev = meshops.face_adjacency(F, len(V))
     EL = np.linalg.norm(V[ev[:, 0]] - V[ev[:, 1]], axis=1)
-    ang = np.degrees(np.arccos(np.clip(np.einsum("ij,ij->i", nrm[fa], nrm[fb]), -1, 1)))
-    convex = np.einsum("ij,ij->i", C[fb] - C[fa], nrm[fa]) < 0
-    w = lam * EL * np.where(convex, np.exp(-(ang / 60.0) ** 2), np.exp(-(ang / 25.0) ** 2))
-    lab_ = np.where(allowed, U, np.inf).argmin(1)
-    energy = lambda lb: U[np.arange(n), lb].sum() + w[lb[fa] != lb[fb]].sum()
-    print(f"  start E={energy(lab_):.0f}  ({time.time() - t0:.0f} s)", flush=True)
-    for it in range(a.passes):
-        changed = 0
-        for k in allowed_l:
-            li, lj = lab_[fa], lab_[fb]
-            A = w * (li != lj); Bc = w * (li != k); Cc = w * (lj != k)
-            lin = U[:, k] - U[np.arange(n), lab_]
-            np.add.at(lin, fa, Cc - A); np.add.at(lin, fb, -Cc)
-            g = maxflow.Graph[float](n, len(fa)); g.add_nodes(n)
-            g.add_edges(fa, fb, Bc + Cc - A, np.zeros(len(fa)))
-            g.add_grid_tedges(np.arange(n), np.maximum(lin, 0), np.maximum(-lin, 0)); g.maxflow()
-            new = np.where(g.get_grid_segments(np.arange(n)), k, lab_)
-            new = np.where(allowed[np.arange(n), new], new, lab_)
-            changed += int((new != lab_).sum()); lab_ = new
-        print(f"  pass {it + 1} E={energy(lab_):.0f} changed {changed}  ({time.time() - t0:.0f} s)", flush=True)
-        if not changed:
-            break
-    for _ in range(5):                                         # specks into the longest-border neighbour
-        same = lab_[fa] == lab_[fb]
-        nc, comp = connected_components(coo_matrix((np.ones(same.sum()), (fa[same], fb[same])), shape=(n, n)), directed=False)
-        small = np.bincount(comp, weights=area, minlength=nc)[comp] < a.speck
-        d = ~same; a_, b_ = fa[d], fb[d]
-        rows = np.r_[comp[a_], comp[b_]]; nb = np.r_[lab_[b_], lab_[a_]]; ln = np.r_[EL[d], EL[d]]; kk = small[np.r_[a_, b_]]
-        M = coo_matrix((ln[kk], (rows[kk], nb[kk])), shape=(nc, K)).toarray()
-        new = np.where(small & (M[comp].sum(1) > 0), M.argmax(1)[comp], lab_)
-        new = np.where(allowed[np.arange(n), new], new, lab_)
-        step = int((new != lab_).sum()); lab_ = new
-        if not step:
-            break
+    w = crease_weights(V, nrm, C, fa, fb, ev, lam)
+    lab_ = expand(U, w, fa, fb, allowed, allowed_l, a.passes, log=lambda m: print(f"{m}  ({time.time() - t0:.0f} s)", flush=True))
+    lab_ = merge_specks(lab_, area, fa, fb, EL, K, allowed, a.speck)
     if "cap" in z.files and z["cap"].any():                     # glue caps take the nearest outer face's label
         cap = z["cap"].astype(bool)
         j = cKDTree(C[~cap]).query(C[cap], workers=-1)[1]; lab_[cap] = lab_[~cap][j]
