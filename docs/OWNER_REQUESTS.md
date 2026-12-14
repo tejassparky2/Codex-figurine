@@ -551,3 +551,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   - a colour model for auto_colour (art/texture = which colour, a crease-aware graph cut = edges);
   - a fault ranker for wrong_colour (trained on the owner circles and repaints);
   - leave-one-figurine-out evaluation only.
+- 2026-12-14 ~23:10 saint r3 review:
+  - back view circled: "Fiss this back as Narasimha model we did we fill it with snake back". The gaps between the strands and his back are filled with solid black snake back, which makes the serpent one solid panel; the joint becomes a height field along +y (slides by construction). Built as the reusable `assembly_split.py --fill-back`.
+  - face: circled both inner lower eye corners beside the V tip; the groove is filled white so the V and both eyes join (as in the art).
