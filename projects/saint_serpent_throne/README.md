@@ -41,3 +41,10 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
 - Base slab: on the A1.
 - After Tripo (one model, owner OK on the spend): split along the contact, `scripts/qa/glue_fit.py` PASS, joint check
   from the front.
+
+## Art round 4 (owner: "create 2 version in chatgpt one with black snake one will army green snake")
+- ChatGPT (owner's account, Chrome), from `renders/simplified_v3.png`, recolouring the serpent only:
+  - `renders/chatgpt_serpent_black.png`
+  - `renders/chatgpt_serpent_armygreen.png`
+- Bellies stay Tan, the hood U marks stay White.
+- Serpent part palette: Black / Tan / White (3 heads; its eyes are black on black), or Army Green #4B5320 / Tan / White / Black.
