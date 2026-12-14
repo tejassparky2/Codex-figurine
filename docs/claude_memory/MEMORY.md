@@ -12,7 +12,7 @@
 - [Hero render = FRONT](hero-render-recipe.md) — "hero render" always means the straight-front full figure, never 3/4; Blender mm scenes need clip_end raised
 - [Blender GPU needs driver 580](blender-gpu-driver.md) — Cycles fell back to CPU on driver 577; fixed with 621.24 on 2026-11-17
 - [Previews in slicer colours](previews-in-slicer-colours.md) — customer review = filament colours + designed Pixar eyes, NEVER Tripo texture (owner 2026-12-01)
-- [Bride hair: jasmine veni](bride-hair-jasmine-veni.md) — always hair pulled back + long thick jasmine veni down her back; never bun, never plait in front
+- [Bride hair: as the photo](bride-hair-jasmine-veni.md) — follow the customer photo (bun, veni, open); NO fixed style (owner 2026-12-14 replaced "always veni")
 - [ChatGPT side views lose pose](chatgpt-side-views-lose-pose.md) — couples facing each other get re-posed in side views; check vs front, use front+back only
 - [Plain dress with borders](plain-dress-with-borders.md) — always plain solid clothes, borders only; simplify the front first, then derive the sides
 - [Pixar style = chibi](pixar-style-means-chibi.md) — big head, big round eyes, toy body; attach projects/style_reference/ example to every ChatGPT prompt
@@ -30,7 +30,7 @@
 - [Tilt breaks height swaps](tilt-breaks-height-swaps.md) — −34.5° tilt made red/black overlap 7.7 mm; ≤10° clean; Orca Pause swaps the mounted head
 - [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot on the ART's side (same both eyes) + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
-- [Normal previews, not shadow](previews-normal-not-shadow.md) — send flat-lit front/hero renders; make features read without AO (e.g. dark inside a mouth cut)
+- [Lit previews, not flat or shadow](previews-normal-not-shadow.md) — review renders = filament colours WITH light/shade (rv mode lit, r_lit.py); unlit flat looks 2D (owner 2026-12-14); no AO shadow
 - [Print tilted face-up](print-tilt-face-up.md) — 2026-12-11: UPRIGHT + set_support.py printed the bust clean (no face marks), Kylo upright on request: ask tilt or upright; tilt ~45° face up only if 0-2 stops, else STRAIGHT; count pauses with a minimising planner; multi-person: ONE PIECE as from Tripo, never split without asking; ALWAYS paint a support enforcer on the base of tilted files; 0.16 mm for the WHOLE print (owner 2026-12-05, replaces the 0.20 body / 0.16 face split); layer_height differing from the preset must be in different_settings_to_system (verify_3mf checks)
 - [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
 - [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
@@ -72,3 +72,10 @@
 - [Paint fix = patch READY in place](paint-fix-patch-ready.md) — colour-only fixes: repaint triangles in the READY 3MF + one check_ready, never re-export (owner 2026-12-12)
 - [U1 maintenance by print hours](u1-maintenance-by-print-hours.md) — log every print the owner reports in scripts/print_hours.py; remind at 300/1000/1500 print h (owner 2026-12-12)
 - [No open rows before sending](no-open-rows-before-sending.md) — never READY/send while the report has OPEN faults; every round ends with the whole-body B4 sweep (owner 2026-12-14, couple collar/stole leaks shipped)
+- [One GPU job at a time](one-gpu-job-at-a-time.md) — ONE AI upscale at a time (two 4x runs froze the PC 2026-12-14); scripts/upscale_art.py is tiled + locked
+- [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before changing anything else (owner 2026-12-14, earrings changed with the nath)
+- [Clay is the target](clay-is-the-target.md) — sculpted brows/lashes/eyes/hair coloured by the CLAY relief, scored vs clay not art; apply the job's earlier owner decisions first (owner 2026-12-14 "all left out")
+- [Print resolution is the bar](print-resolution-is-the-bar.md) — fix only faults a 0.4 mm nozzle / 0.16 mm layer will print; list sub-resolution ones, don't chase them (owner 2026-12-14)
+- [Glue fit before READY](glue-fit-before-ready.md) — split models: scripts/qa/glue_fit.py must PASS (no ~1 mm Tripo overlap at contacts) before any READY; owner paints READY at once (2026-12-14)
+- [Simple 3-step default](simple-3-step-default.md) — owner 2026-12-14 "Yes": docs/SIMPLE_DEFAULT.md: body 1 pass, face 1 pass with fixed proven scripts, 1 render round, READY; ~3-4 h
+- [Spool = measured match to photo](spool-match-photo-measured.md) — pick spools by ΔE to the customer photo + show the table before approval; never by name (Grass Green cost a 2 h groom print, 2026-12-14)
