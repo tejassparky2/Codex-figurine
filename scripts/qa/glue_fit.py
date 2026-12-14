@@ -5,8 +5,11 @@ Both npz in the SAME working frame (before any per-part turn/tilt), keys v, f, c
 Reports, and FAILS (exit 1) when:
   - the glue caps do not meet: cap-to-cap distance p95 > 0.05 mm;
   - the parts do not stand on one floor: floor z differ by > 0.05 mm;
-  - one part's outer surface sits inside the other by > 0.1 mm (Tripo fuses bodies at contacts; the printed parts
-    then cannot close).  Fix: color_v8/ready/push_out.py alternated A->B, B->A until both are <= 0.05 mm.
+  - the parts overlap: exact intersection volume (manifold3d boolean) > 0.5 mm3 (Tripo fuses bodies at contacts; the
+    printed parts then cannot close).  The per-vertex ray test (trimesh) only LOCATES spots; it gives false positives
+    next to the coincident glue caps and false negatives on self-crossing Tripo meshes (push_out.py looked clean by it
+    and still overlapped 3.8 mm3).  Fix that worked (couple green saree 2026-12-14, 4.25 -> 0.08 mm3):
+    color_v8/ready/carve.py B.npz A_recessed.npz OUT.npz (B minus A, A's caps recessed 0.04 mm), keep the largest body.
 usage: glue_fit.py A.npz B.npz [--json out.json]"""
 import sys, json, argparse
 import numpy as np, trimesh
@@ -44,6 +47,14 @@ for a, b in (("A", "B"), ("B", "A")):
     rep[f"{a}_inside_{b}"] = {"verts": int(k.sum()), "max_mm": round(float(sd.max()) if len(sd) else 0.0, 3),
                               "where": Va[near[k]].round(1)[:: max(1, int(k.sum()) // 8)].tolist()}
     if k.any(): fails.append(f"{a} surface inside {b}: {int(k.sum())} verts, up to {sd.max():.2f} mm")
+try:
+    import manifold3d as m3
+    mm = lambda z: m3.Manifold(m3.Mesh(vert_properties=z["v"].astype(np.float32), tri_verts=z["f"].astype(np.uint32)))
+    ov = abs((mm(P["A"]) ^ mm(P["B"])).volume()); rep["overlap_mm3"] = round(ov, 3)
+    fails = [x for x in fails if " inside " not in x]          # exact volume decides; ray hits are locators
+    if ov > 0.5: fails.append(f"parts overlap {ov:.2f} mm3 (exact boolean)")
+except ImportError:
+    rep["overlap_mm3"] = None
 rep["fails"] = fails; rep["result"] = "FAIL" if fails else "PASS"
 print(json.dumps(rep, indent=1))
 if arg.json: json.dump(rep, open(arg.json, "w"), indent=1)
