@@ -1,0 +1,50 @@
+qa_az checkpoint log (worker, 2026-12-14 night)
+04:45  read specs (gemini r2 14 checks, chatgpt s6), registry; fixture map done by an Explore agent:
+       cgs r5e/r5m/r5s/r5u/r6/r7 rejected rounds (circles_all.json, part frame, dist 0.000), r8 accepted;
+       football r1 -> hl7, t12/t13 -> t14; GS li (O1-O5); mala r1c -> r1d; f70 only r15 (accepted) on disk.
+       Plan: package scripts/qa_az (core, mesh_checks, render(embree), view_checks, printcheck, art, report,
+       calibrate) + scripts/qa_az.py CLI + selftest_qa_az.py.
+05:05  package written: core, mesh_checks (topology, labels, islands, thin=geodesic opening strands+necks, roughness=
+       surface-frame quadratic residual + zig-zag density on resampled boundary chains, contacts, eyes (white-cluster
+       pairs: iris/opening/gaze/catchlight + lash width), regression probes), render (embree CPU), view_checks
+       (view_sawtooth.check_view reused on embree ids for face tiles + 9 hidden-zone cameras, clay_check subprocess on
+       the head box, art fidelity), printcheck (decoded 3MF vs labels, G-code as printed), report (HTML), runner, CLI
+       scripts/qa_az.py, calibrate.py + fixtures.json. selftest_qa_az.py: ALL PASS (clean/speck/gap/thin/contact/
+       zig-zag/regression/report). Timing: football r1 1.27 M faces fast checks 8 s; cgs groom 3.4 M all checks ~80 s.
+       Calibration A running (islands, thin, roughness(old code), eyes, sawtooth, hidden).
+05:10  roughness: chains resampled every 0.025 mm + zig-zag density (sign reversals/mm > 2 with residual > thr/2);
+       hidden zones: + boundary coverage over 24 az x 3 elev (cos > 0.5) and a spawned normal camera per unseen arc;
+       ranking weighted by how many of the 72 orbit views see a finding; crops use the best of those views.
+       decode3mf works on cgs r5m bride (face order, 0 mismatches, slots skin 3 / black 2 / white 4 / gold 1).
+       G-code check: first try misaligned (7.8 mm) + slow (128 s); rewrote parser (split, vectorised sampling),
+       transform fitted npz->sliced-3MF vertices + XY refine, micro-dots = isolated short paths. Re-testing.
+       Calibration A killed (old roughness code); calibration B (7 checks incl. clay) running.
+05:15  + art check reuses pipeline/art_agreement.edge_band (target-only tolerance, Dot's finding) and contour
+       distances per feature; selftest covers it (same PASS, painted patch FAIL). + optional autocheck wrapper
+       (report-only). calibrate: one run per mesh for missing checks, cache per check, --cached-only.
+       G-code test still slow; stage timing added (re-test after). Calibration B (7 checks) running ~2 min/mesh.
+       docs/SCRIPT_REGISTRY.md: row added for qa_az (status C).
+05:16  G-code check fixed: Orca had turned the bride ~104 deg about Z; new 2D registration (centroid-track Procrustes
+       start + rigid ICP) -> median path distance 0.083 mm, 13.6 s; 297k deep samples judged, 1 FAIL blob (0.74 mm2
+       skin printed T0 at z 62.7) + 7 micro-dots (warn). Selftest case added (104 deg turn recovered, 0.0000 mm).
+       Regression lock on r8 vs r7 groom (zones = r8 circles x2): 3 s, 35 changes outside the zones (sole re-cut,
+       beard/sideburn work wider than the circles) -> zones must be generous (radius >= 2-3 mm).
+       Ranking now by SPOTS (findings of several checks within 1 mm): circle rank improved (top-20: 3 -> 16 of 43).
+       Whole-body clay_check does NOT catch the semantic misses (bangles/bodice/necklace painted skin): those need
+       registered art (art check) -> documented gap.
+       Protect mask (npz 'protect') demotes soft findings to warnings (config protect_mode); being calibrated.
+05:22  eyes: warn/fail limits ([0.08,0.15] iris, [0.15,0.35] mm height, [3,5] deg gaze), catchlights >= 0.03 mm2
+       inside 0.8 R; side differs = FAIL, count differs = warn (r8 bride accepted measured [2,0]).
+       decode3mf: optional printproof second opinion (config printproof: true): r5m bride 36 s, share diff 0.0.
+       Sample report (all checks + regression vs r6): scratchpad qa_sample_r7_groom/qa_report.html, 68 s, top spot =
+       ragged sideburn edge behind the ear (clay+islands+roughness+thin agree).
+05:27  Multi-person pieces: head_frames() = one head per person (npz 'person') or per eye pair (+ cfg "heads");
+       sawtooth / hidden / clay run per head (hidden whole-body coverage once). Football t14: 2 heads found (the boy
+       wears sunglasses: no eye pair; found through 'person'). Single-person parts unchanged (old head frame).
+       Spot-gate verdict (config verdict.mode = "spots", hard checks + spot_fail) added; accepted football t14 fast
+       checks -> WARN (top spot 6.9 < 12), protect mask demoted 122 findings.
+       Next: calibration B ends -> migrate cache keys -> rerun eyes (v2) + football head checks -> sweep -> CALIBRATION.md.
+05:55  DONE. Calibration C (eyes v2, per-head football, sweep): 78/106 circles caught (74 %), spot rank top 5/20/50 =
+       10/34/52; accepted parts 127-380 spots each -> ranked list, not a gate. Defaults kept; protect_mode "off"
+       (warn cost 18 circles). CALIBRATION.md written. Sample report regenerated (cgs r7 groom, all checks, 61 s;
+       top spot = ragged iris rim, 7 checks agree). Selftest 17/17 ALL PASS. CLI prints top spots.

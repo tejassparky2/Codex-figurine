@@ -68,6 +68,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Coordinator close-up sweep | `projects/couple_green_saree/color_r1d/coord_sweep.py` | C | cgr |
 | Bead necklace / mala by sphere fit | `projects/seated_sweatshirt_mala/color_r1/s2_mala.py` | C | ssm (59 beads, rms 0.098) |
 | Whole-body clay-vs-paint check (magenta sheets, HOLD exit 2, circle fixtures) | `scripts/clay_check.py` | B (new 2026-12-14; 1 model) | cgr groom li trial |
+| A-Z automatic reviewer (one HTML + qa.json: islands, strands/necks, edge roughness, eyes, sawtooth close-ups, hidden zones, clay, decoded 3MF, G-code as printed, regression lock); run BEFORE renders go out | `scripts/qa_az.py model.npz OUT --palette ... [--3mf] [--gcode --sliced --placement] [--accepted]`; calibration `cd scripts; python -m qa_az.calibrate --sweep` (`scripts/qa_az/CALIBRATION.md`) | C (new 2026-12-14) | calibrated on 106 owner circles (cgs r5-r8, fds r1/t12/t13, cgr li/k3, ssm r1c; accepted cgs r8, fds t14, ssm r1i, f70 r15): 74 % caught, 34 in the top-20 spots; a ranked review list, NOT a gate yet (accepted parts carry 127-380 spots); misses = whole-region wrong colour + feature shape vs design (needs `--art`) |
 | Dense -> light mesh colour transfer | `scripts/f1/transfer_cut.py`, `scripts/f1/carry_mask.py` | C | cgs |
 | Gemini-style face trace | `scripts/face_trace_gemini.py` | C | cgr |
 | Codex wedding flow (texture -> U1 tools) | skill `wedding-figurine-u1` (`../Codex-figurine/wedding-u1-skill`, PLAYBOOK.md) | C | Codex wedding couple |
