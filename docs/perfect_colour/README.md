@@ -35,3 +35,17 @@ Experiment scripts kept here for the record: `clay_signal.py`, `relief_auc.py`, 
 
 ## What was measured (do not repeat)
 See the table at the end of this file; it is updated after every experiment.
+
+| Idea | Result on accepted figurines | Verdict |
+|---|---|---|
+| Art pixels pick the spool (cgs bride gown) | 0 % nearer gold than skin (need 80 %) | dead for remapped parts |
+| One colour per clay part (crease 8 deg) | area ceiling mean 96.9 %; only 27-61 % of accepted edge length on a crease | parts give areas, not edges |
+| Rule vs ML disagreement as review map | 13/16, 15/33, 21/42 owner circles on ~2 % of the surface | useful map, not a gate |
+| wrong_colour as face checker | 72/206 injected faults (35 %); 29-127 printable findings on accepted models | too weak + too noisy |
+| Reference-free clustered face checker | recall .5-1.0 but 28 alarms on an accepted face | dead as a gate |
+| MediaPipe landmarks on texture renders | face found 6/6; eyes 89-100 % right; brows weak on Pixar | locator only |
+| edge_lock snap (geometry) as blind repair | wrong 212.9 -> 244.0 mm2 (saree bride faults) | dead |
+| edge_lock with texture evidence | wrong 212.9 -> 676-1023 mm2; 69-102 mm2 damage on an accepted face | dead |
+| edge_lock smoothing only | 212.9 -> 209.1 mm2, damage < print resolution | keep as polish |
+| Clay signals at accepted face edges | 1-24 % of edge length above p90 (chance 10 %) | dead for faces |
+| First pass (auto_colour rule), F@0.2 mm | whole 0.587, face 0.549 (12 figurines) | the baseline to beat |
