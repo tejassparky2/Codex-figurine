@@ -3,7 +3,8 @@ may change ONLY inside that stage's edit corridor.  Faces of the stage output ar
 nearest face centroid (cKDTree; cut faces map to the face they were cut from, < 0.05 mm); a face whose label differs
 from its source is a change; the change area outside the corridor must be 0.  Frozen regions (face_trace protect:
 eyes, lash band, brows, lips; the nath) are reported on their own.
-usage: fz_corridor.py   -> work/fz.json + table on stdout"""
+usage: fz_corridor.py   -> work/fz.json + table on stdout
+       FZ_SET=s2 fz_corridor.py   (stage-2 chain: adopt -> brows -> bindi -> islands -> borders -> slivers -> x1) -> work/fz_s2.json"""
 import sys, json
 from pathlib import Path
 H = Path(__file__).resolve().parent
@@ -64,6 +65,23 @@ def corr_x1(A):         # x1: her skin pieces low on the back (z < 62 mm)
     return (A["per"] == 1) & (A["c"][:, 2] < 62.0)
 
 
+def corr_adopt(A):      # stage 2 adopt.sh lash: both eye zones (planar upper lash band + merge seam)
+    return box(A["c"], A["per"], "groom", 0, 7.5, -3.5, 3.0, mirror=True) | box(A["c"], A["per"], "bride", 0, 7.5, -3.5, 3.0, mirror=True)
+
+
+def corr_b4(A):         # stage 2 b3_brows (outline/stroke): her brow boxes
+    D = hd["bride"][4]
+    return box(A["c"], A["per"], "bride", 0.2, 1.0 * D, 0.12 * D, 0.66 * D, -0.5 * D, 99, mirror=True)
+
+
+def corr_body(A):       # stage 2 k1 islands / c3 borders / k2 slivers: below each chin
+    m = np.zeros(len(A["c"]), bool)
+    for who, pid in (("groom", 0), ("bride", 1)):
+        o, R, U, N, D = hd[who]
+        m |= (A["per"] == pid) & ((((A["c"] - o) @ U) < -8.5) | (A["c"][:, 2] < o[2] - 8.5))
+    return m
+
+
 STAGES = [("s3 design (bindi, sindoor)", "ft.npz", "design.npz", corr_design),
           ("s4 glasses by thickness", "design.npz", "glasses.npz", corr_glasses),
           ("colour_cleanup", "glasses.npz", "clean.npz", corr_clean),
@@ -71,6 +89,15 @@ STAGES = [("s3 design (bindi, sindoor)", "ft.npz", "design.npz", corr_design),
           ("n4 pearl", "ear.npz", "pearl.npz", corr_pearl),
           ("g1 his brow mirror + slivers", "pearl.npz", "g1out.npz", corr_g1),
           ("x1 her back-leg skin -> saree", "g1out.npz", "final.npz", corr_x1)]
+import os
+if os.environ.get("FZ_SET") == "s2":
+    STAGES = [("adopt.sh planar lash (both)", "frozen_g1out.npz", "adopt_lash/whole_adopted.npz", corr_adopt),
+              ("b3 her brows (hybD shape)", "adopt_lash/whole_adopted.npz", os.environ.get("FZ_BROWS", "b4.npz"), corr_b4),
+              ("d1 bindi circle", os.environ.get("FZ_BROWS", "b4.npz"), "d1b.npz", corr_design),
+              ("k1 clothes islands", "d1b.npz", "k1.npz", corr_body),
+              ("c3 border smoothing", "k1.npz", "c3b.npz", corr_body),
+              ("k2 slivers", "c3b.npz", "k2.npz", corr_body),
+              ("x1 her back-leg skin -> saree", "k2.npz", "final.npz", corr_x1)]
 FROZEN = {"eyes+lash (bride)": ("bride", 0, 6.5, -2.2, 1.6), "brows (bride)": ("bride", 0.3, 7.5, 1.6, 4.8),
           "lips (bride)": ("bride", 0, 3.6, -8.2, -5.9), "eyes (groom)": ("groom", 0, 6.5, -2.2, 1.6),
           "nath": None}
@@ -96,4 +123,4 @@ for name, a, b, corr in STAGES:
          "unmatched_faces_gt_0p05mm": int((d > 0.05).sum())}
     rep.append(r)
     print(f"{name:32s} {tot:11.3f} {out:21.4f} {('-' if pr is None else f'{pr:.4f}'):>22s} {fz}")
-json.dump(rep, open(W / "fz.json", "w"), indent=1)
+json.dump(rep, open(W / ("fz_s2.json" if os.environ.get("FZ_SET") == "s2" else "fz.json"), "w"), indent=1)

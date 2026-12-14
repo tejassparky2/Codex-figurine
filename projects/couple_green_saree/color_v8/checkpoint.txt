@@ -1,15 +1,38 @@
-color_v8 checkpoint ~03:52 (started 03:31)
-DONE
-- one-piece scan on the new mesh (tools/rough_scan.py -> scan/scan.log): NO plan at any of 13 turns x 8 tilts (max 6
-  colours at one height upright and at -45) -> split him|her as approved 2026-12-07 (seg/person.npy, segment_couple.py:
-  him 26248 mm2, her 25708 mm2, seam 422 mm, his back arm = his).
-- head frames (frames_v8.py, MediaPipe on texture renders + ray hits): groom IOD 7.80 yaw -20.2; bride IOD 7.88 yaw +4.2
-  (fig.py measure found only one head and called the bride 'groom').
-- nath: Tripo donut removed (n1_ring.py thin-solid ray test 12.1 mm2 + n2_remove.py region delete + pymeshlab fill +
-  bi-harmonic fair; 0 open edges, 1 body). Two failed wing rebuilds logged (mirror projection: 0.7 mm steps; bump transfer:
-  a fin). n3_nath.py: paisley crescent + 6 beads + hook + pearl, h 3.07 mm (0.39 P), w 1.66 mm (0.21 P), lip gap
-  0.56 mm (0.071 P), fused 100 %, pearl 40 % sunk, one body, 0 bad edges. renders/n3_nath.png
-- s1 labels (graph cut, prototypes + new texture centroids), s2 lift + contour split (2,097,322 faces, watertight 1 body),
-  face_trace semi_real eyes/brows/hairline (ft.npz 2,105,330 faces). Groom brow eye_l SKIPPED by face_trace -> fix next.
-NEXT: face close-ups (both, every yaw) -> groom brows/eyes, bride eyes/lash, hairlines (min-cut + csmooth), bindi,
-glasses by thickness, cleanup, plan per person, checks (autocheck, hair_edge_score, view_sawtooth, clay_check), renders.
+color_v8 stage 2 checkpoint (~05:48 IST, worker).  Full report: the worker's SubagentHandback message.
+
+CHAIN (run_v8.sh, stage-2 steps after gbrow):  g1out -> adopt -> brows2 -> bindi -> clothes -> backleg -> parts -> p3
+  adopt   : frozen_g1out.npz -> color_v8x adopt.sh, CHAIN lash both (planar upper lash 0.425 mm) -> adopt_lash/whole_adopted.npz
+            + CHAIN_bride=full run only for the hybD brow TARGET crop (adopt_full/bride_m4m9.npz)
+  brows2  : b3_brows.py B3_MODE=outline -> b4.npz  (her brows = hybD outline, edge = Gaussian 0.06 mm on its signed distance,
+            smooth union with a 0.50 mm spine (tail: last 0.5 mm tapers to 0.16 mm); old brow paint outside -> skin)
+  bindi   : d1_bindi.py -> d1b.npz (true circle: 24 radial lines + circle cut tmin 0.02, chord error 0.0008 mm)
+  clothes : k1_islands.py -> k1 (skin islands in kurta/saree, specks, slivers; skin ringed by gold KEPT)
+            -> c3_borders.py 24 -> c3b (smoothed conforming colour borders below the chins)
+            -> k1_islands.py again -> k2 (slivers)
+  backleg : x1_backleg.py k2 -> final.npz
+  parts   : as stage 1 -> parts/ (groom 1,184,446 / bride 1,482,228 faces)
+  p3      : p3_decimate.py -> parts_p3/ (groom 971,206 / bride 975,386 faces; borders locked, area drift <= 0.006 %)
+Checks: bash s2_all.sh (plan, FZ_SET=s2 freeze, iou_art, c8, renders, s2_checks.sh); TAG=s2p3 PARTS=.../parts_p3 bash s2_checks.sh
+
+Numbers (stage 1 -> stage 2):
+  sawtooth (same views)  groom 12 / 0.147 mm2 -> 7 / 0.076 ; bride 25 / 0.280 -> 11 / 0.129   (still FAIL: any spot >= 0.006)
+  autocheck >= 0.5 mm2   groom 19 -> 15 ; bride 38 -> 30  (classified in renders/s2_leaks_{groom,bride}.jpg)
+  clay_check HOLD        groom unc 19.27 / spill 16.83 -> 15.11 / 12.85 ; bride 16.56 / 27.93 -> 8.79 / 13.42
+  hair_edge              both OK; groom glasses_frame notches 6 -> 3, slivers 3 -> 0; bride brows 0 notches
+  c8                     groom skin islands inside white 10 -> 0; groom ear islands 4 -> 0; bride sclera-skin lid 0.311 -> 0.082 mm
+  her brows (v8x scorer) IoU 0.602 -> 0.644 (hybD 0.868); brow-only IoU 0.677 -> 0.726 (hybD 0.882);
+                         criterion IoU >= 0.80 NOT met: the 0.50 mm min width vs art ~0.42 mm caps it (probe WMIN 0.42: 0.785)
+  freeze                 every stage-2 step 0 mm2 outside its corridor except adopt.sh 0.061 mm2 (groom outer eye corners, |u| 7.56-7.64)
+  as printed (1 slice)   groom (-75,-45): lash 0.842 brow 0.996 ; bride (+15,-15): lash 0.859 brow 0.912 ; bride upright: lash 0.692 brow 0.908
+
+Rejected (numbers in the report): b2_tails, e2_wings, h1_frame (erased the real temple arm), b3 stroke mode (IoU 0.635), WMIN 0.42.
+OPEN: groom brows (no clay pad above the frame bar), frame bar 3 notches, eye-corner wing tips, kurta-side green edge,
+      C7 designed constant-width borders (only smoothed), saree border flecks in the contact zone (hidden when joined).
+
+qa_az (06:07, coordinator request): qa_config.json (+ qa/cfg_<part>.json with the part's head), qa/edit_zones.json (stage-2
+corridors), qa/run_qa.sh TAG PARTSDIR, qa/top.py, qa/spots_cmp.py, accepted = qa/accepted/<part>_stage1.npz (g1out -> x1, z-1).
+  spots / failing findings:  stage-1 parts groom 162/206 bride 249/330 ; stage-2 parts/ groom 111/141 bride 195/261 ;
+                             stage-2 parts_p3 groom 139/170 bride 290/374  (P3 adds thin/strand findings on the coarse cloth)
+  top-spot fixes tried and REJECTED: c4_hair.py (hairline diffusion: staircase stays, new teeth at his brow), e3_corners.py
+  E3_LABS=black (lash opening frays every edge).  No re-run after a fix because no fix was adopted.
+  bride P3 clay_check worse than parts/: uncoloured 8.79 -> 11.39, spill 13.42 -> 20.56 (labels identical in renders/s2_p3_clay_bride.jpg).

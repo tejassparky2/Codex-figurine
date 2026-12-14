@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # color_v8 chain (T7: one chain script, numbers at the top of each step script).  From the repo root:
-#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|backleg|parts
+#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|parts|p3
 # ring: n1 ring faces -> n2 remove + fair | nath: n3 designed nath (manifold union) | label: s1 graph cut (texture)
 # whole: s2 lift + mouth rules + contour split | face: face_trace semi_real (eyes, brows, hairline)
 # design: s3 bindi + sindoor, s4 glasses by thickness | clean: s6 cfg + colour_cleanup | ear: e1 earrings all gold
-# pearl: n4 white pearl if it costs no stop | gbrow: g1 his viewer-left brow = mirror of the designed one + slivers | backleg: x1 texture skin on her lower back -> saree | parts: compact_paint, soles 1.0, micro edges, fig.py parts, cap_fill
+# pearl: n4 white pearl if it costs no stop | gbrow: g1 his viewer-left brow = mirror of the designed one + slivers | adopt|brows2|bindi|clothes: stage 2 (see below) | backleg: x1 texture skin on her lower back -> saree | parts: compact_paint, soles 1.0, micro edges, fig.py parts, cap_fill
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 PY=/c/Users/tejas/.venvs/e3d/Scripts/python.exe
@@ -28,7 +28,20 @@ if run ear; then "$PY" $C/e1_earrings.py $W/clean.npz $W/ear.npz; fi
 #   (renders/b1_bride_*: thicker blobby pads, fork at the inner end) -> run by hand: b1_brows.py ear.npz brows.npz
 if run pearl; then "$PY" $C/n4_pearl.py $W/ear.npz $W/pearl.npz; fi
 if run gbrow; then "$PY" $C/g1_brow_mirror.py $W/pearl.npz $W/g1out.npz; fi
-if run backleg; then "$PY" $C/x1_backleg.py $W/g1out.npz $W/final.npz; fi
+# ---- stage 2 (2026-12-14) ----
+# adopt: color_v8x adopt.sh on a FROZEN copy (merge_back refuses a changed source): planar upper lash 0.425 mm on both
+#   heads (adopt_lash); the bride's hybD chain (m4 art SDF capped 0.40 -> m9) is run only for its brow TARGET crop
+if run adopt; then cp -f $W/g1out.npz $W/frozen_g1out.npz
+  wf; CHAIN_groom=lash CHAIN_bride=lash bash projects/couple_green_saree/color_v8x/lib/adopt.sh $W/frozen_g1out.npz $W/adopt_lash > $W/adopt_lash.log 2>&1
+  wf; CHAIN_groom=lash CHAIN_bride=full bash projects/couple_green_saree/color_v8x/lib/adopt.sh $W/frozen_g1out.npz $W/adopt_full > $W/adopt_full.log 2>&1; fi
+# brows2: her brows = hybD outline, edge smoothed (SDF Gaussian 0.06 mm) + smooth union with a 0.50 mm spine (B3_MODE)
+if run brows2; then B3_MODE=${B3_MODE:-outline} "$PY" $C/b3_brows.py $W/adopt_lash/whole_adopted.npz $W/adopt_full/bride_m4m9.npz $W/b4.npz; fi
+if run bindi; then "$PY" $C/d1_bindi.py $W/b4.npz $W/d1b.npz; fi
+# clothes: k1 skin islands in his kurta / her saree + specks -> c3 smoothed borders (24 rounds) -> k2 slivers
+if run clothes; then "$PY" $C/k1_islands.py $W/d1b.npz $W/k1.npz $W/k1.json
+  wf; "$PY" $C/c3_borders.py $W/k1.npz $W/c3b.npz 24
+  "$PY" $C/k1_islands.py $W/c3b.npz $W/k2.npz $W/k2.json; fi
+if run backleg; then "$PY" $C/x1_backleg.py $W/k2.npz $W/final.npz; fi
 if run parts; then rm -f $W/compact.npz $W/final_p.npz $W/soled.npz
   wf; "$PY" scripts/compact_paint.py $W/final.npz $W/compact.npz
   "$PY" -c "import numpy as np; z=dict(np.load('$W/compact.npz')); z['tparent']=z.pop('parent'); np.savez('$W/final_p.npz', **z)"
@@ -38,4 +51,10 @@ if run parts; then rm -f $W/compact.npz $W/final_p.npz $W/soled.npz
   rm -f $C/parts/groom.npz $C/parts/bride.npz
   "$PY" scripts/fig.py parts $J $W/soled.npz $C/parts --person $W/person_soled.npy --names groom,bride --no-sole-check
   "$PY" scripts/f1/cap_fill.py $C/parts; fi
+# p3 (stage 2, row 4): parts under 1 M faces, colour borders locked (pyfqmr preserve_border per label region; only the
+#   cloth labels thin: groom white+green x0.70, bride green+red x0.48) -> parts_p3/ (+ <part>.p3.json: faces, open /
+#   non-manifold edges, area per label before/after, deviation proxy)
+if run p3; then mkdir -p $C/parts_p3
+  P3_RATIOS="2:0.70,4:0.70" "$PY" $C/p3_decimate.py $C/parts/groom.npz $C/parts_p3/groom.npz
+  P3_RATIOS="4:0.48,5:0.48" "$PY" $C/p3_decimate.py $C/parts/bride.npz $C/parts_p3/bride.npz; fi
 echo CHAIN_DONE

@@ -1,0 +1,20 @@
+{
+ "_doc": "couple_green_saree color_v8 qa_az config (worker, stage 2). Labels only (no semantic map), so the semantic forbidden pairs (iris-skin, hair-sclera, lip-hair) cannot be expressed here: color_v8 c8_checks.py #9 measures sclera-skin upper lid, sclera-hair, red-white, gold-white outside the pearl. Label pairs that never touch in this design: red|white (bride whites = eyes + pearl), green|black (saree/stole never meets hair), red|green on the groom does not exist (no red). Measured on parts_p3 (2026-12-14): red|white 0, green|black 0, black|gold 0 mm on both parts, so any contact there is new. Allowed by design: bride red|black 5.4 mm (sindoor in the parting), skin|white (eyes, pearl), groom white|green (stole on kurta). Heads: qa/run_qa.sh adds the part's own head (part coordinates = whole model z - 1.0) into qa/cfg_<part>.json.",
+ "forbidden_contacts": [
+  [
+   "red",
+   "white"
+  ],
+  [
+   "green",
+   "black"
+  ],
+  [
+   "black",
+   "gold"
+  ]
+ ],
+ "relief_labels": [
+  "gold"
+ ]
+}
