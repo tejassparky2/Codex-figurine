@@ -26,6 +26,18 @@ REAL GROUND TRUTH (real_truth\, see its README):
    - (b) The white covers the eyeball AND the raised lid rims above and below, and merges into the white V mark between the eyes. Only the eyeball should be white; the lids are skin.
    - (c) The white crescent on the outer-left serpent hood (viewer's left) is broken by a notch where it meets the long vertical stripe. The other 6 hoods are clean, so this is a repeated element that differs from its copies.
    - When saint_r2.npz / serpent_r2.npz appear in that folder (the fixed versions), use the r1 -> r2 change as truth.
+5. owner_circles\  EVERY CIRCLE THE OWNER DREW ON OUR PAST ROUNDS (see real_truth\README.md):
+   - 106 circles on 19 rejected meshes, with fixed and accepted rounds, for 4 figurines (fixtures.json);
+   - PLUS 140 family-of-6 circles from rounds 10-15 (family_70th_birthday\circles\circles.json), each a 3D point + radius + an "expect" rule. That is the same model as your family_of_6.
+   For each rejected mesh, score:
+   - caught = a printable finding within max(1.5 mm, radius) of the circle point;
+   - the rank of that finding in your list;
+   - false alarms on the ACCEPTED rounds.
+   For the family:
+   - run all 140 expect rules on final_r15_whole.npz (must all pass);
+   - run them on YOUR family_of_6 build (register it first) and report which circles your build still fails;
+   - report how many of those failing points your detector already flags.
+   Reference: our own older checker caught 78/106 (74 %), but only 34 were in its top 20, with 200-350 false spots on accepted rounds.
 4. Source textured GLBs (what Tripo intended): couple_source_textured.glb for the groom and bride, and saint_circles\saint_source_textured.glb. Our models are scaled and partly re-meshed, so register them to the GLB and report the registration error.
 
 TASKS
@@ -38,6 +50,8 @@ B. Score your current detector on each real set:
 C. Improve the detector until, on the real sets:
    - at least 80 % of the owner's repainted AREA falls in printable findings;
    - every saint circle (a, b, c) is in the top 10;
+   - at least 85 % of the 106 circles caught, at least 60 % of them in the top 20, and false alarms on accepted rounds cut by at least half versus your current detector;
+   - your family_of_6 build passes every one of the 140 family circle rules, or each failure is listed with a close-up;
    - there are at most 40 printable candidates per model.
    Ideas (your choice):
    - rank by printed visibility: front-facing, not hidden by other geometry, near the face weighs more;
@@ -46,7 +60,7 @@ C. Improve the detector until, on the real sets:
    - "feature on the wrong sculpted part" rules (eye white on the lids);
    - paint that crosses a clay edge onto another body part.
    Every change must still pass your synthetic bench (36/36, 0 false alarms) and the alternate-seed test, so you cannot overfit either set.
-D. Hold-out test: tune on the groom and the saint, and report the bride UNTOUCHED as the hold-out score. Then the family_of_6 / elf / couple candidate counts before and after.
+D. Hold-out test: tune on the groom, the saint and the owner_circles sets EXCEPT football_dad_son; report the bride and football_dad_son UNTOUCHED as the hold-out score. Then the family_of_6 / elf / couple candidate counts before and after.
 E. One command for any model: model npz (+ optional GLB) -> ranked findings.json + a review sheet with a zoomed close-up per finding. Add it to Run-Bench.ps1.
 
 REPORT in CHANGES.md:
