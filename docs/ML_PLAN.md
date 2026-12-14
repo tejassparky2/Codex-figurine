@@ -47,3 +47,7 @@ The usage limit resets at **05:35 on 2026-12-15**. A scheduled task resumes then
 - **GPU:** CuPy for the feature building only when no saint render is running (< 3 GB VRAM); LightGBM stays on the CPU.
 - **Rented GPU:** the owner's vast.ai account (memory vast-ai-gpu-rental). Only for stages 2/4, after the local learning curve and Codex's VRAM report. First give the owner the card, $/h, hours and total. Secure Cloud ON for customer data. Destroy the instance after.
 - **Codex:** the stage-2 prompt is in docs/CODEX_PROMPT_ml_features.md (the owner runs it with GPT-6.3 Astra on High). Use its features from `codex 3d model color\real_truth\features3d\` when they exist.
+
+## 2026-12-15 restart note (written 2026-12-14 23:59)
+- Saint: r4 is CLOSED (coil fill rejected on looks). Do NOT continue it. The next saint step is new art for Tripo, made only when the owner is present (see projects/saint_serpent_throne/work/checkpoint.txt).
+- The 05:40 run does the ML stage 1 finish + report only, then reports to the owner.
