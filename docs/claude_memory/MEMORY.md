@@ -81,3 +81,4 @@
 - [Spool = measured match to photo](spool-match-photo-measured.md) — pick spools by ΔE to the customer photo + show the table before approval; never by name (Grass Green cost a 2 h groom print, 2026-12-14)
 - [Reusable scripts first](reusable-scripts-first.md) — owner 2026-12-14: no new per-model scripts unless strong need; extend wrong_colour/auto_colour/glue_fit/pin_holes; every owner circle -> detector class
 - [Keep all rounds for training](keep-all-rounds-for-training.md) — owner 2026-12-14: never delete old/rejected rounds, painted files, GLBs; they are ML training data; archive, ask before cleanup
+- [vast.ai GPU rental](vast-ai-gpu-rental.md) — owner account, $8.33 credit (2026-12-14); stages 2/4 only, estimate + OK first, Secure Cloud for customer data, destroy after
