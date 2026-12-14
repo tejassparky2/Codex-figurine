@@ -239,7 +239,9 @@ def main():
     rep["slide_overlap_mm3"] = {f"{m}mm": round(abs((MA ^ MB.translate((m * d).tolist())).volume()), 3) for m in (0.5, 2.0)}
     rep["separable_along_axis"] = bool(max(rep["slide_overlap_mm3"].values()) <= 0.5)
     # union and candidates
-    U = MA + MB; vu, fu, _, _ = to_np(U); S = Surf(vu, fu)
+    # the union for the wall test: B nudged 0.02 mm onto A as well, so an exactly coincident joint (a part cut by
+    # the other, e.g. assembly_split --fill-back) cannot leave a zero-volume internal sheet that every hole crosses
+    U = MA + MB + MB.translate((-0.02 * d).tolist()); vu, fu, _, _ = to_np(U); S = Surf(vu, fu)
     cand = cA[jA]; cn = nA[jA]; key = np.floor(cand / a.grid).astype(np.int64)
     _, first = np.unique(key, axis=0, return_index=True); cand = cand[first]; cn = cn[first]
     u, w, dd = frame(d); Rm = np.c_[u, w, dd]
@@ -263,6 +265,14 @@ def main():
     rep["candidates"] = int(len(cand)); rep["feasible"] = int(ok.sum())
     if not ok.any():
         rep["result"] = f"SKIPPED: no point on the joint holds a {a.hole_d} mm hole with a {a.wall} mm wall (best wall {mw.max():.2f} mm)"
+        # diagnostics: where the best candidate's hole comes closest to (or leaves) the union's surface
+        if len(idx):
+            ib = int(np.argmax(mw)); P = cand[ib] + loc @ Rm.T; s_ = S.sd(P, k=8); jw = int(np.argmax(s_))
+            top = np.argsort(-mw[idx])[:20]
+            rep["diag"] = {"best_candidate_xyz": np.round(cand[ib], 2).tolist(), "worst_sample_local_uvw": np.round(loc[jw], 2).tolist(),
+                           "worst_sample_xyz": np.round(P[jw], 2).tolist(), "worst_sd": round(float(s_[jw]), 3),
+                           "best20_xyz_wall": [[*np.round(cand[idx[t_]], 1).tolist(), round(float(mw[idx[t_]]), 2)] for t_ in top],
+                           "wall_hist_mm": np.histogram(mw[idx], bins=[-9, -3, -2, -1, -0.5, 0, 0.5, 1, 1.25, 9])[0].tolist()}
         print(json.dumps(rep, indent=1))
         if a.json: json.dump(rep, open(a.json, "w"), indent=1)
         return 2

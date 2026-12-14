@@ -3311,3 +3311,10 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Both background workers (saint r4, ML stage 1) were killed. Every file on disk survived: saint r4m/r4b/r4f/r4fv npz, r4_face + r4_lap_3x renders; ML code + CHECKPOINT 2 (widening: teal, white tee, kylo added; elf READY dropped, registration 0.76 mm).
 - Likely cause: two heavy jobs at once (voxel fill + 6.8 M-face feature build). Both resumed with a RAM guard (wait while free RAM < 3 GB; one big mesh at a time; LightGBM n_jobs <= 6; one render process).
 - Codex real-truth round (owner pasted): tuned data strong (circles 91/106, groom 99.6 %, saint top 2) but held-out weak (bride 54.7 % of the fault area, football 1/16; false alarms 11 -> 9). These are now the baseline for the ML fault ranker.
+
+## 2026-12-14 23:55 saint r4 (coil back fill)
+- assembly_split.py --fill-back --coils (shared): the serpent slides on along +y (0.153 mm3 at 2 mm); glue_fit PASS; 3 serpent pins + the pot pin PASS; stops saint 2 / serpent 0; 1 body each.
+- LOOK FAILED: the procedural coils read as straight stacked tubes with flat-cut ends at the sides (yaw 90/270), cut off from the hood, plus a 12 x 0.7 mm see-through slit under the hood. Not like the Narasimha (organic coils wrapping round the sides).
+- Lesson: procedural geometry cannot match a Tripo sculpt for organic forms. When the art lacks a sculpted feature, regenerate from art that has it (the owner fallback: 4-side art -> Tripo).
+- Shared fixes kept: glue_fit skips caps that sit on a third part; pin_holes nudges B 0.02 mm in the wall test.
+- Partial: inner eye corners meet the V only at a point; robe-fold teeth still jagged at +35/+60.

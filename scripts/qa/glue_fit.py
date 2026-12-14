@@ -53,6 +53,19 @@ if len(arg.parts) > 2 or arg.pairs:
                 Vx, Fx = Z[x]["v"].astype(float), Z[x]["f"].astype(np.int64)[Z[x]["cap"].astype(bool)][near]
                 pv = np.unique(Fx)
                 d = trimesh.proximity.closest_point(trimesh.Trimesh(Vb, Fb, process=False), Vx[pv])[1]
+                # 3+ parts: x's caps that sit ON a third part belong to that joint, not this one (saint|serpent glue
+                # faces next to the pot are within 1 mm of the pot's caps; r4 saint 2026-12-14 false FAIL p95 0.43 mm)
+                third = np.ones(len(pv), bool)
+                for t in names:
+                    if t in (x, y) or not Z[t]["cap"].astype(bool).any(): continue
+                    Ft = Z[t]["f"].astype(np.int64)[Z[t]["cap"].astype(bool)]; Vt = Z[t]["v"].astype(float)
+                    cand = cKDTree(Vt[Ft].mean(1)).query(Vx[pv], distance_upper_bound=1.0)[0] < 1.0
+                    if cand.any():
+                        dt = trimesh.proximity.closest_point(trimesh.Trimesh(Vt, Ft, process=False), Vx[pv][cand])[1]
+                        third[np.flatnonzero(cand)[dt < 0.06]] = False
+                if (~third).any(): r[f"{x}_caps_on_a_third_part_skipped"] = int((~third).sum())
+                if not third.any(): continue
+                d = d[third]
                 r[f"{x}_cap_to_{y}_cap_mm"] = {"faces": int(near.sum()), "median": round(float(np.median(d)), 4), "p95": round(float(np.percentile(d, 95)), 4)}
                 if np.percentile(d, 95) > 0.05: fails.append(f"{x} cap does not meet {y} cap (p95 {np.percentile(d, 95):.3f} mm)")
         if not any(k.endswith("_cap_mm") for k in r): r["joint"] = "no joint"

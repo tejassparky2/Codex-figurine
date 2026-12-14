@@ -21,6 +21,11 @@ Method (exact geometry, voxel decision):
   6 report: moved volume and moved SURFACE area per colour, bodies, open edges, and the slide test (exact overlap of
     A' and B' moved 0.5 / 2 / 5 / 10 / 20 / 40 mm along dir).
 
+FILL-BACK mode (owner 2026-12-14, saint + serpent: "fill it with snake back" like the Narasimha coils):
+  assembly_split.py A.npz B.npz OUT_A.npz OUT_B.npz --fill-back --coils 6 [--coil-top Z] [--plinth-top Z]
+  B gets a hidden core (A's rear depth map .. B's back, inside B's back silhouette closed down to the plinth) and N
+  stacked ribbed oval tubes that follow A's rear outline at their height; all kept behind A along +y, exact cut vs A.
+
 usage: assembly_split.py A.npz B.npz OUT_A.npz OUT_B.npz --dir x,y,z [--h 0.25] [--ring 2.0] [--lam 0.6]
                          [--to-b 1,3,4] [--to-a 1,3] [--surf-cost 4] [--json out.json]
 npz keys: v, f, l, cap. Both parts in the assembled frame."""
@@ -79,10 +84,241 @@ def intervals(col, t, ncol):
     return t[s], t[~s], col[s], len(odd)
 
 
+def _mesh_np(M):
+    o = M.to_mesh(); return np.asarray(o.vert_properties)[:, :3].astype(float), np.asarray(o.tri_verts).astype(np.int64)
+
+
+def fill_back(a):
+    """--fill-back: B (the back part) becomes ONE solid piece behind A along +y: a hidden core between A's rear depth
+    map and B's back, plus --coils N stacked, ribbed snake-body tubes behind A (owner 2026-12-14, the Narasimha back).
+    Everything is kept behind A's rear depth map (y > R(x,z) wherever a line along y meets A), so B slides off along +y
+    by construction; the new solid is cut exactly against A (manifold3d), so the overlap is 0. New faces are --fill-label
+    (black); the faces it shares with A are caps (the glue face). A is unchanged."""
+    from skimage.measure import marching_cubes
+    from skimage.draw import polygon as skpoly
+    t0 = time.time(); h = a.fill_h
+    A = np.load(a.a); B = np.load(a.b)
+    VA, FA = A["v"].astype(float), A["f"].astype(np.int64)
+    VB, FB, LB, CB = B["v"].astype(float), B["f"].astype(np.int64), B["l"].astype(np.int64), B["cap"].astype(bool)
+    MA = mk(VA, FA, np.arange(len(FA))); MB = mk(VB, FB, np.arange(len(FB))); LA0 = A["l"].astype(np.int64)
+    idA = int(np.asarray(MA.to_mesh().run_original_id)[0]); idB = int(np.asarray(MB.to_mesh().run_original_id)[0])
+    z0 = a.plinth_top if a.plinth_top is not None else float(VB[:, 2].min())
+    ztop = a.coil_top if a.coil_top is not None else z0 + 0.82 * (float(VB[:, 2].max()) - z0) * 0.56
+    # grid (axis aligned: columns along y)
+    x0, x1 = min(VB[:, 0].min(), VA[:, 0].min()) - 3, max(VB[:, 0].max(), VA[:, 0].max()) + 3
+    ylo = float(np.percentile(VB[:, 1], 1)) - 8; yhi = max(VB[:, 1].max(), VA[:, 1].max()) + 22
+    zlo, zhi = z0 - 1.0, max(ztop + 6, float(np.percentile(VB[:, 2], 60)))
+    gx = np.arange(x0, x1, h); gy = np.arange(ylo, yhi, h); gz = np.arange(zlo, zhi, h)
+    nx, ny, nz = len(gx), len(gy), len(gz)
+    Rm = np.array([[1.0, 0, 0], [0, 0, 1.0], [0, 1.0, 0]])                  # world -> (x, z, y)
+    o = np.array([gx[0] - h / 2, gy[0] - h / 2, gz[0] - h / 2]); ncol = nx * nz
+    rear = np.full(ncol, -np.inf); rearO = np.full(ncol, -np.inf); bback = np.full(ncol, -np.inf); bfront = np.full(ncol, np.inf)
+    OBS = []
+    for q in (a.obstacles.split(",") if a.obstacles else []):
+        zq = np.load(q); OBS.append((zq["v"].astype(float), zq["f"].astype(np.int64)))
+    MO = None
+    for Vq, Fq in OBS:
+        mq = mk(Vq, Fq, np.arange(len(Fq))); MO = mq if MO is None else MO + mq
+    for Vx, Fx, kind in [(VA, FA, "A"), (VB, FB, "B")] + [(Vq, Fq, "O") for Vq, Fq in OBS]:
+        oc = np.array([o[0], o[2], o[1]]) @ Rm                                 # column_hits uses (V - o) @ R.T
+        cc, tt = column_hits(Vx, Fx, Rm, np.array([o[0], o[1], o[2]]), h, nx, nz)
+        s_, e_, k_, odd = intervals(cc, tt + o[1], ncol)
+        if kind == "A": np.maximum.at(rear, k_, e_)
+        elif kind == "O": np.maximum.at(rearO, k_, e_)
+        else: np.maximum.at(bback, k_, e_); np.minimum.at(bfront, k_, s_)
+    rear = rear.reshape(nx, nz); bback = bback.reshape(nx, nz); bfront = bfront.reshape(nx, nz)
+    hasA = np.isfinite(rear); hasB = np.isfinite(bback); rearO = rearO.reshape(nx, nz)
+    # A material BEHIND B material along +y (B wraps A): it goes to B (hidden between B and the new back; any of its
+    # surface that stays visible is reported by colour). Region = {y > B's front} on those columns (dilated 2 cells).
+    viol = hasA & hasB & (rear > bfront + 0.02)
+    rep0 = {"A_behind_B_columns": int(viol.sum())}
+    MOVE = None
+    if viol.any():
+        bfe = ndimage.grey_erosion(np.where(hasB, bfront, 1e9), size=7)        # B's front, min over +-3 columns
+        vd = ndimage.binary_dilation(viol, iterations=3) & (bfe < 1e8)          # also just below/beside B's edge
+        bf = np.where(vd, bfe, np.nan)
+        Yg = gy[None, :, None]
+        fld = np.where(vd[:, None, :], np.minimum(Yg - bf[:, None, :], gy[-2] - Yg), -9.0).astype(np.float32)
+        fld = np.nan_to_num(fld, nan=-9.0)
+        fld[0] = fld[-1] = -9; fld[:, 0] = fld[:, -1] = -9; fld[:, :, 0] = fld[:, :, -1] = -9
+        vv_, ff_, _, _ = marching_cubes(fld, 0.0, spacing=(h, h, h)); vv_ = vv_ + np.array([gx[0], gy[0], gz[0]])
+        Mreg = m3.Manifold(m3.Mesh(vert_properties=np.array(vv_, np.float32), tri_verts=np.array(ff_[:, ::-1], np.uint32)))
+        if Mreg.volume() <= 0: Mreg = m3.Manifold(m3.Mesh(vert_properties=np.array(vv_, np.float32), tri_verts=np.array(ff_, np.uint32)))
+        MOVE = MA ^ Mreg
+        rep0["A_moved_to_B_mm3"] = round(MOVE.volume(), 2)
+        MA = MA - Mreg
+        rear = np.where(viol, np.minimum(rear, bfront), rear)
+        print("moved", rep0, f"{time.time()-t0:.0f}s", flush=True)
+    GXc, GZc = np.meshgrid(gx, gz, indexing="ij")
+    # core region: B's back silhouette closed down to the plinth top (fill the holes it encloses)
+    floor = (GZc < z0 + 1.0) & (GXc > VB[:, 0].min()) & (GXc < VB[:, 0].max())
+    band = np.zeros_like(floor)
+    if a.coils:   # the coil stack closes the bay between the top coil and B (hood) from below; the band itself is
+        band = (GZc >= z0) & (GZc <= ztop + 1.0) & (GXc > VB[:, 0].min() + 2) & (GXc < VB[:, 0].max() - 2)   # coils
+    Om0 = ndimage.binary_fill_holes(ndimage.binary_closing(hasB | floor, iterations=int(1.0 / h)))
+    Om = ndimage.binary_fill_holes(ndimage.binary_closing(hasB | floor | band, iterations=int(1.0 / h))) & (Om0 | ~band)
+    Om &= (GZc >= z0) & ~((GZc < z0 + 1.0) & ~hasB)
+    # back plane: B's back where B is, harmonic fill elsewhere in the core region
+    yb = np.where(hasB, bback, np.nan); known = hasB & Om
+    fillm = Om & ~hasB
+    if fillm.any():
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.linalg import spsolve
+        idxm = -np.ones(fillm.shape, np.int64); idxm[fillm] = np.arange(fillm.sum())
+        rows, cols, vals = [], [], []; rhs = np.zeros(fillm.sum())
+        ii, jj = np.nonzero(fillm)
+        diag = np.zeros(len(ii))
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            i2, j2 = np.clip(ii + di, 0, nx - 1), np.clip(jj + dj, 0, nz - 1)
+            inn = fillm[i2, j2]; kn = known[i2, j2] & ~inn
+            rows.append(idxm[ii[inn], jj[inn]]); cols.append(idxm[i2[inn], j2[inn]]); vals.append(-np.ones(inn.sum()))
+            rhs[idxm[ii[kn], jj[kn]]] += bback[i2[kn], j2[kn]]
+            diag += inn | kn
+        diag = diag + 1e-4; rhs += 1e-4 * float(np.nanmedian(bback[known])) if known.any() else 0.0
+        M_ = coo_matrix((np.r_[np.concatenate(vals), diag], (np.r_[np.concatenate(rows), np.arange(len(ii))], np.r_[np.concatenate(cols), np.arange(len(ii))])), shape=(len(ii), len(ii))).tocsr()
+        yb[fillm] = spsolve(M_, rhs)
+    yb = np.where(Om, yb, np.nan)
+    yf = np.where(hasA, rear, np.where(np.isfinite(yb), yb - a.panel, np.nan))
+    yb = np.where(np.isfinite(yb) & np.isfinite(yf), np.maximum(yb, yf + a.panel), yb)   # never thinner than --panel (no see-through)
+    rep = {"mode": "fill-back +y", "grid_h_mm": h, "plinth_top_z": round(z0, 2), "coil_top_z": round(ztop, 2),
+           "core_columns_mm2": round(float(Om.sum() * h * h), 1), **rep0}
+    # 3D field (> 0 inside): core
+    Y = gy[None, :, None]
+    core = np.minimum(Y - yf[:, None, :], yb[:, None, :] - Y)
+    core = np.where(np.isfinite(core), core, -9.0).astype(np.float32)
+    PHI = core
+    # coils
+    if a.coils:
+        N = a.coils; Hc = (ztop - z0) / N; b_ = Hc / 2 * 1.03; a_ = b_ / a.coil_ratio; c_ = a.coil_inset * a_
+        xs = VA[:, 0]; plinth = VA[VA[:, 2] < z0 - 0.5]
+        xlim = (float(plinth[:, 0].min()) + a_ * 0.6, float(plinth[:, 0].max()) - a_ * 0.6) if len(plinth) else (x0, x1)
+        GXp, GYp = np.meshgrid(gx, gy, indexing="ij")
+        rep["coils"] = {"n": N, "height_mm": round(2 * b_, 2), "depth_mm": round(2 * a_, 2), "levels_z": []}
+        for k in range(N):
+            zk = z0 + (k + 0.5) * Hc
+            m2 = np.zeros((nx, ny), bool)
+            for poly in MA.slice(float(zk)).to_polygons():
+                P_ = np.asarray(poly); rr, cc2 = skpoly((P_[:, 0] - gx[0]) / h, (P_[:, 1] - gy[0]) / h, (nx, ny)); m2[rr, cc2] ^= True
+            m2 = ndimage.binary_fill_holes(ndimage.binary_closing(m2, iterations=int(3.0 / h)))
+            if not m2.any(): continue
+            D = ndimage.distance_transform_edt(~m2) * h - ndimage.distance_transform_edt(m2) * h
+            ymax_k = float(gy[np.nonzero(m2.any(0))[0].max()])
+            ysplit = ymax_k - a.coil_wrap
+            taper = np.sqrt(np.clip((GYp - ysplit) / 4.0, 0, 1) * np.clip((GXp - xlim[0]) / 4.0, 0, 1) * np.clip((xlim[1] - GXp) / 4.0, 0, 1))
+            aeff = np.maximum(a_ * taper, 1e-3)
+            # ribs: along-path coordinate ~ x on the back, + the wrap length on the sides
+            spath = GXp + np.sign(GXp) * np.clip(ymax_k - GYp, 0, None)
+            rib = 1.0 - (a.rib_depth / max(a_, b_)) * (0.5 + 0.5 * np.cos(2 * np.pi * spath / a.rib_pitch))
+            zz = (gz[None, None, :] - zk) / b_
+            q = ((D - c_) / aeff)[:, :, None] ** 2 + zz ** 2
+            fk = ((rib[:, :, None] - np.sqrt(q)) * min(a_, b_)).astype(np.float32)
+            fk[(taper <= 0)[:, :, None].repeat(nz, 2)] = -9.0
+            PHI = np.maximum(PHI, fk)
+            rep["coils"]["levels_z"].append(round(zk, 2))
+    # keep everything behind A along +y
+    dx_, dz_ = (int(q) for q in a.rear_dilate.split(","))
+    rc = np.where(hasA, rear, -1e9); rc = ndimage.grey_dilation(rc, size=(dx_, dz_)) + a.fill_margin
+    hasAc = ndimage.binary_dilation(hasA, iterations=1) if max(dx_, dz_) > 1 else hasA
+    allow = np.where(hasAc[:, None, :], Y - rc[:, None, :], 9.0).astype(np.float32)
+    hasO = np.isfinite(rearO)
+    if hasO.any(): allow = np.minimum(allow, np.where(hasO[:, None, :], Y - rearO[:, None, :], 9.0).astype(np.float32))
+    PHI = np.minimum(PHI, allow)
+    PHI[0] = PHI[-1] = -9; PHI[:, 0] = PHI[:, -1] = -9; PHI[:, :, 0] = PHI[:, :, -1] = -9
+    print("field", PHI.shape, f"{time.time()-t0:.0f}s", flush=True)
+    vv, ff, _, _ = marching_cubes(PHI, 0.0, spacing=(h, h, h))
+    vv = vv + np.array([gx[0], gy[0], gz[0]])
+    Fm = m3.Manifold(m3.Mesh(vert_properties=np.array(vv, np.float32), tri_verts=np.array(ff[:, ::-1], np.uint32)))
+    if Fm.volume() < 0 or Fm.is_empty():
+        Fm = m3.Manifold(m3.Mesh(vert_properties=np.array(vv, np.float32), tri_verts=np.array(ff, np.uint32)))
+    rep["filler_raw_mm3"] = round(Fm.volume(), 1)
+    pa = MA.decompose()
+    if len(pa) > 1:
+        va = [p_.volume() for p_ in pa]; ka = int(np.argmax(va))
+        frag = [p_ for i_, p_ in enumerate(pa) if i_ != ka]
+        rep["A_fragments_to_B_mm3"] = round(float(sum(va) - va[ka]), 2)
+        for p_ in frag: MOVE = p_ if MOVE is None else MOVE + p_
+        MA = pa[ka]
+    Fm = Fm - MA
+    # exact slide safety: remove filler that lies in front of A along +y between grid columns (A swept back by t)
+    for t_ in (float(q) for q in a.sweep.split(",") if q):
+        Fm = Fm - MA.translate([0.0, -t_, 0.0])
+    if MO is not None:
+        Fm = Fm - MO
+        for t_ in (float(q) for q in a.sweep.split(",") if q): Fm = Fm - MO.translate([0.0, -t_, 0.0])
+    print("swept", f"{time.time()-t0:.0f}s", flush=True)
+    S2 = MB + Fm
+    if MOVE is not None: S2 = S2 + MOVE
+    if MO is not None:
+        rep["B_overlap_obstacles_before_mm3"] = round(abs((S2 ^ MO).volume()), 2); S2 = S2 - MO
+    parts = S2.decompose(); vols = [p.volume() for p in parts]
+    keep = int(np.argmax(vols)); rep["bodies_before_clean"] = len(parts)
+    rep["dropped_fragments_mm3"] = round(float(sum(vols) - vols[keep]), 2)
+    S2 = parts[keep]
+    v, f, fid, orig = to_np(S2)
+    l = np.full(len(f), a.fill_label, np.int64); cap = np.zeros(len(f), bool)
+    mB = orig == idB; mA = orig == idA
+    l[mB] = LB[np.clip(fid[mB], 0, len(LB) - 1)]; cap[mB] = CB[np.clip(fid[mB], 0, len(CB) - 1)]
+    # faces from A's surface: on A's new surface = the glue face (cap); elsewhere = moved A surface still visible
+    VA2, FA2 = _mesh_np(MA)
+    from pin_holes import Surf
+    if mA.any():
+        sgA = Surf(VA2, FA2); dA_ = np.abs(sgA.sd(v[f[mA]].mean(1), k=6))
+        glue = np.zeros(len(f), bool); glue[np.flatnonzero(mA)[dA_ < 0.01]] = True
+        # B faces facing A across the kept gap are glue faces too
+        nB = np.flatnonzero(~mA); cB_ = v[f[nB]].mean(1)
+        nearB = cKDTree(VA2[FA2].mean(1)).query(cB_, distance_upper_bound=1.0, workers=-1)[0] < 1.0
+        idq = nB[nearB]
+        if len(idq): glue[idq[np.abs(sgA.sd(v[f[idq]].mean(1), k=6)) < a.fill_margin + 0.06]] = True
+        vis = mA & ~glue
+        l[vis] = LA0[np.clip(fid[vis], 0, len(LA0) - 1)]
+        cap[glue] = True
+        arv = meshops.face_areas(v, f)
+        rep["moved_A_surface_visible_mm2_by_label"] = {int(k): round(float(arv[vis & (l == k)].sum()), 2) for k in np.unique(l[vis])}
+        if a.b_colours:
+            okc = [int(q) for q in a.b_colours.split(",")]
+            bad = vis & ~np.isin(l, okc)
+            rep["moved_visible_recoloured_to_fill_mm2_by_label"] = {int(k): round(float(arv[bad & (l == k)].sum()), 2) for k in np.unique(l[bad])}
+            l[bad] = a.fill_label
+        mA = glue
+    nb, oe, nm = bodies(f, len(v))
+    ar = meshops.face_areas(v, f)
+    rep["B_out"] = {"faces": int(len(f)), "bodies": nb, "open_edges": oe, "nonmanifold_edges": nm, "volume_mm3": round(S2.volume(), 1),
+                    "bbox_mm": np.ptp(v, 0).round(2).tolist(), "glue_face_mm2": round(float(ar[mA].sum()), 1),
+                    "new_visible_mm2_by_label": {int(k): round(float(ar[(~mB) & (~mA) & (l == k)].sum()), 1) for k in np.unique(l[(~mB) & (~mA)])},
+                    "visible_labels_mm2": {int(k): round(float(ar[(l == k) & ~cap].sum()), 1) for k in np.unique(l[~cap])}}
+    # A: geometry minus the moved part; labels by face_id; faces on the glue face become caps
+    vA, fA, fidA, origA = to_np(MA)
+    LA2 = np.where(origA == idA, LA0[np.clip(fidA, 0, len(LA0) - 1)], a.fill_label).astype(np.int64)
+    CA2 = np.where(origA == idA, A["cap"].astype(bool)[np.clip(fidA, 0, len(LA0) - 1)], True)
+    LA2 = np.where(origA == idA, LA2, LA0[cKDTree(VA[FA].mean(1)).query(vA[fA].mean(1), workers=-1)[1]])  # cut faces: nearest colour (hidden)
+    if mA.any():
+        sg = Surf(v, f[mA]); cA_ = vA[fA].mean(1)
+        near = cKDTree(v[f[mA]].mean(1)).query(cA_, distance_upper_bound=1.0, workers=-1)[0] < 1.0
+        dd = np.full(len(fA), np.inf); idn = np.flatnonzero(near)
+        if len(idn): dd[idn] = np.abs(sg.sd(cA_[idn], k=6))
+        CA2 |= dd < a.fill_margin + 0.06
+        rep["A_glue_faces_mm2"] = round(float(meshops.face_areas(vA, fA)[dd < a.fill_margin + 0.06].sum()), 1)
+    nbA, oeA, nmA = bodies(fA, len(vA))
+    rep["A_out"] = {"faces": int(len(fA)), "bodies": nbA, "open_edges": oeA, "volume_mm3": round(MA.volume(), 1)}
+    sl = {}
+    for mv in (0.5, 2.0, 5.0, 10.0, 15.0, 30.0):
+        sl[f"{mv}mm"] = round(abs((MA ^ S2.translate([0.0, mv, 0.0])).volume()), 3)
+    ov = (MA ^ S2.translate([0.0, 2.0, 0.0])).decompose()
+    rep["slide_collisions_at_2mm"] = sorted([{"mm3": round(q_.volume(), 3), "at_xyz": np.round(_mesh_np(q_)[0].mean(0), 1).tolist()} for q_ in ov if q_.volume() > 0.05], key=lambda d: -d["mm3"])[:8]
+    rep["slide_overlap_mm3"] = sl; rep["overlap_at_rest_mm3"] = round(abs((MA ^ S2).volume()), 4)
+    rep["assemblable"] = bool(max(sl.values()) <= 0.5)
+    np.savez(a.out_b, v=v, f=f.astype(np.int32), l=l.astype(np.int8), cap=cap)
+    np.savez(a.out_a, v=vA, f=fA.astype(np.int32), l=LA2.astype(np.int8), cap=CA2)
+    rep["seconds"] = round(time.time() - t0, 1)
+    print(json.dumps(rep, indent=1))
+    if a.json: json.dump(rep, open(a.json, "w"), indent=1)
+    return 0 if rep["assemblable"] and nb == 1 and oe == 0 else 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("out_a"); ap.add_argument("out_b")
-    ap.add_argument("--dir", required=True); ap.add_argument("--h", type=float, default=0.25)
+    ap.add_argument("--dir", default="0,1,0"); ap.add_argument("--h", type=float, default=0.25)
     ap.add_argument("--ring", type=float, default=2.0); ap.add_argument("--lam", type=float, default=0.6)
     ap.add_argument("--to-b", default="1,3,4"); ap.add_argument("--to-a", default="1,3")
     ap.add_argument("--surf-cost", type=float, default=4.0); ap.add_argument("--json")
@@ -90,7 +326,29 @@ def main():
     ap.add_argument("--soft", type=float, default=0.0, help="if the colour rules make it infeasible: re-cut with this "
                     "finite cost per forbidden voxel and REPORT which colours would have to move where (outputs are a "
                     "proposal, not printable as-is)")
+    ap.add_argument("--fill-back", action="store_true", help="B becomes one solid back piece behind A along +y (core + "
+                    "optional --coils); A unchanged. Joint slides along +y by construction.")
+    ap.add_argument("--coils", type=int, default=0, help="number of stacked snake-body coils behind A (0 = plain core)")
+    ap.add_argument("--plinth-top", type=float, default=None, help="z where the coils start (default: B's lowest z)")
+    ap.add_argument("--coil-top", type=float, default=None, help="z of the top coil's top")
+    ap.add_argument("--coil-ratio", type=float, default=0.75, help="coil height / depth")
+    ap.add_argument("--coil-inset", type=float, default=0.3, help="coil centre offset from A's outline, x half-depth")
+    ap.add_argument("--coil-wrap", type=float, default=8.0, help="how far (mm) the coils wrap forward round A's sides")
+    ap.add_argument("--rib-pitch", type=float, default=2.5); ap.add_argument("--rib-depth", type=float, default=0.4)
+    ap.add_argument("--panel", type=float, default=3.0, help="core thickness where no line meets A")
+    ap.add_argument("--fill-margin", type=float, default=0.0, help="gap kept behind A's rear (mm)")
+    ap.add_argument("--b-colours", default="", help="labels B may carry (e.g. 1,3,4): moved A faces left visible on B "
+                    "with any other label take --fill-label (reported per label)")
+    ap.add_argument("--obstacles", default="", help="other parts mounted on A first (e.g. pot.npz): the filler stays "
+                    "behind them along +y and B is cut clear of them")
+    ap.add_argument("--rear-dilate", default="1,1", help="grey dilation (x,z cells) of A's rear map: conservative but leaves "
+                    "glue gaps on slopes; default none (exact contact + --sweep)")
+    ap.add_argument("--sweep", default="0.1,0.2,0.4,0.8,1.6,3.2,6.4", help="A translated by -t along y and subtracted "
+                    "from the filler: exact removal of filler slivers in front of A")
+    ap.add_argument("--fill-h", type=float, default=0.3); ap.add_argument("--fill-label", type=int, default=4)
     a = ap.parse_args(); t0 = time.time()
+    if a.fill_back:
+        return fill_back(a)
     import maxflow
     d = np.array([float(x) for x in a.dir.split(",")]); d /= np.linalg.norm(d)
     u_, w_, _ = frame(d); R = np.c_[u_, w_, d].T                      # world -> (u, w, t)
@@ -255,6 +513,8 @@ def main():
     sl = {}
     for mv in (0.5, 2.0, 5.0, 10.0, 20.0, 40.0):
         sl[f"{mv}mm"] = round(abs((A2 ^ B2.translate((mv * d).tolist())).volume()), 3)
+    ov = (MA ^ S2.translate([0.0, 2.0, 0.0])).decompose()
+    rep["slide_collisions_at_2mm"] = sorted([{"mm3": round(q_.volume(), 3), "at_xyz": np.round(_mesh_np(q_)[0].mean(0), 1).tolist()} for q_ in ov if q_.volume() > 0.05], key=lambda d: -d["mm3"])[:8]
     rep["slide_overlap_mm3"] = sl; rep["assemblable"] = bool(max(sl.values()) <= 0.5)
     rep["overlap_at_rest_mm3"] = round(abs((A2 ^ B2).volume()), 4)
     for tag, path in (("A", a.out_a), ("B", a.out_b)):

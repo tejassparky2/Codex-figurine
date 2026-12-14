@@ -1,0 +1,75 @@
+saint_serpent_throne r4 (2026-12-14) - owner: "Fiss this back as Narasimha model we did we fill it with snake back"
++ the Narasimha coil-back reference (input/ref_narasimha_coil_back.jpg) + face circles (inner lower eye corners).
+
+CHAIN (work/, all 150 mm parts; r4b = flat cut z 0.85 + x1.005699 scale of the r4 saint, r2f serpent/pot)
+ face   r2_eyes.py r2f_saint.npz r4e_saint.npz --outer --groove 1.2      (NEW --groove: each almond's inner corner
+        moved along its own height to the V edge (0.85 / 0.78 mm) and both lids re-fitted through the same
+        clay-traced points (rms <= 0.049 mm); white pieces 3 -> 1 (V + both eyes joined, 192.7 mm2))
+        r3_lap.py r4e -> r4l (orange->skin 152.1 mm2, same as r3)
+        r4_smooth.py r4l r4m (NEW, surface ball-majority: V side walls white|skin 0.48 mm2, lap orange|skin 2.0 mm2)
+        r3_flat.py r4m_saint r2f_serpent r2f_pot r4b
+ fill   scripts/f1/assembly_split.py r4b_saint r4b_serpent r4k_saint r4k_serpent --fill-back --coils 6 --coil-top 88
+          --fill-margin=-0.05 --b-colours 1,3,4 --obstacles r4b_pot.npz --json r4k_fill.json
+ pins   scripts/f1/pin_holes.py r4k_saint r4k_serpent r4kp_saint r4kp_serpent --n 3 --axis=0,1,0
+        (zero-volume 4-face sliver bodies dropped after the boolean)
+        scripts/f1/pin_holes.py r4kp_saint r4b_pot r4z_saint r4z_pot --n 1 --axis=-0.6449,0.6319,0.43
+ lap    r4_smooth.py r4z_saint r4z_saint 0.6 lap-only   (robe-fold teeth, radius 0.6)
+ check  scripts/qa/glue_fit.py r4z_saint r4z_serpent r4z_pot --pairs --slide ; s5_plan.py r4z
+ render s8_renders.py r4z r4 serpent,pot,saint --back r4b_serpent.npz --pins r4_pins_serpent.json,r4_pins_pot.json
+        r3_eyes_art.py r4m_saint ... ../renders/r4_face.jpg ; r3_lapsheet.py r2f_saint r4n_saint ../renders/r4_lap_3x.jpg
+
+assembly_split.py --fill-back (shared, NEW mode): B becomes one solid back piece behind A along +y.
+  1 columns along y (grid 0.3 mm): A's rear depth map, B's back/front.
+  2 A material BEHIND B's front on a column (B wraps A: strands over the saint's back) moves to B (exact boolean,
+    region = those columns dilated 3 cells, B front eroded 7) -> 1,409.6 mm3; its surface left visible on B with a
+    colour B may not carry (--b-colours 1,3,4) becomes black: skin ~12, red ~5, brown ~5.5 mm2 (all at the back,
+    under/behind the coils).
+  3 core region = B's back silhouette closed down to the plinth top (fill holes), plus the bay between the coil stack
+    and the hood; back plane = B's back, harmonic fill elsewhere; never thinner than --panel 3 mm (no see-through).
+  4 --coils N: N stacked oval tubes (height = (coil top - plinth top)/N, height/depth 0.75) following A's closed slice
+    outline at their height, offset outward, wrapping --coil-wrap 8 mm round the sides, tapered at the plinth ends,
+    transverse ribs every 2.5 mm, 0.4 mm deep. 6 coils x 11.9 mm tall x 15.9 mm deep, z 24.5..82.2 (centres).
+  5 field -> marching cubes -> exact cut against A (with a 0.05 mm overlap so the joint is coincident, no micro gaps)
+    -> A swept back by 0.1..6.4 mm subtracted (exact removal of filler slivers in front of A between columns)
+    -> obstacles (pot) and their sweep subtracted -> B u filler u moved part, largest body.
+  6 glue faces flagged cap on both parts; report: slide overlap 0.5..30 mm, collisions located, colours.
+  FAILED on the way (kept for the record): plain core only had a see-through arch under the hood centre (the saint's
+  back is behind the hood plane there: core thickness < 0); z-dilated rear map = slide-safe but up to ~0.6 mm glue
+  gaps and pin_holes found no spot; exact contact without overlap left zero-volume sheets in the union so every pin
+  failed the wall test (fixed in pin_holes: union with B nudged 0.02 mm); closing the coil band into the core made a
+  flat black slab over the coils (fixed: the band only closes the bay, it is not core).
+  Coils first ran through the pot (122 mm3 overlap): --obstacles.
+
+glue_fit.py (shared): 3+ parts: caps of x that sit on a third part are skipped for the x|y cap-gap test (the saint's
+serpent glue faces next to the pot gave a false FAIL p95 0.43 mm).
+pin_holes.py (shared): wall-test union with B nudged 0.02 mm along the axis; diagnostics when no spot is feasible.
+
+RESULTS (final parts r4z_saint / r4z_serpent / r4z_pot, 150 mm)
+  saint   1,100,228 faces, 1 body, 0 open edges, bbox x -52.8..52.8 y -29.6..26.9 z 0..130.7; colours unchanged (6)
+  serpent 2,101,366 faces, 1 body, 0 open edges, bbox 101.4 x 27.9 x 132.2 (x -50.9..50.5, y 8.1..35.9, z 17.9..150);
+          visible colours black 27,705 / orange 915 / white 896 mm2 only
+  pot     65,726 faces, 1 body, 0 open edges
+  fill    r4k: moved saint -> serpent 1,409.6 mm3; slide along +y 0.090 / 0.153 / 0.019 / 0 mm3 at 0.5 / 2 / 5 / 10 mm
+          (no piece > 0.05 mm3), 0.000 mm3 at rest; glue face 6,595 mm2; pot obstacle overlap 0
+  glue_fit --pairs --slide: PASS. saint|serpent overlap 0.0005 mm3, cap gap p95 0.018 / 0.037 mm, free along +y
+          (0.153 mm3 at 2 mm); saint|pot overlap 0, cap gap p95 0 / 0, free along the pot axis (0 mm3);
+          serpent|pot overlap 0, no joint.
+  pins    serpent 3 x 2.0 mm along +y at (27.1,15.9,68.4) (-32.8,13.2,82.1) (4.4,14.1,107.8): each PASS, walls
+          1.48 / 1.53 / 2.15 mm, spacing 45-62 mm (13 zero-volume 4-face slivers from the boolean dropped -> 1 body);
+          pot 1 pin at (-33.6,2.0,38.3) PASS, wall 1.41 mm.
+  stops   s5_plan r4z: saint 2 at -45 (50.87-55.00, 90.77-104.16) and 2 at 0; serpent plate (serpent + pot) 0 at
+          both (3 colours + gold).
+  views   moved saint colours visible on the serpent: 0 mm2 in 12 views; glue faces visible from the front
+          yaw 0 / +35 / -35: 0 / 1.1 / 1.0 mm2 projected.
+
+OPEN (seen in the renders)
+  1 back: a horizontal see-through slit ~12 x 0.7 mm under the hood centre (z ~88-89), between the bay fill and the
+    top coil: the bay fill starts at the coil-band top (z 89) while the top coil's crown is at 88.4 and lower on its
+    sides. Fix (not run): extend the bay region 4 mm down into the band, only under the bay columns
+    (Om = Om0 | bay | bay shifted down 4 mm), then re-run the chain from the fill.
+  2 coil ends at the sides are cut flat (vertical faces) where the taper meets coil-wrap: visible at yaw 90 / 270.
+  3 face: corners joined to the V at one point; the lower groove between the lower lid and the V tip is still skin
+    (owner circle not fully done). At yaw +-35 a skin wedge shows between the near eye's inner corner and the V.
+  4 lap: robe-fold teeth smaller (radius 0.6 majority, 5.9 mm2 changed) but still jagged at yaw +35 / +60.
+  5 serpent print orientation: upright = 132 mm tall, the coil bottoms are round and overhang the plinth back edge
+    (z min 17.9 vs plinth top 18.7); lying on the back would put the ribbed coils on supports. Not decided.

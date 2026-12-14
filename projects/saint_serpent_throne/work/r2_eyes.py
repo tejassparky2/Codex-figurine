@@ -24,7 +24,9 @@ from pipeline import conforming_cut
 OUTER = "--outer" in sys.argv
 JOIN = float(sys.argv[sys.argv.index("--join") + 1]) if "--join" in sys.argv else 0.0
 sys.argv = [a for i, a in enumerate(sys.argv) if a not in ("--outer", "--join") and not (i > 0 and sys.argv[i - 1] == "--join")]
-TAG = "r3" if OUTER else "r2"
+GROOVE = float(sys.argv[sys.argv.index("--groove") + 1]) if "--groove" in sys.argv else 0.0
+sys.argv = [a for i, a in enumerate(sys.argv) if a != "--groove" and not (i > 0 and sys.argv[i - 1] == "--groove")]
+TAG = ("r4" if GROOVE > 0 else "r3") if OUTER else "r2"
 src, dst = sys.argv[1], sys.argv[2]
 z = np.load(src); V, F, L = z["v"].astype(float), z["f"].astype(np.int64), z["l"].astype(np.int64); cap = z["cap"].astype(bool)
 c = V[F].mean(1); nrm, area = meshops.face_normals_areas(V, F)
@@ -69,6 +71,7 @@ RIM_T = 0.10   # 0.06/0.08: the right rim tip joins the cheek ridge (33-36 mm2 p
 DBG = False
 ELL = (4.4, 2.8)
 RIMS = []
+FITS = []
 
 
 def outer_almond(ctr):
@@ -114,6 +117,7 @@ def outer_almond(ctr):
         P = np.array(pts[d]); f[d], n, rms = pinned_fit(P[:, 0], P[:, 1], xa, za, xb, zb)
         out["upper_lid_pts_rms" if d == 1 else "lower_lid_pts_rms"] = [n, round(rms, 3)]
         rep.setdefault("trace", []).append({d: [P[:, 0].tolist(), P[:, 1].tolist()]})
+    FITS.append((np.array(pts[1]), np.array(pts[-1]), xa, za, xb, zb, float(ctr[0])))
     inside = (GX > xa) & (GX < xb)
     up = f[1](GX) - GZ; lo = GZ - f[-1](GX)
     E_ = np.where(inside, np.minimum(up, lo), -np.hypot(np.minimum(np.abs(GX - xa), np.abs(GX - xb)), 0.01) - 0.01)
@@ -205,6 +209,37 @@ if OUTER:   # smooth union (fillet JOIN mm): the V merges into the inner upper c
     Bm = (dA < JOIN / 2) & (dV < JOIN / 2) & win & ~U          # the valley strip that touches both the almond and the V
     if JOIN <= 0: Bm[:] = False   # owner 2026-12-14: join only where the clay joins (default: no bridge, report it)
     if JOIN > 0: Bm = ndimage.binary_opening(ndimage.binary_closing(Bm | (U & win), iterations=4), iterations=4) & win
+    if GROOVE > 0:
+        # r4 (owner circles: the inner LOWER corners beside the V tip): the clay groove between each almond's inner
+        # corner and the V stem -> white. Region = the notch the closing (radius GROOVE/2) fills, kept only where the
+        # clay is a valley (relo < 0.01): the white edge is the groove's far side, not an arc.
+        # the almond's inner corner (the rim tip) is moved along its own height to the V's edge and both lids are
+        # re-fitted (same clay-traced points, pinned at the outer tip and the new inner corner): the almond meets the
+        # V as in the art; the edges stay the traced lid curves except the last <= GROOVE mm at the inner corner.
+        EYE2 = np.full_like(EYE, -9.0); rep["groove_refit"] = []
+        for pu, pl, xa_, za_, xb_, zb_, xc_ in FITS:
+            left = xc_ < 0.3
+            xi_, zi_ = (xb_, zb_) if left else (xa_, za_)
+            jz = int((zi_ - Z0) * PPM); xs_ = gx; row = Nm[jz]
+            cand = np.flatnonzero(row & ((xs_ > xi_) if left else (xs_ < xi_)) & (np.abs(xs_ - xi_) < GROOVE))
+            if len(cand):
+                xv = xs_[cand.min()] + 0.10 if left else xs_[cand.max()] - 0.10
+            else:
+                xv = xi_
+            if left: xb2, zb2, xa2, za2 = xv, zi_, xa_, za_
+            else: xa2, za2, xb2, zb2 = xv, zi_, xb_, zb_
+            fu, nu_, ru = pinned_fit(pu[:, 0], pu[:, 1], xa2, za2, xb2, zb2)
+            fl, nl_, rl = pinned_fit(pl[:, 0], pl[:, 1], xa2, za2, xb2, zb2)
+            ins = (GX > xa2) & (GX < xb2)
+            E_ = np.where(ins, np.minimum(fu(GX) - GZ, GZ - fl(GX)), -np.hypot(np.minimum(np.abs(GX - xa2), np.abs(GX - xb2)), 0.01) - 0.01)
+            EYE2 = np.maximum(EYE2, E_)
+            rep["groove_refit"].append({"inner_corner_moved_mm": round(float(abs(xv - xi_)), 3), "new_inner_corner_xz": [round(float(xv), 2), round(float(zi_), 2)],
+                                        "upper_rms": round(ru, 3), "lower_rms": round(rl, 3)})
+        G = (EYE2 > 0) & ~(EYE > 0)
+        EYE = EYE2
+        G &= ~U
+        Bm |= G
+        rep["groove_white_mm2_per_eye"] = [round(float((G & (GX < 0.3)).sum()) / PPM ** 2, 3), round(float((G & (GX >= 0.3)).sum()) / PPM ** 2, 3)]
     sdf_b = (ndimage.distance_transform_edt(Bm) - ndimage.distance_transform_edt(~Bm)) / PPM
     S = np.maximum(np.maximum(EYE, sdf_n), sdf_b)
     rep["bridge_mm2"] = round(float((Bm & ~U).sum()) / PPM ** 2, 3)
