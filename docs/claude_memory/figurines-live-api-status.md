@@ -29,3 +29,5 @@ the same mesh (same face count) but DIFFERENT file bytes (new sha1), so keep the
 tee original was still in Downloads and matched its JOB.lock sha1. Tripo Studio MCP (msapi.tripo3d.ai/mcp, OAuth,
 added 2026-12-05 at user scope + plugin tripo-studio-mcp) uses the SAME Studio credits; no free retries via MCP;
 exports of own models cost no credits (plan limits). Owner must sign in once via /mcp.
+
+2026-12-15 (owner, with a Tripo newsletter screenshot): the Tripo Studio MCP uses the STUDIO SUBSCRIPTION credits, NOT API credits ("that other session was wrong"). So the MCP works where the API key 403s. The tripo MCP server is configured but needs sign-in via /mcp before its tools load. Prefer the MCP over clicking Studio in Chrome; every spend still needs the owner OK.
