@@ -3276,3 +3276,10 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Renders: `renders/r1_hero.jpg`, `r1_turnaround.jpg`, `r1_face.jpg`, `r1_art_vs_model.jpg`, `r1_part_*.jpg`.
 - Chain `work/s0_load.py .. s9_fit.py`; notes in `work/NOTES_r1.txt`.
 - The worker took 2 h 20 against a 75 min time box. This is why the reusable auto_colour and wrong_colour tools are being built.
+
+## 2026-12-14 ~21:45 Codex (local workspace) wrong-colour benchmark: result
+- `codex 3d model color/benchmark`: synthetic sphere, cylinder and cloth with 60 planted faults (36 printable, 24 sub-resolution) plus controls. Selftest and alternate-seed test pass.
+- Their improved detector: 36/36 printable, 0 false positives. Baseline 15/36. Their old screen 9/36.
+  - Caveat: the detector and the benchmark were designed together, so the synthetic result is a regression check, not proof.
+- On real models it gives elf 28 / family 392 / couple 55 printable candidates in 3-20 s. 392 is too noisy for a gate. There is no ground truth on their real models.
+- Next: our `wrong_colour.py` gets scored on their fixtures (blind: data and scorer only), and tuned only where it also holds on our real truth (groom owner repaint, bride clean diff, saint circles).
