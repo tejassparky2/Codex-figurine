@@ -3401,3 +3401,32 @@ texture; the clay pad then decides the brow edge.
 outer end; iris edge not round where the eye white meets it; bindi, sindoor and nose ring are not made by the face step
 (body pass + art check must flag them). Next: score rule_ff5 on all figurines, truth-free measures (edge share on a clay
 valley, jaggedness, rim area), circles recall of the existing checker + a clay-line check, face_art_check run.
+
+### 2026-12-15 night, later: circle recall of the EXISTING checkers (Opus runner, 144 circles on 23 BEFORE meshes)
+Files: %TEMP%/claude/s/388240270332/scratchpad/pc/circle_recall/ (results.json, run_all.py, score.py). HIT = finding within
+max(radius, 1.0 mm) of the circle centre.
+| | qa_az | wrong_colour | hair_edge_score | union |
+|---|---|---|---|---|
+| circles hit | 84/144 | 98/144 (37 if only printable, not hidden) | 27/144 | 110/144 (76 %) |
+| findings on the BEFORE meshes | 8,632 | 12,676 (979 printable) | 1,172 | |
+| findings per circle hit | 103 | 129 (26) | 43 | |
+| findings per fixed AFTER mesh | 378 | 547 (41) | 47 | |
+| circle still flagged on the fixed mesh | 48/141 | 54/141 | 12/141 | |
+Union per job: gown couple 58/75, green saree 31/41, football 12/16, saint 4/4, mala 3/5, white tee 2/3.
+Union per guessed feature: hairline 20/22, teeth 19/23, eye 9/11, brow 9/12, jewellery 9/12, beard 10/16, border 6/10, hand 2/4.
+VERDICT: recall 76 % but NO separation: the fixed meshes are flagged as much as the rejected ones (~100 findings per
+real circle), so none of the three is a gate. The 34 misses are (a) a whole region in the wrong colour (bangles skin,
+purple thumb, bodice side) and (b) a shape that differs from the clay/design while the edge is clean (brow tail short,
+goatee edge off the crease, sideburn not joined). hair_edge_score found one head on the 2-person football piece.
+Running now: the same measurement for the new clay-line check (`clay_snap.py --dry --findings`).
+
+### Face step v5 on 11 figurines (clay_snap + cut; truth = accepted paint, see caution above)
+face F@0.2: rule .572, rule_ff3 .574, rule_ff5 .584 (cgs_bride .374 -> .445, elf .415 -> .504, football .486 -> .554,
+saree_bride .591 -> .636; WORSE: saint .921 -> .839, teal .532 -> .484, white_tee .740 -> .689). face F@0.4 .711 -> .732.
+Zoom of white_tee (Pixar): brows cleaner than accepted, but the designed Pixar iris came out with holes and a double
+catchlight, and the snap made the black|white iris edge jagged (on a valley only 29 -> 43 %). The first pass alone had
+a clean round iris there. FIX in test (rule_ff6): a pair is snapped only if >= 60 % of its new edge lies on a clay valley
+and the gain is >= 10 points. Truth-free measure on the saree bride face, skin|hair: off-clay paint accepted 16.7 mm2
+(12 pieces), first pass 14.3 mm2, new 1.2 mm2 (3 pieces); edge on a valley 20 % / 35 % / 72 %.
+New: `scripts/auto/clay_vote.py` (one colour per sculpted piece between clay lines): on white_tee only 19 pieces voted,
+1.4 mm2; no visible gain yet (hair texture splits the surface into 324 k pieces). Kept as experimental.

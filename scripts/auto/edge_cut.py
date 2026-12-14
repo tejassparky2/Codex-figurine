@@ -72,13 +72,18 @@ def _fields(c, L, free, band, sigma, pairs=None, min_len=1.0, pin_mm=0.12):
     return out
 
 
-def cut_smooth(V, F, L, free, sigma=0.25, drift=0.35, band=0.7, pairs=None, crease_deg=18.0, log=print):
+def cut_smooth(V, F, L, free, sigma=0.25, drift=0.35, band=0.7, pairs=None, crease_deg=18.0, valley_k0=0.6, valley_sigma=0.12, log=print):
     """-> V2, F2, L2, parent (index into F).  Faces outside `free` never change colour."""
     import edge_lock as ELK
     from pipeline import conforming_cut as CC
     from qa_az.core import Part
     P = Part(V, F, L)
     c = ELK.Ctx(P, crease_deg)
+    if valley_k0:                                   # an edge that lies in a clay valley stays there (clay_snap put it there)
+        import clay_lines as CL
+        ke = CL.curvature(P, valley_sigma)[1]
+        if len(ke) == len(c.crease):
+            c.crease = c.crease | (ke < -valley_k0)
     fl = _fields(c, L, free, band, sigma, pairs)
     nv = len(V)
     V2, F2, L2 = V, F, L.copy()

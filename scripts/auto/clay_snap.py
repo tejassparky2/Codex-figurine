@@ -13,6 +13,7 @@ Output keeps the faces; follow with scripts/auto/edge_cut.py for a smooth line w
 
 usage: python scripts/auto/clay_snap.py IN.npz OUT.npz [--zone x0,x1,y0,y1,z0,z1] [--reach 0.9] [--sigma 0.12] [--k0 0.6]
        [--mu 0.3] [--pairs skin:black,... --palette "skin=#..,.."] [--no-protect] [--report J.json]
+check only: python scripts/auto/clay_snap.py IN.npz - --dry --findings F.json [--zone ...]   (paint off the clay line, per piece)
 """
 from __future__ import annotations
 
@@ -37,7 +38,7 @@ def edge_price(ke, k0=0.6, ridge=2.0, floor=0.03):
     return np.clip(np.exp(ke / k0), floor, ridge)
 
 
-def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, min_len=1.0, log=print):
+def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, min_len=1.0, min_valley=0.6, min_gain=0.1, log=print):
     """-> new labels, report.  P = qa_az Part (a crop is fine)."""
     import maxflow
     import clay_lines as CL
@@ -91,6 +92,15 @@ def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, m
         to_b = g.get_grid_segments(np.arange(n))
         new_a = ~to_b
         ch = new_a != isa
+        # GUARD: a pair is moved only when the clay really has a line for it (white_tee: the black|white iris edge went
+        # 29 -> 43 % on a valley and came out jagged; bride hairline 16 -> 76-90 %)
+        ee0 = np.flatnonzero(ke_in)[cur]; ee1 = np.flatnonzero(ke_in)[new_a[ia] != new_a[ib]]
+        s0 = el[ee0][ke[ee0] < -k0].sum() / max(el[ee0].sum(), 1e-9); s1 = el[ee1][ke[ee1] < -k0].sum() / max(el[ee1].sum(), 1e-9)
+        if s1 < min_valley or s1 - s0 < min_gain:
+            if ch.any():
+                log(f"  pair {a}|{b}: left as it is (on a clay valley {s0:.0%} -> {s1:.0%}: the clay has no clear line here)")
+                rep.append(dict(pair=[a, b], skipped=True, on_valley_before=round(float(s0), 3), on_valley_after=round(float(s1), 3)))
+            continue
         if ch.any():
             L[idx[ch]] = np.where(new_a[ch], a, b)
         # how much of the edge lies in a valley, before and after
@@ -128,6 +138,8 @@ def main(argv=None):
     ap.add_argument("--k0", type=float, default=0.6); ap.add_argument("--mu", type=float, default=0.3)
     ap.add_argument("--stay", type=float, default=0.5)
     ap.add_argument("--pairs"); ap.add_argument("--palette"); ap.add_argument("--no-protect", action="store_true"); ap.add_argument("--report")
+    ap.add_argument("--findings", help="CHECK: write every piece that is off the clay line (JSON)"); ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--min-mm2", type=float, default=0.15)
     a = ap.parse_args(argv)
     t0 = time.time()
     z = dict(np.load(a.inp))
@@ -145,6 +157,30 @@ def main(argv=None):
         nm = list(Palette.parse(a.palette).names)
         pairs = {tuple(sorted((nm.index(x), nm.index(y)))) for x, y in (p.split(":") for p in a.pairs.split(","))}
     L2, rep = snap_region(V, F, L, free, reach=a.reach, sigma=a.sigma, k0=a.k0, mu=a.mu, stay=a.stay, pairs=pairs)
+    if a.findings:
+        # CHECK mode: every piece the snap would move is a finding = paint that is off the clay line (pale rim along
+        # hair, colour past the foot of a raised part).  Pieces >= --min-mm2, with place, area and colours.
+        from qa_az.core import Part
+        ch = np.flatnonzero(L2 != L)
+        fnd = []
+        if len(ch):
+            vid, inv = np.unique(F[ch].ravel(), return_inverse=True)
+            Q = Part(V[vid], inv.reshape(-1, 3), (L[ch] * 64 + L2[ch]))
+            E = Q.edges(); same = Q.L[E["fa"]] == Q.L[E["fb"]]
+            nc, comp = connected_components(sparse.coo_matrix((np.ones(same.sum()), (E["fa"][same], E["fb"][same])),
+                                                              shape=(len(ch), len(ch))), directed=False)
+            ar = np.bincount(comp, Q.area, nc)
+            for k in np.flatnonzero(ar >= a.min_mm2):
+                m = comp == k; w = Q.area[m]
+                c0 = (Q.cent[m] * w[:, None]).sum(0) / w.sum()
+                r = float(np.sqrt((((Q.cent[m] - c0) ** 2).sum(1) * w).sum() / w.sum()))
+                fnd.append(dict(at=[round(float(x), 3) for x in c0], area_mm2=round(float(ar[k]), 3), spread_mm=round(r, 2),
+                                paint=int(Q.L[m][0] // 64), clay_says=int(Q.L[m][0] % 64), kind="off clay line"))
+        fnd.sort(key=lambda f: -f["area_mm2"])
+        Path(a.findings).write_text(json.dumps(dict(findings=fnd, pairs=rep, total_mm2=round(sum(f["area_mm2"] for f in fnd), 2)), indent=1))
+        print(f"{a.findings}: {len(fnd)} findings, {sum(f['area_mm2'] for f in fnd):.1f} mm2 off the clay line")
+    if a.dry:
+        print(f"dry run: {int((L2 != L).sum())} faces would change, {time.time() - t0:.1f} s"); return 0
     z["l"] = L2.astype(z["l"].dtype)
     np.savez(a.out, **z)
     if a.report:
