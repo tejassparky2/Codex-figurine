@@ -1,0 +1,24 @@
+{
+ "floor_z": {
+  "groom": 0.0,
+  "bride": 0.0
+ },
+ "groom_seam_cap_mm2": 2248.8,
+ "groom_sole_cap_mm2": 0.0,
+ "bride_seam_cap_mm2": 2248.8,
+ "bride_sole_cap_mm2": 0.0,
+ "groom_cap_to_bride_cap_mm": {
+  "median": 0.0,
+  "p95": 0.0,
+  "max": 0.0
+ },
+ "bride_cap_to_groom_cap_mm": {
+  "median": 0.0,
+  "p95": 0.0,
+  "max": 0.0
+ },
+ "bride_verts_near_groom": 142991,
+ "sampled": 40000,
+ "bride_inside_groom_count": 181,
+ "bride_inside_groom_max_mm": 1.182
+}
