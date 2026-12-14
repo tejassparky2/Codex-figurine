@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # color_v8 chain (T7: one chain script, numbers at the top of each step script).  From the repo root:
-#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|s4d|port|q|parts|p3
+#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|s4d|port|q|q3|parts|p3
 # ring: n1 ring faces -> n2 remove + fair | nath: n3 designed nath (manifold union) | label: s1 graph cut (texture)
 # whole: s2 lift + mouth rules + contour split | face: face_trace semi_real (eyes, brows, hairline)
 # design: s3 bindi + sindoor, s4 glasses by thickness | clean: s6 cfg + colour_cleanup | ear: e1 earrings all gold
@@ -124,6 +124,17 @@ if run q; then cp -n $W/final_s4.npz $W/final_s4_port.npz
      && PORT_BALL=18 "$PY" q_hair.py r0 r1 ../work/port/q_seeds.json)
   (cd $C && "$PY" q_hair_specks.py work/port/q_f3.npz port_r1j/work/bride_r1.npz port_r1j/work/bride_r1_parent_prev.npy work/port/q_h3.npz 0.05)
   cp $W/port/q_h3.npz $W/final_s4.npz; fi
+# q3 (2026-12-14 15:01, owner on the Q round: "Hair colors still uncolored and use bindi as same in real photo"):
+#   bindi = the real photo's red U crescent (chandrakor, open at the top): q3_bindi.py, outer width 1.40 mm, height
+#     1.045 (photo ratio 0.10/0.134), stroke 0.42 mm (the photo's 0.03 IPD = 0.24 mm is under the nozzle), centre =
+#     the old disc centre (0.285 D above the pupils), disc -> skin, 0.05 mm plane-grid refinement, cut_split, red.
+#   hair: NOT changed.  The adopted ChatGPT check (trial2.py) has hair_strand unpainted 0.0 mm2; its hair_mass skin
+#     (9.57 mm2: two temple wedges 5.99 + 3.12) ends on a straight |u| = 7.1 / 7.3 mm line (a coordinate box, not the
+#     clay) on smooth skin (crease 0.2-0.7 vs strands 6-10): k7 refused it, the mask-mode variant (q_hair.py QH_MASK,
+#     port_r1j/work/bride_s2.npz) paints a straight-edged patch -> not installed (owner / coordinator decision).
+if run q3; then cp -n $W/final_s4.npz $W/final_s4_q.npz
+  "$PY" $C/q3_bindi.py $W/final_s4_q.npz $W/port/q3_b1.npz 1.40 0.42
+  cp $W/port/q3_b1.npz $W/final_s4.npz; fi
 # s5 (whole-body leaks by the clay): s5_crease.py (s4_hairline generalised to any label pair, windows work/s5_windows.json
 # from the leak list) REJECTED 2026-12-14: edges more jagged at z110/z115/z136 and z150 alone turned a bead row red
 # (2.66 mm2) -> not in the chain (work/final_s5_REJECTED_*.npz).

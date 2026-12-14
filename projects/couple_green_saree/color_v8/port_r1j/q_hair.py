@@ -9,6 +9,10 @@ onto smooth skin").  The k7 crease tool (r1j C5) with seeded markers instead of 
   watershed of the crease -> the hair basin stops on the crease ridges;  ADD ONLY (skin -> black);
   each added component is kept only if the crease along its new edge has median >= T_NEW (else flat skin: refused);
   a-mask smoothed (Gaussian SMOOTH mm) -> relief.paint conforming cut -> csmooth (sigma SIG, max dev 0.15 mm).
+q3 (owner "Hair colors still uncolored"): QH_MASK=faces.npy (IN-mesh face mask, the hair_mass skin wedges of the
+adopted ChatGPT check that have NO crease on their face side, so the watershed rule refuses them): the added region is
+the mask's pixels (comps >= QH_MINA mm2), the new edge is a DESIGNED smooth line (union with the hair, Gaussian
+QH_SMOOTH mm, add only, only within 0.3 mm of the mask), then the same conforming cut + csmooth.
 usage: q_hair.py IN_TAG OUT_TAG seeds.json   (port_r1j/work/bride_<IN>.npz + _eye/_frame/_parent/_protect.npy)"""
 import sys, json, os
 import numpy as np, cv2
@@ -21,12 +25,13 @@ IN, OUT, SJ = sys.argv[1:4]
 P = jc.PPM
 HALF = float(os.environ.get("QH_HALF", 8.0)); FAR = float(os.environ.get("QH_FAR", 3.5))
 UMIN, VMAX = float(os.environ.get("QH_UMIN", 6.0)), float(os.environ.get("QH_VMAX", 3.0))
-SMOOTH, SIG, T_NEW = 0.10, 0.35, 2.0
+SMOOTH, SIG, T_NEW = float(os.environ.get("QH_SMOOTH", 0.10)), 0.35, 2.0
+MINA = float(os.environ.get("QH_MINA", 0.3))
 S = json.load(open(SJ))
 A_, B_ = 1, 0
 
 
-def fix_side(z, prot, side, sp, log):
+def fix_side(z, prot, side, sp, log, fmask=None):
     V, F, L = z["V"], z["f"], z["l"]
     cen = V[F].mean(1)
     o, eu, ev, en, _ = jc._frame("bride")
@@ -67,9 +72,24 @@ def fix_side(z, prot, side, sp, log):
         good = a_mm2 >= 0.05 and med >= T_NEW and on_seed   # of the first run, crease 9.7, were not asked for)
         comps.append(dict(mm2=round(a_mm2, 3), crease_med=round(med, 2), seed=on_seed, kept=bool(good)))
         if good: keep |= c
-    newA = isA | keep
-    sm = ndi.gaussian_filter(newA.astype(np.float32), SMOOTH * P) > 0.5
-    newA = isA | (R & sm & (isA | isB))          # add only
+    if fmask is not None:                        # q3 mask mode (see the docstring)
+        mim = ok & fmask[fid] & R & isB
+        mim = ndi.binary_closing(mim, iterations=int(0.06 * P)) & R & isB
+        lb, nl = ndi.label(mim); keep = np.zeros_like(mim); comps = []
+        for i in range(1, nl + 1):
+            c = lb == i; a_mm2 = c.sum() / P ** 2
+            edge = c & ndi.binary_dilation(isB & ~mim)
+            comps.append(dict(mm2=round(a_mm2, 3), crease_med=round(float(np.median(cr[edge])), 2) if edge.any() else None,
+                              kept=bool(a_mm2 >= MINA)))
+            if a_mm2 >= MINA: keep |= c
+        newA = isA | keep
+        sm = ndi.gaussian_filter(newA.astype(np.float32), SMOOTH * P) > 0.5
+        near = ndi.distance_transform_edt(~keep) / P < 0.3
+        newA = isA | (R & sm & isB & near)
+    else:
+        newA = isA | keep
+        sm = ndi.gaussian_filter(newA.astype(np.float32), SMOOTH * P) > 0.5
+        newA = isA | (R & sm & (isA | isB))          # add only
     moved = newA & ~isA
     info = dict(name=side, added_px_mm2=round(float(moved.sum()) / P ** 2, 3), comps=sorted(comps, key=lambda d: -d["mm2"])[:8])
     nbd = moved & ndi.binary_dilation(isB & ~newA)
@@ -113,8 +133,10 @@ if __name__ == "__main__":
     prot = np.load(jc.WORK / f"{who}_{IN}_protect.npy").astype(bool)
     z["par"] = np.arange(len(z["f"]), dtype=np.int64)
     rep = []
+    fm0 = np.load(os.environ["QH_MASK"]).astype(bool) if os.environ.get("QH_MASK") else None
     for side in os.environ.get("QH_SIDES", "l r").split():
-        z, info = fix_side(z, prot[z["par"]], side, S[side], print); rep.append(info)
+        z, info = fix_side(z, prot[z["par"]], side, S[side], print,
+                           None if fm0 is None else fm0[z["par"]]); rep.append(info)
     qq = z.pop("par")
     z["src"] = np.asarray(z["src"])[qq]
     jc.save_j(who, OUT, z, {"eye": m["eye"][qq], "frame": m["frame"][qq]},

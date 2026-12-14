@@ -199,3 +199,31 @@ checkpoint 14:52: parts rebuilt 14:47 from final_s4 (= q_h3, verified identical)
   nath gold->skin 0.57 unchanged; nothing new at the temples.  NOTE: run_v8.sh was edited while `run_v8.sh parts`
   ran; bash read on into the new q lines (q_seeds/q_prep/q_hair/q_hair_specks re-ran, identical outputs) and stopped
   on the `fi` line: never edit a running bash script.  renders/q2_sides_bride.jpg = yaw 35/80/-60/-80.
+
+checkpoint 15:05 (q3: owner "Hair colors still uncolored and use bindi as same in real photo")
+- 1 hair, MEASURED: scripts/clay_follow_trial/trial2.py work/final_s4.npz q3a (adopted ChatGPT check) + q3_hairlist.py:
+  bride hair clay (hair_mass|hair_strand, 30 mm ball) 873.0 mm2, black 863.5, SKIN 9.57 mm2 in 3 comps >= 0.3:
+  5.99 at u -7.31 v 2.62 (her R upper temple), 3.12 at u 7.61 v 2.24 (her L upper temple), 0.45 at u -10.5 v 1.39
+  n -12.9 (behind, under the roll).  hair_strand clay 7.2 mm2, unpainted 0.0.  Forehead hairline / parting: 0 flagged;
+  front-top probe (port_r1j/q3_topprobe.py, 35 deg) shows the paint on the hairline crease there.
+  k7 seeded watershed on the two temple wedges (q3_seeds.py, q_hair.py VMAX 6): REFUSED by the crease rule, new edge
+  crease median 0.59 / 0.70 (flat skin < 1.5; strands 6-10): no strand boundary on the face side of the wedges.
+- 2 bindi: next.
+15:15 q3 progress
+- hair: the check's hair_mass edge on the face side is a straight line |u| = 7.06-7.12 (her R) / 7.24-7.33 (her L)
+  for v 1.5-3.5 (a coordinate box, not clay); wedge texture lum 138 (R, skin-like; skin 149-174) / 55 (L; hair 21).
+  Forehead hairline + parting: paint follows the clay roll edge (renders work/port/q3_hl.jpg). NOT installed:
+  option port_r1j/work/bride_s2.npz (q_hair.py QH_MASK mask mode, smooth 0.30 mm): skin on hair clay 9.57 -> 0.68,
+  added 5.29 + 3.09 mm2, crease at the new edge 0.27 / 0.42 = smooth skin, straight-edged patch.
+- bindi INSTALLED: q3_bindi.py (U crescent 1.40 x 1.045 mm, stroke 0.42, opening 0.56, 0.05 mm grid refinement,
+  cut_split): red 0.398 -> 0.93 mm2; freeze: groom 0 change, bride skin -0.532 / red +0.532, outside the bindi box
+  every label identical.  final_s4_q.npz = backup; run_v8.sh stage q3.  renders/q3_bindi.jpg, q3_hair_ba.jpg,
+  q3_face_bride.jpg.  parts rebuild running (check/parts_q3.log).
+15:21 q3 done (no READY, no commits)
+- parts rebuilt from final_s4 (bindi): groom 1,189,416 / bride 1,524,116 faces, open edges 0, bodies 1, manifold,
+  volumes = whole (check/parts_q3.log).
+- leaks.py bride part: q 24 -> q3 25 listed (>= 0.5: 21 -> 22); the only new entry = the designed bindi itself
+  ("strand red->skin 0.73 mm2, 1.1 mm long, face a+0.3 b+2.2": the U is 0.42 mm thick by design); all others
+  identical (diff of the lists).
+- hair check numbers: q3a (before) / q3b (after) skin on hair clay 9.567 / 9.567 mm2, hair_strand unpainted 0.0 / 0.0;
+  option bride_s2 (not installed) 0.684 (0.454 comp behind the ear + 0.23 in 24 small).
