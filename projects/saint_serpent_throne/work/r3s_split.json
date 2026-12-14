@@ -1,0 +1,169 @@
+{
+ "dir": [
+  0.1857,
+  0.9273,
+  0.325
+ ],
+ "h_mm": 0.25,
+ "grid_cols": [
+  577,
+  468
+ ],
+ "odd_columns_A_B": [
+  0,
+  0
+ ],
+ "violating_columns": 4115,
+ "A_after_B_volume_mm3": 508.7,
+ "working_columns": 16413,
+ "voxels": 5990745,
+ "forbidden_surface_voxels": 48228,
+ "maxflow": 110000053241.89,
+ "result": "INFEASIBLE: the colour rules leave no assemblable cut (forbidden voxels must move)",
+ "soft_cost": 100.0,
+ "soft_maxflow": 80702.8,
+ "forbidden_moves": [
+  {
+   "move": "saint->serpent",
+   "label": 0,
+   "area_mm2_approx": 8.1,
+   "where_5mm_cells_xyz": [
+    [
+     17.4,
+     21.3,
+     52.8,
+     29
+    ],
+    [
+     19.4,
+     21.4,
+     57.1,
+     27
+    ],
+    [
+     15.6,
+     21.2,
+     49.1,
+     20
+    ],
+    [
+     14.2,
+     21.1,
+     46.3,
+     19
+    ],
+    [
+     22.9,
+     21.9,
+     66.8,
+     11
+    ],
+    [
+     21.3,
+     21.7,
+     61.5,
+     11
+    ]
+   ]
+  },
+  {
+   "move": "serpent->saint",
+   "label": 4,
+   "area_mm2_approx": 9.0,
+   "where_5mm_cells_xyz": [
+    [
+     21.5,
+     20.7,
+     62.6,
+     39
+    ],
+    [
+     16.5,
+     20.5,
+     51.2,
+     20
+    ],
+    [
+     18.9,
+     20.6,
+     56.1,
+     18
+    ],
+    [
+     20.3,
+     20.6,
+     59.4,
+     15
+    ],
+    [
+     1.0,
+     20.5,
+     62.2,
+     13
+    ],
+    [
+     14.3,
+     20.5,
+     46.9,
+     11
+    ]
+   ]
+  }
+ ],
+ "moved_A_to_B_mm3": 320.3,
+ "moved_B_to_A_mm3": 175.7,
+ "moved_surface_voxels_A_to_B": 1234,
+ "moved_surface_voxels_B_to_A": 144,
+ "R_AB_volume_mm3": 23969.26,
+ "R_BA_volume_mm3": 69868.63,
+ "A_check": {
+  "faces": 1211610,
+  "bodies": 131,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_mm3": 289690.2,
+  "colours_mm2_noncap": {
+   "0": 9404.5,
+   "1": 12125.0,
+   "2": 3664.8,
+   "3": 1108.0,
+   "4": 163.9,
+   "6": 10808.8
+  }
+ },
+ "B_check": {
+  "faces": 989172,
+  "bodies": 119,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "volume_mm3": 46107.4,
+  "colours_mm2_noncap": {
+   "0": 40.1,
+   "1": 1068.9,
+   "2": 3.8,
+   "3": 1154.8,
+   "4": 14484.9,
+   "6": 67.2
+  }
+ },
+ "surface_moved_A_to_B_mm2": {
+  "0": 40.06,
+  "1": 119.74,
+  "2": 3.79,
+  "6": 67.15
+ },
+ "surface_moved_B_to_A_mm2": {
+  "4": 149.21
+ },
+ "slide_overlap_mm3": {
+  "0.5mm": 0.015,
+  "2.0mm": 0.0,
+  "5.0mm": 0.0,
+  "10.0mm": 0.0,
+  "20.0mm": 0.0,
+  "40.0mm": 0.0
+ },
+ "assemblable": true,
+ "overlap_at_rest_mm3": 0.0,
+ "seconds": 130.2
+}

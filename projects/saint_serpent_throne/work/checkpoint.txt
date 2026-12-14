@@ -17,3 +17,14 @@ r2 checkpoint ~20 min (owner r1 review: "Not bad at all just few fixes"; 3 circl
 r2 done (~22:00): lap + eyes + 7 hoods fixed, plinth merged (1 body), pause plan 2 stops (-45: 50.6-54.7, 90.3-103.6),
 glue_fit pairwise PASS on overlap but --slide FAILS saint|serpent (257 mm3 at 2 mm: saint wedges inside strands);
 pot pin PASS; serpent pins held. Notes: NOTES_r2.txt.
+
+r3 checkpoint ~25 min (coordinator: flat bottom + scale, assemblable re-split, serpent pins, r3 renders)
+- Flat: r3_flat.py r2f_* -> r3a_*: cut at z 0.85 (95.27 % of the 4,915.5 mm2 footprint), whole assembly x1.005699
+  -> 150.0 mm; parts watertight. Pins come after (hole sizes exact).
+- Re-split: writing scripts/f1/assembly_split.py (shared): columns along the slide direction, parity intervals per part,
+  violating columns (A after B), voxel min-cut with monotone edges along the slide (B never followed by A), Potts
+  smoothness, colour rules per surface voxel (to serpent only black/orange/white, to saint only orange/white), then
+  delta regions from the heightfield and exact booleans.
+r3 (late, ~2.5 h): eyes (clay rims, pinned fits) + lap (curvature grow) done -> r3l_saint; flat+scale -> r3b_*;
+ pause plan 2 stops; assembly_split: infeasible under the colour rules at the best direction (strand over the saint's
+ right back, x 14-23 z 46-67); soft proposal has 131/119 bodies. Pins + joint renders not done. NOTES_r3.txt.

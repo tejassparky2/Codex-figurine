@@ -1,0 +1,59 @@
+saint_serpent_throne r3 (2026-12-14) - worker notes (job code in work/, shared code in scripts/f1/)
+
+OWNER r2 REVIEW: "Eye color like art with all edges correctly colored and hand still has leak".
+OWNER METHOD: edges from the clay; the art only says which colour each sculpted part gets; IoU vs art = sanity only.
+
+CHAIN (all npz v f l cap)
+ r2f_saint (no pins) --r2_eyes.py --outer--> r3e_saint --r3_lap.py--> r3l_saint
+ r3_flat.py r3l_saint r2f_serpent r2f_pot r3b -> r3b_{saint,serpent,pot}.npz (+ r3b_flat.json)
+ s5_plan.py r3b ; s8_renders.py r3b r3 serpent,pot,saint
+ assembly_split.py r3b_saint r3b_serpent r3s_saint r3s_serpent --dir 0.1857,0.9273,0.325 --soft 100 (PROPOSAL, not usable)
+
+EYES (r2_eyes.py --outer; r3_eyes.json, look/r3_eyes_field.png, renders/r3_eyes_vs_art.jpg)
+ - height map now depth-interpolated per triangle (the per-face mean made the crease trace noisy).
+ - rims = clay high-pass (gauss 1 px - gauss 0.6 mm) > 0.10 mm, crescent components 3-9 mm2 round each pupil
+   (0.06/0.08: the right rim tip joins a cheek ridge, a 33-36 mm2 piece; 0.10: both rims clean, 5.7 mm2).
+ - corners = the rims' outer tip and inner end: L (-7.61,117.54)/(-1.39,117.84), R (2.01,117.94)/(8.21,117.69).
+ - outer crease per column = the valley (min of the high-pass) within 0.5 mm past the rim's outer edge; one
+   pinned fit per lid (chord + (x-xa)(xb-x)*quadratic: passes the corners exactly = pointed corners).
+   rms: L upper 0.038 / lower 0.057, R upper 0.032 / lower 0.060 mm (target < 0.07). Almonds 6.2 x 4.3 mm.
+ - conforming_cut on the smooth field; hidden vertices harmonic (3209). Pupils untouched (white|skin only).
+ - V joined to the eyes: NOT done. Clay: the rims' inner tips stop 0.3-0.7 mm short of the V (inner-corner valley
+   between them); the art shows them joined. Per owner ("report rather than invent an edge") left skin; a local
+   bridge is available (--join MM, tried 1.2-1.4: the closing filled the LOWER inner corner, the fillet left islands).
+ - IoU (sanity) vs art, pupils registered, box x -8.11..8.71 z 115..120.5: 0.725. Model-only white 7.87 mm2 (the
+   clay almonds are taller than the art's: 4.3 vs ~3.4 mm), art-only 2.98 mm2 (the V join).
+ - white pieces 123.8 (V) / 29.3 / 29.0 mm2. Grazing-angle flakes still visible along the V stem side at yaw +-35
+   (3x tiles) - not fixed.
+ FAILED on the way: parabola corners (-8.79/9.31, extrapolated 1.2 mm past the clay tip); rim threshold 0.03-0.06
+ (picked brow / cheek pieces); a smooth-union fillet (islands); closing bridge (filled the lower inner corner).
+
+LAP (r3_lap.py; r3_lap.json; renders/r3_lap_3x.jpg)
+ - signed curvature per vertex (umbrella Laplacian . n / edge^2, 3 smoothing rings); skin grows from the hand skin
+   (> 20 mm2 components) into orange across non-concave surface (kappa 0.35), stops at concave creases; <= 4 mm.
+ - finger-crease strips (concave, joined to the robe at the ends): orange opening radius 0.3 mm near the hands -> skin;
+   faces with >= 2 skin neighbours; enclosed pieces < 3 mm2.
+ - orange -> skin 152.1 mm2 (grow 131.6 + strips 12.0 + slivers 20.5 incl.), skin -> orange 0.
+ - the two orange FINGERTIPS at the left end (owner circle) are skin at yaw 0/+-35/+-60/el 45.
+ - OPEN: the robe-fold edge next to those fingers keeps ~0.5 mm orange teeth at yaw +35 (it was ragged in r2 too).
+
+FLAT + SCALE (r3_flat.py; r3b_flat.json)
+ - plinth cross-section reaches 95 % of the 4,915.5 mm2 footprint at z 0.85 (95.27 %); exact plane cut (1,893 mm3,
+   cut face 4,682.7 mm2 brown); whole assembly x1.005699 about (0,0,0) after the shift -> 150.000 mm.
+ - flat bottom within 0.05 mm: 4,761.6 mm2. Parts watertight (0 open edges). Saint z 0-130.744, serpent 18.73-150.0.
+
+PAUSE PLAN (r3b, s5_plan.json): saint -45: 2 stops, windows 50.87-55.00 (T1 brown -> white) and 90.77-104.16
+ (T4 red -> black); saint 0: 2 stops 25.09-26.49 / 101.51-116.09. Serpent plate 0 stops (-45 and 0).
+
+ASSEMBLABLE RE-SPLIT (scripts/f1/assembly_split.py, shared, --help)
+ - dry counts (A after B along the slide, 0.25 mm columns): (0.186,0.927,0.325) 508.7 mm3 / 4,115 columns;
+   +y 618.5; (0,0.94,0.34) 653.7; (0,0.87,0.50) 726.5; (0,0.77,0.64) 844.5.
+ - exact colour rules (serpent receives only orange/white/black surface, saint only orange/white): INFEASIBLE
+   (maxflow 1.1e11: forbidden voxels must move).
+ - soft proposal (cost 100 per forbidden voxel): assemblable (slide overlap 0.015 mm3 at 0.5 mm, 0 at 2-40 mm,
+   0.0 at rest), but saint -> serpent surface: skin 40.1, brown 67.2, red 3.8 (orange 119.7) mm2; serpent ->
+   saint: black 149.2 mm2. All at x 14..23, y 20.5..21.5, z 46..67 (+ one at x 1, z 62): the right-hand serpent
+   strand that lies over the saint's back/shoulder (see r3_turnaround y180).
+   AND the proposal leaves 131 / 119 bodies (thin voxel fragments): NOT usable.
+ - not done: direction search WITH the colour rules, fragment cleanup, serpent pins, pot pin re-check after the
+   x1.0057 scale, r3_joint.jpg, r3_pins.jpg.
