@@ -25,3 +25,18 @@ Our notes (2026-12-14):
 - The most useful new piece is exact multi-label cutting with triple junctions. Our `pipeline/conforming_cut.py` cuts two labels at a time.
 - The C++ part needs a compiler, which this PC lacks (cl.exe). That is the same blocker as nvdiffrast and PyTorch3D. Check whether it has a pure-Python fallback.
 - Our equivalents: `scripts/qa_az.py` (14 checks) and `projects/lash_coupon/tools/gcode_predict.py`.
+
+## Files received (2026-12-14 afternoon)
+- Full text: `docs/brainstorm/chatgpt_round2_full_2026-12-14.md`.
+- Code: 558 lines, unpacked locally in `external/chatgpt_qa_round2/` (git-excluded).
+  - `cut.cpp`: exact multi-label cut with GMP rationals.
+  - `rays.cpp`: G-code bead ray-caster.
+  - `mesh.py`, `audit.py`, `edges.py`, `printcheck.py` and `report.py` wrap them.
+- The C++ needs Linux g++ + GMP. WSL Ubuntu is installed on this PC but does not start (`HCS_E_SERVICE_NOT_AVAILABLE`, the Windows "Virtual Machine Platform" feature is off: needs admin + reboot).
+- Decision: port the multi-label cutter to Python (`scripts/multicut.py` + `selftest_multicut.py`) and trial it on the bride's eye corners (skin / lash / white triple points).
+- To adopt into qa_az:
+  - spec check N, "paint follows clay": the miss behind the owner's "all left out";
+  - J, forbidden contacts;
+  - I, gaze measured from the fitted iris ellipse, not the clipped centroid;
+  - Z, evidence completeness;
+  - the circle-replay methodology in section 5.
