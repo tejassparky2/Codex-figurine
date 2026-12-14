@@ -149,3 +149,20 @@ STAGE 4b chain shipped to work/final_s4.npz (~12:50; stage-4 r3 kept as work/fin
   r_lit set renders/s4d_*. Open-item print classification: check/s4d_open_leaks_class.json.
   OPEN, PRINTS: his left-front kurta SLIT green above the hem (~183 mm2, u -16..-7, z 64.5-102.4; autocheck z100 green->white
   2.4 mm strand = its tip = the owner's "tongue"), not fixed (found after the stop).
+~14:01 PORT round (owner rejected 4d): bride eyes = r1g chain ported (port_r1g/pg1_design -> pg2_ball -> pg3_specks; v8 openings measured; h/W 0.373, iris 0.45 W, 17 % hidden, white 0.54-0.64 each side) -> work/port/b_g3.npz; bride brows = r1j chain ported (port_r1j/j1-j3, v8 loader + frames) -> port_r1j/work/bride_j.npz. CHECKPOINT crops: renders/p_face_bride_ba.jpg (4d | port | clay, y0 +-35 +-60), renders/p_eyes_bride_ba.jpg, port_r1j/work/design_bride_R/L.png, work/port/b_g1_design.png. Groom brows next (j2 found only 1.9 mm of his L brow: frame splits it).
+~14:11 PORT: renders/p_cmp_bride_face.jpg (art | clay | r1j | v8 new) bride eyes+brows look like r1j. Groom brows: r1j chain
+  (j1-j2, head-normal view PORT_FACE_N_GROOM=1, knobs PORT_KN) cannot make r1j pads: the v8 clay brow relief sits UNDER the
+  frame top bar (relief blob centred on the frame edge); j2 gives a 0.9 mm sliver (R) or a 4.5 mm2 dome on FLAT forehead
+  above the relief (L) -> not cut, current r1e/4d groom brows kept; owner decision. Groom eyes: iris clipped by the upper
+  lash at y0/+-35 (renders/p_cmp_groom_face.jpg). Item 3: port_r1j/k7_crease_fix.py (r1j C5 crease tool) on 50 spots
+  (p_item3_spots.py -> work/port/item3_spots.json: neckA 17, neckB 19, ear 5, ering 4, temple 5), PORT_BALL=24 -> bride_k3.
+~14:24 PORT round done (no READY, no commits). work/final_s4.npz = PORT version (4d kept: work/final_s4_4d.npz);
+  parts/ rebuilt from it (run_v8.sh parts, 14:19). Chain recorded as run_v8.sh stage "port".
+  Bride eyes r1g + brows r1j + item 3 via the r1j crease tool k7 (3 passes) + whole-island cleanup in the neck window.
+  Item 3 done: ear rim black sliver 0.82 mm2 -> skin, earring top +1.12 mm2 gold, temple tooth removed, necklace top on
+  the bead foot both sides (gold spill on flat neck/chest -> skin, bead flanks -> gold). Rejected: neckB_16 (turned 2.7 mm2
+  of whole beads skin), the first s5_crease attempt (black spike on the ear top).
+  OPEN: groom brows (clay relief under the frame bar: owner decision); 2-3 skin top-row beads at her right neck back (k7
+  "already on the crease", needs a C6 relief lock); autocheck bride 24 -> 27 (+3 = the thin r1g lash / white wedges, design).
+  Sheets: renders/p_cmp_bride_face.jpg, p_cmp_bride_neck.jpg, p_cmp_bride_ear.jpg, p_cmp_bride_temple.jpg,
+  p_cmp_groom_face.jpg, port_face_bride_lit.jpg (+ r_lit set port_*), probes renders/s4probe/f*_neck*.jpg, k7_ear.jpg, k7_temple.jpg.

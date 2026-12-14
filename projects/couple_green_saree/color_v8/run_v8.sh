@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # color_v8 chain (T7: one chain script, numbers at the top of each step script).  From the repo root:
-#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|s4d|parts|p3
+#   bash projects/couple_green_saree/color_v8/run_v8.sh [FROM]   FROM = ring|nath|label|whole|face|design|clean|ear|pearl|gbrow|adopt|brows2|bindi|clothes|backleg|s3|s4|s4d|port|parts|p3
 # ring: n1 ring faces -> n2 remove + fair | nath: n3 designed nath (manifold union) | label: s1 graph cut (texture)
 # whole: s2 lift + mouth rules + contour split | face: face_trace semi_real (eyes, brows, hairline)
 # design: s3 bindi + sindoor, s4 glasses by thickness | clean: s6 cfg + colour_cleanup | ear: e1 earrings all gold
@@ -76,6 +76,37 @@ if run s4d; then cp -n $W/final_s4.npz $W/final_s4_4c.npz
   "$PY" $C/s5d_driver.py $W/final_s4d.npz $W/final_s5d.npz $W/s5_windows.json && cp $W/s5d_report.json $W/s5d_report_all.json
   "$PY" $C/s5d_driver.py $W/final_s4d.npz $W/final_s5d.npz $W/s5d_windows_final.json   # minus z20_21 (lit render: notch)
   cp $W/final_s5d.npz $W/final_s4.npz; fi
+# port (2026-12-14, owner rejected 4d: "didn't traced eyebrows as we do on our previous model? Eyes iries not following
+#   semi realstic rule"): PORT, NOT INVENT.  Bride eyes = the r1g chain (port_r1g/: pg1_design = g1_design with the v8
+#   sculpted openings measured from the s4 eye spheres, RAISE 0, a reset zone for the old v8 lash; pg2_ball, pg3_specks
+#   unchanged; r1e.py = v8 shim).  Bride brows = the r1j chain (port_r1j/: j_common with the v8 loader / frames; j1-j3
+#   unchanged).  Item 3 (ear rim, earring top, temple hairline, necklace top both sides) = the r1j crease tool
+#   port_r1j/k7_crease_fix.py on spots from p_item3_spots.py (neckB_16 dropped: it turned 2.7 mm2 of beads skin), then
+#   p_item3_specks.py (whole tiny gold / skin islands in the neck window).  Groom: unchanged (his clay brow relief is under
+#   the frame bar; the r1j chain gives a sliver or a dome on flat forehead -> owner decision).
+if run port; then cp -n $W/final_s4.npz $W/final_s4_4d.npz; mkdir -p $W/port
+  (cd $C/port_r1g && "$PY" pg1_design.py ../work/final_s4_4d.npz ../work/port/b_g1.npz \
+     && "$PY" pg2_ball.py ../work/port/b_g1.npz ../work/port/b_g1_prot.npy ../work/port/b_g2.npz \
+     && "$PY" pg3_specks.py ../work/port/b_g2.npz ../work/port/b_g3.npz)
+  (cd $C/port_r1j && export PORT_IN=../work/port/b_g3.npz PORT_EYE_BRIDE=../work/port/b_g2_prot.npy \
+     && "$PY" j1_maps.py bride && "$PY" j2_design.py bride_R bride_L && "$PY" j3_cut.py bride)
+  (cd $C && "$PY" p_item3_spots.py port_r1j/work/bride_j.npz work/port/item3_spots.json \
+     && "$PY" -c "import json; S=json.load(open('work/port/item3_spots.json')); S['bride']=[s for s in S['bride'] if s['name']!='neckB_16']; json.dump(S,open('work/port/item3_spots_b.json','w'),indent=1)")
+  (cd $C/port_r1j && PORT_BALL=24 K7_WHO=bride "$PY" k7_crease_fix.py j k4 ../work/port/item3_spots_b.json)
+  (cd $C && "$PY" p_item3_specks.py port_r1j/work/bride_k4.npz work/port/final_port.npz 0.15 0.05)
+  # second pass, her right: the flat gold skirt beyond the bead foot (spots work/port/item3_spots_c.json, made by hand
+  # from the gold|skin boundary at u -10.5..-6, v -19..-11, > 0.7 mm from the first spots; band 1.0)
+  for k in eye frame parent protect; do cp $C/port_r1j/work/bride_k4_$k.npy $C/port_r1j/work/bride_k5_$k.npy; done
+  cp $W/port/final_port.npz $C/port_r1j/work/bride_k5.npz
+  (cd $C/port_r1j && PORT_BALL=24 K7_WHO=bride "$PY" k7_crease_fix.py k5 k6 ../work/port/item3_spots_c.json)
+  (cd $C && "$PY" p_item3_specks.py port_r1j/work/bride_k6.npz work/port/final_port2.npz 0.15 0.05)
+  # third pass: the refused spots again with a wider band (neckA_0/2/4 band 1.4, neckAo_4 band 1.5: item3_spots_d.json),
+  # then islands up to 0.2 mm2 (a 0.171 mm2 gold flag was left on the flat chest)
+  for k in eye frame parent protect; do cp $C/port_r1j/work/bride_k6_$k.npy $C/port_r1j/work/bride_k7_$k.npy; done
+  cp $W/port/final_port2.npz $C/port_r1j/work/bride_k7.npz
+  (cd $C/port_r1j && PORT_BALL=24 K7_WHO=bride "$PY" k7_crease_fix.py k7 k8 ../work/port/item3_spots_d.json)
+  (cd $C && "$PY" p_item3_specks.py port_r1j/work/bride_k8.npz work/port/final_port3.npz 0.2 0.05)
+  cp $W/port/final_port3.npz $W/final_s4.npz; fi
 # s5 (whole-body leaks by the clay): s5_crease.py (s4_hairline generalised to any label pair, windows work/s5_windows.json
 # from the leak list) REJECTED 2026-12-14: edges more jagged at z110/z115/z136 and z150 alone turned a bead row red
 # (2.66 mm2) -> not in the chain (work/final_s5_REJECTED_*.npz).
