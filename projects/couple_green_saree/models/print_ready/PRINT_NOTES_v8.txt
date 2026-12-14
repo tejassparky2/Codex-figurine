@@ -1,0 +1,18 @@
+Couple green saree, 200 mm, v8 colouring (owner OK 2026-12-14 "Make print ready i will fix rest"). Snapmaker U1, 0.16 mm whole print, gyroid 15 %, tree supports, support enforcer painted on each base.
+
+GROOM  CoupleGreenSaree-Groom-200mm-U1-v8-tilt45-READY.3mf
+  Tilt -45 deg about X (face up), turn -75 baked into the part. 63.8 x 75.5 x 199.0 mm (on plate 63.8 x 148.8 x 160.4).
+  Heads: T1 Silk Gold #EFC13A, T2 Grass Green #00B51B, T3 Pure White, T4 Apricot skin #E6BAA8.
+  1 PAUSE at 129.63 mm (M600 at layer Z 129.60, about 12 h 47 in): T2 Grass Green -> BLACK.
+  15 h 08, filament g: 47.2 / 54.5 / 75.6 / 8.4.
+
+BRIDE  CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-READY.3mf
+  Tilt -15 deg about X, turn +15 baked into the part. 53.2 x 45.4 x 189.6 mm (on plate 53.2 x 85.2 x 185.2).
+  Heads: T1 Silk Gold #EFC13A, T2 Red #BB1D11, T3 Grass Green #00B51B, T4 Apricot skin #E6BAA8.
+  PAUSE 1 at 153.50 mm (M600 at 153.44, about 13 h 42 in): T3 Grass Green -> BLACK.
+  PAUSE 2 at 171.43 mm (M600 at 171.36, about 15 h 09 in): T1 Silk Gold -> PURE WHITE.
+  15 h 50, filament g: 17.6 / 72.7 / 81.2 / 24.5.
+
+Checks run: verify_3mf PASS both (watertight, 1 body, 4 paint codes); check_ready PASS both (Orca CLI slice: pauses in place, every layer 0.16); fragile gate PASS both (groom 14 thin features, bride 10, voxel only, support touches not checked); eye_rules PASS both. Hand painting planned: 0 mm2.
+Known leftovers (owner fixes in Orca): bride temples bare where the sculpt has no hair; groom brows = thin strip on the sculpt under the frame; ~8 small 0.5-1 mm2 spots on clothes / jewellery; groom as-printed lash not measured.
+Glue: him | her split approved 2026-12-07, glue faces as r1j.
