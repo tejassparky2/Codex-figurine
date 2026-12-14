@@ -54,3 +54,10 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
 - ChatGPT (owner's account, Chrome) repaint in 8 spools -> `renders/saint_v4_chatgpt_spools.png`. Spools: Copper #8D4931, Orange #F9A800, Red #BB1D11, Silk Gold #EFC13A, Black, White, Dark Brown #4C2C21 seat, Grass Green leaves.
 - RULE learned: art repaints to shelf colours go through ChatGPT, not local recolour scripts.
 - Colour count, saint part: skin + orange + red + gold + white at chest height = 5 > 4 heads. Options: plain red borders (drop the gold lines) and orange marigolds, or a pause if the heights allow.
+
+## Art round 6: two printable options for the customer (owner: "show both options will send customer to choose make both in chatgpt")
+- Made in ChatGPT from `renders/saint_v4_chatgpt_spools.png`:
+  - `renders/option_A_red_borders.png`: plain red borders (gold lines dropped), orange marigolds, no leaves. Saint part: skin / orange / red / white, plus 1 pause above the shoulders (red -> black pupils).
+  - `renders/option_B_gold_borders.png`: plain gold borders, gold marigolds, no leaves. Saint part: skin / orange / gold / white, plus 1 pause above the shoulders (gold -> black pupils).
+- Serpent part (both options): Black / Orange / White, 3 heads, 0 stops. Seat (Dark Brown): printed as the base on the A1.
+- The counts come from the art. Re-check them on the Tripo model with the height scan at the print tilt.
