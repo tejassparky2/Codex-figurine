@@ -36,6 +36,12 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Eye design rules (iris/W, lid clip, lash cover) | `scripts/qa/eye_rules.py IN.npz frames.json WHO --style semi_real` (FAILED the old groom eyes, PASSES fixed ones) | A | couple green saree 2026-12-14 |
 | Glue fit before READY (split models, 2 or more parts) | `scripts/qa/glue_fit.py` (pairwise mode for 3+ parts; `--slide` assembly test: the parts must slide apart along one direction, overlap alone is NOT enough, saint r2 2026-12-14); fix `color_v8/ready/push_out.py` alternated | A | couple green saree, saint 2026-12-14 |
 | Pin connectors (1.75 mm filament pins, coaxial holes on glue faces) | `scripts/f1/pin_holes.py` (2.0 mm hole, 5 mm per part, 0.3 mm chamfer, wall >= 1.2 mm, axis = slide direction; also builds the 1.9/2.0/2.1 fit-test coupon) | C (new 2026-12-14) | saint pot pin: axis offset 0.0001 mm, min wall 1.29 mm |
+| Clay lines (valleys / ridges of the sculpt at eye scale) | `scripts/qa/clay_lines.py` (curvature of heat-smoothed normals, sigma 0.12 mm) | C (new 2026-12-15) | seen on 10 accepted figurines, not owner-reviewed |
+| Colour edges onto the clay valley (hairline rim, brow pad, lid) + check mode | `scripts/auto/clay_snap.py IN OUT --zone=..` ; check: `IN - --dry --findings F.json` | C | saree bride skin/hair edge on a valley 16 -> 76-90 %; circles hit 105/144, NOT a pass/fail gate yet |
+| Smooth colour edges by cutting triangles (watertight) | `scripts/auto/edge_cut.py` (valley-pinned) | C | selftest_spec 32/32; bride 0 open edges |
+| Whole face step: landmarks, eyes, texture brows/lashes, hairline, teeth, refine + snap + cut | `scripts/auto/face_features.py IN OUT --palette .. --style semi_real/pixar` | C | runs on 11 accepted figurines; no owner round yet |
+| Zoom sheet per face part: texture / clay / clay lines / paints | `scripts/qa/zoom_sheet.py` (eyes at >= 110 px/mm) | C | used for every claim of 2026-12-15 |
+| Score a method on all accepted figurines | `scripts/qa/colour_bench.py run/table` (truth = accepted paint: weak at hairline / eye corners) | C | 11-12 figurines |
 | Leak check | `scripts/autocheck.py` (report only; never `--fix` near eyes) | A | 7 jobs |
 | Hair/brow edge wiggle + notches | `scripts/hair_edge_score.py` | A | cgr fds ssm |
 | Thin parts | `scripts/fragile_gate.py` | A | cgr f70 ssm + family_portrait |
