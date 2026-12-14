@@ -10,6 +10,7 @@ regions, colour names ignored), whole model + face zone + body, plus the seconds
               [--from OTHER_METHOD] [--only fig1,fig2] [--skip family] [--force]
          {inp} = WORK/in/<fig>.npz (v, f, rgb: the texture; no labels), or with --from the OTHER method's output
          {out} = WORK/<NAME>/<fig>.npz     {palette} = "skin=#E6BAA8,black=#0E0E10,..."     {fig} = the figurine name
+         {group} = its group (for leave-one-group-out models: --edge-model WORK/lofo/edge_{group}.txt)   {zone} = the face box
          One figurine at a time; waits while free RAM < 3 GB.
   table  python scripts/qa/colour_bench.py table WORK [--key F@0.2] [--part face] [--md OUT.md]
          one row per method: mean over the figurines every listed method has finished, + per-figurine columns.
@@ -85,7 +86,7 @@ def cmd_run(a):
         src = (work / a.frm / f"{n}.npz") if a.frm else inp
         if not src.exists():
             print(f"{n}: {src} missing, skipped"); continue
-        cmd = a.cmd.format(inp=str(src).replace("\\", "/"), out=str(out).replace("\\", "/"), palette=pal, fig=n,
+        cmd = a.cmd.format(inp=str(src).replace("\\", "/"), out=str(out).replace("\\", "/"), palette=pal, fig=n, group=meta.get("group", n),
                            zone=",".join(f"{x:.1f}" for x in zones[n]))
         t0 = time.time()
         r = subprocess.run(cmd, shell=True, cwd=str(ROOT), capture_output=True, text=True)

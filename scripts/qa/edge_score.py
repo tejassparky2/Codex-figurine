@@ -62,6 +62,17 @@ def boundary_match(E, Lt, Lp, valid, sel=None, tols=TOLS):
         r = float(wt[dt <= t].sum() / max(wt.sum(), 1e-9)); p = float(wp[dp <= t].sum() / max(wp.sum(), 1e-9))
         out[f"recall@{t}"] = r; out[f"precision@{t}"] = p; out[f"F@{t}"] = 2 * r * p / max(r + p, 1e-9)
     out["missing_mm@0.4"] = float(wt[dt > 0.4].sum()); out["extra_mm@0.4"] = float(wp[dp > 0.4].sum())
+    # per ACCEPTED colour pair: how much of that edge the colouring found (recall) -> which feature is missed
+    K = int(Lt.max()) + 1
+    key = np.minimum(Lt[E.fa[st]], Lt[E.fb[st]]) * K + np.maximum(Lt[E.fa[st]], Lt[E.fb[st]])
+    pairs = {}
+    for kk in np.unique(key):
+        m = key == kk
+        if wt[m].sum() >= 2.0:
+            pairs[f"{int(kk // K)}|{int(kk % K)}"] = dict(len_mm=float(wt[m].sum()), recall02=float(wt[m & (dt <= 0.2)].sum() / wt[m].sum()),
+                                                      recall04=float(wt[m & (dt <= 0.4)].sum() / wt[m].sum()),
+                                                      missing_mm=float(wt[m & (dt > 0.4)].sum()))
+    out["pairs"] = pairs
     return out
 
 

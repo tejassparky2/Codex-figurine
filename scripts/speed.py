@@ -68,6 +68,36 @@ def face_geometry(V, F, gpu: bool = True):
     return to_host(T.mean(1)), to_host(nn), to_host(0.5 * a2)
 
 
+def solve_spd(M, B, x0=None, maxiter=60, rtol=1e-4, gpu: bool = True):
+    """Solve M X = B (M sparse symmetric positive definite, B (n,) or (n, k)) by conjugate gradients.
+    On the GPU (CuPy) when there is one and it has room, else scipy on the CPU.  Used for heat smoothing of
+    per-face fields: (area + t * Laplacian) x = area * field."""
+    B2 = B[:, None] if B.ndim == 1 else B
+    X0 = None if x0 is None else (x0[:, None] if x0.ndim == 1 else x0)
+    if gpu and HAVE_GPU:
+        try:
+            import cupyx.scipy.sparse as csp
+            import cupyx.scipy.sparse.linalg as cla
+            Mg = csp.csr_matrix(M.tocsr())
+            out = np.empty(B2.shape, np.float64)
+            for k in range(B2.shape[1]):
+                x, _ = cla.cg(Mg, _cp.asarray(B2[:, k]), x0=None if X0 is None else _cp.asarray(X0[:, k]),
+                              maxiter=maxiter, rtol=rtol)
+                out[:, k] = _cp.asnumpy(x)
+            del Mg
+            _cp.get_default_memory_pool().free_all_blocks()
+            return out[:, 0] if B.ndim == 1 else out
+        except Exception:                                  # out of GPU memory, driver trouble: CPU below
+            try:
+                _cp.get_default_memory_pool().free_all_blocks()
+            except Exception:
+                pass
+    from scipy.sparse.linalg import cg
+    out = np.stack([cg(M, B2[:, k], x0=None if X0 is None else X0[:, k], maxiter=maxiter, rtol=rtol)[0]
+                    for k in range(B2.shape[1])], 1)
+    return out[:, 0] if B.ndim == 1 else out
+
+
 def crop(V, F, centre, radius_mm, centroids=None):
     """Faces whose centroid is within radius of centre -> (Vs, Fs, face_ids, vert_ids): a small mesh to work on.
     face_ids index the full F; vert_ids map local vertex -> full vertex."""

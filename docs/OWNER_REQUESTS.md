@@ -572,3 +572,12 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "I am going to sleep please keep working without me ... 1st is quality perfect coloring speed is secondary but needed use anything everything you have full freedom to do anything to achieve goal expect paid services ... no hallucinations all should be scored and should be best and reusable"
 - "tool should be reusable on other model", "You can use opus helper agents to run while you improve", "You can do deep research"
 - Decisions: no paid services; every claim scored on accepted models; reusable tools only.
+- "Always use both cpu and gpu to speed up things"; "No other agents running the full pc is on you"; "Use full pc cpu gpu wifi ram rom all at max to do all effectively just leave some space so it won't freeze"; "log everything so when i continue with other agent in same folder it can continue"
+- "Use art clay geometry textures all to check and verify and this bride model is still not printed" (the green-saree bride: live job, not printed; no READY without OK)
+- Owner circled BOTH the accepted green-saree bride face (hairline both sides, forehead) and the first face_features try (brows, eyes, hairline): "see eges see leaks see jagged shape compare with art compare with tripo clay geometry compare with texture and for eyebrows and eyelashes following textures is better there are many uncolored edges leaks jagged lines hair edges not colored many more"
+  -> brows + lashes follow the TEXTURE shape (no designed band by default); the accepted saree bride hairline is NOT a clean target (uncoloured hair edges).
+- "See all my previous circles on all model which i circled and said to correct" -> every recorded circle = checker test set
+- "Dont hallucinate that is why I said go through full folder all files scripts previous works deeply" -> 3 deep-read agents (logs, job folders, shared scripts) + circles inventory; reports saved in docs/perfect_colour/
+- "You can also do or experiment a complete different approach method wherever helps ... no hallucinations all should be true scored and you should verify with all souce with zooming each parts and inspecting clearly"
+- "Checker should be strong and intelligent it should catch and fix a-z leaks uncolored edges jagged going beyond clay everything"
+- "My previous agent already made checker detector which catches circles and fix you can use it improve it advance it" -> build on scripts/qa_az (78/106 circles) + scripts/qa/wrong_colour.py + autocheck; measure on the 113 usable circles

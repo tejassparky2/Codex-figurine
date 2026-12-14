@@ -1,0 +1,6829 @@
+{
+ "_doc": "Owner circle inventory built read-only 2026-12-15. class fields are keyword GUESSES from id+note, not owner labels. Paths absolute.",
+ "sets": [
+  {
+   "job": "couple_gown_sherwani",
+   "round": "r5 (on r5e)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r8/circles_all.json",
+   "selector": {
+    "prefix": [
+     "r5.G",
+     "r5.B"
+    ],
+    "part_key": "part (groom|bride) -> load that part's npz"
+   },
+   "n_circles": 16,
+   "n_with_3d": 16,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,round,note,part,at[x,y,z],radius,view_dir,expect(+source,more_at on some); frame = per-part npz (parts130, 130 mm print size, mm); radius mm 0.06-2.2",
+   "before_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5e/groom.npz",
+     "exists": true,
+     "faces": 2252436,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 81.1
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5e/bride.npz",
+     "exists": true,
+     "faces": 1768374,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 63.7
+    }
+   },
+   "after_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5m/groom.npz",
+     "exists": true,
+     "faces": 2252436,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 81.1
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5m/bride.npz",
+     "exists": true,
+     "faces": 1768374,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 63.7
+    }
+   },
+   "same_faces_before_after": {
+    "groom": true,
+    "bride": true
+   },
+   "fault_notes": "owner 12-04 ~19:30 'Why gate not catching the common ones too so many'",
+   "usable_as_3d_test": true,
+   "issues": "AFTER is next round output; meshes regenerate between rounds (face counts differ except r5e->r5m). Copies also in C:/Users/tejas/Documents/codex 3d model color/real_truth/owner_circles/couple_gown_sherwani/. 'expect' rules are written by the agent from the owner circle, some fixtures are guards rather than the circled fault.",
+   "circles": [
+    {
+     "id": "r5.G1 brow inner end",
+     "at": [
+      20.797,
+      -16.646,
+      107.456
+     ],
+     "radius": 0.35,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "sculpted brow ridge left skin past the black brow end",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r5.G2 cheek crease line",
+     "at": [
+      15.28,
+      3.827,
+      98.044
+     ],
+     "radius": 0.6,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.05
+     },
+     "note": "dotted black line along the face/ear crease",
+     "feature_class_guess": "skin/hand",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r5.G3 temple hairline",
+     "at": [
+      39.41,
+      -10.402,
+      104.015
+     ],
+     "radius": 1.3,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "spiky hair edge and black dots at the temple",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r5.G4 ear/hair border",
+     "at": [
+      39.924,
+      -11.625,
+      99.191
+     ],
+     "radius": 1.3,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "black specks on the ear, skin dots in the hair",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r5.G5 jaw skin dot",
+     "at": [
+      37.668,
+      -13.915,
+      95.446
+     ],
+     "radius": 0.5,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "skin dot inside the beard below the ear",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r5.G6 collar",
+     "at": [
+      31.702,
+      -7.586,
+      86.556
+     ],
+     "radius": 1.0,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.05
+     },
+     "note": "beard black painted onto the collar",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r5.G6 neck",
+     "at": [
+      37.152,
+      -3.069,
+      89.927
+     ],
+     "radius": 0.4,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "skin neck between beard and collar (art: beard down to the collar)",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r5.G7 cuff edge",
+     "at": [
+      16.832,
+      -6.388,
+      62.587
+     ],
+     "radius": 0.4,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "ragged skin/purple edge at the cuff (wrist inside the cuff is now lining)",
+     "feature_class_guess": "border",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r5.G9 fingers",
+     "at": [
+      33.014,
+      -19.258,
+      42.15
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "not",
+      "colour": "purple",
+      "max_mm2": 0.05
+     },
+     "note": "lower halves of the right-hand fingers were purple",
+     "feature_class_guess": "skin/hand",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r5.B5 left bangles",
+     "at": [
+      6.185,
+      -7.343,
+      63.529
+     ],
+     "radius": 0.4,
+     "expect": {
+      "kind": "colour",
+      "colour": "gold",
+      "min_share": 0.95
+     },
+     "note": "bride's LEFT bangles (in the groom part: clasped hands) were skin; art gold",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "uncoloured edge",
+     "part": "groom"
+    },
+    {
+     "id": "r5.B1 earring top",
+     "at": [
+      -23.875,
+      -8.225,
+      88.712
+     ],
+     "radius": 0.5,
+     "expect": {
+      "kind": "not",
+      "colour": "gold",
+      "max_mm2": 0.05
+     },
+     "note": "flat gold smear on the earlobe around the stud",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "leak",
+     "part": "bride"
+    },
+    {
+     "id": "r5.B2 temple skin tongue",
+     "at": [
+      4.044,
+      -6.786,
+      93.716
+     ],
+     "radius": 0.4,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "jagged skin tongue and dots in the hair at her left temple",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r5.B1 eye-corner streak",
+     "at": [
+      -15.191,
+      -21.4,
+      96.475
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "0.3 x 3 mm skin streak in the hair above her right eye (inside the eye protect window: autocheck never saw it)",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown",
+     "part": "bride"
+    },
+    {
+     "id": "r5.B3 necklace pendant",
+     "at": [
+      -7.751,
+      -5.178,
+      73.853
+     ],
+     "radius": 0.22,
+     "expect": {
+      "kind": "colour",
+      "colour": "gold",
+      "min_share": 0.95
+     },
+     "note": "necklace partly skin; art gold",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "unknown",
+     "part": "bride"
+    },
+    {
+     "id": "r5.B4 bodice side",
+     "at": [
+      -14.556,
+      -10.621,
+      65.007
+     ],
+     "radius": 0.5,
+     "expect": {
+      "kind": "colour",
+      "colour": "gold",
+      "min_share": 0.95
+     },
+     "note": "bodice side wall beside the right arm was skin",
+     "feature_class_guess": "border",
+     "defect_class_guess": "uncoloured edge",
+     "part": "bride"
+    },
+    {
+     "id": "r5.B6 right bangles",
+     "at": [
+      -13.324,
+      -21.201,
+      48.561
+     ],
+     "radius": 0.4,
+     "expect": {
+      "kind": "colour",
+      "colour": "gold",
+      "min_share": 0.95
+     },
+     "note": "lower right bangles were skin; art gold",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "uncoloured edge",
+     "part": "bride"
+    }
+   ]
+  },
+  {
+   "job": "couple_gown_sherwani",
+   "round": "r5 (on r5m)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r8/circles_all.json",
+   "selector": {
+    "prefix": [
+     "r5.N"
+    ],
+    "part_key": "part (groom|bride) -> load that part's npz"
+   },
+   "n_circles": 6,
+   "n_with_3d": 6,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,round,note,part,at[x,y,z],radius,view_dir,expect(+source,more_at on some); frame = per-part npz (parts130, 130 mm print size, mm); radius mm 0.06-2.2",
+   "before_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5m/groom.npz",
+     "exists": true,
+     "faces": 2252436,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 81.1
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5m/bride.npz",
+     "exists": true,
+     "faces": 1768374,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 63.7
+    }
+   },
+   "after_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5r/groom.npz",
+     "exists": true,
+     "faces": 3135124,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 112.9
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5r/bride.npz",
+     "exists": true,
+     "faces": 1768374,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 63.7
+    }
+   },
+   "same_faces_before_after": {
+    "groom": false,
+    "bride": true
+   },
+   "fault_notes": "owner 12-04 ~21:30 'Why you did good on family and bust model why struggling for this?'",
+   "usable_as_3d_test": true,
+   "issues": "AFTER is next round output; meshes regenerate between rounds (face counts differ except r5e->r5m). Copies also in C:/Users/tejas/Documents/codex 3d model color/real_truth/owner_circles/couple_gown_sherwani/. 'expect' rules are written by the agent from the owner circle, some fixtures are guards rather than the circled fault.",
+   "circles": [
+    {
+     "id": "r5.N1 groom R cheek beard",
+     "at": [
+      20.088,
+      -12.757,
+      94.222
+     ],
+     "radius": 0.2,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "skin gap between sideburn and beard on his right cheek (art: solid beard)",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "uncoloured edge",
+     "part": "groom"
+    },
+    {
+     "id": "r5.N2 groom L jaw beard edge",
+     "at": [
+      39.379,
+      -6.842,
+      93.158
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "sawtooth beard edge and specks below his left ear (side view)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r5.N4 bride L hair gap",
+     "at": [
+      9.68,
+      -1.696,
+      91.981
+     ],
+     "radius": 0.6,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "skin patches in the hair on her left side",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown",
+     "part": "bride"
+    },
+    {
+     "id": "r5.N5 bride R forearm",
+     "at": [
+      -13.837,
+      -17.227,
+      56.372
+     ],
+     "radius": 0.5,
+     "expect": {
+      "kind": "not",
+      "colour": "gold",
+      "max_mm2": 0.05
+     },
+     "note": "gown gold painted on the inner right forearm",
+     "feature_class_guess": "border",
+     "defect_class_guess": "leak",
+     "part": "bride"
+    },
+    {
+     "id": "r5.N6 groom L thumb",
+     "at": [
+      30.334,
+      -17.147,
+      45.858
+     ],
+     "radius": 0.5,
+     "expect": {
+      "kind": "not",
+      "colour": "purple",
+      "max_mm2": 0.05
+     },
+     "note": "left thumb was purple",
+     "feature_class_guess": "skin/hand",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r5.N7 trouser by L hand",
+     "at": [
+      37.57,
+      -13.846,
+      44.917
+     ],
+     "radius": 0.6,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "skin spikes on the trousers below the left hand",
+     "feature_class_guess": "border",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    }
+   ]
+  },
+  {
+   "job": "couple_gown_sherwani",
+   "round": "r5 (on r5s)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r8/circles_all.json",
+   "selector": {
+    "prefix": [
+     "r5.S"
+    ],
+    "part_key": "part (groom|bride) -> load that part's npz"
+   },
+   "n_circles": 7,
+   "n_with_3d": 7,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,round,note,part,at[x,y,z],radius,view_dir,expect(+source,more_at on some); frame = per-part npz (parts130, 130 mm print size, mm); radius mm 0.06-2.2",
+   "before_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5s/groom.npz",
+     "exists": true,
+     "faces": 3149930,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 113.4
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5s/bride.npz",
+     "exists": true,
+     "faces": 1768374,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 63.7
+    }
+   },
+   "after_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5u/groom.npz",
+     "exists": true,
+     "faces": 3366554,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 121.2
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5u/bride.npz",
+     "exists": true,
+     "faces": 1778938,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 64.0
+    }
+   },
+   "same_faces_before_after": {
+    "groom": false,
+    "bride": false
+   },
+   "fault_notes": "owner 12-04 late, r5s hero circled, no text",
+   "usable_as_3d_test": true,
+   "issues": "AFTER is next round output; meshes regenerate between rounds (face counts differ except r5e->r5m). Copies also in C:/Users/tejas/Documents/codex 3d model color/real_truth/owner_circles/couple_gown_sherwani/. 'expect' rules are written by the agent from the owner circle, some fixtures are guards rather than the circled fault.",
+   "circles": [
+    {
+     "id": "r5.S1 groom R temple sliver",
+     "at": [
+      12.234,
+      -8.512,
+      112.92
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "skin sliver in the hair at his right temple (skin under a hair lock)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "uncoloured edge",
+     "part": "groom"
+    },
+    {
+     "id": "r5.S2 groom collar tip",
+     "at": [
+      37.412,
+      -4.666,
+      88.456
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.05
+     },
+     "note": "black block with a straight edge on the collar tip under the beard",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r5.S3 groom neck flap",
+     "at": [
+      35.588,
+      -6.067,
+      88.541
+     ],
+     "radius": 0.2,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "purple flap with a straight top edge inside the beard (r2 neck skin; art: beard down to the collar)",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r5.S4 bride L strap",
+     "at": [
+      -3.074,
+      0.884,
+      75.112
+     ],
+     "radius": 0.35,
+     "expect": {
+      "kind": "colour",
+      "colour": "gold",
+      "min_share": 0.95
+     },
+     "note": "skin wedge between the neckline and the cape on her left shoulder (art: gown strap)",
+     "feature_class_guess": "border",
+     "defect_class_guess": "uncoloured edge",
+     "part": "bride"
+    },
+    {
+     "id": "r5.S5 jacket flecks",
+     "at": [
+      24.829,
+      -10.208,
+      51.6
+     ],
+     "radius": 0.6,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.05
+     },
+     "note": "black flecks on the jacket below the buttons",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r5.S6 watch rim",
+     "at": [
+      36.184,
+      -20.248,
+      52.329
+     ],
+     "radius": 0.15,
+     "expect": {
+      "kind": "colour",
+      "colour": "gold",
+      "min_share": 0.95
+     },
+     "note": "all-black watch; art: dark dial, light rim (gold: white is not loaded at that height) | r6: moved 0.77 mm from the flat dial onto the sculpted gold rim (coordinator 2026-12-05: owner r6 circle G7 asked for the rim on the sculpt)",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r5.S7 hem toe",
+     "at": [
+      15.28,
+      -2.474,
+      0.407
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.05
+     },
+     "note": "groom shoe toe seen black under the raised gown hem (art: gown to the floor)",
+     "feature_class_guess": "border",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    }
+   ]
+  },
+  {
+   "job": "couple_gown_sherwani",
+   "round": "r6 (on r5u)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r8/circles_all.json",
+   "selector": {
+    "prefix": [
+     "r6."
+    ],
+    "part_key": "part (groom|bride) -> load that part's npz"
+   },
+   "n_circles": 14,
+   "n_with_3d": 14,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,round,note,part,at[x,y,z],radius,view_dir,expect(+source,more_at on some); frame = per-part npz (parts130, 130 mm print size, mm); radius mm 0.06-2.2",
+   "before_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5u/groom.npz",
+     "exists": true,
+     "faces": 3366554,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 121.2
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color/parts130_r5u/bride.npz",
+     "exists": true,
+     "faces": 1778938,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 64.0
+    }
+   },
+   "after_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r6/out/groom.npz",
+     "exists": true,
+     "faces": 3387224,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 121.9
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r6/out/bride.npz",
+     "exists": true,
+     "faces": 1787726,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 64.4
+    }
+   },
+   "same_faces_before_after": {
+    "groom": false,
+    "bride": false
+   },
+   "fault_notes": "owner 12-04 ~23:50 r5u hero 14 circles (fixtures are 14 positions, some picked from data)",
+   "usable_as_3d_test": true,
+   "issues": "AFTER is next round output; meshes regenerate between rounds (face counts differ except r5e->r5m). Copies also in C:/Users/tejas/Documents/codex 3d model color/real_truth/owner_circles/couple_gown_sherwani/. 'expect' rules are written by the agent from the owner circle, some fixtures are guards rather than the circled fault.",
+   "circles": [
+    {
+     "id": "r6.B1 bride R temple/cheek hair edge",
+     "at": [
+      -17.027,
+      -14.917,
+      94.084
+     ],
+     "radius": 2.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "bride right temple: spiky hair edge, skin slivers in the hair (art: smooth hairline)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r6.B2 bride forehead hairline L",
+     "at": [
+      -5.995,
+      -17.983,
+      98.6
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "bride right brow inner end: skin rim of the sculpted brow below the paint (r6: picked from the data, skin on r5u at the foot of the sculpted brow, black when the brow covers its whole plateau)",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "uncoloured edge",
+     "part": "bride"
+    },
+    {
+     "id": "r6.B3 bride forehead hairline R / parting",
+     "at": [
+      2.505,
+      -12.245,
+      100.211
+     ],
+     "radius": 2.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "bride left temple hairline: sawtooth notches",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r6.B4 bride L cheek / hair edge",
+     "at": [
+      2.9,
+      -7.3,
+      90.25
+     ],
+     "radius": 1.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "bride left cheek / hair edge: sawtooth teeth (r6: picked from the data, the teeth and slivers at the lower outer corner of her left eye where the black wing meets the cheek; r5u 2 islands + ragged, released from the old eye protect window)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r6.B5 necklace left",
+     "at": [
+      -13.283,
+      -5.064,
+      76.635
+     ],
+     "radius": 2.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "gold"
+      ],
+      "allow": [
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "necklace left: upper bead row skin, ragged gold (art: whole necklace gold)",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r6.B6 necklace right / strap",
+     "at": [
+      -4.251,
+      1.463,
+      75.762
+     ],
+     "radius": 2.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "gold"
+      ],
+      "allow": [
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "necklace right / neck: necklace half skin, black hair block with a notch on the neck",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r6.G1 groom R side of face by the ear",
+     "at": [
+      15.053,
+      1.042,
+      101.914
+     ],
+     "radius": 2.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "groom right ear / sideburn: thin black line in the face-ear crease, ragged hair edge",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r6.G2 groom L temple hairline",
+     "at": [
+      37.048,
+      -12.576,
+      110.279
+     ],
+     "radius": 2.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "groom left temple hairline: spiky edge",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r6.G3 groom L cheek beard edge by the ear",
+     "at": [
+      38.724,
+      -13.451,
+      97.184
+     ],
+     "radius": 2.2,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "groom left cheek beard edge by the ear: sawtooth, notch",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r6.G4 groom collar under the beard (his L)",
+     "at": [
+      34.415,
+      -6.896,
+      87.665
+     ],
+     "radius": 2.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "purple"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "groom collar under the beard (his left): black specks and jagged purple/black edge",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r6.G5 clasped hands / groom R fingers",
+     "at": [
+      14.942,
+      -5.192,
+      63.891
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "purple"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "groom right hand at the cuff: skin spikes into the cuff (r6: picked from the data, the fingers' lower edge over the cuff's inside where the spikes were; r5u ragged, wiggle 0.22)",
+     "feature_class_guess": "border",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r6.G6 jacket below the hands, by the buttons",
+     "at": [
+      22.288,
+      -7.45,
+      58.968
+     ],
+     "radius": 0.35,
+     "expect": {
+      "kind": "not",
+      "colour": "gold",
+      "max_mm2": 0.05
+     },
+     "note": "buttons: gold paint shifted off the sculpted buttons (r6: picked from the data, r5u gold on the jacket beside the 5th button, off its dome)",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r6.G7 watch and L hand",
+     "at": [
+      36.902,
+      -20.304,
+      49.532
+     ],
+     "radius": 2.0,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "gold"
+      ],
+      "allow": [
+       "skin",
+       "purple"
+      ],
+      "max_islands": 0
+     },
+     "note": "watch: gold rim ragged and off the sculpted rim, gold drip; strap edge ragged",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r6.G8 gown hem by the groom's shoe",
+     "at": [
+      20.027,
+      -1.148,
+      3.68
+     ],
+     "radius": 0.4,
+     "expect": {
+      "kind": "not",
+      "colour": "gold",
+      "max_mm2": 0.05
+     },
+     "note": "gown hem by the groom's shoe: the gown pokes through the shoe strap as a gold tongue (r6: picked from the data, gold on r5u, must be gone)",
+     "feature_class_guess": "border",
+     "defect_class_guess": "leak",
+     "part": "bride"
+    }
+   ]
+  },
+  {
+   "job": "couple_gown_sherwani",
+   "round": "r7 (on r6)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r8/circles_all.json",
+   "selector": {
+    "prefix": [
+     "r7-"
+    ],
+    "part_key": "part (groom|bride) -> load that part's npz"
+   },
+   "n_circles": 12,
+   "n_with_3d": 12,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,round,note,part,at[x,y,z],radius,view_dir,expect(+source,more_at on some); frame = per-part npz (parts130, 130 mm print size, mm); radius mm 0.06-2.2",
+   "before_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r6/out/groom.npz",
+     "exists": true,
+     "faces": 3387224,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 121.9
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r6/out/bride.npz",
+     "exists": true,
+     "faces": 1787726,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 64.4
+    }
+   },
+   "after_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r7/out/groom.npz",
+     "exists": true,
+     "faces": 3410830,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 122.8
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r7/out/bride.npz",
+     "exists": true,
+     "faces": 1801554,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 64.9
+    }
+   },
+   "same_faces_before_after": {
+    "groom": false,
+    "bride": false
+   },
+   "fault_notes": "owner 12-05 ~18:50 'Hairs looks jagged' (8 circles -> 12 fixtures)",
+   "usable_as_3d_test": true,
+   "issues": "AFTER is next round output; meshes regenerate between rounds (face counts differ except r5e->r5m). Copies also in C:/Users/tejas/Documents/codex 3d model color/real_truth/owner_circles/couple_gown_sherwani/. 'expect' rules are written by the agent from the owner circle, some fixtures are guards rather than the circled fault.",
+   "circles": [
+    {
+     "id": "r7-r7bride-1 bride L temple hairline",
+     "at": [
+      3.692,
+      -9.782,
+      96.588
+     ],
+     "radius": 1.2,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r7 circle bride-1 \"Hairs looks jagged\": spiky hair edge at her left temple beside the eye; r7 = snap on the sculpt crease + designed smooth line (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r7-r7bride-2 bride R lash inner end",
+     "at": [
+      -8.379,
+      -14.959,
+      92.595
+     ],
+     "radius": 0.45,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0,
+      "allow": [
+       "white"
+      ]
+     },
+     "note": "owner r7 circle bride-2: the inner end of her right upper lash was cut off square with a notch; r7 = tapered end (taper.py, designed) (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "lash",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r7-r7bride-2b bride R eye inner corner dots",
+     "at": [
+      -8.6,
+      -14.3,
+      91.75
+     ],
+     "radius": 0.5,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.001
+     },
+     "note": "owner r7 circle bride-2: black dots on the white|skin edge of her right eye inner corner (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r7-r7bride-3 bride R ear lock",
+     "at": [
+      -20.054,
+      -11.609,
+      88.649
+     ],
+     "radius": 0.9,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r7 circle bride-3: the sculpted hair lock in front of her right ear had a ragged part-skin tip; r7 = whole lock black on its crease outline (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r7-r7bride-3b bride R ear lock tip",
+     "at": [
+      -20.35,
+      -11.55,
+      88.9
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "owner r7 circle bride-3: the lowest 1 mm of the sculpted lock was skin in r6 (the ragged tip); r7 = black down to the crease (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r7-r7bride-3c bride R earring wing",
+     "at": [
+      -20.35,
+      -8.3,
+      87.05
+     ],
+     "radius": 0.6,
+     "expect": {
+      "kind": "not",
+      "colour": "gold",
+      "max_mm2": 0.005
+     },
+     "note": "owner r7 circle bride-3: gold / black specks on the cheek beside the earring (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r7-r7bride-4 bride L armhole seam",
+     "at": [
+      4.156,
+      2.905,
+      65.036
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "gold",
+       "skin"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r7 circle bride-4: stair-stepped gold|skin seam at her left armpit (seen through the gap); r7 = designed smooth line (csmooth sigma 0.35) along the visible part of the seam, which already sits on the crease; judged square-on to the seam (view = minus its normal: from the hero view the 0.8 mm c",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r7-r7bride-5 bride R gown flank",
+     "at": [
+      -18.19,
+      -4.05,
+      55.71
+     ],
+     "radius": 1.2,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.01
+     },
+     "note": "owner r7 circle bride-5: skin (texture bleed) on her gown flank under the cape, seen between her arm and the cape edge; r7 = gold (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r7-r7groom-1 groom forehead hairline",
+     "at": [
+      14.059,
+      -6.82,
+      111.579
+     ],
+     "radius": 1.5,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r7 circle groom-1: notched forehead hairline; the whole hairline is the target (15 circles along 44 mm); r7 = designed smooth line (csmooth sigma 0.5) (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r7-r7groom-2 groom L cheek beard edge",
+     "at": [
+      32.949,
+      -15.594,
+      95.794
+     ],
+     "radius": 1.5,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r7 circle groom-2: ragged beard edge on his left cheek (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r7-r7groom-2b groom L ear blot",
+     "at": [
+      41.55,
+      -2.9,
+      98.83
+     ],
+     "radius": 0.6,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.005
+     },
+     "note": "owner r7 circle groom-2: black blot behind his left ear (no sculpt) (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r7-r7groom-3 groom R cheek beard edge",
+     "at": [
+      16.717,
+      -7.612,
+      93.155
+     ],
+     "radius": 1.5,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r7 circle groom-3: ragged beard edge on his right cheek (owner r7 2026-12-05 \"Hairs looks jagged\"; from the turn-20 one-piece hero, rotated back to the parts frame)",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    }
+   ]
+  },
+  {
+   "job": "couple_gown_sherwani",
+   "round": "r8 (on r7)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r8/circles_all.json",
+   "selector": {
+    "prefix": [
+     "r8."
+    ],
+    "part_key": "part (groom|bride) -> load that part's npz"
+   },
+   "n_circles": 20,
+   "n_with_3d": 20,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,round,note,part,at[x,y,z],radius,view_dir,expect(+source,more_at on some); frame = per-part npz (parts130, 130 mm print size, mm); radius mm 0.06-2.2",
+   "before_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r7/out/groom.npz",
+     "exists": true,
+     "faces": 3410830,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 122.8
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r7/out/bride.npz",
+     "exists": true,
+     "faces": 1801554,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 64.9
+    }
+   },
+   "after_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r8/out/groom.npz",
+     "exists": true,
+     "faces": 3424682,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 123.3
+    },
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_gown_sherwani/color_r8/out/bride.npz",
+     "exists": true,
+     "faces": 1805508,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "protect",
+      "src",
+      "v"
+     ],
+     "MB": 65.0
+    }
+   },
+   "same_faces_before_after": {
+    "groom": false,
+    "bride": false
+   },
+   "fault_notes": "owner 12-05 night, 10(+1) face circles on r7 close-ups -> 20 fixtures (5 are guards)",
+   "usable_as_3d_test": true,
+   "issues": "AFTER is next round output; meshes regenerate between rounds (face counts differ except r5e->r5m). Copies also in C:/Users/tejas/Documents/codex 3d model color/real_truth/owner_circles/couple_gown_sherwani/. 'expect' rules are written by the agent from the owner circle, some fixtures are guards rather than the circled fault.",
+   "circles": [
+    {
+     "id": "r8.G1 groom R brow tail",
+     "at": [
+      14.843,
+      -10.15,
+      104.806
+     ],
+     "radius": 0.35,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle G1: his right brow stopped short of the sculpted tail (skin on the brow ridge at the outer upper eye corner); r8 = brow grown to the sculpted tail (crease watershed)",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "uncoloured edge",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G1b groom R brow tail edge",
+     "at": [
+      14.94,
+      -10.281,
+      105.574
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r8 circle G1: the new brow tail edge is a clean line",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G2 groom R upper lash inner",
+     "at": [
+      22.067,
+      -13.368,
+      102.736
+     ],
+     "radius": 0.15,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle G2: a light (skin) line along the inner part of his right upper lash; r8 = lash grown to the outer crease of the sculpted lash band",
+     "feature_class_guess": "lash",
+     "defect_class_guess": "uncoloured edge",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G3 groom L eye inner corner",
+     "at": [
+      28.896,
+      -14.67,
+      101.624
+     ],
+     "radius": 0.2,
+     "expect": {
+      "kind": "colour",
+      "colour": "white",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle G3: a skin sliver between the sclera and the eyeball/lid groove at his left eye inner corner; r8 = white grown to the groove, only on the fitted eyeball",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "uncoloured edge",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G4 groom L ear front notch",
+     "at": [
+      40.314,
+      -10.149,
+      101.697
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle G4 \"thin black line\": a skin notch in the front edge of his left sideburn next to the ear; r8 = notch filled to the sculpted edge.  The tragus in front stays skin (geometry), so from the hero part of the line is still hidden: that part is not paint",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G5 groom R sideburn rim",
+     "at": [
+      15.509,
+      -3.296,
+      97.705
+     ],
+     "radius": 0.5,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle G5: thin line on his right cheek, the sideburn should join the beard solidly; r8 = the sculpted hair rim painted black up to its outer foot",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G5b groom R sideburn edge",
+     "at": [
+      15.73,
+      -4.813,
+      96.827
+     ],
+     "radius": 1.2,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r8 circle G5: the new sideburn | cheek edge is a clean line (and the join with the r7 beard edge below it: fixture r7-groom-3)",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G6 groom moustache thin spot",
+     "at": [
+      30.099,
+      -16.529,
+      96.319
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "colour",
+      "colour": "black",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle G6: thin, uneven moustache; r8 = designed band (1.45 mm mid, 1.0 at the ends) - the thinnest r7 spot, his left half",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G6b groom moustache lower edge",
+     "at": [
+      23.0,
+      -17.2,
+      94.9
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r8 circle G6 \"jagged\": the moustache | upper lip edge is one clean designed line, lips stay skin (r7 passes it too: its \"jagged\" look was the uneven width, which r8.G6 / G6d see)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "jagged",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G6c groom moustache upper edge",
+     "at": [
+      23.0,
+      -17.6,
+      96.4
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r8 circle G6: the moustache | nose-skin edge is one clean line",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown",
+     "part": "groom"
+    },
+    {
+     "id": "r8.G6d groom upper lip skin",
+     "at": [
+      23.533,
+      -15.977,
+      95.279
+     ],
+     "radius": 0.1,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.002
+     },
+     "note": "owner r8 circle G6: lips stay skin (r7 had black on the upper lip here)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "leak",
+     "part": "groom"
+    },
+    {
+     "id": "r8.B1 bride R eye lower inner lid wall",
+     "at": [
+      -10.163,
+      -15.041,
+      90.372
+     ],
+     "radius": 0.06,
+     "expect": {
+      "kind": "not",
+      "colour": "white",
+      "max_mm2": 0.002
+     },
+     "note": "owner r8 circle B1: white on the lower-lid wall at her right eye inner corner (off the eyeball); r8 = trimmed to the eyeball/lid groove.  The grey crescent the owner also sees there is the shaded deep-set sclera (geometry): not paint, no fixture can see it",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "leak",
+     "part": "bride"
+    },
+    {
+     "id": "r8.B2 bride L eye lower outer lid wall",
+     "at": [
+      1.167,
+      -8.934,
+      88.805
+     ],
+     "radius": 0.06,
+     "expect": {
+      "kind": "not",
+      "colour": "white",
+      "max_mm2": 0.002
+     },
+     "note": "owner r8 circle B2: a white sliver toward the hair at her left eye outer corner; r8 = lid-wall white trimmed to the eyeball/lid groove.  The white wedge further out is the background seen through the cheek / hair gap (geometry): no fixture can see it",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown",
+     "part": "bride"
+    },
+    {
+     "id": "r8.B5 bride R mouth corner teeth end",
+     "at": [
+      -9.877,
+      -14.783,
+      85.159
+     ],
+     "radius": 0.2,
+     "expect": {
+      "kind": "colour",
+      "colour": "white",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle B5: her right mouth corner, the teeth stopped short and ragged; r8 = the crescent continued along the slit to the corner (pinned 0.1 mm short of the pit)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r8.B5b bride R mouth corner edge",
+     "at": [
+      -10.282,
+      -14.801,
+      85.565
+     ],
+     "radius": 0.5,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r8 circle B5: teeth | lip edge at the corner is one clean line",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown",
+     "part": "bride"
+    },
+    {
+     "id": "r8.B5c bride R mouth corner no black",
+     "at": [
+      -10.6,
+      -15.1,
+      85.6
+     ],
+     "radius": 0.9,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.001
+     },
+     "note": "owner r8 circle B5 / RULES 4.3: never black inside the mouth, no smile line at the corner",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown",
+     "part": "bride"
+    },
+    {
+     "id": "r8.B4 bride neckline V right arm",
+     "at": [
+      -4.476,
+      -6.428,
+      71.137
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "gold",
+       "skin"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r8 circle B4: ragged gold | skin edge on the V neckline (her left) between the necklace and the strap; r8 = edge on the sculpted V / strap crease.  The skin wedge itself is the sculpt (the art has the cape closer to the neck): owner decision",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r8.B4b bride neckline V gold off the band",
+     "at": [
+      -3.863,
+      -3.916,
+      72.318
+     ],
+     "radius": 0.2,
+     "expect": {
+      "kind": "colour",
+      "colour": "skin",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle B4: r7 gold ran 0.3-0.6 mm past the V band onto the flat neck skin in a sawtooth (rms 0.030 mm, under the ragged limit, so r8.B4 cannot see it); r8 = edge in the skin-side valley.  If the owner wants the cape closer to the neck (art), this fixture must be rewritten",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    },
+    {
+     "id": "r8.B3 bride cape wedge under the curl",
+     "at": [
+      -16.642,
+      -10.505,
+      75.011
+     ],
+     "radius": 0.4,
+     "expect": {
+      "kind": "colour",
+      "colour": "gold",
+      "min_share": 0.95
+     },
+     "note": "owner r8 circle B3 \"skin wedge\": a 1.25 mm2 skin wedge ON the cape between the r7 gold and the cape band under her right curl; r8 = gold to the band skin-side valley.  The skin lobe inside the curl is her shoulder top seen through the hair loop (sculpt): stays skin",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "uncoloured edge",
+     "part": "bride"
+    },
+    {
+     "id": "r8.B3b bride cape band edge",
+     "at": [
+      -16.62,
+      -10.979,
+      74.029
+     ],
+     "radius": 0.35,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "gold",
+       "skin"
+      ],
+      "max_islands": 0
+     },
+     "note": "owner r8 circle B3 \"ragged gold | skin\": the cape | shoulder edge runs in the valley of the band as one clean line, from where r7 left it up to the curl (lower down the band edge is hidden by the curl and the band side walls: circles there see hair and edge fragments in r7 and r8 alike)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged",
+     "part": "bride"
+    }
+   ]
+  },
+  {
+   "job": "football_dad_son",
+   "round": "r1 (on color_r1 final)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/circles.json",
+   "selector": {
+    "prefix": [
+     "r1-dad",
+     "r1b-dad-goatee",
+     "r1b-boy-teeth",
+     "r1b-boy-mouth-inside",
+     "r1b-boy-fringe"
+    ]
+   },
+   "n_circles": 8,
+   "n_with_3d": 8,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,at,radius,expect,note (no round/part); whole-model frame of color_r1/final (mm); radius 0.17-1.5",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/color_r1/final/football_dad_son.npz",
+     "exists": true,
+     "faces": 1265710,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "parent",
+      "person",
+      "protect",
+      "tparent",
+      "v"
+     ],
+     "MB": 43.0
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/color_r1b/work/hl7.npz",
+     "exists": true,
+     "faces": 1268560,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "parent",
+      "person",
+      "protect",
+      "tparent",
+      "v"
+     ],
+     "MB": 43.1
+    }
+   },
+   "same_faces_before_after": {
+    "all": false
+   },
+   "fault_notes": "owner 12-08 'Fix dad upper beard match to photo' / 'i want all hairs beard all to follow clay' / 'Even boy hair edges and theeth looks weird'",
+   "usable_as_3d_test": true,
+   "issues": "",
+   "circles": [
+    {
+     "id": "r1-dad-soulpatch",
+     "at": [
+      -26.022,
+      -34.48,
+      133.004
+     ],
+     "radius": 0.4,
+     "expect": {
+      "kind": "colour",
+      "colour": "black"
+     },
+     "note": "owner circle 2026-12-08 'Fix dad upper beard match to photo': soul patch under the lower lip is black, one piece with the goatee",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1-dad-lowerlip",
+     "at": [
+      -26.016,
+      -33.853,
+      135.93
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.02
+     },
+     "note": "owner circle 2026-12-08: lower lip stays skin above the soul patch (lips skin, RULES 4.3)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1b-dad-goatee-edge-L",
+     "at": [
+      -29.873,
+      -24.751,
+      131.398
+     ],
+     "radius": 0.6,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ]
+     },
+     "note": "owner circle 2026-12-08 'i want all hairs beard all to follow clay': goatee side edge on the clay crease",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1b-dad-goatee-edge-R",
+     "at": [
+      -20.937,
+      -27.41,
+      131.388
+     ],
+     "radius": 0.6,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ]
+     },
+     "note": "owner circle 2026-12-08 'i want all hairs beard all to follow clay': goatee side edge on the clay crease",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1b-boy-teeth-upper",
+     "at": [
+      19.206,
+      -36.661,
+      126.046
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "colour",
+      "colour": "white"
+     },
+     "note": "owner circle 2026-12-08 'Even boy hair edges and theeth looks weird': upper teeth white on the tooth clay",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "r1b-boy-teeth-lower",
+     "at": [
+      19.299,
+      -35.528,
+      123.911
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "colour",
+      "colour": "white"
+     },
+     "note": "owner circle 2026-12-08: lower teeth white on the tooth clay",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "r1b-boy-mouth-inside",
+     "at": [
+      19.344,
+      -34.045,
+      124.475
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "not",
+      "colour": "black",
+      "max_mm2": 0.0
+     },
+     "note": "owner circle 2026-12-08: no black inside the mouth (cavity skin, RULES 4.3)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1b-boy-fringe-edge",
+     "at": [
+      16.9,
+      -37.0,
+      147.4
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ]
+     },
+     "note": "owner circle 2026-12-08 'Even boy hair edges ... looks weird': curl tips on the forehead, black on the curl clay only",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "leak"
+    }
+   ]
+  },
+  {
+   "job": "football_dad_son",
+   "round": "r1b t12",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/circles.json",
+   "selector": {
+    "prefix": [
+     "r1b-boy-mouth-inner-skin"
+    ]
+   },
+   "n_circles": 1,
+   "n_with_3d": 1,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,at,radius,expect,note (no round/part); whole-model frame of color_r1/final (mm); radius 0.17-1.5",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/color_r1b/work/t12.npz",
+     "exists": true,
+     "faces": 1268560,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "parent",
+      "person",
+      "protect",
+      "tparent",
+      "v"
+     ],
+     "MB": 15.3
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/color_r1b/work/t13.npz",
+     "exists": true,
+     "faces": 1268560,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "parent",
+      "person",
+      "protect",
+      "tparent",
+      "v"
+     ],
+     "MB": 15.3
+    }
+   },
+   "same_faces_before_after": {
+    "all": true
+   },
+   "fault_notes": "owner 12-08 19:26 'theeth not colored properly and why inside has white'",
+   "usable_as_3d_test": true,
+   "issues": "",
+   "circles": [
+    {
+     "id": "r1b-boy-mouth-inner-skin",
+     "at": [
+      20.5,
+      -29.4,
+      126.5
+     ],
+     "radius": 1.5,
+     "expect": {
+      "kind": "not",
+      "colour": "white",
+      "max_mm2": 0.05
+     },
+     "note": "owner 2026-12-08 19:26 'theeth not colored properly and why inside has white': inside the mouth behind the front teeth is skin",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "uncoloured edge"
+    }
+   ]
+  },
+  {
+   "job": "football_dad_son",
+   "round": "r1b t13",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/circles.json",
+   "selector": {
+    "prefix": [
+     "r1b-boy-crown",
+     "r1b-boy-gum"
+    ]
+   },
+   "n_circles": 7,
+   "n_with_3d": 7,
+   "owner_drawn": true,
+   "format": "fixtures[] keys id,at,radius,expect,note (no round/part); whole-model frame of color_r1/final (mm); radius 0.17-1.5",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/color_r1b/work/t13.npz",
+     "exists": true,
+     "faces": 1268560,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "parent",
+      "person",
+      "protect",
+      "tparent",
+      "v"
+     ],
+     "MB": 15.3
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/football_dad_son/color_r1b/work/t14.npz",
+     "exists": true,
+     "faces": 1268560,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "parent",
+      "person",
+      "protect",
+      "tparent",
+      "v"
+     ],
+     "MB": 43.1
+    }
+   },
+   "same_faces_before_after": {
+    "all": true
+   },
+   "fault_notes": "owner circles on the 15-view teeth sweep 'trace the clay geometry and color' (crown-top 1-4); gum-spill 5-7 are agent b14 diff fixtures, not owner-drawn",
+   "usable_as_3d_test": true,
+   "issues": "",
+   "circles": [
+    {
+     "id": "r1b-boy-crown-top-1",
+     "at": [
+      15.497,
+      -34.324,
+      125.34
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "colour",
+      "colour": "white"
+     },
+     "note": "owner circles 2026-12-08 on the teeth sweep ('trace the clay geometry and color'): upper crown white to its clay crease up to the lip, was a skin band (3.54 mm2 filled here)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1b-boy-crown-top-2",
+     "at": [
+      19.499,
+      -36.847,
+      126.635
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "colour",
+      "colour": "white"
+     },
+     "note": "owner circles 2026-12-08 on the teeth sweep ('trace the clay geometry and color'): upper crown white to its clay crease up to the lip, was a skin band (0.44 mm2 filled here)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1b-boy-crown-top-3",
+     "at": [
+      20.409,
+      -35.93,
+      125.902
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "colour",
+      "colour": "white"
+     },
+     "note": "owner circles 2026-12-08 on the teeth sweep ('trace the clay geometry and color'): upper crown white to its clay crease up to the lip, was a skin band (0.40 mm2 filled here)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1b-boy-crown-top-4",
+     "at": [
+      22.112,
+      -33.994,
+      124.553
+     ],
+     "radius": 0.173,
+     "expect": {
+      "kind": "colour",
+      "colour": "white"
+     },
+     "note": "owner circles 2026-12-08 on the teeth sweep ('trace the clay geometry and color'): upper crown white to its clay crease up to the lip, was a skin band (0.21 mm2 filled here)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r1b-boy-gum-spill-5",
+     "at": [
+      15.358,
+      -35.412,
+      126.385
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "not",
+      "colour": "white",
+      "max_mm2": 0.0
+     },
+     "note": "b14: no white on the gum/lip piece past the crown crease (0.92 mm2 spill removed here)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "r1b-boy-gum-spill-6",
+     "at": [
+      18.392,
+      -34.079,
+      124.055
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "not",
+      "colour": "white",
+      "max_mm2": 0.0
+     },
+     "note": "b14: no white on the gum/lip piece past the crown crease (0.40 mm2 spill removed here)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "r1b-boy-gum-spill-7",
+     "at": [
+      19.656,
+      -34.388,
+      124.181
+     ],
+     "radius": 0.25,
+     "expect": {
+      "kind": "not",
+      "colour": "white",
+      "max_mm2": 0.0
+     },
+     "note": "b14: no white on the gum/lip piece past the crown crease (0.31 mm2 spill removed here)",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "leak"
+    }
+   ]
+  },
+  {
+   "job": "couple_green_saree",
+   "round": "r1m (li hero, 2026-12-14)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_r1n/check/cc_circles_groom_part.json",
+   "selector": {
+    "part": "groom"
+   },
+   "n_circles": 4,
+   "n_with_3d": 4,
+   "owner_drawn": true,
+   "format": "list of {name,at,radius} (no expect); *_part.json = per-person part frame (matches groom_li/bride_li); cc_circles_{groom,bride}.json = whole-couple frame; circles_r1m.json = same 5 with r/expected/check/limits",
+   "before_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_r1k/work/groom_li.npz",
+     "exists": true,
+     "faces": 1438008,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "v"
+     ],
+     "MB": 38.8
+    }
+   },
+   "after_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_r1m/work/groom_m.npz",
+     "exists": true,
+     "faces": 1500274,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "v"
+     ],
+     "MB": 58.5
+    }
+   },
+   "same_faces_before_after": {
+    "groom": false
+   },
+   "fault_notes": "owner 12-14: 'So many uncolored edges so many colors leaks even on dress on groom bride eyes and eyebrows still worst our auto detector not catching?' (groom hairline, glasses arm/hair, bride eyes+brows, groom collar x2)",
+   "usable_as_3d_test": true,
+   "issues": "radius 2-4 mm (coarse). Identical copy in color_r1m/check/. Expected rules only in circles_r1m.json.",
+   "circles": [
+    {
+     "id": "O1_forehead_hairline",
+     "at": [
+      -4.828,
+      3.398,
+      190.939
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "O2_glasses_arm_by_hair",
+     "at": [
+      2.506,
+      1.517,
+      185.792
+     ],
+     "radius": 3.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "O4_collar_gold_patch",
+     "at": [
+      -4.032,
+      15.574,
+      166.689
+     ],
+     "radius": 2.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "border",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "O5_collar_gold_patch",
+     "at": [
+      7.977,
+      9.656,
+      166.359
+     ],
+     "radius": 2.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "border",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "couple_green_saree",
+   "round": "r1m (li hero, 2026-12-14)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_r1n/check/cc_circles_bride_part.json",
+   "selector": {
+    "part": "bride"
+   },
+   "n_circles": 1,
+   "n_with_3d": 1,
+   "owner_drawn": true,
+   "format": "list of {name,at,radius} (no expect); *_part.json = per-person part frame (matches groom_li/bride_li); cc_circles_{groom,bride}.json = whole-couple frame; circles_r1m.json = same 5 with r/expected/check/limits",
+   "before_mesh": {
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_r1k/work/bride_li.npz",
+     "exists": true,
+     "faces": 1233256,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "v"
+     ],
+     "MB": 33.3
+    }
+   },
+   "after_mesh": {
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_r1m/work/bride_m.npz",
+     "exists": true,
+     "faces": 1291112,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "v"
+     ],
+     "MB": 50.4
+    }
+   },
+   "same_faces_before_after": {
+    "bride": false
+   },
+   "fault_notes": "owner 12-14: 'So many uncolored edges so many colors leaks even on dress on groom bride eyes and eyebrows still worst our auto detector not catching?' (groom hairline, glasses arm/hair, bride eyes+brows, groom collar x2)",
+   "usable_as_3d_test": true,
+   "issues": "radius 2-4 mm (coarse). Identical copy in color_r1m/check/. Expected rules only in circles_r1m.json.",
+   "circles": [
+    {
+     "id": "O3_eyes_brows",
+     "at": [
+      9.943,
+      -19.678,
+      177.401
+     ],
+     "radius": 3.5,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "couple_green_saree",
+   "round": "r1k3 (on r1j bride, 2026-12-13)",
+   "circles_file": "C:/Users/tejas/Documents/codex 3d model color/real_truth/owner_circles/fixtures.json",
+   "selector": {
+    "set": "green saree r1k3 bride (derived centroids)"
+   },
+   "n_circles": 5,
+   "n_with_3d": 5,
+   "owner_drawn": true,
+   "format": "points[] {id,at,radius 0.8}; bride part frame; DERIVED centroids (codex registry), not owner-drawn coordinates",
+   "before_mesh": {
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_r1j/ready/final/bride.npz",
+     "exists": true,
+     "faces": 1230404,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "v"
+     ],
+     "MB": 33.2
+    }
+   },
+   "after_mesh": {
+    "bride": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_r1k/work/bride_k3.npz",
+     "exists": true,
+     "faces": 1236380,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "v"
+     ],
+     "MB": 33.4
+    }
+   },
+   "same_faces_before_after": {
+    "bride": false
+   },
+   "fault_notes": "owner 12-13: 4 red circles, no words: R brow inner end by the bindi, R eye inner corner, L brow tail (uncoloured sculpted ridge), the nath (5 points derived)",
+   "usable_as_3d_test": true,
+   "issues": "only in the codex folder (outside the repo); centroids derived from the r1j->k3 change, not from the drawn image",
+   "circles": [
+    {
+     "id": "k3-1 head+bindi",
+     "at": [
+      4.291,
+      -15.878,
+      178.121
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "k3-2 R eye inner corner",
+     "at": [
+      5.005,
+      -14.705,
+      176.242
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "k3-3 L brow tail",
+     "at": [
+      11.926,
+      -19.523,
+      178.298
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "k3-4 nath",
+     "at": [
+      7.665,
+      -18.884,
+      172.652
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "jewellery",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "k3-5 R brow tail",
+     "at": [
+      3.314,
+      -11.477,
+      177.804
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "couple_green_saree",
+   "round": "groom STRONG-D owner repaint (2026-12-14)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_v8/ready/clean_groom_stopped/owner_circles.json",
+   "selector": {},
+   "n_circles": 31,
+   "n_with_3d": 31,
+   "owner_drawn": false,
+   "format": "list {name 'ownerN_from>to', at, radius<=4}; 'at' = WORK frame of glasses/g_D.npz (= sites.json 'work' centroid; 31 of 40 sites)",
+   "before_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/couple_green_saree/color_v8/ready/glasses/g_D.npz",
+     "exists": true,
+     "faces": 1326266,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "v"
+     ],
+     "MB": 35.8
+    }
+   },
+   "after_mesh": {
+    "groom": {
+     "path": "C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc/groom_owner_after.npz",
+     "exists": true,
+     "faces": 1326266,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "owner_split",
+      "v"
+     ],
+     "MB": 17.3
+    }
+   },
+   "same_faces_before_after": {
+    "groom": true
+   },
+   "fault_notes": "NOT drawn circles: sites where the owner hand-painted our groom in Orca (from->to colour in the name)",
+   "usable_as_3d_test": true,
+   "issues": "owner repaint diff, not circles; FAULT_SRC uses strong_d/groom.npz (same 1,326,266 faces) as BEFORE",
+   "circles": [
+    {
+     "id": "owner0_gold>skin",
+     "at": [
+      -19.31,
+      3.02,
+      9.33
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner1_gold>skin",
+     "at": [
+      -25.78,
+      -10.08,
+      8.63
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner2_gold>white",
+     "at": [
+      -17.84,
+      -10.35,
+      156.87
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner3_skin>white",
+     "at": [
+      -14.29,
+      8.63,
+      168.23
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner4_gold>white",
+     "at": [
+      -32.62,
+      6.97,
+      152.88
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner5_gold>white",
+     "at": [
+      -9.13,
+      4.45,
+      167.91
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner6_white>skin",
+     "at": [
+      -7.88,
+      3.04,
+      168.92
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner7_gold>white",
+     "at": [
+      -7.08,
+      -5.32,
+      155.75
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner8_skin>white",
+     "at": [
+      -7.52,
+      -2.87,
+      163.96
+     ],
+     "radius": 2.6762847382145276,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner9_skin>gold",
+     "at": [
+      -10.29,
+      -16.77,
+      132.78
+     ],
+     "radius": 3.7289408683968106,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner10_skin>black",
+     "at": [
+      -19.37,
+      -0.92,
+      177.86
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner11_white>gold",
+     "at": [
+      -19.42,
+      -2.5,
+      170.12
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner12_white>gold",
+     "at": [
+      -10.39,
+      -10.9,
+      146.77
+     ],
+     "radius": 3.222576608864408,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner13_gold>white",
+     "at": [
+      -21.87,
+      3.02,
+      170.38
+     ],
+     "radius": 3.733630940518894,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner14_skin>white",
+     "at": [
+      -14.08,
+      -6.11,
+      168.16
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner15_skin>black",
+     "at": [
+      -0.68,
+      -2.29,
+      178.97
+     ],
+     "radius": 2.2901964981197627,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner16_gold>white",
+     "at": [
+      -12.16,
+      -10.08,
+      151.51
+     ],
+     "radius": 2.646696053573204,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner17_gold>white",
+     "at": [
+      -7.6,
+      -9.67,
+      140.2
+     ],
+     "radius": 2.322175703946624,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner18_skin>black",
+     "at": [
+      -16.78,
+      -8.37,
+      182.34
+     ],
+     "radius": 2.0982135258357237,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner19_skin>black",
+     "at": [
+      -14.78,
+      -10.85,
+      187.59
+     ],
+     "radius": 2.5632011235952565,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner20_black>skin",
+     "at": [
+      -18.29,
+      -6.06,
+      183.46
+     ],
+     "radius": 2.25,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner21_skin>black",
+     "at": [
+      -8.45,
+      -13.38,
+      182.88
+     ],
+     "radius": 1.0712142642814309,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner22_black>skin",
+     "at": [
+      -0.38,
+      -4.27,
+      180.76
+     ],
+     "radius": 1.225765067213124,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner23_white>black",
+     "at": [
+      -13.67,
+      6.63,
+      172.98
+     ],
+     "radius": 2.342541355024496,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner24_skin>black",
+     "at": [
+      -1.17,
+      -11.27,
+      182.44
+     ],
+     "radius": 2.0155644370746337,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner25_white>gold",
+     "at": [
+      -7.12,
+      6.23,
+      166.78
+     ],
+     "radius": 1.511621645783097,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner26_white>gold",
+     "at": [
+      -6.82,
+      -8.88,
+      148.05
+     ],
+     "radius": 1.060660171779818,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner27_gold>white",
+     "at": [
+      -14.27,
+      -12.66,
+      154.09
+     ],
+     "radius": 1.6896745248715836,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner28_skin>black",
+     "at": [
+      -3.73,
+      -11.76,
+      182.08
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner29_skin>gold",
+     "at": [
+      -11.45,
+      -12.73,
+      126.61
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "owner30_skin>black",
+     "at": [
+      -9.53,
+      -14.59,
+      184.06
+     ],
+     "radius": 0.9513148795220231,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "leak"
+    }
+   ]
+  },
+  {
+   "job": "seated_sweatshirt_mala",
+   "round": "r1c -> r1d (2026-12-10)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/seated_sweatshirt_mala/color_r1d/work/d4_r1d.json",
+   "selector": {},
+   "n_circles": 5,
+   "n_with_3d": 5,
+   "owner_drawn": true,
+   "format": "dict '1'..'5' {name, centre[x,y,z], skin_to_black_mm2, strand_texture_on_skin_mm2_r1c/r1d}; NO radius; whole bust frame (mm)",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/seated_sweatshirt_mala/color_r1c/final_r1c.npz",
+     "exists": true,
+     "faces": 1426484,
+     "keys": [
+      "f",
+      "kind",
+      "l",
+      "orig",
+      "parent",
+      "protect",
+      "v"
+     ],
+     "MB": 41.4
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/seated_sweatshirt_mala/color_r1d/final_r1d.npz",
+     "exists": true,
+     "faces": 1437960,
+     "keys": [
+      "f",
+      "kind",
+      "l",
+      "orig",
+      "parent",
+      "protect",
+      "v"
+     ],
+     "MB": 41.7
+    }
+   },
+   "same_faces_before_after": {
+    "all": false
+   },
+   "fault_notes": "owner 12-10: 'Better but still not colored full correctly to clay mainly mustage' + 5 circles (brow ends, both moustache curls)",
+   "usable_as_3d_test": true,
+   "issues": "centres = centroid of the r1c->r1d skin->black change (derived); pick a radius (~3 mm). projects/seated_sweatshirt_mala/circles.json (13) are accepted-r1i guards, NOT owner circles",
+   "circles": [
+    {
+     "id": "img-left brow OUTER tail",
+     "at": [
+      2.655,
+      -36.528,
+      97.013
+     ],
+     "radius": null,
+     "expect": null,
+     "note": "skin_to_black_mm2 6.605",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "img-left brow INNER end",
+     "at": [
+      14.323,
+      -39.127,
+      94.296
+     ],
+     "radius": null,
+     "expect": null,
+     "note": "skin_to_black_mm2 6.04",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "img-right brow INNER end",
+     "at": [
+      21.075,
+      -37.112,
+      92.733
+     ],
+     "radius": null,
+     "expect": null,
+     "note": "skin_to_black_mm2 3.781",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "moustache img-left corner curl",
+     "at": [
+      4.256,
+      -35.931,
+      74.651
+     ],
+     "radius": null,
+     "expect": null,
+     "note": "skin_to_black_mm2 5.992",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "moustache img-right corner curl",
+     "at": [
+      20.971,
+      -31.308,
+      70.854
+     ],
+     "radius": null,
+     "expect": null,
+     "note": "skin_to_black_mm2 1.901",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "white_tee_jeans",
+   "round": "r1 -> r2 (2026-12-04) frame 120 mm",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/white_tee_jeans/circles_120.json",
+   "selector": {},
+   "n_circles": 3,
+   "n_with_3d": 3,
+   "owner_drawn": true,
+   "format": "fixtures[] id,at,radius 0.3,expect,note; frame 120 mm",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/white_tee_jeans/color/r1keep/white_tee_jeans.npz",
+     "exists": true,
+     "faces": 2047158,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "protect",
+      "v"
+     ],
+     "MB": 94.2
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/white_tee_jeans/color/final/white_tee_jeans.npz",
+     "exists": true,
+     "faces": 2047718,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "protect",
+      "v"
+     ],
+     "MB": 94.2
+    }
+   },
+   "same_faces_before_after": {
+    "all": false
+   },
+   "fault_notes": "owner 12-04: 'Few edges not colored it will be visible skin from upside downside' (brow tips, moustache corner)",
+   "usable_as_3d_test": true,
+   "issues": "same 3 circles in two scales: use circles_120.json with the 120 mm r1keep BEFORE; circles.json only matches the 130 mm r2 AFTER",
+   "circles": [
+    {
+     "id": "r2-brow-R-tip",
+     "at": [
+      -2.56,
+      -19.73,
+      93.48
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "inner tip of the right brow pad: skin rim (owner circle 2026-12-04 round 1: 'Few edges not colored it will be visible skin from upside downside')",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "uncoloured edge"
+    },
+    {
+     "id": "r2-brow-L-tip",
+     "at": [
+      3.39,
+      -19.41,
+      92.24
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "inner tip of the left brow pad: skin rim (owner circle 2026-12-04 round 1: 'Few edges not colored it will be visible skin from upside downside')",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "uncoloured edge"
+    },
+    {
+     "id": "r2-moustache-corner-L",
+     "at": [
+      5.94,
+      -15.38,
+      78.42
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "underside wedge where the moustache turns down (figure left) (owner circle 2026-12-04 round 1: 'Few edges not colored it will be visible skin from upside downside')",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "uncoloured edge"
+    }
+   ]
+  },
+  {
+   "job": "white_tee_jeans",
+   "round": "r1 -> r2 (2026-12-04) frame 130 mm (x130/120 of the 120 set)",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/white_tee_jeans/circles.json",
+   "selector": {},
+   "n_circles": 3,
+   "n_with_3d": 3,
+   "owner_drawn": true,
+   "format": "fixtures[] id,at,radius 0.3,expect,note; frame 130 mm (x130/120 of the 120 set)",
+   "before_mesh": {},
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/white_tee_jeans/color/final/white_tee_jeans_130.npz",
+     "exists": true,
+     "faces": 2047718,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "protect",
+      "v"
+     ],
+     "MB": 94.2
+    }
+   },
+   "same_faces_before_after": {},
+   "fault_notes": "owner 12-04: 'Few edges not colored it will be visible skin from upside downside' (brow tips, moustache corner)",
+   "usable_as_3d_test": false,
+   "issues": "duplicate of the 120 set at 130 mm; no 130 mm BEFORE exists",
+   "circles": [
+    {
+     "id": "r2-brow-R-tip",
+     "at": [
+      -2.773,
+      -21.374,
+      101.27
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "inner tip of the right brow pad: skin rim (owner circle 2026-12-04 round 1: 'Few edges not colored it will be visible skin from upside downside')",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "uncoloured edge"
+    },
+    {
+     "id": "r2-brow-L-tip",
+     "at": [
+      3.672,
+      -21.027,
+      99.927
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "inner tip of the left brow pad: skin rim (owner circle 2026-12-04 round 1: 'Few edges not colored it will be visible skin from upside downside')",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "uncoloured edge"
+    },
+    {
+     "id": "r2-moustache-corner-L",
+     "at": [
+      6.435,
+      -16.662,
+      84.955
+     ],
+     "radius": 0.3,
+     "expect": {
+      "kind": "not",
+      "colour": "skin",
+      "max_mm2": 0.05
+     },
+     "note": "underside wedge where the moustache turns down (figure left) (owner circle 2026-12-04 round 1: 'Few edges not colored it will be visible skin from upside downside')",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "uncoloured edge"
+    }
+   ]
+  },
+  {
+   "job": "saint_serpent_throne",
+   "round": "r1 -> r2 (2026-12-14 ~21:20)",
+   "circles_file": "C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc/saint_circles.json",
+   "selector": {
+    "prefix": [
+     "lap",
+     "hood"
+    ],
+    "exclude": "eye_* (owner rejected the r2 eyes; FAULT_EXCLUDE)"
+   },
+   "n_circles": 4,
+   "n_with_3d": 4,
+   "owner_drawn": true,
+   "format": "list {name,at,radius 2.5-4}; 150 mm; lap+eyes on the saint part, hood on the serpent part",
+   "before_mesh": {
+    "saint": {
+     "path": "C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc/saint_r1_saint.npz",
+     "exists": true,
+     "faces": 1057736,
+     "keys": [
+      "cap",
+      "f",
+      "fid",
+      "frgb",
+      "l",
+      "v"
+     ],
+     "MB": 39.1
+    },
+    "serpent": {
+     "path": "C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc/saint_r1_serpent.npz",
+     "exists": true,
+     "faces": 869710,
+     "keys": [
+      "cap",
+      "f",
+      "fid",
+      "frgb",
+      "l",
+      "v"
+     ],
+     "MB": 32.2
+    }
+   },
+   "after_mesh": {
+    "saint": {
+     "path": "C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc/copy_r2final_saint.npz",
+     "exists": true,
+     "faces": 1182406,
+     "keys": [
+      "cap",
+      "f",
+      "hole",
+      "l",
+      "v"
+     ],
+     "MB": 31.9
+    },
+    "serpent": {
+     "path": "C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc/copy_r2final_serpent.npz",
+     "exists": true,
+     "faces": 869710,
+     "keys": [
+      "cap",
+      "f",
+      "l",
+      "v"
+     ],
+     "MB": 22.6
+    }
+   },
+   "same_faces_before_after": {
+    "saint": false,
+    "serpent": true
+   },
+   "fault_notes": "owner: 'Not bad at all just few fixes': orange on lap-hand fingers; both eyes (ragged edges); broken white/orange crescent on outer-left hood",
+   "usable_as_3d_test": true,
+   "issues": "file lives in another session's scratchpad (not in repo; could be cleared). Codex copies: C:/Users/tejas/Documents/codex 3d model color/real_truth/saint_circles/saint_r1.npz, serpent_r1.npz. Part is implied by name, not a key. r3 circles (back, inner lower eye corners) are words only",
+   "circles": [
+    {
+     "id": "lap_fingers_orange",
+     "at": [
+      -3.86,
+      -17.06,
+      51.92
+     ],
+     "radius": 4.0,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "skin/hand",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "eye_left_white_rims",
+     "at": [
+      -4.32,
+      -5.2,
+      117.97
+     ],
+     "radius": 2.5,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "eye_right_white_rims",
+     "at": [
+      4.76,
+      -5.28,
+      118.0
+     ],
+     "radius": 2.5,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "hood_outer_left_crescent",
+     "at": [
+      -43.17,
+      19.48,
+      108.86
+     ],
+     "radius": 3.2,
+     "expect": null,
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "family_70th_birthday",
+   "round": "r10",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/circles.json",
+   "selector": {
+    "prefix": "r10-"
+   },
+   "n_circles": 31,
+   "n_with_3d": 31,
+   "owner_drawn": true,
+   "format": "fixtures[] id,round,note(mostly empty),at,radius 0.8-7.2,view_dir,expect,source{image,pixel..},seen_mm2,suggest,more_at; whole-family frame of color/whole/final_cut.npz (mm)",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/whole/r10_final.npz",
+     "exists": false
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color_r14/final_r15.npz",
+     "exists": true,
+     "faces": 6834330,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "v"
+     ],
+     "MB": 225.5
+    }
+   },
+   "same_faces_before_after": {
+    "all": "unknown"
+   },
+   "fault_notes": "owner family rounds 10-15 ('Still there are leaks'); per-person prefixes gp/gpbody/gm/dad/mom/momboy/girl/boy; r15 rules are 'todo'",
+   "usable_as_3d_test": false,
+   "issues": "BEFORE round meshes no longer exist (codex README; verified missing here). Only the accepted r15 (= color/whole/final_cut.npz = color_r14/final_r15.npz, 6,834,330 faces) exists: usable only as a false-alarm/accepted test. Images exist in C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ (23/23 referenced).",
+   "circles": [
+    {
+     "id": "r10-gp-1",
+     "at": [
+      -77.953,
+      -17.991,
+      119.625
+     ],
+     "radius": 1.82,
+     "expect": {
+      "kind": "not",
+      "colour": "silver",
+      "max_mm2": 0.05
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-gp-2",
+     "at": [
+      -78.352,
+      -16.274,
+      118.169
+     ],
+     "radius": 1.83,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-gp-3",
+     "at": [
+      -71.228,
+      -20.035,
+      117.67
+     ],
+     "radius": 2.87,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-gp-4",
+     "at": [
+      -79.319,
+      -10.37,
+      116.702
+     ],
+     "radius": 1.87,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "silver",
+       "skin"
+      ],
+      "allow": [
+       "black"
+      ],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-gp-5",
+     "at": [
+      -57.681,
+      -20.943,
+      104.215
+     ],
+     "radius": 2.76,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "silver",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-gpbody-1",
+     "at": [
+      -71.362,
+      -11.467,
+      62.694
+     ],
+     "radius": 3.61,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "lblue",
+       "black"
+      ],
+      "allow": [
+       "skin"
+      ],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-gpbody-2",
+     "at": [
+      -57.852,
+      -8.877,
+      60.494
+     ],
+     "radius": 5.7,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "silver"
+      ],
+      "allow": [
+       "lblue"
+      ],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-gpbody-3",
+     "at": [
+      -71.28,
+      -12.566,
+      57.934
+     ],
+     "radius": 3.6,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-girl-1",
+     "at": [
+      4.61,
+      -22.534,
+      68.75
+     ],
+     "radius": 1.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-girl-2",
+     "at": [
+      3.07,
+      -22.452,
+      67.199
+     ],
+     "radius": 1.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-girl-3",
+     "at": [
+      1.412,
+      -21.547,
+      65.561
+     ],
+     "radius": 1.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-girl-4",
+     "at": [
+      -0.403,
+      -19.63,
+      63.806
+     ],
+     "radius": 1.83,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-girl-5",
+     "at": [
+      12.917,
+      -13.881,
+      35.502
+     ],
+     "radius": 3.33,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "pink",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-dad-1",
+     "at": [
+      17.166,
+      -12.907,
+      111.885
+     ],
+     "radius": 2.68,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-dad-2",
+     "at": [
+      15.168,
+      -12.393,
+      110.182
+     ],
+     "radius": 2.69,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-dad-3",
+     "at": [
+      13.173,
+      -12.013,
+      108.465
+     ],
+     "radius": 2.7,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-1",
+     "at": [
+      54.094,
+      -17.634,
+      112.406
+     ],
+     "radius": 2.52,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-2",
+     "at": [
+      59.842,
+      -18.411,
+      111.813
+     ],
+     "radius": 2.56,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-3",
+     "at": [
+      63.722,
+      -17.097,
+      102.03
+     ],
+     "radius": 1.68,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-4",
+     "at": [
+      61.621,
+      -17.884,
+      101.148
+     ],
+     "radius": 1.68,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-5",
+     "at": [
+      59.539,
+      -18.458,
+      100.272
+     ],
+     "radius": 1.67,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-6",
+     "at": [
+      57.524,
+      -17.644,
+      99.414
+     ],
+     "radius": 1.68,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-7",
+     "at": [
+      55.584,
+      -14.452,
+      98.57
+     ],
+     "radius": 1.7,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-8",
+     "at": [
+      53.549,
+      -12.925,
+      97.699
+     ],
+     "radius": 1.71,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "tan"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-9",
+     "at": [
+      50.468,
+      -20.445,
+      87.004
+     ],
+     "radius": 2.6,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-10",
+     "at": [
+      46.815,
+      -21.032,
+      86.714
+     ],
+     "radius": 2.6,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-11",
+     "at": [
+      43.175,
+      -21.49,
+      86.421
+     ],
+     "radius": 2.59,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-12",
+     "at": [
+      39.524,
+      -20.474,
+      86.081
+     ],
+     "radius": 2.6,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-13",
+     "at": [
+      35.802,
+      -17.707,
+      85.681
+     ],
+     "radius": 2.63,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-14",
+     "at": [
+      51.316,
+      -16.048,
+      62.994
+     ],
+     "radius": 6.36,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r10-momboy-15",
+     "at": [
+      54.008,
+      -18.011,
+      42.979
+     ],
+     "radius": 3.08,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "family_70th_birthday",
+   "round": "r12",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/circles.json",
+   "selector": {
+    "prefix": "r12-"
+   },
+   "n_circles": 66,
+   "n_with_3d": 66,
+   "owner_drawn": true,
+   "format": "fixtures[] id,round,note(mostly empty),at,radius 0.8-7.2,view_dir,expect,source{image,pixel..},seen_mm2,suggest,more_at; whole-family frame of color/whole/final_cut.npz (mm)",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/whole/r11_final.npz",
+     "exists": false
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color_r14/final_r15.npz",
+     "exists": true,
+     "faces": 6834330,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "v"
+     ],
+     "MB": 225.5
+    }
+   },
+   "same_faces_before_after": {
+    "all": "unknown"
+   },
+   "fault_notes": "owner family rounds 10-15 ('Still there are leaks'); per-person prefixes gp/gpbody/gm/dad/mom/momboy/girl/boy; r15 rules are 'todo'",
+   "usable_as_3d_test": false,
+   "issues": "BEFORE round meshes no longer exist (codex README; verified missing here). Only the accepted r15 (= color/whole/final_cut.npz = color_r14/final_r15.npz, 6,834,330 faces) exists: usable only as a false-alarm/accepted test. Images exist in C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ (23/23 referenced).",
+   "circles": [
+    {
+     "id": "r12-gp-1",
+     "at": [
+      -68.0,
+      -20.283,
+      118.145
+     ],
+     "radius": 1.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-2",
+     "at": [
+      -70.717,
+      -20.83,
+      117.344
+     ],
+     "radius": 0.92,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-3",
+     "at": [
+      -71.093,
+      -20.34,
+      116.759
+     ],
+     "radius": 0.92,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "white",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-4",
+     "at": [
+      -71.586,
+      -18.996,
+      116.24
+     ],
+     "radius": 0.92,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-5",
+     "at": [
+      -71.948,
+      -18.613,
+      115.643
+     ],
+     "radius": 0.93,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-6",
+     "at": [
+      -79.104,
+      -10.331,
+      116.125
+     ],
+     "radius": 1.67,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "silver"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-7",
+     "at": [
+      -48.592,
+      -12.647,
+      115.139
+     ],
+     "radius": 1.62,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-8",
+     "at": [
+      -79.391,
+      -9.421,
+      114.064
+     ],
+     "radius": 1.67,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "silver",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-9",
+     "at": [
+      -49.198,
+      -13.778,
+      113.09
+     ],
+     "radius": 1.62,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-10",
+     "at": [
+      -57.465,
+      -19.037,
+      102.679
+     ],
+     "radius": 2.42,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "silver"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-11",
+     "at": [
+      -70.628,
+      -10.117,
+      62.349
+     ],
+     "radius": 2.1,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "lblue"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-gp-12",
+     "at": [
+      -68.172,
+      -11.33,
+      60.878
+     ],
+     "radius": 2.09,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-1",
+     "at": [
+      6.947,
+      -22.538,
+      67.182
+     ],
+     "radius": 0.94,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-2",
+     "at": [
+      6.046,
+      -22.44,
+      66.833
+     ],
+     "radius": 0.94,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-3",
+     "at": [
+      5.147,
+      -22.162,
+      66.481
+     ],
+     "radius": 0.94,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-4",
+     "at": [
+      4.246,
+      -21.941,
+      66.13
+     ],
+     "radius": 0.94,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-5",
+     "at": [
+      3.344,
+      -21.795,
+      65.78
+     ],
+     "radius": 0.94,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-6",
+     "at": [
+      2.441,
+      -21.612,
+      65.429
+     ],
+     "radius": 0.94,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-7",
+     "at": [
+      18.785,
+      -7.308,
+      55.451
+     ],
+     "radius": 2.71,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-8",
+     "at": [
+      16.979,
+      -6.136,
+      52.124
+     ],
+     "radius": 2.71,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "pink"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-9",
+     "at": [
+      -5.364,
+      -12.935,
+      42.49
+     ],
+     "radius": 3.36,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-girl-10",
+     "at": [
+      13.611,
+      -13.664,
+      37.128
+     ],
+     "radius": 3.89,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "pink"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-1",
+     "at": [
+      18.194,
+      -12.295,
+      125.005
+     ],
+     "radius": 0.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-2",
+     "at": [
+      17.615,
+      -12.246,
+      124.701
+     ],
+     "radius": 0.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-3",
+     "at": [
+      17.042,
+      -12.003,
+      124.415
+     ],
+     "radius": 0.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-4",
+     "at": [
+      16.47,
+      -11.682,
+      124.136
+     ],
+     "radius": 0.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-5",
+     "at": [
+      9.948,
+      -12.258,
+      123.882
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-6",
+     "at": [
+      15.885,
+      -11.793,
+      123.817
+     ],
+     "radius": 0.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-7",
+     "at": [
+      9.496,
+      -12.207,
+      123.764
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-8",
+     "at": [
+      9.043,
+      -12.238,
+      123.639
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-9",
+     "at": [
+      8.588,
+      -12.336,
+      123.507
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-10",
+     "at": [
+      15.3,
+      -11.931,
+      123.495
+     ],
+     "radius": 0.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-11",
+     "at": [
+      8.137,
+      -12.245,
+      123.393
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-12",
+     "at": [
+      7.685,
+      -12.137,
+      123.281
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-13",
+     "at": [
+      7.235,
+      -11.905,
+      123.179
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-14",
+     "at": [
+      6.783,
+      -11.808,
+      123.065
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-15",
+     "at": [
+      6.331,
+      -11.677,
+      122.955
+     ],
+     "radius": 0.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-16",
+     "at": [
+      19.145,
+      -10.009,
+      110.408
+     ],
+     "radius": 1.35,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-17",
+     "at": [
+      17.648,
+      -11.225,
+      109.999
+     ],
+     "radius": 1.35,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-18",
+     "at": [
+      16.168,
+      -12.077,
+      109.615
+     ],
+     "radius": 1.35,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-19",
+     "at": [
+      14.719,
+      -12.003,
+      109.292
+     ],
+     "radius": 1.35,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-20",
+     "at": [
+      13.266,
+      -12.047,
+      108.961
+     ],
+     "radius": 1.35,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-dad-21",
+     "at": [
+      11.827,
+      -11.461,
+      108.67
+     ],
+     "radius": 1.35,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-boy-1",
+     "at": [
+      47.911,
+      -21.608,
+      85.838
+     ],
+     "radius": 2.03,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-boy-2",
+     "at": [
+      45.289,
+      -20.557,
+      85.507
+     ],
+     "radius": 2.04,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-boy-3",
+     "at": [
+      42.6,
+      -20.195,
+      85.162
+     ],
+     "radius": 2.04,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-boy-4",
+     "at": [
+      39.936,
+      -19.448,
+      84.824
+     ],
+     "radius": 2.04,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-boy-5",
+     "at": [
+      37.289,
+      -18.358,
+      84.49
+     ],
+     "radius": 2.05,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-boy-6",
+     "at": [
+      49.077,
+      -12.054,
+      63.947
+     ],
+     "radius": 1.44,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "white",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-boy-7",
+     "at": [
+      48.611,
+      -13.443,
+      62.807
+     ],
+     "radius": 1.44,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "white",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-boy-8",
+     "at": [
+      48.181,
+      -14.457,
+      61.664
+     ],
+     "radius": 1.43,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "white",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-1",
+     "at": [
+      68.355,
+      -21.492,
+      114.865
+     ],
+     "radius": 3.07,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-2",
+     "at": [
+      60.005,
+      -20.104,
+      114.858
+     ],
+     "radius": 2.14,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-3",
+     "at": [
+      59.243,
+      -18.682,
+      112.136
+     ],
+     "radius": 2.15,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-4",
+     "at": [
+      46.977,
+      -11.869,
+      111.981
+     ],
+     "radius": 2.76,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-5",
+     "at": [
+      47.05,
+      -10.034,
+      108.855
+     ],
+     "radius": 2.77,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-6",
+     "at": [
+      47.586,
+      -2.916,
+      106.009
+     ],
+     "radius": 2.8,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-7",
+     "at": [
+      63.344,
+      -17.213,
+      100.332
+     ],
+     "radius": 1.41,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-8",
+     "at": [
+      61.458,
+      -18.251,
+      99.932
+     ],
+     "radius": 1.4,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-9",
+     "at": [
+      59.678,
+      -18.404,
+      99.575
+     ],
+     "radius": 1.4,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-10",
+     "at": [
+      57.97,
+      -17.914,
+      99.247
+     ],
+     "radius": 1.41,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-11",
+     "at": [
+      56.368,
+      -16.39,
+      98.965
+     ],
+     "radius": 1.41,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-12",
+     "at": [
+      54.943,
+      -13.059,
+      98.762
+     ],
+     "radius": 1.42,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-13",
+     "at": [
+      68.275,
+      -9.943,
+      86.481
+     ],
+     "radius": 6.09,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "black",
+       "red"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-14",
+     "at": [
+      74.629,
+      -11.703,
+      83.013
+     ],
+     "radius": 2.98,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "red"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r12-mom-15",
+     "at": [
+      67.264,
+      -13.054,
+      78.855
+     ],
+     "radius": 4.32,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "red",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "family_70th_birthday",
+   "round": "r13",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/circles.json",
+   "selector": {
+    "prefix": "r13-"
+   },
+   "n_circles": 17,
+   "n_with_3d": 17,
+   "owner_drawn": true,
+   "format": "fixtures[] id,round,note(mostly empty),at,radius 0.8-7.2,view_dir,expect,source{image,pixel..},seen_mm2,suggest,more_at; whole-family frame of color/whole/final_cut.npz (mm)",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/whole/r10_final.npz",
+     "exists": false
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color_r14/final_r15.npz",
+     "exists": true,
+     "faces": 6834330,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "v"
+     ],
+     "MB": 225.5
+    }
+   },
+   "same_faces_before_after": {
+    "all": "unknown"
+   },
+   "fault_notes": "owner family rounds 10-15 ('Still there are leaks'); per-person prefixes gp/gpbody/gm/dad/mom/momboy/girl/boy; r15 rules are 'todo'",
+   "usable_as_3d_test": false,
+   "issues": "BEFORE round meshes no longer exist (codex README; verified missing here). Only the accepted r15 (= color/whole/final_cut.npz = color_r14/final_r15.npz, 6,834,330 faces) exists: usable only as a false-alarm/accepted test. Images exist in C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ (23/23 referenced).",
+   "circles": [
+    {
+     "id": "r13-gp-1",
+     "at": [
+      -77.662,
+      -12.146,
+      115.904
+     ],
+     "radius": 2.81,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black",
+       "silver"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "lens corner lashes, temple by the frame arm",
+     "feature_class_guess": "lash",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-gp-2",
+     "at": [
+      -47.759,
+      3.951,
+      55.686
+     ],
+     "radius": 4.31,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black",
+       "lblue"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "right wrist below the cuff",
+     "feature_class_guess": "border",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-gp-3",
+     "at": [
+      -72.385,
+      -11.07,
+      54.8
+     ],
+     "radius": 3.99,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black",
+       "lblue"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "hand in the pocket",
+     "feature_class_guess": "skin/hand",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-gm-1",
+     "at": [
+      -29.736,
+      -11.43,
+      119.603
+     ],
+     "radius": 2.82,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "silver"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "grandma hairline bump",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-gm-2",
+     "at": [
+      -0.95,
+      -4.929,
+      120.345
+     ],
+     "radius": 2.93,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "dad temple: sideburn line down to the eye",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-gm-3",
+     "at": [
+      -31.937,
+      -11.206,
+      97.294
+     ],
+     "radius": 3.82,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "silver"
+      ],
+      "allow": [
+       "black",
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "grandma cheek below the ear",
+     "feature_class_guess": "skin/hand",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-gm-4",
+     "at": [
+      -2.428,
+      -19.025,
+      64.421
+     ],
+     "radius": 3.87,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "pink",
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "girl temple hair lock",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-gm-6",
+     "at": [
+      -22.242,
+      -17.112,
+      52.678
+     ],
+     "radius": 4.09,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "red",
+       "gold",
+       "skin"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "grandma cuff: skin wedge above the gold cuff",
+     "feature_class_guess": "border",
+     "defect_class_guess": "uncoloured edge"
+    },
+    {
+     "id": "r13-gm-7",
+     "at": [
+      -5.077,
+      -12.14,
+      43.339
+     ],
+     "radius": 3.58,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "pink"
+      ],
+      "max_islands": 0
+     },
+     "note": "girl elbow: hair specks on the arm",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "r13-dad-1",
+     "at": [
+      0.887,
+      -7.555,
+      120.07
+     ],
+     "radius": 4.85,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "dad temple and eye corner",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-dad-2",
+     "at": [
+      15.311,
+      -11.682,
+      107.986
+     ],
+     "radius": 3.04,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "white"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "dad teeth ragged",
+     "feature_class_guess": "teeth",
+     "defect_class_guess": "jagged"
+    },
+    {
+     "id": "r13-dad-3",
+     "at": [
+      11.785,
+      -21.406,
+      68.544
+     ],
+     "radius": 3.89,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "girl brows: notch, merged with the lock",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "jagged"
+    },
+    {
+     "id": "r13-dad-5",
+     "at": [
+      12.78,
+      -13.842,
+      36.35
+     ],
+     "radius": 3.52,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "pink"
+      ],
+      "allow": [],
+      "max_islands": 0
+     },
+     "note": "girl thumb painted pink",
+     "feature_class_guess": "skin/hand",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-mom-1",
+     "at": [
+      63.39,
+      -18.422,
+      113.4
+     ],
+     "radius": 4.78,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "mom brow",
+     "feature_class_guess": "brow",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-mom-2",
+     "at": [
+      47.251,
+      2.155,
+      105.312
+     ],
+     "radius": 2.96,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "mom temple hair edge next to the eye",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-mom-3",
+     "at": [
+      77.773,
+      -10.352,
+      85.951
+     ],
+     "radius": 3.5,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black",
+       "red"
+      ],
+      "allow": [
+       "white"
+      ],
+      "max_islands": 0
+     },
+     "note": "mom shoulder: hair tips",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r13-mom-4",
+     "at": [
+      49.287,
+      -20.013,
+      84.987
+     ],
+     "radius": 6.84,
+     "expect": {
+      "kind": "clean_boundary",
+      "colours": [
+       "skin",
+       "black"
+      ],
+      "allow": [
+       "lblue"
+      ],
+      "max_islands": 0
+     },
+     "note": "boy hair: skin holes and ragged fringe",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "jagged"
+    }
+   ]
+  },
+  {
+   "job": "family_70th_birthday",
+   "round": "r14",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/circles.json",
+   "selector": {
+    "prefix": "r14-"
+   },
+   "n_circles": 13,
+   "n_with_3d": 13,
+   "owner_drawn": true,
+   "format": "fixtures[] id,round,note(mostly empty),at,radius 0.8-7.2,view_dir,expect,source{image,pixel..},seen_mm2,suggest,more_at; whole-family frame of color/whole/final_cut.npz (mm)",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/whole/r13_final.npz",
+     "exists": false
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color_r14/final_r15.npz",
+     "exists": true,
+     "faces": 6834330,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "v"
+     ],
+     "MB": 225.5
+    }
+   },
+   "same_faces_before_after": {
+    "all": "unknown"
+   },
+   "fault_notes": "owner family rounds 10-15 ('Still there are leaks'); per-person prefixes gp/gpbody/gm/dad/mom/momboy/girl/boy; r15 rules are 'todo'",
+   "usable_as_3d_test": false,
+   "issues": "BEFORE round meshes no longer exist (codex README; verified missing here). Only the accepted r15 (= color/whole/final_cut.npz = color_r14/final_r15.npz, 6,834,330 faces) exists: usable only as a false-alarm/accepted test. Images exist in C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ (23/23 referenced).",
+   "circles": [
+    {
+     "id": "r14-gp-1",
+     "at": [
+      -70.705,
+      -20.71,
+      118.743
+     ],
+     "radius": 3.82,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-gp-2",
+     "at": [
+      -71.382,
+      -10.947,
+      62.033
+     ],
+     "radius": 2.07,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-girl-1",
+     "at": [
+      5.382,
+      -20.942,
+      61.237
+     ],
+     "radius": 4.23,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-girl-2",
+     "at": [
+      -4.918,
+      -13.498,
+      42.115
+     ],
+     "radius": 2.91,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-girl-3",
+     "at": [
+      11.463,
+      -13.673,
+      35.368
+     ],
+     "radius": 1.85,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-dad-1",
+     "at": [
+      0.819,
+      -5.039,
+      115.394
+     ],
+     "radius": 6.76,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-dad-2",
+     "at": [
+      14.966,
+      -12.056,
+      109.25
+     ],
+     "radius": 1.87,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-boy-1",
+     "at": [
+      44.508,
+      -20.491,
+      85.416
+     ],
+     "radius": 1.49,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-boy-2",
+     "at": [
+      45.352,
+      -19.918,
+      77.857
+     ],
+     "radius": 1.63,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-boy-3",
+     "at": [
+      49.451,
+      -14.071,
+      62.538
+     ],
+     "radius": 2.13,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-mom-1",
+     "at": [
+      67.76,
+      -22.422,
+      114.663
+     ],
+     "radius": 2.81,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-mom-2",
+     "at": [
+      60.077,
+      -17.094,
+      97.925
+     ],
+     "radius": 2.75,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r14-mom-3",
+     "at": [
+      75.991,
+      -11.834,
+      83.799
+     ],
+     "radius": 7.23,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "family_70th_birthday",
+   "round": "r15",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/circles.json",
+   "selector": {
+    "prefix": "r15-"
+   },
+   "n_circles": 13,
+   "n_with_3d": 13,
+   "owner_drawn": true,
+   "format": "fixtures[] id,round,note(mostly empty),at,radius 0.8-7.2,view_dir,expect,source{image,pixel..},seen_mm2,suggest,more_at; whole-family frame of color/whole/final_cut.npz (mm)",
+   "before_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color_r14/final_r14b.npz",
+     "exists": false
+    }
+   },
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color_r14/final_r15.npz",
+     "exists": true,
+     "faces": 6834330,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "v"
+     ],
+     "MB": 225.5
+    }
+   },
+   "same_faces_before_after": {
+    "all": "unknown"
+   },
+   "fault_notes": "owner family rounds 10-15 ('Still there are leaks'); per-person prefixes gp/gpbody/gm/dad/mom/momboy/girl/boy; r15 rules are 'todo'",
+   "usable_as_3d_test": false,
+   "issues": "BEFORE round meshes no longer exist (codex README; verified missing here). Only the accepted r15 (= color/whole/final_cut.npz = color_r14/final_r15.npz, 6,834,330 faces) exists: usable only as a false-alarm/accepted test. Images exist in C:/Users/tejas/.claude/uploads/b1598c72-b507-4be4-be8a-88c75ece836f/ (23/23 referenced).",
+   "circles": [
+    {
+     "id": "r15-gm-1",
+     "at": [
+      -35.919,
+      -8.812,
+      114.287
+     ],
+     "radius": 2.57,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-gm-2",
+     "at": [
+      -19.816,
+      -12.18,
+      108.679
+     ],
+     "radius": 2.26,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-girl-1",
+     "at": [
+      16.21,
+      -17.434,
+      72.519
+     ],
+     "radius": 2.31,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-girl-2",
+     "at": [
+      3.475,
+      -22.328,
+      68.578
+     ],
+     "radius": 1.29,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-girl-3",
+     "at": [
+      12.293,
+      -19.224,
+      65.001
+     ],
+     "radius": 0.83,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-girl-4",
+     "at": [
+      -1.995,
+      -16.765,
+      61.748
+     ],
+     "radius": 1.42,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-mom-1",
+     "at": [
+      49.942,
+      -14.141,
+      119.083
+     ],
+     "radius": 2.03,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-mom-2",
+     "at": [
+      68.275,
+      -21.691,
+      115.204
+     ],
+     "radius": 2.18,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-mom-3",
+     "at": [
+      55.651,
+      -14.426,
+      106.969
+     ],
+     "radius": 2.92,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-mom-4",
+     "at": [
+      58.987,
+      -15.879,
+      95.321
+     ],
+     "radius": 1.54,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-mom-5",
+     "at": [
+      74.127,
+      -10.638,
+      86.195
+     ],
+     "radius": 6.48,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-dad-1",
+     "at": [
+      18.4,
+      -8.913,
+      121.159
+     ],
+     "radius": 1.79,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "r15-dad-2",
+     "at": [
+      11.134,
+      -10.775,
+      118.058
+     ],
+     "radius": 1.45,
+     "expect": {
+      "kind": "todo"
+     },
+     "note": "",
+     "feature_class_guess": "unknown",
+     "defect_class_guess": "unknown"
+    }
+   ]
+  },
+  {
+   "job": "family_70th_birthday",
+   "round": "r11 corrections",
+   "circles_file": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color/corrections.json",
+   "selector": {},
+   "n_circles": 11,
+   "n_with_3d": 11,
+   "owner_drawn": true,
+   "format": "list {note,person,at,radius,mode brush,from[],to}; whole frame",
+   "before_mesh": {},
+   "after_mesh": {
+    "all": {
+     "path": "C:/Users/tejas/Documents/figurines/projects/family_70th_birthday/color_r14/final_r15.npz",
+     "exists": true,
+     "faces": 6834330,
+     "keys": [
+      "f",
+      "l",
+      "parent",
+      "v"
+     ],
+     "MB": 225.5
+    }
+   },
+   "same_faces_before_after": {},
+   "fault_notes": "R11 owner circles turned into brush corrections (grandpa temple strand etc.)",
+   "usable_as_3d_test": false,
+   "issues": "no BEFORE mesh; not all rows are owner circles",
+   "circles": [
+    {
+     "id": "",
+     "at": [
+      -81.0,
+      -11.0,
+      119.5
+     ],
+     "radius": 1.4,
+     "expect": null,
+     "note": "grandpa hinge block underside was skin",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "uncoloured edge"
+    },
+    {
+     "id": "",
+     "at": [
+      -79.14,
+      -10.39,
+      116.27
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "R11 owner circle: grey strand under grandpa's temple arm (art: sideburn ends at the ear) -> skin",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "",
+     "at": [
+      -79.0,
+      -10.3,
+      115.1
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "R11 temple strand (mid)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "",
+     "at": [
+      -78.84,
+      -10.21,
+      113.98
+     ],
+     "radius": 0.8,
+     "expect": null,
+     "note": "R11 temple strand (low)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "",
+     "at": [
+      -71.02,
+      -21.05,
+      117.19
+     ],
+     "radius": 0.22,
+     "expect": null,
+     "note": "R11 owner circle: black blob in grandpa's right eye white at the outer corner -> white",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "",
+     "at": [
+      -70.5,
+      -20.27,
+      117.14
+     ],
+     "radius": 0.22,
+     "expect": null,
+     "note": "R11 eye-corner blob (2)",
+     "feature_class_guess": "eye",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "",
+     "at": [
+      -70.5,
+      -10.1,
+      62.25
+     ],
+     "radius": 1.8,
+     "expect": null,
+     "note": "R11 owner circle: grey patch on grandpa's trousers at the pocket -> black",
+     "feature_class_guess": "border",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "",
+     "at": [
+      -79.1,
+      -10.3,
+      116.1
+     ],
+     "radius": 1.7,
+     "expect": null,
+     "note": "R12 owner circle: grey sideburn strand under grandpa's temple arm (upper) -> skin",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "",
+     "at": [
+      -79.4,
+      -9.4,
+      114.1
+     ],
+     "radius": 1.7,
+     "expect": null,
+     "note": "R12 temple strand (lower)",
+     "feature_class_guess": "hairline",
+     "defect_class_guess": "unknown"
+    },
+    {
+     "id": "",
+     "at": [
+      -71.06,
+      -21.0,
+      117.25
+     ],
+     "radius": 0.18,
+     "expect": null,
+     "note": "R12 owner circle: grandpa's outer eye corner, white wedge between two lash strokes -> one lash",
+     "feature_class_guess": "lash",
+     "defect_class_guess": "leak"
+    },
+    {
+     "id": "",
+     "at": [
+      16.79,
+      -7.17,
+      54.3
+     ],
+     "radius": 0.5,
+     "expect": null,
+     "note": "R12 owner circle: skin island inside the girl's hair at her jaw -> hair",
+     "feature_class_guess": "beard/moustache",
+     "defect_class_guess": "leak"
+    }
+   ]
+  },
+  {
+   "job": "anime_elf_staff",
+   "round": "A4..A18l (2026-12-10/11)",
+   "circles_file": null,
+   "n_circles": 0,
+   "n_with_3d": 0,
+   "owner_drawn": true,
+   "format": "none (2D image / words)",
+   "before_mesh": {},
+   "after_mesh": {},
+   "same_faces_before_after": "unknown",
+   "fault_notes": "eyes/lashes/liner/brow circles (OWNER_REQUESTS 383-455) and wand/neck shape circles; 2D images only (work/renders/owner_circles_*.jpg). ML pair elf_a18l->Figure_e4 = owner lower-lash circle but no 3D point.",
+   "usable_as_3d_test": false,
+   "issues": "no 3D coordinates recorded"
+  },
+  {
+   "job": "pet_kylo_poodle",
+   "round": "eyes r2-r3 (2026-12-11)",
+   "circles_file": null,
+   "n_circles": 0,
+   "n_with_3d": 0,
+   "owner_drawn": true,
+   "format": "none (2D image / words)",
+   "before_mesh": {},
+   "after_mesh": {},
+   "same_faces_before_after": "unknown",
+   "fault_notes": "circled renders: missing white crescent, back line, iris round; words only",
+   "usable_as_3d_test": false,
+   "issues": "no 3D coordinates recorded"
+  },
+  {
+   "job": "couple_gown_sherwani",
+   "round": "pre-r5 (2026-12-03, 9 circles)",
+   "circles_file": null,
+   "n_circles": 0,
+   "n_with_3d": 0,
+   "owner_drawn": true,
+   "format": "none (2D image / words)",
+   "before_mesh": {},
+   "after_mesh": {},
+   "same_faces_before_after": "unknown",
+   "fault_notes": "hairlines, her eye corner and ear, teeth, beard edges, skin on gown, gold by hand, gold on shoe toe; words only",
+   "usable_as_3d_test": false,
+   "issues": "no 3D coordinates recorded"
+  },
+  {
+   "job": "couple_green_saree",
+   "round": "port re-circle (12-14 ~15:20) + final face circles",
+   "circles_file": null,
+   "n_circles": 0,
+   "n_with_3d": 0,
+   "owner_drawn": true,
+   "format": "none (2D image / words)",
+   "before_mesh": {},
+   "after_mesh": {},
+   "same_faces_before_after": "unknown",
+   "fault_notes": "'see eges see leaks see jagged...' hairline both sides, forehead, brows, eyes; words only",
+   "usable_as_3d_test": false,
+   "issues": "no 3D coordinates recorded"
+  }
+ ]
+}

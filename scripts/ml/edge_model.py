@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "scripts" / "qa"))
 import colorspace  # noqa: E402
 import meshops  # noqa: E402
+import speed  # noqa: E402
 
 COLS = ["dih_raw", "dih_sm1", "dih_sm3", "convex", "el", "dc",
         "tex_step_raw", "tex_grad_015", "tex_grad_04", "tex_grad_10", "ridge_015", "ridge_04", "ridge_10",
@@ -83,14 +84,14 @@ def edge_features(V, F, rgb, hexes, luma=0.5, log=lambda m: None):
     log(f"  clay features {time.time() - t0:.0f} s")
     for j, s in enumerate((0.15, 0.4, 1.0)):
         M = (Am + (s ** 2 / 2.0) * Lap).tocsr()
-        S = np.stack([cg(M, area * feat[:, k], x0=feat[:, k], maxiter=60, rtol=1e-4)[0] for k in range(3)], 1)
+        S = speed.solve_spd(M, area[:, None] * feat, x0=feat)
         g = np.linalg.norm(S[fa] - S[fb], axis=1) / dc
         X[:, 7 + j] = g
         # ridge: the step here relative to the mean step of the two faces' edges (heat-smoothed over the same scale)
         gf = np.zeros(n); cnt = np.zeros(n)
         np.add.at(gf, fa, g * el); np.add.at(gf, fb, g * el); np.add.at(cnt, fa, el); np.add.at(cnt, fb, el)
         gf /= np.maximum(cnt, 1e-9)
-        gm = cg(M, area * gf, x0=gf, maxiter=60, rtol=1e-4)[0]
+        gm = speed.solve_spd(M, area * gf, x0=gf)
         X[:, 10 + j] = g / np.maximum((gm[fa] + gm[fb]) / 2, 1e-3)
         if s == 0.4:
             X[:, 13] = np.abs(S[fa, 0] - S[fb, 0]) / dc; X[:, 14] = np.linalg.norm(S[fa, 1:] - S[fb, 1:], axis=1) / dc
