@@ -543,3 +543,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   - paint crossing a clay boundary onto another body part (robe colour on the fingers);
   - a designed feature on the wrong clay part (eye white on the lids);
   - a broken thin band / repeated element that differs from its copies (hood crescent).
+- 2026-12-14 ~21:55: "Perfect no new script unless strong need ... let's keep improving and advancing reusable scrips" (memory reusable-scripts-first).
