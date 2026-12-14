@@ -98,6 +98,22 @@ if os.environ.get("FZ_SET") == "s2":
               ("c3 border smoothing", "k1.npz", "c3b.npz", corr_body),
               ("k2 slivers", "c3b.npz", "k2.npz", corr_body),
               ("x1 her back-leg skin -> saree", "k2.npz", "final.npz", corr_x1)]
+def corr_l1(A):         # stage 3 l1 lash ends: 3.2 mm round each iris (region 3.0 + leftovers 3.2)
+    import sys as _s; _s.path.insert(0, str(W.parent / "xlib/lib")); import common as _C
+    m = np.zeros(len(A["c"]), bool)
+    for who, pid in (("groom", 0), ("bride", 1)):
+        for c0 in _C.iris_centres(who):
+            m |= (A["per"] == pid) & (np.linalg.norm(A["c"] - c0, axis=1) < 3.25)
+    return m
+
+
+def corr_c5(A):         # stage 3 c5: the back-collar ball
+    return (A["per"] == 0) & (np.linalg.norm(A["c"] - np.array([-14.35, 7.68, 172.69]), axis=1) < 3.05)
+
+
+if os.environ.get("FZ_SET") == "s3":
+    STAGES = [("l1 lash ends (both)", "s2final.npz", "l1.npz", corr_l1),
+              ("c5 back-collar tooth", "l1.npz", "final.npz", corr_c5)]
 FROZEN = {"eyes+lash (bride)": ("bride", 0, 6.5, -2.2, 1.6), "brows (bride)": ("bride", 0.3, 7.5, 1.6, 4.8),
           "lips (bride)": ("bride", 0, 3.6, -8.2, -5.9), "eyes (groom)": ("groom", 0, 6.5, -2.2, 1.6),
           "nath": None}
@@ -123,4 +139,4 @@ for name, a, b, corr in STAGES:
          "unmatched_faces_gt_0p05mm": int((d > 0.05).sum())}
     rep.append(r)
     print(f"{name:32s} {tot:11.3f} {out:21.4f} {('-' if pr is None else f'{pr:.4f}'):>22s} {fz}")
-json.dump(rep, open(W / ("fz_s2.json" if os.environ.get("FZ_SET") == "s2" else "fz.json"), "w"), indent=1)
+json.dump(rep, open(W / (f"fz_{os.environ['FZ_SET']}.json" if os.environ.get("FZ_SET") in ("s2", "s3") else "fz.json"), "w"), indent=1)

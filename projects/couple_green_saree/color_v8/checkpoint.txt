@@ -36,3 +36,21 @@ corridors), qa/run_qa.sh TAG PARTSDIR, qa/top.py, qa/spots_cmp.py, accepted = qa
   top-spot fixes tried and REJECTED: c4_hair.py (hairline diffusion: staircase stays, new teeth at his brow), e3_corners.py
   E3_LABS=black (lash opening frays every edge).  No re-run after a fix because no fix was adopted.
   bride P3 clay_check worse than parts/: uncoloured 8.79 -> 11.39, spill 13.42 -> 20.56 (labels identical in renders/s2_p3_clay_bride.jpg).
+
+STAGE 3 checkpoint (06:28): coordinator decisions: b4 brows kept, ship parts/ (P3 skipped = deviation), his brows nothing.
+  chain: backleg now writes work/s2final.npz; new stage s3: l1_lashends.py -> c5_spots.py (collar tooth) -> final.npz
+  l1 lash ends: ADOPTED (renders/s3_l1_ends_{groom,bride}.jpg): taper W x (1-(1-x)^2) over 0.80 mm outer / 0.35 inner,
+     old black beyond the corners cleared within 1.3 mm, 0.35 mm margin at his frame, iris guarded.
+     bugs met: her right-eye iris RANSAC on the painted mesh (fixed: lid line from frozen_g1out); stale crop face ids
+     for the 2nd person (fixed: fixed-mask rebuilt on the current mesh); freeing taper zones cut the iris (guarded).
+  e4_wings REJECTED (ate the lower white), f2_frame REJECTED (hinge blocks -> skin; frame clay already all black),
+  c5 on the kurta green tongue not adopted (edges rougher); back-waist sliver hidden in the joined piece (not touched).
+  next: run_v8.sh parts -> checks on parts/ -> qa_az --accepted parts_s2 -> renders -> report.
+
+STAGE 3 done (06:45): parts/ rebuilt (groom 1,185,098 / bride 1,482,828 faces); P3 not run (P3=1 env to run it).
+  freeze s3: 0 mm2 outside the l1 / c5 corridors; parts differ from stage-2 parts only inside the stage-3 zones (checked
+  face by face).  sawtooth groom 7/0.0755 (=) bride 11/0.1286 -> 9/0.1156; hair_edge OK both, bride eye_lash wiggle
+  0.084 -> 0.052, groom glasses_frame notches 3 -> 2; autocheck groom 15 (=), bride 30 -> 28 (two lash-corner strands
+  gone); clay HOLD, groom 15.10/12.81, bride 8.71/13.32 (slightly lower); qa_az without the regression check: groom
+  103 -> 104 spots, bride 194 -> 193; her lash-corner spot rank 2 (7.09) -> rank 58 (1.28).  qa_az regression check
+  flags 45-60 single-probe (0.14 mm2) changes outside the zones where nothing changed: probe noise, reported.
