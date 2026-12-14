@@ -31,6 +31,8 @@ import os
 PPM, CORE, OUTER, SIG, VIS = 50, 0.45, 0.50, float(os.environ.get("S4_SIG", "0.35")), 0.50   # r5: VIS 0.10 -> 0.50 (the clay brow strands hid vertices from the map -> jagged paint)
 TOPHAT, FOOT, GROWMAX = float(os.environ.get("S4_TOPHAT", "0.5")), float(os.environ.get("S4_FOOT", "0.35")), float(os.environ.get("S4_GROW", "3.2"))
 WMIN = float(os.environ.get("S4_WMIN", "0.42")); EYEPAD = float(os.environ.get("S4_EYEPAD", "0.30"))
+OPEN_R = float(os.environ.get("S4_OPEN_R", "0.15"))   # 4b: brow inner-end hook (0 = off)
+HOOK_D = float(os.environ.get("S4_HOOK_D", "0.10"))   # 4b r2: shaved pieces farther than this from the opened pad = hook
 PROBE = os.environ.get("S4_PROBE") == "1"; EYER = float(os.environ.get("S4_EYER", "2.3")); OLDF = float(os.environ.get("S4_OLDF", "0.15"))          # r2: top-hat disc radius (mm, > half the pad width), foot = FOOT x plateau
 z = dict(np.load(sys.argv[1])); OUT = sys.argv[2]
 WHO = sys.argv[3:] or ["bride"]   # groom: brows sit under/behind the frame bar; r3 traced a hook through the lens -> kept face_trace
@@ -45,6 +47,32 @@ if "s4frame" in z:
     GL = z["s4frame"].astype(bool)   # s4: his frame (f2 thickness mask on final.npz, carried through the cuts)
 from PIL import Image
 
+
+
+def longest_path(sk):
+    """the longest geodesic path of a skeleton (two BFS sweeps on the 8-connected pixel graph)"""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import shortest_path
+    ys, xs = np.nonzero(sk)
+    if len(ys) < 3:
+        return sk
+    idm = -np.ones(sk.shape, np.int64); idm[ys, xs] = np.arange(len(ys))
+    r, c = [], []
+    for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
+        y2, x2 = ys + dy, xs + dx
+        okk = (y2 >= 0) & (y2 < sk.shape[0]) & (x2 >= 0) & (x2 < sk.shape[1])
+        j = np.full(len(ys), -1); j[okk] = idm[y2[okk], x2[okk]]
+        m = j >= 0; r.append(np.arange(len(ys))[m]); c.append(j[m])
+    r = np.concatenate(r); c = np.concatenate(c)
+    G = coo_matrix((np.ones(len(r)), (r, c)), shape=(len(ys), len(ys))).tocsr()
+    d0 = shortest_path(G, directed=False, unweighted=True, indices=0)
+    d0[~np.isfinite(d0)] = -1; a_ = int(np.argmax(d0))
+    da, pred = shortest_path(G, directed=False, unweighted=True, indices=a_, return_predecessors=True)
+    da[~np.isfinite(da)] = -1; b_ = int(np.argmax(da))
+    out = np.zeros_like(sk); k = b_
+    while k >= 0:
+        out[ys[k], xs[k]] = True; k = pred[k]
+    return out
 
 def fnorm(V, F):
     n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); a = np.linalg.norm(n, axis=1)
@@ -129,6 +157,27 @@ for who in WHO:
         # WMIN: medial axis grown to WMIN/2 radius, kept inside the ridge grown 0.12 mm (thin tail tips print >= WMIN)
         from skimage.morphology import skeletonize
         sk = skeletonize(Bm)
+        if OPEN_R > 0:
+            # 4b: the inner-end HOOK (a short side branch of the pad): keep only the skeleton's longest path (the brow
+            # arc, both tails), open the pad with a OPEN_R disc (drops protrusions narrower than 2 OPEN_R) and let the
+            # WMIN tube on the main path give the thin tails back
+            sk_main = longest_path(sk)        # the brow arc tail-to-inner-end (keeps the thin tail tip)
+            ro = max(1, int(round(OPEN_R * PPM))); yo, xo = np.ogrid[-ro:ro + 1, -ro:ro + 1]
+            Bo = ndi.binary_opening(Bm, structure=(xo * xo + yo * yo) <= ro * ro)
+            lbO, nO = ndi.label(Bo)
+            if nO > 1:
+                Bo = lbO == 1 + int(np.argmax(ndi.sum(Bo, lbO, range(1, nO + 1))))
+            # 4b r2: the opening also shaved the whole outline (as-printed brow survival 0.871 -> 0.846): give back every
+            # shaved piece that stays within HOOK_D of the opened pad; only pieces reaching further (the hook) are dropped
+            dO_ = ndi.distance_transform_edt(~Bo) / PPM
+            lbS, nS = ndi.label(Bm & ~Bo)
+            if nS:
+                far = ndi.maximum(dO_, lbS, range(1, nS + 1))
+                keep = np.flatnonzero(np.asarray(far) < HOOK_D) + 1
+                Bo = Bo | np.isin(lbS, keep)
+            Bm = Bo
+            # 4b r2: WMIN tube on the arc + on every branch of the hook-free pad (main-path-only thinned the brows)
+            sk = sk_main | skeletonize(Bm)
         thick = ndi.distance_transform_edt(~sk) <= WMIN / 2 * PPM
         Bm = Bm | (thick & ndi.binary_dilation(Bm, iterations=int(0.12 * PPM)) & ~protm)
         Hs = ndi.gaussian_filter(Hf, 0.06 * PPM); crease = ndi.laplace(Hs)

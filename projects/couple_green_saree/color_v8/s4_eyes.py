@@ -27,7 +27,7 @@ from face_trace import cut_split
 PPM = 80
 TOL = float(os.environ.get("S4E_TOL", "0.12")); SIG_W = 0.10; SIG_L = 0.20; LIDMAX = float(os.environ.get("S4E_LIDMAX", "0.95"))
 # r7 occlusion rule OFF (S4E_OCC 99): 0.06 made jagged teeth at her L outer corner and did not close the R wedge (REJECTED)
-OCC = float(os.environ.get("S4E_OCC", "99")); LIDLAT = float(os.environ.get("S4E_LIDLAT", "1.8")); IRIS_UP = float(os.environ.get("S4E_IRIS_UP", "0.12")); WMIN = 0.42; ZONE = 2.9; VIS = 0.06
+OCC = float(os.environ.get("S4E_OCC", "99")); STRICT_R = float(os.environ.get("S4E_STRICT_R", "0.05")); TWL = float(os.environ.get("S4E_TWL", "0.06")); OWG = float(os.environ.get("S4E_OWG", "0.0")); CORNER_DN = float(os.environ.get("S4E_CORNER_DN", "0.03")); CORNER_R = float(os.environ.get("S4E_CORNER_R", "0.40")); CLOSE_T = float(os.environ.get("S4E_CLOSE_T", "0")); LIDLAT = float(os.environ.get("S4E_LIDLAT", "1.8")); IRIS_UP = float(os.environ.get("S4E_IRIS_UP", "0.12")); WMIN = 0.42; ZONE = 2.9; VIS = 0.06
 HA, HB = 2.9, 2.3
 TW = float(os.environ.get("S4E_TW", "0.08")); OGROW = float(os.environ.get("S4E_OGROW", "0.30"))
 TCORE = float(os.environ.get("S4E_TCORE", "0.05")); TOUT = float(os.environ.get("S4E_TOUT", "0.20")); ABOVE_DN = 0.10
@@ -120,6 +120,7 @@ for who in WHO:
         O = (watershed(-np.clip(cr0, None, 1) * -1, mk0) == 2) & O
         O = ndi.binary_fill_holes(ndi.binary_opening(O, iterations=2))
         lb, k = ndi.label(O); O = lb == 1 + int(np.argmax(ndi.sum(O, lb, range(1, k + 1)))) if k else O
+        O_ws = smooth_mask(O, SIG_W) & ok & ~GLm      # 4b: the crease-traced opening BEFORE the convex hull (lower-lid crease)
         # an eye opening is an almond: convex hull of the traced opening, kept on the ball (|d| < TOUT)
         from skimage.morphology import convex_hull_image
         O = convex_hull_image(O) & ok & (np.abs(np.nan_to_num(dist, nan=9)) < TOUT)
@@ -170,6 +171,17 @@ for who in WHO:
         bandmin = (dO <= WMIN) & above & ~O & ok & ~GLm & (np.abs(J_ - (xl + xr) / 2) < (xr - xl) / 2 * 0.92)
         LASH |= bandmin & lid_zone
         LASH = smooth_mask(LASH | O, SIG_L) & ~O & ~GLm & lid_zone
+        # 4b: no lash BELOW the corner line beyond the opening corners (the black flick under her lid end)
+        LASH &= ~(((J_ < xl) | (J_ > xr)) & (I_ > yline + CORNER_DN * PPM))
+        # 4b: at the two opening corners the smoothing of (lid | O) filled the notch between the lid end and the
+        #     corner with black (a flick under the lid end): there, keep only the traced clay lid (Wl grown 0.05 mm)
+        nearc = (np.hypot(I_ - yl, J_ - xl) < CORNER_R * PPM) | (np.hypot(I_ - yr, J_ - xr) < CORNER_R * PPM)
+        LASH &= ~nearc | ndi.binary_dilation(Wl, iterations=max(1, int(0.05 * PPM)))
+        # 4b: close skin notches in the lash TAIL (beyond the corners, above the corner line): her R outer-corner gap
+        if CLOSE_T > 0:
+            rr = max(1, int(round(CLOSE_T * PPM))); yy, xx = np.mgrid[-rr:rr + 1, -rr:rr + 1]
+            clo = ndi.binary_closing(LASH, structure=(xx ** 2 + yy ** 2) <= rr * rr, iterations=1)
+            LASH |= clo & ((J_ < xl) | (J_ > xr)) & (I_ <= yline + CORNER_DN * PPM) & lid_zone & ~O & ~GLm
         lb, k = ndi.label(LASH); LASH = lb == 1 + int(np.argmax(ndi.sum(LASH, lb, range(1, k + 1)))) if k else LASH
         r_ = dict(sphere_r=round(rad, 3), sphere_resid=round(resid, 4), opening_h=round(Hop, 3),
                   opening_w=round(float(u1 - u0), 3), iris_d=round(dia, 3), iris_cu=round(icx / PPM - HA, 3),
@@ -179,7 +191,7 @@ for who in WHO:
         tl = []
         for img in (Hm, np.clip(np.nan_to_num(dist, nan=1), -0.3, 0.6), np.clip(cr, -0.02, 0.05)):
             im = cv2.cvtColor(norm8(img), cv2.COLOR_GRAY2BGR)
-            for mk_, col in ((Lim == v8.WHITE, (0, 0, 255)), (O, (255, 255, 0)), (IR, (0, 200, 0)), (LASH, (255, 0, 255))):
+            for mk_, col in ((Lim == v8.WHITE, (0, 0, 255)), (O, (255, 255, 0)), (IR, (0, 200, 0)), (LASH, (255, 0, 255)), (O_ws, (0, 140, 255)), (ok & (np.nan_to_num(dist, nan=9) < TWL) & (np.nan_to_num(dist, nan=-9) > -TWL), (255, 120, 0))):
                 cn2, _ = cv2.findContours(mk_.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
                 cv2.drawContours(im, cn2, -1, col, 1)
             tl.append(im)
@@ -193,6 +205,7 @@ for who in WHO:
         #           is the iso-line d = TW on the lid wall (smooth in 3D);
         #   iris  = projected disc AND white;  lash = projected clay lid object (2D sdf), not white.
         sdL, sdO, sdI = sdf(LASH), sdf(O), sdf(((I_ - icy) ** 2 + (J_ - icx) ** 2) <= (dia / 2 * PPM) ** 2)
+        sdOw = sdf(O_ws | (O & above))      # 4b: below the corner line the white stops at the crease (watershed), above it the lash covers
 
         def fields(V, F):
             c = V[F].mean(1)
@@ -205,6 +218,10 @@ for who in WHO:
             # r3: inside the traced opening always white (a poor sphere fit -- his R eye r 2.37 -- cut ragged holes);
             # outside it white only ON the ball within OGROW (the ball under the lid edges); iris = projected disc in O
             fW = np.minimum(np.maximum(dv - TW, gO - OGROW), gO)
+            if resid < STRICT_R:
+                # 4b (coordinator): a GOOD sphere fit -> white ONLY on the ball (no "inside O always white"): the
+                # sculpted lower-lid rim rises off the sphere and stays skin; the iso-line dv = TWL is the crease
+                fW = np.maximum(dv - TWL, np.maximum(gO - OGROW, g(sdOw) - OWG))
             return vs, dict(white=fW, iris=np.maximum(g(sdI), gO), lash=g(sdL))
         for nm in ("white", "iris", "lash"):
             vs, fl = fields(V, F)
@@ -233,7 +250,7 @@ for who in WHO:
         newL[own] = v8.SKIN
         newL[own & (ff["lash"] < 0)] = v8.BLACK
         newL[own & (ff["white"] < 0)] = v8.WHITE
-        newL[own & (ff["iris"] < 0)] = v8.BLACK
+        newL[own & (ff["iris"] < 0) & ((ff["white"] < 0) | (resid >= STRICT_R))] = v8.BLACK   # 4b: iris only on the white ball
         # r4: the UNDERSIDE of the clay lid (faces looking down, off the ball): along the margin it projects inside the
         #     opening (was white), at the corners just outside the lash mask (was a skin loop under the lid tails) ->
         #     black: it is the lid object
@@ -243,8 +260,9 @@ for who in WHO:
         gOf = map_coordinates(sdO, [pi_, pj_], order=1, mode="nearest")
         # r5: ONLY beyond the opening corners, within 0.35 mm of the opening (r4 everywhere painted the down-facing
         #     serrations on the lid top: jagged teeth at yaw 0, REJECTED)
-        under = own & (dSf > 1.5 * TW) & ((fnr @ U) < -0.15) & (ff["lash"] < 0.30) & (newL != v8.BLACK) \
-            & samp(((J_ < xl) | (J_ > xr)) & (dO < 0.35))   # r6: dO < LIDLAT (whole tails) REJECTED: jagged teeth on the skin above the tails
+        under = (os.environ.get("S4E_R5", "0") == "1")   # 4b: r5 underside rule OFF (it made the flick under her L lid end)
+        under = under & own & (dSf > 1.5 * TW) & ((fnr @ U) < -0.15) & (ff["lash"] < 0.30) & (newL != v8.BLACK) \
+            & samp(((J_ < xl) | (J_ > xr)) & (dO < 0.35) & (I_ <= yline + CORNER_DN * PPM))   # r6: dO < LIDLAT (whole tails) REJECTED: jagged teeth on the skin above the tails
         # r7: OCCLUDED under the clay lid: a face lower (along the head normal) than the map surface at its pixel by
         #     > OCC mm, off the ball, whose pixel is in the lash mask grown 0.25 mm = the lid's underside / inner wall
         #     (the skin wedge under her lid tails seen at yaw 35-60).  Top-surface serrations are NOT occluded.

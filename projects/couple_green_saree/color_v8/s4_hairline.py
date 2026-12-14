@@ -24,6 +24,7 @@ PPM, HALF, BAND, SIG, VIS, EDGE = 50, 2.6, float(os.environ.get("S4H_BAND", "0.3
 WIN = {
     "bride_rtemple": ("bride", (23.5, -1.7, 176.9)), "bride_rtemple2": ("bride", (22.7, -3.2, 179.1)),
     "bride_top": ("bride", (16.1, -4.2, 182.9)),
+    "groom_fringe": ("groom", (-8.723, -15.562, 189.533)),   # 4b: the 2 notches at his fused strand tips (hair_edge)
     "groom_lsideburn": ("groom", (-14.5, -12.0, 185.3)), "groom_lside2": ("groom", (-15.6, -10.2, 186.4)),
 }
 ONLY = os.environ.get("S4H_ONLY", "").split(",") if os.environ.get("S4H_ONLY") else list(WIN)

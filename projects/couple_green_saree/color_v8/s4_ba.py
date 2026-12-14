@@ -1,7 +1,7 @@
 """color_v8 s4 before/after LIT close-ups for the owner: stage 3 (top row) vs stage 4 (bottom row), lit filament colours,
 plus the GREY clay of the same views (middle row) so the paint can be checked against the sculpt.
 usage: s4_ba.py OUT.jpg who u v half "yaw:elev,..." before.npz after.npz [--noframe]"""
-import sys
+import sys, os
 from pathlib import Path
 H = Path(__file__).resolve().parent
 sys.path.insert(0, str(H))
@@ -25,7 +25,7 @@ for k, path in enumerate(paths):
         row = []
         for yw, el in views:
             im, _ = lk.shot(p, half, yw + hd["yaw_deg"], el, W, mode=mode)
-            tag = ("stage3" if k == 0 else "stage4") if mode == "lit" else "clay"
+            tag = (os.environ.get("BA_TAGS", "stage3,stage4").split(",")[k]) if mode == "lit" else "clay"
             row.append(rv.label(im, f"{tag} {mode} y{yw:+.0f} e{el:+.0f} {W / (2 * half):.0f}px/mm"))
         rows.append(row)
 order = [rows[0], rows[2], rows[1]]          # stage 3 lit / stage 4 lit / clay

@@ -52,13 +52,19 @@ if run s3; then "$PY" $C/l1_lashends.py $W/s2final.npz $W/l1.npz
 #   C3 iris) -> his fringe strands black by thickness (s4_strands) -> her hairline crease min-cut windows (s4_hairline;
 #   his windows REJECTED: frame holes) -> final_s4.npz.  parts then read FINAL (default final_s4.npz once s4 ran).
 if run s4; then "$PY" $C/s4_frame.py $W/final.npz $W/s4_0.npz
-  S4_SIG=0.5 "$PY" $C/s4_brows.py $W/s4_0.npz $W/s4a.npz bride
-  "$PY" $C/s4_eyes.py $W/s4a.npz $W/s4b.npz bride          # groom eyes REJECTED (as-printed lash 0.856 -> 0.793)
+  S4_SIG=0.5 "$PY" $C/s4_brows.py $W/s4_0.npz $W/s4a0.npz bride      # 4b: OPEN_R 0.15 + skeleton main path (inner-end hook)
+  "$PY" $C/s4b_brow_specks.py $W/s4a0.npz $W/s4a.npz bride            # 4b: brow tail-end speck -> skin
+  "$PY" $C/s4_eyes.py $W/s4a.npz $W/s4b.npz bride   # groom eyes REJECTED (as-printed lash 0.856 -> 0.793); 4b: strict ball white, no r5
   "$PY" $C/s4_eyefill.py $W/s4b.npz $W/s4b2.npz
-  # s4_strands (his fringe tips black) REJECTED: hair_edge OK -> WARN (2 notches at the fused tips; caps variant worse)
-  cp $W/s4b2.npz $W/s4c.npz
-  S4H_ONLY=bride_rtemple,bride_rtemple2 "$PY" $C/s4_hairline.py $W/s4c.npz $W/s4d.npz   # bride_top: parting speck, dropped
+  # 4b: s4b_gwings.py (groom white off the ball -> skin) REJECTED: skin holes at both corners + skin gap lash|white at y45
+  # 4b: s4b_close.py (3D closing of her lid black) REJECTED: teeth on the lash top edge
+  S4S_CAPD=0 "$PY" $C/s4_strands.py $W/s4b2.npz $W/s4c0.npz groom     # 4b (coordinator): strand tips black, no caps
+  "$PY" $C/s4b_fringefill.py $W/s4c0.npz $W/s4c.npz groom             # 4b: enclosed skin under his strands -> black
+  S4H_ONLY=bride_rtemple,bride_rtemple2,groom_fringe "$PY" $C/s4_hairline.py $W/s4c.npz $W/s4d.npz   # + groom_fringe crease cut (4b)
   "$PY" $C/s4_done.py $W/s4d.npz $W/final_s4.npz; fi
+# s5 (whole-body leaks by the clay): s5_crease.py (s4_hairline generalised to any label pair, windows work/s5_windows.json
+# from the leak list) REJECTED 2026-12-14: edges more jagged at z110/z115/z136 and z150 alone turned a bead row red
+# (2.66 mm2) -> not in the chain (work/final_s5_REJECTED_*.npz).
 FINAL=${FINAL:-$( [[ -s $W/final_s4.npz ]] && echo $W/final_s4.npz || echo $W/final.npz )}
 if run parts; then rm -f $W/compact.npz $W/final_p.npz $W/soled.npz
   echo "parts from $FINAL"

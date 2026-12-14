@@ -136,20 +136,24 @@ def corr_s4hl(A):       # stage 4 s4_hairline: her three windows (HALF 2.6 mm sq
     m = np.zeros(len(A["c"]), bool)
     for p in ((23.5, -1.7, 176.9), (22.7, -3.2, 179.1)):
         m |= (A["per"] == 1) & (np.linalg.norm(A["c"] - np.asarray(p), axis=1) < 3.7)
+    # 4b: his groom_fringe window
+    m |= (A["per"] == 0) & (np.linalg.norm(A["c"] - np.asarray((-8.723, -15.562, 189.533)), axis=1) < 3.7)
     return m
 
 
 def corr_s4all(A):
-    return corr_s4brow(A) | corr_s4eye(A) | corr_s4hl(A)
+    return corr_s4brow(A) | corr_s4eye(A) | corr_s4hl(A) | corr_s4strand(A)
 
 
 if os.environ.get("FZ_SET") == "s4":
     STAGES = [("s4 frame mask (no paint)", "final.npz", "s4_0.npz", lambda A: np.zeros(len(A["c"]), bool)),
-              ("s4 her brows (clay ridge)", "s4_0.npz", "s4a.npz", corr_s4brow),
+              ("s4 her brows (clay ridge)", "s4_0.npz", "s4a0.npz", corr_s4brow),
+              ("s4b brow tail speck", "s4a0.npz", "s4a.npz", corr_s4brow),
               ("s4 eyes (both heads)", "s4a.npz", "s4b.npz", corr_s4eye),
               ("s4 eye enclosed-skin fill", "s4b.npz", "s4b2.npz", corr_s4eye),
-              ("s4 (strands rejected: copy)", "s4b2.npz", "s4c.npz", lambda A: np.zeros(len(A["c"]), bool)),
-              ("s4 her hairline windows", "s4c.npz", "s4d.npz", corr_s4hl),
+              ("s4b his strand tips (no caps)", "s4b2.npz", "s4c0.npz", corr_s4strand),
+              ("s4b his enclosed fringe skin", "s4c0.npz", "s4c.npz", corr_s4strand),
+              ("s4 hairline windows (+his fringe)", "s4c.npz", "s4d.npz", corr_s4hl),
               ("s4 whole: final -> final_s4", "final.npz", "final_s4.npz", corr_s4all)]
 FROZEN = {"eyes+lash (bride)": ("bride", 0, 6.5, -2.2, 1.6), "brows (bride)": ("bride", 0.3, 7.5, 1.6, 4.8),
           "lips (bride)": ("bride", 0, 3.6, -8.2, -5.9), "eyes (groom)": ("groom", 0, 6.5, -2.2, 1.6),

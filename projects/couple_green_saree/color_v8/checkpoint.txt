@@ -87,3 +87,48 @@ STAGE 4 final (~12:34): clay_check bride uncoloured 8.71 -> 7.56 mm2 (35 -> 29),
   black|white 0.034-0.066 mm, lid/brow tail skin|black 0.044-0.057 mm, separate iris discs = 'islands');
   qa regression red->skin 0.14 mm2 at z 37 (saree, NOT in final_s4: freeze 0 -> from the parts rebuild, to check).
   s5 whole-body pass NOT started (time box). No commits, no READY/export/gate.
+STAGE 4b CHECKPOINT FACES (~12:51), all in test files work/*_4b.npz, nothing shipped yet:
+  1 bride lower lid: s4_eyes STRICT (sphere resid < 0.05): white = on the ball only (dv < TWL 0.06) AND inside the
+    crease-traced opening below the corner line (no convex hull there); iris black only on the white ball.
+    Off-sphere white (dv>0.1) L 0.375 -> 0.107 mm2, R 0 -> 0; white L 3.206 -> 2.388, R 2.093 -> 1.664 mm2.
+  2 lash flick under her L lid end: r5 underside rule OFF + no lash below the corner line beyond the corners + near the
+    corners only the traced clay lid: flick gone (renders/s4probe/cornL3.jpg).  R outer-corner gap: 2D closing
+    (CLOSE_T 0.15) no visible change; 3D closing s4b_close.py REJECTED (teeth on the lash top edge, cornR5.jpg).
+    Brow inner-end hook: s4_brows OPEN_R 0.15 + skeleton longest path -> hook gone (browL4b.jpg).  Brow tail speck
+    0.0061 mm2 at u -7.18 v 1.28 -> skin (s4b_brow_specks.py).
+  3 groom fringe: s4_strands no caps (6.139 mm2 strand tips black) + s4b_fringefill (enclosed skin under strands
+    0.494 mm2) + s4_hairline window groom_fringe (crease min-cut, +0.640/-0.009 mm2): hair_edge OK, hairline wiggle
+    0.346 -> 0.272, notches>0.15: 1 (0.167 mm, gap between two strand tips), specks 1 -> 0.
+  next: 4 groom wings, chain + parts + checks, s5.
+STAGE 4b chain shipped to work/final_s4.npz (~12:50; stage-4 r3 kept as work/final_s4_r3.npz): run_v8.sh s4 block =
+  brows (OPEN_R) -> s4b_brow_specks -> s4_eyes (strict ball, r5 off, corner rules) -> eyefill -> s4_strands (no caps)
+  -> s4b_fringefill -> s4_hairline (+groom_fringe) -> s4_done; parts rebuilt (parts/, CHAIN_DONE).  fz_s4: 0.0000 mm2
+  outside corridors, 0 gold/green/red.  c8 bride white L/R 2.268/1.598 -> 1.790/1.338, ratio 1.419 -> 1.338, iris
+  ratio 1.217 -> 1.228, gaze diff -0.042 -> -0.052; IoU art eye/brow all up slightly.  Groom eyes (r1e) untouched.
+  REJECTED 4b: s4b_gwings (groom white off-ball -> skin: skin holes at both corners, gap lash|white), s4b_close (3D
+  closing of her lid black: teeth on the lash top).  Running: s4_all.sh checks, m6_s4b.sh as-printed, s5_crease.
+~13:00: as-printed 4b: bride lash 0.909 -> 0.931, brow 0.871 -> 0.846 (< 0.85 rule C!), hairline 0.937 -> 0.930;
+  groom lash 0.823 -> 0.834, brow 0.986 -> 0.987, hair 0.902 -> 0.901.  Cause: the 4b brow tracer (main-path tube) thinned
+  her brows (L w 0.608 -> 0.576, R 0.666 -> 0.652).  4c = s4_brows restore of the shaved outline (HOOK_D 0.10) + WMIN
+  tube on main path AND every branch of the hook-free pad: R w back to 0.666, L 0.578 (hook gone) -> work/final_s4_4c.npz,
+  m6_s4c.sh running.  item 5: qa_az regression = probe artefact (s3 parts vs themselves: bride 65 / groom 58 findings,
+  one probe = 0.14 mm2; one of them red->skin at z 38.8).  s5_crease.py (crease window, any label pair) REJECTED:
+  z110/z115/z136 edges more jagged, z150 alone turned the bead row red (2.66 mm2) -> work/final_s5_REJECTED_*.npz.
+~13:03 SHIPPED 4c: work/final_s4.npz = final_s4_4c (4b kept as work/final_s4_4b.npz; intermediates s4a0..s4d = the _4c copies).
+  as-printed 4c (check/m6_s4c, 4 heads, r3 -> 4c): bride lash 0.907 -> 0.931, brow 0.870 -> 0.854 (>= 0.85 OK), hair 0.937 -> 0.931,
+  worst missing lash run 0.85 -> 0.45 mm; groom lash 0.860 -> 0.835 (r1e lash band unchanged: slice-to-slice noise, 4b run gave
+  0.823 -> 0.834), brow 0.987 = 0.987, hair 0.912 -> 0.901.  hair_edge bride (he_quick): r3 brows wig 0.126 / 1 speck -> 4c 0.116 / 0.
+  off-sphere white (dv > 0.1) bride L 0.375 -> 0.110 mm2, R 0 -> 0.  leaks (4b parts): groom 15 -> 15, bride 27 -> 25.
+  parts rebuild + s4_all.sh on the 4c parts running (check/s4c_parts.log, check/s4_all.log).  Renders s4b_ba_* and r_lit s4b re-made on 4c.
+  first m6_s4c try with the bride alone misaligned (rot -171, agree 81 %): kept as check/m6_s4c_try1_misaligned, not a result.
+~13:20 STAGE 4b FINAL (4c shipped in work/final_s4.npz + parts/): fz 0.0000 mm2 outside corridors at every stage (total 29.016,
+  gold/green/red 0).  leaks >= 0.5: groom 15 -> 15, bride 27 -> 25 (z35 skin->green island + strand gone).  clay_check groom uncol
+  15 -> 14 (15.10 -> 15.06 mm2), spill 47 -> 48, offcrease 18 -> 17; bride uncol 29 -> 27 (7.56 -> 7.34), spill 60 -> 59, offcrease 16 = 16.
+  hair_edge parts: groom hairline wig 0.266 -> 0.272, notches 0 -> 3 (1 over 0.15: 0.167 mm at [-9.78,-13.96,188.78] part = gap
+  between two clay strand tips); bride hairline 0.171 = 0.171, brows wig 0.123 -> 0.116, specks 1 -> 0.  c8 groom identical.
+  qa_az face spots: groom 29 -> 30 (6 clay-uncoloured fringe spots GONE; new: 3 jagged 0.02-0.06 mm on the strand tips, 1 thin black
+  0.093 mm x 0.36 mm at [-9.90,-14.08,188.55], 3 regression = the deliberate tip edits), bride 34 -> 32 (L-eye corner island + 3 eye
+  spots gone; 2 new roughness 0.021 / 0.026 mm at the L eye).  regression lock FAIL = probe artefact (self-compare ~9 mm2).
+  OPEN: R outer-corner notch (y-60), L brow tail 0.3-0.4 mm short of the clay ridge end (grey dot in lit y35/y60), rim white at the
+  outer corner seen from e-35, groom fringe 0.093 mm black sliver (e+30) + y-35 wedge + 0.167 mm notch, groom wings (rejected),
+  s5 whole body (s5_crease rejected), bride hairline IoU 0.739 -> 0.726.
