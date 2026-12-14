@@ -536,3 +536,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   2. both eyes, above, below and at the namam tip. Our reading: white only on the eyeball, lid rims in skin, a skin gap between the namam tip and the eyes;
   3. a broken white/orange crescent on the outer-left serpent hood.
   These go to round r2, fixing only those spots.
+- 2026-12-14 ~21:35 saint: "No base for this there already base in art right". No separate A1 base: the plinth in the art IS the base, and the 7 mm slab goes back onto the saint. Parts are now saint (with the full plinth), serpent fan, and pot (on the serpent plate).
+  Asked about resin-kit connectors (owner photo: square peg and socket). Answered: yes, on the saint|serpent and saint|pot joints (filament pins in holes, because the saint prints tilted), via one reusable script. Waiting for the go-ahead.
