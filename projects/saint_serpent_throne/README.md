@@ -61,3 +61,7 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
   - `renders/option_B_gold_borders.png`: plain gold borders, gold marigolds, no leaves. Saint part: skin / orange / gold / white, plus 1 pause above the shoulders (gold -> black pupils).
 - Serpent part (both options): Black / Orange / White, 3 heads, 0 stops. Seat (Dark Brown): printed as the base on the A1.
 - The counts come from the art. Re-check them on the Tripo model with the height scan at the print tilt.
+
+## Art round 7: gold pot added to both options (owner circled the kamandalu in the earlier art)
+- `renders/option_A_red_borders_pot.png`, `renders/option_B_gold_borders_pot.png` (ChatGPT, from `input/owner_pot_ref.jpg`).
+- Pot = Silk Gold. In option A the robe has no gold, so print the pot as its own small single-colour part and glue it onto the seat. That keeps the saint at 4 heads. In option B it can print with the saint, or separately.
