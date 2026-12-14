@@ -95,11 +95,19 @@ def cmd_run(a):
             print(f"{n}: FAILED (exit {r.returncode}), see {work / a.name / (n + '.log')}", flush=True); continue
         wait_ram()
         P = CP.load_part(str(cache / f"{n}.npz"))
-        Lp = np.load(out)["l"].astype(np.int64)
-        if len(Lp) != len(P.L):
-            print(f"{n}: FAILED, {len(Lp)} faces out vs {len(P.L)}"); continue
+        zo = np.load(out)
+        Lp = zo["l"].astype(np.int64)
         ign = P.extra["ignore"].astype(bool) if "ignore" in P.extra else None
-        rep = ES.score(P, P.L, Lp, ign, zones[n]); rep.update(name=n, method=a.name, seconds=secs, faces=int(len(Lp)))
+        Lt = P.L
+        if len(Lp) != len(P.L):
+            # a method that CUTS triangles must say where each new face came from: parent (-> the input faces)
+            if "parent" not in zo.files or int(zo["parent"].max()) >= len(P.L):
+                print(f"{n}: FAILED, {len(Lp)} faces out vs {len(P.L)} and no usable parent array"); continue
+            par = zo["parent"].astype(np.int64)
+            from qa_az.core import Part
+            Lt = P.L[par]; ign = ign[par] if ign is not None else None
+            P = Part(zo["v"].astype(np.float64), zo["f"].astype(np.int64), Lt)
+        rep = ES.score(P, Lt, Lp, ign, zones[n]); rep.update(name=n, method=a.name, seconds=secs, faces=int(len(Lp)))
         js.write_text(json.dumps(rep, indent=1))
         print(f"{n:12s} {secs:6.0f} s | " + " | ".join(f"{k} F@0.2 {rep[k]['F@0.2']:.3f} F@0.4 {rep[k]['F@0.4']:.3f} regions "
                                                         f"{rep[k]['region_acc_renamed']:.3f}" for k in ("all", "face", "body")), flush=True)

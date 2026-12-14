@@ -3340,3 +3340,13 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - MediaPipe landmarks on texture renders of our own models: face found 6/6 (semi-real and Pixar); eyes 89-100 % right, lips right, semi-real brows located (63-76 %), Pixar brows NOT (0-41 %). Landmarks = locator, not edge.
 - Roles (owner): Fable builds and improves, Opus 5.5 agents run and report. Running: Opus face-injection runs on saree bride / saree groom / football; Opus survey of the proven per-job face scripts.
 - Next: shared face-edge kit = landmark locator -> clay relief / designed smooth line -> conforming cut -> check paint == design (plan in docs/PERFECT_COLOUR_ROADMAP.md, section "2026-12-15 results").
+
+## 2026-12-15 night: perfect colouring, scoreboard + negative results (owner asleep; "keep working", "log everything so another agent can continue")
+- HANDOFF FILE: `docs/perfect_colour/README.md` (how to continue, tools, what is dead). Numbers: `scripts/qa/CHECKPOINT_perfect_colour.txt` checkpoints 4-6+.
+- Checker today: wrong_colour catches 72 of 206 injected face faults (35 %) on 4 accepted figurines; accepted models carry 29-127 printable findings each.
+- NEW scoreboard: `scripts/qa/edge_score.py` + `scripts/qa/colour_bench.py` (edges and regions only, colour names ignored).
+  First pass (auto_colour rule), F@0.2 mm, 12 figurines (family not run): whole 0.587, face 0.549. Worst cgs_bride 0.254, cgs_groom 0.321; best white_tee 0.794.
+- DEAD: edge_lock as a blind repair tool (snap and texture variants add more wrong paint than they remove; texture variants damage an accepted face by 69-102 mm2). Kept: smoothing only.
+- DEAD: generic clay signals for face edges (crease / relief gradient: 1-24 % of accepted face-edge length above the 90th percentile; proud-ness AUC 0.5-0.78).
+- First-pass error is 96-99 % whole wrong pieces >= 5 mm2, not edge shifts.
+- Running / next: learned edge price (`scripts/ml/edge_model.py`, leave-one-figurine-out) in the bench; bench the existing `face_trace.py`; family run alone.
