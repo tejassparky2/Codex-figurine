@@ -40,3 +40,13 @@ Our notes (2026-12-14):
   - I, gaze measured from the fitted iris ellipse, not the clipped centroid;
   - Z, evidence completeness;
   - the circle-replay methodology in section 5.
+
+## ChatGPT round 3 (2026-12-14 afternoon): `Clay_QA_Python`
+- Full text: `docs/brainstorm/chatgpt_round3_2026-12-14.md`. Code unpacked locally in `external/chatgpt_round3/` (git-excluded), 1,255 lines of pure numpy/scipy. Its 10 tests PASS on this PC (I ran them myself).
+- Modules: relief.segment (quadratic base fit with IRLS, multiscale relief, 7 masks), eye (soft-L1 sphere fit, crease DP for the top and bottom lid paths, lower rim stays skin), snake (DP surface snake with pinned ends, square or taper caps), review (measure = paint-follows-clay with signed offsets; cut_gate = parent-relative sliver gate), locks.
+- Key advice:
+  - replace the global Q > 0.01 gate with a parent-relative one: keep the 5,470 inherited slivers, reject only new ones;
+  - never crop a sculpted feature to a width rule;
+  - check against SEMANTIC masks, not all black;
+  - the outer lid foot is uncertain and comes with flags.
+- Being trialled on the real heads (stage 3 vs 4c) alongside Gemini's toolkit.
