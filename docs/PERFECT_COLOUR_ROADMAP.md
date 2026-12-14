@@ -1,0 +1,57 @@
+# Roadmap to a near-perfect automatic colouring tool (2026-12-15)
+
+The owner asked: "make a perfect tool, a perfect colour model, using the Tripo textures, the clay geometry, the art and all available resources".
+
+**Measure of success:** owner review rounds per job. Today a job takes 3-5 rounds of circles. Target: 1 round with no circles. Every milestone below is scored on held-out figurines (leave-one-figurine-out), against today's tools, in numbers.
+
+## What each source is good for
+
+| Source | Tells us | Weak at |
+|---|---|---|
+| **Approved art** (front, often back) | WHICH colour each part should be: the customer's design (gold borders, Pixar eyes, plain clothes) | hidden and side areas; it is a 2D picture, not aligned to the model |
+| **Clay / sculpt geometry** | WHERE every edge goes: creases, grooves, part boundaries | which colour a part is |
+| **Tripo texture** | a colour guess for every triangle, including the sides and back | shadows, bleed across edges, colours that differ from the design (gold shown as skin) |
+| **Rules** (RULES.md, PROVEN_METHODS) | designed features: eye construction, flat bindi, borders, 0.4 mm minimum | only cover what has been written down |
+| **Owner history** (circles, repaints, accepted rounds) | what "wrong" looks like to the owner | small amount of data (a few dozen corrections) |
+
+ML stage 1 (2026-12-15) learned from the texture and geometry only. It matched today's tools but could not beat them. It fails exactly where the final colours come from the ART: the gold on the couple bride (cgs bride 62 %) and the family (50 %). The art is the missing input.
+
+## The design
+
+```
+art (front + back) --camera fit--> art colour per triangle ---.
+Tripo texture -------------------> texture colour per triangle -+--> colour belief per triangle
+rules / palette -----------------> allowed colours, designs  --'          |
+                                                                          v
+clay geometry --> sculpted parts (crease-bounded regions + SAM 2 parts) --> ONE colour per part (vote)
+                                                                          |
+                                     edges snapped to creases (graph cut) + designed eyes/teeth/borders
+                                                                          |
+                                     print-resolution cleanup (0.4 mm, specks, pause plan)
+                                                                          |
+                     checks: wrong_colour + render-vs-art per part + learned fault ranker
+                                                                          |
+                         owner review -> circles and repaints saved automatically as training data
+```
+
+## Milestones, in order
+
+| # | Step | How | Target (held out) | Effort |
+|---|---|---|---|---|
+| **M1** | **Art onto the model** | Fit the art camera to a render of the model: silhouette + face landmarks, solve the pose and the lens. Project the art colours onto the visible triangles; the back art onto the back; mark hidden triangles "art unknown". Add this as a feature to the stage 1 model | cgs bride 62 -> 85 %, family 50 -> 80 %; mean 0.908 -> 0.95 | 1 day, local |
+| **M2** | **One colour per sculpted part** | Split the clay into crease-bounded regions. Each region takes its colour by a weighted vote (art > texture where the art sees it). This is the owner's rule, "art decides which colour, clay decides the edge", applied directly | printable wrong regions halved; boundary p95 < 0.5 mm | 1 day |
+| **M3** | **Small parts** (eyelids, notches, stripes) | Codex round 3: SAM 2 on 12-24 rendered views, lifted to the mesh (commercial licence). Plus the shared designed-feature tools for eyes, teeth and bindi | eyelid recall 4 % -> 60 %+; the circled notch caught | Codex, 1 round |
+| **M4** | **Fault finder v2** | Add an art-vs-model disagreement per part, and the SAM-part edges, to the ranker. Train on all owner circles and repaints | football >= 8/16, bride >= 80 % at today's budget; precision good enough to be a gate | 1 day |
+| **M5** | **Data loop** | Every job saves each round, the circles and the repaints automatically (keep-all-rounds). The owner adds painted MakerWorld 3MFs together with their pictures (licence checked) | +1 labelled figurine per job, automatically | ongoing |
+| **M6** | **Own neural net** | Only if M1-M4 plateau: train a model on the art + texture + geometry together, on vast.ai (cost OK first) | beats M1-M4 on held out | later |
+
+## Who does what
+- **Claude (this repo):** M1, M2, M4, M5 in the shared tools (`auto_colour.py`, `wrong_colour.py`, `scripts/ml/`). No per-model code.
+- **Codex (blind, own code):** M3 (SAM 2), plus an independent check of M1's art-camera fit on the same figurines.
+- **Owner:** approves the art and the Tripo spends; picks the MakerWorld files; circles stay the ground truth.
+
+## Rules that hold throughout
+- An ML or new step becomes the default only when it beats today on held-out figurines. Show the numbers, including where it is worse.
+- Never train on remapped jobs (teal: the art showed teal, the print used Army Green) unless the remap is declared in JOB.yaml.
+- Print resolution is the bar (0.4 mm nozzle / 0.16 mm layer).
+- Keep every round.
