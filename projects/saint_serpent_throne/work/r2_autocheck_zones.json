@@ -1,0 +1,26 @@
+{
+ "fix_saint:eyes": {
+  "all": 0,
+  "ge_0.5mm2": 0
+ },
+ "fix_saint:lap": {
+  "all": 53,
+  "ge_0.5mm2": 1
+ },
+ "r2c_saint:eyes": {
+  "all": 0,
+  "ge_0.5mm2": 0
+ },
+ "r2c_saint:lap": {
+  "all": 23,
+  "ge_0.5mm2": 2
+ },
+ "clean_serpent:hoods": {
+  "all": 147,
+  "ge_0.5mm2": 17
+ },
+ "r2c_serpent:hoods": {
+  "all": 116,
+  "ge_0.5mm2": 14
+ }
+}

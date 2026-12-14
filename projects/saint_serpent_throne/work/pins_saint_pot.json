@@ -1,0 +1,78 @@
+{
+ "A": "r2f_saint.npz",
+ "B": "r2f_pot.npz",
+ "names": [
+  "saint",
+  "pot"
+ ],
+ "hole_d_mm": 2.0,
+ "depth_each_mm": 5.0,
+ "wall_mm": 1.2,
+ "chamfer_mm": 0.3,
+ "segments": 64,
+ "joint_area_mm2": 340.5,
+ "axis_B_off_A": [
+  -0.6449,
+  0.6319,
+  0.43
+ ],
+ "assembly_direction_B_onto_A": [
+  0.6449,
+  -0.6319,
+  -0.43
+ ],
+ "joint_area_facing_against_axis_pct": 5.42,
+ "joint_normal_angle_to_axis_deg_p50_p95": [
+  74.4,
+  90.8
+ ],
+ "slide_overlap_mm3": {
+  "0.5mm": 0.055,
+  "2.0mm": 0.0
+ },
+ "separable_along_axis": true,
+ "candidates_aligned_and_two_sided": 172,
+ "candidates": 814,
+ "feasible": 130,
+ "A_check": {
+  "faces": 1182406,
+  "bodies": 1,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "status": "Error.NoError",
+  "volume_mm3": 287158.8,
+  "removed_mm3": 16.31,
+  "visible_faces_relabelled": 0
+ },
+ "B_check": {
+  "faces": 65890,
+  "bodies": 1,
+  "open_edges": 0,
+  "nonmanifold_edges": 0,
+  "status": "Error.NoError",
+  "volume_mm3": 2910.1,
+  "removed_mm3": 15.67,
+  "visible_faces_relabelled": 0
+ },
+ "pins": [
+  {
+   "at": [
+    -28.467,
+    1.882,
+    44.467
+   ],
+   "A_fit_radius_mm": 0.9999,
+   "A_hole_length_mm": 6.325,
+   "B_fit_radius_mm": 0.9998,
+   "B_hole_length_mm": 5.976,
+   "axis_offset_A_vs_B_mm": 0.0001,
+   "min_wall_mm": 1.292,
+   "A_side_in_A_pct": 100.0,
+   "B_side_in_B_pct": 100.0,
+   "joint_normal_dot_axis": 0.608,
+   "dilated_hole_outside_union_mm3": 0.0,
+   "result": "PASS"
+  }
+ ],
+ "result": "PASS"
+}

@@ -1,0 +1,62 @@
+{
+ "eyes": [
+  {
+   "pupil_centre_xz": [
+    -3.79,
+    117.85
+   ],
+   "corners_x": [
+    -7.8,
+    -0.06
+   ],
+   "upper_lid_pts_rms": [
+    74,
+    0.064
+   ],
+   "lower_lid_pts_rms": [
+    57,
+    0.066
+   ],
+   "almond_h_at_pupil_mm": 2.04
+  },
+  {
+   "pupil_centre_xz": [
+    4.32,
+    117.86
+   ],
+   "corners_x": [
+    1.03,
+    7.63
+   ],
+   "upper_lid_pts_rms": [
+    63,
+    0.062
+   ],
+   "lower_lid_pts_rms": [
+    65,
+    0.056
+   ],
+   "almond_h_at_pupil_mm": 2.14
+  }
+ ],
+ "stem_window_x": [
+  -1.99,
+  2.52
+ ],
+ "gap_rule_mm": 0.65,
+ "hidden_zone_verts": 3210,
+ "white_specks_to_skin_mm2": 0.029,
+ "white_pieces_mm2": [
+  126.21,
+  4.92,
+  3.56,
+  3.38,
+  3.22
+ ],
+ "cut_faces": 682,
+ "zone_faces": 12410,
+ "eye_white_mm2": 15.07,
+ "white_in_zone_before_mm2": 94.15,
+ "white_in_zone_after_mm2": 38.07,
+ "min_gap_eye_white_to_namam_mm": 0.641
+}

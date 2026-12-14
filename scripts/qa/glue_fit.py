@@ -10,14 +10,66 @@ Reports, and FAILS (exit 1) when:
     next to the coincident glue caps and false negatives on self-crossing Tripo meshes (push_out.py looked clean by it
     and still overlapped 3.8 mm3).  Fix that worked (couple green saree 2026-12-14, 4.25 -> 0.08 mm3):
     color_v8/ready/carve.py B.npz A_recessed.npz OUT.npz (B minus A, A's caps recessed 0.04 mm), keep the largest body.
-usage: glue_fit.py A.npz B.npz [--json out.json]"""
+usage: glue_fit.py A.npz B.npz [--json out.json]
+       glue_fit.py A.npz B.npz C.npz ... [--pairs] [--json out.json]     (3+ parts, or --pairs: PAIRWISE mode)
+PAIRWISE mode (split into 3+ parts, e.g. saint | serpent fan | pot, 2026-12-14): every pair is checked by the exact
+boolean (overlap <= 0.5 mm3) and, where the pair shares a joint (caps of A within 1 mm of caps of B), the cap gap
+(p95 <= 0.05 mm). No one-floor rule (parts of one assembly may print on different plates) and no ray test (it ran out
+of memory on 1 M-face parts and is only a locator). A pair with no facing caps is reported as "no joint".
+--slide adds the ASSEMBLY test per joint (scripts/f1/pin_holes.py slide_search): the exact overlap after moving B 2 mm
+over a sphere of directions; FAIL when no direction is free (> 0.5 mm3). Zero overlap at rest does NOT mean the parts
+can be put together: saint|serpent r1 passed overlap 0.000 and still overlaps >= 269 mm3 in every direction (strands
+half-buried in channels of the saint's back, 448 of 2133 mm2 of the joint faces against the best axis).
+names: --names saint,serpent,pot (default: file stems)."""
 import sys, json, argparse
 import numpy as np, trimesh
 from scipy.spatial import cKDTree
 
-ap = argparse.ArgumentParser(); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("--json")
-ap.add_argument("--tol", type=float, default=0.1)
+ap = argparse.ArgumentParser(); ap.add_argument("parts", nargs="+"); ap.add_argument("--json")
+ap.add_argument("--tol", type=float, default=0.1); ap.add_argument("--pairs", action="store_true")
+ap.add_argument("--names"); ap.add_argument("--slide", action="store_true")
 arg = ap.parse_args()
+if len(arg.parts) < 2: ap.error("give at least two parts")
+if len(arg.parts) > 2 or arg.pairs:
+    import itertools, os
+    import manifold3d as m3
+    names = arg.names.split(",") if arg.names else [os.path.splitext(os.path.basename(p))[0] for p in arg.parts]
+    Z = {n: np.load(p) for n, p in zip(names, arg.parts)}
+    mk = lambda z: m3.Manifold(m3.Mesh(vert_properties=np.array(z["v"], np.float32, order="C", copy=True),
+                                       tri_verts=np.array(z["f"], np.uint32, order="C", copy=True)))
+    M = {n: mk(z) for n, z in Z.items()}
+    rep = {"mode": "pairwise", "parts": dict(zip(names, arg.parts))}; fails = []
+    for n, m in M.items():
+        rep[f"{n}_status"] = str(m.status()); rep[f"{n}_volume_mm3"] = round(m.volume(), 1)
+    capc = {n: z["v"][z["f"][z["cap"].astype(bool)]].mean(1) if z["cap"].astype(bool).any() else np.zeros((0, 3)) for n, z in Z.items()}
+    for a, b in itertools.combinations(names, 2):
+        ov = abs((M[a] ^ M[b]).volume()); r = {"overlap_mm3": round(ov, 4)}
+        if ov > 0.5: fails.append(f"{a}|{b} overlap {ov:.2f} mm3 (exact boolean)")
+        if len(capc[a]) and len(capc[b]):
+            for x, y in ((a, b), (b, a)):
+                Vb, Fb = Z[y]["v"].astype(float), Z[y]["f"].astype(np.int64)[Z[y]["cap"].astype(bool)]
+                near = cKDTree(capc[y]).query(capc[x], distance_upper_bound=1.0)[0] < 1.0
+                if not near.any(): continue
+                Vx, Fx = Z[x]["v"].astype(float), Z[x]["f"].astype(np.int64)[Z[x]["cap"].astype(bool)][near]
+                pv = np.unique(Fx)
+                d = trimesh.proximity.closest_point(trimesh.Trimesh(Vb, Fb, process=False), Vx[pv])[1]
+                r[f"{x}_cap_to_{y}_cap_mm"] = {"faces": int(near.sum()), "median": round(float(np.median(d)), 4), "p95": round(float(np.percentile(d, 95)), 4)}
+                if np.percentile(d, 95) > 0.05: fails.append(f"{x} cap does not meet {y} cap (p95 {np.percentile(d, 95):.3f} mm)")
+        if not any(k.endswith("_cap_mm") for k in r): r["joint"] = "no joint"
+        elif arg.slide:
+            # assembly test: is there a direction in which the parts come apart? (exact overlap after a 2 mm move)
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "f1"))
+            from pin_holes import slide_search
+            bd, bov, top = slide_search(M[a], M[b])
+            r["slide_best_dir"] = [round(float(x), 4) for x in bd]; r["slide_overlap_mm3_at_2mm"] = round(bov, 3)
+            r["slide_top5"] = top
+            if bov > 0.5: fails.append(f"{a}|{b} cannot be assembled: every direction overlaps >= {bov:.2f} mm3 after a 2 mm slide (undercut joint)")
+        rep[f"{a}|{b}"] = r
+    rep["fails"] = fails; rep["result"] = "FAIL" if fails else "PASS"
+    print(json.dumps(rep, indent=1))
+    if arg.json: json.dump(rep, open(arg.json, "w"), indent=1)
+    sys.exit(1 if fails else 0)
+arg.a, arg.b = arg.parts
 P = {"A": np.load(arg.a), "B": np.load(arg.b)}
 rep = {"A": arg.a, "B": arg.b}; fails = []
 fl = {k: float(z["v"][:, 2].min()) for k, z in P.items()}

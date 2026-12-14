@@ -4,3 +4,16 @@ saint_serpent_throne worker checkpoint ~21:10 (30 min)
 - Geometry (slices): fan slab behind (y +17..+29 at 150), touches the head back + upper back; serpent strands are free columns at mid height, rest on the cushion back and plinth. Pot at x -37, free except its foot/side against the cushion. Plinth brown up to ~z 30; robe hems hang over the plinth front.
 - Split plan: Voronoi (distance-field) partition serpent seeds vs saint seeds inside a back box -> marching cubes -> manifold3d M∩R / M−R (exact, shared cut surface = 0 overlap); same for the pot; base = horizontal plane cut under the lowest hem.
 - Next: split, per-part graph-cut labels, cleanup/autocheck, pause plan, renders.
+
+r2 checkpoint ~20 min (owner r1 review: "Not bad at all just few fixes"; 3 circled spots, change only those)
+- Looked at all 3 spots (look/r1b_lapwide.jpg, r1b_eyes.jpg, r1b_hoods2.jpg).
+- Lap: the lower hand's long fingertips + the other hand's curled fingertips are orange (texture bleed). Plan: 2-label
+  skin/orange graph cut in the lap box, concave creases cheap, weak orange prior near the hand -> boundary on the
+  finger/robe crease.
+- Eyes: white = eyeball sphere fit (pupil + grow, d < 0.08 mm) + namam (white minus eyeball, opened 0.4 mm to drop the
+  thin lid rims) kept >= 0.7 mm from the eyeball; one scalar field + conforming_cut for smooth edges; pupils kept.
+- Hoods: outer-left crescent junction broken; zooming all 7 next.
+
+r2 done (~22:00): lap + eyes + 7 hoods fixed, plinth merged (1 body), pause plan 2 stops (-45: 50.6-54.7, 90.3-103.6),
+glue_fit pairwise PASS on overlap but --slide FAILS saint|serpent (257 mm3 at 2 mm: saint wedges inside strands);
+pot pin PASS; serpent pins held. Notes: NOTES_r2.txt.

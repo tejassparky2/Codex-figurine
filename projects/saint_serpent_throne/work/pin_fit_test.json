@@ -1,0 +1,23 @@
+{
+ "coupon": "../models/pin_fit_test.stl",
+ "faces": 2552,
+ "volume_mm3": 3457.8,
+ "bbox_mm": [
+  30.0,
+  24.0,
+  6.0
+ ],
+ "holes_mm": [
+  1.9,
+  2.0,
+  2.1
+ ],
+ "notches": "1/2/3 notches on the front edge = 1st/2nd/3rd hole size",
+ "depth_mm": 5.0,
+ "chamfer_mm": 0.3,
+ "bodies_open_nonmanifold": [
+  2,
+  0,
+  0
+ ]
+}

@@ -1,0 +1,78 @@
+saint_serpent_throne r2 (owner r1 review "Not bad at all just few fixes" + "No base for this" + "Ok add but should fit perfectly")
+All at 150 mm. Renders only: no READY, no slicing, no commit (coordinator commits).
+
+CHAIN (work/)
+  r2_fix.py                 final_saint -> r2_saint (lap hands); final_serpent -> r2_serpent_pre (7 hood rows)
+  r2_eyes.py r2_saint.npz r2e_saint.npz [GAP=0.65]   eyes (clay traced) -> r2e_saint
+  r2_merge.py r2e_saint.npz final_base.npz lab_base.npz r2m_saint.npz   plinth back on (exact union)
+  cp r2_serpent_pre.npz r2m_serpent.npz
+  s4_cleanup.py --src r2m --dst r2c saint serpent     shared colour_cleanup + autocheck (report only)
+  r2f_* = r2c_* + cap arrays; r2f_pot = final_pot + cap
+  scripts/qa/glue_fit.py r2f_saint r2f_serpent r2f_pot --names saint,serpent,pot --slide --json glue_fit_r2.json
+  scripts/f1/pin_holes.py r2f_saint r2f_pot r2p_saint r2p_pot --n 1 --axis=-0.6449,0.6319,0.43 --names saint,pot
+  r2final_saint = r2p_saint (pot pin), r2final_serpent = r2f_serpent (NO pins: joint not separable), r2final_pot = r2p_pot
+  s5_plan.py r2final ; glue_fit.py r2final_* (overlap) ; s8_renders.py r2final r2 serpent,pot,saint
+  r2_look.py final_saint final_serpent r2final_saint r2final_serpent r2final_pot pins_saint_pot.json pins_saint_serpent.json
+  pin_holes.py --coupon ../models/pin_fit_test.stl
+
+1 LAP HANDS: 2-label skin|orange alpha expansion in the lap box (|x|<16, z 46-62, y<-6): hand skin kept (5 x area to
+  change), orange within 4 mm of the hand skin free with a weak orange prior (0.15 / mm2), pairwise 3 x crease weight
+  (concave creases cheap) -> boundary on the finger|robe crease. 111.1 mm2 orange -> skin, 0 skin -> orange. Both lap
+  hands (the long lower hand's fingertips + thumb, the curled hand's fingertips) all skin. Autocheck lap box: 53 -> 23
+  findings (>= 0.5 mm2: 2, both 0.5-0.7 mm2 strands on the robe fold edge, one existed in r1).
+2 EYES (clay traced, no texture for the eyeball edge): front height map 40 px/mm; per eye a column scan from the pupil
+  edge to the first lid-rim ridge of the clay high-pass (sigma 0.45 mm); crease = the valley before the ridge;
+  upper/lower lid = parabola fits (rms 0.056-0.066 mm, 57-74 points per lid); almond = between them. Eye white = almond
+  minus pupil, cut back >= 0.65 mm from the namam. Namam = r1 white, minus a 0.55 mm lid-rim band round the almond,
+  only where the clay is raised (high-pass sigma 0.8 mm > 0) within 2.4 mm of the eyes; between the pupils (stem
+  window x -1.99..2.52) the namam is the raised white (the V tip lies OVER the almonds' inner corners). One field
+  S = max(eye, namam sdf), Gaussian 0.03 mm, sampled at the vertices; hidden / grazing vertices (3210: V side walls,
+  eye corners edge-on) get the harmonic extension of the visible ones; pipeline/conforming_cut.split on S = 0.
+  Pupils unchanged (black faces never relabelled). White specks < 0.3 mm2 near the eyes -> skin (0.029 mm2).
+  Result: eye whites 4 pieces 3.2-4.9 mm2 (15.1 mm2), namam one piece, skin gap eye white -> namam min 0.641 mm
+  (owner >= 0.6), white in the eye zone 94.2 -> 38.1 mm2, lid rims skin. Almond corners x: L -7.80 / -0.06,
+  R 1.03 / 7.63 (inner ends are cut by the namam gap).
+  FAILED on the way: (a) eyeball sphere fit (pupil + grown, d < 0.08 mm): the lid rims sit on the same sphere at the
+  corners -> white stayed on the rims; (b) radial rays from the pupil + 6-harmonic low-pass: corners cut off, white only
+  0.3-1 mm beside the pupil; (c) cubic lid fits: outer corners 1 mm wrong (L -8.77, R 7.02, a white flag past the
+  left corner); (d) almond from distance only: the V tip (over the inner corners) turned skin; (e) front projection
+  for every vertex: white streaks on the V side walls and eye corners at yaw 35 (fixed by the harmonic extension).
+3 HOOD CRESCENTS (all 7 rows): 3-label black|orange|white alpha expansion in a box per row (|x - X| < 7.5,
+  z from zc-11.5 to zc+6.5: crescents + the stripe tips = the junction), unary = area if the label changes,
+  pairwise 1.5 x crease weight. 139.5 mm2 changed (per hood 27.1 / 17.2 / 16.1 / 25.9 / 17.0 / 23.7 / 17.1). Outer-left
+  hood: notch and the orange/white flakes at the junction gone; crescent white above, orange below on every row.
+  Still in r1 state (not asked): small sawtooth (~0.07 mm) on the long stripes' white|orange edges.
+  Autocheck hood boxes: 147 -> 116 findings, >= 0.5 mm2: 17 -> 14 (strands along stripe edges seen at grazing angles).
+CLEANUP + AUTOCHECK (shared, protect boxes on the eyes): saint 0.1 mm2 changed, 305 findings (r1 337), outer >= 0.5:
+  18 (r1 21). serpent 0.0 mm2 changed, 269 findings (r1 300), >= 0.5: 39 (r1 42).
+
+BASE MERGE (owner "No base for this there already base in art right"): exact manifold3d union of r2e_saint and the
+  r1 7 mm slab (both from the one Tripo mesh): 1 body, 0 open / 0 non-manifold edges, volume 287,175.1 = saint + slab
+  (no gap, no overlap), 0 cap faces left at z 7, z 0 .. 130.85. Plinth bottom is Tripo's: NOT flat within 1 mm
+  (74 mm2 within 0.05 mm of z 0, 431 within 0.2, 2,631 within 0.5, 4,638 within 1.0). OPEN: flatten before READY
+  (plane cut at z 1.0 = 149 mm total, or press the bottom 1 mm to z 0) -> owner's choice.
+PAUSE PLAN (saint with the full plinth, s5_plan.json): -45: 2 stops, windows 50.58-54.68 and 90.25-103.56 mm
+  (T1 brown -> white, T4 red -> black), max 4 colours at one height. 0: 2 stops, 25.80-27.19 and 101.78-116.28.
+  serpent plate (serpent + pot): 0 stops at -45 and 0.
+GLUE FIT (scripts/qa/glue_fit.py, new PAIRWISE mode): saint|serpent overlap 0.000 mm3, caps p95 0.000; saint|pot 0.000,
+  p95 0.000; serpent|pot no joint. NEW --slide assembly test: saint|pot comes apart along (-0.645, 0.632, 0.430)
+  (0.000 mm3 after 2 mm). saint|serpent CANNOT BE ASSEMBLED: best direction (0.186, 0.927, 0.325) still overlaps
+  257.5 mm3 after a 2 mm slide (118.1 after 0.5 mm). Cause (renders/r2_joint_slices.png, slices z 84.9 / 70.1 / 55.9
+  / 24.3): the r1 Voronoi split left SAINT wedges inside serpent strands (strand cross-sections hold a rust wedge) and
+  a strand wrapping a saint ridge; 448 of 2,133 mm2 of the joint faces against the axis. The r1 check (overlap only)
+  could not see this. Needs a re-split of those strand regions (wedges -> serpent) before pins or glue: decision for
+  the coordinator / owner (it moves seams and may put saint colours on the serpent part).
+PINS (scripts/f1/pin_holes.py, new shared tool; 64-gon hole 2.0 mm, 5 mm each side, chamfer 0.3, wall 1.2):
+  pot -> seat: 1 pin at (-28.47, 1.88, 44.47), axis = the free slide direction, PASS: axis offset A vs B 0.0001 mm
+  (circle fits r 0.9999 / 0.9998), hole length saint 6.33 / pot 5.98 mm (oblique joint, normal.axis 0.61), min wall
+  1.29 mm, hole dilated by 1.2 mm (Minkowski) fully inside the assembly (0.000 mm3 outside), both parts 1 body,
+  0 open edges, 0 visible faces relabelled; removed 16.3 mm3 (saint) / 15.7 mm3 (pot).
+  serpent -> saint: 3 pins CAN be placed (565 feasible spots; offsets 0.0001-0.0008 mm, walls 3.4-6.6 mm) but they are
+  NOT applied: the joint is not separable (above). Provisional files r2p1_saint / r2p_serpent only.
+FIT COUPON: models/pin_fit_test.stl (never pushed): two 30 x 10 x 6 mm strips, each three 10 x 10 x 6 blocks with
+  blind holes 1.9 / 2.0 / 2.1 mm (5 mm deep, 0.3 chamfer), 1/2/3 notches on the front edge = 1.9/2.0/2.1;
+  2 bodies, 0 open edges, 3,458 mm3. Holes are vertical in the coupon (the real holes print at an angle). Not sliced.
+RENDERS (../renders): r2_hero, r2_turnaround, r2_art_vs_model, r2_face (yaw 0/+35/-35 + clay + art), r2_part_{saint,
+  serpent,pot}, r2_lap_3x, r2_hoods_3x, r2_fixes_before_after, r2_pins, r2_joint_slices.png.
+NOT RUN: eye_rules.py, view_sawtooth.py (eye edges are the S = 0 line of a smooth field cut by conforming_cut; teeth
+  not measured numerically), fragile check, READY / slicing (wait for the owner).

@@ -1,0 +1,14 @@
+{
+ "status": "Error.NoError",
+ "faces": 1181856,
+ "bodies": 1,
+ "open_edges": 0,
+ "nonmanifold_edges": 0,
+ "volume_mm3": 287175.1,
+ "vol_saint_plus_base_mm3": 287175.1,
+ "z_min": 0.0,
+ "z_max": 130.853,
+ "bottom_flat_faces_mm2": 12.8,
+ "z7_cap_faces_left": 0,
+ "cap_faces": 52535
+}

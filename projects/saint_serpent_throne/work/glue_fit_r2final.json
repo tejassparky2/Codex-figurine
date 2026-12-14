@@ -1,0 +1,46 @@
+{
+ "mode": "pairwise",
+ "parts": {
+  "saint": "r2final_saint.npz",
+  "serpent": "r2final_serpent.npz",
+  "pot": "r2final_pot.npz"
+ },
+ "saint_status": "Error.NoError",
+ "saint_volume_mm3": 287158.8,
+ "serpent_status": "Error.NoError",
+ "serpent_volume_mm3": 44839.3,
+ "pot_status": "Error.NoError",
+ "pot_volume_mm3": 2910.1,
+ "saint|serpent": {
+  "overlap_mm3": 0.0,
+  "saint_cap_to_serpent_cap_mm": {
+   "faces": 45654,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "serpent_cap_to_saint_cap_mm": {
+   "faces": 45654,
+   "median": 0.0,
+   "p95": 0.0
+  }
+ },
+ "saint|pot": {
+  "overlap_mm3": 0.0,
+  "saint_cap_to_pot_cap_mm": {
+   "faces": 6933,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "pot_cap_to_saint_cap_mm": {
+   "faces": 6933,
+   "median": 0.0,
+   "p95": 0.0
+  }
+ },
+ "serpent|pot": {
+  "overlap_mm3": 0.0,
+  "joint": "no joint"
+ },
+ "fails": [],
+ "result": "PASS"
+}
