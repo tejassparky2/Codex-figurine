@@ -12,7 +12,7 @@ Tripo Studio added **H3.5 Preview** in the model dropdown (Nov 2026): 60 credits
 
 - **Cap bust (2026-11-25, customer approved):** much better sculpt than H3.1 usually gives. Shaped eyes and irises, separate teeth, crisp logos, 0 open edges, 1 body.
 - **Army/doctor couple:** H3.5 improved his likeness (fuller face, hair) but added fine wrinkly noise on fabric and softer eyes. Not clearly better than H3.1 there.
-- **Time:** 20 min to more than 75 min. Tripo's countdown runs slow and sticks at "1s".
+- **Time:** NOW 5-6 min (owner 2026-12-14: "Tripo gives model in 5-6 minutes"). The 20-75 min was Nov 2026, while the preview was new; do not quote it.
 - **Failure mode:** the first cap-bust run vanished after about 75 min (task URL empty, no asset) and the 60 credits were refunded. The retry worked.
 - **GLB size:** about 140 MB (4.8 M faces, 4K texture). The owner allows Tripo downloads of any size ([[downloads-under-100mb-ok]]).
 
