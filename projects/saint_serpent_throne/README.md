@@ -19,3 +19,13 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
 - Size: 180 or 200 mm.
 - Owner OK on the art.
 - Tripo spend: ask first.
+
+## Art round 2 (owner: "Add all those white marks on body")
+- With a black serpent, white body marks are a 5th colour at chest height (skin, orange, gold, black + white). No pause
+  plan fixes that.
+- `renders/simplified_v2.png` (from the pristine original): the serpent is pearl WHITE (Adishesha is traditionally
+  white), so white covers the serpent, every namam mark and the jasmine. Gold borders, garland and pot are kept.
+- Plan: T1 skin, T2 Orange, T3 Gold, T4 Pure White. 1 stop above the shoulders: Orange -> Black (his eyes, brows, the
+  cobra eyes), Gold -> Red (tilak line).
+- Base: dark brown slab on the A1.
+- The hood U marks are white on white, so only the sculpt shows.
