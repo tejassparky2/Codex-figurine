@@ -518,3 +518,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-14: owner "whichever better and matches art" (bride pause plan + kurta tongue) and "need te be shipped soon". Decided: bride turn +15 / tilt -15, 2 stops (lash survival 0.86 vs 0.69 upright); groom kurta green tongue -> white (art: kurta white to the hem).
 - 2026-12-14: "Do what 0.4mm nozzle and 0.16 layer can print" -> stop chasing sub-resolution faults; only faults that print block READY.
 - 2026-12-14 owner on s4d bride: "Very worst didn't traced eyebrows as we do on our previous model? Eyes iries not following semi realstic rule many uncolored edges why it's getting worst not better? Where the learning and work which make work on previously".
+- 2026-12-14: "Hair colors still uncolored and use bindi as same in real photo" -> bindi = the photo's red U crescent (chandrakor), not a disc; hair measured with the clay hair-unpainted check over the whole head.
