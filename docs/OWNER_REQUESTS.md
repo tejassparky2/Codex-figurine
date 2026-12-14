@@ -539,3 +539,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-14 ~21:35 saint: "No base for this there already base in art right". No separate A1 base: the plinth in the art IS the base, and the 7 mm slab goes back onto the saint. Parts are now saint (with the full plinth), serpent fan, and pot (on the serpent plate).
   Asked about resin-kit connectors (owner photo: square peg and socket). Answered: yes, on the saint|serpent and saint|pot joints (filament pins in holes, because the saint prints tilted), via one reusable script. Waiting for the go-ahead.
 - 2026-12-14 ~21:40 saint connectors: "Ok add but should fit perfectly". Building a reusable `scripts/f1/pin_holes.py`: 1.75 mm filament pins, 2.0 mm coaxial holes 5 mm deep in each part, a 0.3 mm mouth chamfer, walls >= 1.2 mm. Plus a 1.9/2.0/2.1 mm fit-test coupon for the U1 before the real print.
+- 2026-12-14 ~21:50: "for circle one making new script or improving reusable one so it catches those in future?" Improving the reusable `scripts/qa/wrong_colour.py` (no new script). Each of the 3 saint circles becomes a detector class and a calibration case:
+  - paint crossing a clay boundary onto another body part (robe colour on the fingers);
+  - a designed feature on the wrong clay part (eye white on the lids);
+  - a broken thin band / repeated element that differs from its copies (hood crescent).
