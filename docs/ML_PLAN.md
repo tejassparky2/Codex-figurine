@@ -32,3 +32,18 @@ The usage limit resets at **05:35 on 2026-12-15**. A scheduled task resumes then
 1. read this file, SESSION_LOG.md (last entries) and `scripts/ml/CHECKPOINT.txt`;
 2. finish stage 1's report if it is missing, then start stage 2;
 3. carry on the saint job: projects/saint_serpent_throne (round r4: coil back fill, V/eye join, pins; notes in work/NOTES_r3.txt and work/checkpoint.txt; owner decisions in docs/OWNER_REQUESTS.md).
+
+## Additions on 2026-12-14 evening (the 05:40 restart must apply these)
+- **Elf IN.** Use its rounds (projects/anime_elf_staff/work/ a1 … a18, e4, n4):
+  - colour labels from the last owner-accepted round before the strengthening (median distance to the intake < 0.1 mm), else per-region ICP;
+  - all consecutive rounds (rejected -> fixed) as fault pairs;
+  - add a `style` feature and report LOFO with and without the elf.
+- **Baseline to beat:** the Codex detector on held-out models: bride clean round 54.7 % of fault area caught; football_dad_son 1/16. Report ours on the same two cases.
+- **RAM guard** (the PC froze at ~22:38 with two heavy jobs):
+  - if free RAM is under 3 GB, wait;
+  - one large mesh at a time;
+  - LightGBM n_jobs <= 6;
+  - one render process.
+- **GPU:** CuPy for the feature building only when no saint render is running (< 3 GB VRAM); LightGBM stays on the CPU.
+- **Rented GPU:** the owner's vast.ai account (memory vast-ai-gpu-rental). Only for stages 2/4, after the local learning curve and Codex's VRAM report. First give the owner the card, $/h, hours and total. Secure Cloud ON for customer data. Destroy the instance after.
+- **Codex:** the stage-2 prompt is in docs/CODEX_PROMPT_ml_features.md (the owner runs it with GPT-6.3 Astra on High). Use its features from `codex 3d model color\real_truth\features3d\` when they exist.
