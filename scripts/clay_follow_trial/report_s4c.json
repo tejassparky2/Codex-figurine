@@ -1,0 +1,186 @@
+{
+ "src": "scripts/clay_follow_trial/final_s4_copy.npz",
+ "tag": "s4c",
+ "tune": false,
+ "heads": {
+  "groom": {
+   "timing": {
+    "crop_s": 0.1,
+    "faces": 241772,
+    "verts": 121191,
+    "median_edge_mm": 0.17,
+    "relief_s": 2.28,
+    "eyeball_s": 0.2,
+    "strands_s": 0.32,
+    "check_s": 0.35
+   },
+   "eye_fit": {
+    "L_center": [
+     -10.257,
+     -12.491,
+     183.947
+    ],
+    "L_r": 1.5,
+    "R_center": [
+     -2.696,
+     -9.744,
+     182.829
+    ],
+    "R_r": 1.546,
+    "L_white_mm2": 1.963,
+    "R_white_mm2": 2.162
+   },
+   "mask_mm2": {
+    "brow_ridge": 47.742,
+    "upper_lid": 0.0,
+    "lower_lid_rim": 13.811,
+    "eyeball": 6.405,
+    "hair_mass": 1505.983,
+    "hair_strand": 0.0,
+    "scalp_boundary": 464.66
+   },
+   "qa_mask_mm2": {
+    "brow_ridge": 47.742,
+    "upper_lid": 0.0,
+    "eyeball": 4.125,
+    "hair_strand": 613.727,
+    "hair_mass": 1505.983
+   },
+   "painted_mm2_near_eyes": {
+    "white": 5.155,
+    "black": 18.256
+   },
+   "white_off_fitted_eyeball_mm2": 4.682,
+   "lower_lid_rim_white_mm2": 1.432,
+   "qa": {
+    "passed": false,
+    "failures": [
+     "brow_ridge: unpainted_relief=28.05 mm2 (> 0.25), paint_off_relief=40.68 mm2 (> 0.4), foot_offset_p95=1.58 mm (> 0.22)",
+     "eyeball: unpainted_relief=3.65 mm2 (> 0.25), paint_off_relief=4.68 mm2 (> 0.15), foot_offset_p95=0.90 mm (> 0.15)",
+     "hair_strand: unpainted_relief=357.04 mm2 (> 0.2), paint_off_relief=274.64 mm2 (> 0.4), foot_offset_p95=1.49 mm (> 0.25)"
+    ],
+    "features": {
+     "brow_ridge": {
+      "passed": false,
+      "unpainted_relief_mm2": 28.052,
+      "paint_off_relief_mm2": 40.683,
+      "signed_foot_offset_p95_mm": 1.58,
+      "signed_foot_offset_median_mm": 1.35
+     },
+     "upper_lid": {
+      "passed": true,
+      "unpainted_relief_mm2": 0.0,
+      "paint_off_relief_mm2": 0.0,
+      "signed_foot_offset_p95_mm": 0.0,
+      "signed_foot_offset_median_mm": 0.0
+     },
+     "eyeball": {
+      "passed": false,
+      "unpainted_relief_mm2": 3.652,
+      "paint_off_relief_mm2": 4.682,
+      "signed_foot_offset_p95_mm": 0.901,
+      "signed_foot_offset_median_mm": 0.491,
+      "lower_lid_rim_spill_mm2": 1.432
+     },
+     "hair_strand": {
+      "passed": false,
+      "unpainted_relief_mm2": 357.037,
+      "paint_off_relief_mm2": 274.642,
+      "signed_foot_offset_p95_mm": 1.488,
+      "signed_foot_offset_median_mm": 0.0
+     }
+    }
+   }
+  },
+  "bride": {
+   "timing": {
+    "crop_s": 0.11,
+    "faces": 323246,
+    "verts": 162094,
+    "median_edge_mm": 0.16,
+    "relief_s": 3.88,
+    "eyeball_s": 0.21,
+    "strands_s": 0.51,
+    "check_s": 0.55
+   },
+   "eye_fit": {
+    "L_center": [
+     12.206,
+     -3.057,
+     175.056
+    ],
+    "L_r": 1.753,
+    "R_center": [
+     19.835,
+     -3.658,
+     175.272
+    ],
+    "R_r": 1.676,
+    "L_white_mm2": 2.344,
+    "R_white_mm2": 1.948
+   },
+   "mask_mm2": {
+    "brow_ridge": 30.501,
+    "upper_lid": 0.03,
+    "lower_lid_rim": 10.649,
+    "eyeball": 7.308,
+    "hair_mass": 1716.917,
+    "hair_strand": 0.0,
+    "scalp_boundary": 508.504
+   },
+   "qa_mask_mm2": {
+    "brow_ridge": 30.501,
+    "upper_lid": 0.03,
+    "eyeball": 4.291,
+    "hair_strand": 659.212,
+    "hair_mass": 1716.917
+   },
+   "painted_mm2_near_eyes": {
+    "white": 4.052,
+    "black": 23.488
+   },
+   "white_off_fitted_eyeball_mm2": 1.715,
+   "lower_lid_rim_white_mm2": 0.663,
+   "qa": {
+    "passed": false,
+    "failures": [
+     "brow_ridge: unpainted_relief=22.23 mm2 (> 0.25), paint_off_relief=6.89 mm2 (> 0.4), foot_offset_p95=1.52 mm (> 0.22)",
+     "upper_lid: paint_off_relief=4.48 mm2 (> 0.45), foot_offset_p95=1.55 mm (> 0.22)",
+     "eyeball: unpainted_relief=1.95 mm2 (> 0.25), paint_off_relief=1.72 mm2 (> 0.15), foot_offset_p95=0.69 mm (> 0.15)",
+     "hair_strand: unpainted_relief=396.04 mm2 (> 0.2), paint_off_relief=276.51 mm2 (> 0.4), foot_offset_p95=1.36 mm (> 0.25)"
+    ],
+    "features": {
+     "brow_ridge": {
+      "passed": false,
+      "unpainted_relief_mm2": 22.225,
+      "paint_off_relief_mm2": 6.889,
+      "signed_foot_offset_p95_mm": 1.516,
+      "signed_foot_offset_median_mm": 0.068
+     },
+     "upper_lid": {
+      "passed": false,
+      "unpainted_relief_mm2": 0.0,
+      "paint_off_relief_mm2": 4.484,
+      "signed_foot_offset_p95_mm": 1.55,
+      "signed_foot_offset_median_mm": 1.235
+     },
+     "eyeball": {
+      "passed": false,
+      "unpainted_relief_mm2": 1.955,
+      "paint_off_relief_mm2": 1.715,
+      "signed_foot_offset_p95_mm": 0.694,
+      "signed_foot_offset_median_mm": 0.068,
+      "lower_lid_rim_spill_mm2": 0.663
+     },
+     "hair_strand": {
+      "passed": false,
+      "unpainted_relief_mm2": 396.042,
+      "paint_off_relief_mm2": 276.508,
+      "signed_foot_offset_p95_mm": 1.361,
+      "signed_foot_offset_median_mm": 0.0
+     }
+    }
+   }
+  }
+ }
+}

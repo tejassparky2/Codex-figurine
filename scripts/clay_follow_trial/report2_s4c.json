@@ -1,0 +1,405 @@
+{
+ "src": "scripts/clay_follow_trial/final_s4_copy.npz",
+ "tag": "s4c",
+ "heads": {
+  "groom": {
+   "timing": {
+    "faces": 241772,
+    "frame_ray_s": 0.7288346000132151,
+    "segment_s": 0.4030491999583319,
+    "surface_s": 0.1259919999865815,
+    "measure_s": 0.5875083999708295
+   },
+   "error": null,
+   "flags": [
+    "eye0 cap fit",
+    "eye0 ambiguous rim foot",
+    "eye0 ambiguous rim foot",
+    "eye1 cap fit",
+    "eye1 weak crease",
+    "eye1 unlifted curve samples",
+    "eye1 ambiguous rim foot",
+    "eye1 ambiguous rim foot",
+    "rear cap inferred",
+    "occluder excluded, inspect adjacent contacts"
+   ],
+   "mask_mm2": {
+    "brow_ridge": 41.608,
+    "upper_lid": 1.307,
+    "lower_lid_rim": 7.37,
+    "eyeball": 4.34,
+    "hair_mass": 47.507,
+    "hair_strand": 1.082,
+    "scalp_boundary": 3.565
+   },
+   "eyes": [
+    {
+     "sphere": [
+      -10.665,
+      -11.624,
+      184.01,
+      2.381
+     ],
+     "fit_p75": 0.1599,
+     "flags": [
+      "cap fit",
+      "ambiguous rim foot",
+      "ambiguous rim foot"
+     ]
+    },
+    {
+     "sphere": [
+      -3.643,
+      -8.066,
+      182.396,
+      3.409
+     ],
+     "fit_p75": 0.1947,
+     "flags": [
+      "cap fit",
+      "weak crease",
+      "unlifted curve samples",
+      "ambiguous rim foot",
+      "ambiguous rim foot"
+     ]
+    }
+   ],
+   "features": {
+    "brow_L": {
+     "clay_mm2": 20.894,
+     "unpainted_mm2": 18.836,
+     "off_mm2": 0.272,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": -0.702,
+      "signed_p95": 0.586,
+      "abs_p95": 0.702,
+      "max_abs": 1.056
+     },
+     "foot_to_paint": {
+      "signed_p05": -4.66,
+      "signed_p95": 0.0,
+      "abs_p95": 4.66,
+      "max_abs": 4.944
+     }
+    },
+    "upper_lid_L": {
+     "clay_mm2": 0.509,
+     "unpainted_mm2": 0.509,
+     "off_mm2": 0.056,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": 0.409,
+      "signed_p95": 0.598,
+      "abs_p95": 0.598,
+      "max_abs": 0.598
+     },
+     "foot_to_paint": {
+      "signed_p05": -2.111,
+      "signed_p95": -0.491,
+      "abs_p95": 2.111,
+      "max_abs": 2.169
+     }
+    },
+    "eyeball_L": {
+     "clay_mm2": 2.49,
+     "unpainted_mm2": 0.0,
+     "off_mm2": 2.16,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": -0.0,
+      "signed_p95": 1.054,
+      "abs_p95": 1.054,
+      "max_abs": 1.216
+     },
+     "foot_to_paint": {
+      "signed_p05": 0.0,
+      "signed_p95": 0.53,
+      "abs_p95": 0.53,
+      "max_abs": 0.605
+     }
+    },
+    "lower_rim_white_L": {
+     "white_on_lower_rim_mm2": 0.815,
+     "skin_on_lower_rim_mm2": 2.03
+    },
+    "brow_R": {
+     "clay_mm2": 20.715,
+     "unpainted_mm2": 16.843,
+     "off_mm2": 1.241,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": -1.673,
+      "signed_p95": 0.606,
+      "abs_p95": 1.673,
+      "max_abs": 1.993
+     },
+     "foot_to_paint": {
+      "signed_p05": -3.76,
+      "signed_p95": 0.387,
+      "abs_p95": 3.76,
+      "max_abs": 3.993
+     }
+    },
+    "upper_lid_R": {
+     "clay_mm2": 0.798,
+     "unpainted_mm2": 0.379,
+     "off_mm2": 1.793,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": 0.0,
+      "signed_p95": 0.585,
+      "abs_p95": 0.585,
+      "max_abs": 0.636
+     },
+     "foot_to_paint": {
+      "signed_p05": -0.465,
+      "signed_p95": 0.352,
+      "abs_p95": 0.465,
+      "max_abs": 0.624
+     }
+    },
+    "eyeball_R": {
+     "clay_mm2": 1.85,
+     "unpainted_mm2": 0.035,
+     "off_mm2": 2.319,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": 0.0,
+      "signed_p95": 1.241,
+      "abs_p95": 1.241,
+      "max_abs": 1.41
+     },
+     "foot_to_paint": {
+      "signed_p05": -0.039,
+      "signed_p95": 0.367,
+      "abs_p95": 0.367,
+      "max_abs": 0.443
+     }
+    },
+    "lower_rim_white_R": {
+     "white_on_lower_rim_mm2": 0.376,
+     "skin_on_lower_rim_mm2": 1.838
+    },
+    "hair_strand": {
+     "clay_mm2": 1.082,
+     "unpainted_mm2": 0.023,
+     "off_mm2": 1.749,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": -0.0,
+      "signed_p95": 0.627,
+      "abs_p95": 0.627,
+      "max_abs": 0.639
+     },
+     "foot_to_paint": {
+      "signed_p05": 0.0,
+      "signed_p95": 0.595,
+      "abs_p95": 0.595,
+      "max_abs": 0.603
+     }
+    }
+   }
+  },
+  "bride": {
+   "timing": {
+    "faces": 323246,
+    "segment_s": 0.4907375000184402,
+    "surface_s": 0.17233430000487715,
+    "measure_s": 0.822308000002522
+   },
+   "error": null,
+   "flags": [
+    "eye0 cap fit",
+    "eye0 weak crease",
+    "eye0 ambiguous rim foot",
+    "eye0 ambiguous rim foot",
+    "eye1 cap fit",
+    "eye1 weak crease",
+    "eye1 unlifted curve samples",
+    "eye1 ambiguous rim foot",
+    "eye1 ambiguous rim foot",
+    "rear cap inferred",
+    "brow/lid overlap"
+   ],
+   "mask_mm2": {
+    "brow_ridge": 43.473,
+    "upper_lid": 5.061,
+    "lower_lid_rim": 8.284,
+    "eyeball": 3.344,
+    "hair_mass": 872.805,
+    "hair_strand": 7.189,
+    "scalp_boundary": 8.461
+   },
+   "eyes": [
+    {
+     "sphere": [
+      12.411,
+      -2.276,
+      175.474,
+      2.404
+     ],
+     "fit_p75": 0.1125,
+     "flags": [
+      "cap fit",
+      "weak crease",
+      "ambiguous rim foot",
+      "ambiguous rim foot"
+     ]
+    },
+    {
+     "sphere": [
+      19.568,
+      -2.824,
+      175.62,
+      2.404
+     ],
+     "fit_p75": 0.1396,
+     "flags": [
+      "cap fit",
+      "weak crease",
+      "unlifted curve samples",
+      "ambiguous rim foot",
+      "ambiguous rim foot"
+     ]
+    }
+   ],
+   "features": {
+    "brow_L": {
+     "clay_mm2": 21.957,
+     "unpainted_mm2": 17.242,
+     "off_mm2": 0.177,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": -1.732,
+      "signed_p95": 0.536,
+      "abs_p95": 1.732,
+      "max_abs": 2.008
+     },
+     "foot_to_paint": {
+      "signed_p05": -2.377,
+      "signed_p95": -0.286,
+      "abs_p95": 2.377,
+      "max_abs": 2.932
+     }
+    },
+    "upper_lid_L": {
+     "clay_mm2": 2.62,
+     "unpainted_mm2": 2.547,
+     "off_mm2": 2.572,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": -0.094,
+      "signed_p95": 0.618,
+      "abs_p95": 0.618,
+      "max_abs": 0.637
+     },
+     "foot_to_paint": {
+      "signed_p05": -0.933,
+      "signed_p95": 0.104,
+      "abs_p95": 0.933,
+      "max_abs": 1.089
+     }
+    },
+    "eyeball_L": {
+     "clay_mm2": 1.628,
+     "unpainted_mm2": 0.0,
+     "off_mm2": 1.436,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": 0.0,
+      "signed_p95": 0.943,
+      "abs_p95": 0.943,
+      "max_abs": 1.149
+     },
+     "foot_to_paint": {
+      "signed_p05": 0.0,
+      "signed_p95": 0.444,
+      "abs_p95": 0.444,
+      "max_abs": 0.557
+     }
+    },
+    "lower_rim_white_L": {
+     "white_on_lower_rim_mm2": 0.527,
+     "skin_on_lower_rim_mm2": 3.633
+    },
+    "brow_R": {
+     "clay_mm2": 21.516,
+     "unpainted_mm2": 16.496,
+     "off_mm2": 0.252,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": -1.775,
+      "signed_p95": 0.581,
+      "abs_p95": 1.775,
+      "max_abs": 1.983
+     },
+     "foot_to_paint": {
+      "signed_p05": -2.226,
+      "signed_p95": -0.266,
+      "abs_p95": 2.226,
+      "max_abs": 2.52
+     }
+    },
+    "upper_lid_R": {
+     "clay_mm2": 2.441,
+     "unpainted_mm2": 2.053,
+     "off_mm2": 2.053,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": -0.128,
+      "signed_p95": 0.63,
+      "abs_p95": 0.63,
+      "max_abs": 0.644
+     },
+     "foot_to_paint": {
+      "signed_p05": -0.86,
+      "signed_p95": 0.23,
+      "abs_p95": 0.86,
+      "max_abs": 1.02
+     }
+    },
+    "eyeball_R": {
+     "clay_mm2": 1.716,
+     "unpainted_mm2": 0.024,
+     "off_mm2": 0.837,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": 0.0,
+      "signed_p95": 0.593,
+      "abs_p95": 0.593,
+      "max_abs": 0.867
+     },
+     "foot_to_paint": {
+      "signed_p05": 0.0,
+      "signed_p95": 0.319,
+      "abs_p95": 0.319,
+      "max_abs": 0.455
+     }
+    },
+    "lower_rim_white_R": {
+     "white_on_lower_rim_mm2": 0.071,
+     "skin_on_lower_rim_mm2": 4.009
+    },
+    "hair_strand": {
+     "clay_mm2": 7.189,
+     "unpainted_mm2": 0.0,
+     "off_mm2": 6.537,
+     "screen": "REVIEW_DISPLACED",
+     "paint_to_foot": {
+      "signed_p05": 0.507,
+      "signed_p95": 0.612,
+      "abs_p95": 0.612,
+      "max_abs": 0.631
+     },
+     "foot_to_paint": {
+      "signed_p05": 0.494,
+      "signed_p95": 0.751,
+      "abs_p95": 0.751,
+      "max_abs": 0.878
+     }
+    }
+   }
+  }
+ }
+}

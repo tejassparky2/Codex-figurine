@@ -1,0 +1,30 @@
+{
+ "groom": {
+  "changed_mm2": 7.236,
+  "gpt_flagged_mm2": 45.388,
+  "gpt_changed_and_flagged": 1.041,
+  "gpt_recall": 0.144,
+  "gpt_flag_on_unchanged": 44.346,
+  "changed_in_gpt_brow_ridge": 0.0,
+  "changed_in_gpt_upper_lid": 0.0,
+  "changed_in_gpt_eyeball": 0.0,
+  "changed_in_gpt_lower_lid_rim": 0.0,
+  "changed_in_gpt_hair_strand": 1.041,
+  "changed_in_gpt_hair_mass": 2.538,
+  "changed_in_gpt_blocked": 0.0
+ },
+ "bride": {
+  "changed_mm2": 2.061,
+  "gpt_flagged_mm2": 52.187,
+  "gpt_changed_and_flagged": 1.023,
+  "gpt_recall": 0.496,
+  "gpt_flag_on_unchanged": 51.164,
+  "changed_in_gpt_brow_ridge": 0.262,
+  "changed_in_gpt_upper_lid": 0.004,
+  "changed_in_gpt_eyeball": 0.356,
+  "changed_in_gpt_lower_lid_rim": 0.717,
+  "changed_in_gpt_hair_strand": 0.0,
+  "changed_in_gpt_hair_mass": 0.0,
+  "changed_in_gpt_blocked": 0.0
+ }
+}

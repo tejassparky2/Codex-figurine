@@ -1,0 +1,13 @@
+clay_follow_trial checkpoint (Gemini round-3 paint-follows-clay toolkit on couple_green_saree v8 heads)
+13:21 start.  13:30 trial.py (relief_seg + eyeball_fit x2 + hair_strands + check_paint_follows_clay per head) running
+on r3 (projects/.../final_s4_r3.npz, read-only) and 4c (copy final_s4_copy.npz).  render.py = mask/flag sheets.
+Known toolkit risk before running: its diffusion is capped at 120 steps, so on 0.03-0.08 mm edges the 2.6 mm base
+surface and 1.4 mm curvature scale collapse to ~0.6-0.8 mm (relief height under-estimated); all zones are
+hard-coded synthetic-head mm boxes scaled only by interocular/9.2.
+13:28 (wall clock in tool runs) Gemini toolkit run done: all features FAIL on r3 AND 4c with near-identical numbers; masks on wrong clay (brow = forehead band, upper_lid empty, strand = hairline band, eyeball mask includes black iris). Coordinator added ChatGPT Clay QA: trial2.py run done, rendering now.
+DONE.  Results: report_r3/s4c.json (Gemini), report2_r3/s4c.json (ChatGPT), compare_r3_s4c.json + compare2_r3_s4c.json
+(recall vs the actual r3->4c label changes), sheets view_* (Gemini), view2_* (ChatGPT), view_changes_r3_*.
+r3 vs 4c differ only: groom 7.24 mm2 skin->black (fringe tips); bride 2.06 mm2 (0.85 black->skin, 0.79 white->skin,
+0.43 white->black).  Gemini: reject (masks on wrong clay, identical FAIL on both files, 391-423 mm2 flags).
+ChatGPT: not a gate as-is (all REVIEW on both), keep hair/strand unpainted check (groom 3.60 -> 0.02 mm2) + measure().
+Do NOT commit: final_s4_copy.npz, masks*.npz, changed*.npy (model data).
