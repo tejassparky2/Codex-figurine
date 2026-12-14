@@ -227,3 +227,25 @@ checkpoint 15:05 (q3: owner "Hair colors still uncolored and use bindi as same i
   identical (diff of the lists).
 - hair check numbers: q3a (before) / q3b (after) skin on hair clay 9.567 / 9.567 mm2, hair_strand unpainted 0.0 / 0.0;
   option bride_s2 (not installed) 0.684 (0.454 comp behind the ear + 0.23 in 24 small).
+
+15:46 q4 (owner: "Why groom eyes pupil so big" + "his eye lashes also half colored checker seems week catching none")
+- port_r1g chain on the GROOM: r1e PORT_WHO=groom + glasses frame capped (15,170 black faces on the s4 glasses
+  surface, 143.69 mm2, identical before/after); corners from HIS clay ring (q_measure -> port_r1g/q4_corners.py,
+  bride's rule reproduced: interior tips + 0.42, lo - 0.06): l [-2.23,-0.01,-5.34,-0.12,-0.47] r [2.85,-0.02,6.05,0.03,-0.34].
+  First run reset 1.18 mm2 of his viewer-left brow inner end + 0.43 near the nose (PORT_RTOP 1.6 / side 1.3):
+  rerun with PORT_RTOP 0.9 / PORT_RSIDE 0.6 -> outside-eye changes 0.045 mm2 (pg2/pg3 brow-box specks).
+- iris d/W 0.457 / 0.443 (was 0.642 / 0.622), hidden 26 / 21 %, white sides >= 0.33, lash cover 1.0, lash p05 0.43/0.40.
+- NEW scripts/qa/eye_rules.py: groom before FAIL (8 rows), bride PASS, groom after PASS.
+  Tuning: margin = painted opening top (clay interior top failed a correct lash), width = 2 x inscribed radius
+  (vertical run read 0.40 as 0.36), lash = black reaching the margin only (a glasses arm made a false 'hole').
+- installed q4_f3 -> final_s4 (backup final_s4_q3.npz), run_v8.sh stage q4, parts rebuilding (check/parts_q4.log),
+  renders/q4_eyes_groom.jpg, r_lit q4 set.
+15:48 q4 done (no READY, no slice, no commits)
+- parts: groom 1,191,696 / bride 1,524,116 faces, open edges 0, bodies 1, manifold, volumes unchanged (check/parts_q4.log).
+- leaks.py groom part (check/leaks_groom_q4): 10 >= 0.5 mm2; face rows = the designed lash (strand skin->black 0.97 mm2 at
+  a-2.4 b+1.0) and the inner white of his viewer-left eye (island 0.51, white is split by the iris by design).
+  s4d baseline (16) is not comparable for the body rows (4d was rejected and reverted).
+- lash-hole fill (q4_lashholes.py) REJECTED + deleted: the checker's 0.0197 mm2 'hole' was skin between a glasses arm and
+  the lash (checker fixed: lash = black reaching the margin); the fill painted 0.14 mm2 at u -7.9 n -4.8 (temple).
+- as-printed lash survival NOT measured (needs a check slice; this brief forbids slicing): design 0.40 -> 0.50 mm,
+  measured face-on p05 0.43 / 0.40, mean 0.53 / 0.48 (before 0.15 / 0.25, 0.50 / 0.52).

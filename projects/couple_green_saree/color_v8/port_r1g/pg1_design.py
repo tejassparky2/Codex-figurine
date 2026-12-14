@@ -174,7 +174,7 @@ def main():
         info.setdefault("lash_end_tangent_deg", {})[s] = round(math.degrees(math.atan2(tan_o[1], abs(tan_o[0]))), 1)
         lash |= tip_out
         zone = (np.abs(A2 - amid) < Wm / 2 + 1.0) & (B2 > ic[1] - IRIS_R - 1.0) & (B2 < up_mid + 1.1)
-        rzone = (np.abs(A2 - amid) < Wm / 2 + 1.3) & (B2 > ic[1] - IRIS_R - 1.0) & (B2 < up_mid + E("PORT_RTOP", 1.6))
+        rzone = (np.abs(A2 - amid) < Wm / 2 + E("PORT_RSIDE", 1.3)) & (B2 > ic[1] - IRIS_R - 1.0) & (B2 < up_mid + E("PORT_RTOP", 1.6))
         design[s] = dict(alm=alm, iris=iris, white=white, lash=lash, ic=ic, zone=zone, rzone=rzone)
         r_ = int(np.argmin(np.abs(B2[:, int(np.argmin(np.abs(A2[0] - ic[0])))] - ic[1])))
         wr = white[r_]; rowA = A2[r_]
@@ -310,7 +310,8 @@ def main():
     nc_, comp = connected_components(M @ M.T, directed=False)
     # a component that also reaches outside both zones (hair) is not touched
     out_v = np.zeros(len(V), bool)
-    allblk = np.flatnonzero(np.isin(L, [BK, WH]) & ~(zz_e | zz_b))
+    allblk = np.flatnonzero(np.isin(L, [BK, WH]) & ~(zz_e | zz_b)
+                            & (~cap if os.environ.get("PORT_ALLBLK_NOCAP") else True))   # q4 groom: his lash touches the capped frame
     out_v[F[allblk].ravel()] = True
     touches_out = np.zeros(nc_, bool); np.logical_or.at(touches_out, comp, out_v[sub].any(1))
     carea = np.bincount(comp, A0[idx], nc_)
