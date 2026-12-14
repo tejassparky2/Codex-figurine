@@ -21,6 +21,9 @@
 >   including every Tripo GLB, so nobody pays for a model twice.
 > - Log what failed as well as what worked, with numbers.
 
+## SIMPLE 3-STEP DEFAULT (owner 2026-12-14 "Yes"): `docs/SIMPLE_DEFAULT.md`
+Body in one pass, face in one pass with the FIXED proven scripts (no new methods), one render round, then READY. Target ~3-4 h + one owner round; small leftovers the owner brushes in Orca.
+
 ## PROVEN METHODS ARE THE DEFAULT (owner 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries")
 **`docs/PROVEN_METHODS.md`** lists what worked, per feature: glasses strength, eyes, jewellery, borders, pause plan,
 print files. Every brief links it. Every worker applies every row without being asked. **`docs/SCRIPT_REGISTRY.md`** names the exact script per step (reuse what passed on >= 3 models; new code only for GAP rows; ~45 min time box). Every report ends with a row

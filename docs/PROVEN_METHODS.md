@@ -2,6 +2,8 @@
 
 Owner, 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries".
 
+**DEFAULT WORKFLOW (owner 2026-12-14 "Yes"): `docs/SIMPLE_DEFAULT.md`**: body in one pass, face in one pass with the fixed scripts below, one render round, then READY. Target ~3-4 h + one owner round.
+
 ## How to use this list
 - **Which script to run for each row: `docs/SCRIPT_REGISTRY.md`** (owner 2026-12-09: reuse scripts that passed on
   >= 3 models; write new code only for a GAP row). Briefs link both files.
