@@ -51,3 +51,14 @@ The usage limit resets at **05:35 on 2026-12-15**. A scheduled task resumes then
 ## 2026-12-15 restart note (written 2026-12-14 23:59)
 - Saint: r4 is CLOSED (coil fill rejected on looks). Do NOT continue it. The next saint step is new art for Tripo, made only when the owner is present (see projects/saint_serpent_throne/work/checkpoint.txt).
 - The 05:40 run does the ML stage 1 finish + report only, then reports to the owner.
+
+## Codex round 2 result (2026-12-15 00:30)
+- On 9 meshes with texture, held-out per-face accuracy:
+  - texture only 40.3 %;
+  - PointNet++ + texture 31.0 %, so the pretrained geometry features HURT with this little data;
+  - eye region 31 -> 63.5 % and hoods 47 -> 98 % once texture is added;
+  - eyelid recall 4.4 %; the circled hood notch 0 %.
+- PartField is excluded: non-commercial licence (we sell prints).
+- Decision: stage 2 waits for our stage 1. Texture + crease features + graph cut are the main path.
+- Any pretrained backbone must have a commercial licence (check the weights licence, not only the code).
+- Small features (eyelids, notches) need the crease-snapped graph cut and the owner-circle fault ranker, not a per-face classifier.
