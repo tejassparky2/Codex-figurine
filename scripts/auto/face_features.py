@@ -389,7 +389,9 @@ def _lift(P, fr, ids, ok, shapes, L_new, protect, depth, labf=None, guard=None):
         if protect is not None and tag.startswith("hairline"):
             hit &= ~protect[cand]
         L_new[cand[hit]] = lab; n += int(hit.sum())
-        if protect is not None and not tag.startswith("hairline"):
+        # protected = designed shapes the clay has no line for (iris, catchlight, lash, teeth).  Brows, eye whites and
+        # the hairline stay free: clay_snap moves their edges to the clay valley beside them
+        if protect is not None and not tag.startswith(("hairline", "brow_")) and not tag.endswith("_white"):
             protect[cand[hit]] = True
     return n
 
@@ -458,7 +460,7 @@ def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth
                 edge = mask & ~ndi.binary_erosion(mask)
                 ov[edge] = (0, 255, 0) if lab == K["black"] else (255, 0, 255)
             Path(debug).mkdir(parents=True, exist_ok=True); Image.fromarray(ov).save(Path(debug) / f"face{i}.jpg", quality=90)
-    if not a.no_mesh_smooth:
+    if a.mesh_smooth:
         sm = mesh_smooth(P, P.L, L_new, protect, sigma=a.mesh_sigma, drift=a.mesh_drift, log=log)
         protect |= (sm != L_new) & False
         L_new = sm
@@ -482,7 +484,10 @@ def main(argv=None):
     ap.add_argument("--lash-shape", default="texture", choices=["texture", "band"])
     ap.add_argument("--hair-band", type=float, default=1.2, help="hairline: faces this near the skin|hair edge may change, mm")
     ap.add_argument("--mesh-sigma", type=float, default=0.25); ap.add_argument("--mesh-drift", type=float, default=0.35)
-    ap.add_argument("--no-mesh-smooth", action="store_true", help="skip the on-mesh smoothing of the painted edges")
+    ap.add_argument("--mesh-smooth", action="store_true", help="old per-face smoothing of the painted edges (edge_cut replaces it)")
+    ap.add_argument("--no-clay-snap", action="store_true", help="do not move the face edges to the clay valleys (clay_snap.py)")
+    ap.add_argument("--no-cut", action="store_true", help="do not cut the triangles along the smoothed edges (edge_cut.py)")
+    ap.add_argument("--face-reach", type=float, default=2.6, help="snap and cut within this many eye distances of a face")
     ap.add_argument("--report"); ap.add_argument("--debug")
     a = ap.parse_args(argv)
     import clay_parts as CP
@@ -498,6 +503,38 @@ def main(argv=None):
     if "protect" in keep:
         protect |= keep["protect"].astype(bool)
     keep[lk] = L.astype(z[lk].dtype); keep["protect"] = protect
+    faces = [f for f in rep["faces"] if "iod_mm" in f]
+    if faces and not (a.no_clay_snap and a.no_cut):
+        import clay_snap as CS
+        import edge_cut as EC
+        V_, F_ = P.V, P.F
+        zone = np.zeros(len(F_), bool)
+        for f in faces:
+            zone |= np.linalg.norm(P.cent - np.asarray(f["at"]), axis=1) < a.face_reach * f["iod_mm"]
+        L = L.astype(np.int64)
+        if not a.no_clay_snap:
+            # designed shapes (iris, lash, catchlight, teeth outline) have no clay line: nothing within 1 mm of them is
+            # snapped, except the skin|white edge (eye corners, tooth row), which goes to the lid / lip valley
+            from scipy.spatial import cKDTree
+            pr = np.flatnonzero(protect & zone)
+            near = np.isfinite(cKDTree(P.cent[pr]).query(P.cent, distance_upper_bound=1.0)[0]) if len(pr) else np.zeros(len(F_), bool)
+            L, srep = CS.snap_region(V_, F_, L, zone & ~near)
+            sk, wh = names.index("skin"), names.index("white")
+            if near.any():
+                L, srep2 = CS.snap_region(V_, F_, L, zone & near & ~protect & np.isin(L, (sk, wh)), pairs={tuple(sorted((sk, wh)))}, reach=0.5)
+                srep = srep + [dict(r, where="beside designed shapes") for r in srep2]
+            rep["clay_snap"] = srep; keep[lk] = L.astype(z[lk].dtype)
+        if not a.no_cut:
+            nF = len(F_)
+            V2, F2, L2, par = EC.cut_region(V_, F_, L, zone)
+            for k in list(keep):
+                v = keep[k]
+                if k not in ("v", "f") and getattr(v, "shape", None) and len(v) == nF:
+                    keep[k] = v[par]
+            vk = "v" if "v" in z.files else "vertices"; fk = "f" if "f" in z.files else "faces"
+            keep[vk] = V2.astype(z[vk].dtype); keep[fk] = F2.astype(z[fk].dtype); keep[lk] = L2.astype(z[lk].dtype)
+            keep["parent"] = z["parent"][par] if "parent" in z.files and len(z["parent"]) == nF else par
+            rep["faces_out"] = int(len(F2))
     np.savez(a.out, **keep)
     rep["seconds"] = round(time.time() - t0, 1); rep["changed_faces"] = int((L != P.L).sum())
     print(f"{a.out}: {len(rep['faces'])} faces, {rep['changed_faces']} mesh faces repainted, {rep['seconds']} s")

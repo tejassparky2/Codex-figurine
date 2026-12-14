@@ -581,3 +581,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - "You can also do or experiment a complete different approach method wherever helps ... no hallucinations all should be true scored and you should verify with all souce with zooming each parts and inspecting clearly"
 - "Checker should be strong and intelligent it should catch and fix a-z leaks uncolored edges jagged going beyond clay everything"
 - "My previous agent already made checker detector which catches circles and fix you can use it improve it advance it" -> build on scripts/qa_az (78/106 circles) + scripts/qa/wrong_colour.py + autocheck; measure on the 113 usable circles
+- "You build think create you make all the opus 5.5 runs so account dont runs out of credits you are main opus 5.5 is helper running"
+- "And see/check proven methods.md" -> read in full 2026-12-15; conflicts noted in SESSION_LOG (C3 says brows match the ART shape + designed lash band; owner today: brows and lashes follow the texture)
+- Owner circled the zoom sheet of the saree bride (accepted AND new columns), no words: inner + outer eye corners (skin/white wedges at the lash ends), brow tails and the brow vs the sculpted brow ridge, the whole forehead hairline and both temples (pale skin rim along the hair = uncoloured edge), lash line. -> accepted paint is NOT a clean target at hairline, eye corners, brow tails.
+- "To graphs or any tools to measure perfectly" -> every claim gets a number: edge share on a clay valley, jaggedness (mm), rim area, circle recall; plots in the morning report

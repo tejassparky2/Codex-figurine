@@ -175,6 +175,45 @@ def main():
         t = time.time(); IF.inject(Pb, "leak", 20, np.random.default_rng(0)); t2 = time.time() - t
         t = time.time(); DG.clean_mask(Pb, Lb == 2); t3 = time.time() - t
         print(f"  clay_parts {t1:.1f} s, inject 20 leaks {t2:.1f} s, disagreement clean {t3:.1f} s on {len(Fb)} faces")
+    print("edge_cut")
+    sys.path.insert(0, str(ROOT / "scripts" / "auto"))
+    import edge_cut as EC
+    n, h = 120, 0.1
+    x = np.arange(n + 1) * h; X, Y = np.meshgrid(x, x, indexing="ij")
+    Vc = np.stack([X.ravel(), Y.ravel(), np.zeros(X.size)], 1)
+    i, j = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+    a_ = (i * (n + 1) + j).ravel(); b_ = a_ + 1; c_ = a_ + n + 1; d_ = c_ + 1
+    Fc = np.concatenate([np.stack([a_, c_, b_], 1), np.stack([b_, c_, d_], 1)])
+    Cc = Vc[Fc].mean(1)
+    # a flat sheet with a DIAGONAL colour edge: on a grid it is a staircase (the sawtooth the owner circles)
+    Lc = (Cc[:, 1] > 0.37 * Cc[:, 0] + 3.0).astype(np.int64)
+    free = np.ones(len(Fc), bool)
+    V2, F2, L2, par = EC.cut_region(Vc, Fc, Lc, free, sigma=0.25, drift=0.35, band=0.7, log=quiet)
+    def dev(V, F, L):
+        e = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1)
+        fid = np.tile(np.arange(len(F)), 3)
+        o = np.lexsort((e[:, 1], e[:, 0])); e, fid = e[o], fid[o]
+        same = (e[1:] == e[:-1]).all(1)
+        be = np.flatnonzero(same & (L[fid[1:]] != L[fid[:-1]]))
+        m = (V[e[be, 0]] + V[e[be, 1]]) / 2
+        m = m[(m[:, 0] > 1) & (m[:, 0] < 11)]
+        return float(np.abs(m[:, 1] - (0.37 * m[:, 0] + 3.0)).max())
+    d0, d1 = dev(Vc, Fc, Lc), dev(V2, F2, L2)
+    check("edge_cut: a staircase edge becomes a straight line", d1 < 0.4 * d0 and d1 < 0.03, f"(max deviation {d0:.3f} -> {d1:.3f} mm)")
+    e2 = np.sort(np.concatenate([F2[:, [0, 1]], F2[:, [1, 2]], F2[:, [2, 0]]]), 1)
+    ue, cnt = np.unique(e2, axis=0, return_counts=True)
+    om = (V2[ue[cnt == 1, 0]] + V2[ue[cnt == 1, 1]]) / 2          # open edges may only lie on the sheet's own border
+    S_ = n * h
+    on_border = (np.minimum(np.minimum(om[:, 0], S_ - om[:, 0]), np.minimum(om[:, 1], S_ - om[:, 1])) < 1e-9)
+    check("edge_cut: no hole inside the sheet, no non-manifold edge", bool(on_border.all()) and int((cnt > 2).sum()) == 0,
+          f"({int((~on_border).sum())} open edges inside)")
+    ar = lambda V, F: float(np.linalg.norm(np.cross(V[F][:, 1] - V[F][:, 0], V[F][:, 2] - V[F][:, 0]), axis=1).sum() / 2)
+    check("edge_cut: surface area unchanged, parent valid", abs(ar(Vc, Fc) - ar(V2, F2)) < 1e-6 and par.max() < len(Fc) and len(par) == len(F2))
+    a2 = lambda V, F, L: float((np.linalg.norm(np.cross(V[F][:, 1] - V[F][:, 0], V[F][:, 2] - V[F][:, 0]), axis=1) / 2)[L == 1].sum())
+    check("edge_cut: colour areas kept within 0.5 %", abs(a2(V2, F2, L2) - a2(Vc, Fc, Lc)) < 0.005 * a2(Vc, Fc, Lc))
+    fr2 = np.zeros(len(Fc), bool)
+    V3, F3, L3, par3 = EC.cut_region(Vc, Fc, Lc, fr2, log=quiet)
+    check("edge_cut: nothing free = nothing changes", len(F3) == len(Fc) and (L3 == Lc).all())
     print(f"selftest_spec: {N_OK} passed, {N_BAD} failed")
     return 1 if N_BAD else 0
 
