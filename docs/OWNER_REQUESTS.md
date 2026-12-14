@@ -529,3 +529,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   - The owner hand-painted leaks in our STRONG-D READY in Orca, saved it over our file at 17:45 and started printing it.
   - His painted file is backed up (local) and must never be overwritten.
   - The diff between his paint and ours is the list of leaks we missed.
+- 18:05 correction: "Groom? It's already printing am asking about bride". The clean, leak-free, smooth-edge audit is for the BRIDE. Owner, 18:00: "I want perfect colored model with all edges smooth no jagged no color leaks zoom and check all spots with all checker".
