@@ -1,0 +1,18 @@
+multicut port checkpoint (worker, 2026-12-14 ~13:00 IST)
+- scripts/multicut.py written: quantise -> per-face candidates (C++ empty-cell rule) -> 2-candidate faces vectorised
+  numpy (int64 reduced-fraction edge keys) / >=3-candidate faces exact with fractions.Fraction (port of cut.cpp) ->
+  shared edge vertices via np.unique on (lo,hi,num,den) -> DP max-min-quality triangulation -> Q gate.
+  Extras: snap_scores (tie near-corner crossings), check_mesh (edge pairing + vertex link), verify_cut.
+- next: scripts/selftest_multicut.py (test.py cases + sphere/torus 6 labels + 2-label vs conforming_cut), then the
+  bride-eye trial on color_v8/work/final_s4.npz (read only), renders to scripts/multicut_trial/.
+13:03 checkpoint: selftest_multicut 36/36 (incl. --big 1.31 M faces, 0.15 s cut + 3.8 s snap). Real crop (19.8 k faces,
+  bride eyes R 4 mm): cut 0.01-0.03 s; spliced whole mesh closed (0 open edges); ragged ratio 1.114->1.067 (L),
+  1.162->1.077 (R); 0 new slivers with cut_robust (61 corner ties); 41 low-Q children all from 18 input faces that
+  were already Q<=0.01 (input has 5470 such faces mesh-wide, the C++ would reject the mesh). Next: renders.
+13:16: whole final_s4 (2.2 M faces, 6 labels, Jacobi-2 indicator scores): cut_robust 12.6 s (each cut pass 0.64 s;
+  65.7 k faces cut = 3 %, 166 exact multi-label faces), verify 4-5 s, closed manifold, 16 new slivers left
+  (Q 0.0012-0.01, parents not 2-winner or corner > 0.02 mm away). Visual verdict on the bride eyes: the CUTTER is
+  exact and closed, but scores re-derived from the current (already sub-face designed) labels round the iris/lash
+  triple corners (white wedges) and fringe the lash/brow tips; ragged ratio improves 1.11-1.16 -> 1.06-1.08 but the
+  before looks cleaner. Spatial Gaussian scores (sigma 0.03/0.05 mm) FAILED: lash bled across sheets into the white.
+  Ready as a library for DESIGNED signed-distance scores (mm), not as a re-cut of finished labels.

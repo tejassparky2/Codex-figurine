@@ -32,6 +32,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Small fine designs (irises, teeth) at sub-triangle size | `scripts/decal_refine.py` | A | tb wtj f70 cgs cgr ssm + 4 older |
 | Edge polish on hair/brow/beard | `scripts/face_trace.py --polish-only` | A | cgs cgr fds ssm |
 | Speck cleanup with protect masks | `scripts/colour_cleanup.py` | A | cgs cgr fds ssm |
+| Multi-label exact cut (3+ colours meeting in one triangle: eye corners, lash ends, hair/frame junctions) | `scripts/multicut.py` `cut_robust(V,F,S,...)` (Python port of ChatGPT round-2 cut.cpp; selftest_multicut 32/32) | C (new 2026-12-14) | library only: use for DESIGNED signed-distance fields; re-cutting finished labels with smoothed scores softened corners on cgr bride eyes (trial scripts/multicut_trial) |
 | Leak check | `scripts/autocheck.py` (report only; never `--fix` near eyes) | A | 7 jobs |
 | Hair/brow edge wiggle + notches | `scripts/hair_edge_score.py` | A | cgr fds ssm |
 | Thin parts | `scripts/fragile_gate.py` | A | cgr f70 ssm + family_portrait |
