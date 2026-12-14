@@ -72,3 +72,9 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
 - A swap cannot carry it: at pot height the saint already has skin, orange, red and white (garland, hands), so gold would be a 5th colour at the same heights.
 - The pot prints as its own small object ON THE SERPENT PLATE, in the free 4th head (serpent: Black / Orange / White + Silk Gold pot). No extra print; glued onto the seat.
 - Still waiting for: the Tripo spend OK (about 35 credits) and the size (180 or 200 mm).
+
+## 2026-12-14 ~20:45 Tripo + size
+- Tripo H3.5, task de7b1f5e-a572-4fa4-9e87-8d0d6c5221d3: 70 credits (owner OK), balance 510, 1.98 M faces, about 6 min.
+  - GLB: `models/saint_h35_textured.glb`, sha1 ff5fd7dc…
+- Owner: height **150 mm** for the assembled piece.
+- Worker: split, colour and renders (simple default).
