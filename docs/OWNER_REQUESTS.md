@@ -522,3 +522,10 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-14: "Why groom eyes pupil so big" / "And his eye lashes also half colored checker seems week catching none" -> groom eyes to the semi-real rule, full lash, new design-rule checker qa/eye_rules.py (iris/W, lid clip, lash coverage) that must FAIL the old groom eyes.
 - 2026-12-14: "didnt you check glue and all when giving print file?" -> no, the joint check was not re-run on the v8 parts; now scripts/qa/glue_fit.py is mandatory before READY on split models (RULES 5.14b).
 - 2026-12-14: "Even after taking days the model is not perfect nor good ... over complicated overdoing which takes days" -> proposed simple 3-step default -> owner: "Yes" -> docs/SIMPLE_DEFAULT.md is the default from the next job.
+
+## 2026-12-14 17:48 (couple_green_saree groom)
+- "prepare perfect glue fit color leak free groom model please use checkers all to make sure its pefet to print i will be off for 2-3 hours dont do like this night make perfectly with no color leak zoom each part and inspect use checks all"
+- Context:
+  - The owner hand-painted leaks in our STRONG-D READY in Orca, saved it over our file at 17:45 and started printing it.
+  - His painted file is backed up (local) and must never be overwritten.
+  - The diff between his paint and ours is the list of leaks we missed.
