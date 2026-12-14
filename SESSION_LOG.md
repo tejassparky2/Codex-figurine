@@ -3318,3 +3318,15 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
 - Lesson: procedural geometry cannot match a Tripo sculpt for organic forms. When the art lacks a sculpted feature, regenerate from art that has it (the owner fallback: 4-side art -> Tripo).
 - Shared fixes kept: glue_fit skips caps that sit on a third part; pin_holes nudges B 0.02 mm in the wall test.
 - Partial: inner eye corners meet the V only at a point; robe-fold teeth still jagged at +35/+60.
+
+## 2026-12-15 ~01:30 ML stage 1 DONE (commit 7d73067)
+- Neither learned model beats today on held-out figurines, so both --ml flags stay OFF.
+- Colour, area accuracy, ML vs today:
+  - the elf: ML wins, 96.8 vs 89.6;
+  - 7 of 13 figurines: ML loses by 0.5-6 points.
+- Fault ranker, same budget: loses to the wrong_colour order (saree bride 28 vs 64 %, the Codex baseline being 54.7 %; football 1/16 vs 0/16).
+- The elf in training helps (+23 points on the saree bride).
+- Teal (an owner colour remap) poisons training -> evaluation only.
+- Learning curve: flat after about 5 figurines. WHICH data matters more than how much.
+- Next useful data: painted multi-colour 3MFs WITH their art (MakerWorld, by the owner); clean accepted rounds of our own.
+- Stage 2: PointNet++ mixed; PartField non-commercial. Codex round 3 prompt is ready (SAM 2 multi-view lifting, licence-checked): codex folder PROMPT_part_models_round3_2026-12-15.md.

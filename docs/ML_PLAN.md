@@ -62,3 +62,15 @@ The usage limit resets at **05:35 on 2026-12-15**. A scheduled task resumes then
 - Decision: stage 2 waits for our stage 1. Texture + crease features + graph cut are the main path.
 - Any pretrained backbone must have a commercial licence (check the weights licence, not only the code).
 - Small features (eyelids, notches) need the crease-snapped graph cut and the owner-circle fault ranker, not a per-face classifier.
+
+## 2026-12-15 ~01:30 ML stage 1 DONE (commit 7d73067)
+- Neither learned model beats today on held-out figurines, so both --ml flags stay OFF.
+- Colour, area accuracy, ML vs today:
+  - the elf: ML wins, 96.8 vs 89.6;
+  - 7 of 13 figurines: ML loses by 0.5-6 points.
+- Fault ranker, same budget: loses to the wrong_colour order (saree bride 28 vs 64 %, the Codex baseline being 54.7 %; football 1/16 vs 0/16).
+- The elf in training helps (+23 points on the saree bride).
+- Teal (an owner colour remap) poisons training -> evaluation only.
+- Learning curve: flat after about 5 figurines. WHICH data matters more than how much.
+- Next useful data: painted multi-colour 3MFs WITH their art (MakerWorld, by the owner); clean accepted rounds of our own.
+- Stage 2: PointNet++ mixed; PartField non-commercial. Codex round 3 prompt is ready (SAM 2 multi-view lifting, licence-checked): codex folder PROMPT_part_models_round3_2026-12-15.md.
