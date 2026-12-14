@@ -39,9 +39,16 @@ def decode_3mf(path):
     name = [n for n in z.namelist() if n.startswith('3D/Objects/')][0]
     s = z.read(name).decode()
     vs = np.array(re.findall(r'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', s), dtype=float)
-    tri = re.findall(r'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"([^/]*)/>', s)
-    f = np.array([[int(a), int(b), int(c)] for a, b, c, _ in tri], dtype=np.int64)
-    codes = [(re.search(r'paint_color="([0-9A-Fa-f]*)"', r) or [None, ''])[1] for *_, r in tri]
+    # Attributes in ANY order: Orca writes `<triangle v1=.. v2=.. v3=.. paint_supports=.. paint_color=..>`, our
+    # writer `<triangle paint_supports=.. v1=..>`. The old pattern needed v1 first and silently dropped the others
+    # (12,548 of 1,326,266 faces on the couple groom, 2026-12-14).
+    tags = re.findall(r'<triangle\s([^>]*?)/?>', s)
+    f = np.empty((len(tags), 3), dtype=np.int64)
+    codes = []
+    for i, t in enumerate(tags):
+        a = dict(re.findall(r'([\w:]+)="([^"]*)"', t))
+        f[i] = int(a["v1"]), int(a["v2"]), int(a["v3"])
+        codes.append(a.get("paint_color", ""))
     cache = {}
     for c in codes:
         if c not in cache:

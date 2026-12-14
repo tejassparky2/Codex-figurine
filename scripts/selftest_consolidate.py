@@ -265,6 +265,32 @@ def test_paint():
               rc == 0 and z["w"].shape == (len(F), 8) and bool(z["split"][0]) and int(z["split"].sum()) == 1
               and np.allclose(z["w"].sum(1), 1) and list(z["w"][1:9].argmax(1)) == [2, 3, 4, 1, 2, 3, 4, 1],
               out.strip().splitlines()[0][:80])
+        # attributes in another order (Orca: paint_supports before / after v1..v3): every face must still decode
+        import re as _re
+        import zipfile as _zf
+        zin = _zf.ZipFile(td / "p.3mf")
+        with _zf.ZipFile(td / "q.3mf", "w") as zout:
+            for n in zin.namelist():
+                b = zin.read(n)
+                if n.startswith("3D/Objects/"):
+                    txt = b.decode()
+                    k = [0]
+
+                    def _swap(m):
+                        k[0] += 1
+                        a = dict(_re.findall(r'(\w+)="([^"]*)"', m.group(1)))
+                        if k[0] % 2:
+                            return (f'<triangle paint_supports="4" v1="{a["v1"]}" v2="{a["v2"]}" v3="{a["v3"]}"'
+                                    + (f' paint_color="{a["paint_color"]}"' if "paint_color" in a else "") + "/>")
+                        return (f'<triangle paint_color="{a.get("paint_color", "")}" v3="{a["v3"]}" v1="{a["v1"]}"'
+                                f' v2="{a["v2"]}" paint_supports="8"/>')
+                    b = _re.sub(r'<triangle\s([^>]*?)/>', _swap, txt).encode()
+                zout.writestr(n, b)
+        zin.close()
+        v2_, f2_, w2_, sp2_, _ = OPD.decode_3mf(td / "q.3mf")
+        check("orca_paint_decode reads triangles whatever the attribute order (paint_supports first or last)",
+              z is not None and len(f2_) == len(F) and np.array_equal(f2_, z["f"]) and np.allclose(w2_, z["w"]),
+              f"{len(f2_)} of {len(F)} faces")
 
 
 def test_decal():

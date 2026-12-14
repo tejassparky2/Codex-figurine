@@ -3283,3 +3283,26 @@ Merged origin/figurines and kept both log histories. Opt-in c4b8bfc face trace w
   - Caveat: the detector and the benchmark were designed together, so the synthetic result is a regression check, not proof.
 - On real models it gives elf 28 / family 392 / couple 55 printable candidates in 3-20 s. 392 is too noisy for a gate. There is no ground truth on their real models.
 - Next: our `wrong_colour.py` gets scored on their fixtures (blind: data and scorer only), and tuned only where it also holds on our real truth (groom owner repaint, bride clean diff, saint circles).
+
+## 2026-12-14 ~22:40 reusable tools: wrong_colour.py + auto_colour.py (owner: reusable scripts, no per-model code)
+- `scripts/qa/wrong_colour.py`, one detector for every model:
+  - checks: island, halo, strand, texture-vs-label, band break, jagged;
+  - `--circles` rule mode, `--truth-after`, `--findings-json`.
+  - Real-truth gate recall: groom owner repaint 13/29 regions (79 % of area), bride 16/28 (65 %), serpent 19/52 (65 %).
+  - All 3 saint r1 circles are caught at the gate.
+  - Codex synthetic bench 30/36 (its own detector 36/36, baseline 15/36).
+  - Precision about 32 %: a ranked review list, NOT a hard gate yet.
+- `scripts/qa/owner_paint_truth.py`: the owner's Orca hand-paint -> truth npz.
+- `scripts/orca_paint_decode.py`: attributes in any order (groom 1,326,266/1,326,266 faces); selftest_consolidate 26/26.
+- `scripts/auto/auto_colour.py`, texture -> palette in one command (rules as data):
+  - reproduces the saint s3_label at 99.99 % and the couple s1_label at 99.97 % of area, in 8-17 s;
+  - full chain with cleanup + wrong_colour: 33 s.
+- Family final_r15 vs the 140 owner circle rules (shared pipeline/fixtures.py): 51/114 pass; 26 have no rule.
+  - This matches the job's own r15 report.
+  - Most fails are stale rules or a raggedness bar below print resolution. Five "other colour inside" cases need a render look.
+- FAILED and dropped:
+  - clay-segment spill (creases do not close: one 37,696 mm² segment);
+  - left/right mirror comparison of repeated hoods (55 false mismatch pieces; the notch not in the top 15);
+  - 6 halo growth rounds (serpent recall 19 -> 12).
+- CAUTION: the saint "r2 final" eye change (lids -> skin) was REJECTED by the owner. Do not use the saint r2 eyes as truth; the r3 eyes (art mask) will be the truth.
+- Open: qa_az 106-circle re-run with the new detector; `--art` comparison untested; precision for a hard gate.

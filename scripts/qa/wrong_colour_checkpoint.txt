@@ -1,0 +1,30 @@
+wrong_colour.py / auto_colour.py checkpoint 3 (box restarted 21:22 IST; this note ~21:56). Scratch runs:
+C:\Users\tejas\AppData\Local\Temp\claude\s\807956082965\scratchpad\wc\ (not in the repo).
+
+SHARED CODE (no per-model code)
+- scripts/orca_paint_decode.py: attribute-order bug fixed; selftest_consolidate.py test added (26/26 PASS).
+- scripts/qa/owner_paint_truth.py: owner hand-painted 3MF -> truth npz.
+- scripts/qa/wrong_colour.py: island (+ enclosed lines -> strand; texture-agreeing pieces = designed), strand, halo,
+  band (NEW: broken / pinched bands), texture (prototypes or --tex-labels; offset / patch / rim / teeth), jagged
+  (runs with faces), art (untested); gate = 2 checks agree or >= 20 mm2; front-visibility ranking; --circles (list:
+  caught + rank; scripts/circles.py rules: shared evaluator + coverage); --crop-circles; --findings-json (benchmark).
+- scripts/auto/auto_colour.py: one command, rules as data (allowed, zones, forbid, person, counts_as, Lab/hex protos).
+
+CALIBRATION (final defaults; v0 = start of this box)            regions GATE (area)     gate findings (on truth)
+  groom owner repaint (29 regions)       v0 12 (77.6 %)  -> 13 (79.4 %)      53 (12) -> 57 (13)
+  bride cv1 -> f9j clean (28)            v0 16 (64.5 %)  -> 16 (64.5 %)      61 (13) -> 63 (19)
+  bride clean (no truth: FP load)        v0 62           -> 60
+  saint r1 -> worker r2 final (4)        v0 2 (98.8 %)   -> 2 (98.8 %)       38 (5)  -> 38 (5)
+  serpent r1 -> r2 final, 7 hoods (52)   v0 18 (63.7 %)  -> 19 (65.4 %)      23 (21) -> 23 (21)
+  owner saint circles: lap = halo GATE rank 21/38; eyes = halo GATE 9 and 13/38; hood crescent = band + halo GATE.
+  Halo growth rounds 6 was tried: serpent 19 -> 12 regions, kept 3.
+- Codex synthetic benchmark (36 printable): adapter only 18/36 (FP 6 clean / 3 small / 15 type) -> 30/36 (0 clean,
+  0 declared, 4 small, 6 type; flags 50/54).  Misses = taxonomy: 4 mm2 enclosed squares (our island), 0.5 mm
+  edge streaks (our strand).
+- auto_colour: reproduces saint s3_label 99.99 % (2.2 mm2) and couple v8 s1_label 99.97 % (15.6 mm2) as rules data;
+  learnt prototypes only: 99.32 % / 99.42 %.  8-17 s per model.
+- Family final_r15 rule circles (shared evaluator): 51 pass / 63 fail of 114 rules (+26 todo); same verdicts as the
+  job's own checks_r15/circles_r15.txt on 122/127 ids (5 = r14 ids that are todo in color/circles.json).
+
+TRIED AND DROPPED: clay-segment spill (creases do not close); left/right mirror compare (boundary offsets).
+NEXT: final report (row table) to the coordinator; nothing committed.
