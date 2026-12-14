@@ -74,7 +74,7 @@
 - [No open rows before sending](no-open-rows-before-sending.md) — never READY/send while the report has OPEN faults; every round ends with the whole-body B4 sweep (owner 2026-12-14, couple collar/stole leaks shipped)
 - [One GPU job at a time](one-gpu-job-at-a-time.md) — ONE AI upscale at a time (two 4x runs froze the PC 2026-12-14); scripts/upscale_art.py is tiled + locked
 - [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before changing anything else (owner 2026-12-14, earrings changed with the nath)
-- [Clay is the target](clay-is-the-target.md) — sculpted brows/lashes/eyes/hair coloured by the CLAY relief, scored vs clay not art; apply the job's earlier owner decisions first (owner 2026-12-14 "all left out")
+- [Clay is the target](clay-is-the-target.md) — ART decides WHICH colour each sculpted part gets, CLAY decides every edge (owner 2026-12-14 twice); score vs clay, art IoU info only
 - [Print resolution is the bar](print-resolution-is-the-bar.md) — fix only faults a 0.4 mm nozzle / 0.16 mm layer will print; list sub-resolution ones, don't chase them (owner 2026-12-14)
 - [Glue fit before READY](glue-fit-before-ready.md) — split models: scripts/qa/glue_fit.py must PASS (no ~1 mm Tripo overlap at contacts) before any READY; owner paints READY at once (2026-12-14)
 - [Simple 3-step default](simple-3-step-default.md) — owner 2026-12-14 "Yes": docs/SIMPLE_DEFAULT.md: body 1 pass, face 1 pass with fixed proven scripts, 1 render round, READY; ~3-4 h

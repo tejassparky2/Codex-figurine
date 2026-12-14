@@ -26,3 +26,9 @@ What went wrong overnight:
 - Experiments come after the proven chain has been applied, not instead of it.
 
 Related: [[apply-proven-methods-by-default]], [[anime-sculpted-eyes-method]], [[fit-geometry-per-model]].
+
+**Owner, again on 2026-12-14 (saint r2):** "tripo does very good geometry clay you don't need art you can just see art colors and trace geometry and paint accordingly". This now covers EVERY job and every part, not just faces:
+- the ART decides only which colour each sculpted part gets;
+- the CLAY decides every edge.
+
+On the saint I briefed "lids skin" from a misreading. The art shows the lid rims white, so the fix was to give the rim the art's colour (white) and to trace the clay rim for the edge, not to fit the art's outline.
