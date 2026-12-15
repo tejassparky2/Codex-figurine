@@ -1,0 +1,26 @@
+CHECKPOINT r3e-1 (2026-12-15 ~20:35, ~9 min in): groom eyes only (+ chin strip), renders only.  Owner on r3d front view:
+"Still don't fit whole eye correctly" (owner_circles_r3d_eyes.jpg: viewer-left eye skin above the white + inner corner,
+viewer-right eye skin at both corners).
+METHOD CHANGE (third try): work in the OWNER's camera = the hero front (work/frames_front.json: right +x, up +z,
+normal -y, the groom's eye points), 100 px/mm, glasses hidden.  tools/e1_eyes.py OPEN=sphere:
+ 1 cornea = robust quadratic fit at the eye point, grown within 0.10 mm (the dome the r3c/r3d methods kept finding);
+ 2 sclera = quadratic fitted on a ring round the cornea (cornea masked), grown within (-0.35, +0.08) mm of it;
+ 3 almond constraint: rows inside the cornea's rows +-0.15 mm (the cornea is clipped by both lids), going out from the
+   cornea each column's top/bottom moves <= 2 px, outside the cornea the run only narrows, stop at the corner pinch
+   (height < 45 % of max then widening) or where the lids meet (< 0.06 mm).
+ -> eye l W 5.35 mm H 1.81, eye r W 4.98 mm H 1.93 (r3d 3.6-4.2 wide): cyan outline on the clay follows the sculpted
+   almond corner to corner (work/g_e8_trace.png).  H mean 1.87 >= 1.8 -> K 0.8 (RULES 4.10), iris r 1.496 mm both eyes,
+   centred, white both sides 1.17 / 0.99 mm; lash 0.45 along the whole upper lid + flick.  Raster-hidden faces (cornea-edge
+   and lid grooves) labelled by centroid projection (no slivers).
+ FAILED on the way: quadratic fit alone = cornea only (W 2.7); sclera grow without constraint leaked into the temple
+ (W 8.7) and onto the lower lid; lid-valley barrier stopped at the cornea's own edge crease; DP lid paths hugged the cornea.
+NEXT: chin strip, sheets (eye trace, hero top r3d / bottom r3e, faces), gates.
+DONE ~20:40: chin bay (r3d open row): tools/e2_chin.py in the front raster: lip line = straight-ish (deg 2, asymmetric
+trim) continuation of the beard top edge, which elsewhere sits on the lower-lip crease; the bay below it -> black,
+1.53 mm2 (1,850 faces); tools/e3_bay_smooth.py = proven csmooth on one 2.5 mm crop (max dev 0.13 mm).
+Final part: color_r3e/parts/groom.npz (3,190,364 faces).  Checks: glasses ON and OFF at yaw 0 / +-35 per eye
+(renders/r3e_eyes_glasses_on_off.jpg): no skin inside the sculpted eye, no white on the lids.
+Gates (groom): face_gate FAIL 8 printable of 15 (r3d 10 of 15); clay_check HOLD uncoloured 0, spill 0.198 mm2 (1),
+offcrease 15.25 mm (13; on the face only the brow L edge 1.275 mm, both r3d eye rows gone); eye_rules FAIL 4 rows (r3d 6):
+lash width now PASS (p05 0.54 / 0.44 mm); iris d/W 0.756/0.753 and white sides 0 are measured against the checker's own
+opening W 3.14/3.30 = the cornea dome (the r3c/r3d mistake), not the sculpted almond (5.35/4.98 mm, trace sheet).
