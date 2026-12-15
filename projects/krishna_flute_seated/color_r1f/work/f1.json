@@ -1,0 +1,44 @@
+{
+ "params": {
+  "TM": 2.0,
+  "TM_C": 1.5,
+  "PART": 0.7,
+  "TIP": 1.0,
+  "GAP": 0.6,
+  "GW": 3.0,
+  "FLARE": 1.0,
+  "WJ": 3.0,
+  "WJ_C": 4.0,
+  "SM": 0.3,
+  "MINA": 0.3,
+  "HOLE": 3.0,
+  "GAPM": 1.2,
+  "JMIN": 6.0
+ },
+ "mouth_cols_mm": [
+  -5.64,
+  6.71
+ ],
+ "mouth_mid_a": 0.74,
+ "jaw_pieces_dropped_mm2": [],
+ "tuft_clay": {
+  "width_mm": 6.38,
+  "mm2": 13.44,
+  "centre_a": 0.75
+ },
+ "goatee": {
+  "GW": 3.0,
+  "centre_a": 0.75,
+  "chin_top_b": -18.11
+ },
+ "design_mm2_2d": {
+  "moustache": 33.9,
+  "all": 137.37,
+  "r1e_beard": 216.72,
+  "strands_in_beard": 165.67
+ },
+ "cut_faces": 2926,
+ "faces": 1869944,
+ "skin_to_black_mm2": 3.7,
+ "black_to_skin_mm2": 130.24
+}
