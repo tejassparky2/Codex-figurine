@@ -6,3 +6,5 @@ Task id: cf327df4-e7ca-4fcf-98d8-ec3914116dca (studio.tripo3d.ai/workspace/gener
 Note: multi-view tab used (the "batch" tab would have made 2 separate models for 140). Model version not shown in the multi-view panel.
 2026-12-15 ~17:30 cf327df4 FAILED: stuck at "Generating" ~80 min, then removed from Assets and REFUNDED (300 -> 370). Lesson: H3.5 multi-view can hang; the single-image H3.5 runs started later (boy, bust) finished in ~5 min.
 RETRY (same inputs + settings, H3.5 multi-view Front+Back): task 036cc7d2-4425-43f1-a904-2a10cb18fe9e, 70 cr, 370 -> 300. If it fails again: fall back to single image (front) H3.5.
+2026-12-15 18:00 RETRY 036cc7d2 DONE (H3.5 multi-view, 4K PBR): 1,991,112 faces / 1,029,040 vertices on the model page. Back checked in the viewer = v3 art (7 hood backs, straight parallel necks, one coil at the seat).
+GLB exported 4K -> Downloads/"hindu deity 3d model.glb" (80,007,480 B) -> models/saint_coils_v3_textured.glb, sha1 c34563386234a91d42aabd4950c4d88494ac0488 (ORIGINAL download, never re-export).
