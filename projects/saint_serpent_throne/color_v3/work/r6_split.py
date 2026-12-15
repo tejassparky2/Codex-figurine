@@ -29,7 +29,11 @@ def mk(v, f, fid=None):
 na = len(A_["f"])
 Ma = mk(A_["v"], A_["f"], np.arange(na)); Mb = mk(B_["v"], B_["f"], na + np.arange(len(B_["f"])))
 IDS = {int(np.asarray(Ma.to_mesh().run_original_id)[0]), int(np.asarray(Mb.to_mesh().run_original_id)[0])}
-U = Ma + Mb
+if OPT.startswith("b7"):   # r7: the base joins part 1 (serpent + seat + base)
+    C_ = np.load("r5_base.npz"); nb_ = len(C_["f"]); Mc = mk(C_["v"], C_["f"], na + len(B_["f"]) + np.arange(nb_))
+    IDS.add(int(np.asarray(Mc.to_mesh().run_original_id)[0])); U = Ma + Mb + Mc
+else:
+    U = Ma + Mb
 def to_np(M):
     o = M.to_mesh(); v = np.asarray(o.vert_properties)[:, :3].astype(float); f = np.asarray(o.tri_verts).astype(np.int64)
     fid = np.asarray(o.face_id).astype(np.int64); ri = np.asarray(o.run_index).astype(np.int64); ro = np.asarray(o.run_original_id).astype(np.int64)
@@ -37,6 +41,8 @@ def to_np(M):
     return v, f, fid
 V, F, FID = to_np(U)
 LA = np.r_[A_["l"], B_["l"]].astype(np.int64); CA = np.r_[A_["cap"], B_["cap"]].astype(bool); OW = np.r_[np.zeros(na, int), np.ones(len(B_["f"]), int)]
+if OPT.startswith("b7"):
+    LA = np.r_[LA, C_["l"].astype(np.int64)]; CA = np.r_[CA, C_["cap"].astype(bool)]; OW = np.r_[OW, np.ones(nb_, int)]
 L = LA[FID]; own_r5 = OW[FID]; capleft = CA[FID]
 rep["union"] = {"faces": len(F), "bodies": len(U.decompose()), "glue_faces_left": int(capleft.sum()), "topology": meshops.topology(F, len(V))}
 print(rep, f"{time.time()-t0:.0f}s", flush=True)
@@ -50,6 +56,8 @@ own[(L == pal.BLACK) & (c[:, 2] < 105)] = 1          # the saint has no black be
 fix = (own == 1) & (own_r5 == 0)               # the r5 seam put these serpent faces on the saint (ball rears painted orange)
 L[fix] = np.where(np.isin(labseed[j[fix]], [pal.ORANGE, pal.WHITE]), labseed[j[fix]], pal.BLACK)
 fix2 = (own == 0) & (own_r5 == 1) & (L == pal.BLACK)
+if OPT.startswith("b7"):   # the brown seat block and the base belong to part 1
+    own[(L == pal.BROWN) | (FID >= na + len(B_["f"]))] = 1
 rep["ownership_fix"] = {"saint_to_serpent_mm2": round(float(ar[fix].sum()), 1), "serpent_to_saint_mm2": round(float(ar[(own == 0) & (own_r5 == 1)].sum()), 1),
                         "black_on_new_saint_side_mm2": round(float(ar[fix2].sum()), 2)}
 # column grid
@@ -84,6 +92,8 @@ np.save(f"r6{OPT}_conf.npy", conf)
 # conflict columns (saint surface behind the serpent front): the seat (brown, or z < 28) goes to the serpent (h at the
 # serpent front); anything else stays on the saint (h behind the saint rear, the coil surface in front moves to the saint)
 sb = (own == 0) & ~capleft & (c[:, 1] > hi[ix, iz]) & ((L != pal.BROWN) & (c[:, 2] >= 28))
+if OPT.startswith("b7"):   # r7: part 1 prints black/orange/white/brown -> only skin/red saint faces force the saint side
+    sb = (own == 0) & ~capleft & (c[:, 1] > hi[ix, iz]) & np.isin(L, [pal.SKIN, pal.RED])
 nb = np.zeros((NX, NZ)); np.add.at(nb, (ix[sb], iz[sb]), 1.0)
 choice = np.where(nb > 0, lo, hi)
 hs = np.where(conf, choice, hs)
@@ -96,6 +106,13 @@ for _ in range(6):                              # smooth, then clamp back betwee
     h = ndimage.gaussian_filter(h, 1.0 / G * 0.6)
     h = np.where(np.isfinite(lo) & ~conf, np.maximum(h, lo), h); h = np.where(np.isfinite(hi) & ~conf, np.minimum(h, hi), h)
     h = np.where(conf, choice, h)
+if OPT.startswith("b7t"):   # r7 strength: the loops on the saint had 0.05-0.4 mm walls where the joint ran close
+    # behind them -> push the joint 1.5 mm further back on the loop columns (+1 mm round), never past 2 mm before the
+    # serpent's rear; the coil faces in front of the new joint print black on the saint (black is loaded there)
+    lc = np.zeros((NX, NZ), bool); lc[ix[big], iz[big]] = True; lc = ndimage.binary_dilation(lc, iterations=3)
+    Pmax = np.full((NX, NZ), -np.inf); mm_ = own == 1; np.maximum.at(Pmax, (ix[mm_], iz[mm_]), c[mm_, 1])
+    hn = np.minimum(h + float(OPT[3:] or 1.5), Pmax - 2.0); h = np.where(lc & np.isfinite(Pmax), np.maximum(h, hn), h)
+    rep["thicken_cols_mm2"] = round(float(lc.sum() * G * G), 1)
 if OPT == "a":
     am = np.zeros(n, bool); am = (own == 0) & (c[:, 1] > h[ix, iz])
     rep["a_saint_faces_to_serpent_mm2"] = {pal.NAMES[k]: round(float(ar[am & (L == k)].sum()), 1) for k in range(7) if (am & (L == k)).any()}

@@ -37,3 +37,15 @@ Scored so far:
      (v2) gives clean seam lines.  Still open: 246 mm2 coil black left on the saint (columns where hand/forearm are in
      front of the loop) -> saint has no pause plan yet; seat brown 272 mm2 now on the serpent (conflict rule).
 Next: r6_plan.py (stops), glue_fit --pairs --slide, r6_view.py (seam in cyan), pick, renders.
+
+== r7 start 2026-12-15 19:48 IST (box 60 min, checkpoint 20:13) ==
+Owner: "I don't want to paint by hand painting is last option why saith not able to glue 3 parts 1 back and base 2 model
+3 gold jug?" -> 3 parts: (1) serpent + seat base, (2) saint WITH the hip loops in black (option b), (3) gold pot.
+Plan: rebuild r6b, orient scan of the saint (turn 0-345/15 x tilt 0,-15,-25,-35,-45,-55,+15,+25), collision table,
+smallest change, glue_fit (pot seat carve), strength of the loops.
+r7 checkpoint 20:03: orient scan of the saint WITH the loops (r6b, seat on the saint): 0 plans in 24 turns x 8 tilts
+(5-6 colours at one height everywhere; best turn 0 tilt -44/-45: 2.2 mm band skin/orange/red/black/brown).
+Upright collision 41.2-48.6 mm: skin 414, orange 1313, red 549, white 352 (garland beads), black 149 (loops) mm2.
+r6_split.py b7 = seat block + base go to part 1 (serpent+seat+base). Scan with the 16 mm2 stray coil black and the
+114 mm2 brown left on the saint hidden: 7 plans, turn 0 tilt -50/-52/-55 = 2 stops. Next: make those 130 mm2 real
+(part 1 or hidden), glue_fit, pot carve, loops strength, renders.

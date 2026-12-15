@@ -34,3 +34,15 @@ $PY ../../../../scripts/auto/edge_cut.py r6f_saint.npz r6g_saint.npz --zone=-10,
 # carry cap/newcap via parent; r6g_{serpent,pot,base,loop*} = copies of r6e2_* / r5_pot / r5_base
 TAG=r6 $PY r5_renders.py r6g saint,serpent,pot,base,loopL,loopC,loopR "[0,-10.3,115.6]" "[2,-14.3,58.1]"
 $PY r6_options.py                    # needs r6b_* and r6g_* on disk
+# ---- r7 (2026-12-15, owner: 3 parts, no hand-painting) ----
+$PY r6_split.py b7                   # saint keeps the hip loops; seat block + base -> part 1 (r6b7_saint / r6b7_serpent)
+$PY r7_scan.py r6b_saint.npz r7_scan_saint.json                # the saint WITH the seat: 0 plans
+$PY r7_vis.py r6b7_saint.npz r6b7_serpent.npz r5_pot.npz       # front / back visibility of the stray coil black
+$PY r7_post.py r6b7_saint.npz r6b7_serpent.npz r7_saint.npz r7_part1.npz
+$PY r6_fix.py r7_saint.npz r7f_saint.npz ; edge_cut (eyes, as r6) -> r7g_saint.npz (cap/newcap via parent)
+$PY r7_scan.py r7g_saint.npz r7_scan_final.json 0,-15,-25,-35,-40,-45,-48,-50,-52,-55,-58,-60,15,25    # 6 plans, 2 stops
+$PY r7_scan.py r7_part1.npz r7_scan_part1.json 0,-45,-30,-15 --turns 0,180                            # 0 stops
+$PY r7_potcarve.py r5_pot.npz r7g_saint.npz r7_part1.npz r7_pot.npz -0.538,-0.06,0.84 2.5
+$PY ../../../../scripts/qa/glue_fit.py r7g_saint.npz r7_part1.npz r7_pot.npz --pairs --slide --names saint,part1,pot --json r7_glue3.json
+$PY r7_loops_strength.py r7g_saint.npz
+TAG=r7 $PY r5_renders.py r7g saint,part1,pot "[0,-10.3,115.6]" "[2,-14.3,58.1]"     # r7g_part1/pot = copies of r7_part1/r7_pot

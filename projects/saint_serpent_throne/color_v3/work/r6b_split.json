@@ -245,49 +245,63 @@
    22.6
   ]
  ],
+ "conflict_to_serpent_mm2": 85.9,
+ "conflict_to_saint_mm2": 184.5,
  "slab": {
   "status": "Error.NoError",
-  "volume": 621506.6
+  "volume": 620493.2
  },
  "bodies_before": {
   "saint": [
-   192218.1,
-   2.05,
+   193114.27,
+   2.47,
    0.06,
-   0.06,
-   0.03
+   0.03,
+   0.01
   ],
   "serpent": [
-   232101.23,
+   231204.8,
    0.1,
-   0.08,
    0.05,
-   0.04
+   0.04,
+   0.02
   ]
  },
+ "saint_moved_outer_mm2": {
+  "orange": 12.9,
+  "white": 4.1,
+  "black": 535.7
+ },
  "saint": {
-  "faces": 1077842,
-  "volume": 192218.5,
-  "bodies": 4,
+  "faces": 1093888,
+  "volume": 193114.5,
+  "bodies": 2,
   "topology": {
    "open_edges": 0,
    "non_manifold_edges": 0,
-   "bodies": 4
+   "bodies": 2
   },
-  "cap_mm2": 18282.5,
-  "new_cut_mm2": 11124.7
+  "cap_mm2": 18286.8,
+  "new_cut_mm2": 11134.6
+ },
+ "serpent_moved_outer_mm2": {
+  "skin": 9.4,
+  "orange": 38.0,
+  "red": 2.0,
+  "white": 1.9,
+  "brown": 271.8
  },
  "serpent": {
-  "faces": 1043634,
-  "volume": 232103.5,
+  "faces": 1035316,
+  "volume": 231207.4,
   "bodies": 1,
   "topology": {
    "open_edges": 0,
    "non_manifold_edges": 0,
    "bodies": 1
   },
-  "cap_mm2": 11206.3,
-  "new_cut_mm2": 11124.7
+  "cap_mm2": 11222.0,
+  "new_cut_mm2": 11134.6
  },
- "sec": 60.4
+ "sec": 24.5
 }

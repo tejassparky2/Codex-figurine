@@ -70,3 +70,29 @@ Not fixed: lap fingertip red speck (r6_fix found no red component < 1.5 mm2 bord
 0.1-0.3 mm teeth on the V / lids (below 0.4 mm nozzle resolution).
 Failed / dropped: Voronoi ball cut (marching cubes + booleans) took 6 GB RAM with 0.08 GB free: killed; raw per-column g
 for the loop cut: seam speckles on the loops (v1) -> smoothed g (v2).
+
+== r7 (2026-12-15 19:48-20:25) owner: 3 parts, no hand-painting: (1) serpent + seat + base, (2) saint WITH the hip loops
+black, (3) gold pot.  Renders only. ==
+Split: work/r6_split.py b7 (= option b + the brown seat block and the base join part 1; conflict columns: only skin/red
+saint faces keep the saint side). Post steps: work/r7_post.py (scripted form of what was run on r7g).
+Orientation scan (work/r7_scan.py, turn 0-345/15 x tilt 0,-15,-25,-35,-45,-55,+15,+25 and fine -36..-62; glue faces left
+out: they print in whatever colour is loaded):
+ - saint with the seat block (r6b): 0 plans in 192 + 55 fine orientations. Upright band 41.2-48.6 mm: skin 414, orange
+   1313, red 549, white 352 (garland beads), black 149 (loops) mm2; 72.2-89.8 / 90.8-93.2: 8.7 + 2.0 mm2 stray coil black.
+   Best: turn 0 tilt -44/-45, 2.2 mm band: skin 30.7 (10.4 visible, saint's back), orange 773, red 134, black 120,
+   brown 77 (seat front top edge, visible).
+ - saint without the seat block (r7g): 6 plans of 336, all turn 0 and tilt -48 ... -60, 2 stops each.
+   Chosen tilt -48 (closest to -45): stop windows 53.65-54.99 mm and 81.32-95.97 mm. Upright: 5 colours over 7.4 mm, no plan.
+ - part 1 (serpent + seat + base): max 3 colours at one height, 0 stops upright and tilted (black, orange, white, brown).
+ - pot: gold only, 0 stops.
+Smallest changes that freed the saint: seat block (brown) to part 1; 114 mm2 of brown seat rim left on the saint ->
+orange 89 / red 25 (VISIBLE: thin jagged orange line along the seat top edge at the front corners in r7_hero_front);
+stray coil black: 9.3 mm2 hidden -> saint colour, 4.1 mm2 front-visible in the gap between shoulders and hood -> skin,
+2.5 mm2 kept black; part 1 skin/red slivers 12 mm2 (3.1 front-visible) -> part-1 colours.
+glue_fit (r7_glue2.json / r7_glue3.json): saint|part1 slide 0.001 mm3 along +y, caps p95 0; saint|pot 0.073 mm3 and
+part1|pot 0.0 after the pot carve (work/r7_potcarve.py: pot minus the sweep of saint+part1 along d = (-0.54,-0.06,0.84)
+over 2.5 mm: 139 mm3 = 5.7 % of the pot removed; the full extraction path would remove 398 mm3 = 16 %).
+Loops on the saint (work/r7_loops_strength.py): joined (one body with the saint); median wall 8.3 mm (left) / 8.9 mm
+(right), but 21 % / 10 % of their surface is within 1 mm of the glue face (thin wedges where the joint meets the loop
+rear); the strip (x 10-30, z 55-68, 49 mm2) is a 0.4 mm skin (68 % < 1 mm): NOT strong.  Pushing the joint 1.5 mm back
+on the loop columns (b7t) made the left loop worse (34 % < 1 mm): dropped.

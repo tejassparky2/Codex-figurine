@@ -1,0 +1,21 @@
+{
+ "dir": [
+  -0.5384,
+  -0.06,
+  0.8406
+ ],
+ "T_mm": 2.5,
+ "pot_volume_before": 2437.6,
+ "after": 2298.25,
+ "removed_mm3": 139.34,
+ "new_carved_faces_mm2": 531.91,
+ "bodies_dropped_mm3": [
+  0.0,
+  -0.0
+ ],
+ "topology": {
+  "open_edges": 0,
+  "non_manifold_edges": 0,
+  "bodies": 1
+ }
+}
