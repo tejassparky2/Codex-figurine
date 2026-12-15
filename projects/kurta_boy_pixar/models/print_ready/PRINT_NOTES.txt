@@ -1,3 +1,4 @@
+OWNER OK TO PRINT AS IS (2026-12-15 ~19:25: "print boy as is"): kurta skirt fragile FAIL accepted; pull the hem supports straight away from the hem, do not twist the skirt.
 KurtaBoy-150mm-U1-upright-READY.3mf   (kurta_boy_pixar, colour r2 approved 2026-12-15: "Boy ok make print file";
 owner chose UPRIGHT: "let's print boy upfront with easy to remove support which won't leave marks")
 The tilted file KurtaBoy-150mm-U1-tilt45-HOLD.3mf is kept (fragile FAIL at -45: supports trapped under the fringe locks).
