@@ -609,3 +609,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
     purple saree with gold border, orange blouse, gold jhumka, bangles, bindi (input/owner_art.png).
   Pending queue now: Krishna, saint, kurta boy, couple bust.
 - 2026-12-15 ~17:15 owner: "Boy 150 bust 130 go ahead with tripo" (kurta boy 150 mm, couple bust 130 mm, ~70 cr each approved).
+- 2026-12-15 ~17:00 owner: "Until then color krishna one to print" -> Krishna round r1d (brief color_r1d/BRIEF.md, renders only).
