@@ -1,0 +1,11 @@
+v8 BRIDE FACE3-READY (2026-12-15 ~14:30; owner: "Will fix it hand it's urgent one")
+FILE   models/print_ready/CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-FACE3-READY.3mf
+source final/bride_face3.npz = bride_clean + face2 brows (texture brow, jewellery protected) + face3 hair wall
+       (17.9 mm2 skin -> hair at the forehead/temple hairline, z 175-184). Geometry identical to CLEAN (glue fit with
+       the printed groom unchanged: 0.08 mm3).  build r13_bride_face3.sh, log r13_build.log
+print  same as CLEAN-READY: tilt -15, turn +15, 0.16 mm all 1157 layers, support enforcer on the base, tree(auto)
+heads  T1 Silk Gold -> Pure White at 171.43 (M600 layer 171.36, 15 h 07); T2 Red; T3 Grass Green -> Black at 153.50
+       (M600 layer 153.44, 13 h 39); T4 Skin.  15 h 47 min.  check_ready PASS, verify_3mf PASS (0 open edges, 1 body).
+fragile same rows as CLEAN/FIT/STRONG: the earring drop-ball supports (owner flush-cuts) + #8 pre-existing trapped.
+LEFT FOR THE OWNER (hand paint in Orca): lower inner + lower outer corner of both eyes (his 4 circles, ~0.3 mm lid /
+       caruncle clay; 5 automatic tries failed, see SESSION_LOG).
