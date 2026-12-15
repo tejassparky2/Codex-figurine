@@ -1,0 +1,48 @@
+{
+ "part": "tseg2/f_pot.npz",
+ "plans_found": 1,
+ "best": [
+  {
+   "turn": 0.0,
+   "tilt": -45.0,
+   "max_colours": 1,
+   "over4_mm": 0.0,
+   "stops": 0,
+   "windows": [],
+   "heads": [
+    [
+     [
+      0.96,
+      17.44,
+      "gold"
+     ]
+    ],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "all": [
+  {
+   "turn": 0.0,
+   "tilt": -45.0,
+   "max_colours": 1,
+   "over4_mm": 0.0,
+   "stops": 0,
+   "windows": [],
+   "heads": [
+    [
+     [
+      0.96,
+      17.44,
+      "gold"
+     ]
+    ],
+    [],
+    [],
+    []
+   ]
+  }
+ ]
+}

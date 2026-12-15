@@ -20,6 +20,10 @@ of memory on 1 M-face parts and is only a locator). A pair with no facing caps i
 over a sphere of directions; FAIL when no direction is free (> 0.5 mm3). Zero overlap at rest does NOT mean the parts
 can be put together: saint|serpent r1 passed overlap 0.000 and still overlaps >= 269 mm3 in every direction (strands
 half-buried in channels of the saint's back, 448 of 2133 mm2 of the joint faces against the best axis).
+--clearance MAX (pairwise mode, saint tseg2 2026-12-16): the joint is DESIGNED with a glue gap, so the caps do not touch.
+Replaces the p95 <= 0.05 limit by p95 <= MAX (e.g. 0.15); p5 / median / p95 / max are reported, read them: p5 = the tight rim,
+median = the gap inside (a joint narrower than ~3 mm is all rim, its median is the rim value).  Without the option nothing
+changes (coincident caps, p95 <= 0.05 mm).
 names: --names saint,serpent,pot (default: file stems)."""
 import sys, json, argparse
 import numpy as np, trimesh
@@ -27,8 +31,8 @@ from scipy.spatial import cKDTree
 
 ap = argparse.ArgumentParser(); ap.add_argument("parts", nargs="+"); ap.add_argument("--json")
 ap.add_argument("--tol", type=float, default=0.1); ap.add_argument("--pairs", action="store_true")
-ap.add_argument("--names"); ap.add_argument("--slide", action="store_true")
-arg = ap.parse_args()
+ap.add_argument("--names"); ap.add_argument("--slide", action="store_true"); ap.add_argument("--clearance", type=float, help="MAX mm (p95) of a designed glue gap")
+arg = ap.parse_args(); CLR = arg.clearance
 if len(arg.parts) < 2: ap.error("give at least two parts")
 if len(arg.parts) > 2 or arg.pairs:
     import itertools, os
@@ -62,12 +66,14 @@ if len(arg.parts) > 2 or arg.pairs:
                     cand = cKDTree(Vt[Ft].mean(1)).query(Vx[pv], distance_upper_bound=1.0)[0] < 1.0
                     if cand.any():
                         dt = trimesh.proximity.closest_point(trimesh.Trimesh(Vt, Ft, process=False), Vx[pv][cand])[1]
-                        third[np.flatnonzero(cand)[dt < 0.06]] = False
+                        third[np.flatnonzero(cand)[(dt < 0.06) | ((dt < d[cand]) if CLR else False)]] = False      # designed gap: the nearer part owns the point
                 if (~third).any(): r[f"{x}_caps_on_a_third_part_skipped"] = int((~third).sum())
                 if not third.any(): continue
                 d = d[third]
-                r[f"{x}_cap_to_{y}_cap_mm"] = {"faces": int(near.sum()), "median": round(float(np.median(d)), 4), "p95": round(float(np.percentile(d, 95)), 4)}
-                if np.percentile(d, 95) > 0.05: fails.append(f"{x} cap does not meet {y} cap (p95 {np.percentile(d, 95):.3f} mm)")
+                r[f"{x}_cap_to_{y}_cap_mm"] = {"faces": int(near.sum()), "median": round(float(np.median(d)), 4), "p95": round(float(np.percentile(d, 95)), 4), "p5": round(float(np.percentile(d, 5)), 4), "max": round(float(d.max()), 4)}
+                if CLR:
+                    if np.percentile(d, 95) > CLR: fails.append(f"{x} cap to {y} cap: designed gap p95 {np.percentile(d, 95):.3f} mm > {CLR}")
+                elif np.percentile(d, 95) > 0.05: fails.append(f"{x} cap does not meet {y} cap (p95 {np.percentile(d, 95):.3f} mm)")
         if not any(k.endswith("_cap_mm") for k in r): r["joint"] = "no joint"
         elif arg.slide:
             # assembly test: is there a direction in which the parts come apart? (exact overlap after a 2 mm move)

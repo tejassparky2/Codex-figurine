@@ -1,0 +1,682 @@
+{
+ "yaw0_el0": {
+  "coil_black_px": 156,
+  "other_px": 523,
+  "other_wider_than_1px": 99,
+  "largest_spot_px": 72,
+  "object_px": 1303131,
+  "pairs": [
+   [
+    "red>brown",
+    247
+   ],
+   [
+    "orange>brown",
+    82
+   ],
+   [
+    "white>skin",
+    54
+   ],
+   [
+    "skin>white",
+    48
+   ],
+   [
+    "brown>orange",
+    18
+   ],
+   [
+    "black>white",
+    14
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   0,
+   307
+  ],
+  "where": [
+   [
+    -44.6,
+    -29.0,
+    25.3
+   ],
+   [
+    -44.5,
+    -29.1,
+    23.7
+   ],
+   [
+    45.6,
+    -29.2,
+    23.0
+   ],
+   [
+    -44.8,
+    -28.6,
+    22.1
+   ],
+   [
+    -45.0,
+    -27.8,
+    20.5
+   ],
+   [
+    -42.9,
+    -28.6,
+    9.6
+   ]
+  ]
+ },
+ "yaw35_el0": {
+  "coil_black_px": 1562,
+  "other_px": 600,
+  "other_wider_than_1px": 142,
+  "largest_spot_px": 64,
+  "object_px": 1238869,
+  "pairs": [
+   [
+    "red>brown",
+    263
+   ],
+   [
+    "orange>brown",
+    77
+   ],
+   [
+    "skin>white",
+    46
+   ],
+   [
+    "white>skin",
+    37
+   ],
+   [
+    "gold>black",
+    21
+   ],
+   [
+    "brown>red",
+    20
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   8,
+   467
+  ],
+  "where": [
+   [
+    -40.3,
+    -0.7,
+    54.1
+   ],
+   [
+    -44.8,
+    -29.1,
+    23.3
+   ],
+   [
+    -44.9,
+    -27.7,
+    19.9
+   ],
+   [
+    -45.5,
+    -27.7,
+    17.5
+   ],
+   [
+    -46.2,
+    -27.6,
+    13.5
+   ],
+   [
+    -35.7,
+    -28.8,
+    8.7
+   ]
+  ]
+ },
+ "yaw-35_el0": {
+  "coil_black_px": 1976,
+  "other_px": 547,
+  "other_wider_than_1px": 101,
+  "largest_spot_px": 26,
+  "object_px": 1241633,
+  "pairs": [
+   [
+    "red>brown",
+    208
+   ],
+   [
+    "orange>brown",
+    89
+   ],
+   [
+    "white>skin",
+    45
+   ],
+   [
+    "skin>white",
+    39
+   ],
+   [
+    "brown>red",
+    36
+   ],
+   [
+    "brown>orange",
+    29
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   28,
+   540
+  ],
+  "where": [
+   [
+    -19.2,
+    -28.3,
+    22.7
+   ],
+   [
+    45.7,
+    -28.0,
+    21.2
+   ],
+   [
+    46.3,
+    -27.7,
+    16.4
+   ],
+   [
+    46.1,
+    -27.6,
+    14.3
+   ],
+   [
+    47.3,
+    -27.5,
+    12.4
+   ],
+   [
+    41.9,
+    -28.6,
+    9.1
+   ]
+  ]
+ },
+ "yaw60_el0": {
+  "coil_black_px": 3166,
+  "other_px": 657,
+  "other_wider_than_1px": 111,
+  "largest_spot_px": 38,
+  "object_px": 1023690,
+  "pairs": [
+   [
+    "red>brown",
+    190
+   ],
+   [
+    "gold>black",
+    109
+   ],
+   [
+    "orange>brown",
+    68
+   ],
+   [
+    "skin>black",
+    61
+   ],
+   [
+    "skin>white",
+    40
+   ],
+   [
+    "gold>orange",
+    32
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   11,
+   578
+  ],
+  "where": [
+   [
+    -27.2,
+    9.4,
+    87.8
+   ],
+   [
+    -38.9,
+    -0.8,
+    56.0
+   ],
+   [
+    -39.1,
+    -0.5,
+    49.3
+   ],
+   [
+    -44.8,
+    -29.1,
+    23.3
+   ],
+   [
+    -45.4,
+    -27.7,
+    17.3
+   ],
+   [
+    -46.2,
+    -27.7,
+    10.5
+   ]
+  ]
+ },
+ "yaw-60_el0": {
+  "coil_black_px": 3852,
+  "other_px": 413,
+  "other_wider_than_1px": 38,
+  "largest_spot_px": 18,
+  "object_px": 1025707,
+  "pairs": [
+   [
+    "red>brown",
+    129
+   ],
+   [
+    "orange>brown",
+    50
+   ],
+   [
+    "orange>black",
+    32
+   ],
+   [
+    "white>skin",
+    32
+   ],
+   [
+    "brown>red",
+    32
+   ],
+   [
+    "skin>white",
+    25
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   39,
+   508
+  ],
+  "where": [
+   [
+    30.1,
+    8.9,
+    87.3
+   ],
+   [
+    45.3,
+    -29.5,
+    24.5
+   ],
+   [
+    45.3,
+    -29.5,
+    24.4
+   ],
+   [
+    46.3,
+    -27.7,
+    16.0
+   ],
+   [
+    46.2,
+    -27.6,
+    14.1
+   ],
+   [
+    47.5,
+    -27.5,
+    12.1
+   ]
+  ]
+ },
+ "yaw0_el25": {
+  "coil_black_px": 733,
+  "other_px": 569,
+  "other_wider_than_1px": 140,
+  "largest_spot_px": 59,
+  "object_px": 1361621,
+  "pairs": [
+   [
+    "red>brown",
+    173
+   ],
+   [
+    "skin>white",
+    71
+   ],
+   [
+    "skin>black",
+    64
+   ],
+   [
+    "white>skin",
+    62
+   ],
+   [
+    "orange>brown",
+    48
+   ],
+   [
+    "gold>red",
+    37
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   29,
+   314
+  ],
+  "where": [
+   [
+    -9.8,
+    9.9,
+    100.7
+   ],
+   [
+    -44.5,
+    -29.1,
+    24.6
+   ],
+   [
+    45.6,
+    -29.2,
+    23.0
+   ],
+   [
+    -45.1,
+    -27.8,
+    19.6
+   ],
+   [
+    -45.7,
+    -27.7,
+    17.2
+   ]
+  ]
+ },
+ "yaw35_el25": {
+  "coil_black_px": 1983,
+  "other_px": 750,
+  "other_wider_than_1px": 123,
+  "largest_spot_px": 28,
+  "object_px": 1270086,
+  "pairs": [
+   [
+    "red>brown",
+    161
+   ],
+   [
+    "skin>black",
+    88
+   ],
+   [
+    "skin>white",
+    72
+   ],
+   [
+    "orange>brown",
+    64
+   ],
+   [
+    "gold>black",
+    62
+   ],
+   [
+    "gold>orange",
+    59
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   14,
+   492
+  ],
+  "where": [
+   [
+    -8.2,
+    10.6,
+    100.7
+   ],
+   [
+    -39.8,
+    -0.7,
+    55.3
+   ],
+   [
+    -43.6,
+    -11.3,
+    48.7
+   ],
+   [
+    -44.6,
+    -29.1,
+    23.3
+   ],
+   [
+    -45.7,
+    -27.7,
+    17.8
+   ],
+   [
+    -46.2,
+    -27.6,
+    13.3
+   ]
+  ]
+ },
+ "yaw-35_el25": {
+  "coil_black_px": 2682,
+  "other_px": 524,
+  "other_wider_than_1px": 50,
+  "largest_spot_px": 18,
+  "object_px": 1274851,
+  "pairs": [
+   [
+    "red>brown",
+    104
+   ],
+   [
+    "skin>white",
+    64
+   ],
+   [
+    "white>skin",
+    54
+   ],
+   [
+    "skin>black",
+    44
+   ],
+   [
+    "orange>black",
+    43
+   ],
+   [
+    "orange>brown",
+    37
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   39,
+   395
+  ],
+  "where": [
+   [
+    7.9,
+    10.8,
+    100.6
+   ],
+   [
+    24.3,
+    9.9,
+    95.0
+   ],
+   [
+    45.6,
+    -27.7,
+    17.7
+   ],
+   [
+    46.4,
+    -27.7,
+    14.1
+   ],
+   [
+    47.2,
+    -27.5,
+    12.2
+   ]
+  ]
+ },
+ "yaw60_el25": {
+  "coil_black_px": 5144,
+  "other_px": 639,
+  "other_wider_than_1px": 96,
+  "largest_spot_px": 21,
+  "object_px": 1051116,
+  "pairs": [
+   [
+    "gold>black",
+    111
+   ],
+   [
+    "red>brown",
+    77
+   ],
+   [
+    "gold>orange",
+    67
+   ],
+   [
+    "skin>white",
+    63
+   ],
+   [
+    "skin>black",
+    51
+   ],
+   [
+    "gold>red",
+    50
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   16,
+   477
+  ],
+  "where": [
+   [
+    -6.0,
+    11.1,
+    101.1
+   ],
+   [
+    -36.6,
+    -1.1,
+    57.6
+   ],
+   [
+    -38.9,
+    -0.9,
+    56.0
+   ],
+   [
+    -38.9,
+    -0.8,
+    49.9
+   ],
+   [
+    -36.5,
+    -16.4,
+    51.4
+   ],
+   [
+    -45.6,
+    -27.7,
+    16.3
+   ]
+  ]
+ },
+ "yaw-60_el25": {
+  "coil_black_px": 4748,
+  "other_px": 426,
+  "other_wider_than_1px": 16,
+  "largest_spot_px": 10,
+  "object_px": 1051213,
+  "pairs": [
+   [
+    "white>skin",
+    58
+   ],
+   [
+    "red>brown",
+    51
+   ],
+   [
+    "skin>white",
+    44
+   ],
+   [
+    "orange>black",
+    43
+   ],
+   [
+    "black>brown",
+    41
+   ],
+   [
+    "orange>brown",
+    27
+   ]
+  ],
+  "glue_face_px tseg/tseg2": [
+   39,
+   394
+  ],
+  "where": [
+   [
+    6.8,
+    -9.8,
+    118.1
+   ],
+   [
+    6.9,
+    -9.8,
+    118.0
+   ],
+   [
+    45.4,
+    -29.6,
+    24.3
+   ],
+   [
+    45.9,
+    -29.2,
+    23.2
+   ],
+   [
+    45.9,
+    -27.7,
+    15.7
+   ],
+   [
+    46.1,
+    -27.7,
+    15.9
+   ]
+  ]
+ }
+}

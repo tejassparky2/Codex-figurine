@@ -1,0 +1,73 @@
+{
+ "mode": "pairwise",
+ "parts": {
+  "saint": "f_saint.npz",
+  "cobra": "f_cobra.npz",
+  "pot": "f_pot.npz"
+ },
+ "saint_status": "Error.NoError",
+ "saint_volume_mm3": 142108.7,
+ "cobra_status": "Error.NoError",
+ "cobra_volume_mm3": 332245.0,
+ "pot_status": "Error.NoError",
+ "pot_volume_mm3": 1162.9,
+ "saint|cobra": {
+  "overlap_mm3": 0.0,
+  "saint_caps_on_a_third_part_skipped": 656,
+  "saint_cap_to_cobra_cap_mm": {
+   "faces": 292921,
+   "median": 0.12,
+   "p95": 0.12,
+   "p5": 0.0288,
+   "max": 0.5799
+  },
+  "cobra_caps_on_a_third_part_skipped": 645,
+  "cobra_cap_to_saint_cap_mm": {
+   "faces": 289213,
+   "median": 0.12,
+   "p95": 0.12,
+   "p5": 0.0294,
+   "max": 0.9385
+  }
+ },
+ "saint|pot": {
+  "overlap_mm3": 0.0,
+  "saint_caps_on_a_third_part_skipped": 568,
+  "saint_cap_to_pot_cap_mm": {
+   "faces": 10602,
+   "median": 0.12,
+   "p95": 0.12,
+   "p5": 0.0287,
+   "max": 1.2347
+  },
+  "pot_caps_on_a_third_part_skipped": 392,
+  "pot_cap_to_saint_cap_mm": {
+   "faces": 10065,
+   "median": 0.12,
+   "p95": 0.12,
+   "p5": 0.0254,
+   "max": 1.1066
+  }
+ },
+ "cobra|pot": {
+  "overlap_mm3": 0.0001,
+  "cobra_caps_on_a_third_part_skipped": 509,
+  "cobra_cap_to_pot_cap_mm": {
+   "faces": 2875,
+   "median": 0.0936,
+   "p95": 0.12,
+   "p5": 0.0256,
+   "max": 0.4388
+  },
+  "pot_caps_on_a_third_part_skipped": 413,
+  "pot_cap_to_cobra_cap_mm": {
+   "faces": 2309,
+   "median": 0.0299,
+   "p95": 0.12,
+   "p5": 0.02,
+   "max": 0.1367
+  }
+ },
+ "fails": [],
+ "result": "PASS"
+}

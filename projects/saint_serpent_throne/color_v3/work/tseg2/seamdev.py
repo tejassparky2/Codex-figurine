@@ -1,0 +1,7 @@
+"""distance of each part's glue-face outline from the approved outline (rim): mm of seam further than 0.1 / 0.2 / 0.4 mm. usage: seamdev.py NAME:PART.npz:OTHER(1 saint/cobra) ..."""
+from jlib import *
+import json
+rz = np.load("rest.npz"); rim = rim_points(rz["v"], rz["f"].astype(np.int64), rz["own"].astype(np.int64), [1], [2], 0.05); st = np.load("st.npz"); rp = rim_points(st["V"], st["F"].astype(np.int64), st["own"].astype(np.int64), [0], [1, 2], 0.05); T = cKDTree(np.r_[rim, rp])
+for a in sys.argv[1:]:
+    nm, p = a.split(":"); z = np.load(p); v = z["v"].astype(float); f = z["f"].astype(np.int64); cap = z["cap"].astype(bool); e = np.sort(np.r_[f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]], 1); fi = np.tile(np.arange(len(f)), 3); k = e[:, 0] * (len(v) + 1) + e[:, 1]; o = np.argsort(k, kind="stable"); k = k[o]; s = np.flatnonzero(k[1:] == k[:-1]); m = cap[fi[o[s]]] != cap[fi[o[s + 1]]]; E = e[o[s[m]]]; mid = v[E].mean(1); ln = np.linalg.norm(v[E[:, 0]] - v[E[:, 1]], axis=1); ok = mid[:, 2] > 0.5; mid, ln = mid[ok], ln[ok]; d = T.query(mid)[0]; b = d > 0.2; q, i = np.unique(np.round(mid[b] / 8).astype(int), axis=0, return_inverse=True) if b.any() else (np.zeros((0, 3)), np.zeros(0, int)); L = np.bincount(i.ravel(), weights=ln[b]) if b.any() else []
+    print(nm, "seam mm", ln.sum().round(1), "over 0.1/0.2/0.4/0.8 mm:", [round(float(ln[d > t].sum()), 1) for t in (0.1, 0.2, 0.4, 0.8)], "max", d.max().round(2), [((q[j] * 8).astype(int).tolist(), round(float(L[j]), 1)) for j in np.argsort(-np.array(L))[:8]], flush=True)

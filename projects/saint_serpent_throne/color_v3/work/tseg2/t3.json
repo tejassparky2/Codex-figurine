@@ -1,0 +1,13 @@
+{
+ "conflict_nodes": 5609,
+ "start_out_of_bounds": 995,
+ "rim_vertices": 6425,
+ "shallow_mm2": [
+  "slow (150 s a call): thin walls are measured on the parts instead",
+  null,
+  null
+ ],
+ "pass0_jobs": 21,
+ "pass1_jobs": 20,
+ "sec": 134
+}

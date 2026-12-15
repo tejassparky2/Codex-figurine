@@ -1,0 +1,18 @@
+{
+ "changed_owner_mm2": 48.26,
+ "outline_moved_p50_p95_max": [
+  0.036,
+  0.122,
+  0.293
+ ],
+ "outline_mm old/new": [
+  1203,
+  881
+ ],
+ "closed": [
+  "Error.NoError",
+  478534.7,
+  1991112,
+  2006314
+ ]
+}

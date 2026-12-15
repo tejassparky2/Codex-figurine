@@ -1,0 +1,115 @@
+{
+ "mode": "final",
+ "CL": 0.12,
+ "RIM": 0.03,
+ "pot_nodes_on_outline": 291,
+ "saint_nodes_on_outline": 2715,
+ "islands_mm3": {
+  "saint>cobra": [],
+  "cobra>saint": []
+ },
+ "cobra_islands_dropped_mm3": 0,
+ "crumbs": {
+  "saint": [
+   -0.0,
+   0.0
+  ],
+  "cobra": [],
+  "pot": []
+ },
+ "saint": {
+  "volume": 142108.7,
+  "faces": 1152732,
+  "topology": {
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "bodies": 1
+  },
+  "outer_mm2": 18424.8,
+  "glue_mm2": 10132.8,
+  "outer_colours_mm2": {
+   "skin": 6996.6,
+   "orange": 7801.6,
+   "red": 2622.1,
+   "white": 995.0,
+   "black": 9.5
+  },
+  "recoloured_mm2": {
+   "black>skin": 0.2,
+   "black>orange": 0.0,
+   "black>red": 0.0,
+   "gold>orange": 1.0,
+   "gold>red": 0.7,
+   "brown>orange": 0.0,
+   "brown>red": 0.1
+  },
+  "micro_edges_collapsed": [
+   970,
+   96,
+   7,
+   0
+  ]
+ },
+ "cobra": {
+  "volume": 332245.0,
+  "faces": 1376504,
+  "topology": {
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "bodies": 1
+  },
+  "outer_mm2": 31626.8,
+  "glue_mm2": 9931.9,
+  "outer_colours_mm2": {
+   "orange": 1557.1,
+   "white": 1324.4,
+   "black": 22696.8,
+   "brown": 6048.5
+  },
+  "recoloured_mm2": {
+   "skin>orange": 0.0,
+   "skin>white": 0.0,
+   "skin>black": 1.1,
+   "orange>black": 475.6,
+   "red>black": 0.1,
+   "red>brown": 0.4,
+   "gold>black": 1.0
+  },
+  "micro_edges_collapsed": [
+   3452,
+   754,
+   64,
+   0
+  ]
+ },
+ "pot": {
+  "volume": 1162.9,
+  "faces": 63652,
+  "topology": {
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "bodies": 1
+  },
+  "outer_mm2": 519.5,
+  "glue_mm2": 331.6,
+  "outer_colours_mm2": {
+   "gold": 519.5
+  },
+  "recoloured_mm2": {
+   "orange>gold": 0.1,
+   "red>gold": 0.0,
+   "black>gold": 0.0
+  },
+  "micro_edges_collapsed": [
+   62,
+   1
+  ]
+ },
+ "overlap_mm3": {
+  "saint|cobra": -0.0,
+  "saint|pot": 0.0,
+  "cobra|pot": 0.0001
+ },
+ "sec": 51,
+ "note": "saint and pot from the 01:47 build, cobra from the 02:02 build (colour of the hem edge + hidden face only)"
+}

@@ -1,0 +1,58 @@
+{
+ "D": [
+  -0.612,
+  -0.354,
+  0.707
+ ],
+ "mincut": {
+  "nodes": 2254098,
+  "free_nodes": 13141,
+  "levels": 154,
+  "lattice_sec": 8.9,
+  "flow": 3787.494599998486,
+  "moved_nodes": 6567,
+  "max_move_mm": 13.05,
+  "sec": 40.5,
+  "yrange": [
+   -72.46,
+   -49.51
+  ]
+ },
+ "conflict_nodes": 545,
+ "blocked_columns": 1102,
+ "shallow_mm2": [
+  665.0,
+  143.1,
+  149.9
+ ],
+ "cut_pieces_mm3": [
+  [
+   1208.2,
+   [
+    -36.29999923706055,
+    -7.699999809265137,
+    56.0
+   ]
+  ]
+ ],
+ "pot": {
+  "volume": 1208.2,
+  "gold_mm2": 522.0,
+  "other_outer_mm2": {
+   "skin": 0.0,
+   "orange": 2.31,
+   "red": 0.46,
+   "white": 0.0,
+   "black": 1.15,
+   "brown": 0.0
+  },
+  "glue_mm2": 316.5
+ },
+ "rest": {
+  "volume": 475507.9,
+  "bodies": 4,
+  "gold_left_mm2": 2.61,
+  "pocket_mm2": 316.5
+ },
+ "sec": 75.8
+}

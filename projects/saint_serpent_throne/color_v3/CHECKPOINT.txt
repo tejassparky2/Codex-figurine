@@ -75,3 +75,16 @@ r9b done 22:36 (start 22:23, box 30): film 35.58 mm2 -> black, cap at x 15.6-19.
 tseg checkpoint 23:41 (start 23:24): seg mapped (0.006 mm), labels from r9b 50,619 / r5 6,218 mm2, solids built (Voronoi 0.35 mm), seams measured; next glue_fit, path, plans, walls, renders
 tseg checkpoint 23:58: Tripo split as exported cannot assemble (undercut), saint 2 stops; hybrid (Tripo ownership on r9b shape, seat to cobra, y height-field joint) built: tseg/tsegh_*.npz, checks running
 tseg DONE 00:15: hybrid final work/tseg_{saint,cobra,pot}.npz (saint 1 stop, cobra 0, pot 0; push straight back, 0 overlap). No READY, no slice. Next: owner's OK.
+tseg2 start 00:16 (120 min box -> 02:16; checkpoints 00:46, 01:31): work/tseg2/; plan: U = raw closed solid, pot joint re-cut, joint_minwall rims, clearance, pins, fragile gate, READY
+tseg2 checkpoint 00:46: state, pot joint (min-cut, smooth), saint|cobra rims re-solved (saint feather 149.6 -> 86 mm2 v1), coils black in t4_parts.py; next: pins, shift test, clearance cut, fragile gate
+tseg2 01:08: joint final (joint.npz + pot_joint.npz), saint feather 149.6 -> 95 mm2; pins next (899 feasible points on saint|cobra)
+tseg2 01:15: f_*.npz built (CL 0.12, rim 0.03, 3+1 pins), gap p5/50/95 0.03/0.12/0.12, play seated 0.05 mm; next: slide, walls, plans, fragile gate, diff, renders, READY
+tseg2 01:26: diff OK (other <= 43 px spots), READY candidates in models/parts_tseg2/stage being sliced; fragile gate then on those slices (slice_cli presets packed in .opc since the Orca update 12-10)
+tseg2 01:26: seam was saw-toothed at the hips from behind (owners copied on whole triangles) -> t1c_smooth.py (outline 1203 -> 881 mm, moved p95 0.12); re-solving joints, first READY slices PASS (saint 11h10, cobra 16h32, pot 17 min) but must be redone
+tseg2 01:32: seam smooth (726 mm, 6 mm > 0.2 mm off the outline), f_* rebuilt; thin glue saint 90.5 / cobra 49.7 / pot 23.2 mm2; running checks + export + READY slices
+tseg2 01:40: saint + cobra fragile PASS on the real slices; pot PASS only upright (turn 0 tilt 0); support enters 2 pin holes -> paint blockers; cobra upright trial slice running
+tseg2 01:43: serpent stays -45 (upright = 12h55/191 g but marks 55 mm2 under the outer heads' chins; -45 = 16h40, marks only on the black back); pot upright; final READY run with hole blockers
+tseg2 01:49: meshes weld-clean (0 degenerate, 0 non-manifold), final READY run 2 going; then notes, move to models/print_ready, commit
+tseg2 01:56: hem slivers on the seat brown (not black), serpent re-slicing; saint re-slicing (weld-clean); then notes + print_ready + commit
+tseg2 01:57: hem edge on the seat kept ORANGE (nothing but coils changes colour); serpent must be re-sliced: bash color_v3/work/tseg2/ready.sh cobra (after the running one ends)
+tseg2 02:09: DONE, READY files in models/print_ready; commit + push + pack left

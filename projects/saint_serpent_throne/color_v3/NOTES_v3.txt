@@ -241,3 +241,36 @@ TRIED, FAILED: seat strip on the saint along the hem (31 mm2 seen) at 0.4 mm col
   the solver cut the corner; fixed by weights 6 / 30. Red on the rear of the coils counted as "saint" dragged 31 mm2 seen coil black onto him.
 NOT CHANGED, question: the rear of both hip coils is orange (388.8 mm2 behind y 5, from r5, also in r9b; seen from the back and at +-35).
   It is on the cobra part now, so it could be black with no extra stop.
+
+== tseg2 (2026-12-16 00:16 - 02:15, print files; final meshes work/tseg2_{saint,cobra,pot}; run work/tseg2/tseg2_run.sh) ==
+Owner: "Yes make them black and make sure everything all perfectly glue and see if we need connector which keeps correct position when glue so front looks sams"
+COLOUR: coil backs orange -> black 475.6 mm2 below z 78 (cobra part); hood stripes kept; the hem's orange edge on the seat (13 mm2) kept.
+  Trap: kept as orange it also coloured the hidden glue face (orange 11 -> 22 g, +30 min); it is now excluded as a source for hidden faces.
+OUTLINE: the Tripo owner labels gave a saw-tooth seam; t1c_smooth.py: 1203 -> 881 mm, moved p50 / p95 / max 0.036 / 0.122 / 0.293 mm.
+JOINT: all pairs re-cut as height fields (0.2 mm), outline nodes on the exact visible edge, min-cut wall solver; pot slides along
+  (-0.612,-0.354,0.707).  Clearance 0.12 mm inside, 0.03 mm at the rim (fades over 0.8-1.6 mm): inside the asked 0.1-0.15, tight where seen.
+  glue_fit --clearance 0.15 PASS, overlap <= 0.0001 mm3.  p95 0.12 everywhere (pot was 0.869 saint / 0.823 cobra).  pot|cobra is nearly all
+  rim: median 0.03-0.09, so "uniform 0.1-0.15" does not hold there.  Single points up to 1.23 mm (p95 is 0.12).
+  --clearance is new in scripts/qa/glue_fit.py (default unchanged).  Slide saint +y 0.5-40 mm: 0.0 mm3.
+THIN GLUE EDGES < 1.2 mm: saint 149.6 -> 90.5, cobra 74.3 -> 49.7, pot 5.5 -> 23.2 mm2.  NOT zero: ~0.12 mm wide along 726 mm of outline.
+SEAM px el 0 yaw 0/35/-35/60/-60: 449/722/812/844/906 (tseg 756/1151/1289/1348/1446), measured before the last mesh clean-up (<= 0.003 mm).
+FREE PLAY: saint without pins, seated <= 0.047 mm, turn 0.047 deg = 0.064 mm; held 1 mm open <= 0.164, with pins 0.141.  The carved joint
+  locks him already (below the 0.2 mm threshold); pins do not change the seated number.  They guide the closing.  Pot: up 0.258 -> 0.164 with
+  its pin, turn 0.9-1.3 deg = 0.2 mm with or without.  Tolerance 0.5 mm3 overlap, perfect prints assumed.
+PINS (1.75 mm filament, 9 mm; holes 2.0 x 5 mm per side, chamfer 0.3): A (-38.00,2.36,35.07) B (35.00,-12.50,21.67) C (20.13,9.63,90.13)
+  along y, spacings 70.1 / 74.2 / 80.1; D pot|saint (-30.56,-7.19,53.21).  Wall >= 1.2 mm.  pot|cobra has no room for a pin.
+  block_holes.py paints support blockers on the holes: support points inside 232 (C), 16 (B), 190 (D) -> 0.
+FRONT vs tseg (10 px/mm, 5 yaws x el 0 / 25): coil black 156-5144 px; other 413-750 px, largest spot 72 px (0.7 mm2).  Not zero:
+  1-px lines where the outline was smoothed, mostly hem edge red > brown.
+MESH: micro_clean (jlib.py): print_gate found 282 (saint) / 4364 (cobra) triangles that collapse in the slicer's weld, now 0 / 0 and 0 non-manifold.
+READY: saint -45 1 stop M600 63.52 (T3 red -> black) 11 h 10 127.4 g; serpent -45 0 stops 16 h 22 216.3 g; pot upright 14 min 1.5 g.
+  Pot at -45 / 60,-45 / 0,-30 / 60,-30 FAILED the fragile gate (trapped support); upright and 0,-60 PASS.
+FRAGILE (real slices, supports on): saint 15 features, serpent 2, pot 3: all 100 % joined, free span 0.0 mm, 0 trapped touches.  Nothing to strengthen.
+JOB GATE (fig.py gate) = FAIL, run on the 01:47 export, print_gate repeated on the final ones:
+  circles.json / objects.json do not exist for this job; not sliced by the gate itself; autocheck saint 35 findings >= 0.5 mm2 at the full
+  view set; autocheck cobra crashed (rc 143, my time limit); pot has no paint_color (one colour, T1).
+  print_gate final: saint 1 island 176.6 mm2 (99.7 % on the glue face), serpent 1 island 25.9 mm2 (100 % on the glue face): hidden, gate samples
+  the glue points too sparsely.  Same autocheck on tseg_saint and the new saint at yaw 0/35/-35: 165 -> 163 findings, >= 0.5 mm2 6 -> 5,
+  but two are larger than in tseg: red/orange edge at (-44,-22..-26,24), 0.2 -> 1.04 and 0.17 -> 1.05 mm2.
+TOOL BUG, not fixed: fragile_gate.py / slice_cli.py --slice: "preset not found: machine/Snapmaker U1 (0.4 nozzle)" since the Orca update
+  (profiles are packed as .opc now).  Way round: fragile_gate.py --gcode-dir on the check_ready slice.
