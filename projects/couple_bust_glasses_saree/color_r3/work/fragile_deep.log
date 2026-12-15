@@ -1,0 +1,5 @@
+  voxels 291 x 206 x 105 at 0.2 mm; solid 16.4 cm3
+  ok   #2 label 1 at [-1.8, -12.0, 101.0]: centre line 49.3 mm, joined 83 %, free span 7.0 mm, free section 3.88 mm2, lever 3.22 N
+  ok   #1 label 1 at [-28.9, -6.8, 102.5]: centre line 66.3 mm, joined 91 %, free span 5.4 mm, free section 3.82 mm2, lever 3.33 N
+FRAGILE GATE PASS: 3 thin features, 0 failing  (NOT sliced: support touches not checked)  -> projects\couple_bust_glasses_saree\color_r3\work\fragile_deep\fragile.json
+exit 0

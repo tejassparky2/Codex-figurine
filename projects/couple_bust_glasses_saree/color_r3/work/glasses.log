@@ -1,0 +1,23 @@
+C:\Users\tejas\Documents\figurines\projects\family_70th_birthday\color\tools_ac\deepen_frame.py:112: RuntimeWarning: invalid value encountered in add
+  f"-> {np.median((ex.reshape(H, W) + add)[grow]) if grow.any() else 0:.2f} mm)")
+frame patch: 1,367,062 faces (seed face 922351 at [-16.33, -14.59, 101.64])
+deepen along [0.229, 0.973, 0.0] (frame normal [0.199, 0.967, 0.162])
+rim seen from the front 50.8 mm2; deepened over 42.9 mm2, median +0.85 mm (depth 1.60 -> 2.60 mm)
+    union: 3,062,442 -> 3,159,542 faces, volume 328937.3 -> 328973.4 mm3, bodies 1
+frame-colour area 5305.6 -> 5411.0 mm2
+wrote projects\couple_bust_glasses_saree\color_r3\glasses\parts\groom.npz: 3,159,542 faces
+  removed 2.60 mm2 of lash spikes touching the rims
+  lower rims joined to the cheek within 4.0 mm: +1.1 mm2 face-on
+  upper rims joined to brow/forehead within 4.0 mm: +3.4 mm2 face-on
+groom: forward [-0.175 -0.976 -0.129]; rims face-on 62.7 mm2, 32.7 x 29.9 mm; rim width 0.30 -> 1.25 mm (+0.47 each side); depth median 1.95 -> 1.60 mm
+  rims joined to the SKIN along 45 % of their centre line; longest free span 13.9 mm (free stretches made 0.0 mm deeper)
+  arm L: 22.3 mm2 side-on, t 1.0..17.2, thickness median 1.51, gap to the head median 0.82; fused over 100 % of its length-area
+  arm R: 27.8 mm2 side-on, t 1.0..15.4, thickness median 1.53, gap to the head median 0.92; fused over 100 % of its length-area
+  grid 621 x 539 x 435
+  removed 5.32 mm3 of arm join that would show through a lens
+  union has 41 bodies; keeping the largest (329141 mm3), dropping loose fill bits [-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0] ... mm3
+  fill 409.1 mm3; union 3,159,542 -> 3,386,556 faces (482,798 new, frame colour); volume 328973 -> 329141 mm3; bodies 1; 41 s
+  wrote C:\Users\tejas\Documents\figurines\projects\couple_bust_glasses_saree\color_r3\glasses\parts\groom.npz (original kept at C:\Users\tejas\Documents\figurines\projects\couple_bust_glasses_saree\color_r3\glasses\parts_prefuse\groom.npz)
+  voxels 291 x 206 x 105 at 0.2 mm; solid 16.6 cm3
+FRAGILE GATE PASS: 3 thin features, 0 failing  (NOT sliced: support touches not checked)  -> projects\couple_bust_glasses_saree\color_r3\work\fragile_r3\fragile.json
+exit 0

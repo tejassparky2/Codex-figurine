@@ -1,0 +1,85 @@
+{
+ "measure": {
+  "l": {
+   "W_mm": 2.752,
+   "interior_mm2": 1.692,
+   "iris_d_over_W": 0.0,
+   "error": "no iris"
+  },
+  "r": {
+   "W_mm": 3.028,
+   "interior_mm2": 1.875,
+   "iris_d_mm": 0.362,
+   "iris_d_over_W": 0.12,
+   "iris_hidden_pct": 0.0,
+   "white_above_iris_mm2": 0.0,
+   "white_sides_mm": [
+    0.0,
+    1.238
+   ],
+   "catchlight_mm2": 0.0,
+   "painted_W_mm": 2.775,
+   "lash_holes_mm2": 0.0017,
+   "lash_cover": 1.0,
+   "lash_w_min_p05_mm": 0.301,
+   "lash_w_mean_mm": 0.454
+  }
+ },
+ "rows": [
+  [
+   "l iris",
+   "no iris",
+   "FAIL",
+   "iris present"
+  ],
+  [
+   "r iris d/W",
+   "0.12",
+   "FAIL",
+   "0.40-0.50"
+  ],
+  [
+   "r iris hidden %",
+   "0.0",
+   "FAIL",
+   ">= 10"
+  ],
+  [
+   "r white above iris mm2",
+   "0.0",
+   "PASS",
+   "<= 0.02"
+  ],
+  [
+   "r catchlight mm2",
+   "0.0",
+   "PASS",
+   "none (semi_real)"
+  ],
+  [
+   "r white sides mm",
+   "[0.0, 1.238]",
+   "FAIL",
+   "both >= 0.2"
+  ],
+  [
+   "r lash cover",
+   "1.0",
+   "PASS",
+   ">= 0.95"
+  ],
+  [
+   "r lash holes mm2",
+   "0.0017",
+   "PASS",
+   "<= 0.01"
+  ],
+  [
+   "r lash width min(p05)/mean mm",
+   "[0.301, 0.454]",
+   "FAIL",
+   "min >= 0.38"
+  ]
+ ],
+ "fail": 5
+}

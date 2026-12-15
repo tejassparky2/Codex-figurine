@@ -1,0 +1,16 @@
+{
+ "l": {
+  "W_mm": 2.728,
+  "iris_d_mm": 1.227,
+  "opening_mm2": 8.69,
+  "hidden_pct": 14.5,
+  "faces_changed": 7902
+ },
+ "r": {
+  "W_mm": 2.952,
+  "iris_d_mm": 1.329,
+  "opening_mm2": 6.416,
+  "hidden_pct": 11.6,
+  "faces_changed": 6611
+ }
+}

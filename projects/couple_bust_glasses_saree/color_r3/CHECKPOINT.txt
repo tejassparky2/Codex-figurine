@@ -1,0 +1,32 @@
+CHECKPOINT r3-1 (2026-12-15 ~19:00, ~26 min into the 75 min box)
+owner: "Yes fix all for bust" (r2 rows). Start = color_r2/parts/{groom,bride}.npz. Renders only.
+DONE
+- eyes (item 9): t1_eyes.py designs in the eye_rules raster. GROOM: OPEN=clay = the sculpted eyeball (eye_rules interior +
+  pointed corners PAD 0.42 mm past its tips, +0.12 mm) - the r1/r2 white ran onto the lids beyond the clay eyeball (grey
+  clay q_eyes_clay.jpg); iris 0.45 W (1.42/1.49 mm), 17 % under the upper lid, white both sides, lash 0.45 band square
+  ends; t2_specks + t2b_holes (1-face catchlight). eye_rules groom PASS (0 rows).
+  BRIDE: her clay opening = the almond under the SCULPTED lash spikes (the checker's crease interior is only the part of
+  the eye right of her sculpted iris ring): OPEN=hull of the painted white (+0.06), iris on the sculpted iris column,
+  0.45 W, lash band; sculpted spikes stay black (clay).  eye_rules bride FAILS 5 rows because its interior = the half
+  right of the iris crease (no iris inside) - checker limit on this clay, evidence eye_rules_bride_ct*.png.
+- nose (item 1): t3_nose.py designed rim: lens interior + rim 0.80 mm (measured on the lower rim): 0.97 mm2 black beyond
+  the rim -> skin, 0.69 mm2 skin notch in the rim -> black (q_nose_ba.jpg).
+- corners (item 10): face_features --parts corners --corner-length 0 (variant A): groom 0 wedges, bride 0.214 mm2 filled.
+  hair wall: face_features --parts wall: groom 59.4 mm2 -> hair, bride 20.7 mm2 -> hair.
+RUNNING: glasses S1 (color_r3/glasses/run_glasses.sh: deepen_frame -> fuse70 -> fragile_gate -45).
+NEXT: bride body rows 2-6, glue flat (7), face_gate re-run, sheets, gates.
+CHECKPOINT r3-2 FINAL (2026-12-15 ~19:22)
+- groom eyes REDONE on the clay eyeball (OPEN=clay: eye_rules interior + pointed corners, +0.12 mm): the painted white of
+  r1/r2 ran onto the lids; eye_rules groom PASS on the final part.  bride eyes: hull opening (almond under her sculpted
+  lashes), eye_rules bride FAIL 5 rows (checker interior = only the half right of her sculpted iris ring).
+- glasses: deepen_frame ONLY (rims 1.60 -> 2.60 mm deep over 42.9 mm2, front unchanged): fragile_gate -45 PASS, min
+  section 2.98 / 2.55 mm2 (r1 1.78 / 1.55), joined 91 / 83 % (r1 74 / 66), free span 5.4 / 7.0 mm (r1 13.8 / 13.7).
+  fuse70 (GMAX_ARM=5 LOW=4 UP=4) REJECTED: PASS 4.4 / 4.1 mm2 but voxel blocks behind the lenses, rims 0.47 mm wider
+  each side, +3.4 mm2 black brow joins face-on (work/sheet_b/r3_glasses.jpg); it also relabelled 2.6 mm2 of lash.
+- lens blockers: block_lens_supports.py works on the READY 3MF -> at READY time (box -45 12 -28 12 90 110).
+- glue (item 7): glue_fit PASS 0.274 mm3 / slide 0.355; FLAT NOT POSSIBLE without moving the seam: the seam loop is
+  8.0 mm rms (16.5 max) off its best plane, 2 planes still 1.7 / 2.8 rms (8 / 10 max) -> a flat cut swaps visible
+  kurta/saree surface between the parts (glue_planes.json). Needs the owner's choice.
+- REJECTED in r3: bangle ring CUT_FRAC 0.6 T_PCT 0.3 (gold on forearm/wrist), jhumka stud crease snap (whole stud -> skin).
+- NOT DONE (time box): front sleeve end, saree-fold edges, strands (autocheck groom 58 / bride 73 at >= 0.16 mm2).
+- REJECTED: t5_edge_smooth.py on the saree folds (sigma 0.12, 49 + 35 faces, 0.7 + 0.6 mm2): the teeth are triangle-sized, face labels cannot smooth them (needs a conforming cut, csmooth.py) -> work/b_s2_REJECTED.npz

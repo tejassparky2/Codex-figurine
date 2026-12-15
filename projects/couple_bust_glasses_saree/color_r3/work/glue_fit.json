@@ -1,0 +1,74 @@
+{
+ "mode": "pairwise",
+ "parts": {
+  "groom": "projects/couple_bust_glasses_saree/color_r3/parts/groom.npz",
+  "bride": "projects/couple_bust_glasses_saree/color_r3/parts/bride.npz"
+ },
+ "groom_status": "Error.NoError",
+ "groom_volume_mm3": 328973.4,
+ "bride_status": "Error.NoError",
+ "bride_volume_mm3": 271353.1,
+ "groom|bride": {
+  "overlap_mm3": 0.2737,
+  "groom_cap_to_bride_cap_mm": {
+   "faces": 335620,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "bride_cap_to_groom_cap_mm": {
+   "faces": 346043,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   0.151,
+   -0.4815,
+   0.8633
+  ],
+  "slide_overlap_mm3_at_2mm": 0.355,
+  "slide_top5": [
+   [
+    0.355,
+    [
+     0.151,
+     -0.4815,
+     0.8633
+    ]
+   ],
+   [
+    0.356,
+    [
+     0.1294,
+     -0.483,
+     0.866
+    ]
+   ],
+   [
+    0.356,
+    [
+     0.1294,
+     -0.483,
+     0.866
+    ]
+   ],
+   [
+    0.356,
+    [
+     0.1294,
+     -0.483,
+     0.866
+    ]
+   ],
+   [
+    0.358,
+    [
+     0.151,
+     -0.5004,
+     0.8525
+    ]
+   ]
+  ]
+ },
+ "fails": [],
+ "result": "PASS"
+}

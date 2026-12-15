@@ -1,0 +1,3 @@
+{"_doc": "r3 item 5: jhumka stud spill (clay_check 0.93 mm2 at 31.23,-23.46,80.43): snap the stud's purple|skin edge onto its crease, small box",
+ "n_labels": 8, "protect_boxes": [],
+ "crease_cuts": [{"person": 0, "labels": [0, 4], "box": [29.7, 32.8, -25.0, -21.9, 78.9, 82.0], "lam": 6}]}

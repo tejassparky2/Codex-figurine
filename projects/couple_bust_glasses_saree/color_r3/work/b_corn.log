@@ -1,0 +1,29 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1797340867.871767   22576 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: === 
+./third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001E89C58EC80, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001E89C58C160, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001E89CAEC890, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000001E89C58EC80, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000001E89C58C160, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000001E89CAEC890, name=CpuAccelerator
+C:\Users\tejas\Documents\figurines\scripts\auto\edge_cut.py:106: RuntimeWarning: Mean of empty slice
+  fs = np.nanmean(s3[F3], axis=1)
+  faces found: 1 (eye distances [9.5] mm)
+  face 0: iod_mm 9.5; view_yaw 70; hair_lab 1; skin_lab 0; faces_painted 0
+  eye corners R: {'side': 'R', 'eye_mm': 5.46, 'corner_t_mm': [0.05, np.float64(0.45)], 'wedge_inner_mm2': 0.286, 'wedge_outer_mm2': 0.0, 'fill_mm2': 0.307, 'join_mm2': 0.0, 'corner_from': ['clay', 'clay'], 'at_inner': [9.655, -12.678, 90.597], 'at_outer': [8.337, -7.427, 91.305]}
+  eye corners L: {'side': 'L', 'eye_mm': 5.36, 'corner_t_mm': [-0.2, np.float64(0.04)], 'wedge_inner_mm2': 0.0, 'wedge_outer_mm2': 0.214, 'fill_mm2': 0.214, 'join_mm2': 0.0, 'corner_from': ['clay', 'clay'], 'at_inner': [11.513, -18.536, 89.871], 'at_outer': [14.308, -23.107, 89.896]}
+  edge_cut: 3 colour pairs, 276 triangles cut, 0.20 mm2 changed side, faces 159592 -> 160086
+  edge_cut: 3 colour pairs, 124 triangles cut, 0.14 mm2 changed side, faces 160086 -> 160286
+projects/couple_bust_glasses_saree/color_r3/work/b_corn.npz: 1 faces, 1136 mesh faces repainted, 30.1 s

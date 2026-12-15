@@ -1,0 +1,14 @@
+C:\Users\tejas\Documents\figurines\scripts\qa\bump_gate.py:192: RuntimeWarning: Mean of empty slice
+  sm = np.array([np.nanmean(tau[q]) if len(q) else np.nan for q in cKDTree(X).query_ball_point(X, 0.5)]) if len(X) < 60000 else tau
+  clay_parts: 3159542 faces, crease edges 0.016, band faces 0.112, 981 raw -> 59 parts, 9.5 s
+  bumps: 6 of 59 clay parts; {'skin': 0, 'black': 2, 'white': 0, 'brown': 4, 'purple': 0, 'orange': 0, 'gold': 0, 'red': 0}
+    majority black: {'bumps_with_minority': 2, 'printable': 0, 'minority_mm2': 0.07}
+  edge skin|black: {'length_mm': 578.9, 'tau_p50': 1.201, 'tau_p90': 2.088, 'rough_share': 0.403, 'rough_mm': 221.0, 'printable': True}
+  edge skin|white: {'length_mm': 37.6, 'tau_p50': 1.217, 'tau_p90': 1.842, 'rough_share': 0.48, 'rough_mm': 18.1, 'printable': True}
+  edge skin|brown: {'length_mm': 281.7, 'tau_p50': 1.249, 'tau_p90': 2.502, 'rough_share': 0.599, 'rough_mm': 151.8, 'printable': True}
+  edge black|white: {'length_mm': 19.0, 'tau_p50': 1.698, 'tau_p90': 2.508, 'rough_share': 0.753, 'rough_mm': 14.3, 'printable': True}
+  edge black|brown: {'length_mm': 42.3, 'tau_p50': 1.731, 'tau_p90': 3.236, 'rough_share': 0.556, 'rough_mm': 23.5, 'printable': True}
+  edge hairline (skin|hair body): {'length_mm': 526.5, 'tau_p50': 1.186, 'tau_p90': 1.953, 'rough_share': 0.365, 'rough_mm': 182.3, 'printable': True}
+  edge skin|black inside bumps: {'length_mm': 3.3, 'tau_p50': 0.685, 'tau_p90': 0.86, 'rough_share': 0.0, 'rough_mm': 0.0, 'printable': False}
+bump_gate FAIL: 45 printable findings in 16.2 s
+exit 1

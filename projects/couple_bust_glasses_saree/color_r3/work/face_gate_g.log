@@ -1,0 +1,25 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1797340908.577773    1660 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: === 
+./third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000002940F9EAEC0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000002940F9E8760, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000002940FFE89B0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000002940F9EAEC0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000002940F9E8760, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000002940FFE89B0, name=CpuAccelerator
+  faces found: 1 (eye distances [13.5] mm)
+  brow R: {'side': 'R', 'tail_rough_mm2': 0.035, 'fragments': 0, 'fragments_mm2': 0, 'runs_into_hair': True}
+  brow L: {'side': 'L', 'tail_rough_mm2': 0.03, 'fragments': 0, 'fragments_mm2': 0, 'runs_into_hair': True}
+  face 0: {'at': [-16.03752835591634, -13.995344638824463, 99.81548182169597], 'iod_mm': 13.48, 'hair_lab': 1, 'view_yaw': 20, 'wall_mm2': 54.7, 'corner_R': {'inner': 0.0, 'outer': 0.0, 'from_': ['clay', 'clay']}, 'corner_L': {'inner': 0.0, 'outer': 0.0, 'from_': ['clay', 'landmark']}}
+face_gate FAIL: 17 printable of 20 findings (brow_tail, hair_wall_rim) in 48.3 s

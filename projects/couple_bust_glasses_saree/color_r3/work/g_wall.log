@@ -1,0 +1,28 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+E0000 00:00:1797340996.206653    9292 engine_factory.h:258] Failed to register engine: ALREADY_EXISTS: Engine type already exists: 3
+=== Source Location Trace: === 
+./third_party/odml/litert_lm/runtime/engine/engine_factory.h:170
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001785FE86920, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001785FE83F20, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=000001785FE87500, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000001785FE86920, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000001785FE83F20, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=000001785FE87500, name=CpuAccelerator
+C:\Users\tejas\Documents\figurines\scripts\auto\edge_cut.py:106: RuntimeWarning: Mean of empty slice
+  fs = np.nanmean(s3[F3], axis=1)
+  faces found: 1 (eye distances [13.5] mm)
+  face 0: iod_mm 13.48; view_yaw 20; hair_lab 1; skin_lab 0; faces_painted 0
+  hair wall: {'edge_mm': 0.057, 'iters': 447, 'main_hair_mm2': 2670.6, 'wall_mm2': 54.75, 'at': [-16.04, -14.0, 99.82], 'to_hair_mm2': 59.39, 'to_skin_mm2': 0.0, 'pockets_mm2': 3.55}
+  edge_cut: 1 colour pairs, 3417 triangles cut, 1.74 mm2 changed side, faces 839021 -> 844977
+  edge_cut: 1 colour pairs, 4017 triangles cut, 0.72 mm2 changed side, faces 844977 -> 851313
+projects/couple_bust_glasses_saree/color_r3/work/g_wall.npz: 1 faces, 27669 mesh faces repainted, 51.7 s
