@@ -1,0 +1,47 @@
+{
+ "base": "projects/_perfect_colour_review/work/eval_1215/in/kurta_r1.npz",
+ "out": "projects/_perfect_colour_review/work/eval_1215/out/cs_b1.npz",
+ "faces_base": 1565252,
+ "faces_out": 1565252,
+ "changed_mm2_face": 22.55,
+ "changed_mm2_outside": 11.92,
+ "by_pair_face_outside_mm2": {
+  "skin->black": [
+   16.3,
+   0.77
+  ],
+  "black->skin": [
+   6.25,
+   2.19
+  ],
+  "skin->white": [
+   0.0,
+   6.68
+  ],
+  "white->skin": [
+   0.0,
+   2.28
+  ]
+ },
+ "valley_base": {
+  "skin|black": {
+   "edge_mm": 251.7,
+   "on_valley": 0.173
+  },
+  "skin|white": {
+   "edge_mm": 30.5,
+   "on_valley": 0.63
+  }
+ },
+ "valley_out": {
+  "skin|black": {
+   "edge_mm": 246.4,
+   "on_valley": 0.382
+  },
+  "skin|white": {
+   "edge_mm": 30.5,
+   "on_valley": 0.63
+  }
+ },
+ "seconds": 8.3
+}

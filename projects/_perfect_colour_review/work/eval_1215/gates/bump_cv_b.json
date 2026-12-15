@@ -1,0 +1,628 @@
+{
+ "mesh": "projects/_perfect_colour_review/work/eval_1215/out/cv_b.npz",
+ "bumps": {
+  "parts": 71,
+  "bumps": 3,
+  "bumps_by_majority": {
+   "skin": 0,
+   "black": 2,
+   "white": 1,
+   "brown": 0
+  },
+  "with_minority": {}
+ },
+ "edges": {
+  "skin|black": {
+   "length_mm": 447.2,
+   "tau_p50": 1.396,
+   "tau_p90": 2.631,
+   "rough_share": 0.535,
+   "rough_mm": 238.5,
+   "printable": true
+  },
+  "skin|white": {
+   "length_mm": 203.5,
+   "tau_p50": 1.327,
+   "tau_p90": 2.118,
+   "rough_share": 0.399,
+   "rough_mm": 80.5,
+   "printable": true
+  },
+  "skin|brown": {
+   "length_mm": 54.7,
+   "tau_p50": 1.188,
+   "tau_p90": 1.52,
+   "rough_share": 0.416,
+   "rough_mm": 22.8,
+   "printable": true
+  },
+  "black|white": {
+   "length_mm": 78.0,
+   "tau_p50": 2.217,
+   "tau_p90": 3.382,
+   "rough_share": 0.977,
+   "rough_mm": 74.2,
+   "printable": true
+  },
+  "white|brown": {
+   "length_mm": 28.2,
+   "tau_p50": 1.111,
+   "tau_p90": 1.324,
+   "rough_share": 0.133,
+   "rough_mm": 3.8,
+   "printable": false
+  },
+  "hairline (skin|hair body)": {
+   "length_mm": 274.3,
+   "tau_p50": 1.297,
+   "tau_p90": 2.055,
+   "rough_share": 0.493,
+   "rough_mm": 134.9,
+   "printable": true
+  }
+ },
+ "findings": [
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    -13.524,
+    -17.892,
+    106.829
+   ],
+   "tau": 3.675,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    -5.969,
+    -25.595,
+    115.561
+   ],
+   "tau": 3.551,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    -1.008,
+    -23.442,
+    125.514
+   ],
+   "tau": 3.547,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    13.67,
+    -19.438,
+    110.843
+   ],
+   "tau": 3.356,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    6.161,
+    -21.786,
+    127.711
+   ],
+   "tau": 3.181,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    17.001,
+    -13.829,
+    118.688
+   ],
+   "tau": 3.135,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    4.738,
+    -21.846,
+    111.622
+   ],
+   "tau": 3.111,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    -18.012,
+    -6.565,
+    106.206
+   ],
+   "tau": 2.804,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    12.123,
+    -20.895,
+    110.211
+   ],
+   "tau": 3.114,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    8.876,
+    2.237,
+    80.613
+   ],
+   "tau": 2.646,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    -2.76,
+    0.841,
+    81.664
+   ],
+   "tau": 2.547,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    6.239,
+    6.134,
+    84.009
+   ],
+   "tau": 2.454,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    4.957,
+    -21.282,
+    108.556
+   ],
+   "tau": 2.311,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    -1.516,
+    5.118,
+    84.011
+   ],
+   "tau": 2.273,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    1.186,
+    -4.847,
+    79.239
+   ],
+   "tau": 2.11,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    -6.104,
+    -20.317,
+    106.626
+   ],
+   "tau": 2.067,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    16.323,
+    -0.02,
+    4.254
+   ],
+   "tau": 1.629,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    -7.716,
+    -6.568,
+    4.379
+   ],
+   "tau": 1.624,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    9.666,
+    -2.048,
+    4.399
+   ],
+   "tau": 1.514,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    11.757,
+    -2.039,
+    5.534
+   ],
+   "tau": 1.501,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    12.842,
+    4.708,
+    4.734
+   ],
+   "tau": 1.472,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    6.763,
+    2.027,
+    4.68
+   ],
+   "tau": 1.464,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    -12.989,
+    -5.422,
+    5.271
+   ],
+   "tau": 1.407,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    -9.481,
+    -7.907,
+    5.192
+   ],
+   "tau": 1.337,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    5.323,
+    -21.875,
+    110.335
+   ],
+   "tau": 4.103,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    -5.06,
+    -19.714,
+    108.626
+   ],
+   "tau": 3.683,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    -10.195,
+    -20.173,
+    106.229
+   ],
+   "tau": 3.403,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    -7.679,
+    -20.192,
+    109.791
+   ],
+   "tau": 3.338,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    10.186,
+    -21.877,
+    112.479
+   ],
+   "tau": 3.055,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    -11.227,
+    -19.626,
+    109.023
+   ],
+   "tau": 2.863,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    -6.493,
+    -20.195,
+    108.856
+   ],
+   "tau": 2.658,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    11.776,
+    -21.004,
+    111.776
+   ],
+   "tau": 2.643,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "white|brown",
+   "at": [
+    11.484,
+    6.485,
+    5.696
+   ],
+   "tau": 1.544,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "white|brown",
+   "at": [
+    -10.956,
+    3.274,
+    5.336
+   ],
+   "tau": 1.371,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "white|brown",
+   "at": [
+    -4.578,
+    1.194,
+    5.283
+   ],
+   "tau": 1.251,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    -0.955,
+    -23.379,
+    125.513
+   ],
+   "tau": 3.547,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    6.162,
+    -21.768,
+    127.701
+   ],
+   "tau": 3.181,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    17.001,
+    -13.829,
+    118.688
+   ],
+   "tau": 3.135,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    -18.162,
+    -6.567,
+    106.175
+   ],
+   "tau": 2.804,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    -3.438,
+    -22.92,
+    125.486
+   ],
+   "tau": 2.79,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    -17.819,
+    -11.868,
+    123.529
+   ],
+   "tau": 2.772,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    -18.333,
+    -10.734,
+    119.847
+   ],
+   "tau": 2.484,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    -21.096,
+    1.548,
+    110.437
+   ],
+   "tau": 2.481,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  }
+ ],
+ "printable": 40,
+ "verdict": "FAIL",
+ "seconds": 9.2
+}

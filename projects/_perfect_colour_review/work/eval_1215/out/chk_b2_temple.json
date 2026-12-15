@@ -1,0 +1,91 @@
+{
+ "findings": [
+  {
+   "at": [
+    -18.121,
+    -1.408,
+    106.884
+   ],
+   "area_mm2": 2.041,
+   "spread_mm": 1.52,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -18.457,
+    -10.76,
+    121.732
+   ],
+   "area_mm2": 1.596,
+   "spread_mm": 0.94,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -15.907,
+    -17.456,
+    111.943
+   ],
+   "area_mm2": 1.113,
+   "spread_mm": 1.63,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -15.895,
+    -17.708,
+    110.309
+   ],
+   "area_mm2": 1.065,
+   "spread_mm": 1.1,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -17.867,
+    -6.734,
+    106.823
+   ],
+   "area_mm2": 0.671,
+   "spread_mm": 0.46,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -18.988,
+    -0.91,
+    106.761
+   ],
+   "area_mm2": 0.48,
+   "spread_mm": 0.3,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  }
+ ],
+ "pairs": [
+  {
+   "pair": [
+    0,
+    1
+   ],
+   "edge_mm": 74.8,
+   "on_valley_before": 0.274,
+   "on_valley_after": 0.634,
+   "edge_mm_after": 62.7,
+   "to_a_mm2": 3.81,
+   "to_b_mm2": 3.55
+  }
+ ],
+ "total_mm2": 6.97
+}

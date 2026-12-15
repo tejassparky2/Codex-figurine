@@ -1,0 +1,51 @@
+{
+ "base": "projects/_perfect_colour_review/work/eval_1215/in/krishna_r1e.npz",
+ "out": "projects/_perfect_colour_review/work/eval_1215/out/cv_k.npz",
+ "faces_base": 1864278,
+ "faces_out": 1864278,
+ "changed_mm2_face": 7.15,
+ "changed_mm2_outside": 0.12,
+ "by_pair_face_outside_mm2": {
+  "skin->black": [
+   6.2,
+   0.0
+  ],
+  "gold->black": [
+   0.56,
+   0.0
+  ],
+  "black->gold": [
+   0.26,
+   0.01
+  ],
+  "skin->gold": [
+   0.06,
+   0.12
+  ],
+  "gold->skin": [
+   0.07,
+   0.0
+  ]
+ },
+ "valley_base": {
+  "skin|black": {
+   "edge_mm": 328.3,
+   "on_valley": 0.153
+  },
+  "skin|white": {
+   "edge_mm": 22.8,
+   "on_valley": 0.177
+  }
+ },
+ "valley_out": {
+  "skin|black": {
+   "edge_mm": 339.4,
+   "on_valley": 0.197
+  },
+  "skin|white": {
+   "edge_mm": 22.8,
+   "on_valley": 0.177
+  }
+ },
+ "seconds": 8.5
+}

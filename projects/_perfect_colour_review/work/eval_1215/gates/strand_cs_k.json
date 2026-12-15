@@ -1,0 +1,88 @@
+{
+ "beads": 469,
+ "findings": [
+  {
+   "type": "strand_colour_run",
+   "chain_colour": "gold",
+   "chain_beads": 33,
+   "run_colour": [
+    "yellow"
+   ],
+   "run_beads": 2,
+   "where": "inside",
+   "at": [
+    -7.48,
+    -4.36,
+    36.04
+   ],
+   "parts": [
+    1039,
+    1143
+   ],
+   "run_mm2": 43.658,
+   "printable": true
+  },
+  {
+   "type": "strand_colour_run",
+   "chain_colour": "green",
+   "chain_beads": 13,
+   "run_colour": [
+    "black"
+   ],
+   "run_beads": 2,
+   "where": "end",
+   "at": [
+    -13.53,
+    5.81,
+    67.44
+   ],
+   "parts": [
+    785,
+    870
+   ],
+   "run_mm2": 8.356,
+   "printable": true
+  },
+  {
+   "type": "strand_colour_run",
+   "chain_colour": "gold",
+   "chain_beads": 9,
+   "run_colour": [
+    "skin"
+   ],
+   "run_beads": 1,
+   "where": "end",
+   "at": [
+    -11.66,
+    4.8,
+    66.52
+   ],
+   "parts": [
+    869
+   ],
+   "run_mm2": 2.247,
+   "printable": true
+  },
+  {
+   "type": "strand_colour_run",
+   "chain_colour": "gold",
+   "chain_beads": 6,
+   "run_colour": [
+    "black"
+   ],
+   "run_beads": 1,
+   "where": "end",
+   "at": [
+    8.32,
+    0.44,
+    111.39
+   ],
+   "parts": [
+    1996
+   ],
+   "run_mm2": 4.629,
+   "printable": true
+  }
+ ],
+ "result": "FAIL"
+}

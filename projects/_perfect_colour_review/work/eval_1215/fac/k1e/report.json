@@ -1,0 +1,541 @@
+{
+ "art_faces": 1,
+ "model_faces": 2,
+ "faces": [
+  {
+   "iod_mm": 13.47,
+   "at": [
+    -6.88,
+    -13.64,
+    88.56
+   ],
+   "art": {
+    "disagree_mm2": 157.79,
+    "regions": [
+     {
+      "area_mm2": 1.33,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       663,
+       141
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 24.88,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       601,
+       205
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 5.24,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       433,
+       213
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 6.52,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       339,
+       261
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 1.4,
+      "feature": "brow",
+      "px": [
+       847,
+       286
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 1.59,
+      "feature": "brow",
+      "px": [
+       551,
+       317
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 0.76,
+      "feature": "brow",
+      "px": [
+       239,
+       328
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 0.78,
+      "feature": "brow",
+      "px": [
+       390,
+       352
+      ],
+      "paint": "black",
+      "says": "white"
+     },
+     {
+      "area_mm2": 0.44,
+      "feature": "eye",
+      "px": [
+       619,
+       347
+      ],
+      "paint": "skin",
+      "says": "white"
+     },
+     {
+      "area_mm2": 2.86,
+      "feature": "brow",
+      "px": [
+       103,
+       427
+      ],
+      "paint": "skin",
+      "says": "white"
+     },
+     {
+      "area_mm2": 0.62,
+      "feature": "eye",
+      "px": [
+       787,
+       369
+      ],
+      "paint": "skin",
+      "says": "white"
+     },
+     {
+      "area_mm2": 3.44,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       909,
+       465
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 11.38,
+      "feature": "nose",
+      "px": [
+       542,
+       499
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 0.42,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       880,
+       394
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 28.23,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       747,
+       499
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 0.42,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       887,
+       443
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 2.76,
+      "feature": "eye",
+      "px": [
+       195,
+       502
+      ],
+      "paint": "skin",
+      "says": "white"
+     },
+     {
+      "area_mm2": 0.33,
+      "feature": "eye",
+      "px": [
+       308,
+       502
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 0.33,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       339,
+       560
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 0.58,
+      "feature": "nose",
+      "px": [
+       631,
+       573
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 1.06,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       692,
+       619
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 3.88,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       336,
+       633
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 32.04,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       707,
+       764
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 1.74,
+      "feature": "lips",
+      "px": [
+       687,
+       728
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 0.76,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       185,
+       743
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 2.12,
+      "feature": "lips",
+      "px": [
+       484,
+       780
+      ],
+      "paint": "black",
+      "says": "white"
+     },
+     {
+      "area_mm2": 2.47,
+      "feature": "lips",
+      "px": [
+       620,
+       792
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 0.88,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       258,
+       823
+      ],
+      "paint": "skin",
+      "says": "black"
+     },
+     {
+      "area_mm2": 18.53,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       458,
+       885
+      ],
+      "paint": "black",
+      "says": "skin"
+     }
+    ],
+    "unknown": [],
+    "colours_learnt": {
+     "skin": [
+      38.0,
+      9.4,
+      44.3
+     ],
+     "black": [
+      17.4,
+      4.2,
+      18.4
+     ],
+     "white": [
+      27.0,
+      5.1,
+      25.8
+     ],
+     "gold": [
+      42.5,
+      7.3,
+      40.3
+     ]
+    }
+   },
+   "texture": {
+    "disagree_mm2": 169.32,
+    "regions": [
+     {
+      "area_mm2": 54.22,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       468,
+       275
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 6.27,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       434,
+       215
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 1.13,
+      "feature": "brow",
+      "px": [
+       538,
+       314
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 0.9,
+      "feature": "brow",
+      "px": [
+       394,
+       343
+      ],
+      "paint": "black",
+      "says": "white"
+     },
+     {
+      "area_mm2": 0.56,
+      "feature": "eye",
+      "px": [
+       789,
+       365
+      ],
+      "paint": "skin",
+      "says": "black"
+     },
+     {
+      "area_mm2": 1.09,
+      "feature": "eye",
+      "px": [
+       200,
+       490
+      ],
+      "paint": "skin",
+      "says": "black"
+     },
+     {
+      "area_mm2": 19.73,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       734,
+       545
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 19.74,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       327,
+       639
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 3.85,
+      "feature": "nose",
+      "px": [
+       552,
+       607
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 6.34,
+      "feature": "nose",
+      "px": [
+       552,
+       668
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 2.82,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       393,
+       696
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 21.99,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       750,
+       794
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 0.47,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       561,
+       727
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 0.38,
+      "feature": "lips",
+      "px": [
+       755,
+       742
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 1.45,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       208,
+       765
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 22.22,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       454,
+       862
+      ],
+      "paint": "black",
+      "says": "skin"
+     },
+     {
+      "area_mm2": 5.84,
+      "feature": "lips",
+      "px": [
+       600,
+       818
+      ],
+      "paint": "skin",
+      "says": "gold"
+     },
+     {
+      "area_mm2": 0.32,
+      "feature": "cheek/forehead/chin",
+      "px": [
+       331,
+       919
+      ],
+      "paint": "skin",
+      "says": "gold"
+     }
+    ],
+    "unknown": [],
+    "colours_learnt": {
+     "skin": [
+      32.0,
+      10.8,
+      44.8
+     ],
+     "black": [
+      12.1,
+      0.1,
+      12.2
+     ],
+     "white": [
+      25.8,
+      1.4,
+      14.8
+     ],
+     "gold": [
+      36.6,
+      11.2,
+      48.7
+     ]
+    }
+   }
+  }
+ ],
+ "warning": "art and model show a different number of faces: paired left to right as far as they go"
+}

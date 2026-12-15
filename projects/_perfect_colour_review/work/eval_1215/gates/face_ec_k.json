@@ -1,0 +1,181 @@
+{
+ "mesh": "projects/_perfect_colour_review/work/eval_1215/out/ec_k.npz",
+ "source": "texture",
+ "faces": [
+  {
+   "at": [
+    -0.9166850845019022,
+    -10.325265884399414,
+    110.87834930419922
+   ],
+   "status": "no landmarks at zoom"
+  },
+  {
+   "at": [
+    -6.884725093841553,
+    -13.636669794718424,
+    88.5644302368164
+   ],
+   "iod_mm": 13.56,
+   "hair_lab": 1,
+   "view_yaw": -20,
+   "wall_mm2": 73.47,
+   "corner_R": {
+    "inner": 0.012,
+    "outer": 0.0,
+    "from_": [
+     "clay",
+     "landmark"
+    ]
+   },
+   "corner_L": {
+    "inner": 0.01,
+    "outer": 0.0,
+    "from_": [
+     "landmark",
+     "clay"
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    9.168,
+    5.237,
+    93.166
+   ],
+   "area_mm2": 10.507,
+   "spread_mm": 4.64
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    10.087,
+    8.006,
+    94.078
+   ],
+   "area_mm2": 4.603,
+   "spread_mm": 4.09
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -17.422,
+    -10.548,
+    96.286
+   ],
+   "area_mm2": 35.241,
+   "spread_mm": 11.02
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -1.649,
+    -11.281,
+    97.919
+   ],
+   "area_mm2": 19.395,
+   "spread_mm": 5.97
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    4.062,
+    -5.993,
+    97.713
+   ],
+   "area_mm2": 2.954,
+   "spread_mm": 2.69
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -8.632,
+    -11.8,
+    100.254
+   ],
+   "area_mm2": 0.519,
+   "spread_mm": 1.09
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    -7.968,
+    -11.625,
+    100.666
+   ],
+   "area_mm2": 0.062,
+   "spread_mm": 0.29
+  },
+  {
+   "type": "eye_corner_wedge",
+   "side": "R",
+   "end": "inner",
+   "at": [
+    -10.247,
+    -10.088,
+    87.457
+   ],
+   "area_mm2": 0.012,
+   "spread_mm": 0.5,
+   "printable": false
+  },
+  {
+   "type": "eye_corner_wedge",
+   "side": "L",
+   "end": "inner",
+   "at": [
+    -3.538,
+    -10.587,
+    89.041
+   ],
+   "area_mm2": 0.01,
+   "spread_mm": 0.5,
+   "printable": false
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    -24.771,
+    0.212,
+    89.332
+   ],
+   "area_mm2": 0.237,
+   "spread_mm": 3.01,
+   "side": "R",
+   "tail_rough_mm2": 0.237,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": true,
+   "printable": true
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    4.45,
+    -9.763,
+    93.453
+   ],
+   "area_mm2": 0.042,
+   "spread_mm": 3.98,
+   "side": "L",
+   "tail_rough_mm2": 0.042,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": true,
+   "printable": true
+  }
+ ],
+ "printable": 8,
+ "verdict": "FAIL",
+ "seconds": 37.4
+}

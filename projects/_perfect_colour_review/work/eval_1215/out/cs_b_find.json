@@ -1,0 +1,220 @@
+{
+ "findings": [
+  {
+   "at": [
+    16.172,
+    -14.19,
+    121.789
+   ],
+   "area_mm2": 7.378,
+   "spread_mm": 3.83,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    11.799,
+    -22.636,
+    118.108
+   ],
+   "area_mm2": 3.363,
+   "spread_mm": 2.88,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    2.357,
+    -26.048,
+    117.095
+   ],
+   "area_mm2": 2.571,
+   "spread_mm": 1.13,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -16.051,
+    -14.724,
+    125.907
+   ],
+   "area_mm2": 1.966,
+   "spread_mm": 1.74,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    5.281,
+    -25.187,
+    115.058
+   ],
+   "area_mm2": 1.411,
+   "spread_mm": 0.85,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -11.788,
+    -22.37,
+    112.608
+   ],
+   "area_mm2": 1.17,
+   "spread_mm": 0.97,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -15.904,
+    -17.459,
+    111.948
+   ],
+   "area_mm2": 1.1,
+   "spread_mm": 1.64,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -15.896,
+    -17.705,
+    110.308
+   ],
+   "area_mm2": 1.063,
+   "spread_mm": 1.09,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -5.581,
+    -25.549,
+    114.997
+   ],
+   "area_mm2": 0.89,
+   "spread_mm": 0.45,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -8.159,
+    -24.708,
+    115.587
+   ],
+   "area_mm2": 0.8,
+   "spread_mm": 1.29,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -1.247,
+    -23.068,
+    125.887
+   ],
+   "area_mm2": 0.589,
+   "spread_mm": 0.44,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -8.648,
+    -23.495,
+    112.7
+   ],
+   "area_mm2": 0.535,
+   "spread_mm": 0.62,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -12.954,
+    -21.553,
+    115.278
+   ],
+   "area_mm2": 0.472,
+   "spread_mm": 0.44,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    -10.891,
+    -19.177,
+    127.045
+   ],
+   "area_mm2": 0.377,
+   "spread_mm": 0.3,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    1.696,
+    -25.783,
+    114.745
+   ],
+   "area_mm2": 0.226,
+   "spread_mm": 0.24,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    1.471,
+    -22.515,
+    127.632
+   ],
+   "area_mm2": 0.167,
+   "spread_mm": 0.2,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  }
+ ],
+ "pairs": [
+  {
+   "pair": [
+    0,
+    1
+   ],
+   "edge_mm": 213.7,
+   "on_valley_before": 0.299,
+   "on_valley_after": 0.718,
+   "edge_mm_after": 193.2,
+   "to_a_mm2": 15.68,
+   "to_b_mm2": 10.4
+  },
+  {
+   "pair": [
+    1,
+    2
+   ],
+   "skipped": true,
+   "on_valley_before": 0.549,
+   "on_valley_after": 0.637
+  }
+ ],
+ "total_mm2": 24.08
+}

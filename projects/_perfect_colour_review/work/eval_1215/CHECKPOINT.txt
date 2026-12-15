@@ -1,0 +1,27 @@
+18:15 start; eval_1215 inputs copied
+18:19 CHECKPOINT 0: tools stage running (cs_k, cs_b done in 13-14 s, ~1 GB). First looks: clay_snap kurta brows WORSE (sculpted brow tip left skin, ragged inner end), kurta L temple better (black teeth on skin gone); krishna crown gold|black 49->91 % on valley, looks slightly better.
+18:25 CHECKPOINT 1 (18 min in): tools + face_art_check + clay_snap checks + scores done; gates running.
+ - clay_snap CHECK on kurta r1 finds all 3 owner circles: fringe 6.1+5.0 mm2 (r2 0.4+0.2), temple strip 7.7 mm2 at (-18,-9,113) (r2: gone), R hand pocket 8.8 mm2 (r2: 0). Krishna r1d: 0 of eyes/beard (designed features), strands boxes no drop r1d->r1e (bead colour class not an edge class).
+ - clay_snap FIX on kurta r1 boxes (10 s): temple strip fixed (looks like r2), hand edge mostly fixed, fringe notch NOT fixed (grew: clay says skin under the lock; art says hair).
+ - clay_snap on kurta r2 face zone: L temple black teeth gone (better) but brows worse (sculpted brow tip left skin, ragged inner end). Krishna face zone: only gold|black (crown) moved 49->91 % valley, looks slightly better.
+ - face_features defaults (refine 0.09 + clay_snap) on krishna e2 --parts corners: 154 mm2 changed over 2.6 iod (feather gold rim -> green chunk = WORSE; earring gold smear on skin removed = better; temple curl rim fixed; hair-lock edges serrated = worse); 1.86 M -> 3.17 M faces, 190 s, 3.3 GB.
+ - face_art_check: runs (no crash). Krishna: 151/158 mm2 flagged, mostly skin->gold false positives (art skin is golden; gold prototype ~ skin); beard black->skin around the mouth = matches owner's r1e beard circle (partly). Kurta: fringe/temple outside the face oval, r1 = r2 (32.1 vs 31.9 mm2): misses all 3 kurta circles.
+ - clay_vote: kurta 0.06 mm2 (nothing), krishna 7.3 mm2 skin->black on forehead/temple (to look at).
+18:36 CHECKPOINT 2 (29 min): gates done on 9 meshes (table via gate_table.py). clay_check stage running, then zoom sheets, then face/bump on kurta_r1 + cs_b1.
+ krishna: cs_k bump 149->141 (black|gold rough .414->.407); ff_k face_gate 8->6, bump 132, BUT strand_gate 4->5 (beads under the hair turned black) + feather rim gold->green; ec_k bump 151 (rough skin|black .481->.501, no visible change at 120 px/mm); cv_k 148.
+ kurta: cs_b bump 40=40, rough skin|black .533->.444, hairline .493->.369; face_gate brow .15->.19 (matches the visible brow regression).
+18:50 FINAL (43 min). Verdicts (full table in the worker report / SESSION_LOG):
+ 1 clay_snap CHECK (--dry --findings, box per feature): SWITCH ON by default as a report-only check for hairline/temple/sideburn
+   (skin|hair) and hand/pocket (skin|cloth) edges: kurta r1 3/3 owner circles found, all ~0 after the accepted fixes.
+   Krishna 0/5 (eyes, beard lobes, beard shape, bead strands are design/colour classes, not edge classes).
+ 1 clay_snap FIX: ON FOR SOME FEATURES only: temple/sideburn hair walls, hand-in-pocket, jewellery|hair (crown). NEVER on brows
+   (kurta brow tip left skin + notch, clay_check uncoloured 0->0.52, spill 0.07->1.47, off-crease 1.05->4.98 mm2) and not on
+   fringe lock tips (notch grew; art decides). kurta r1 boxes 10 s: temple fixed like r2, hand mostly, bump 40->32.
+ 2 edge_cut: keep as used (texture-derived stair-step edges, kurta finish_r1.sh); on designed decal edges no visible gain at
+   120 px/mm and bump rough skin|black .481->.501. Not a default on designed faces.
+ 3 face_features refine+snap ON in fix runs (--parts corners): KEEP OFF. 154 mm2 changed, 119 of it outside the face sphere:
+   feather gold rim -> green chunk, 2 neck beads -> black (strand_gate 4->5), serrated hair locks; mesh 1.86 -> 4.26 M faces,
+   190 s, 3.3 GB. Good bits (earring gold smear removed, temple curl rim) are better done by clay_snap in a box.
+ 4 face_art_check: runs, no crash, no edit. KEEP OFF as a gate (krishna 151-158 mm2 flagged, 92 mm2 skin->gold false
+   positives; kurta misses fringe/temple/hand, r1 = r2). Review picture for beard/moustache shape vs art only.
+ 5 clay_vote: KEEP OFF (kurta 0.06 mm2; krishna 7.3 mm2 hidden lock undersides skin->black with serrated speckled edge).

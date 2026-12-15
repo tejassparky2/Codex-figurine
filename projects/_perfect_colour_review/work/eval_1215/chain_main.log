@@ -1,0 +1,83 @@
+=== stage tools 18:15:45
+projects/_perfect_colour_review/work/eval_1215/logs/cs_k.log: exit 0, 13.0 s, peak 911 MB
+projects/_perfect_colour_review/work/eval_1215/logs/cs_b.log: exit 0, 14.3 s, peak 1079 MB
+projects/_perfect_colour_review/work/eval_1215/logs/ff_k.log: exit 0, 190.3 s, peak 3263 MB
+projects/_perfect_colour_review/work/eval_1215/logs/ec_k.log: exit 0, 5.6 s, peak 898 MB
+projects/_perfect_colour_review/work/eval_1215/logs/csec_k.log: exit 0, 5.0 s, peak 885 MB
+projects/_perfect_colour_review/work/eval_1215/logs/cv_b.log: exit 0, 7.5 s, peak 1070 MB
+projects/_perfect_colour_review/work/eval_1215/logs/cv_k.log: exit 0, 5.3 s, peak 899 MB
+=== stage fac 18:19:51
+projects/_perfect_colour_review/work/eval_1215/logs/fac_k1d.log: exit 0, 28.3 s, peak 835 MB
+projects/_perfect_colour_review/work/eval_1215/logs/fac_k1e.log: exit 0, 28.9 s, peak 839 MB
+projects/_perfect_colour_review/work/eval_1215/logs/fac_b1.log: exit 0, 25.4 s, peak 925 MB
+projects/_perfect_colour_review/work/eval_1215/logs/fac_b2.log: exit 0, 22.5 s, peak 932 MB
+=== stage checks 18:21:38
+projects/_perfect_colour_review/work/eval_1215/logs/chk_k1d_face.log: exit 0, 6.0 s, peak 910 MB
+projects/_perfect_colour_review/work/eval_1215/logs/chk_b1_face.log: exit 0, 7.9 s, peak 998 MB
+projects/_perfect_colour_review/work/eval_1215/logs/chk_b1_handR.log: exit 0, 3.1 s, peak 759 MB
+projects/_perfect_colour_review/work/eval_1215/logs/chk_b2_handR.log: exit 0, 3.1 s, peak 785 MB
+projects/_perfect_colour_review/work/eval_1215/logs/chk_k1d_strL.log: exit 0, 3.1 s, peak 764 MB
+projects/_perfect_colour_review/work/eval_1215/logs/chk_k1d_strR.log: exit 0, 3.4 s, peak 775 MB
+=== stage score 18:22:07
+projects/_perfect_colour_review/work/eval_1215/logs/sc_cs_k.log: exit 0, 6.2 s, peak 1037 MB
+projects/_perfect_colour_review/work/eval_1215/logs/sc_ec_k.log: exit 0, 6.5 s, peak 1126 MB
+projects/_perfect_colour_review/work/eval_1215/logs/sc_csec_k.log: exit 0, 9.6 s, peak 1194 MB
+projects/_perfect_colour_review/work/eval_1215/logs/sc_cv_k.log: exit 0, 10.1 s, peak 1116 MB
+projects/_perfect_colour_review/work/eval_1215/logs/sc_ff_k.log: exit 0, 20.9 s, peak 2413 MB
+projects/_perfect_colour_review/work/eval_1215/logs/sc_cs_b.log: exit 0, 12.3 s, peak 1182 MB
+projects/_perfect_colour_review/work/eval_1215/logs/sc_cv_b.log: exit 0, 10.3 s, peak 1178 MB
+=== stage gates 18:23:25
+projects/_perfect_colour_review/work/eval_1215/gates/face_krishna_r1e.log: exit 1, 40.8 s, peak 1550 MB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_krishna_r1e.log: exit 1, 17.7 s, peak 690 MB
+projects/_perfect_colour_review/work/eval_1215/gates/strand_krishna_r1e.log: exit 1, 10.9 s, peak 689 MB
+projects/_perfect_colour_review/work/eval_1215/gates/face_cs_k.log: exit 1, 49.7 s, peak 1550 MB
+waiting: free RAM 2.01 GB < 3 GB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_cs_k.log: exit 1, 17.9 s, peak 692 MB
+projects/_perfect_colour_review/work/eval_1215/gates/strand_cs_k.log: exit 1, 5.9 s, peak 691 MB
+projects/_perfect_colour_review/work/eval_1215/gates/face_ff_k.log: exit 1, 147.9 s, peak 2858 MB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_ff_k.log: exit 1, 29.0 s, peak 1463 MB
+projects/_perfect_colour_review/work/eval_1215/gates/strand_ff_k.log: exit 1, 14.2 s, peak 1493 MB
+projects/_perfect_colour_review/work/eval_1215/gates/face_ec_k.log: exit 1, 40.1 s, peak 1592 MB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_ec_k.log: exit 1, 19.8 s, peak 728 MB
+projects/_perfect_colour_review/work/eval_1215/gates/strand_ec_k.log: exit 1, 10.5 s, peak 690 MB
+projects/_perfect_colour_review/work/eval_1215/gates/face_csec_k.log: exit 1, 56.2 s, peak 1538 MB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_csec_k.log: exit 1, 19.3 s, peak 701 MB
+projects/_perfect_colour_review/work/eval_1215/gates/strand_csec_k.log: exit 1, 6.9 s, peak 690 MB
+projects/_perfect_colour_review/work/eval_1215/gates/face_cv_k.log: exit 1, 39.8 s, peak 1558 MB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_cv_k.log: exit 1, 10.9 s, peak 691 MB
+projects/_perfect_colour_review/work/eval_1215/gates/strand_cv_k.log: exit 1, 6.5 s, peak 690 MB
+projects/_perfect_colour_review/work/eval_1215/gates/face_kurta_r2.log: exit 1, 32.7 s, peak 1945 MB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_kurta_r2.log: exit 1, 10.8 s, peak 667 MB
+projects/_perfect_colour_review/work/eval_1215/gates/face_cs_b.log: exit 1, 38.6 s, peak 1876 MB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_cs_b.log: exit 1, 8.4 s, peak 659 MB
+projects/_perfect_colour_review/work/eval_1215/gates/face_cv_b.log: exit 1, 40.0 s, peak 1796 MB
+projects/_perfect_colour_review/work/eval_1215/gates/bump_cv_b.log: exit 1, 10.4 s, peak 668 MB
+=== stage clay 18:35:18
+projects/_perfect_colour_review/work/eval_1215/gates/clay_krishna_r1e.log: exit 2, 22.9 s, peak 459 MB
+projects/_perfect_colour_review/work/eval_1215/gates/clay_cs_k.log: exit 2, 22.1 s, peak 461 MB
+projects/_perfect_colour_review/work/eval_1215/gates/clay_ff_k.log: exit 2, 27.8 s, peak 750 MB
+projects/_perfect_colour_review/work/eval_1215/gates/clay_ec_k.log: exit 2, 21.1 s, peak 475 MB
+projects/_perfect_colour_review/work/eval_1215/gates/clay_csec_k.log: exit 2, 21.1 s, peak 471 MB
+projects/_perfect_colour_review/work/eval_1215/gates/clay_cv_k.log: exit 2, 23.0 s, peak 483 MB
+projects/_perfect_colour_review/work/eval_1215/gates/clay_kurta_r2.log: exit 2, 26.0 s, peak 525 MB
+projects/_perfect_colour_review/work/eval_1215/gates/clay_cs_b.log: exit 2, 27.5 s, peak 481 MB
+projects/_perfect_colour_review/work/eval_1215/gates/clay_cv_b.log: exit 2, 37.8 s, peak 529 MB
+=== ALL DONE 18:39:10
+=== stage sheets 18:39:14
+projects/_perfect_colour_review/work/eval_1215/logs/zs_cs_k_eyes.log: exit 0, 28.0 s, peak 851 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_cs_k_face.log: exit 0, 31.4 s, peak 1010 MB
+waiting: free RAM 1.21 GB < 3 GB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_ec_k_eyes.log: exit 0, 38.9 s, peak 1305 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_ec_k_face.log: exit 0, 29.6 s, peak 1463 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_csec_k_eyes.log: exit 0, 24.4 s, peak 1290 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_csec_k_face.log: exit 0, 33.2 s, peak 1456 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_ff_k_eyes.log: exit 0, 39.9 s, peak 1836 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_ff_k_face.log: exit 0, 57.2 s, peak 1992 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_cv_k_eyes.log: exit 0, 31.5 s, peak 841 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_cv_k_face.log: exit 0, 28.9 s, peak 1013 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_cs_b_eyes.log: exit 0, 19.5 s, peak 946 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_cs_b_face.log: exit 0, 23.2 s, peak 1194 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_cv_b_eyes.log: exit 0, 14.2 s, peak 932 MB
+projects/_perfect_colour_review/work/eval_1215/logs/zs_cv_b_face.log: exit 0, 18.9 s, peak 1234 MB
+=== SHEETS DONE 18:46:37
+=== EXTRA GATES DONE 18:48:09

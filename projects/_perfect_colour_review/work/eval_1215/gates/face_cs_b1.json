@@ -1,0 +1,136 @@
+{
+ "mesh": "projects/_perfect_colour_review/work/eval_1215/out/cs_b1.npz",
+ "source": "texture",
+ "faces": [
+  {
+   "at": [
+    -0.291896,
+    -24.936884666666668,
+    109.08277066666666
+   ],
+   "iod_mm": 17.52,
+   "hair_lab": 1,
+   "view_yaw": 0,
+   "wall_mm2": 133.3,
+   "corner_R": {
+    "inner": 0.0,
+    "outer": 0.0,
+    "from_": [
+     "clay",
+     "clay"
+    ]
+   },
+   "corner_L": {
+    "inner": 0.0,
+    "outer": 0.0,
+    "from_": [
+     "clay",
+     "clay"
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -17.625,
+    -12.794,
+    122.889
+   ],
+   "area_mm2": 29.068,
+   "spread_mm": 14.36
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -14.722,
+    -17.34,
+    127.109
+   ],
+   "area_mm2": 0.359,
+   "spread_mm": 0.51
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    -13.842,
+    -17.886,
+    127.411
+   ],
+   "area_mm2": 0.139,
+   "spread_mm": 0.21
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    6.256,
+    -21.658,
+    127.457
+   ],
+   "area_mm2": 59.495,
+   "spread_mm": 23.08
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    22.013,
+    -4.13,
+    116.849
+   ],
+   "area_mm2": 35.429,
+   "spread_mm": 9.87
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -21.898,
+    3.044,
+    110.824
+   ],
+   "area_mm2": 8.659,
+   "spread_mm": 3.81
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    -16.336,
+    -16.128,
+    109.789
+   ],
+   "area_mm2": 0.091,
+   "spread_mm": 4.65,
+   "side": "R",
+   "tail_rough_mm2": 0.091,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": true,
+   "printable": true
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    14.944,
+    -20.078,
+    115.525
+   ],
+   "area_mm2": 0.076,
+   "spread_mm": 5.15,
+   "side": "L",
+   "tail_rough_mm2": 0.076,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": true,
+   "printable": true
+  }
+ ],
+ "printable": 7,
+ "verdict": "FAIL",
+ "seconds": 32.7
+}

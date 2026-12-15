@@ -1,0 +1,114 @@
+{
+ "mesh": "projects/_perfect_colour_review/work/eval_1215/in/kurta_r1.npz",
+ "source": "texture",
+ "faces": [
+  {
+   "at": [
+    -0.291896,
+    -24.936884666666668,
+    109.08277066666666
+   ],
+   "iod_mm": 17.52,
+   "hair_lab": 1,
+   "view_yaw": 0,
+   "wall_mm2": 142.35,
+   "corner_R": {
+    "inner": 0.0,
+    "outer": 0.0,
+    "from_": [
+     "clay",
+     "clay"
+    ]
+   },
+   "corner_L": {
+    "inner": 0.0,
+    "outer": 0.0,
+    "from_": [
+     "clay",
+     "clay"
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -17.754,
+    -12.11,
+    119.253
+   ],
+   "area_mm2": 34.946,
+   "spread_mm": 13.12
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    4.292,
+    -22.031,
+    127.791
+   ],
+   "area_mm2": 63.166,
+   "spread_mm": 24.63
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    22.013,
+    -4.13,
+    116.849
+   ],
+   "area_mm2": 35.429,
+   "spread_mm": 9.87
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -21.898,
+    3.044,
+    110.824
+   ],
+   "area_mm2": 8.659,
+   "spread_mm": 3.81
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    -16.325,
+    -16.515,
+    110.074
+   ],
+   "area_mm2": 0.07,
+   "spread_mm": 4.65,
+   "side": "R",
+   "tail_rough_mm2": 0.07,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": true,
+   "printable": true
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    14.944,
+    -20.078,
+    115.525
+   ],
+   "area_mm2": 0.076,
+   "spread_mm": 5.15,
+   "side": "L",
+   "tail_rough_mm2": 0.076,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": true,
+   "printable": true
+  }
+ ],
+ "printable": 6,
+ "verdict": "FAIL",
+ "seconds": 36.1
+}

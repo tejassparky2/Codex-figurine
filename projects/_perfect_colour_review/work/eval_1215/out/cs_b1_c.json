@@ -1,0 +1,14 @@
+[
+ {
+  "pair": [
+   0,
+   2
+  ],
+  "edge_mm": 32.5,
+  "on_valley_before": 0.297,
+  "on_valley_after": 0.77,
+  "edge_mm_after": 32.1,
+  "to_a_mm2": 2.28,
+  "to_b_mm2": 6.68
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "findings": [],
+ "pairs": [
+  {
+   "pair": [
+    0,
+    2
+   ],
+   "skipped": true,
+   "on_valley_before": 0.923,
+   "on_valley_after": 0.981
+  }
+ ],
+ "total_mm2": 0
+}

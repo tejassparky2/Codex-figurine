@@ -1,0 +1,95 @@
+{
+ "base": "projects/_perfect_colour_review/work/eval_1215/in/krishna_r1e.npz",
+ "out": "projects/_perfect_colour_review/work/eval_1215/out/ff_k.npz",
+ "faces_base": 1864278,
+ "faces_out": 4258972,
+ "changed_mm2_face": 35.18,
+ "changed_mm2_outside": 118.88,
+ "by_pair_face_outside_mm2": {
+  "black->skin": [
+   7.93,
+   29.9
+  ],
+  "gold->black": [
+   1.1,
+   28.31
+  ],
+  "skin->black": [
+   17.08,
+   11.61
+  ],
+  "gold->skin": [
+   3.81,
+   12.12
+  ],
+  "black->gold": [
+   3.75,
+   10.71
+  ],
+  "gold->green": [
+   0.0,
+   9.46
+  ],
+  "black->green": [
+   0.0,
+   9.06
+  ],
+  "skin->gold": [
+   0.79,
+   3.44
+  ],
+  "green->gold": [
+   0.0,
+   3.1
+  ],
+  "green->black": [
+   0.0,
+   0.73
+  ],
+  "skin->green": [
+   0.0,
+   0.3
+  ],
+  "skin->white": [
+   0.27,
+   0.0
+  ],
+  "white->skin": [
+   0.18,
+   0.0
+  ],
+  "white->black": [
+   0.14,
+   0.0
+  ],
+  "black->white": [
+   0.12,
+   0.0
+  ],
+  "green->skin": [
+   0.0,
+   0.12
+  ]
+ },
+ "valley_base": {
+  "skin|black": {
+   "edge_mm": 328.3,
+   "on_valley": 0.153
+  },
+  "skin|white": {
+   "edge_mm": 22.8,
+   "on_valley": 0.177
+  }
+ },
+ "valley_out": {
+  "skin|black": {
+   "edge_mm": 327.5,
+   "on_valley": 0.325
+  },
+  "skin|white": {
+   "edge_mm": 28.7,
+   "on_valley": 0.104
+  }
+ },
+ "seconds": 19.7
+}

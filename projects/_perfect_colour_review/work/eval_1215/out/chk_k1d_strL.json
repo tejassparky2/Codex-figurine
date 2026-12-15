@@ -1,0 +1,175 @@
+{
+ "findings": [
+  {
+   "at": [
+    8.933,
+    7.001,
+    70.213
+   ],
+   "area_mm2": 1.906,
+   "spread_mm": 0.77,
+   "paint": 3,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    7.229,
+    -0.335,
+    59.731
+   ],
+   "area_mm2": 1.092,
+   "spread_mm": 1.02,
+   "paint": 5,
+   "clay_says": 3,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    14.58,
+    0.018,
+    59.673
+   ],
+   "area_mm2": 0.526,
+   "spread_mm": 0.45,
+   "paint": 3,
+   "clay_says": 5,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    10.826,
+    5.987,
+    67.7
+   ],
+   "area_mm2": 0.47,
+   "spread_mm": 0.28,
+   "paint": 5,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    11.013,
+    7.705,
+    68.954
+   ],
+   "area_mm2": 0.279,
+   "spread_mm": 0.25,
+   "paint": 0,
+   "clay_says": 3,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    7.521,
+    1.076,
+    61.7
+   ],
+   "area_mm2": 0.243,
+   "spread_mm": 0.21,
+   "paint": 3,
+   "clay_says": 5,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    4.261,
+    -1.855,
+    72.154
+   ],
+   "area_mm2": 0.233,
+   "spread_mm": 0.31,
+   "paint": 1,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    11.33,
+    6.593,
+    68.018
+   ],
+   "area_mm2": 0.196,
+   "spread_mm": 0.38,
+   "paint": 5,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    8.634,
+    4.83,
+    67.284
+   ],
+   "area_mm2": 0.172,
+   "spread_mm": 0.71,
+   "paint": 5,
+   "clay_says": 0,
+   "kind": "off clay line"
+  },
+  {
+   "at": [
+    5.642,
+    -0.19,
+    73.541
+   ],
+   "area_mm2": 0.165,
+   "spread_mm": 0.24,
+   "paint": 0,
+   "clay_says": 1,
+   "kind": "off clay line"
+  }
+ ],
+ "pairs": [
+  {
+   "pair": [
+    0,
+    1
+   ],
+   "edge_mm": 7.1,
+   "on_valley_before": 0.216,
+   "on_valley_after": 0.673,
+   "edge_mm_after": 8.0,
+   "to_a_mm2": 0.36,
+   "to_b_mm2": 0.22
+  },
+  {
+   "pair": [
+    0,
+    3
+   ],
+   "edge_mm": 17.7,
+   "on_valley_before": 0.323,
+   "on_valley_after": 0.76,
+   "edge_mm_after": 16.8,
+   "to_a_mm2": 2.2,
+   "to_b_mm2": 0.3
+  },
+  {
+   "pair": [
+    0,
+    5
+   ],
+   "edge_mm": 9.7,
+   "on_valley_before": 0.405,
+   "on_valley_after": 0.967,
+   "edge_mm_after": 10.5,
+   "to_a_mm2": 0.95,
+   "to_b_mm2": 0.03
+  },
+  {
+   "pair": [
+    3,
+    5
+   ],
+   "edge_mm": 65.3,
+   "on_valley_before": 0.543,
+   "on_valley_after": 0.8,
+   "edge_mm_after": 60.6,
+   "to_a_mm2": 1.44,
+   "to_b_mm2": 1.16
+  }
+ ],
+ "total_mm2": 5.28
+}
