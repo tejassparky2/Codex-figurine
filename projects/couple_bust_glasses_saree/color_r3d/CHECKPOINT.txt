@@ -25,3 +25,10 @@ eye_rules semi_real FAIL 6 rows: the checker traces its OWN opening = the inner 
 work/eye_rules_groom.png), so d/W 0.756/0.625, white sides R 0 and lash width 0.16-0.26 are measured against that, not
 the lid-crease opening now painted white (renders show white both sides, lash 0.45 band).
 OPEN (shown why): chin-beard tongue under the lower lip at the R mouth corner (~1 x 1.3 mm skin, inside the lower-lip guard).
+clay_check baseline on the r3c groom (same settings): HOLD, uncoloured 0, spill 0.198 mm2 (1), offcrease 14.25 mm (12; 1 on
+the face).  So clay_check did NOT see the owner's beard gaps (uncoloured 0 on r3c too): detector gap, a beard-strand-gap
+class is needed (d3_beard roughness rule is a candidate).  r3d face offcrease rows = the designed iris/lid line + brow L edge.
+BROWS vs the HERO view (renders/r3d_hero_brows_r3c_top_r3d_bottom.png): from the straight front the sculpted strands show
+only ~0.5-1 mm above the top rim, so the brow reads as a thin dark band, not the thick art brow.  LUM 100 adds 4.6 mm2
+(same look); LUM 115 paints the upper lids (rejected).  A thicker art-like brow would be DESIGNED ~0.8 mm above the
+sculpted strands onto smooth forehead clay: owner question (art vs clay).
