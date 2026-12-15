@@ -1,0 +1,9 @@
+r3j start 00:02:15
+00:19 neckline done in work/b_j1.npz (tools/j3_neck.py): gold chest band 168.2 mm2, shoulder + crest band continuous, blouse/chest edge on the clay crease. Item 3 (eyes) DROPPED by the coordinator: no label change within 5 mm of either eye. Next: hairline walls, jaw views.
+00:23 hairline (item 4) in work/b_j2.npz (tools/j5_hair.py), extending it over the r3i end notch; then jaw views, gates, sheets.
+00:26 jaw/hair (item 5) in work/b_j3.npz (tools/j6_jaw.py): edge on the crease, r3i rim and notch gone. Next: blouse top crumbs beside her neck, then gates.
+00:29 parts final + parts/READY.txt written; next gates (bride), final renders, sheets, commit.
+00:36 chain re-run from b_i1 gives the identical part (v, f, l, brush_gold). face_gate: hair_wall printable 2 -> 0, 5 printable left = 3 eye rows (r3k) + 2 brow tails 0.06 mm2 (as r3i). clay_check running.
+00:37 FOUND after READY: skin strip left on the saree behind her hand, yaw +30 in the couple (item 2). Fixing with a camera-region patch tools/j8_fold.py that also runs on the r3k mesh.
+00:39 bride.npz v2 (j8_fold: label-only) + READY.txt v2; gates and renders re-run on v2.
+00:48 text committed; v2 gates (face_gate, eye_opening, clay_check) still running, the PC is busy with r3k. Note: scripts/eye_opening.py was changed during this round (new sculpted-iris-disc test, r3k), so her unchanged eyes now read FAIL; compare with work/eye_r3i_new.log, not with the old r3i PASS.
