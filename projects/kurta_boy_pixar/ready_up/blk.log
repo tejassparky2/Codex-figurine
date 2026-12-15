@@ -1,0 +1,7 @@
+face order check: max centroid error 0.0000 mm
+blockers: 922,131 faces, 6500 mm2 (skin 3271, face box 5131, front hair 2781); steep-down (n_z < -0.7) blocked 529.7 mm2; chin/jaw left open 1045 mm2
+wrote projects/kurta_boy_pixar/ready_up/s2_blk.3mf
+
+real	0m14.446s
+user	0m0.000s
+sys	0m0.030s

@@ -1,0 +1,22 @@
+
+=== projects\kurta_boy_pixar\models\print_ready\KurtaBoy-150mm-U1-upright-READY.3mf
+      24.70 MB
+  ok   zip order: [Content_Types].xml first
+  ok   _rels/.rels present
+      Bambu project;  mesh in 3D/Objects/kurta_boy_pixar-kurta_soled_1.model;  build in 3D/3dmodel.model
+  ok   <build>: 1 item(s) -> objects [2]
+  ok   trimesh.load(process=False): 874,272 vertices, 1,748,640 faces
+      object 1: 874,272 vertices, 1,748,640 faces
+      W x D x H = 57.94 x 58.91 x 149.80 mm
+  ok   watertight, bodies=1
+  ok   Bambu paint_color: 4 code(s)
+        code (none) -> slot 1 #4C2C21    2.82% faces
+        code   0C -> slot 3 #E6BAA8   21.39% faces
+        code   1C -> slot 4 #0E0E10   52.65% faces
+        code    8 -> slot 2 #FFFFFF   23.15% faces
+      project filament_colour: #4C2C21, #FFFFFF, #E6BAA8, #0E0E10
+  ok   layers: body 0.16 mm (kept by the GUI), height-range modifier present
+
+      => passed
+
+1/1 passed

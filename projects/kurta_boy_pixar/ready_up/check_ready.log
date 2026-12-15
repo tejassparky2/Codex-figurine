@@ -1,0 +1,10 @@
+KurtaBoy-150mm-U1-upright-READY.3mf: pauses in the file none
+  filament used [g] = 3.42, 36.33, 30.98, 32.87
+  estimated printing time (normal mode) = 7h 19m 55s
+  layers 936, top 149.76 mm, not 0.16 mm after the first: 0
+  extruding moves 1,746,812; M600 in the G-code: 0
+RESULT: PASS
+
+real	0m48.779s
+user	0m0.015s
+sys	0m0.046s

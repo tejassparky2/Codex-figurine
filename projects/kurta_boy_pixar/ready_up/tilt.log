@@ -1,0 +1,8 @@
+kurta_boy_pixar-kurta_soled: turn 0.0 deg about Z, tilt 0.0 deg about X, face normal now [ 0. -1.  0.], size on plate [ 57.9  58.9 149.8] mm, centre (135.5, 136.0)
+infill: gyroid 10%, walls 3
+layers: 0.16 mm for the whole print (preset 0.16mm Standard @Snapmaker U1 (0.4 nozzle))
+wrote projects/kurta_boy_pixar/ready_up/s1_up.3mf filaments ['#4C2C21', '#FFFFFF', '#E6BAA8', '#0E0E10'] pauses none (read back: 0 pause(s) OK)
+
+real	0m13.392s
+user	0m0.015s
+sys	0m0.015s
