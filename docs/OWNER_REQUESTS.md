@@ -603,3 +603,8 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   different so back matches proportions"; then "Just match back to real photo" (temple photo: seven separate straight necks
   down behind the saint). Art v3 made; waiting for his OK before Tripo.
 - 2026-12-15 ~16:00 saint: owner sent the full v3 and said "Yes go ahead with Tripo" (approves art v3 + ~70 credits).
+- 2026-12-15 ~16:10 two NEW ORDERS (art sent by the owner): "This both are new orders need to be model and printed pendings are : Krishna, sainth, this 2".
+  1 projects/kurta_boy_pixar: Pixar chibi young man, cream kurta pyjama, brown loafers, hands in pockets (input/owner_art.png).
+  2 projects/couple_bust_glasses_saree: semi-real couple BUST, man with black glasses + beard in a brown bandhgala, woman in a
+    purple saree with gold border, orange blouse, gold jhumka, bangles, bindi (input/owner_art.png).
+  Pending queue now: Krishna, saint, kurta boy, couple bust.
