@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as td:
     rng = np.random.default_rng(1)
     v = rng.random((20000, 3)); f = rng.integers(0, 20000, (40000, 3)).astype(np.int64)
     l1 = rng.integers(0, 5, 40000).astype(np.uint8); l2 = l1.copy(); l2[:100] = 7
-    np.savez(job / "r1" / "a.npz", v=v, f=f, l=l1)                       # uncompressed, like the job files
+    np.savez(job / "r1" / "a.npz", v=v, f=f, l=l1, ppm=np.float64(80.0), vt=v[:, :2].T)                       # uncompressed, like the job files
     np.savez_compressed(job / "r2" / "b.npz", f=f, v=v, l=l2, z=np.zeros(0, np.int32))
     np.save(job / "r2" / "c.npy", v)
     np.savez(job / "r2" / "obj.npz", o=np.array([{"x": 1}], dtype=object))   # pickled: must be skipped
@@ -28,13 +28,13 @@ with tempfile.TemporaryDirectory() as td:
     check(not (job / "r1" / "a.npz").exists() and (job / "r1" / "a.npz.packed.json").exists(), "a.npz packed")
     check((job / "r2" / "obj.npz").exists(), "object-array npz left alone")
     objs = list(store.rglob("*.npz"))
-    check(len(objs) == 5, f"dedup: 5 unique arrays stored (v, f, l1, l2, empty), got {len(objs)}")
+    check(len(objs) == 7, f"dedup: 7 unique arrays stored (v, f, l1, l2, empty, 0-d, transposed), got {len(objs)}")
     man = json.loads((job / "r2" / "b.npz.packed.json").read_text())
     check([e["key"] for e in man["keys"]] == ["f", "v", "l", "z"] and man["compressed"], "key order + compression kept")
     # transparent load via the sitecustomize hook (only when run in the e3d venv)
     z = np.load(job / "r1" / "a.npz")
     if getattr(np.load, "__module__", "") == "sitecustomize":
-        check(np.array_equal(z["l"], l1) and np.array_equal(z["v"], v), "np.load auto-restores a packed npz")
+        check(np.array_equal(z["l"], l1) and np.array_equal(z["v"], v) and z["ppm"].shape == () and np.array_equal(z["vt"], v[:, :2].T), "np.load auto-restores a packed npz (0-d + non-contiguous kept)")
         check(not (job / "r1" / "a.npz.packed.json").exists(), "manifest removed after restore")
         check(zipfile.ZipFile(job / "r1" / "a.npz").infolist()[0].compress_type == zipfile.ZIP_STORED,
               "restored uncompressed like the original")

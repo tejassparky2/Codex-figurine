@@ -29,8 +29,13 @@ DEFAULT_STORE = ROOT / "projects" / ".npzstore"
 SUFFIX = ".packed.json"
 
 
+def _c(a: np.ndarray) -> np.ndarray:
+    """C-contiguous copy that keeps 0-d arrays 0-d (np.ascontiguousarray makes them 1-d)."""
+    return a if a.flags.c_contiguous else a.copy(order="C")
+
+
 def _hash(a: np.ndarray) -> str:
-    a = np.ascontiguousarray(a)
+    a = _c(a)
     h = hashlib.blake2b(digest_size=20)
     h.update(a.dtype.str.encode()); h.update(repr(a.shape).encode())
     h.update(memoryview(a).cast("B") if a.size else b"")
@@ -49,7 +54,7 @@ def _put(store: Path, h: str, a: np.ndarray) -> int:
     tmp = p.with_suffix(f".tmp{os.getpid()}")
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=3) as z:
         with z.open("a.npy", "w", force_zip64=True) as f:
-            np.lib.format.write_array(f, np.ascontiguousarray(a), allow_pickle=False)
+            np.lib.format.write_array(f, _c(a), allow_pickle=False)
     os.replace(tmp, p)
     return p.stat().st_size
 
@@ -84,7 +89,7 @@ def pack_file(path: Path, store: Path, dry: bool = False) -> dict:
     # verify every array comes back identical before removing the original
     for (k, a), e in zip(items, keys):
         b = _get(store, e["h"])
-        if b.dtype != a.dtype or b.shape != a.shape or b.tobytes() != np.ascontiguousarray(a).tobytes():
+        if b.dtype != a.dtype or b.shape != a.shape or b.tobytes() != _c(a).tobytes():
             raise RuntimeError(f"verify failed {path}:{k}")
     st = path.stat()
     man = {"format": 1, "store": os.path.relpath(store, path.parent), "orig_size": size,
