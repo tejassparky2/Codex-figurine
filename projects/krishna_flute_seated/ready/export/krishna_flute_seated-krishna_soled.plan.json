@@ -1,0 +1,130 @@
+{
+ "part": "krishna_soled",
+ "source": "projects/krishna_flute_seated/ready/krishna_soled.npz",
+ "size_mm": [
+  108.94,
+  88.33,
+  130.0
+ ],
+ "tried": [
+  {
+   "tilt": 0.0,
+   "ok": true,
+   "swaps": 3,
+   "stops": 3,
+   "collide": [],
+   "collide_z_mm": null
+  }
+ ],
+ "orientation_scan": [],
+ "merged": {},
+ "hand_paint_mm2": 0.0,
+ "file": "projects\\krishna_flute_seated\\ready\\export\\krishna_flute_seated-krishna_soled-U1.3mf",
+ "tilt_deg": 0.0,
+ "turn_deg": 0,
+ "layer_mm": 0.16,
+ "print": "upright (straight)",
+ "why": "planned at the print tilt",
+ "height_at_tilt_mm": 130.0,
+ "heads": [
+  {
+   "tool": "T1",
+   "hex": "#EFC13A",
+   "spools": [
+    "Silk Gold"
+   ],
+   "colours": [
+    "gold"
+   ]
+  },
+  {
+   "tool": "T2",
+   "hex": "#E6BAA8",
+   "spools": [
+    "Apricot"
+   ],
+   "colours": [
+    "skin"
+   ]
+  },
+  {
+   "tool": "T3",
+   "hex": "#FFCC33",
+   "spools": [
+    "Yellow",
+    "Black"
+   ],
+   "colours": [
+    "yellow",
+    "black"
+   ]
+  },
+  {
+   "tool": "T4",
+   "hex": "#00B51B",
+   "spools": [
+    "Grass Green",
+    "Pure White",
+    "Grass Green"
+   ],
+   "colours": [
+    "green",
+    "white",
+    "green"
+   ]
+  }
+ ],
+ "pauses": [
+  {
+   "tool": "T3",
+   "from": "Yellow",
+   "to": "Black",
+   "pause_at_mm": 52.8,
+   "layer": 330,
+   "window_mm": [
+    44.78,
+    60.81
+   ],
+   "gap_mm": 16.63
+  },
+  {
+   "tool": "T4",
+   "from": "Grass Green",
+   "to": "Pure White",
+   "pause_at_mm": 77.62,
+   "layer": 486,
+   "window_mm": [
+    69.33,
+    85.92
+   ],
+   "gap_mm": 17.19
+  },
+  {
+   "tool": "T4",
+   "from": "Pure White",
+   "to": "Grass Green",
+   "pause_at_mm": 99.54,
+   "layer": 623,
+   "window_mm": [
+    91.42,
+    107.66
+   ],
+   "gap_mm": 16.84
+  }
+ ],
+ "to_slot": [
+  1,
+  2,
+  3,
+  0,
+  2,
+  3
+ ],
+ "swaps": [],
+ "glue_faces": 0,
+ "export_rc": 0,
+ "gate": "not run (--no-gate)",
+ "gate_tail": [
+  "wrote projects\\krishna_flute_seated\\ready\\export\\krishna_flute_seated-krishna_soled-U1.3mf: 1,875,650 faces, #EFC13A 22.37 %, #E6BAA8 13.74 %, #FFCC33 51.79 %, #00B51B 12.11 %"
+ ]
+}

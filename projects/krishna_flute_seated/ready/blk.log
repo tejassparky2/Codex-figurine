@@ -1,0 +1,3 @@
+face order check: max centroid error 0.0000 mm
+{"face": 3699.7, "front_hair": 509.8, "hands": 2333.7, "feet": 1577.2, "flute": 495.0, "all": 7853.2, "flute_axis": [{"from": [-12.9, -14.3, 29.4], "to": [6.8, -0.3, 60.1], "length_mm": 39.0, "inliers": 8518}, {"from": [3.3, -4.7, 50.6], "to": [27.7, 1.9, 71.2], "length_mm": 32.6, "inliers": 6302}], "chin_underside_open_mm2": 288.1, "steep_down_blocked_mm2": 1204.8}
+wrote s2_blk.3mf

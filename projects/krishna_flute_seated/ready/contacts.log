@@ -1,0 +1,44 @@
+{"support_points": 444197, "touching_points": 30021, "touch_face_front": 156, "touch_face_skin": 0, "touch_chin_underside_open": 428, "touch_skin_any": 3627, "touch_blocked": 457, "interface_on_blocked": 324, "touch_by_label": {"skin": 3627, "black": 4254, "white": 0, "gold": 2960, "yellow": 17696, "green": 1484}}
+biggest touch areas:
+  {'at_mm': [-48, 8, 4], 'points': 378, 'labels': {'yellow': 378}}
+  {'at_mm': [12, 28, 0], 'points': 334, 'labels': {'yellow': 334}}
+  {'at_mm': [16, 28, 0], 'points': 327, 'labels': {'yellow': 327}}
+  {'at_mm': [20, 24, 0], 'points': 326, 'labels': {'yellow': 326}}
+  {'at_mm': [8, -12, 32], 'points': 310, 'labels': {'gold': 310}}
+  {'at_mm': [-44, 4, 0], 'points': 294, 'labels': {'yellow': 294}}
+  {'at_mm': [4, 28, 64], 'points': 293, 'labels': {'black': 293}}
+  {'at_mm': [44, 4, 0], 'points': 290, 'labels': {'green': 290}}
+  {'at_mm': [12, -12, 32], 'points': 286, 'labels': {'skin': 101, 'gold': 185}}
+  {'at_mm': [0, 28, 0], 'points': 278, 'labels': {'yellow': 278}}
+  {'at_mm': [4, 28, 0], 'points': 277, 'labels': {'yellow': 277}}
+  {'at_mm': [16, -8, 32], 'points': 271, 'labels': {'skin': 271}}
+  {'at_mm': [4, 4, 0], 'points': 268, 'labels': {'yellow': 268}}
+  {'at_mm': [-4, 28, 0], 'points': 260, 'labels': {'yellow': 260}}
+  {'at_mm': [-20, 24, 0], 'points': 254, 'labels': {'yellow': 254}}
+  {'at_mm': [-28, 4, 44], 'points': 253, 'labels': {'skin': 253}}
+touches on the face front / blocked / skin: 3849
+  {'at_mm': [-26, 16, 50], 'points': 111, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 111, 'normal_z': -0.9}
+  {'at_mm': [-26, 0, 42], 'points': 109, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 109, 'normal_z': -0.91}
+  {'at_mm': [20, -10, 30], 'points': 106, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 106, 'normal_z': -0.92}
+  {'at_mm': [-24, 0, 42], 'points': 97, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 97, 'normal_z': -0.9}
+  {'at_mm': [4, -14, 32], 'points': 92, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 92, 'normal_z': -0.99}
+  {'at_mm': [-28, 4, 44], 'points': 90, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 90, 'normal_z': -0.89}
+  {'at_mm': [-26, 14, 50], 'points': 89, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 89, 'normal_z': -0.89}
+  {'at_mm': [-26, 4, 44], 'points': 89, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 89, 'normal_z': -0.91}
+  {'at_mm': [14, -12, 32], 'points': 84, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 84, 'normal_z': -0.92}
+  {'at_mm': [-24, 14, 50], 'points': 83, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 83, 'normal_z': -0.91}
+  {'at_mm': [14, -10, 32], 'points': 79, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 79, 'normal_z': -0.94}
+  {'at_mm': [6, -14, 32], 'points': 78, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 78, 'normal_z': -0.98}
+  {'at_mm': [-24, 2, 44], 'points': 78, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 78, 'normal_z': -0.88}
+  {'at_mm': [18, -10, 30], 'points': 74, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 74, 'normal_z': -0.95}
+  {'at_mm': [16, -8, 32], 'points': 72, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 72, 'normal_z': -0.9}
+  {'at_mm': [18, -8, 30], 'points': 71, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 71, 'normal_z': -0.96}
+  {'at_mm': [20, -6, 30], 'points': 71, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 71, 'normal_z': -0.94}
+  {'at_mm': [16, -12, 32], 'points': 70, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 70, 'normal_z': -0.9}
+  {'at_mm': [-24, -2, 42], 'points': 68, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 68, 'normal_z': -0.89}
+  {'at_mm': [-2, -4, 68], 'points': 66, 'labels': [0, 1], 'face_front': 11, 'blocked': 16, 'interface': 64, 'normal_z': -0.82}
+  {'at_mm': [-26, -2, 42], 'points': 65, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 65, 'normal_z': -0.88}
+  {'at_mm': [-28, 2, 44], 'points': 64, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 64, 'normal_z': -0.87}
+  {'at_mm': [20, -8, 30], 'points': 63, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 63, 'normal_z': -0.98}
+  {'at_mm': [8, 2, 78], 'points': 61, 'labels': [1], 'face_front': 61, 'blocked': 61, 'interface': 32, 'normal_z': -0.39}
+  {'at_mm': [-26, 2, 44], 'points': 58, 'labels': [0], 'face_front': 0, 'blocked': 0, 'interface': 58, 'normal_z': -0.91}

@@ -1,0 +1,4 @@
+krishna_flute_seated-krishna_soled: turn 0.0 deg about Z, tilt 0.0 deg about X, face normal now [ 0. -1.  0.], size on plate [108.9  88.3 130. ] mm, centre (135.5, 136.0)
+infill: gyroid 10%, walls 3
+layers: 0.16 mm for the whole print (preset 0.16mm Standard @Snapmaker U1 (0.4 nozzle))
+wrote projects/krishna_flute_seated/ready/s1_up.3mf filaments ['#EFC13A', '#E6BAA8', '#FFCC33', '#00B51B'] pauses ['52.8:3', '77.62:4', '99.54:4'] (read back: 3 pause(s) OK)

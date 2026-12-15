@@ -1,0 +1,10 @@
+Krishna-130mm-U1-straight-READY.3mf: pauses in the file [(52.8, 3), (77.62, 4), (99.54, 4)]
+  filament used [g] = 35.46, 50.68, 86.41, 39.01
+  estimated printing time (normal mode) = 18h 18m 27s
+  layers 812, top 129.92 mm, not 0.16 mm after the first: 0
+  extruding moves 3,125,931; M600 in the G-code: 3
+  pause T3 asked at 52.80 mm -> M600 on layer Z 52.80 (9 h 36 min into the print)
+  pause T4 asked at 77.62 mm -> M600 on layer Z 77.60 (13 h 16 min into the print)
+  pause T4 asked at 99.54 mm -> M600 on layer Z 99.52 (15 h 59 min into the print)
+  WARN 3 'Potentially lost branch' tree-support warning(s): look at the supports in Orca
+RESULT: PASS

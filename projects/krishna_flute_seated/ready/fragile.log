@@ -1,0 +1,13 @@
+  model too large for the voxel budget: voxel size raised to 0.25 mm (use --box for full detail)
+  voxels 441 x 359 x 525 at 0.25 mm; solid 253.8 cm3
+  FAIL #36 label 5 at [6.6, -4.5, 119.3]: centre line 128.5 mm, joined 31 %, free span 17.5 mm, free section 12.0 mm2, lever 10.62 N touches 659 (free 417, trapped 0)  <- free span 17.5 mm > 13.0; joined 31 % < 70 %; only 36 % of 659 support touches on joined material
+  FAIL #4 label 4 at [-44.7, -18.3, 1.5]: centre line 15.7 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 294 (free 0, trapped 232)  <- 232 support touches trapped inside an opening
+  ok   #6 label 1 at [-30.7, 21.3, 77.5]: centre line 12.5 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 388 (free 0, trapped 0)
+  ok   #9 label 1 at [-27.7, -4.6, 102.8]: centre line 8.1 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 130 (free 0, trapped 0)
+  ok   #10 label 3 at [-28.4, 1.4, 90.2]: centre line 0.0 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 197 (free 0, trapped 0)
+  supports: 2482 interface moves on thin features, 417 on free material, 232 trapped in an opening; longest bridge on a thin feature 0.0 mm
+FRAGILE GATE FAIL: 54 thin features, 2 failing  -> projects\krishna_flute_seated\ready\fragile\fragile.json
+
+real	1m34.422s
+user	0m0.031s
+sys	0m0.015s

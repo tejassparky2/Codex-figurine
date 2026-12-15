@@ -1,0 +1,148 @@
+{
+ "face_front": {
+  "points": 156,
+  "interface": 94
+ },
+ "face_skin": {
+  "points": 0,
+  "interface": 0
+ },
+ "chin_underside_open": {
+  "points": 428,
+  "interface": 424
+ },
+ "front_hair": {
+  "points": 41,
+  "interface": 38
+ },
+ "hand_at_cheek": {
+  "points": 7,
+  "interface": 7
+ },
+ "hand_on_flute": {
+  "points": 20,
+  "interface": 11
+ },
+ "feet": {
+  "points": 208,
+  "interface": 149
+ },
+ "flute(blocked gold)": {
+  "points": 25,
+  "interface": 25
+ },
+ "skin_not_blocked": {
+  "points": 3392,
+  "interface": 3306
+ },
+ "skin_not_blocked_areas": [
+  {
+   "at_mm": [
+    -24,
+    0,
+    42
+   ],
+   "points": 580,
+   "normal_z": -0.89
+  },
+  {
+   "at_mm": [
+    18,
+    -6,
+    30
+   ],
+   "points": 405,
+   "normal_z": -0.92
+  },
+  {
+   "at_mm": [
+    18,
+    -12,
+    30
+   ],
+   "points": 357,
+   "normal_z": -0.92
+  },
+  {
+   "at_mm": [
+    -24,
+    12,
+    48
+   ],
+   "points": 285,
+   "normal_z": -0.9
+  },
+  {
+   "at_mm": [
+    12,
+    -12,
+    30
+   ],
+   "points": 264,
+   "normal_z": -0.92
+  },
+  {
+   "at_mm": [
+    -24,
+    6,
+    42
+   ],
+   "points": 217,
+   "normal_z": -0.89
+  },
+  {
+   "at_mm": [
+    6,
+    -12,
+    30
+   ],
+   "points": 176,
+   "normal_z": -0.98
+  },
+  {
+   "at_mm": [
+    -24,
+    18,
+    48
+   ],
+   "points": 164,
+   "normal_z": -0.9
+  },
+  {
+   "at_mm": [
+    -30,
+    0,
+    42
+   ],
+   "points": 159,
+   "normal_z": -0.87
+  },
+  {
+   "at_mm": [
+    -30,
+    6,
+    42
+   ],
+   "points": 112,
+   "normal_z": -0.89
+  },
+  {
+   "at_mm": [
+    -24,
+    6,
+    48
+   ],
+   "points": 110,
+   "normal_z": -0.85
+  },
+  {
+   "at_mm": [
+    24,
+    -12,
+    30
+   ],
+   "points": 93,
+   "normal_z": -0.88
+  }
+ ]
+}
