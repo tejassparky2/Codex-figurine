@@ -59,3 +59,13 @@ which is why the check compares the iris EDGES row by row and not the centres.
 - Iris region as a plain disc: only a black crescent (regions test the ORIGINAL labels) -> disc clipped by the opening.
 - Painted-iris circle by a plain robust fit: followed the lash border (r 2.3 mm) -> RANSAC circle; centre distance as
   the criterion: loose up / down -> edge distance per row.
+
+## Selftests (final code)
+- `selftest_eye_opening.py --jobs`: 33 ok, 0 failed (`work/selftest_eye.log`). Must-FAIL: groom r3c, r3d, bride r3c,
+  bride r3i. Groom r3e (approved) PASS on the almond paint in both cameras; his disc result is printed, not asserted
+  (dish r 1.30, paint edge off 0.56 / 0.60 mm). Bride r3k: iris on the disc in both eyes, no eye FAIL (left UNSURE).
+- Approved models, disc column: saree bride / groom v8 no disc; teal bust a DOME r 1.09 (edge off 0.13 / 0.34 mm: WARN
+  only); white tee (Pixar) a dish r 1.30 with the designed big iris 0.98 / 0.35 mm off: `eye_rules.py` reports the disc
+  row as INFO for Pixar style, but `eye_opening.py --check` has no style switch (its trace on that Pixar eye is
+  already UNSURE, so it does not FAIL).
+- `selftest_beard_outline.py`: 22 passed (no case for `own_pixel` yet).

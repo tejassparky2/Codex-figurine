@@ -227,7 +227,8 @@ for k in ("l", "r"):
                          f"support {d_['support']}, arc {d_['arc']}"))
             eo_ = ci_.get("edge_off_mm")
             rows.append((f"{k} painted iris edge off the sculpted disc mm", eo_ if eo_ is not None else "no painted iris",
-                         "PASS" if ci_["verdict"] == "PASS" else ("FAIL" if dish else "WARN"), f"<= {lim_} (dish = FAIL, dome = WARN)"))
+                         "PASS" if ci_["verdict"] == "PASS" else (("FAIL" if dish else "WARN") if semi else "INFO"),
+                         f"<= {lim_} (dish = FAIL, dome = WARN; Pixar eyes are designed, RULES 4.9: INFO)"))
             m["iris_disc"] = {q: v for q, v in ci_.items() if not q.startswith("_")}
     elif "almond_error" in m:
         rows.append((f"{k} sculpted almond", m["almond_error"], "UNSURE", "traced"))
