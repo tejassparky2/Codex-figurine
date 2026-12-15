@@ -13,3 +13,4 @@ on skin spikes), rule only on front-hidden faces (fans back).
 Gates bride: face_gate FAIL 5 printable (r3c 7; rest = hair rim, brow tails); clay_check HOLD = r3c (nothing within 4.5 mm of the eyes);
 eye_rules FAIL vs its own cornea opening 2.7 / 2.9 mm (being fixed by the shared eye_opening.py build).
 Renders color_r3f/renders/: r3f_eye_trace.jpg, r3f_faces.jpg (r3c top / r3f bottom), r3f_lash_options.jpg, r3f_eyes_yaws.jpg, r3f_hero_front*.png.
+Owner 2026-12-16: "Black lashes" -> parts/bride.npz = option B (work/b_n3.npz); skin-spike version kept as parts/bride_skinspikes.npz.
