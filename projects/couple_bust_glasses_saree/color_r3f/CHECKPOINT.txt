@@ -1,0 +1,27 @@
+CHECKPOINT r3f-1 (2026-12-15 ~21:34, ~11 min in): BRIDE eyes only (groom = r3e part, untouched), renders only.
+Owner on r3e: groom eyes accepted ("the eyes are now better for bust"); "bride eyes still looks not fixed".
+Method: tools/f1_eyes.py = r3e e1_eyes.py (OPEN=sphere: cornea fit -> sclera fit -> almond constraint) in HER face frame
+(color_r1/work/frames.json bride, normal = her face front, yaw 72.2), 100 px/mm, plus:
+ - CORNERS: the clay corner where the two lid lines meet, measured on the clay tile (tools/f0_crops.py rulers), joined to the
+   opening by a local convex hull: viewer-right eye (her r) inner corner +0.75 mm (the sphere run stopped short: r3c's own
+   white went further), her l outer corner a little;
+ - opening l 5.98 x 1.94 mm, r 5.48 x 1.53 mm; mean H 1.735 < 1.8 -> K 0.58, iris r 1.006 mm, LASH 0.40 (RULES 4.10);
+ - lash band 0.40 over the opening, square start at 12 % from the inner corner (T0, proven bride e2_eyes), flick outer;
+ - BAND3D: sculpted lash FINS (they stand in front of the band, so the front projection painted them black: black fans with
+   skin tips at +-60) -> skin when > LASH + 0.12 mm (3D) from the upper lid margin: l 2.42 mm2, r 5.70 mm2 black -> skin;
+   black crumbs < 0.06 mm2 -> skin.
+ FAILED/rejected: thin-blade test (ray thickness < 0.25 mm) - the whole sculpted lash is one thin shelf (10.2 mm2 would go);
+ BAND3D 0.06 lost the band at the front; 0.22 / 0.32 keep black fin bases (mixed fins) with no gain at the front.
+TRADE-OFF (open for the owner): seen straight from the front the skin fins stand in front of the band, so the band reads
+thin with short black dashes between the fins; painting those fins black (r3c / no BAND3D) makes the front solid but the
++-60 views show black fans.
+NEXT: gates on the final bride, sheets (trace, faces r3c/r3f, hero), commit, push, pack.
+~21:41 FINAL r3f part = work/b_i3 (BAND3D 0.12 on all lash faces, T0 0.12, crumbs 0.06): fins black -> skin l 2.42 / r 5.70 mm2,
+crumbs 0.08 mm2.  Gates (bride): face_gate FAIL 5 printable of 16 (r3c 7): eye-corner wedges 3 -> 1 (her r eye inner 0.316 mm2
+= skin above the white tip where the lash starts 12 % off the inner corner, renders/r3f_corner_wedge.jpg); hair_wall_rim x2
+and brow_tail x2 unchanged (not eyes).  clay_check HOLD, the same as r3c (uncoloured 0.797 / 3, off-crease 63.25 / 31; spill
+3.879 / 35 vs 3.95 / 36), no finding within 4.5 mm of either eye.  eye_rules FAIL (its own opening = the cornea, W 2.7 / 2.9).
+Its lash width from the front is mean 0.23 / 0.14 mm with skin fins, vs 0.39 / 0.40 with the fins left black (option B, work/b_n3.npz,
+renders/r3f_lash_options.jpg). 
+TRIED: BANDVIS (3D band only on faces hidden from the front): solid front band but black fans at +-60 again, and the crumbs
+step then removed 0.25 mm2: rejected.
