@@ -9,3 +9,12 @@ heads  T1 Silk Gold -> Pure White at 171.43 (M600 layer 171.36, 15 h 07); T2 Red
 fragile same rows as CLEAN/FIT/STRONG: the earring drop-ball supports (owner flush-cuts) + #8 pre-existing trapped.
 LEFT FOR THE OWNER (hand paint in Orca): lower inner + lower outer corner of both eyes (his 4 circles, ~0.3 mm lid /
        caruncle clay; 5 automatic tries failed, see SESSION_LOG).
+
+STRONG EARRINGS (owner 2026-12-15 "Thicken earrings make it strong"): FACE3-STRONGEAR-READY.3mf (r14_bride_face3e.sh)
+  cleanb/ear_budget.py final/bride_face3.npz ear3/b08.npz 0.8:0.8 0.03 0.9 (look budget 0.8 mm2 per view, was 0.15/0.12):
+  stem min section earR 0.69 -> 1.71 mm2, earL 0.47 -> 1.14 mm2 (a solid collar under the top ball); +37k gold faces.
+  Took ~18 min single-core at 0.03 mm voxels: next time 0.05 mm (5x faster, still far below the nozzle).
+  check_ready PASS (M600 153.44 at 13 h 41, 171.36 at 15 h 09; 1157 layers all 0.16; 15 h 48). verify PASS x2.
+  glue_fit vs printed groom g_D PASS (overlap 0.08 mm3). Head fragile gate still FAIL on the 2 earring PENDANTS (supports
+  touch the hanging pendant: joined-material touches 72 -> 81 % right, 28 -> 53 % left; free span 1.1 -> 0.9 mm).
+  Whole-body fragile gate not re-run (geometry changed only at the earrings; whole-body rows were the earrings + #8).
