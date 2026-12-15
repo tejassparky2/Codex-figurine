@@ -21,3 +21,16 @@ $PY ../../../../scripts/auto/edge_cut.py r5pre_saint.npz r5ec2_saint.npz --zone=
 $PY s5_plan.py r5                    # stops at -45 and 0 per plate + the one-piece option
 $PY r5_renders.py r5 saint,serpent,pot,base "[0,-10.3,115.6]" "[2,-14.3,58.1]"
 $PY v3_undercut.py part_saint.npz part_serpent.npz
+# ---- r6 (2026-12-15, owner "for saint do whichever better and looks same like art from front"): assemblable joint ----
+$PY r6_split.py a                    # scored only: robe behind the loops -> serpent (r6a_split.json)
+$PY r6_split.py b                    # loops stay on the saint (r6b_*; plan: saint has NO plan)
+$PY r6_split.py e2                   # loops cut off as forward pieces (r6e2_*: saint, serpent, loopL, loopC = right loop, loopR = strip)
+$PY r6_plan.py r6e2_plan.json saint=r6e2_saint.npz serpent=r6e2_serpent.npz loops_pot=r6e2_pot.npz+r6e2_loopL.npz+r6e2_loopC.npz+r6e2_loopR.npz
+$PY ../../../../scripts/qa/glue_fit.py r6e2_saint.npz r6e2_serpent.npz r6e2_pot.npz r6e2_loopL.npz r6e2_loopC.npz r6e2_loopR.npz --pairs --slide --names saint,serpent,pot,loopL,loopRight,strip --json r6e2_glue.json
+$PY r6_visible.py r6e2 ; $PY r6_dirs.py r6e2      # leftover loop black on the saint: visible? which removal direction frees it?
+$PY r6_fix.py r6e2_saint.npz r6f_saint.npz       # R pupil straight cut: both pupils = the round x<0 pupil's ellipse
+$PY ../../../../scripts/auto/edge_cut.py r6f_saint.npz r6g_saint.npz --zone=-10,10,-20,0,112,122 --sigma 0.5 --drift 0.5 --band 0.9 \
+    --pairs black:white --palette "skin=#8D4931,orange=#F9A800,red=#BB1D11,white=#F4F4F2,black=#141416,gold=#D4AF37,brown=#4C2C21" --no-protect
+# carry cap/newcap via parent; r6g_{serpent,pot,base,loop*} = copies of r6e2_* / r5_pot / r5_base
+TAG=r6 $PY r5_renders.py r6g saint,serpent,pot,base,loopL,loopC,loopR "[0,-10.3,115.6]" "[2,-14.3,58.1]"
+$PY r6_options.py                    # needs r6b_* and r6g_* on disk

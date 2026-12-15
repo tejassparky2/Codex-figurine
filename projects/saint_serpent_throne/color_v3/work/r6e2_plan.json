@@ -1,0 +1,376 @@
+{
+ "saint@-45": {
+  "colours": [
+   "skin",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "brown"
+  ],
+  "max_colours_at_one_height": 5,
+  "area_mm2": {
+   "skin": 10108.8,
+   "orange": 12172.6,
+   "red": 3275.4,
+   "white": 1059.0,
+   "black": 342.3,
+   "brown": 14296.6
+  },
+  "stops": null
+ },
+ "saint@0": {
+  "colours": [
+   "skin",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "brown"
+  ],
+  "max_colours_at_one_height": 5,
+  "area_mm2": {
+   "skin": 10108.8,
+   "orange": 12172.6,
+   "red": 3275.4,
+   "white": 1059.0,
+   "black": 342.3,
+   "brown": 14296.6
+  },
+  "stops": null
+ },
+ "serpent@-45": {
+  "colours": [
+   "skin",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "brown"
+  ],
+  "max_colours_at_one_height": 4,
+  "area_mm2": {
+   "skin": 9.4,
+   "orange": 1594.8,
+   "red": 2.0,
+   "white": 1310.6,
+   "black": 32818.0,
+   "brown": 273.0
+  },
+  "stops": 2,
+  "stop_windows_mm": [
+   [
+    37.54,
+    52.05
+   ],
+   [
+    57.41,
+    64.46
+   ]
+  ],
+  "heads": [
+   [
+    [
+     0.0,
+     37.24,
+     "brown"
+    ],
+    [
+     52.35,
+     70.34,
+     "skin"
+    ],
+    [
+     73.14,
+     74.21,
+     "skin"
+    ],
+    [
+     75.49,
+     75.82,
+     "skin"
+    ],
+    [
+     77.26,
+     80.48,
+     "skin"
+    ]
+   ],
+   [
+    [
+     0.0,
+     113.34,
+     "black"
+    ]
+   ],
+   [
+    [
+     35.65,
+     107.07,
+     "orange"
+    ]
+   ],
+   [
+    [
+     40.04,
+     40.05,
+     "red"
+    ],
+    [
+     41.37,
+     43.3,
+     "red"
+    ],
+    [
+     55.27,
+     55.37,
+     "red"
+    ],
+    [
+     56.96,
+     57.11,
+     "red"
+    ],
+    [
+     64.76,
+     104.46,
+     "white"
+    ],
+    [
+     105.7,
+     107.39,
+     "white"
+    ]
+   ]
+  ]
+ },
+ "serpent@0": {
+  "colours": [
+   "skin",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "brown"
+  ],
+  "max_colours_at_one_height": 4,
+  "area_mm2": {
+   "skin": 9.4,
+   "orange": 1594.8,
+   "red": 2.0,
+   "white": 1310.6,
+   "black": 32818.0,
+   "brown": 273.0
+  },
+  "stops": 2,
+  "stop_windows_mm": [
+   [
+    19.61,
+    46.83
+   ],
+   [
+    50.68,
+    71.8
+   ]
+  ],
+  "heads": [
+   [
+    [
+     0.0,
+     19.31,
+     "brown"
+    ],
+    [
+     47.13,
+     47.3,
+     "skin"
+    ],
+    [
+     48.73,
+     50.7,
+     "skin"
+    ],
+    [
+     53.24,
+     53.48,
+     "skin"
+    ],
+    [
+     54.84,
+     78.71,
+     "skin"
+    ],
+    [
+     84.03,
+     84.09,
+     "skin"
+    ],
+    [
+     85.61,
+     85.65,
+     "skin"
+    ],
+    [
+     87.43,
+     87.86,
+     "skin"
+    ],
+    [
+     90.41,
+     94.94,
+     "skin"
+    ]
+   ],
+   [
+    [
+     0.0,
+     142.33,
+     "black"
+    ]
+   ],
+   [
+    [
+     19.43,
+     19.95,
+     "orange"
+    ],
+    [
+     25.07,
+     57.28,
+     "orange"
+    ],
+    [
+     63.6,
+     64.91,
+     "orange"
+    ],
+    [
+     66.06,
+     66.79,
+     "orange"
+    ],
+    [
+     67.81,
+     141.14,
+     "orange"
+    ]
+   ],
+   [
+    [
+     41.62,
+     46.63,
+     "red"
+    ],
+    [
+     47.66,
+     47.71,
+     "red"
+    ],
+    [
+     50.26,
+     50.38,
+     "red"
+    ],
+    [
+     72.1,
+     139.0,
+     "white"
+    ]
+   ]
+  ]
+ },
+ "loops_pot@-45": {
+  "colours": [
+   "skin",
+   "orange",
+   "black",
+   "gold"
+  ],
+  "max_colours_at_one_height": 4,
+  "area_mm2": {
+   "skin": 0.0,
+   "orange": 58.1,
+   "black": 1064.5,
+   "gold": 1304.3
+  },
+  "stops": 0,
+  "stop_windows_mm": [],
+  "heads": [
+   [
+    [
+     0.0,
+     14.94,
+     "black"
+    ]
+   ],
+   [
+    [
+     0.0,
+     22.21,
+     "gold"
+    ]
+   ],
+   [
+    [
+     1.34,
+     11.25,
+     "orange"
+    ]
+   ],
+   [
+    [
+     4.7,
+     4.74,
+     "skin"
+    ]
+   ]
+  ]
+ },
+ "loops_pot@0": {
+  "colours": [
+   "skin",
+   "orange",
+   "black",
+   "gold"
+  ],
+  "max_colours_at_one_height": 4,
+  "area_mm2": {
+   "skin": 0.0,
+   "orange": 58.1,
+   "black": 1064.5,
+   "gold": 1304.3
+  },
+  "stops": 0,
+  "stop_windows_mm": [],
+  "heads": [
+   [
+    [
+     0.0,
+     5.98,
+     "orange"
+    ]
+   ],
+   [
+    [
+     0.0,
+     13.2,
+     "black"
+    ]
+   ],
+   [
+    [
+     0.0,
+     18.19,
+     "gold"
+    ]
+   ],
+   [
+    [
+     0.41,
+     0.47,
+     "skin"
+    ]
+   ]
+  ]
+ }
+}

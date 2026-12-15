@@ -1,0 +1,39 @@
+{
+ "red_specks_to_skin": {
+  "comps": 0,
+  "mm2": 0.0,
+  "where": []
+ },
+ "pupils": [
+  {
+   "side": "x<0",
+   "centre_xz": [
+    -4.158,
+    116.644
+   ],
+   "radii": [
+    1.188,
+    1.169
+   ],
+   "border_pts": 65,
+   "dropped_inside": 3,
+   "white_to_black_mm2": 0.043,
+   "black_to_white_mm2": 0.269
+  },
+  {
+   "side": "x>0",
+   "centre_xz": [
+    4.202,
+    116.659
+   ],
+   "radii": [
+    1.188,
+    1.169
+   ],
+   "border_pts": 71,
+   "dropped_inside": 0,
+   "white_to_black_mm2": 0.259,
+   "black_to_white_mm2": 0.144
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "saint@-45": {
+  "colours": [
+   "skin",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "brown"
+  ],
+  "max_colours_at_one_height": 5,
+  "area_mm2": {
+   "skin": 9491.6,
+   "orange": 10818.9,
+   "red": 2965.1,
+   "white": 1018.4,
+   "black": 2272.8,
+   "brown": 14146.1
+  },
+  "stops": null
+ },
+ "saint@0": {
+  "colours": [
+   "skin",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "brown"
+  ],
+  "max_colours_at_one_height": 5,
+  "area_mm2": {
+   "skin": 9491.6,
+   "orange": 10818.9,
+   "red": 2965.1,
+   "white": 1018.4,
+   "black": 2272.8,
+   "brown": 14146.1
+  },
+  "stops": null
+ },
+ "serpent_plate@-45": {
+  "colours": [
+   "skin",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "gold",
+   "brown"
+  ],
+  "max_colours_at_one_height": 4,
+  "area_mm2": {
+   "skin": 1070.1,
+   "orange": 2816.2,
+   "red": 123.0,
+   "white": 1352.1,
+   "black": 28832.9,
+   "gold": 1304.3,
+   "brown": 1984.9
+  },
+  "stops": 2,
+  "stop_windows_mm": [
+   [
+    37.05,
+    39.74
+   ],
+   [
+    55.59,
+    64.46
+   ]
+  ],
+  "heads": [
+   [
+    [
+     0.0,
+     22.21,
+     "gold"
+    ],
+    [
+     40.04,
+     50.61,
+     "red"
+    ],
+    [
+     55.29,
+     55.29,
+     "red"
+    ],
+    [
+     64.76,
+     104.46,
+     "white"
+    ],
+    [
+     105.7,
+     107.39,
+     "white"
+    ]
+   ],
+   [
+    [
+     0.0,
+     36.75,
+     "brown"
+    ],
+    [
+     47.05,
+     80.48,
+     "skin"
+    ]
+   ],
+   [
+    [
+     0.39,
+     113.34,
+     "black"
+    ]
+   ],
+   [
+    [
+     27.51,
+     107.07,
+     "orange"
+    ]
+   ]
+  ]
+ },
+ "serpent_plate@0": {
+  "colours": [
+   "skin",
+   "orange",
+   "red",
+   "white",
+   "black",
+   "gold",
+   "brown"
+  ],
+  "max_colours_at_one_height": 4,
+  "area_mm2": {
+   "skin": 1070.1,
+   "orange": 2816.2,
+   "red": 123.0,
+   "white": 1352.1,
+   "black": 28832.9,
+   "gold": 1304.3,
+   "brown": 1984.9
+  },
+  "stops": 2,
+  "stop_windows_mm": [
+   [
+    19.63,
+    37.43
+   ],
+   [
+    49.23,
+    71.8
+   ]
+  ],
+  "heads": [
+   [
+    [
+     0.0,
+     18.19,
+     "gold"
+    ],
+    [
+     37.73,
+     48.93,
+     "red"
+    ],
+    [
+     72.1,
+     139.0,
+     "white"
+    ]
+   ],
+   [
+    [
+     0.0,
+     19.33,
+     "brown"
+    ],
+    [
+     40.13,
+     94.93,
+     "skin"
+    ]
+   ],
+   [
+    [
+     0.53,
+     142.33,
+     "black"
+    ]
+   ],
+   [
+    [
+     11.73,
+     141.14,
+     "orange"
+    ]
+   ]
+  ]
+ }
+}

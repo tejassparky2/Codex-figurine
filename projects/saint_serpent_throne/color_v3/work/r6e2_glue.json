@@ -1,0 +1,683 @@
+{
+ "mode": "pairwise",
+ "parts": {
+  "saint": "r6e2_saint.npz",
+  "serpent": "r6e2_serpent.npz",
+  "pot": "r6e2_pot.npz",
+  "loopL": "r6e2_loopL.npz",
+  "loopRight": "r6e2_loopC.npz",
+  "strip": "r6e2_loopR.npz"
+ },
+ "saint_status": "Error.NoError",
+ "saint_volume_mm3": 191876.0,
+ "serpent_status": "Error.NoError",
+ "serpent_volume_mm3": 231207.4,
+ "pot_status": "Error.NoError",
+ "pot_volume_mm3": 2437.6,
+ "loopL_status": "Error.NoError",
+ "loopL_volume_mm3": 663.0,
+ "loopRight_status": "Error.NoError",
+ "loopRight_volume_mm3": 537.1,
+ "strip_status": "Error.NoError",
+ "strip_volume_mm3": 38.5,
+ "saint|serpent": {
+  "overlap_mm3": 0.0,
+  "saint_caps_on_a_third_part_skipped": 4501,
+  "saint_cap_to_serpent_cap_mm": {
+   "faces": 102202,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "serpent_caps_on_a_third_part_skipped": 2910,
+  "serpent_cap_to_saint_cap_mm": {
+   "faces": 99735,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   0.0218,
+   0.9995,
+   0.0218
+  ],
+  "slide_overlap_mm3_at_2mm": 0.001,
+  "slide_top5": [
+   [
+    0.001,
+    [
+     0.0218,
+     0.9995,
+     0.0218
+    ]
+   ],
+   [
+    0.001,
+    [
+     0.0218,
+     0.9998,
+     0.0
+    ]
+   ],
+   [
+    0.002,
+    [
+     0.0,
+     0.9998,
+     0.0218
+    ]
+   ],
+   [
+    0.003,
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   [
+    0.003,
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ]
+  ]
+ },
+ "saint|pot": {
+  "overlap_mm3": 0.0,
+  "saint_caps_on_a_third_part_skipped": 2857,
+  "saint_cap_to_pot_cap_mm": {
+   "faces": 17046,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "pot_caps_on_a_third_part_skipped": 1463,
+  "pot_cap_to_saint_cap_mm": {
+   "faces": 13694,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   -0.5554,
+   0.0218,
+   0.8313
+  ],
+  "slide_overlap_mm3_at_2mm": 19.65,
+  "slide_top5": [
+   [
+    19.65,
+    [
+     -0.5554,
+     0.0218,
+     0.8313
+    ]
+   ],
+   [
+    19.771,
+    [
+     -0.5734,
+     0.0218,
+     0.819
+    ]
+   ],
+   [
+    19.783,
+    [
+     -0.5556,
+     0.0,
+     0.8315
+    ]
+   ],
+   [
+    19.783,
+    [
+     -0.5556,
+     0.0,
+     0.8315
+    ]
+   ],
+   [
+    19.886,
+    [
+     -0.5373,
+     0.0,
+     0.8434
+    ]
+   ]
+  ]
+ },
+ "saint|loopL": {
+  "overlap_mm3": 0.0,
+  "saint_caps_on_a_third_part_skipped": 1160,
+  "saint_cap_to_loopL_cap_mm": {
+   "faces": 3943,
+   "median": 0.0,
+   "p95": 0.2353
+  },
+  "loopL_caps_on_a_third_part_skipped": 1191,
+  "loopL_cap_to_saint_cap_mm": {
+   "faces": 4006,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "slide_overlap_mm3_at_2mm": 0.0,
+  "slide_top5": [
+   [
+    0.0,
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   [
+    0.137,
+    [
+     -0.0218,
+     -0.9998,
+     0.0
+    ]
+   ],
+   [
+    0.335,
+    [
+     -0.0436,
+     -0.999,
+     0.0
+    ]
+   ]
+  ]
+ },
+ "saint|loopRight": {
+  "overlap_mm3": 0.0,
+  "saint_caps_on_a_third_part_skipped": 666,
+  "saint_cap_to_loopRight_cap_mm": {
+   "faces": 2343,
+   "median": 0.0,
+   "p95": 0.019
+  },
+  "loopRight_caps_on_a_third_part_skipped": 182,
+  "loopRight_cap_to_saint_cap_mm": {
+   "faces": 1709,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "slide_overlap_mm3_at_2mm": 0.0,
+  "slide_top5": [
+   [
+    0.0,
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   [
+    0.018,
+    [
+     0.0218,
+     -0.9998,
+     0.0
+    ]
+   ],
+   [
+    0.039,
+    [
+     0.0436,
+     -0.999,
+     0.0
+    ]
+   ]
+  ]
+ },
+ "saint|strip": {
+  "overlap_mm3": 0.0,
+  "saint_caps_on_a_third_part_skipped": 384,
+  "saint_cap_to_strip_cap_mm": {
+   "faces": 1027,
+   "median": 0.0,
+   "p95": 0.0254
+  },
+  "strip_caps_on_a_third_part_skipped": 88,
+  "strip_cap_to_saint_cap_mm": {
+   "faces": 669,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   -0.1318,
+   -0.1847,
+   0.9739
+  ],
+  "slide_overlap_mm3_at_2mm": 0.0,
+  "slide_top5": [
+   [
+    0.0,
+    [
+     -0.1318,
+     -0.1847,
+     0.9739
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.1318,
+     -0.1847,
+     0.9739
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.1318,
+     -0.1632,
+     0.9777
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.1317,
+     -0.1417,
+     0.9811
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.131,
+     -0.1202,
+     0.9841
+    ]
+   ]
+  ]
+ },
+ "serpent|pot": {
+  "overlap_mm3": 0.0002,
+  "serpent_caps_on_a_third_part_skipped": 2244,
+  "serpent_cap_to_pot_cap_mm": {
+   "faces": 6130,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "pot_caps_on_a_third_part_skipped": 1517,
+  "pot_cap_to_serpent_cap_mm": {
+   "faces": 4001,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   -0.5202,
+   -0.8019,
+   0.2937
+  ],
+  "slide_overlap_mm3_at_2mm": 0.0,
+  "slide_top5": [
+   [
+    0.0,
+    [
+     -0.5202,
+     -0.8019,
+     0.2937
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.502,
+     -0.8262,
+     0.2556
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.5019,
+     -0.8196,
+     0.2764
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.5015,
+     -0.8126,
+     0.297
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.483,
+     -0.8365,
+     0.2588
+    ]
+   ]
+  ]
+ },
+ "serpent|loopL": {
+  "overlap_mm3": 0.0,
+  "serpent_caps_on_a_third_part_skipped": 623,
+  "serpent_cap_to_loopL_cap_mm": {
+   "faces": 1015,
+   "median": 0.0136,
+   "p95": 1.1238
+  },
+  "loopL_caps_on_a_third_part_skipped": 480,
+  "loopL_cap_to_serpent_cap_mm": {
+   "faces": 799,
+   "median": 0.0129,
+   "p95": 0.8883
+  },
+  "slide_best_dir": [
+   -0.2659,
+   -0.8588,
+   0.4379
+  ],
+  "slide_overlap_mm3_at_2mm": 0.0,
+  "slide_top5": [
+   [
+    0.0,
+    [
+     -0.2659,
+     -0.8588,
+     0.4379
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.2658,
+     -0.8685,
+     0.4184
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.2658,
+     -0.8487,
+     0.4573
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.2656,
+     -0.8778,
+     0.3987
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.2656,
+     -0.8382,
+     0.4763
+    ]
+   ]
+  ]
+ },
+ "serpent|loopRight": {
+  "overlap_mm3": 0.0,
+  "serpent_caps_on_a_third_part_skipped": 497,
+  "serpent_cap_to_loopRight_cap_mm": {
+   "faces": 634,
+   "median": 0.0151,
+   "p95": 1.5225
+  },
+  "loopRight_caps_on_a_third_part_skipped": 456,
+  "loopRight_cap_to_serpent_cap_mm": {
+   "faces": 639,
+   "median": 0.0205,
+   "p95": 0.8587
+  },
+  "slide_best_dir": [
+   -0.0436,
+   -0.999,
+   0.0
+  ],
+  "slide_overlap_mm3_at_2mm": 0.0,
+  "slide_top5": [
+   [
+    0.0,
+    [
+     -0.0436,
+     -0.999,
+     0.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.0436,
+     -0.9988,
+     -0.0218
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.0436,
+     -0.9988,
+     0.0218
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.0436,
+     -0.9981,
+     -0.0436
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.0436,
+     -0.9981,
+     0.0436
+    ]
+   ]
+  ]
+ },
+ "serpent|strip": {
+  "overlap_mm3": 0.0,
+  "serpent_caps_on_a_third_part_skipped": 299,
+  "serpent_cap_to_strip_cap_mm": {
+   "faces": 358,
+   "median": 0.0254,
+   "p95": 0.0302
+  },
+  "strip_caps_on_a_third_part_skipped": 309,
+  "strip_cap_to_serpent_cap_mm": {
+   "faces": 402,
+   "median": 0.0157,
+   "p95": 1.0028
+  },
+  "slide_best_dir": [
+   -0.8483,
+   -0.2166,
+   0.4832
+  ],
+  "slide_overlap_mm3_at_2mm": 0.0,
+  "slide_top5": [
+   [
+    0.0,
+    [
+     -0.8483,
+     -0.2166,
+     0.4832
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.8481,
+     -0.2364,
+     0.4742
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.8481,
+     -0.1966,
+     0.492
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.8475,
+     -0.2562,
+     0.4649
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.8475,
+     -0.1766,
+     0.5006
+    ]
+   ]
+  ]
+ },
+ "pot|loopL": {
+  "overlap_mm3": 0.0,
+  "pot_caps_on_a_third_part_skipped": 439,
+  "pot_cap_to_loopL_cap_mm": {
+   "faces": 2264,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "loopL_caps_on_a_third_part_skipped": 539,
+  "loopL_cap_to_pot_cap_mm": {
+   "faces": 2865,
+   "median": 0.0,
+   "p95": 0.0312
+  },
+  "slide_best_dir": [
+   -0.2164,
+   0.9763,
+   0.0
+  ],
+  "slide_overlap_mm3_at_2mm": 0.001,
+  "slide_top5": [
+   [
+    0.001,
+    [
+     -0.2164,
+     0.9763,
+     0.0
+    ]
+   ],
+   [
+    0.001,
+    [
+     -0.2377,
+     0.9713,
+     0.0
+    ]
+   ],
+   [
+    0.001,
+    [
+     -0.2588,
+     0.9659,
+     0.0
+    ]
+   ],
+   [
+    0.001,
+    [
+     -0.2588,
+     0.9659,
+     0.0
+    ]
+   ],
+   [
+    0.001,
+    [
+     -0.2588,
+     0.9659,
+     0.0
+    ]
+   ]
+  ]
+ },
+ "pot|loopRight": {
+  "overlap_mm3": 0.0,
+  "joint": "no joint"
+ },
+ "pot|strip": {
+  "overlap_mm3": 0.0,
+  "joint": "no joint"
+ },
+ "loopL|loopRight": {
+  "overlap_mm3": 0.0,
+  "joint": "no joint"
+ },
+ "loopL|strip": {
+  "overlap_mm3": 0.0,
+  "joint": "no joint"
+ },
+ "loopRight|strip": {
+  "overlap_mm3": 0.0,
+  "joint": "no joint"
+ },
+ "fails": [
+  "saint|pot cannot be assembled: every direction overlaps >= 19.65 mm3 after a 2 mm slide (undercut joint)",
+  "saint cap does not meet loopL cap (p95 0.235 mm)",
+  "serpent cap does not meet loopL cap (p95 1.124 mm)",
+  "loopL cap does not meet serpent cap (p95 0.888 mm)",
+  "serpent cap does not meet loopRight cap (p95 1.523 mm)",
+  "loopRight cap does not meet serpent cap (p95 0.859 mm)",
+  "strip cap does not meet serpent cap (p95 1.003 mm)"
+ ],
+ "result": "FAIL"
+}

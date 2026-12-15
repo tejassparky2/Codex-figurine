@@ -46,3 +46,27 @@ PAUSE PLAN (s5_plan.py r5, 4 heads, margin 0.3, gap 1.0)
   serpent plate (serpent + pot) -45 and 0: 0 stops (gold / black / orange / white, max 3 at one height).
   seat-base: brown, A1.   one piece saint+serpent+pot: no plan at -45 or 0.
 NOT RUN: hood crescent fix (r2_fix hoods), s6_marks widths, eye_rules, face_gate / bump_gate, pins, fragile check, B4 sweep.
+
+== r6 (2026-12-15 19:00-19:35) joint choice; renders only ==
+Owner: "for saint do whichever better and looks same like art from front". Tool: work/r6_split.py (heightfield joint
+y = h(x,z) between the saint's rear and the serpent's front, from the union of the r5 saint + serpent; the serpent
+slides off +y BY CONSTRUCTION; s2a colour ownership; all coil black below z 105 counts as serpent).
+| option | saint|serpent slide | saint stops -45/0 | serpent stops -45/0 | pieces | note |
+| r5 Voronoi | FAIL >= 2,073 mm3 all dirs | 2/2 | 0/0 | 3 | |
+| (a) robe behind loops -> serpent | pass (construction) | - | serpent gains skin 45, orange 364, red 42, brown 132, white 7 mm2 | 3 | not built |
+| (b) loops on saint | pass (construction) | NO PLAN (6 colours, 5 at one height) | 2/2 | 3 | loops black at hips |
+| (e2) loops as -y pieces | PASS 0.001 mm3 at 2 mm (+y) | NO PLAN yet: 246 mm2 loop black left on saint (210 visible) | 2/2 (11 mm2 skin/red slivers; 0 without them) | 6 | best direction |
+glue_fit e2 (r6e2_glue.json): saint|serpent 0.001, saint|loopL 0.0 (-y), saint|loopRight 0.0 (-y), saint|strip 0.0,
+serpent|loops 0.0, pot|loopL 0.001; overlap at rest 0 for all pairs. FAIL rows: saint|pot 19.65 mm3 (pot seat in the
+hand, r5 had 10.66: old open row); cap-gap p95 0.24-1.5 mm on serpent|loop pairs (medians 0.01-0.02: loop caps on the
+saint side within 1 mm of the serpent's caps are compared with the serpent; glue_fit 3-part cap filter, not a gap).
+Remaining blocker: the loops are interlocked with the forearms/hand: r6_dirs.py (face-id renders along 78 directions)
+frees at most 62 % of the LEFT loop surface in any one direction (camera yaw +90 el 20), 88 % of the right loop (yaw -60),
+40 % of the strip. So the left loop needs 2 pieces (or another split of the forearm), the strip (x 16-30, z 57-65, 56 mm2)
+cannot come off at all.  Seat: brown 272 mm2 of the seat top under the coils goes to the serpent (horizontal contact,
+a y-heightfield cannot cut it): serpent plate black/orange/white/brown = 4 colours.
+Fixed: R pupil straight cut (r6_fix.py: both pupils = the x<0 pupil's ellipse r 1.188 x 1.169; edge_cut black:white).
+Not fixed: lap fingertip red speck (r6_fix found no red component < 1.5 mm2 bordered by skin: not a separate speck),
+0.1-0.3 mm teeth on the V / lids (below 0.4 mm nozzle resolution).
+Failed / dropped: Voronoi ball cut (marching cubes + booleans) took 6 GB RAM with 0.08 GB free: killed; raw per-column g
+for the loop cut: seam speckles on the loops (v1) -> smoothed g (v2).

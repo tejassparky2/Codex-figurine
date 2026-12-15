@@ -10,7 +10,8 @@ import sys, numpy as np
 sys.path.insert(0, "tools"); import rv, pal
 from PIL import Image
 rv.GREY = 7
-pre = sys.argv[1]; OUT = "../renders/"; TAG = "r5"
+import os
+pre = sys.argv[1]; OUT = "../renders/"; TAG = os.environ.get("TAG", "r5")
 P = sys.argv[2].split(",") if len(sys.argv) > 2 else ["saint", "serpent", "pot", "base"]
 D = {}
 for p in P:

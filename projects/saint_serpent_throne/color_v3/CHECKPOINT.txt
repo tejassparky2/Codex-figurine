@@ -21,3 +21,19 @@ saint v3 colour round - worker progress note 2026-12-15 18:11 (start 18:04; the 
 - s2 v2 running (Voronoi from these seeds, y -10..34, h 0.5; pot extra bodies returned to the saint).
 - Next: s3 labels, s4 cleanup, s7, face (r2_eyes --outer --groove 1.2 with the new pupil centres), lap, smooth, glue
   check (overlap + slide), s5 plan, r5 renders. Risk: time box (split takes ~9 min per run).
+
+== r6 checkpoint 2026-12-15 19:24 IST (start 19:00, box 60 min) ==
+Owner: "for saint do whichever better and looks same like art from front". Coordinator: choose the seam; must slide-fit.
+Tool: work/r6_split.py OPT  (heightfield joint y = h(x,z) between the saint's rear and the serpent's front: the serpent
+slides off along +y by construction; colour ownership from s2a serp_seed; all coil black on the serpent side).
+Scored so far:
+ (a) robe behind the coils -> serpent: moves orange 364 / brown 132 / skin 45 / red 42 / white 7 mm2 of saint robe to the
+     serpent plate -> serpent plate gets 4 more colours. Rejected (not built).
+ (b) hip coil balls stay on the saint: saint plate = 6 colours, max 5 at one height at -45 AND upright -> NO pause plan.
+     Rejected.
+ (e) hip coil loops cut off the saint side as pieces that come off FORWARD (-y) (second heightfield g on the loop
+     columns): r6e2 built (loopL 663 mm3, loopC = right loop 537 mm3, loopR = 38 mm3 strip at x 16-25 z 63-65).
+     Voronoi ball cut (v0) used 6 GB RAM at 0.08 GB free: killed.  Raw-g cut (v1): seam speckles on the loops; smoothed g
+     (v2) gives clean seam lines.  Still open: 246 mm2 coil black left on the saint (columns where hand/forearm are in
+     front of the loop) -> saint has no pause plan yet; seat brown 272 mm2 now on the serpent (conflict rule).
+Next: r6_plan.py (stops), glue_fit --pairs --slide, r6_view.py (seam in cyan), pick, renders.
