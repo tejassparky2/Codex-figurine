@@ -1,0 +1,98 @@
+{
+ "params": {
+  "RB": 0.3,
+  "CL": 0.25,
+  "OP": 0.15,
+  "HOLE": 3.0,
+  "MINP": 1.5,
+  "LIPT": 0.35,
+  "LIPD": 0.8,
+  "DT": 1.2,
+  "MW": 8.0,
+  "MID": 0.51,
+  "SIDE": "R",
+  "JW": 1.0,
+  "SM": 0.25,
+  "LIPC": 0.35
+ },
+ "lip_corners_a": [
+  -5.64,
+  6.71
+ ],
+ "lip_fleck_mm2": 0.07,
+ "moustache_clay": {
+  "L": {
+   "length_mm": 7.8,
+   "thickness_mm_1to5": 2.55,
+   "top_b_1to5": -8.54,
+   "gap_to_lip_mm_1to5": 0.83,
+   "tip_bottom_b": -12.34,
+   "downturn_deg": 14.1,
+   "area_mm2": 18.29
+  },
+  "R": {
+   "length_mm": 7.99,
+   "thickness_mm_1to5": 2.49,
+   "top_b_1to5": -8.51,
+   "gap_to_lip_mm_1to5": 0.84,
+   "tip_bottom_b": -13.36,
+   "downturn_deg": 23.8,
+   "area_mm2": 20.16
+  }
+ },
+ "moustache_sym_side": "R",
+ "joins": {
+  "L": {
+   "tip_ab": [
+    -6.46,
+    -13.36
+   ],
+   "jaw_ab": [
+    -6.39,
+    -13.59
+   ],
+   "length_mm": 0.24
+  },
+  "R": {
+   "tip_ab": [
+    7.26,
+    -13.36
+   ],
+   "jaw_ab": [
+    7.29,
+    -13.39
+   ],
+   "length_mm": 0.04
+  }
+ },
+ "moustache_final": {
+  "L": {
+   "length_mm": 7.98,
+   "thickness_mm_1to5": 2.53,
+   "top_b_1to5": -8.52,
+   "gap_to_lip_mm_1to5": 0.8,
+   "tip_bottom_b": -13.59,
+   "downturn_deg": 27.0,
+   "area_mm2": 22.05
+  },
+  "R": {
+   "length_mm": 7.99,
+   "thickness_mm_1to5": 2.55,
+   "top_b_1to5": -8.52,
+   "gap_to_lip_mm_1to5": 0.72,
+   "tip_bottom_b": -13.36,
+   "downturn_deg": 24.8,
+   "area_mm2": 21.27
+  }
+ },
+ "design_mm2_2d": {
+  "all": 171.95,
+  "r1e_beard": 216.72,
+  "strands_clean": 167.41,
+  "moustache": 43.33
+ },
+ "cut_faces": 3916,
+ "faces": 1871774,
+ "skin_to_black_mm2": 4.58,
+ "black_to_skin_mm2": 78.04
+}

@@ -1,0 +1,157 @@
+{
+ "mesh": "projects/krishna_flute_seated/color_r1g/work/krishna_r1g.npz",
+ "source": "texture",
+ "faces": [
+  {
+   "at": [
+    -0.9166850845019022,
+    -10.325265884399414,
+    110.87834930419922
+   ],
+   "status": "no landmarks at zoom"
+  },
+  {
+   "at": [
+    -6.884725093841553,
+    -13.636669794718424,
+    88.5644302368164
+   ],
+   "iod_mm": 13.56,
+   "hair_lab": 1,
+   "view_yaw": -20,
+   "wall_mm2": 77.49,
+   "corner_R": {
+    "inner": 0.0,
+    "outer": 0.0,
+    "from_": [
+     "clay",
+     "landmark"
+    ]
+   },
+   "corner_L": {
+    "inner": 0.012,
+    "outer": 0.0,
+    "from_": [
+     "landmark",
+     "clay"
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -17.422,
+    -10.548,
+    96.286
+   ],
+   "area_mm2": 34.962,
+   "spread_mm": 11.02
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -0.584,
+    -10.589,
+    99.537
+   ],
+   "area_mm2": 26.625,
+   "spread_mm": 10.18
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    9.168,
+    5.237,
+    93.166
+   ],
+   "area_mm2": 10.507,
+   "spread_mm": 4.64
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    10.087,
+    8.006,
+    94.078
+   ],
+   "area_mm2": 4.608,
+   "spread_mm": 4.09
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    -8.632,
+    -11.8,
+    100.254
+   ],
+   "area_mm2": 0.57,
+   "spread_mm": 1.09
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    -7.884,
+    -11.647,
+    100.605
+   ],
+   "area_mm2": 0.063,
+   "spread_mm": 0.32
+  },
+  {
+   "type": "eye_corner_wedge",
+   "side": "L",
+   "end": "inner",
+   "at": [
+    -3.538,
+    -10.587,
+    89.041
+   ],
+   "area_mm2": 0.012,
+   "spread_mm": 0.5,
+   "printable": false
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    -24.857,
+    0.386,
+    89.309
+   ],
+   "area_mm2": 0.235,
+   "spread_mm": 3.01,
+   "side": "R",
+   "tail_rough_mm2": 0.235,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": true,
+   "printable": true
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    4.373,
+    -9.715,
+    93.52
+   ],
+   "area_mm2": 0.043,
+   "spread_mm": 3.98,
+   "side": "L",
+   "tail_rough_mm2": 0.043,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": true,
+   "printable": true
+  }
+ ],
+ "printable": 7,
+ "verdict": "FAIL",
+ "seconds": 49.6
+}

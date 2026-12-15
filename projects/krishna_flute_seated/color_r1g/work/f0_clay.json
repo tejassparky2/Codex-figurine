@@ -1,0 +1,10 @@
+{
+ "DEV": 18.0,
+ "SHARE": 0.3,
+ "IT": 10,
+ "strand_mm2_region": 1263.3,
+ "r1e_black_lower_face_mm2": 677.6,
+ "r1e_black_on_strands_mm2": 598.6,
+ "r1e_black_on_smooth_mm2": 79.0,
+ "skin_on_strands_lower_face_mm2": 101.2
+}
