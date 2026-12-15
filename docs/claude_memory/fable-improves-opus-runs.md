@@ -1,11 +1,11 @@
 ---
 name: fable-improves-opus-runs
-description: "Roles: Fable improves, Opus runs; since 2026-12-04 the colouring worker is Opus at xhigh effort instead of Fable (Fable burns all usage at once), same family-70th sculpt-trace method (docs/SCULPT_TRACE_METHOD.md)"
+description: "Roles (owner 2026-12-15): Fable 5.2 only for hard tasks and building good shared tools, Opus 5.5 runs everything else; earlier: since 2026-12-04 the colouring worker is Opus at xhigh effort instead of Fable (Fable burns all usage at once), same family-70th sculpt-trace method (docs/SCULPT_TRACE_METHOD.md)"
 metadata:
   node_type: memory
   type: feedback
   originSessionId: b1598c72-b507-4be4-be8a-88c75ece836f
-  modified: 2026-12-04T23:46:43.699Z
+  modified: 2026-12-15T15:11:48.567Z
 ---
 
 Owner (2026-12-02): "I want fable to improve pipeline not work on it, working is your job, improving is fable's" and
@@ -26,5 +26,10 @@ Owner (2026-12-02): "I want fable to improve pipeline not work on it, working is
 **Update (owner, 2026-12-04, moving to the other account):** "replace opus extra effort with fable because fable take all usage at once but that method worked". Keep the family-70th method and split (coordinator + one worker on the live model, own folder, model-specific tools, REPORT.md, coordinator verifies/exports), but run the worker as **Opus at extra-high effort** (`Agent model: "opus", effort: "xhigh"`), not Fable. Method + brief template: docs/SCULPT_TRACE_METHOD.md.
 
 **Result (2026-12-05):** the Opus xhigh worker took the couple r6 to GATE PASS (43/43). Its last spot (bride temple, no sculpted crease) passed only with a DESIGNED straight line (plane through the edge ends + mean normal), after a day of snapping/smoothing failed; see docs/SCULPT_TRACE_METHOD.md rules.
+
+**Update (owner, 2026-12-15, usage limits reset): CURRENT RULE.** "you can use fable agent only for build main task but everything should be run by opus 5.5 fable 5.2 for hard task and build good things".
+- **Fable 5.2** (`Agent model: "fable"`): ONLY hard tasks and building good shared tools: new reusable scripts and methods (e.g. change_reduce, a clay eye-opening tracer, detectors), and a fix that has already failed 2+ rounds on a live model.
+- **Opus 5.5** (`model: "opus"`, effort xhigh for workers): everything else. Running jobs, colour rounds with proven scripts, exports, READY files, checks, renders, reports. The coordinator is Opus.
+- Workers already running keep their model; the rule applies to new spawns.
 
 **Update (owner, 2026-12-04 late):** "Not only fable sessio opus or agent opus anyon can make model related code if it helps". Model-specific code for a live job is allowed for ANY session or agent (main Opus session, Opus agent, Fable) whenever it helps the output; keep it in the job folder and log it.

@@ -36,7 +36,7 @@ table (done / not done + evidence + reason). Never downgrade a proven fix to "ju
 
 **NEW ACCOUNT, START HERE (2026-12-04 late):** the method that fixed the family 70th (trace every feature to the
 sculpt + cut along it; a coordinator + ONE worker on the live model) is written in **`docs/SCULPT_TRACE_METHOD.md`**.
-Any session or agent may write model-specific code when it helps (owner). Owner: run that worker as **Opus at extra-high effort** (`Agent model: "opus", effort: "xhigh"`) instead of Fable,
+Any session or agent may write model-specific code when it helps (owner). **Owner 2026-12-15: Fable 5.2 (`model: "fable"`) ONLY for hard tasks and building good shared tools; Opus 5.5 (`model: "opus", effort: "xhigh"`) runs everything else.** Earlier: worker as Opus xhigh instead of Fable,
 because Fable uses all the usage at once. Start prompt for a new session: `docs/START_PROMPT.md`. **Every session starts with `git fetch origin; git merge origin/figurines`** (the other account may have pushed). The sections below the table are the older round-4 notes.
 
 The owner moved to a second account (weekly limit 93 %). Everything is committed and pushed; models live only on this
