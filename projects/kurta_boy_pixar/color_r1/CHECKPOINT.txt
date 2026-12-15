@@ -1,0 +1,30 @@
+kurta_boy_pixar colour r1 checkpoints (worker start 16:54 IST, time box 75 min -> ~18:10)
+== 0 min (16:54) ==
+  JOB.yaml: figure / pixar / 150 mm; palette skin Apricot, Black, Pure White (eyes + catchlight + kurta + pyjama:
+  Ivory White is not a shelf spool in pipeline/rules.py SHELF), Dark Brown loafers.  4 colours = 4 heads.
+  intake (fig.py measure): 57.94 x 58.91 x 150 mm, 0 open, 1 body; soles 75 % (0.2 mm cut for 80 %); head yaw -6.7,
+  roll 8.0 deg; mouth closed, no teeth.  T0 grey clay: eyes SCULPTED (eyeball + iris dome + lid ring with lash ridges),
+  brows sculpted pads, hair sculpted locks, mouth = closed smile crease (lips skin, no line, RULES 4.3).
+  Art: catchlight UPPER RIGHT (+x) on both eyes (approved/kurta_boy_4k.png crop).
+  Chain = white_tee_jeans Pixar chain (make_printable, sample_texture, facecam, label_fig, design_fig, contour_split,
+  scripts/decal_refine.py, protect_fig) copied to color_r1/tools, numbers changed only.
+== 25 min (17:19) ==
+  Pause plan (tools/plan_tilt.py on the body labels): 4 colours = 4 heads -> 0 stops at -45 AND upright -> TILT -45.
+  (Ivory variant, 5 colours: 1 stop at -45, Dark Brown -> Pure White in 17.5-93.1 mm.)
+  Body: make_printable 1.2 M faces (watertight, 1 body), label_fig graph cut: skin 4353, black 9340, white 9243,
+  brown 734 mm2.  Face: design_fig (white_tee_jeans) gave texture eyes: lash on the lid rim + jagged bead row, iris
+  0.8 mm off the sculpted iris ring.  NEW tools/clay_eye.py (eyes re-traced on the clay): white = eyeball (|grad of
+  sphere residual| < 1.0), iris = sculpted ring (R r 2.61 IQR 2.58-2.64, L 2.52), lash = lid rim + bead row with a
+  smooth envelope (p50 0.88 / 0.93 mm), inner-corner taper, hidden bead walls -> black.  Chain tools/chain_r1.sh.
+  Next: outer-corner lash tails, hairline/sideburn edges, gates, renders.
+== 50 min (17:44) ==
+  Final chain = tools/chain_r1.sh (-> r1e) + tools/finish_r1.sh (edge_cut whole model, edge_cut both sideburns,
+  colour_cleanup specks, crease cut behind the R ear, edge_cut there) -> work/kurta_r1.npz (1,565,252 faces).
+  Gates on kurta_r1: bump_gate FAIL 40 (report: skin|black rough 0.464 (r1e 0.51), hairline 0.366 (0.42));
+  face_gate FAIL (report-only tool: brow tails 0.069/0.074 mm2, hair_wall_rim 6-63 mm2); eye_rules FAIL 4 rows
+  (its clay interior = the sculpted IRIS DISH, W 3.4 mm; at --crease-t 5 the L eye measures W 9.4, white sides
+  2.1/0.8 PASS); clay_check HOLD: uncoloured 0, spill 0.43 mm2 in 5 spots (each <= 0.12 mm2; was 2.5 + 5.4 before
+  the ear crease cut); autocheck 128 findings, 6 >= 0.5 mm2 (sideburn locks, pocket hand, collar V = real features).
+  Neck (a22_neck.py on printable.npz): min 127.7 mm2 at z 82.0 (13.2 x 12.7 mm, core 11.4) = 2.2 x the elf's 58.5
+  that snapped: no widening.  FAILED: cleanup2 3D-majority smoothing of hairline/sideburns/hands/loafers (r1i/r1j)
+  raised skin|black rough share 0.47 -> 0.57: dropped.  Renders r1_* written.  Next: REPORT.md, log, commit, push.
