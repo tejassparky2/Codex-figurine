@@ -7,3 +7,5 @@ r3j start 00:02:15
 00:37 FOUND after READY: skin strip left on the saree behind her hand, yaw +30 in the couple (item 2). Fixing with a camera-region patch tools/j8_fold.py that also runs on the r3k mesh.
 00:39 bride.npz v2 (j8_fold: label-only) + READY.txt v2; gates and renders re-run on v2.
 00:48 text committed; v2 gates (face_gate, eye_opening, clay_check) still running, the PC is busy with r3k. Note: scripts/eye_opening.py was changed during this round (new sculpted-iris-disc test, r3k), so her unchanged eyes now read FAIL; compare with work/eye_r3i_new.log, not with the old r3i PASS.
+00:55 v2 gates done (bride, r3i -> r3j). face_gate FAIL: printable 7 -> 5 (hair_wall 2 -> 0; left: 3 eye rows = r3k, 2 brow tails 0.06 mm2 as r3i). clay_check HOLD: uncoloured 0.391 -> 0 mm2, spill 2.708 -> 2.562 mm2, off-crease 62.8 -> 51.2 mm (32 -> 26). eye_opening with today's checker: FAIL on r3i AND r3j with the same numbers (iris 0.47 / 0.66 mm off the sculpted disc) = r3k's job.
+Left below print size: 0.2 mm step in the blouse lip edge at z 58; orange/purple zigzag ~0.3 mm on the wall of the deep sleeve fold at (26,-38,39), seen only from elevation +35.
