@@ -1,0 +1,19 @@
+{
+ "dir": [
+  -0.5996,
+  -0.4797,
+  0.6406
+ ],
+ "t_clear_mm": 12.25,
+ "pot_mm3": 2437.6,
+ "removed_mm3": 271.3,
+ "removed_pct": 11.13,
+ "carved_mm2": 551.0,
+ "dropped_bodies_mm3": [
+  0.001,
+  0.0,
+  0.0
+ ],
+ "full_path_max_overlap_mm3": 0.2459,
+ "sec": 13.7
+}

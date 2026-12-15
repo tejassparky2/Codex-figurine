@@ -49,3 +49,4 @@ Upright collision 41.2-48.6 mm: skin 414, orange 1313, red 549, white 352 (garla
 r6_split.py b7 = seat block + base go to part 1 (serpent+seat+base). Scan with the 16 mm2 stray coil black and the
 114 mm2 brown left on the saint hidden: 7 plans, turn 0 tilt -50/-52/-55 = 2 stops. Next: make those 130 mm2 real
 (part 1 or hidden), glue_fit, pot carve, loops strength, renders.
+r8 done 21:23 (start 20:23, 60 min vs 45 box): fix 1 done, fix 3 sub-assembly + full path (glue_fit channel caps FAIL), fix 2 OPEN (5 methods failed, see NOTES r8).

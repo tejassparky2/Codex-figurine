@@ -23,7 +23,10 @@ rep["saint_stray_black_kept_mm2"] = round(float(a[stray & ~hid & ~sh].sum()), 2)
 z["l"] = L.astype(np.int8); np.savez(so, **z)
 z = dict(np.load(pi)); V = z["v"]; F = z["f"].astype(np.int64); L = z["l"].astype(np.int64); cap = z["cap"].astype(bool); c = V[F].mean(1); a = meshops.face_areas(V, F)
 f1 = np.load("r7_seen_front_p1.npy"); sl = np.isin(L, [pal.SKIN, pal.RED]) & ~cap
+KEEPVIS = "--keep-visible" in sys.argv          # r8: visible skin/red on part 1 keep their colour (front look)
+if KEEPVIS: sl = sl & ~((L == pal.RED) & (f1 > 0) & (c[:, 2] < 30))   # r8: keep only the front-visible red robe hem that moved with the seat rim
 rep["part1_skin_red_relabelled_mm2"] = round(float(a[sl].sum()), 2); rep["part1_skin_red_front_visible_mm2"] = round(float(a[sl & (f1 > 0)].sum()), 2)
+rep["part1_skin_red_kept_mm2"] = round(float(a[np.isin(L, [pal.SKIN, pal.RED]) & ~cap & ~sl].sum()), 2)
 nearest(L, c, sl, ~cap & ~np.isin(L, [pal.SKIN, pal.RED])); L[cap & np.isin(L, [pal.SKIN, pal.RED])] = pal.BLACK
 z["l"] = L.astype(np.int8); np.savez(po, **z)
 print(json.dumps(rep)); json.dump(rep, open("r7_post.json", "w"), indent=1)

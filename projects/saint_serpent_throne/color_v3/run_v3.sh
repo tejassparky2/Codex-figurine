@@ -46,3 +46,17 @@ $PY r7_potcarve.py r5_pot.npz r7g_saint.npz r7_part1.npz r7_pot.npz -0.538,-0.06
 $PY ../../../../scripts/qa/glue_fit.py r7g_saint.npz r7_part1.npz r7_pot.npz --pairs --slide --names saint,part1,pot --json r7_glue3.json
 $PY r7_loops_strength.py r7g_saint.npz
 TAG=r7 $PY r5_renders.py r7g saint,part1,pot "[0,-10.3,115.6]" "[2,-14.3,58.1]"     # r7g_part1/pot = copies of r7_part1/r7_pot
+# r8 (renders only): seat rim into part 1, pot full path (sub-assembly); loop walls still open
+$PY r6_split.py b8
+$PY r7_vis.py r6b8_saint.npz r6b8_serpent.npz r5_pot.npz
+$PY r7_post.py r6b8_saint.npz r6b8_serpent.npz r8_saint0.npz r8g_part1.npz --keep-visible
+$PY r6_fix.py r8_saint0.npz r8_saintf.npz
+$PY ../../../../scripts/auto/edge_cut.py r8_saintf.npz r8g_saint.npz --zone=-10,10,-20,0,112,122 --sigma 0.5 --drift 0.5 --band 0.9 --pairs black:white --palette "skin=#8D4931,orange=#F9A800,red=#BB1D11,white=#F4F4F2,black=#141416,gold=#D4AF37,brown=#4C2C21" --no-protect   # then carry cap/newcap by parent
+$PY r8_potdirs.py r5_pot.npz r8g_saint.npz
+$PY r8_pot.py r5_pot.npz r8g_saint.npz r8g_pot.npz -0.6,-0.48,0.641
+$PY r7_scan.py r8g_saint.npz r8_scan_saint.json -45,-48,-50,-55,0 --turns 0 ; $PY r7_scan.py r8g_part1.npz r8_scan_part1.json 0,-15,-30,-45,-48 --turns 0
+$PY r7_loops_strength.py r8g_saint.npz r8_loops.json
+$PY ../../../../scripts/qa/glue_fit.py r8g_saint.npz r8g_part1.npz r8g_pot.npz --pairs --slide --names saint,part1,pot --json r8_glue3.json
+$PY r8_diff.py r7g_saint.npz r7g_part1.npz r5_pot.npz r8g_saint.npz r8g_part1.npz r8g_pot.npz r8_diff_final.json
+TAG=r8 $PY r5_renders.py r8g saint,part1,pot "[0,-10.3,115.6]" "[2,-14.3,58.1]"
+# experiments (not in the delivered parts): r8_thin.py (node targets), r8_open.py (thin-shelf transfer / thicken; undercuts)

@@ -96,3 +96,37 @@ Loops on the saint (work/r7_loops_strength.py): joined (one body with the saint)
 (right), but 21 % / 10 % of their surface is within 1 mm of the glue face (thin wedges where the joint meets the loop
 rear); the strip (x 10-30, z 55-68, 49 mm2) is a 0.4 mm skin (68 % < 1 mm): NOT strong.  Pushing the joint 1.5 mm back
 on the loop columns (b7t) made the left loop worse (34 % < 1 mm): dropped.
+
+== r8 (2026-12-15, renders only; final meshes work/r8g_saint, r8g_part1, r8g_pot) ==
+FIX 1 seat rim DONE: r6_split.py b8 = b7 + the joint pulled in front of every brown seat face (node targets from the face's
+4 grid nodes, interpolated like the slab mesh): saint brown 114.3 -> 0.2 mm2, the seat rim is part-1 geometry (brown), not a
+recolour. The base now joins part 1 after the split (no horizontal ramp through it). The red robe hem lies ON the seat
+front at z 8-11: it moves into part 1 with the rim and stays red (r7_post --keep-visible keeps front-visible red below z 30).
+  Pulling only z>=15 left 28 mm2 visible brown at the bottom; relabelling the hem would change the front -> rejected.
+  Plans: saint unchanged 2 stops at turn 0 / -48 (windows 53.65-54.99, 81.32-95.97, same heads as r7); part 1 now 1 stop at
+  every tilt 0..-48 (red head for the hem; -45: brown 0-59.45 then white from 70.03, window 59.75-69.73). r7 part 1: 0 stops.
+  Front: all r7/r8 differing pixels are in the seat band (z < 30): 2428 px at yaw 0 (the orange line is gone).
+FIX 2 loop walls NOT CLOSED. Finding: every r7 loop face under 1.2 mm is thin because the glue face lies behind it
+  (left 50.7, right 5.1, strip 44.7 mm2, ray hits a glue face in 100 %). Cause: the y-heightfield ramps between 0.4 mm z rows
+  and slices 0.5-2 mm shelves of coil/robe/forearm-back off over part 1 (renders/r8_loop_sections.png). Tried, all failed:
+  (a) column push yl+1.2 (b8 v1): worse (left <1.2: 24 -> 36 %); (b) y-interval rule per node (ray along +y, both pieces
+  >= 1.25 mm): 180/3753 nodes moved, no change (the shelves are thin in z, not y); (c) iterated node targets from thin faces
+  (r8_thin.py, A = give shelf to part 1 / B = whole interval to saint): 2 iterations, no convergence (the ramp moves to the
+  next cell); (d) solid-level transfer r8_open.py (voxel 0.12, T = S - opening(S, r 0.6), dilate 0.2, exact manifold cut):
+  walls fixed (left 6.7 / right 5.5 / strip 0.9 mm2 < 1.2, front 0 px) BUT it undercuts the slide (saint|part1 12.9 mm3 after
+  2 mm in every direction: the shelves sit in front of the hip) and puts 49 mm2 skin on part 1 (2 stops); with a slide rule
+  per component almost every shelf is rejected (18.7/93.8/41.3/7.7 mm3 undercut); (e) thicken on the saint (take part-1
+  coil within 1.0 mm): plans kept, walls not (the 1 mm wrap is itself < 1.2). Next: a stepped/finer joint in the loop zone
+  (z rows 0.1 mm or a true vertical step at each coil top) so the ramp never runs under a coil top; or thicken >= 1.4 mm then
+  re-open. Wall table r8 = r7 (r8_loops.json).
+FIX 3 pot: sub-assembly. The pot is wrapped by fingers, robe and loop (saint within 1.5 mm: skin 170, orange 237, red 40,
+  black 146 mm2), so no path is carve-free. r8_potdirs.py ranks 64 directions over the WHOLE path; r8_pot.py carves the pot
+  against the saint only for the full path: d = (-0.60, -0.48, 0.64), clear after 12.25 mm, removes 271.3 mm3 = 11.1 % of
+  2437.6 mm3 (r7 direction: 22 mm path, 15.5 %; straight up 54.5 %). Full-path check: max overlap 0.25 mm3 (0.25 mm sweep
+  steps). Carved faces visible: 0 px at yaw 0/+-35/+-60, el 0 and 15. Front vs the UNCARVED pot: 0 px above z 30 at yaw
+  0/+-35/+-60 el 0 (el 15: 1 px pupil re-cut, 2 px at +60).  Then saint+pot slide into part 1 along +y: 0.36-0.39 mm3 contact
+  at 0.5-1 mm, 0.195 at 2 mm, 0 from 5 mm. Pot printed inside the saint (gold head): 0 plans in 32 orientations -> no.
+  Glue: faces that still touch the pot: saint 459.7 mm2 gap p95 0.217, part 1 87.3 mm2 p95 0.25 (<= 0.3). The path opens a
+  hidden channel 283.6 + 33.8 mm2 with no contact; glue_fit counts those old glue faces -> FAIL saint 0.869 / part1 0.779.
+glue_fit (r8_glue3.json): saint|part1 overlap 0, caps p95 0, slide 0.003 along +y PASS; saint|pot overlap 0, pot caps p95 0,
+  slide 0.127 at 2 mm along (-0.61,-0.47,0.64); part1|pot overlap 0, slide 0.0; FAIL only on the channel cap gaps above.

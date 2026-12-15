@@ -18,5 +18,5 @@ for side, m in (("left", loop & (c[:, 0] < -10)), ("right", loop & (c[:, 0] > 30
     loc, ri, _ = tm.ray.intersects_location(o, d, multiple_hits=False)
     th = np.full(len(idx), np.inf); th[ri] = np.linalg.norm(loc - o[ri], axis=1)
     rep[side] = {"area_mm2": round(float(ar[m].sum()), 1), "thickness_p5_p50": [round(float(np.percentile(th[np.isfinite(th)], q)), 2) for q in (5, 50)] if np.isfinite(th).any() else None,
-                 "share_under_1mm": round(float((th < 1.0).mean()), 3), "bbox": [np.round(c[m].min(0), 1).tolist(), np.round(c[m].max(0), 1).tolist()]}
-print(json.dumps(rep)); json.dump(rep, open("r7_loops_strength.json", "w"), indent=1)
+                 "share_under_1mm": round(float((th < 1.0).mean()), 3), "share_under_1.2mm": round(float((th < 1.2).mean()), 3), "area_under_1.2mm_mm2": round(float(ar[m].sum() * (th < 1.2).mean()), 1), "p1": round(float(np.percentile(th[np.isfinite(th)], 1)), 2) if np.isfinite(th).any() else None, "thin_where": np.round(c[idx[th < 1.2]], 1)[:: max(1, int((th < 1.2).sum() // 6))].tolist()[:6], "bbox": [np.round(c[m].min(0), 1).tolist(), np.round(c[m].max(0), 1).tolist()]}
+print(json.dumps(rep)); json.dump(rep, open(sys.argv[2] if len(sys.argv) > 2 else "r7_loops_strength.json", "w"), indent=1)
