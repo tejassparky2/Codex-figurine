@@ -1,0 +1,18 @@
+groom colours ['skin', 'black', 'white', 'brown']
+  groom turn  -90: 0:0  -25:0  -45:0
+  groom turn  -75: 0:0  -25:0  -45:0
+  groom turn  -60: 0:0  -25:0  -45:0
+  groom turn  -45: 0:0  -25:0  -45:0
+  groom turn  -30: 0:0  -25:0  -45:0
+  groom turn  -15: 0:0  -25:0  -45:0
+  groom turn    0: 0:0  -25:0  -45:0
+  groom turn   15: 0:0  -25:0  -45:0
+  groom turn   30: 0:0  -25:0  -45:0
+  groom turn   45: 0:0  -25:0  -45:0
+  groom turn   60: 0:0  -25:0  -45:0
+  groom turn   75: 0:0  -25:0  -45:0
+  groom turn   90: 0:0  -25:0  -45:0
+groom BEST stops 0 turn -90 tilt -45 
+   plan [[(0.0, 100.11, 4)], [(43.86, 46.42, 1), (50.18, 66.6, 1), (75.92, 116.01, 1)], [(74.52, 127.18, 2)], [(83.7, 93.22, 3), (97.9, 101.83, 3)]] 
+   stops []
+exit 0

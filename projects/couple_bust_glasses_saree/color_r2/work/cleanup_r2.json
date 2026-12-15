@@ -1,0 +1,6 @@
+{"_doc": "r2: snap her orange|skin edges onto the clay: blouse back hem (z ~30.3) and the sleeve hem on her far arm; specks",
+ "n_labels": 8,
+ "protect_boxes": [[-32.5, -18.5, 98.0, 103.0], [-13.5, -5.0, 97.5, 101.5], [6.5, 11.0, 88.5, 92.6], [10.5, 15.5, 88.5, 92.0], [6.8, 8.8, 93.5, 95.0]],
+ "crease_cuts": [{"person": 1, "labels": [0, 5], "box": [20, 62, -5, 45, 27.5, 33.5], "lam": 3},
+                 {"person": 1, "labels": [0, 5], "box": [30, 62, -10, 45, 17.5, 28.5], "lam": 3}],
+ "specks": {"mm2": 0.12}}

@@ -1,0 +1,28 @@
+view +0,+0: 5x7 tiles, findings so far 3, 18 s
+view +45,+0: 5x7 tiles, findings so far 3, 35 s
+view -45,+0: 5x7 tiles, findings so far 4, 57 s
+view +90,+0: 5x7 tiles, findings so far 4, 108 s
+view -90,+0: 5x7 tiles, findings so far 7, 161 s
+view +135,+0: 5x7 tiles, findings so far 7, 203 s
+view -135,+0: 5x7 tiles, findings so far 8, 238 s
+view +180,+0: 5x7 tiles, findings so far 8, 280 s
+view +0,+35: 5x7 tiles, findings so far 10, 328 s
+view +0,-35: 5x7 tiles, findings so far 11, 368 s
+{
+ "status": "HOLD",
+ "totals": {
+  "uncoloured": 0.058,
+  "spill": 0,
+  "flatrelief": 0,
+  "offcrease": 12.625
+ },
+ "counts": {
+  "uncoloured": 1,
+  "spill": 0,
+  "flatrelief": 0,
+  "offcrease": 10
+ },
+ "circles": []
+}
+exit 2
+['v', 'f', 'l', 'cap', 'src']

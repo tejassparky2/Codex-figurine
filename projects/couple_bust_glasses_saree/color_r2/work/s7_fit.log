@@ -1,0 +1,5 @@
+status Error.NoError Error.NoError
+{"sec": 4.9, "faces_in": 2217772, "faces_out": 2229474, "new_faces": 6634, "new_area_mm2": 12.47, "vol_in": 271351.4, "vol_out": 271353.1, "genus": 42, "bodies": 51} 
+bodies 51 kept faces 2229050 of 2229474
+bride refit saved 2229050 faces
+exit 0

@@ -1,0 +1,108 @@
+{
+ "bodies_in": 1,
+ "open_edges_in": 0,
+ "membranes": [
+  {
+   "body": 0,
+   "kind": "loop",
+   "between": [
+    "groom",
+    "bride"
+   ],
+   "loop_verts": 1024,
+   "faces": 39034
+  },
+  {
+   "body": 0,
+   "kind": "loop",
+   "between": [
+    "bride",
+    "groom"
+   ],
+   "loop_verts": 1922,
+   "faces": 294478
+  },
+  {
+   "body": 0,
+   "kind": "loop",
+   "between": [
+    "groom",
+    "bride"
+   ],
+   "loop_verts": 12,
+   "faces": 10
+  },
+  {
+   "body": 0,
+   "kind": "loop",
+   "between": [
+    "bride",
+    "groom"
+   ],
+   "loop_verts": 324,
+   "faces": 2098
+  }
+ ],
+ "island_faces_moved": 0,
+ "faces_changed_part": 0,
+ "large_extra_pieces": [],
+ "membrane_vertices": 166173,
+ "membrane_outside_after": 0,
+ "coincident_shells_dropped": 0,
+ "parts": [
+  {
+   "name": "groom",
+   "faces": 3050150,
+   "open_edges": 0,
+   "glue_faces": 335620,
+   "glue_mm2": 3645.7,
+   "problems": [],
+   "bodies": 1,
+   "body_faces": [
+    3050150
+   ],
+   "duplicate_faces": 0,
+   "volume_mm3": 328937.3,
+   "manifold": "NoError",
+   "after_weld": {
+    "non_manifold_edges": 0,
+    "degenerate_faces": 0
+   },
+   "sole": {
+    "footprint_mm2": 4586.8,
+    "contact_mm2": 4586.6,
+    "contact_share": 1.0
+   },
+   "ok": true
+  },
+  {
+   "name": "bride",
+   "faces": 2217772,
+   "open_edges": 0,
+   "glue_faces": 335620,
+   "glue_mm2": 3645.7,
+   "problems": [],
+   "bodies": 1,
+   "body_faces": [
+    2217772
+   ],
+   "duplicate_faces": 0,
+   "volume_mm3": 271351.4,
+   "manifold": "NoError",
+   "after_weld": {
+    "non_manifold_edges": 0,
+    "degenerate_faces": 0
+   },
+   "sole": {
+    "footprint_mm2": 3021.8,
+    "contact_mm2": 2948.9,
+    "contact_share": 0.976
+   },
+   "ok": true
+  }
+ ],
+ "volume_in_mm3": 600288.7,
+ "volume_parts_mm3": 600288.7,
+ "membrane_outside_share": 0.0,
+ "ok": true
+}

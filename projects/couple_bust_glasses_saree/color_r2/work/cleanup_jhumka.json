@@ -1,0 +1,3 @@
+{"_doc": "r2: her jhumka (brush gold, printed purple) spill onto the neck skin (clay_check spill 0.93 mm2 at 31.2,-23.5,80.4): snap the purple|skin edge onto the jhumka's own crease",
+ "n_labels": 8, "protect_boxes": [],
+ "crease_cuts": [{"person": 0, "labels": [0, 4], "box": [26.5, 36.5, -25.5, -19.5, 67.5, 83.0], "lam": 3}]}

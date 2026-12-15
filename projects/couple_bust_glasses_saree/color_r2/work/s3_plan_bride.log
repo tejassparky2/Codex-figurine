@@ -1,0 +1,18 @@
+bride colours ['skin', 'black', 'white', 'purple', 'orange', 'red']
+  bride turn  -90: 0:2  -25:-  -45:-
+  bride turn  -75: 0:2  -25:-  -45:-
+  bride turn  -60: 0:2  -25:-  -45:-
+  bride turn  -45: 0:2  -25:-  -45:-
+  bride turn  -30: 0:2  -25:-  -45:-
+  bride turn  -15: 0:2  -25:-  -45:-
+  bride turn    0: 0:2  -25:2  -45:-
+  bride turn   15: 0:2  -25:2  -45:-
+  bride turn   30: 0:2  -25:2  -45:2
+  bride turn   45: 0:2  -25:1  -45:1
+  bride turn   60: 0:2  -25:1  -45:1
+  bride turn   75: 0:2  -25:1  -45:1
+  bride turn   90: 0:2  -25:1  -45:1
+bride BEST stops 1 turn 45 tilt -45 
+   plan [[(0.0, 92.37, 5), (109.32, 110.29, 8)], [(0.0, 117.26, 1)], [(16.99, 83.93, 6), (94.92, 97.72, 3), (101.38, 107.31, 3)], [(45.89, 120.85, 2)]] 
+   stops [(92.67, 94.62, [1, 0])]
+exit 0

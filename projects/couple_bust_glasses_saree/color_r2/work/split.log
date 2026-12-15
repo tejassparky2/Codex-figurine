@@ -1,0 +1,9 @@
+body 0: loop groom|bride 1024 verts -> membrane 39034 faces
+body 0: loop bride|groom 1922 verts -> membrane 294478 faces
+body 0: loop groom|bride 12 verts -> membrane 10 faces
+body 0: loop bride|groom 324 verts -> membrane 2098 faces
+body 0: membrane vertices outside the solid: 2135 of 166173 before relaxing, 0 after
+groom      3,050,150 faces  open edges 0  bodies 1  manifold NoError  vol    328937 mm3  glue  3645.7 mm2  soles 100.0%  OK
+bride      2,217,772 faces  open edges 0  bodies 1  manifold NoError  vol    271351 mm3  glue  3645.7 mm2  soles 97.6%  OK
+volume: whole 600289 mm3, parts together 600289 mm3; 0 faces changed part (islands, pinches)
+exit 0

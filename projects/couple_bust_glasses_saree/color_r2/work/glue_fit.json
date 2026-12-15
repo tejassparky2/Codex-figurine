@@ -1,0 +1,90 @@
+{
+ "A": "projects/couple_bust_glasses_saree/color_r2/parts/groom.npz",
+ "B": "projects/couple_bust_glasses_saree/color_r2/parts/bride.npz",
+ "floor_z": {
+  "A": 0.0,
+  "B": 0.00404392322525382
+ },
+ "A_seam_cap_faces": 326627,
+ "B_seam_cap_faces": 326605,
+ "A_cap_to_B_cap_mm": {
+  "median": 0.0,
+  "p95": 0.0
+ },
+ "A_inside_B": {
+  "verts": 2,
+  "max_mm": 0.123,
+  "where": [
+   [
+    -0.4,
+    -0.3,
+    20.1
+   ],
+   [
+    1.1,
+    1.2,
+    27.4
+   ]
+  ]
+ },
+ "B_cap_to_A_cap_mm": {
+  "median": 0.0,
+  "p95": 0.0
+ },
+ "B_inside_A": {
+  "verts": 226,
+  "max_mm": 1.672,
+  "where": [
+   [
+    -11.3,
+    -3.7,
+    40.5
+   ],
+   [
+    -3.6,
+    0.0,
+    5.6
+   ],
+   [
+    -3.3,
+    0.4,
+    5.8
+   ],
+   [
+    -3.1,
+    -0.3,
+    6.8
+   ],
+   [
+    -2.9,
+    -0.0,
+    7.3
+   ],
+   [
+    -1.1,
+    -0.3,
+    17.7
+   ],
+   [
+    -0.7,
+    0.0,
+    18.7
+   ],
+   [
+    -0.4,
+    0.0,
+    18.2
+   ],
+   [
+    5.3,
+    6.7,
+    44.5
+   ]
+  ]
+ },
+ "overlap_mm3": 2.011,
+ "fails": [
+  "parts overlap 2.01 mm3 (exact boolean)"
+ ],
+ "result": "FAIL"
+}

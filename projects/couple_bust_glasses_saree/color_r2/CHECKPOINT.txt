@@ -1,0 +1,32 @@
+CHECKPOINT r2-1 (2026-12-15 ~18:07, ~17 min into r2; owner: "Split it, brush gold by hand and fix color leaks and uncolored edges")
+- split: tools/s1_person.py (graph cut along the contact creases; his anchor = jacket at x < 0 only, because the brown leak
+  on her back pulled the first cut onto her blouse) -> fig.py parts -> groom 3.05 M / bride 2.22 M faces, 0 open edges,
+  1 body each, glue 3646 mm2 (big membrane curved: rms 3.9 mm; 445 mm2 piece flat 0.35 mm). Her hand stays with her
+  (seam under the palm on his chest).
+- paint fixes (tools/s2_fix.py, s5_bangles.py, colour_cleanup cleanup_r2.json): her back brown 2952 mm2 -> orange above
+  the hem crease (z 30.3) / skin below / purple on the flat bottom; skin band under her hair -> orange (451 mm2); her
+  palm gold -> skin 196 mm2; bangle skin -> gold/purple (60 + 104 mm2); his gold specks 0.28 mm2. Nose-patch attempt
+  REJECTED (turned real rim skin, 16.3 mm2): OPEN.
+- gold brushed: 704 mm2 (jhumka 175.5, bangle bands ~370, saree border 159), printed purple; map renders/r2_gold_map.jpg.
+- pause: bride (gold -> purple) 1 stop at turn 45 tilt -45 (window 92.7-94.6: purple->red + orange->white); groom rerun.
+- glue_fit FAIL 2.01 mm3 (her palm 1.67 mm inside his chest) -> s7_fit.py carve (precedent) running.
+CHECKPOINT r2-2 (2026-12-15 ~18:22)
+- glue_fit PASS after s7_fit carve: overlap 2.01 -> 0.273 mm3, caps p95 0.0 mm, one floor (0.004 mm); --pairs --slide PASS
+  (bride slides off along (0.15, -0.48, 0.86), 0.355 mm3 at 2 mm). Glue faces: 445 mm2 piece flat (rms 0.35 mm), the
+  3168 mm2 torso membrane is CURVED (rms 3.9, max 16 mm): not flat -> OPEN (needs planar facets / conforming cut).
+- plans on the parts: groom 0 stops at every turn x tilt (4 colours); bride (gold printed purple) 1 stop at turn 45
+  tilt -45 (window 92.67-94.62 mm: T1 purple -> red, T3 orange -> white), 2 stops upright.
+- back sleeve end designed (s8_sleeves.py, plane rms 0.50 mm, 18 mm2); front sleeve REJECTED (not one ring).
+- bangle ring rule wider (CUT_FRAC 0.45, full stack) REJECTED: gold onto wrist skin (work/bride_s5b_REJECTED.npz).
+- jhumka spill: crease snap [skin|purple] (cleanup_jhumka.json): +3.78 mm2 jhumka, 0.01 back; brush gold 708.2 mm2.
+- running: groom autocheck --fix (islands only, face box + caps protected), bride autocheck + clay_check on the final part.
+CHECKPOINT r2-3 FINAL (2026-12-15 ~18:30)
+- groom: autocheck islands-only --fix (face box x-36..3 y<-1 z84..110 + caps protected) ACCEPTED: 6.37 mm2, brown kurta
+  patches in his hair / sideburn edge -> black (q_acfix.jpg before/after); 0.0 mm2 inside the protected faces.
+- bride: the same islands-only fix REJECTED (purple spikes painted on the neck skin behind the jhumka drops:
+  work/bride_acfix_REJECTED.npz). Crease snap on the saree folds (palm side + chest border, cleanup_folds.json) REJECTED:
+  purple fold bands removed (34.7 mm2 purple -> skin), ragged shapes (work/bride_k_REJECTED.npz).
+- final parts: parts/groom.npz (with the island fix), parts/bride.npz (jhumka snap, back sleeve, carve). Renders final 18:26.
+- bride clay_check final (clay_bride2): uncoloured 1.77 mm2 (6), spill 5.78 mm2 (34), offcrease 70.9 (34) = HOLD;
+  r1 whole: uncoloured 1.35, spill 4.46 (the gold jhumka/border now prints purple next to purple, so the spill moved
+  onto the skin side of the folds; the counted spots are listed in the report).

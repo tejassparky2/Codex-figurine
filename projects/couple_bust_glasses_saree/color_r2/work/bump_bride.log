@@ -1,0 +1,15 @@
+C:\Users\tejas\Documents\figurines\scripts\qa\bump_gate.py:192: RuntimeWarning: Mean of empty slice
+  sm = np.array([np.nanmean(tau[q]) if len(q) else np.nan for q in cKDTree(X).query_ball_point(X, 0.5)]) if len(X) < 60000 else tau
+  clay_parts: 2229050 faces, crease edges 0.031, band faces 0.115, 1169 raw -> 206 parts, 9.3 s
+  bumps: 21 of 206 clay parts; {'skin': 3, 'black': 0, 'white': 0, 'brown': 0, 'purple': 18, 'orange': 0, 'gold': 0, 'red': 0}
+  edge skin|black: {'length_mm': 389.2, 'tau_p50': 1.402, 'tau_p90': 5.851, 'rough_share': 0.57, 'rough_mm': 198.2, 'printable': True}
+  edge skin|white: {'length_mm': 133.3, 'tau_p50': 2.507, 'tau_p90': 8.079, 'rough_share': 0.778, 'rough_mm': 95.4, 'printable': True}
+  edge skin|purple: {'length_mm': 863.9, 'tau_p50': 1.257, 'tau_p90': 2.236, 'rough_share': 0.547, 'rough_mm': 300.0, 'printable': True}
+  edge skin|orange: {'length_mm': 388.4, 'tau_p50': 1.204, 'tau_p90': 1.87, 'rough_share': 0.488, 'rough_mm': 148.0, 'printable': True}
+  edge skin|red: {'length_mm': 5.2, 'tau_p50': 1.656, 'tau_p90': 2.122, 'rough_share': 0.955, 'rough_mm': 5.0, 'printable': True}
+  edge black|white: {'length_mm': 61.7, 'tau_p50': 2.833, 'tau_p90': 6.817, 'rough_share': 0.909, 'rough_mm': 51.7, 'printable': True}
+  edge black|orange: {'length_mm': 76.1, 'tau_p50': 1.101, 'tau_p90': 1.284, 'rough_share': 0.141, 'rough_mm': 10.6, 'printable': False}
+  edge purple|orange: {'length_mm': 161.6, 'tau_p50': 1.124, 'tau_p90': 1.437, 'rough_share': 0.299, 'rough_mm': 40.4, 'printable': False}
+  edge hairline (skin|hair body): {'length_mm': 188.9, 'tau_p50': 1.163, 'tau_p90': 1.627, 'rough_share': 0.286, 'rough_mm': 47.8, 'printable': False}
+bump_gate FAIL: 41 printable findings in 18.2 s
+exit 1

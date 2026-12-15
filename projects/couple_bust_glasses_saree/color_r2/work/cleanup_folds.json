@@ -1,0 +1,4 @@
+{"_doc": "r2: saree folds by her palm (clay_check spill 1.0 + 0.36, uncoloured 0.52 + 0.23 + 0.19 mm2) and on her chest border (spill 0.61, uncoloured 0.59): snap skin|purple edges onto the fold creases",
+ "n_labels": 8, "protect_boxes": [],
+ "crease_cuts": [{"person": 0, "labels": [0, 4], "box": [-6, 8, -12, 0, 30, 52], "lam": 3},
+                 {"person": 0, "labels": [0, 4], "box": [12, 24, -20, -9, 52, 64], "lam": 3}]}
