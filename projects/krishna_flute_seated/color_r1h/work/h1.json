@@ -1,0 +1,41 @@
+{
+ "params": {
+  "TIP": 0.5,
+  "GAP": 0.9,
+  "MW": 8.0,
+  "MID": 0.51,
+  "SM": 0.25,
+  "CZ": 4.0,
+  "CU": 4.5,
+  "CB": -12.27
+ },
+ "moustache_separate_from_beard": true,
+ "closest_point_ab": {
+  "L": [
+   -7.18,
+   -11.93
+  ],
+  "R": [
+   7.34,
+   -12.71
+  ]
+ },
+ "L": {
+  "gap_min_mm": 0.9,
+  "tip_end_da_mm": 8.0,
+  "tip_bottom_below_corner_mm": 0.45,
+  "removed_2d_mm2": 2.2
+ },
+ "R": {
+  "gap_min_mm": 0.91,
+  "tip_end_da_mm": 7.99,
+  "tip_bottom_below_corner_mm": 0.45,
+  "removed_2d_mm2": 1.53
+ },
+ "cut_faces": 2009,
+ "faces": 1875650,
+ "skin_to_black_mm2": 0.362,
+ "black_to_skin_mm2": 10.032,
+ "hidden_to_skin_mm2": 4.565,
+ "strands_to_skin_mm2": 6.934
+}
