@@ -2,13 +2,20 @@
 and a half-coloured lash passed every check).  Measures each eye of one person on the CLAY + labels, face-on along the
 person's head frame (frames.json: origin, right, up, normal, interocular_mm, optional eye_l_3d / eye_r_3d):
 
-  W          clay eye width: the eyeball interior = low-crease component (crease < CREASE_T) round the eye point,
-             inside the lid-margin crease ring; clay corners = interior tips + PAD mm (the ring) along 'right'
+  W          clay eye width = the SCULPTED ALMOND, lid margin to lid margin, corner to corner, traced by
+             scripts/eye_opening.py (cornea fit -> sclera fit -> almond; --opening almond, the default since
+             2026-12-15).  Before that W was the low-crease component round the eye point + 2 PAD (--opening crease):
+             on a sculpt with a cornea dome that is the CORNEA only (~3 mm of a 5.4 mm eye), so the couple bust
+             groom's white filled only the middle of the eye for 3 rounds and this checker measured against the same
+             wrong outline.  --opening crease keeps the old measurement for old reports.
+  skin inside  non-eye colour inside the almond (eroded 0.10 mm)                             FAIL > 0.15 mm2 (one nozzle dot)
+  white on lids  white past the lid-margin shelf (0.6 mm x scale) round the almond              WARN > 0.15 mm2
+             (both: the minimum over the equally lid-supported traces; trace with lid support < 0.85 = UNSURE, no FAIL)
   iris d/W   iris = largest black component inside the opening; d = its widest row         semi_real FAIL outside 0.40-0.50
   hidden     % of the iris height under the upper lid = (d - visible height) / d            semi_real FAIL < 10 %
   white_above  white px above the iris inside the iris columns (mm2)                         semi_real FAIL > 0.02
   white L/R  white run on the iris centre row on each side (mm)                              FAIL either < 0.2
-  catchlight white blob enclosed by the iris                                                 semi_real FAIL if present
+  catchlight white blob enclosed by the iris                                                 semi_real FAIL > 0.005 mm2
   lash cover fraction of the upper lid margin (top edge of the painted opening = white + iris, filled, over the
              columns between the clay corners, ends 3 % trimmed) with lash black (black outside the opening) within
              LASH_TOL mm                                                                     FAIL < 0.95
@@ -20,24 +27,27 @@ person's head frame (frames.json: origin, right, up, normal, interocular_mm, opt
 Occluders (glasses) in front of the eye are dropped: faces more than FRONT mm in front of the eye point (along normal),
 plus an optional --exclude face mask.  Exit code 1 when any row FAILs.
 usage: eye_rules.py IN.npz FRAMES.json WHO [--pid N] [--style semi_real|pixar] [--labels skin,black,white=0,1,2]
-                    [--front 1.8] [--exclude mask.npy] [--json out.json] [--png out.png]"""
+                    [--opening almond|crease] [--front 1.8] [--exclude mask.npy] [--json out.json] [--png out.png]"""
 import sys, json, argparse
 from pathlib import Path
 import numpy as np
 from scipy import ndimage as ndi
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from face_trace import _ortho_raster, _crease_map  # noqa: E402
+import eye_opening as EO  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("npz"); ap.add_argument("frames"); ap.add_argument("who")
 ap.add_argument("--pid", type=int, default=None); ap.add_argument("--style", default="semi_real")
-ap.add_argument("--labels", default="0,1,2"); ap.add_argument("--front", type=float, default=1.8)
+ap.add_argument("--labels", default="0,1,2"); ap.add_argument("--front", type=float, default=None)
+ap.add_argument("--opening", default="almond", choices=["almond", "crease"])
+ap.add_argument("--max-skin-inside", type=float, default=0.15); ap.add_argument("--max-white-outside", type=float, default=0.15)
 ap.add_argument("--exclude"); ap.add_argument("--json"); ap.add_argument("--png")
 ap.add_argument("--ppm", type=float, default=80); ap.add_argument("--crease-t", type=float, default=1.0)
 ap.add_argument("--pad", type=float, default=0.42); ap.add_argument("--lash-tol", type=float, default=0.15)
 a_ = ap.parse_args()
 SK, BK, WH = (int(x) for x in a_.labels.split(","))
-P = a_.ppm
+P0_ = a_.ppm
 frs = json.load(open(a_.frames)); fr = frs[a_.who]
 pid = a_.pid if a_.pid is not None else list(frs).index(a_.who)
 o, R, U, N = (np.asarray(fr[k], float) for k in ("origin", "right", "up", "normal")); D = float(fr["interocular_mm"])
@@ -57,10 +67,16 @@ def eye_point(k):
 
 def measure(k):
     e = eye_point(k)
-    sel = keep0 & (np.linalg.norm(C - e, axis=1) < 0.9 * D) & ((C - e) @ N < a_.front)
-    fids = np.flatnonzero(sel)
-    hu, hv = 0.55 * D, 0.32 * D
-    hm, ids = _ortho_raster(V, F[fids], e, R, U, N, hu, hv, P)
+    P = P0_; pad = a_.pad
+    t = EO.trace_eye(V, F, e, R, U, N, D, keep=keep0, cent=C, front=a_.front) if a_.opening == "almond" else None
+    if t is not None:           # everything below is measured in the trace's own raster
+        hm, ids, fids, P = t["hm"], t["ids"], t["fids"], t["ppm"]
+        hu, hv = t["frame"]["hu"], t["frame"]["hv"]; pad = 0.0
+    else:
+        sel = keep0 & (np.linalg.norm(C - e, axis=1) < 0.9 * D) & ((C - e) @ N < (a_.front or 1.8))
+        fids = np.flatnonzero(sel)
+        hu, hv = 0.55 * D, 0.32 * D
+        hm, ids = _ortho_raster(V, F[fids], e, R, U, N, hu, hv, P)
     ok = ids >= 0
     lab = np.where(ok, L[fids[np.maximum(ids, 0)]], -1)
     Hh, Ww = lab.shape
@@ -74,11 +90,20 @@ def measure(k):
         d_, ind = ndi.distance_transform_edt(lb == 0, return_indices=True); ci, cj = ind[0][ci, cj], ind[1][ci, cj]
     inter = lb == lb[ci, cj]
     inter = ndi.binary_fill_holes(inter)
+    crease_W = float(np.ptp(A2[inter])) + 2 * a_.pad
+    if t is not None:
+        inter = t["O"]
     ia = A2[inter]
     sgn = -1 if k == "l" else 1                         # inner corner = toward the nose = toward -sgn... in head frame
     a_in, a_out = (ia.max(), ia.min()) if sgn < 0 else (ia.min(), ia.max())
-    W = abs(a_out - a_in) + 2 * a_.pad
-    r = {"W_mm": round(W, 3), "interior_mm2": round(inter.sum() / P ** 2, 3)}
+    W = abs(a_out - a_in) + 2 * pad
+    r = {"W_mm": round(W, 3), "interior_mm2": round(inter.sum() / P ** 2, 3), "opening": "almond" if t is not None else "crease",
+         "crease_W_mm": round(crease_W, 3)}
+    if a_.opening == "almond" and t is None:
+        r["almond_error"] = "no sculpted opening traced: measured on the crease interior"
+    if t is not None:
+        ck = EO.check_paint(t, L, SK, WH, (BK, WH), max_skin=a_.max_skin_inside, max_white=a_.max_white_outside)
+        r["almond"] = {q: v for q, v in ck.items() if not q.startswith("_")}
     opening = ndi.binary_dilation(inter, iterations=int(0.06 * P))
     blk = lab == BK; wht = lab == WH
     # iris = largest black component inside the opening
@@ -86,6 +111,16 @@ def measure(k):
     if n == 0:
         r["iris_d_over_W"] = 0.0; r["error"] = "no iris"; return r, None
     sz = ndi.sum(np.ones_like(il), il, range(1, n + 1)); iris = il == 1 + int(np.argmax(sz))
+    if t is not None:
+        # on the almond the lash touches the opening's edge: seed the iris in the almond's core (eroded 0.15 mm x scale), then
+        # grow it back by that width only (black connected inside the almond merged iris + lash: d 2.67 for 1.81)
+        epx = max(2, int(round(0.15 * t["s"] * P)))
+        core = ndi.binary_erosion(inter, iterations=epx)
+        il, n = ndi.label(blk & core)
+        if n == 0:
+            r["iris_d_over_W"] = 0.0; r["error"] = "no iris"; return r, None
+        sz = ndi.sum(np.ones_like(il), il, range(1, n + 1)); seed = il == 1 + int(np.argmax(sz))
+        iris = ndi.binary_dilation(seed, iterations=epx) & blk & inter      # grown back by the eroded width only
     iris_f = ndi.binary_fill_holes(iris)
     rows = np.flatnonzero(iris_f.any(1)); widths = iris_f.sum(1) / P
     d = float(widths.max()); vis_h = (rows.max() - rows.min() + 1) / P
@@ -104,7 +139,7 @@ def measure(k):
     # painted opening = the white + iris component round the iris (filled); upper lid margin = its top edge per column
     ol, _ = ndi.label(wht | iris_f); ids_ = np.unique(ol[iris_f]); ids_ = ids_[ids_ > 0]
     op = ndi.binary_fill_holes(np.isin(ol, ids_))
-    lo_a, hi_a = min(a_in, a_out) - a_.pad, max(a_in, a_out) + a_.pad
+    lo_a, hi_a = min(a_in, a_out) - pad, max(a_in, a_out) + pad
     jj = np.flatnonzero(op.any(0) & (xs >= lo_a) & (xs <= hi_a))
     top_i = np.array([np.flatnonzero(op[:, j]).min() for j in jj])
     ta = xs[jj]; t = (ta - ta.min()) / max(ta.max() - ta.min(), 1e-9)
@@ -137,18 +172,20 @@ def measure(k):
     r["lash_w_min_p05_mm"] = round(float(np.percentile(wd[mid], 5)), 3) if mid.any() else 0.0
     r["lash_w_mean_mm"] = round(float(wm.mean()), 3)
     vis = np.full(lab.shape + (3,), 200, np.uint8); vis[lab == SK] = (230, 186, 168); vis[blk] = (25, 25, 25); vis[wht] = (250, 250, 250)
-    vis[inter ^ ndi.binary_erosion(inter)] = (0, 160, 255)
+    if t is not None:
+        vis[ck["_bad_in"]] = (255, 40, 40); vis[ck["_white_out"]] = (255, 0, 255)
+    vis[inter ^ ndi.binary_erosion(inter, iterations=2)] = (0, 160, 255)
     for j, ti, c_ in zip(jj, top_i, cov):
         vis[max(ti - 1, 0), j] = (0, 200, 0) if c_ else (255, 0, 0)
     return r, vis
 
 
+semi = a_.style.startswith("semi")
 res, pics = {}, []
 for k in ("l", "r"):
     res[k], p_ = measure(k)
     if p_ is not None:
         pics.append(p_)
-semi = a_.style.startswith("semi")
 rows = []
 
 
@@ -158,13 +195,22 @@ def row(name, val, ok, rule):
 
 for k in ("l", "r"):
     m = res[k]
+    if "almond" in m:
+        al = m["almond"]; sure = al["verdict"] != "UNSURE" and semi
+        rows.append((f"{k} sculpted almond W x H mm", [al["W_mm"], al["H_mm"]], "INFO",
+                     f"lid support {al['lid_support']}; old crease W {m['crease_W_mm']}"))
+        for nm, key, lim, bad in (("skin inside sculpted eye mm2", "skin_inside_mm2", a_.max_skin_inside, "FAIL"),
+                                  ("white on the lids mm2", "white_outside_mm2", a_.max_white_outside, "WARN")):
+            rows.append((f"{k} {nm}", al[key], ("PASS" if al[key] <= lim else bad) if sure else ("UNSURE" if semi else "INFO"), f"<= {lim}"))
+    elif "almond_error" in m:
+        rows.append((f"{k} sculpted almond", m["almond_error"], "UNSURE", "traced"))
     if "error" in m:
         row(f"{k} iris", m["error"], False, "iris present"); continue
     if semi:
         row(f"{k} iris d/W", m["iris_d_over_W"], 0.40 <= m["iris_d_over_W"] <= 0.50, "0.40-0.50")
         row(f"{k} iris hidden %", m["iris_hidden_pct"], m["iris_hidden_pct"] >= 10, ">= 10")
         row(f"{k} white above iris mm2", m["white_above_iris_mm2"], m["white_above_iris_mm2"] <= 0.02, "<= 0.02")
-        row(f"{k} catchlight mm2", m["catchlight_mm2"], m["catchlight_mm2"] == 0, "none (semi_real)")
+        row(f"{k} catchlight mm2", m["catchlight_mm2"], m["catchlight_mm2"] <= 0.005, "none (semi_real; <= 0.005 = raster specks)")
     row(f"{k} white sides mm", m["white_sides_mm"], min(m["white_sides_mm"]) >= 0.2, "both >= 0.2")
     row(f"{k} lash cover", m["lash_cover"], m["lash_cover"] >= 0.95, ">= 0.95")
     row(f"{k} lash holes mm2", m["lash_holes_mm2"], m["lash_holes_mm2"] <= 0.01, "<= 0.01")
@@ -187,6 +233,5 @@ if a_.json:
 if a_.png and pics:
     from PIL import Image
     h = max(p.shape[0] for p in pics)
-    Image.fromarray(np.concatenate([np.pad(p, ((0, h - p.shape[0]), (0, 8), (0, 0)), constant_values=255) for p in pics], 1)).resize(
-        (sum(p.shape[1] + 8 for p in pics) * 2 // 2, h)).save(a_.png)
+    Image.fromarray(np.concatenate([np.pad(p, ((0, h - p.shape[0]), (0, 8), (0, 0)), constant_values=255) for p in pics], 1)).save(a_.png)
 sys.exit(1 if nf else 0)

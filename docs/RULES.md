@@ -83,6 +83,12 @@ How to read it:
 - Same radius, same opening height at the iris, same gaze in both eyes.
 - Thin upper lash (0.22 mm as approved; see 9.2). NO catchlight.
 - Trace openings on the grey sculpt, never only on the texture.
+- Opening = the SCULPTED ALMOND, lid margin to lid margin and corner to corner, from `scripts/eye_opening.py`
+  (cyan outline on the clay in its debug image). NEVER the cornea dome: on a sculpt with a cornea bump the dome is
+  ~half the eye (couple bust groom: 2.7 of 5.4 mm; 3 failed rounds, owner 2026-12-15 "why you didn't catch that
+  error earlier"). The white fills the whole almond. Check before sending: `scripts/qa/eye_rules.py` row
+  "skin inside sculpted eye" (FAIL > 0.15 mm2 per eye = one 0.4 mm nozzle dot). Also for Pixar eyes (4.9), where the
+  tool only reports (sculpted iris discs break the trace): look at the outline.
 - Turned heads: design in the FACE frame, one mirrored almond.
 - Gaze = the head's direction (owner 2026-12-03, teal bust: "i want them to be same"). Measure the face's mirror
   plane on the mesh; put the irises mirror-symmetric about it, not at a fraction copied from the art's sideways look.

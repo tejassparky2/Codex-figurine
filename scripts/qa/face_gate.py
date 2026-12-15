@@ -6,12 +6,18 @@
   corner   skin wedge at an eye corner: skin inside the closed eye outline (convex hull of white + iris + lash and the
            clay-snapped landmark corners, below the lash), within 0.3 eye of the corner (face_features.eye_corners,
            detect only).  >= --corner-min mm2 is a finding.
+  eye      skin inside the SCULPTED eye opening (added 2026-12-15): the almond between the lid margins is traced on
+           the clay by scripts/eye_opening.py (never from the paint), the non-eye colour inside it is measured.
+           >= --eye-min mm2 (0.15 = one nozzle dot) is a finding.  The corner check above closes the hull of the PAINT,
+           so a white that fills only the cornea (couple bust groom r3c / r3d) had no wedge and passed.  White on the
+           lids is reported as a non-printable finding (the printed teal bust has some).  --style pixar: report only.
   brow     ragged brow tail: in the face view, (a) brow-coloured fragments within 0.6 mm of the brow's outer third
            that are not part of the brow or the hair body, (b) the brow's outline off its own 0.1 mm-smoothed outline
            in the outer third, (c) a brow that runs into the hair body.
 The faces are found with MediaPipe on the texture (frgb / rgb) when the npz has one, else on the paint itself.
 usage: python scripts/qa/face_gate.py MESH.npz --palette "skin=#..,black=#..,white=#..,..." [--out F.json]
-           [--wall-min 0.25] [--corner-min 0.04] [--brow-min 0.04]
+           [--wall-min 0.25] [--corner-min 0.04] [--brow-min 0.04] [--eye-min 0.15] [--no-eyes] [--style semi_real|pixar]
+           [--exclude glasses.npy]
 Exit 1 when any finding is printable (FAIL).  Findings carry `at` (mm, mesh frame), `area_mm2`, `spread_mm`, `type`.
 
 STATUS 2026-12-15: REPORT ONLY, not a pass/fail gate yet.  On the 47 owner face circles it hits 24/47 (brow 11/12, eye
@@ -112,6 +118,8 @@ def main(argv=None):
     ap.add_argument("mesh"); ap.add_argument("--palette", required=True); ap.add_argument("--out")
     ap.add_argument("--wall-min", type=float, default=0.25); ap.add_argument("--corner-min", type=float, default=0.04)
     ap.add_argument("--brow-min", type=float, default=0.04); ap.add_argument("--ppm", type=float, default=50.0)
+    ap.add_argument("--eye-min", type=float, default=0.15); ap.add_argument("--no-eyes", action="store_true")
+    ap.add_argument("--style", default="semi_real"); ap.add_argument("--exclude", help="bool per face: glasses, hidden in the eye trace")
     ap.add_argument("--no-wall", action="store_true"); ap.add_argument("--no-corners", action="store_true"); ap.add_argument("--no-brows", action="store_true")
     a = ap.parse_args(argv)
     import clay_parts as CP
@@ -174,6 +182,29 @@ def main(argv=None):
                         findings.append(dict(type="eye_corner_wedge", side=c["side"], end=end, at=c[f"at_{end}"], area_mm2=ar,
                                              spread_mm=0.5, printable=ar >= a.corner_min))
                 rep[f"corner_{c['side']}"] = dict(inner=c["wedge_inner_mm2"], outer=c["wedge_outer_mm2"], from_=c.get("corner_from"))
+        if not a.no_eyes:
+            import eye_opening as EO
+            efr = EO.frame_from_landmarks(fd["landmarks_3d"], fr["d"], fr["s"], fr["u"])
+            keep = ~np.load(a.exclude).astype(bool) if a.exclude else None
+            if efr is None:
+                rep["eye_open"] = "eye landmarks not on the mesh"
+            else:
+                rep["eye_open"] = {}
+                for k_, t_ in EO.trace_person(P.V, P.F, efr, keep=keep, cent=P.cent).items():
+                    if t_ is None:
+                        rep["eye_open"][k_] = "no eyeball surface traced"; continue
+                    ck = EO.check_paint(t_, L, K["skin"], K["white"], (hb, K["black"], K["white"]), max_skin=a.eye_min)
+                    gate = ck["verdict"] != "UNSURE" and not a.style.startswith("pixar")
+                    rep["eye_open"][k_] = dict(W=ck["W_mm"], H=ck["H_mm"], skin_inside=ck["skin_inside_mm2"],
+                                               white_on_lids=ck["white_outside_mm2"], lid_support=ck["lid_support"], verdict=ck["verdict"])
+                    at = [round(float(x), 3) for x in t_["frame"]["eye"]]
+                    if ck["skin_inside_mm2"] >= 0.05:
+                        findings.append(dict(type="eye_skin_inside", side=k_, at=at, area_mm2=ck["skin_inside_mm2"],
+                                             spread_mm=round(0.5 * ck["W_mm"], 2), lid_support=ck["lid_support"],
+                                             printable=bool(gate and ck["skin_inside_mm2"] > a.eye_min)))
+                    if ck["white_outside_mm2"] >= a.eye_min:
+                        findings.append(dict(type="eye_white_on_lid", side=k_, at=at, area_mm2=ck["white_outside_mm2"],
+                                             spread_mm=round(0.5 * ck["W_mm"] + 1.0, 2), printable=False))
         if not a.no_brows:
             for b in brow_findings(P, ids, fr, lab_img, ok, Lm, hb, fr["ppm"] if "ppm" in fr else a.ppm, fd["iod_mm"], K["skin"]):
                 b["printable"] = bool(b["area_mm2"] >= a.brow_min or b["runs_into_hair"])
