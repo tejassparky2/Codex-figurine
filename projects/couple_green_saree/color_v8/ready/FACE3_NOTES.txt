@@ -18,3 +18,5 @@ STRONG EARRINGS (owner 2026-12-15 "Thicken earrings make it strong"): FACE3-STRO
   glue_fit vs printed groom g_D PASS (overlap 0.08 mm3). Head fragile gate still FAIL on the 2 earring PENDANTS (supports
   touch the hanging pendant: joined-material touches 72 -> 81 % right, 28 -> 53 % left; free span 1.1 -> 0.9 mm).
   Whole-body fragile gate not re-run (geometry changed only at the earrings; whole-body rows were the earrings + #8).
+
+SPOOL CORRECTION (owner 2026-12-15 "again grass green"): T3 = the owner's DARK (bottle) GREEN spool, the same one as the printed groom (photo #03311C; Grass Green is dE 46 off). #00B51B in the 3MF is only the slicer display colour.
