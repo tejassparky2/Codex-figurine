@@ -44,6 +44,8 @@ LA = np.r_[A_["l"], B_["l"]].astype(np.int64); CA = np.r_[A_["cap"], B_["cap"]].
 if OPT.startswith("b7"):
     LA = np.r_[LA, C_["l"].astype(np.int64)]; CA = np.r_[CA, C_["cap"].astype(bool)]; OW = np.r_[OW, np.ones(nb_, int)]
 L = LA[FID]; own_r5 = OW[FID]; capleft = CA[FID]
+if os.environ.get("R9_RECOLOR"):   # r9b: union faces to print black (skin texture film on a coil top; indices from the r9_state dump)
+    L[np.load(os.environ["R9_RECOLOR"])] = pal.BLACK
 rep["union"] = {"faces": len(F), "bodies": len(U.decompose()), "glue_faces_left": int(capleft.sum()), "topology": meshops.topology(F, len(V))}
 print(rep, f"{time.time()-t0:.0f}s", flush=True)
 c = V[F].mean(1); nrm, ar = meshops.face_normals_areas(V, F)

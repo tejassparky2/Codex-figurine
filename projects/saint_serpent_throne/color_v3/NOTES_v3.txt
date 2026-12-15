@@ -192,3 +192,27 @@ OPEN: ONE thin cap is left on the saint: x 15.6-19.1, y 0.6-10.1, z 60.6-63.9, 8
   first (it is coil), or make it soft, then re-solve (2 px at el 15 already changed there).
   Also open: seam wedges (above); 4 px front; the pot cap row; 362 nodes sit at the y cap (17 mm) of the solver: the cut has no
   cost for depth in solid, add a small |h - h0| term if that matters.
+
+== r9b (2026-12-15 22:23-22:36, renders only; final meshes work/r9bg_saint, r9bg_part1, r9bg_pot) the last thin cap ==
+Coordinator: recolour the skin film on the strip's coil top black (it is coil), re-solve, keep the rest of r9.
+FILM: coil-top patch = up-facing faces (n_z > 0.5) at x 13-28, y 2-11.6, z 62-65.2, connected, holding >= 5 mm2 coil black:
+  81.5 mm2 = 45.9 black + 35.58 skin film. Film seen in the owner's views (yaw 0/+-35/+-60, el 0/15): 3.87 mm2 (wide views
+  10.74 mm2). Indices work/r9b_film.npy -> black in the split (r6_split.py R9_RECOLOR) and in the solver.
+RE-SOLVE: r9_joint.py with R9_X=6,34 from r9_h.npy (only x 6..34 free, the rest = r9 node for node): 1690 nodes moved, max 7.2 mm,
+  94 s; shallow joint 513.8 -> 497.6 mm2. Chain work/r9b_run.sh (= r9_run.sh with the recolour; keep_look does not turn the film back).
+RESULT (r9 -> r9b): the cap at x 15.6-19.1 is gone: the joint now steps at z 62.0 (r9 z 62.7-63.0) under a coil top at z 63.9,
+  wall ~1.7-1.9 mm there (renders/r9b_loop_sections.png, x 16.13 / 18.13).
+  Saint loop black under 1.2 mm, every face by area: left 12.2 -> 12.2, strip 3.8 -> 2.4 (shelf > 1 mm from a seam 0.8 -> 0.7),
+  right 1.4 -> 1.4 mm2; strip wall p5 / p50 0.97 / 4.62 -> 1.38 / 4.08 mm. Sampled r8 method: left 30.0, right 2.6, strip 3.9 mm2 (r9 30.0 / 2.1 / 5.4).
+  All colours: saint 42.6 -> 35.1 mm2 (strip 14.3 -> 6.7; more than 1 mm from a seam 3.6 -> 0.8); part 1 85.7 -> 87.1 mm2
+  (more than 1 mm from a seam 6.2 -> 6.2). Left of the strip thin on the saint: 2 seam wedges of 2.2 and 3.0 mm2.
+  Film now: 27.1 mm2 black on the saint, the rest on part 1 (black).
+CHECKS: glue_fit saint|part1 overlap 0, caps p95 0 / 0, slide 0.0 mm3 along +y; saint|pot slide 0.144, part1|pot 0.0; FAIL only
+  the old pot cap row (p95 0.853). Pot re-carve identical to r9 (273.5 mm3, 11.22 %, full path 0.277). Saint 2 stops at turn 0 /
+  -48, windows 53.65-54.99 and 81.32-95.97 (skin head now starts at 46.17, r9 45.96); part 1 1 stop (-45: 59.75-69.73).
+  Saint volume 154,504 mm3, 1 body + 6 zero-volume crumbs.
+  Front vs r8 (el 0): yaw 0 / +35 / -35 / +60 / -60 = 1 / 0 / 1 / 0 / 3 px. The new pixel at yaw 0 is film (17.3, 7.3, 63.9
+  skin > black). el 15: 100 / 6 / 49 / 0 / 3 px, all but ~4 are the film (skin > black on the coil top, seen from above).
+  Front vs r9: el 0 1 / 0 / 0 / 0 / 0 px, el 15 96 / 6 / 49 / 0 / 0 px, all skin > black = the recolour itself.
+OPEN (unchanged from r9): seam wedges (saint loops 16.0 mm2, part 1 right loop rear 48.8 mm2), 4 px at seams at el 0,
+  pot cap row, 362 nodes at the solver's y cap.

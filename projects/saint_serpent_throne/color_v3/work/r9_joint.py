@@ -21,6 +21,9 @@ V = st["V"]; F = st["F"].astype(np.int64); L = st["L"].astype(np.int64); own = s
 h0 = st["h"]; hi = st["hi"]; lo_old = st["lo"]; G = float(st["G"]); X0 = float(st["X0"]); Z0 = float(st["Z0"]); NX, NZ = h0.shape
 xs = X0 + G * np.arange(NX); zs = Z0 + G * np.arange(NZ)
 c = V[F].mean(1); ar = meshops.face_areas(V, F)
+if os.environ.get("R9_RECOLOR"): L[np.load(os.environ["R9_RECOLOR"])] = pal.BLACK      # r9b: the skin film on the strip's coil top is coil
+OUT = os.environ.get("R9_OUT", "r9"); XR = [float(t) for t in os.environ["R9_X"].split(",")] if os.environ.get("R9_X") else None   # r9b: re-solve x range only, from R9_START
+if os.environ.get("R9_START"): h0 = np.load(os.environ["R9_START"])
 def vis(fn, views):
     if os.path.exists(fn): return np.load(fn)
     pot = np.load("r5_pot.npz"); keep = np.flatnonzero(~cap)
@@ -74,7 +77,7 @@ Vc, Fc = V, F[crop]
 sel = zone
 rep["shallow_joint_mm2_r8"] = round(jm.shallow_joint_area(Vc, Fc, xs[14:267], zs[80:166], h0[14:267, 80:166], WALL, sel=zone[14:267, 80:166]), 1)
 h = h0.copy()
-for name, m in (("left", free & (XX < 0)), ("right", free & (XX >= 0))):
+for name, m in ((("left", free & (XX < 0)), ("right", free & (XX >= 0))) if XR is None else (("range", free & (XX >= XR[0]) & (XX <= XR[1])),)):
     sf = soft
     h, r = jm.optimise(Vc, Fc, xs, zs, h, lo, hi, m, wall=WALL, dy=0.1, K=K, yrange=(-9.0, 17.0), soft=(ix[sf], iz[sf], c[sf, 1], ar[sf] * wA[sf]), soft_far=(ix[softB], iz[softB], c[softB, 1], ar[softB] * wB[softB]), Cs=CS, verbose=True)
     rep[name] = r
@@ -87,4 +90,4 @@ rep["faces_to_saint_mm2"] = {pal.NAMES[k]: [round(float(ar[to_s & (L == k)].sum(
 for x_ in (16.0, 22.0, -25.0):
     i_ = int(round((x_ - X0) / G)); print(x_, [(round(float(zs[k_]), 1), round(float(h0[i_, k_]), 1), round(float(h[i_, k_]), 1), round(float(lo[i_, k_]), 1), round(float(hi[i_, k_]), 1)) for k_ in range(134, 150)])
 rep["sec"] = round(time.time() - t0, 1)
-np.save("r9_h.npy", h); json.dump(rep, open("r9_joint.json", "w"), indent=1); print(json.dumps(rep))
+np.save(f"{OUT}_h.npy", h); json.dump(rep, open(f"{OUT}_joint.json", "w"), indent=1); print(json.dumps(rep))

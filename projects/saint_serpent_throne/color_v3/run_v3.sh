@@ -67,3 +67,7 @@ bash r9_run.sh all                   # split with R9_H, r8 post chain, keep_look
 TAG=r9 $PY r5_renders.py r9g saint,part1,pot "[0,-10.3,115.6]" "[2,-14.3,58.1]"
 $PY r9_sections.py ../renders/r9_loop_sections.png 22.13,16.13,-25.13 r7:r7g_saint.npz:r7g_part1.npz r8:r8g_saint.npz:r8g_part1.npz r9:r9g_saint.npz:r9g_part1.npz
 $PY r9_walls.py r9_walls_r8.json r8saint:r8g_saint.npz r8part1:r8g_part1.npz ; $PY r9_fixes.py
+# r9b: skin film on the strip's coil top -> black (work/r9b_film.npy, selection in NOTES r9b), joint re-solved at x 6..34
+R9_RECOLOR=r9b_film.npy R9_OUT=r9b R9_X=6,34 R9_START=r9_h.npy $PY r9_joint.py
+bash r9b_run.sh all ; TAG=r9b $PY r5_renders.py r9bg saint,part1,pot "[0,-10.3,115.6]" "[2,-14.3,58.1]" ; R9_OUT=r9b $PY r9_fixes.py
+$PY r9_sections.py ../renders/r9b_loop_sections.png 22.13,16.13,18.13 r8:r8g_saint.npz:r8g_part1.npz r9:r9g_saint.npz:r9g_part1.npz r9b:r9bg_saint.npz:r9bg_part1.npz

@@ -5,7 +5,7 @@ v1 took the nearest r8 face CENTRE: wrong colour for faces cut by the new joint 
 when the part can print it there: saint = skin/orange/red/white, black only at z 44-68 (the loops' black head);
 part 1 = black/orange/brown.  Reports what is left (a colour the part cannot print).
 usage: r9_keep_look.py R8_SAINT R8_PART1 R9_SAINT R9_PART1   (R9 files are rewritten)"""
-import sys, json
+import sys, json, os
 import numpy as np
 from scipy.spatial import cKDTree
 sys.path[:0] = ["../../../../scripts"]; import meshops, pal
@@ -27,8 +27,11 @@ for p, name in zip(sys.argv[3:5], ("saint", "part1")):
     diff = want != L[m]
     if name == "saint": can = np.isin(want, [pal.SKIN, pal.ORANGE, pal.RED, pal.WHITE]) | ((want == pal.BLACK) & (c[m, 2] > 44) & (c[m, 2] < 68))
     else: can = np.isin(want, [pal.BLACK, pal.ORANGE, pal.BROWN])
+    if os.environ.get("R9_KEEP_BLACK"):      # r9b: faces recoloured black on purpose (x0,x1,y0,y1,z0,z1) do not go back to the r8 skin
+        b = [float(t) for t in os.environ["R9_KEEP_BLACK"].split(",")]; cm = c[m]
+        can &= ~((want == pal.SKIN) & (L[m] == pal.BLACK) & (cm[:, 0] > b[0]) & (cm[:, 0] < b[1]) & (cm[:, 1] > b[2]) & (cm[:, 1] < b[3]) & (cm[:, 2] > b[4]) & (cm[:, 2] < b[5]))
     ch = diff & can; left = diff & ~can
     rep[name] = {"differ_mm2": round(float(ar[m][diff].sum()), 2), "set_back_mm2": {f"{pal.NAMES[a]}>{pal.NAMES[b]}": round(float(ar[m][ch & (L[m] == a) & (want == b)].sum()), 2) for a, b in sorted(set(zip(L[m][ch].tolist(), want[ch].tolist())))},
                  "left_mm2": {f"r8 {pal.NAMES[b]} now {pal.NAMES[a]}": round(float(ar[m][left & (L[m] == a) & (want == b)].sum()), 2) for a, b in sorted(set(zip(L[m][left].tolist(), want[left].tolist())))}}
     L[m[ch]] = want[ch]; z["l"] = L.astype(np.int8); np.savez(p, **z)
-print(json.dumps(rep)); json.dump(rep, open("r9_keep_look.json", "w"), indent=1)
+print(json.dumps(rep)); json.dump(rep, open(os.environ.get("R9_OUT", "r9") + "_keep_look.json", "w"), indent=1)
