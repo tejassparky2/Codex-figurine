@@ -1,0 +1,93 @@
+{
+ "part": "kurta_soled",
+ "source": "ready_r2/kurta_soled.npz",
+ "size_mm": [
+  57.94,
+  58.91,
+  149.8
+ ],
+ "tried": [
+  {
+   "tilt": -45.0,
+   "ok": true,
+   "swaps": 0,
+   "stops": 0,
+   "collide": [],
+   "collide_z_mm": null
+  },
+  {
+   "tilt": 0.0,
+   "ok": true,
+   "swaps": 0,
+   "stops": 0,
+   "collide": [],
+   "collide_z_mm": null
+  }
+ ],
+ "orientation_scan": [],
+ "merged": {},
+ "hand_paint_mm2": 0.0,
+ "file": "models\\parts\\kurta_boy_pixar-kurta_soled-U1.3mf",
+ "tilt_deg": -45.0,
+ "turn_deg": 0,
+ "layer_mm": 0.16,
+ "print": "turn 0 deg about Z, tilt -45.0 deg about X",
+ "why": "planned at the print tilt",
+ "height_at_tilt_mm": 123.21,
+ "heads": [
+  {
+   "tool": "T1",
+   "hex": "#4C2C21",
+   "spools": [
+    "Dark Brown"
+   ],
+   "colours": [
+    "brown"
+   ]
+  },
+  {
+   "tool": "T2",
+   "hex": "#FFFFFF",
+   "spools": [
+    "Pure White"
+   ],
+   "colours": [
+    "white"
+   ]
+  },
+  {
+   "tool": "T3",
+   "hex": "#E6BAA8",
+   "spools": [
+    "Apricot"
+   ],
+   "colours": [
+    "skin"
+   ]
+  },
+  {
+   "tool": "T4",
+   "hex": "#0E0E10",
+   "spools": [
+    "Black"
+   ],
+   "colours": [
+    "black"
+   ]
+  }
+ ],
+ "pauses": [],
+ "to_slot": [
+  2,
+  3,
+  1,
+  0
+ ],
+ "swaps": [],
+ "glue_faces": 711,
+ "export_rc": 0,
+ "gate": "not run (--no-gate)",
+ "gate_tail": [
+  "wrote models\\parts\\kurta_boy_pixar-kurta_soled-U1.3mf: 1,748,640 faces, #4C2C21 2.82 %, #FFFFFF 23.15 %, #E6BAA8 21.39 %, #0E0E10 52.65 %"
+ ]
+}

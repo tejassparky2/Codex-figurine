@@ -1,0 +1,15 @@
+kurta_boy_pixar / kurta_soled: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 57.94 x 58.91 x 149.8 mm; height on the plate at this tilt 123.21 mm.
+  T1 #4C2C21: Dark Brown
+  T2 #FFFFFF: Pure White
+  T3 #E6BAA8: Apricot
+  T4 #0E0E10: Black
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.
+
+kurta_soled  turn 0 deg about Z, tilt -45.0 deg about X, 0 pause(s), gate not run (--no-gate)
+
+real	0m26.736s
+user	0m0.015s
+sys	0m0.031s

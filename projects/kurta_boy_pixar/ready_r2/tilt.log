@@ -1,0 +1,9 @@
+kurta_boy_pixar-kurta_soled: turn 0.0 deg about Z, tilt -45.0 deg about X, face normal now [ 0.    -0.707  0.707], size on plate [ 57.9 122.9 123.2] mm, centre (135.5, 136.0)
+support enforcer painted on the base: 12,011 faces, 273.7 mm2 (within 2.0 mm of the bottom, facing down)
+infill: gyroid 10%, walls 3
+layers: 0.16 mm for the whole print (preset 0.16mm Standard @Snapmaker U1 (0.4 nozzle))
+wrote projects/kurta_boy_pixar/ready_r2/s1_tilt.3mf filaments ['#4C2C21', '#FFFFFF', '#E6BAA8', '#0E0E10'] pauses none (read back: 0 pause(s) OK)
+
+real	0m37.124s
+user	0m0.015s
+sys	0m0.015s

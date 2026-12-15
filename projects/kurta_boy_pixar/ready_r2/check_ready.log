@@ -1,0 +1,11 @@
+KurtaBoy-150mm-U1-tilt45-READY.3mf: pauses in the file none
+  filament used [g] = 7.60, 40.89, 35.15, 38.36
+  estimated printing time (normal mode) = 9h 23m 45s
+  layers 770, top 123.20 mm, not 0.16 mm after the first: 0
+  extruding moves 1,988,365; M600 in the G-code: 0
+  WARN 1 'Potentially lost branch' tree-support warning(s): look at the supports in Orca
+RESULT: PASS
+
+real	1m12.776s
+user	0m0.015s
+sys	0m0.015s

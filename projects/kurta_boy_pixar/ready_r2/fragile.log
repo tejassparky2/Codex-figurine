@@ -1,0 +1,14 @@
+  voxels 295 x 300 x 754 at 0.2 mm; solid 124.0 cm3
+  FAIL #6 label 2 at [139.9, 127.3, 35.2]: centre line 174.5 mm, joined 34 %, free span 37.5 mm, free section 12.0 mm2, lever 9.76 N touches 1369 (free 1369, trapped 0)  <- free span 37.5 mm > 13.0; joined 34 % < 70 %; only 0 % of 1369 support touches on joined material
+  FAIL #4 label 2 at [138.5, 141.8, 33.9]: centre line 183.7 mm, joined 75 %, free span 15.7 mm, free section 12.0 mm2, lever 10.97 N touches 1044 (free 1013, trapped 0)  <- free span 15.7 mm > 13.0; only 2 % of 1044 support touches on joined material
+  FAIL #5 label 4 at [126.8, 110.4, 126.3]: centre line 13.9 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 811 (free 0, trapped 141)  <- 141 support touches trapped inside an opening
+  FAIL #8 label 4 at [140.0, 109.6, 131.7]: centre line 22.9 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 70 (free 0, trapped 5)  <- 5 support touches trapped inside an opening
+  ok   #1 label 3 at [113.8, 140.6, 101.5]: centre line 16.4 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 805 (free 0, trapped 0)
+  ok   #2 label 4 at [114.0, 122.0, 121.3]: centre line 2.7 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 120 (free 0, trapped 0)
+  ok   #12 label 3 at [161.6, 135.2, 109.5]: centre line 19.1 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 477 (free 0, trapped 0)
+  supports: 4696 interface moves on thin features, 2382 on free material, 146 trapped in an opening; longest bridge on a thin feature 3.0 mm
+FRAGILE GATE FAIL: 12 thin features, 4 failing  -> projects\kurta_boy_pixar\ready_r2\fragile\fragile.json
+
+real	1m18.630s
+user	0m0.015s
+sys	0m0.000s

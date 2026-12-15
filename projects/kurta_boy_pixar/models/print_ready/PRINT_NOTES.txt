@@ -1,0 +1,40 @@
+KurtaBoy-150mm-U1-tilt45-READY.3mf   (kurta_boy_pixar, colour r2 approved by the owner 2026-12-15: "Boy ok make print file")
+STATUS: HOLD - fragile gate FAIL (4 features, below). check_ready PASS. Do not print until the owner decides.
+
+Model: Pixar chibi, cream kurta pyjama printed Pure White, 150 mm (149.8 mm after the 0.2 mm sole cut), 57.9 x 58.9 x 149.8 mm,
+1 body, watertight, 1,748,640 faces.  Soles: 0.2 mm plane cut, contact 73 % -> 84 %.
+Printer: Snapmaker U1, 4 heads, NO pauses (0 stops), hand-painting 0 mm2.
+  T1 Dark Brown  #4C2C21  loafers (+ sole caps)       7.60 g
+  T2 Pure White  #FFFFFF  eye whites, catchlights, kurta, pyjama   40.89 g
+  T3 Apricot     #E6BAA8  skin                        35.15 g
+  T4 Black       #0E0E10  hair, brows, iris, lashes   38.36 g      total 122.0 g
+Orientation: tilted -45 deg about X, face up (plate height 123.2 mm); support ENFORCER painted on the base (12,011 faces,
+273.7 mm2, within 2 mm of the bottom).
+Layers: 0.16 mm for the whole print (770 layers).  Infill gyroid 10 %, 3 walls.
+Neck (chibi rule): narrowest section 127.7 mm2 at z 82 upright (13.2 x 12.7 mm, 2.2 x the elf neck that snapped) -> not
+widened.  SOLID BAND: Orca height range plate Z 55.5-71.0 mm (the whole neck at -45), 100 % infill + 6 walls.
+Supports: easy-removal settings (set_support.py): tree(auto) organic, top/bottom Z distance 0.2, XY 0.5, 2 interface
+layers, interface spacing 0.3, no support walls.
+Cut supports under the head with flush cutters while holding the head; never twist the head off its supports.
+Estimated time: 9 h 23 m 45 s (Snapmaker Orca CLI, owner settings).
+check_ready: PASS - 0 M600, every layer 0.16 mm after the first, 1 'Potentially lost branch' tree-support warning
+(look at the supports in Orca).
+
+FRAGILE GATE (scripts/fragile_gate.py, -45 tilt, supports from the check_ready slice): FAIL, 12 thin features, 4 failing.
+Coordinates: upright model frame (x right, y back, z up, mm; the gate prints x+135.5, y+136).
+  #6 white  kurta SKIRT front/sides (x 4, y -9, z 35)   centre line 174.5 mm, joined 34 %, free span 37.5 mm, section 12.0 mm2,
+            lever 9.8 N, 1369 support touches all on free material                         FAIL (span > 13 mm, joined < 70 %)
+  #4 white  kurta SKIRT back (x 3, y 6, z 34)            centre line 183.7 mm, joined 75 %, free span 15.7 mm, section 12.0 mm2,
+            lever 11.0 N, 1044 touches, 2 % on joined material                             FAIL (span > 13 mm)
+  #5 black  front fringe lock over the forehead (x -9, y -26, z 126)  section 1.76 mm2, joined 100 %, 811 touches, 141 TRAPPED in the gap
+            between the lock and the forehead                                               FAIL (trapped supports)
+  #8 black  front top lock (x 4.5, y -26, z 132)         section 1.72 mm2, joined 100 %, 70 touches, 5 trapped                     FAIL (trapped)
+  #1 skin   R ear      centre line 16.4 mm, joined 100 %                                    ok
+  #12 skin  L ear      centre line 19.1 mm, joined 100 %                                    ok
+  #2 black  R temple lock tip, 2.7 mm, joined 100 %                                         ok
+  #7, #9 white  collar points (z 79), 13 mm, joined 100 %                                ok
+  #3, #10, #11 black  hair tips on top (z 139-146), 2.3-4.7 mm, joined 100 % (#11 section 0.52 mm2)   ok
+  Hands/fingers in the pockets: no thin feature found there (the gate lists none at z 38-52).
+  Longest bridge on a thin feature 3.0 mm; 4696 support interface moves on thin features, 146 trapped in an opening.
+Options for the owner (not applied, geometry unchanged): support BLOCKER in the lock-forehead gap (elf a20_block_tunnel.py)
+for #5/#8; skirt: accept (12 mm2 section, joined at the waist) or a support blocker inside the skirt hem; or print upright.
