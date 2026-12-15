@@ -3569,3 +3569,4 @@ Open after this worker: owner picks corner A/B/C (he painted A by hand); wall st
 - 2026-12-15 ~16:45 kurta_boy_pixar (150 mm): Tripo H3.5 task 524ea921-6a4d-4354-8962-87bb2176be28, 70 cr, 440 -> 370. Saint cf327df4 still 'Generating' after ~55 min.
 - 2026-12-15 ~16:50 couple_bust_glasses_saree (130 mm): bindi inpainted, x4 upscale, Tripo H3.5 task a6817c96-0036-40d9-95a5-e5d94008a867, 70 cr, 370 -> 300.
 - 2026-12-15 ~17:10 GLBs saved: kurta boy (80.5 MB, 1.999 M faces), couple bust (78.5 MB, 1.944 M faces). Saint cf327df4 still Generating (~70 min). Krishna r1d worker running.
+- 2026-12-15 ~17:30 saint Tripo cf327df4 failed (~80 min stuck) + refunded; retry multi-view 036cc7d2-4425-43f1-a904-2a10cb18fe9e, 370 -> 300.

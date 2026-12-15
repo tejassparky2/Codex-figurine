@@ -4,3 +4,5 @@ Task id: de7b1f5e-a572-4fa4-9e87-8d0d6c5221d3 (studio.tripo3d.ai/workspace/gener
 2026-12-15 ~16:05 REGENERATE (owner "Yes go ahead with Tripo", art v3 coils): Tripo Studio HD Model, MULTI-VIEW (Front = approved/saint_coils_v3_front.png, Back = approved/saint_coils_v3_back.png), Ultra Mesh, 4K, Remove Lighting, PBR, 2,000,000 polycount.
 Task id: cf327df4-e7ca-4fcf-98d8-ec3914116dca (studio.tripo3d.ai/workspace/generate/cf327df4-e7ca-4fcf-98d8-ec3914116dca), 70 credits, balance 510 -> 440.
 Note: multi-view tab used (the "batch" tab would have made 2 separate models for 140). Model version not shown in the multi-view panel.
+2026-12-15 ~17:30 cf327df4 FAILED: stuck at "Generating" ~80 min, then removed from Assets and REFUNDED (300 -> 370). Lesson: H3.5 multi-view can hang; the single-image H3.5 runs started later (boy, bust) finished in ~5 min.
+RETRY (same inputs + settings, H3.5 multi-view Front+Back): task 036cc7d2-4425-43f1-a904-2a10cb18fe9e, 70 cr, 370 -> 300. If it fails again: fall back to single image (front) H3.5.
