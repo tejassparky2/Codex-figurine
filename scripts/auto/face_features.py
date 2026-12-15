@@ -182,8 +182,8 @@ def face_view(RD, E, P, rgb, det, mp, f, ppm, yaws=(0, -20, 20, -40, 40, -60, 60
 
 
 def face_sane(img, ids, Lm):
-    """MediaPipe also 'finds' faces on hands and knees.  A real face here has (1) the two eyes about level, (2) eyes
-    that differ from the skin round them (white, iris or lash: texture or paint), (3) a nose below the eye line.
+    """MediaPipe also 'finds' faces on hands and knees.  A real face here has (1) the two eyes about level and (2) a
+    nose below the eye line.
     -> (ok, reason)."""
     er, el = Lm[EYE["R"]].mean(0), Lm[EYE["L"]].mean(0)
     iod = np.linalg.norm(er - el)
@@ -191,19 +191,8 @@ def face_sane(img, ids, Lm):
         return False, f"eyes not level ({abs(er[1] - el[1]) / max(iod, 1e-6):.2f} of the eye distance)"
     if (Lm[4][1] - (er[1] + el[1]) / 2) < 0.2 * iod:
         return False, "no nose below the eyes"
-    import colorspace
-    Lab = colorspace.srgb_to_lab(img.reshape(-1, 3)).astype(np.float64).reshape(img.shape)
-    ok = ids >= 0
-    d = []
-    for side in ("R", "L"):
-        op = _poly_mask(img.shape, Lm[EYE[side]]) & ok
-        ring = ndi.binary_dilation(op, iterations=max(int(0.18 * iod), 2)) & ~ndi.binary_dilation(op, iterations=max(int(0.06 * iod), 1)) & ok
-        if op.sum() < 10 or ring.sum() < 10:
-            continue
-        # the eye holds pixels unlike the ring: spread of L inside vs the ring's median
-        d.append(np.percentile(np.abs(Lab[..., 0][op] - np.median(Lab[..., 0][ring])), 90))
-    if d and max(d) < 12:
-        return False, f"eyes look like the skin round them (dL p90 {max(d):.1f})"
+    # tried and DROPPED (2026-12-15): "the eye region must differ from the skin round it" rejected the football son
+    # (a real face with CLOSED painted eyes, dL p90 1.7); the hand on the teal bust already fails at the zoom step
     return True, ""
 
 

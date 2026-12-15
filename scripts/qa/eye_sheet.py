@@ -49,22 +49,34 @@ def lit(part, ids, fr, hexes):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("out"); ap.add_argument("--palette", required=True); ap.add_argument("--report", required=True)
+    ap.add_argument("out"); ap.add_argument("--palette", required=True); ap.add_argument("--report", default=None)
     ap.add_argument("--paint", nargs="+", required=True); ap.add_argument("--ppm", type=float, default=120.0)
     ap.add_argument("--yaws", default="0,-35,35"); ap.add_argument("--parts", default="eyes"); ap.add_argument("--face", type=int, default=0)
     ap.add_argument("--title", default="")
+    ap.add_argument("--spots", nargs="*", default=None, help="body close-ups instead of eyes: name=x,y,z,half_width_mm "
+                    "(no --report needed; view --front-d, --yaws and --elevs; elev > 0 looks UP from below: undersides)")
+    ap.add_argument("--front-d", default="0,1,0", help="view direction of the front camera (mesh frame)")
+    ap.add_argument("--elevs", default="0")
     a = ap.parse_args(argv)
     from PIL import Image, ImageDraw
     import clay_parts as CP
     from qa_az import render as RD
     from qa_az.core import Palette
     hexes = list(Palette.parse(a.palette).hexes)
-    rep = json.loads(Path(a.report).read_text())
-    f = [x for x in rep["faces"] if "landmarks_3d" in x][a.face]
-    lm = f["landmarks_3d"]; d0 = np.asarray(f["view_d"], float); iod = f["iod_mm"]
-    up = np.asarray(f.get("up", [0, 0, 1]), float)
     views = []
-    for part in a.parts.split(","):
+    if a.spots is not None:
+        d0 = np.array([float(x) for x in a.front_d.split(",")]); d0 /= np.linalg.norm(d0); up = np.array([0, 0, 1.0])
+        for sp in a.spots:
+            n_, v_ = sp.split("=", 1); x_ = [float(t) for t in v_.split(",")]
+            views.append((n_, np.array(x_[:3]), x_[3], 0.75 * x_[3]))
+        parts_ = []
+    else:
+        rep = json.loads(Path(a.report).read_text())
+        f = [x for x in rep["faces"] if "landmarks_3d" in x][a.face]
+        lm = f["landmarks_3d"]; d0 = np.asarray(f["view_d"], float); iod = f["iod_mm"]
+        up = np.asarray(f.get("up", [0, 0, 1]), float)
+        parts_ = a.parts.split(",")
+    for part in parts_:
         if part == "eyes":
             for side in ("R", "L"):
                 p = np.array([lm[i] for i in EYE[side] if lm[i] is not None])
@@ -80,8 +92,10 @@ def main(argv=None):
         meshes.append((n, P, RD.EmbreeIds(P.V, P.F)))
     strips = []
     for name, c, hw, hh in views:
-        for yaw in [float(x) for x in a.yaws.split(",")]:
+        for yaw, el in [(float(x), float(e)) for e in a.elevs.split(",") for x in a.yaws.split(",")]:
             d = rot_yaw(d0, yaw, up)
+            if el:
+                d = d + np.tan(np.radians(el)) * up; d /= np.linalg.norm(d)
             tiles = []
             for n, P, E in meshes:
                 ids, fr = RD.ortho(E, P, d, c, hw, hh, a.ppm)
@@ -89,7 +103,7 @@ def main(argv=None):
             W_ = sum(t[1].shape[1] + 4 for t in tiles); H_ = tiles[0][1].shape[0]
             st = Image.new("RGB", (W_, H_ + 18), (255, 255, 255)); dr = ImageDraw.Draw(st); x = 0
             for n, im in tiles:
-                st.paste(Image.fromarray(im), (x, 18)); dr.text((x + 4, 3), f"{n} | {name} yaw {yaw:+.0f} | {a.ppm:.0f} px/mm", fill=(0, 0, 0)); x += im.shape[1] + 4
+                st.paste(Image.fromarray(im), (x, 18)); dr.text((x + 4, 3), f"{n} | {name} yaw {yaw:+.0f} elev {el:+.0f} | {a.ppm:.0f} px/mm", fill=(0, 0, 0)); x += im.shape[1] + 4
             strips.append(st)
     W_ = max(s.width for s in strips)
     top = 22 if a.title else 0

@@ -167,3 +167,21 @@ Work dir W = %TEMP%/claude/s/388240270332/scratchpad/pc (ff3/, zoom5/, bench/rul
 == CHECKPOINT 8, 2026-12-15 morning: account switch ==
 Handoff: docs/perfect_colour/HANDOFF_2026-12-15.md. Cache now also at projects/_perfect_colour_review/cache/,
 work at projects/_perfect_colour_review/work/. Recall harness: scripts/qa/circle_recall/. Next: open list 1-7 there.
+
+== CHECKPOINT 9, 2026-12-15 14:54 (worker "make our tools strong": eyes, brows, eye edges, hair edges) ==
+face_features.py: new parts `wall` (hair wall -> hair, port of face3/hair_wall.py; reproduces face3 on bride_face2:
+  17.3-18.2 vs 17.9 mm2, 1.2 mm2 disagreement) and `corners` (designed eye-corner rule: convex hull of eye paint +
+  clay-snapped landmark corners + pinned lower-lid cubic; white fill + tapered black join).  selftest_spec 34/34.
+WALL FAILED the bench as a default: on accepted paint it repaints mala 97-104 mm2 (sculpted strand ends -> furry
+  hairline) and saree groom 44-70 mm2 (forehead creases, brows/glasses); lean tests (toward/away) do not separate them
+  from the bride's rim (bride 3.8 / 14.6 / 11.4 mm2 at lean -0.7 / 0 / +0.7).  -> `wall` OFF by default, opt-in.
+Running: corner variants A (fill) / B (join 0.6 x 0.42) / C (join 1.0 x 0.45) on saree bride face3, mala, white_tee.
+Next: scripts/qa/face_gate.py (wall rim, corner wedge, brow tail) on the 47 face circles (run_face_gate.py).
+== CHECKPOINT 10, 2026-12-15 15:35 (90 min, worker "make our tools strong") ==
+  Committed 5d894b3: face_features --parts wall (opt-in) / --parts corners (opt-in, --corner-length/--corner-width),
+  face_sane (hand is not a face), scripts/qa/face_gate.py, circle_recall/run_face_gate.py, eye_sheet.py; selftest_spec 35/35.
+  Corner rule fixed after LOOKING at lit sheets: lid sliver (mala), loose join specks + white patch under a Pixar iris
+  (white tee).  Final variant sheets: projects/_perfect_colour_review/work/ff8/corners/eyes_{saree_bride_face3,mala,white_tee}.jpg
+  (v1 = first code, kept).  Bride face3 corner wedges R 0.27 / L 0.47 mm2 -> 0 after A/B/C (gate: only brow_tail left).
+  Gate on bride: face2 FAIL wall+corner+brow, face3 FAIL corner+brow, A/B/C FAIL brow only (0.058/0.042 mm2 roughness).
+  Running: run_face_gate.py on the 47 face circles (29 meshes), then the gate on 12 accepted + 11 face_features outputs.

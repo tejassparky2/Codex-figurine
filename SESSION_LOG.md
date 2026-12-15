@@ -3494,3 +3494,62 @@ Running: bench rule_ff7 (all of the above) on 11 figurines + zoom sheets at 110 
   only slivers on the lower edge, not the corners. The corner skin is lid / caruncle clay (~0.3 mm), not eyeball.
 - Owner sheet renders/face3_compare.jpg (CLEAN-READY vs face3, lit). READY chain prepared: ready/r12_bride_face2.sh
   (run with SRC=bride_face3) after the owner's OK.
+
+### 2026-12-15 ~16:00: "make our tools strong" (owner: "Please make our tools strong so it can work on eyes face eyebrows eyeedges hair edges carefully")
+Worker (Opus), shared scripts only, nothing written into print_ready / accepted meshes, no READY, no slicing.
+- `face_features.py --parts wall` (port of face3/hair_wall.py, reusable): hair label + head frame from the face finder,
+  brows/eyes excluded (0.45 iod round the eye centres, 0.14 iod round brow landmarks), pockets next to kept jewellery
+  filled (sindoor), majority smoothing never eats strands (only faces that were skin change).  Saree bride face2:
+  18.2 mm2 skin -> hair (face3 by the job script 17.9; overlap 16.98).  FAILED as a DEFAULT on the bench: on accepted
+  paint it also takes mala 97-104 mm2 (strand ends -> furry hairline) and saree groom 44-70 mm2 (forehead creases,
+  brows/glasses); a lean test (toward / away from the hair) and the edge-length ratio (bride x1.60, mala x1.15, groom
+  x1.00) do not separate them.  -> OFF by default, opt-in per job; `--wall-lean` kept at 0.
+- `face_features.py --parts corners` (designed corner rule): per eye a rectified grid; corners = landmark corners moved
+  to the deepest clay valley within 0.15 mm; outline = convex hull of eye paint + corners, plus the band under the lash
+  down to one cubic lower lid pinned at both corners (never below the paint where the eye is open); upper outline past
+  the lash end = straight line to the corner (a point, not a block); fill skin -> white (opened 0.05 mm); optional
+  black join along the lower lid (`--corner-length`, `--corner-width` >= 0.4, taper), kept only where it touches the
+  lash/iris black.  selftest_spec 35/35 (new case: wedge 0.283 -> 0.017 mm2, skin in the opening 0.50 -> 0.06, 0
+  changes > 0.3 mm away).
+  Bugs found by LOOKING at the lit sheets (not by numbers): v1 cubic pinned at the lash tips hung the join below the
+  corner; join centred on the lid spilled black under the eye; flat extrapolation made block corners; mala got a white
+  sliver along the whole lower lid (cap 0.05 mm below the paint -> 0); white tee got loose black specks (join must touch
+  the black) and a white patch UNDER the iris (columns whose only white is the sliver below a Pixar iris counted the
+  whole iris as lash -> white tops in the lower half of the column ignored).
+- Corner rule results (`--refine-edge 0 --no-clay-snap`, lit sheets 120 px/mm yaw 0/+-35:
+  `projects/_perfect_colour_review/work/ff8/corners/eyes_{saree_bride_face3,mala,white_tee}.jpg`, first code = `_v1`):
+  saree bride face3 inner wedges R 0.27 / L 0.47 mm2 filled white (outer 0); B join 0.03 mm2/eye, C 0.09-0.11 mm2.
+  mala inner 0.65 / 0.59 mm2 (outer 0); joins B 0.06-0.07, C 0.13-0.16.  white tee (Pixar) nearly a no-op (R outer
+  0.08 mm2, L 0): Pixar eyes are already closed, B/C add a thin black lid tail.  OWNER PICKS A / B / C (not decided).
+  Seen on the sheets: the bride's L inner fill covers the shaded caruncle clay (a grey-white triangle); mala keeps a
+  thin white rim along the lower lid near the inner corner at yaw +-35.
+- `face_sane()`: a face is skipped when its eyes are not level (> 0.35 iod), no nose below the eyes, or the eye regions
+  look like the skin round them (the teal bust's hand).  Used by face_features and face_gate.
+- `scripts/qa/face_gate.py` (wall rim / corner wedge / brow tail) + `circle_recall/run_face_gate.py`: on the 47 owner
+  face circles 24/47 alone (brow 11/12, eye 4/11, hairline 7/22, lash 2/2); old union 40/47, + clay lines 44/47, + face
+  gate 45/47.  FAILED as a pass/fail gate: every face mesh FAILs (27/27), circled spots still flagged on 22/47 AFTER
+  meshes; brow_tail roughness 0.025-0.042 mm2 before vs 0.038-0.071 after (no separation); wall pieces 10-48 mm2 along
+  whole hairlines (one piece, centre + spread hits far circles).  It DOES order the saree bride rounds: face2 FAIL
+  wall + corner + brow, face3 corner + brow, corner A/B/C brow only.  -> report only; next: wall pieces as sample
+  points, brow roughness per mm of outline, thresholds from the accepted set.
+- Brows: no new default.  Brow tails into the hair = existing `--brow-hair-gap` (opt-in).  Gate on accepted paint vs
+  the default face step (sweep stopped at 9 of 23 for the bump work): saree bride acc brow 1 / ff7 1, groom 2 / 1, mala
+  2 / 1, teal 0 / 2 printable brow_tail findings; corner wedges acc 0-3 / ff7 3-4.  The brow measure does not separate
+  (see the circle numbers), so this is NOT evidence either way.
+- face_sane: the "eyes differ from the skin" test was DROPPED: it rejected the football son (closed painted eyes,
+  dL p90 1.7).  Kept: eyes level, nose below the eyes.
+- NEW `scripts/qa/bump_gate.py` (coordinator, after the owner hand-fixed FACE3-STRONGEAR-READY in Orca: bead
+  undersides skin, jagged gold|red, half-skin stud ball, ragged red nails, sawtooth hairline, eye corners = A):
+  BUMP = ONE COLOUR on clay parts (clay_parts crease 25 deg, close 0.10, min 0.15 mm2 -> 384 parts, 108 bumps on the
+  2.27 M-face bride, 5-7 s) + edge TORTUOSITY per label pair (r 0.4 mm).  On bride_face3e (FAIL, 91 printable):
+  1 beads: 31 gold bumps carry a minority (25 printable, 30.7 mm2: skin, green or red), e.g. 3.84 / 2.05 / 2.02 mm2 skin;
+  2 gold|red: 42 % of 214 mm length rough (tau p50 1.24) -> FAIL; 3 stud: R ear ball 2.02 mm2 skin (37 %), L 0.61 ->
+  FAIL; 4 nails: the nail is NOT its own clay part, so the finger parts FAIL as two-colour (red 1.9-9.5 mm2 each) but the
+  nail edge tortuosity (skin|red inside bumps 26 % rough) PASSES: ragged nails are not measured properly yet;
+  5 hairline (skin | largest hair body): 36 % of 113 mm rough (tau p50 1.16) -> FAIL.  Baseline = the designed eye edge
+  skin|white 19 % rough: the margin is thin (mesh edges 0.12 mm).  A line-fit roughness was tried first and FAILED
+  (every bead outline is "rough" from curvature).
+  `--fix OUT.npz` (gold bumps: skin -> gold inside the clay part only): 4115 faces / 12.5 mm2 in 88 bumps.  Lit sheets
+  `projects/_perfect_colour_review/work/ff8/bump/bump_{necklace,stud_nails}.jpg` (80 px/mm, yaw 0/+-40|60, elev 0/35):
+  R stud ball half skin -> all gold; finger ring half skin -> all gold; most pale necklace beads -> gold, a few pale
+  beads remain on the back strand seen from below (not split from the neck skin by a crease); nails unchanged.

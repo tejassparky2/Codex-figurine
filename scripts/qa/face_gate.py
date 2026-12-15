@@ -13,6 +13,14 @@ The faces are found with MediaPipe on the texture (frgb / rgb) when the npz has 
 usage: python scripts/qa/face_gate.py MESH.npz --palette "skin=#..,black=#..,white=#..,..." [--out F.json]
            [--wall-min 0.25] [--corner-min 0.04] [--brow-min 0.04]
 Exit 1 when any finding is printable (FAIL).  Findings carry `at` (mm, mesh frame), `area_mm2`, `spread_mm`, `type`.
+
+STATUS 2026-12-15: REPORT ONLY, not a pass/fail gate yet.  On the 47 owner face circles it hits 24/47 (brow 11/12, eye
+4/11, hairline 7/22, lash 2/2); with the old checks + clay lines 45/47 (was 44/47).  But it FAILS every figurine with a
+face (27/27 circle meshes): brow_tail fires on almost every brow (0.025-0.07 mm2, fixed brows not lower than circled
+ones) and hair_wall_rim finds 10-48 mm2 along whole hairlines of the gown couple and football (one big piece whose
+centre + spread "hits" circles far away).  It DOES separate the saree bride rounds: face2 (wall + corners + brows) ->
+face3 (corners + brows) -> corner rule A/B/C (brows only).  Next: wall pieces as sample points (not one centre),
+brow roughness per mm of outline, thresholds calibrated on the accepted set.
 """
 from __future__ import annotations
 
