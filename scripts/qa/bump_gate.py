@@ -109,6 +109,10 @@ def main(argv=None):
     ap.add_argument("--fix", help="write a fixed npz: in every bump whose majority is in --fix-majority, faces of the "
                     "labels in --fix-from take the majority (the clay part is the protection: nothing outside it changes)")
     ap.add_argument("--fix-majority", default="gold"); ap.add_argument("--fix-from", default="skin")
+    ap.add_argument("--fix-beads", type=float, default=0.0, help="also turn a whole SMALL bump (<= this mm2) to the "
+                    "--fix-majority label when it already carries >= --bead-share of it and >= 20 %% of its border touches "
+                    "parts of that label (a bead painted mostly skin among gold beads); 0 = off")
+    ap.add_argument("--bead-share", type=float, default=0.25)
     ap.add_argument("--pairs", default="", help="label pairs to score, e.g. skin:black,gold:red (default: all present)")
     a = ap.parse_args(argv)
     import clay_parts as CP
@@ -191,6 +195,20 @@ def main(argv=None):
         inb = np.isin(part, tgt)
         ch = inb & np.isin(L, ff)
         L2 = L.copy(); L2[ch] = B["maj"][part[ch]]
+        if a.fix_beads > 0 and fm:
+            g = fm[0]; Ee = P.edges(); fa_, fb_ = Ee["fa"], Ee["fb"]
+            el_ = np.linalg.norm(P.V[Ee["e"][:, 0]] - P.V[Ee["e"][:, 1]], axis=1)
+            pa, pb = part[fa_], part[fb_]; dd = pa != pb
+            npart = len(B["area"])
+            gpart = B["maj"] == g                                 # gold parts (bumps or the strand body)
+            bl = np.bincount(np.r_[pa[dd], pb[dd]], np.r_[el_[dd], el_[dd]], npart)
+            gl = np.bincount(np.r_[pa[dd], pb[dd]], np.r_[el_[dd] * gpart[pb[dd]], el_[dd] * gpart[pa[dd]]], npart)
+            gsh = B["H"][:, g] / np.maximum(B["area"], 1e-12)
+            beads = np.flatnonzero(B["is_bump"] & (B["maj"] != g) & (B["area"] <= a.fix_beads) & (gsh >= a.bead_share)
+                                   & (gl >= 0.2 * np.maximum(bl, 1e-12)))
+            chb = np.isin(part, beads) & np.isin(L2, ff)
+            L2[chb] = g; ch = ch | chb
+            print(f"  fix beads: {len(beads)} small bumps -> {names[g]} ({float(P.area[chb].sum()):.2f} mm2)")
         z = dict(np.load(a.mesh)); z["l"] = L2.astype(z["l"].dtype) if "l" in z else L2
         np.savez_compressed(a.fix, **z)
         print(f"  fix: {int(ch.sum())} faces ({float(P.area[ch].sum()):.2f} mm2) in {len(tgt)} bumps -> majority; {a.fix}")

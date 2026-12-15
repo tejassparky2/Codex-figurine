@@ -3553,3 +3553,9 @@ Worker (Opus), shared scripts only, nothing written into print_ready / accepted 
   `projects/_perfect_colour_review/work/ff8/bump/bump_{necklace,stud_nails}.jpg` (80 px/mm, yaw 0/+-40|60, elev 0/35):
   R stud ball half skin -> all gold; finger ring half skin -> all gold; most pale necklace beads -> gold, a few pale
   beads remain on the back strand seen from below (not split from the neck skin by a crease); nails unchanged.
+  v2 `--fix-beads 4` (a small bump <= 4 mm2 with >= 25 % gold and >= 20 % of its border on gold parts -> all gold):
+  +3 beads (2.68 mm2), sheet `.../bump/bump_fix2.jpg`: 2 of the 4 pale beads on the upper strand turn gold, a row of
+  pale beads stays (skin-majority, little gold, border on other pale beads); the pale strip along the wrist bangle stays.
+  Tried: crease 15 / 18 deg (1194 / 827 parts): the nails still do not become their own parts.
+  face_gate on face3e: corners R 0.39 / L 0.22 mm2 (printable); temple wall pieces 0.06-0.11 mm2 (NOT printable: class
+  5b "skin under strand edges" is not caught at the 0.25 limit).
