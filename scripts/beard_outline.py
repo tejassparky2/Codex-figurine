@@ -20,6 +20,17 @@ Spec:
   "pairs": [["cheek_L", "cheek_R"]],                                            # optional, report only
   "regions": [{"name": "cheek_L", "from": 0, "to": 1, "curve": [[u,v],..], "close": [[u,v],..]},
               {"name": "cheek_R", "from": 0, "to": 1, "mirror_of": "cheek_L"}]}
+Other region forms (2026-12-16, couple bust r3i: brows, lash clumps, hairline, saree band):
+  "from": 3 or [0, 2]            one label or several;
+  "polygon": [[u,v],..]          straight polygon, no spline;
+  "curve" without "close"        closed spline through all points (a brow outline);
+  "curve" + "offset": D          band D mm wide beside an open spline (D > 0 = left of the travel direction, v up):
+                                 a two-sided designed line = two regions on the same curve, +D one label, -D the other;
+  "invert_of": NAME, "box": [u0,u1,v0,v1]   everything in the box outside region NAME (old paint outside a new outline).
+  "reach": 0.15                  per-region reach (small = only the visible faces; use it where another surface lies
+                                 close behind, e.g. a glasses rim on the temple: reach 0.5 painted a 0.5 mm2 blot there);
+  "cut": true                    cut the triangles along this region's outline first (face_trace.cut_split, watertight), for
+                                 coarse meshes (hair, clothes, glasses: triangles of 0.2-1 mm give saw teeth without it).
 usage: beard_outline.py IN.npz SPEC.json OUT.npz [--protect MASK.npy] [--sheet OUT.jpg] [--dry]
        (npz keys v, f, l; every other key is copied; no triangle is cut: use csmooth / edge_cut after when the
         triangles are coarser than ~0.1 mm)"""
@@ -101,21 +112,36 @@ def resolve(spec, hm):
             s = byname[r["mirror_of"]]
             r["curve"] = mirror_uv(s["curve"], hm, cam, window, ppm, spec["mirror"]).tolist()
             r["close"] = mirror_uv(s["close"], hm, cam, window, ppm, spec["mirror"]).tolist() if s.get("close") else []
-        edge = spline(r["curve"], closed=not r.get("close"))
-        r["edge"] = edge
-        r["poly"] = np.vstack([edge, np.asarray(r["close"], float)]) if r.get("close") else edge
+        if "invert_of" in r:
+            r["edge"] = np.zeros((0, 2)); r["poly"] = None; r["curve"] = []
+        elif "polygon" in r:
+            r["poly"] = np.asarray(r["polygon"], float); r["edge"] = np.vstack([r["poly"], r["poly"][:1]]); r["curve"] = r["polygon"]
+        elif "offset" in r:
+            edge = spline(r["curve"]); t = np.gradient(edge, axis=0); t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-12)
+            nl = np.stack([-t[:, 1], t[:, 0]], 1)                      # left of travel
+            r["edge"] = edge; r["poly"] = np.vstack([edge, (edge + float(r["offset"]) * nl)[::-1]])
+        else:
+            edge = spline(r["curve"], closed=not r.get("close"))
+            r["edge"] = edge if r.get("close") else np.vstack([edge, edge[:1]])
+            r["poly"] = np.vstack([edge, np.asarray(r["close"], float)]) if r.get("close") else edge
         out.append(r)
     return out
 
 
 def masks(regs, shape, window, ppm):
     from PIL import Image, ImageDraw
-    out = []
+    out = {}
     for r in regs:
+        if r["poly"] is None: continue
         im = Image.new("L", (shape[1], shape[0]), 0)
         ImageDraw.Draw(im).polygon([tuple(p) for p in (uv2px(r["poly"], window, ppm) + 0.5)], fill=1)
-        out.append(np.array(im, bool))
-    return out
+        out[r["name"]] = np.array(im, bool)
+    for r in regs:
+        if r["poly"] is None:
+            b = np.zeros(shape, bool); p = uv2px(np.array([[r["box"][0], r["box"][3]], [r["box"][1], r["box"][2]]], float), window, ppm) + 0.5
+            b[max(int(p[0, 1]), 0):max(int(p[1, 1]), 0), max(int(p[0, 0]), 0):max(int(p[1, 0]), 0)] = True
+            out[r["name"]] = b & ~out[r["invert_of"]]
+    return [out[r["name"]] for r in regs]
 
 
 def mirror_report(spec, regs, hm):
@@ -124,6 +150,7 @@ def mirror_report(spec, regs, hm):
     cam, window, ppm = spec["camera"], spec["window"], spec["ppm"]
     byname = {r["name"]: r for r in regs}; rep = {}
     for a, b in spec.get("pairs", []):
+        if a not in byname or b not in byname: continue
         ea = mirror_uv(byname[a]["edge"], hm, cam, window, ppm, spec["mirror"]); eb = byname[b]["edge"]
         d1, _ = cKDTree(ea).query(eb); d2, _ = cKDTree(eb).query(ea)
         rep[f"{a}|{b}"] = {"mean_mm": round(float(np.r_[d1, d2].mean()), 3), "max_mm": round(float(max(d1.max(), d2.max())), 3)}
@@ -146,11 +173,11 @@ def apply(V, F, L, spec, protect=None, log=print):
     L = np.asarray(L).copy(); L0 = L.copy(); info = {"regions": {}}
     prot = np.zeros(len(F), bool) if protect is None else np.asarray(protect, bool)
     for r, m in zip(regs, ms):
-        cand = sel[(L0[sel] == r["from"]) & ~prot[sel]]
+        cand = sel[np.isin(L0[sel], np.atleast_1d(r["from"])) & ~prot[sel]]
         # only faces whose projection is near the region (cheap prefilter)
-        e = r["poly"]; cand = cand[(u[cand] > e[:, 0].min() - reach) & (u[cand] < e[:, 0].max() + reach) &
+        e = r["poly"] if r["poly"] is not None else np.array([[r["box"][0], r["box"][2]], [r["box"][1], r["box"][3]]], float); cand = cand[(u[cand] > e[:, 0].min() - reach) & (u[cand] < e[:, 0].max() + reach) &
                                    (v[cand] > e[:, 1].min() - reach) & (v[cand] < e[:, 1].max() + reach)]
-        d, k = tree.query(C[cand], distance_upper_bound=reach, workers=-1)
+        d, k = tree.query(C[cand], distance_upper_bound=float(r.get("reach", reach)), workers=-1)
         hit = np.isfinite(d); inside = np.zeros(len(cand), bool); inside[hit] = m[ii[k[hit]], jj[k[hit]]]
         ch = cand[inside]; L[ch] = r["to"]
         info["regions"][r["name"]] = {"faces": int(len(ch)), "mm2": round(float(A[ch].sum()), 3),
@@ -160,6 +187,44 @@ def apply(V, F, L, spec, protect=None, log=print):
         info["mirror"] = mirror_report(spec, regs, hm)
     info["changed_mm2"] = round(float(A[L != L0].sum()), 3)
     return L, info, regs, (hm, ids, sel)
+
+
+def apply_cut(V, F, arrays, spec, protect=None, log=print):
+    """Like apply, but regions with "cut": true first split the triangles along their outline.
+    arrays = dict of per-face arrays (must hold "l").  -> (V, F, arrays, info, regs, ras)."""
+    from scipy import ndimage as ndi
+    from scipy.spatial import cKDTree
+    from face_trace import cut_split
+    arrays = dict(arrays)
+    if protect is not None: arrays["__protect"] = np.asarray(protect, bool)
+    cuts = [r["name"] for r in spec["regions"] if r.get("cut")]
+    ncut = 0
+    if cuts:
+        cam, window, ppm = spec["camera"], spec["window"], spec["ppm"]; reach = float(spec.get("reach", 0.5))
+        o, R, U, N = (np.asarray(cam[k], float) for k in ("origin", "right", "up", "normal"))
+        C = V[F].mean(1); u = (C - o) @ R; v = (C - o) @ U
+        sel = np.flatnonzero((u > window[0] - 1) & (u < window[1] + 1) & (v > window[2] - 1) & (v < window[3] + 1))
+        hm, ids = raster(V, F[sel], cam, window, ppm); ok = ids >= 0
+        regs = resolve(spec, hm); ms = masks(regs, hm.shape, window, ppm)
+        ii, jj = np.nonzero(ok)
+        S = o + ((jj + 0.5) / ppm + window[0])[:, None] * R + (window[3] - (ii + 0.5) / ppm)[:, None] * U + hm[ii, jj][:, None] * N
+        tree = cKDTree(S)
+        for r, m in zip(regs, ms):
+            if r["name"] not in cuts: continue
+            sd = ndi.gaussian_filter((ndi.distance_transform_edt(~m) - ndi.distance_transform_edt(m)).astype(np.float64), 1.0) / ppm
+            q = V - o; pu = (q @ R - window[0]) * ppm - 0.5; pv = (window[3] - q @ U) * ppm - 0.5
+            near = (pu > 1) & (pu < hm.shape[1] - 2) & (pv > 1) & (pv < hm.shape[0] - 2)
+            sv = np.full(len(V), np.nan); idx = np.flatnonzero(near)
+            val = ndi.map_coordinates(sd, [pv[idx], pu[idx]], order=1)
+            band = np.abs(val) < float(r.get("cut_band", 0.8)); idx = idx[band]; val = val[band]
+            d, _ = tree.query(V[idx], distance_upper_bound=reach, workers=-1); good = np.isfinite(d)
+            sv[idx[good]] = val[good]
+            keys = list(arrays); V, F, arrs, n = cut_split(V, F, sv, [arrays[k] for k in keys]); arrays = dict(zip(keys, arrs)); ncut += n
+            log(f"  cut {r['name']}: {n} triangles split")
+    prot = arrays.pop("__protect", None)
+    L, info, regs, ras = apply(V, F, arrays["l"].astype(np.int64), spec, prot, log)
+    arrays["l"] = L.astype(arrays["l"].dtype); info["cut_triangles"] = int(ncut)
+    return V, F, arrays, info, regs, ras
 
 
 def sheet(V, F, L_before, L_after, spec, regs, ras, path, palette=None, zoom=1):
@@ -184,9 +249,10 @@ def sheet(V, F, L_before, L_after, spec, regs, ras, path, palette=None, zoom=1):
         d = ImageDraw.Draw(im)
         if draw:
             for r in regs:
+                if not len(r["edge"]): continue
                 e = (uv2px(r["edge"], window, ppm) + 0.5) * zoom
                 d.line([tuple(p) for p in e], fill=(255, 220, 0), width=max(2, zoom))
-                for p in (uv2px(np.asarray(r["curve"], float), window, ppm) + 0.5) * zoom:
+                for p in (uv2px(np.asarray(r["curve"], float).reshape(-1, 2), window, ppm) + 0.5) * zoom:
                     d.ellipse((p[0] - 3, p[1] - 3, p[0] + 3, p[1] + 3), outline=(255, 0, 0))
         d.rectangle((0, 0, 8 + 7 * len(nm), 16), fill=(255, 255, 255)); d.text((4, 3), nm, fill=(200, 0, 0))
         tiles.append(im)
@@ -207,11 +273,17 @@ def main():
         i = a.index("--sheet"); sh = a[i + 1]; a = a[:i] + a[i + 2:]
     dry = "--dry" in a; a = [x for x in a if x != "--dry"]
     z = dict(np.load(a[0])); spec = json.load(open(a[1]))
-    V = z["v"].astype(float); F = z["f"].astype(np.int64); L0 = z["l"].astype(np.int64)
-    L, info, regs, ras = apply(V, F, L0, spec, prot)
-    if sh: sheet(V, F, L0, L, spec, regs, ras, sh, zoom=int(spec.get("sheet_zoom", 1)))
+    V = z["v"].astype(float); F = z["f"].astype(np.int64); L0 = z["l"].astype(np.int64); nf = len(F)
+    per_face = {k: z[k] for k in z if k not in ("v", "f") and len(z[k]) == nf}
+    V2, F2, arrs, info, regs, ras = apply_cut(V, F, per_face, spec, prot)
+    if sh:
+        Lb = L0
+        if len(F2) != nf:                      # before-labels on the cut mesh: nearest old centroid
+            from scipy.spatial import cKDTree
+            _, j = cKDTree(V[F].mean(1)).query(V2[F2].mean(1), workers=-1); Lb = L0[j]
+        sheet(V2, F2, Lb, arrs["l"].astype(np.int64), spec, regs, ras, sh, zoom=int(spec.get("sheet_zoom", 1)))
     if not dry:
-        z["l"] = L.astype(z["l"].dtype); np.savez(a[2], **z)
+        z.update(arrs); z["v"] = V2.astype(z["v"].dtype); z["f"] = F2.astype(z["f"].dtype); np.savez(a[2], **z)
     json.dump(info, open(a[2] + ".json", "w"), indent=1); print(json.dumps(info))
 
 

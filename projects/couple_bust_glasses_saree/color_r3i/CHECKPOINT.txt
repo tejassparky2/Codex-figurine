@@ -1,0 +1,7 @@
+r3i checkpoint (~45 min): all 10 circles probed in ortho cameras (work/pb_*.png, z_*.png; tools/i0_probe.py).  Decisions:
+bride 1 brow = designed closed outline on the sculpted brow; 2 + 4 lash clumps = solid envelope through the spike tips, white wedge on
+the lower lid -> skin; 3 hairline + 6 jaw/hair = one spline, hair side black, skin side skin; 5 teeth end trimmed to the clay tooth edge;
+B7 = saree edge band (painted skin, is cloth) -> purple, skin streak on the shoulder fold -> purple, orange tail sliver -> purple.
+groom G1 = rim inner wall seen through the lens (skin + black sliver) -> black, quad above the rim -> black; G2 brow = mirror of the
+viewer-left brow top edge; G3 lip corner spur + bump -> black along one smooth upper lip line.
+Next: extend scripts/beard_outline.py (label lists, offset bands, invert_of), specs, apply, renders, gates.

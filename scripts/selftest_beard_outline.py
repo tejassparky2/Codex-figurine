@@ -85,6 +85,42 @@ def main():
     # hidden walls: 0.2 mm behind is labelled (no skin seam from the side), 2 mm behind is not
     check("hidden wall 0.2 mm behind the surface is painted too", Ap[ch & (layer == 1) & (C[:, 0] < 0)].sum() > 0.9 * exp)
     check("surface 2 mm behind is not touched", not ch[layer == 2].any())
+    # 2026-12-16 region forms: label list, straight polygon, offset band, invert_of, per-region reach, cut
+    Lw = L.copy()
+    spec3 = dict(spec); spec3["regions"] = [
+        {"name": "P", "from": [0, 2], "to": 1, "polygon": [[5, 3.0], [7, 3.0], [7, 4.5], [5, 4.5]]},
+        {"name": "B", "from": 0, "to": 3, "offset": 0.5, "curve": [[-8, 6.0], [-6, 6.4], [-4, 6.0]]},
+        {"name": "O", "from": 0, "to": 4, "curve": [[0, 6.0], [1, 7.0], [2, 6.0], [1, 5.0]]},
+        {"name": "Oout", "from": 0, "to": 5, "invert_of": "O", "box": [-1, 3, 4.6, 7.4]}]
+    L3, info3, regs3, _ = bo.apply(V, F, Lw, spec3, log=lambda *a: None)
+    fP = f0 & (np.abs(C[:, 0] - 6) < 0.9) & (np.abs(C[:, 2] - 3.75) < 0.65)
+    check("label list: skin AND white inside a straight polygon change", np.all(L3[fP] == 1) and (Lw[fP] == 2).any())
+    bandA = Ap[(L3 == 3) & f0].sum(); pa = poly_area(regs3[1]["poly"])
+    ln = np.linalg.norm(np.diff(regs3[1]["edge"], axis=0), axis=1).sum()
+    check("offset band: painted area = band polygon within 5 % (9 mm perimeter x half a face), about length x width", abs(bandA - pa) / pa < 0.05 and abs(pa - ln * 0.5) / (ln * 0.5) < 0.10, (round(bandA, 3), round(pa, 3), round(ln * 0.5, 3)))
+    cb = C[(L3 == 3) & f0]; check("offset band lies on the left of the travel direction (above a left-to-right curve)", cb[:, 2].min() > 5.9)
+    inO = Ap[(L3 == 4) & f0].sum(); outO = Ap[(L3 == 5) & f0].sum()
+    check("closed spline + invert_of fill the box exactly once", abs(inO + outO - 4 * 2.8) / 11.2 < 0.02 and inO > 1 and outO > 1, (round(inO, 3), round(outO, 3)))
+    spec4 = dict(spec); spec4["regions"] = [dict(spec["regions"][0], reach=0.05)]
+    L4, _, _, _ = bo.apply(V, F, L, spec4, log=lambda *a: None)
+    check("per-region reach 0.05: the wall 0.2 mm behind stays", not (L4 != L)[layer == 1].any() and (L4 != L)[layer == 0].any())
+    # cut: a coarse sheet gets a smooth edge and stays watertight (same boundary edge count)
+    Vc, Fc = sheet_mesh(step=0.5); Lc = np.zeros(len(Fc), np.int64); Cc = Vc[Fc].mean(1); Lc[Cc[:, 2] < 3.0] = 1
+    spec5 = dict(spec); spec5["regions"] = [dict(spec["regions"][0], cut=True, cut_band=1.0)]
+    def bedges(Fx):
+        e = np.sort(np.concatenate([Fx[:, [0, 1]], Fx[:, [1, 2]], Fx[:, [2, 0]]]), 1); _, c = np.unique(e[:, 0] * (Fx.max() + 1) + e[:, 1], return_counts=True)
+        return int((c == 1).sum()), int((c > 2).sum())
+    V5, F5, arr5, info5, regs5, _ = bo.apply_cut(Vc, Fc, {"l": Lc, "tag": np.arange(len(Fc))}, spec5, log=lambda *a: None)
+    b0, b1 = bedges(Fc), bedges(F5)
+    check("cut splits triangles and keeps every per-face array", info5["cut_triangles"] > 0 and len(arr5["tag"]) == len(F5) == len(arr5["l"]))
+    check("cut mesh has no new open or non-manifold edge inside (boundary grows only on the sheet border)", b1[1] == 0 and b1[0] <= b0[0] + 8, (b0, b1))
+    C5 = V5[F5].mean(1); ch5 = (arr5["l"] == 1) & (Lc[arr5["tag"]] == 0)
+    N5 = np.cross(V5[F5[:, 1]] - V5[F5[:, 0]], V5[F5[:, 2]] - V5[F5[:, 0]]); got5 = 0.5 * np.abs(N5[:, 1])[ch5].sum()
+    Lu, _, _, _ = bo.apply(Vc, Fc, Lc, dict(spec, regions=[spec["regions"][0]]), log=lambda *a: None)
+    Nc = np.cross(Vc[Fc[:, 1]] - Vc[Fc[:, 0]], Vc[Fc[:, 2]] - Vc[Fc[:, 0]]); gotu = 0.5 * np.abs(Nc[:, 1])[Lu != Lc].sum()
+    exp5 = poly_area(regs5[0]["poly"]) - poly_area(np.array([[-8, 3.0], [-4, 3.0], [-4, 2.5], [-8, 2.5]]))
+    check("with the cut the painted area matches the outline (coarse mesh): error < 3 %, uncut error larger",
+          abs(got5 - exp5) / exp5 < 0.03 and abs(gotu - exp5) > abs(got5 - exp5), (round(got5, 3), round(gotu, 3), round(exp5, 3)))
     print(f"selftest_beard_outline: {ok_n} passed, {len(bad)} failed"); sys.exit(1 if bad else 0)
 
 
