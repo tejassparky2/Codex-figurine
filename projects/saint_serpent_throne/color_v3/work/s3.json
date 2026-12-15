@@ -1,0 +1,21 @@
+{
+ "serpent": {
+  "orange": 1557.1,
+  "white": 1306.8,
+  "black": 22018.4
+ },
+ "pot": {
+  "gold": 520.8
+ },
+ "base": {
+  "brown": 8869.2
+ },
+ "saint": {
+  "skin": 7023.3,
+  "orange": 8219.1,
+  "red": 2677.9,
+  "white": 1003.6,
+  "black": 10.3,
+  "brown": 3365.9
+ }
+}

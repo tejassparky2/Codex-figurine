@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\tejas\Documents\figurines\projects\saint_serpent_throne\color_v3\work\r2_eyes.py", line 152, in <module>
+    rep.setdefault("eyes", []); rep["eyes"].append(outer_almond(ctr)); continue
+                                                   ~~~~~~~~~~~~^^^^^
+  File "C:\Users\tejas\Documents\figurines\projects\saint_serpent_throne\color_v3\work\r2_eyes.py", line 96, in outer_almond
+    io = np.argmax(-side * px); ii_ = np.argmax(side * px)    # outer tip, inner end of the rims
+  File "C:\Users\tejas\.venvs\e3d\Lib\site-packages\numpy\_core\fromnumeric.py", line 1352, in argmax
+    return _wrapfunc(a, 'argmax', axis=axis, out=out, **kwds)
+  File "C:\Users\tejas\.venvs\e3d\Lib\site-packages\numpy\_core\fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+ValueError: attempt to get argmax of an empty sequence

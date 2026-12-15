@@ -1,0 +1,20 @@
+saint cleanup: protected: 18,608 faces in 2 boxes
+specks pass 1: 1 patches, 0.52 mm2
+specks pass 2: 0 patches, 0.00 mm2
+wrote clean_saint.npz: 0.5 mm2 changed; per label (mm2): {0: 10589, 1: 18373, 2: 2680, 3: 1050, 4: 10, 5: 0, 6: 14322}
+ 
+saint autocheck: round 0: 291 findings {'strand': 128, 'island': 147, 'jaggy': 16}, 0 faces changed, 92 s
+findings in the last round: 291
+ C:\Users\tejas\.venvs\e3d\Lib\site-packages\numpy\lib\_function_base_impl.py:1541: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+
+serpent cleanup: protected: 0 faces in 0 boxes
+specks pass 1: 4 patches, 1.46 mm2
+specks pass 2: 0 patches, 0.00 mm2
+wrote clean_serpent.npz: 1.5 mm2 changed; per label (mm2): {0: 0, 1: 1961, 2: 0, 3: 1384, 4: 39515, 5: 0, 6: 0}
+ 
+serpent autocheck: round 0: 668 findings {'strand': 235, 'island': 386, 'jaggy': 47}, 0 faces changed, 88 s
+findings in the last round: 668
+ C:\Users\tejas\.venvs\e3d\Lib\site-packages\numpy\lib\_function_base_impl.py:1541: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+

@@ -1,0 +1,30 @@
+{
+ "_doc": "saint_serpent_throne saint (s4_cleanup.py). Labels 0 skin 1 orange 2 red 3 white 4 black 5 gold 6 brown; 150 mm, front -Y.",
+ "n_labels": 7,
+ "protect_boxes": [
+  [
+   -8.8,
+   0.3,
+   113.5,
+   120.5
+  ],
+  [
+   -0.3,
+   8.8,
+   113.5,
+   120.5
+  ]
+ ],
+ "specks": {
+  "mm2": 0.5,
+  "face_mm2": 1.0,
+  "face_boxes": [
+   [
+    -14,
+    14,
+    95,
+    131
+   ]
+  ]
+ }
+}

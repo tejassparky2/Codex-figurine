@@ -1,0 +1,7 @@
+{'serpent_seed_mm2': 24879.8, 'pot_seed_mm2': 476.1} 3s
+M status Error.NoError vol 475192.5
+R serpent Error.NoError 613434 489001.6 148s
+serpent {"faces": 1154054, "volume_mm3": 205413.7, "bodies_volumes": [205413.75], "n_bodies": 1, "cap_faces": 224465, "cap_mm2": 17977.7, "topology": {"open_edges": 0, "non_manifold_edges": 0, "bodies": 1}, "bbox": [[-52.57, -6.71, 8.93], [52.55, 33.21, 150.0]]}
+pot {"faces": 65706, "volume_mm3": 2420.6, "bodies_volumes": [2420.57], "n_bodies": 1, "cap_faces": 14825, "cap_mm2": 777.5, "topology": {"open_edges": 0, "non_manifold_edges": 0, "bodies": 1}, "bbox": [[-43.45, -16.74, 45.74], [-25.27, 4.29, 63.89]]}
+saint {"faces": 1183022, "volume_mm3": 215944.9, "bodies_volumes": [215944.88], "n_bodies": 1, "cap_faces": 234078, "cap_mm2": 24723.3, "topology": {"open_edges": 0, "non_manifold_edges": 0, "bodies": 1}, "bbox": [[-52.58, -33.21, 8.0], [52.6, 29.53, 130.03]]}
+base {"faces": 94002, "volume_mm3": 51413.3, "bodies_volumes": [51413.25], "n_bodies": 1, "cap_faces": 1387, "cap_mm2": 6413.7, "topology": {"open_edges": 0, "non_manifold_edges": 0, "bodies": 1}, "bbox": [[-52.81, -32.08, 0.0], [52.81, 29.76, 8.0]]}

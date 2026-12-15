@@ -1,0 +1,23 @@
+saint v3 colour round - worker progress note 2026-12-15 18:11 (start 18:04; the 25-min checkpoint follows below)
+- Scripts copied work/ -> color_v3/work/ (paths only: ../../../../scripts, tools/rv.py ROOT parents[4], s0 -> models/saint_coils_v3_textured.glb).
+- s0: 1,991,112 faces / 995,510 verts welded, 0 open edges, 0 non-manifold, 1 body; bbox 105.6 x 66.4 x 150.0 mm; median edge 0.24 mm.
+- s1 seeds: skin 19.2k (plinth texture reads skin-rust: s3 allowed sets fix it: brown only below the seat top), orange 10.2k,
+  red 2.7k, white 2.3k, black 22.0k mm2; pot texture is yellow-orange (gold only by the part, as r1).
+- Measured on the new mesh: pot axis (-35.6, -8.0) r 5.1 at z 59, knob top z 63.8 (pot is now FRONT-left on the knee, not behind);
+  slab cross-section 6513 mm2 to z 7.5, falls at 8-9 (rounded edge); hem bottoms z 8.63 (orange) / 8.74 (red); coil bottoms z 9.15;
+  seat block top ~z 27; eyes x -4.5 / +4.0, z ~117.7 (same place as r1, r1 eye boxes reused).
+- s2 split running: ZC 8.0, serpent Voronoi box x +-54, y +-34, z 9..151.5 (h 0.5: coils wrap the sides), pot box round the new axis.
+- Next: s3 labels (brown z < 28), s4 cleanup, s7, eyes r2_eyes --outer --groove 1.2, lap, smooth, glue (s9 / glue_fit --slide), s5 plan, renders.
+
+25-min CHECKPOINT 2026-12-15 18:27 (start 18:04)
+- s2 v1 (r1 rule, colour components) FAILED: the neck stripes + hood-top crescents joined the robe drape's orange
+  component at his left shoulder -> 1,004 mm2 orange of the hoods went to the SAINT part; saint|serpent glue face
+  22,000 mm2 (r1 2,133). Kept in work/v1/ (not used).
+- NEW s2a_serp.py (job code): serpent|saint SURFACE seeds by a 2-label min-cut: big black (>= 20 mm2) -> serpent,
+  skin/red/brown components >= 20 mm2 -> saint, orange/white free + weak priors (serpent in the hood zone when nearer the
+  black than skin/red, saint elsewhere), creases cheap. 5 tries (a: white only; b: skin/red specks in the stripes pulled
+  them to the saint; c: robe at his back sides went serpent; d/e/f zone fixes): f = all 7 hoods' stripes + crescents +
+  back rims on the serpent, robe at the back sides on the saint (look/seed.jpg). Serpent surface 24,880 mm2.
+- s2 v2 running (Voronoi from these seeds, y -10..34, h 0.5; pot extra bodies returned to the saint).
+- Next: s3 labels, s4 cleanup, s7, face (r2_eyes --outer --groove 1.2 with the new pupil centres), lap, smooth, glue
+  check (overlap + slide), s5 plan, r5 renders. Risk: time box (split takes ~9 min per run).

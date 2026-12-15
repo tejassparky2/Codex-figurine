@@ -1,0 +1,14 @@
+{
+ "face_white_skin": {
+  "changed_mm2": 1.957
+ },
+ "pupil_black_white": {
+  "changed_mm2": 0.349
+ },
+ "namam_orange_skin": {
+  "changed_mm2": 0.706
+ },
+ "lap_orange_skin": {
+  "changed_mm2": 6.278
+ }
+}

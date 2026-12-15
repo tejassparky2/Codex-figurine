@@ -1,0 +1,11 @@
+{
+ "kappa": 0.35,
+ "grow_mm": 4.0,
+ "orange_to_skin_mm2": 161.53,
+ "iterations": 87,
+ "concave_faces_in_box_pct": 31.9,
+ "finger_crease_strips_to_skin_mm2": 8.39,
+ "crease_slivers_to_skin_mm2": 17.322,
+ "total_orange_to_skin_mm2": 178.85,
+ "skin_to_orange_mm2": 0.0
+}

@@ -1,0 +1,25 @@
+{
+ "raw_faces": 1991112,
+ "faces": 1991112,
+ "verts": 995510,
+ "degenerate_dropped": 0,
+ "topology": {
+  "open_edges": 0,
+  "non_manifold_edges": 0,
+  "bodies": 1
+ },
+ "bbox_mm": [
+  [
+   -52.81,
+   -33.21,
+   0.0
+  ],
+  [
+   52.81,
+   33.21,
+   150.0
+  ]
+ ],
+ "scale": 150.0,
+ "edge_median_mm": 0.2423
+}

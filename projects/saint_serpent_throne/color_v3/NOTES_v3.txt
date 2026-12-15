@@ -1,0 +1,48 @@
+saint_serpent_throne v3 colour round (r5 renders) - worker notes 2026-12-15 18:04-18:50. Renders only: no export, no READY, no slice.
+Input models/saint_coils_v3_textured.glb (Tripo 036cc7d2, sha1 c3456338). Chain: run_v3.sh (cwd work/). Scripts = work/ r1-r4 copies,
+paths and numbers changed only; NEW job code: work/s2a_serp.py (split seeds), r5_renders.py (s8 copy), v3_undercut.py (locator).
+
+LOAD  1,991,112 faces / 995,510 verts, 0 open, 0 non-manifold, 1 body; 105.6 x 66.4 x 150.0 mm; median edge 0.24 mm.
+MEASURED  pot axis (-35.6, -8.0) r 5.1 at z 59, knob z 63.8 (pot now FRONT-left on the knee); slab cross-section 6513 mm2 to
+  z 7.5, rounded edge 8-9; hem bottoms z 8.63 (orange) / 8.74 (red); coil bottoms z 9.15; seat block top ~z 27;
+  pupils (-4.22, 116.75) / (4.18, 116.79) (1 mm lower than r1), face front y ~ -11 (5 mm more forward than r1).
+SPLIT  base = plane z 8.0 (then flat cut z 0.35, 95.1 % contact, whole assembly x1.002339 -> 150.000 mm).
+  v1 (r1 colour-component seeds) FAILED: neck stripes + hood-top crescents joined the robe drape's orange component at
+  his left shoulder -> 1,004 mm2 of hood orange on the SAINT part (kept in work/v1/).
+  v2 = NEW s2a_serp.py: 2-label surface min-cut (big black -> serpent; skin/red/brown comps >= 20 mm2 -> saint; orange /
+  white free + weak priors by distance in the hood zone, saint prior elsewhere; concave creases cheap), then the r1
+  Voronoi region from these seeds. Tries: a white only moved; b skin/red specks inside the stripes pulled them to the
+  saint; c robe at his back sides went serpent; d-f zone fixes -> all 7 hoods' stripes, crescents and back rims on the
+  serpent, robe at the back sides on the saint (work/look/seed.jpg).
+PARTS (r5_*.npz, all 0 open edges, 1 body)
+  saint   1,184,534 faces, 105.4 x 62.9 x 122.3 mm (z 7.67-130.0): skin 31.5 %, orange 36.9, red 12.0, white 4.5, black 10 mm2 (pupils), brown 15.1
+  serpent 1,154,054 faces, 105.4 x 40.0 x 141.4 (z 8.6-150): black 88.5 %, orange 6.3, white 5.3
+  pot 65,706 faces, gold 100 %;  base (seat slab) 44,846 faces, 105.9 x 62.0 x 7.7, brown 100 %, flat bottom 6,247 mm2
+GLUE (scripts/qa/glue_fit.py --pairs --slide on part_*): overlap saint|serpent 0.0002 mm3, cap gap p95 0.000 (224 k cap
+  faces each side); saint|pot 0.0 / 0.000; serpent|pot 0.0 / 0.000 -> overlap PASS. ASSEMBLY FAIL: saint|serpent
+  >= 2,073 mm3 after a 2 mm slide in every direction (best (0.04, 0.99, 0.15) = +y); saint|pot 10.7 mm3; serpent|pot
+  0.96 mm3 (the pot touches both). Locator (v3_undercut.py): saint OUTER surface lying behind the serpent's front
+  along +y = 466 mm2 (orange 332, brown 67, red 37, skin 29), z 40-80 at |x| 40-44 (robe at the hips behind the
+  forward-wrapping coils) + z 8-20 (seat); serpent outer surface in front of the saint's rear = 533 mm2 black.
+  => the r1 structure (saint | serpent+pot | seat-base) cannot be assembled with this Voronoi joint: needs a different
+  joint/split decision (STOPPED here as the brief says). Options: (1) heightfield split along +y moving the 466 mm2 of
+  robe (orange/red/skin) and 67 mm2 brown to the serpent part (orange already on the serpent plate; red/skin/brown would
+  be new colours there) or the 533 mm2 of coil black to the saint (black is a pause colour on the saint); (2) one piece
+  saint + serpent: NO pause plan (6 colours at one height, z 50-89 at -45, z 40-93 upright).
+COLOUR  s3 per-part graph cut (brown only z < 28 on the saint); s4 shared cleanup 0.5 / 1.5 mm2 changed, autocheck saint
+  291 findings (strand 128, island 147, jaggy 16), serpent 668 (strand 235, island 386, jaggy 47) - report only;
+  s7 2.49 mm2.
+FACE  r2_eyes.py --outer FAILED on the new sculpt: the lid-rim crescents are not separate ridges at RIM_T 0.10 (left eye
+  pieces 1.7 / 2.5 mm2, right eye none at 1.4-3.0 mm from the pupil; big merged comps 14-41 mm2) -> no clay trace.
+  Kept the Tripo texture eyes (white almond incl. both lid rims + V joined, as the art); r4_smooth face mode (ball
+  majority 0.25 mm: white|skin 1.96, black|white 0.35, orange|skin 0.71 mm2) + scripts/auto/edge_cut.py on the face
+  zone (sigma 0.5, drift 0.5: 781 triangles cut, 5.18 mm2; sigma 0.3 try: 3.52 mm2). Pupil torn edge gone; V and
+  upper-lid white edges and the namam centre-stripe base keep ~0.1-0.3 mm teeth (renders r5_face.jpg, work/look/face_ec.jpg).
+LAP   r3_lap.py FAILED here (grew skin into the orange border band above the hands: 178.9 mm2, jagged) -> dropped; the
+  texture hands are already skin; r4_smooth lap 0.6 mm: 6.3 mm2.
+PAUSE PLAN (s5_plan.py r5, 4 heads, margin 0.3, gap 1.0)
+  saint -45: 2 stops: T1 brown -> white 54.33-59.76 mm, T3 red -> black (pupils) 89.10-104.39 mm; T2 orange, T4 skin. max 4 colours.
+  saint 0  : 2 stops: brown -> skin 20.35-41.30, red -> black 93.06-107.46.
+  serpent plate (serpent + pot) -45 and 0: 0 stops (gold / black / orange / white, max 3 at one height).
+  seat-base: brown, A1.   one piece saint+serpent+pot: no plan at -45 or 0.
+NOT RUN: hood crescent fix (r2_fix hoods), s6_marks widths, eye_rules, face_gate / bump_gate, pins, fragile check, B4 sweep.
