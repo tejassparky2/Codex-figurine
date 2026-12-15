@@ -1,0 +1,18 @@
+groom colours [0, 1, 2, 3]
+  groom turn  -90: 0:0  -25:0  -45:0
+  groom turn  -60: 0:0  -25:0  -45:0
+  groom turn  -30: 0:0  -25:0  -45:0
+  groom turn    0: 0:0  -25:0  -45:0
+  groom turn   30: 0:0  -25:0  -45:0
+  groom turn   60: 0:0  -25:0  -45:0
+  groom turn   90: 0:0  -25:0  -45:0
+groom best (0, -90, 0)
+bride colours [0, 1, 2, 4, 5]
+  bride turn  -90: 0:1  -25:-  -45:-
+  bride turn  -60: 0:1  -25:-  -45:-
+  bride turn  -30: 0:1  -25:-  -45:-
+  bride turn    0: 0:1  -25:1  -45:-
+  bride turn   30: 0:1  -25:1  -45:1
+  bride turn   60: 0:1  -25:1  -45:1
+  bride turn   90: 0:1  -25:1  -45:1
+bride best (1, -90, 0)

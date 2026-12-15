@@ -1,0 +1,1618 @@
+{
+ "mesh": "projects/couple_bust_glasses_saree/color_r1/work/c2.npz",
+ "bumps": {
+  "parts": 164,
+  "bumps": 23,
+  "bumps_by_majority": {
+   "skin": 0,
+   "black": 0,
+   "white": 1,
+   "brown": 4,
+   "purple": 0,
+   "orange": 0,
+   "gold": 18,
+   "red": 0
+  },
+  "with_minority": {
+   "brown": {
+    "bumps_with_minority": 2,
+    "printable": 0,
+    "minority_mm2": 0.158
+   },
+   "gold": {
+    "bumps_with_minority": 1,
+    "printable": 0,
+    "minority_mm2": 0.014
+   },
+   "white": {
+    "bumps_with_minority": 1,
+    "printable": 0,
+    "minority_mm2": 0.029
+   }
+  }
+ },
+ "edges": {
+  "skin|black": {
+   "length_mm": 974.6,
+   "tau_p50": 1.197,
+   "tau_p90": 2.89,
+   "rough_share": 0.388,
+   "rough_mm": 351.0,
+   "printable": true
+  },
+  "skin|white": {
+   "length_mm": 172.0,
+   "tau_p50": 1.45,
+   "tau_p90": 7.594,
+   "rough_share": 0.674,
+   "rough_mm": 108.7,
+   "printable": true
+  },
+  "skin|brown": {
+   "length_mm": 446.8,
+   "tau_p50": 1.12,
+   "tau_p90": 1.375,
+   "rough_share": 0.139,
+   "rough_mm": 47.4,
+   "printable": false
+  },
+  "skin|purple": {
+   "length_mm": 524.2,
+   "tau_p50": 1.132,
+   "tau_p90": 1.471,
+   "rough_share": 0.256,
+   "rough_mm": 74.6,
+   "printable": false
+  },
+  "skin|orange": {
+   "length_mm": 217.3,
+   "tau_p50": 1.109,
+   "tau_p90": 1.327,
+   "rough_share": 0.142,
+   "rough_mm": 16.0,
+   "printable": false
+  },
+  "skin|gold": {
+   "length_mm": 158.1,
+   "tau_p50": 1.131,
+   "tau_p90": 1.462,
+   "rough_share": 0.205,
+   "rough_mm": 26.4,
+   "printable": false
+  },
+  "skin|red": {
+   "length_mm": 5.2,
+   "tau_p50": 1.656,
+   "tau_p90": 2.122,
+   "rough_share": 0.955,
+   "rough_mm": 5.0,
+   "printable": true
+  },
+  "black|white": {
+   "length_mm": 85.7,
+   "tau_p50": 1.811,
+   "tau_p90": 6.01,
+   "rough_share": 0.763,
+   "rough_mm": 61.8,
+   "printable": true
+  },
+  "black|brown": {
+   "length_mm": 46.3,
+   "tau_p50": 1.25,
+   "tau_p90": 2.084,
+   "rough_share": 0.354,
+   "rough_mm": 15.9,
+   "printable": true
+  },
+  "black|orange": {
+   "length_mm": 7.4,
+   "tau_p50": 1.074,
+   "tau_p90": 1.147,
+   "rough_share": 0.0,
+   "rough_mm": 0.0,
+   "printable": false
+  },
+  "brown|purple": {
+   "length_mm": 382.0,
+   "tau_p50": 1.145,
+   "tau_p90": 1.599,
+   "rough_share": 0.302,
+   "rough_mm": 49.3,
+   "printable": false
+  },
+  "brown|orange": {
+   "length_mm": 148.6,
+   "tau_p50": 1.126,
+   "tau_p90": 1.353,
+   "rough_share": 0.222,
+   "rough_mm": 23.8,
+   "printable": false
+  },
+  "brown|gold": {
+   "length_mm": 15.2,
+   "tau_p50": 1.186,
+   "tau_p90": 1.335,
+   "rough_share": 0.234,
+   "rough_mm": 0.5,
+   "printable": false
+  },
+  "purple|orange": {
+   "length_mm": 63.7,
+   "tau_p50": 1.135,
+   "tau_p90": 1.334,
+   "rough_share": 0.172,
+   "rough_mm": 10.6,
+   "printable": false
+  },
+  "purple|gold": {
+   "length_mm": 209.8,
+   "tau_p50": 1.094,
+   "tau_p90": 1.281,
+   "rough_share": 0.124,
+   "rough_mm": 15.9,
+   "printable": false
+  },
+  "hairline (skin|hair body)": {
+   "length_mm": 246.8,
+   "tau_p50": 1.141,
+   "tau_p90": 1.521,
+   "rough_share": 0.213,
+   "rough_mm": 47.7,
+   "printable": false
+  },
+  "skin|brown inside bumps": {
+   "length_mm": 2.9,
+   "tau_p50": 1.099,
+   "tau_p90": 1.137,
+   "rough_share": 0.0,
+   "rough_mm": 0.0,
+   "printable": false
+  },
+  "black|white inside bumps": {
+   "length_mm": 1.6,
+   "tau_p50": 0.901,
+   "tau_p90": 0.982,
+   "rough_share": 0.0,
+   "rough_mm": 0.0,
+   "printable": false
+  },
+  "brown|purple inside bumps": {
+   "length_mm": 1.3,
+   "tau_p50": 1.084,
+   "tau_p90": 1.084,
+   "rough_share": 0.0,
+   "rough_mm": 0.0,
+   "printable": false
+  }
+ },
+ "findings": [
+  {
+   "type": "bump_two_colour",
+   "at": [
+    -1.179,
+    -0.895,
+    25.752
+   ],
+   "part": 21,
+   "area_mm2": 6.357,
+   "majority": "brown",
+   "minority_mm2": 0.146,
+   "minority_share": 0.023,
+   "minority_by": {
+    "skin": 0.125,
+    "purple": 0.021
+   },
+   "printable": false,
+   "spread_mm": 2.52
+  },
+  {
+   "type": "bump_two_colour",
+   "at": [
+    0.693,
+    2.474,
+    43.695
+   ],
+   "part": 53,
+   "area_mm2": 3.27,
+   "majority": "brown",
+   "minority_mm2": 0.012,
+   "minority_share": 0.004,
+   "minority_by": {
+    "purple": 0.01
+   },
+   "printable": false,
+   "spread_mm": 1.81
+  },
+  {
+   "type": "bump_two_colour",
+   "at": [
+    31.268,
+    -23.233,
+    79.62
+   ],
+   "part": 91,
+   "area_mm2": 2.137,
+   "majority": "gold",
+   "minority_mm2": 0.014,
+   "minority_share": 0.007,
+   "minority_by": {
+    "skin": 0.014
+   },
+   "printable": false,
+   "spread_mm": 1.46
+  },
+  {
+   "type": "bump_two_colour",
+   "at": [
+    -31.476,
+    -6.456,
+    103.444
+   ],
+   "part": 130,
+   "area_mm2": 0.945,
+   "majority": "white",
+   "minority_mm2": 0.029,
+   "minority_share": 0.031,
+   "minority_by": {
+    "black": 0.029
+   },
+   "printable": false,
+   "spread_mm": 0.97
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    7.576,
+    -11.824,
+    92.381
+   ],
+   "tau": 7.418,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    9.459,
+    -12.141,
+    90.855
+   ],
+   "tau": 7.212,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    8.248,
+    -7.812,
+    92.411
+   ],
+   "tau": 6.123,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    7.799,
+    -10.354,
+    92.6
+   ],
+   "tau": 4.793,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    6.991,
+    -14.271,
+    94.181
+   ],
+   "tau": 4.406,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    11.206,
+    -21.172,
+    91.457
+   ],
+   "tau": 4.204,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    12.48,
+    -23.12,
+    91.045
+   ],
+   "tau": 3.737,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|black",
+   "at": [
+    7.048,
+    -7.871,
+    93.336
+   ],
+   "tau": 3.669,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    7.668,
+    -11.665,
+    92.321
+   ],
+   "tau": 8.185,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    8.533,
+    -7.616,
+    92.093
+   ],
+   "tau": 7.982,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    9.682,
+    -5.983,
+    92.127
+   ],
+   "tau": 6.97,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    11.862,
+    -20.294,
+    89.496
+   ],
+   "tau": 5.785,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    9.012,
+    -12.078,
+    91.554
+   ],
+   "tau": 5.128,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    8.146,
+    -8.957,
+    92.675
+   ],
+   "tau": 3.759,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    7.841,
+    -8.605,
+    90.835
+   ],
+   "tau": 2.412,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|white",
+   "at": [
+    -23.986,
+    -7.905,
+    99.807
+   ],
+   "tau": 2.347,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    -30.002,
+    0.001,
+    90.493
+   ],
+   "tau": 2.511,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    1.294,
+    2.546,
+    43.364
+   ],
+   "tau": 2.354,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    -0.84,
+    0.704,
+    34.971
+   ],
+   "tau": 1.887,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    -19.224,
+    -1.335,
+    55.876
+   ],
+   "tau": 1.885,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    -29.812,
+    0.389,
+    91.943
+   ],
+   "tau": 1.772,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    -16.134,
+    0.191,
+    56.213
+   ],
+   "tau": 1.71,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    36.266,
+    -42.087,
+    11.198
+   ],
+   "tau": 1.694,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|brown",
+   "at": [
+    9.364,
+    -31.819,
+    3.969
+   ],
+   "tau": 1.67,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|purple",
+   "at": [
+    -14.242,
+    -15.833,
+    22.998
+   ],
+   "tau": 2.842,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|purple",
+   "at": [
+    -5.555,
+    -11.543,
+    23.651
+   ],
+   "tau": 2.585,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|purple",
+   "at": [
+    -12.824,
+    -18.473,
+    21.803
+   ],
+   "tau": 2.543,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|purple",
+   "at": [
+    -12.036,
+    -20.297,
+    21.617
+   ],
+   "tau": 2.472,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|purple",
+   "at": [
+    -7.921,
+    -21.706,
+    16.069
+   ],
+   "tau": 2.178,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|purple",
+   "at": [
+    -3.397,
+    -14.697,
+    25.032
+   ],
+   "tau": 2.122,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|purple",
+   "at": [
+    26.417,
+    -20.683,
+    63.835
+   ],
+   "tau": 2.079,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|purple",
+   "at": [
+    1.999,
+    -20.879,
+    24.027
+   ],
+   "tau": 1.952,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|orange",
+   "at": [
+    13.364,
+    13.482,
+    50.179
+   ],
+   "tau": 2.212,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|orange",
+   "at": [
+    30.614,
+    4.624,
+    71.728
+   ],
+   "tau": 2.11,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|orange",
+   "at": [
+    36.693,
+    -42.006,
+    12.407
+   ],
+   "tau": 1.7,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|orange",
+   "at": [
+    22.816,
+    -38.019,
+    17.834
+   ],
+   "tau": 1.683,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|orange",
+   "at": [
+    26.571,
+    -39.074,
+    41.837
+   ],
+   "tau": 1.641,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|orange",
+   "at": [
+    9.397,
+    9.777,
+    48.385
+   ],
+   "tau": 1.604,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|orange",
+   "at": [
+    11.891,
+    -3.499,
+    53.082
+   ],
+   "tau": 1.56,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|orange",
+   "at": [
+    31.228,
+    6.112,
+    70.816
+   ],
+   "tau": 1.552,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|gold",
+   "at": [
+    -20.741,
+    -3.605,
+    51.792
+   ],
+   "tau": 2.612,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|gold",
+   "at": [
+    -12.08,
+    -3.727,
+    41.046
+   ],
+   "tau": 2.203,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|gold",
+   "at": [
+    -3.115,
+    -20.806,
+    14.251
+   ],
+   "tau": 2.185,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|gold",
+   "at": [
+    -3.295,
+    -14.804,
+    24.448
+   ],
+   "tau": 2.094,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|gold",
+   "at": [
+    -11.298,
+    -4.004,
+    45.492
+   ],
+   "tau": 1.89,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|gold",
+   "at": [
+    -12.795,
+    -2.046,
+    49.464
+   ],
+   "tau": 1.639,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|gold",
+   "at": [
+    -1.768,
+    -25.159,
+    26.166
+   ],
+   "tau": 1.518,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|gold",
+   "at": [
+    15.403,
+    -35.839,
+    17.013
+   ],
+   "tau": 1.518,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "skin|red",
+   "at": [
+    7.956,
+    -18.338,
+    94.091
+   ],
+   "tau": 2.031,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    8.04,
+    -10.578,
+    90.694
+   ],
+   "tau": 6.769,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    8.05,
+    -8.418,
+    90.822
+   ],
+   "tau": 5.556,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    12.15,
+    -21.898,
+    90.876
+   ],
+   "tau": 3.973,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    9.28,
+    -12.091,
+    90.839
+   ],
+   "tau": 3.888,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    14.387,
+    -22.948,
+    89.797
+   ],
+   "tau": 2.7,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    11.821,
+    -20.226,
+    89.447
+   ],
+   "tau": 2.475,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    -24.534,
+    -7.881,
+    100.967
+   ],
+   "tau": 2.436,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|white",
+   "at": [
+    -12.03,
+    -10.38,
+    99.066
+   ],
+   "tau": 1.996,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|brown",
+   "at": [
+    -21.237,
+    -9.393,
+    81.807
+   ],
+   "tau": 2.284,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|brown",
+   "at": [
+    -29.863,
+    0.926,
+    89.708
+   ],
+   "tau": 2.148,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|brown",
+   "at": [
+    -26.002,
+    -5.238,
+    85.765
+   ],
+   "tau": 1.892,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|brown",
+   "at": [
+    -30.065,
+    2.9,
+    92.771
+   ],
+   "tau": 1.746,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|brown",
+   "at": [
+    52.64,
+    -18.878,
+    63.955
+   ],
+   "tau": 1.452,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|brown",
+   "at": [
+    38.049,
+    13.827,
+    66.028
+   ],
+   "tau": 1.449,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|brown",
+   "at": [
+    -13.216,
+    2.152,
+    75.45
+   ],
+   "tau": 1.443,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "black|brown",
+   "at": [
+    -15.889,
+    2.213,
+    75.634
+   ],
+   "tau": 1.288,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": true
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|purple",
+   "at": [
+    -1.177,
+    -0.314,
+    20.978
+   ],
+   "tau": 2.34,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|purple",
+   "at": [
+    -0.111,
+    -16.646,
+    17.528
+   ],
+   "tau": 2.223,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|purple",
+   "at": [
+    -0.184,
+    0.427,
+    18.03
+   ],
+   "tau": 2.109,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|purple",
+   "at": [
+    0.315,
+    -15.927,
+    23.588
+   ],
+   "tau": 1.966,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|purple",
+   "at": [
+    0.682,
+    -16.8,
+    18.905
+   ],
+   "tau": 1.897,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|purple",
+   "at": [
+    45.977,
+    21.017,
+    0.01
+   ],
+   "tau": 1.882,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|purple",
+   "at": [
+    -2.233,
+    0.043,
+    10.985
+   ],
+   "tau": 1.845,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|purple",
+   "at": [
+    -1.083,
+    -14.188,
+    19.405
+   ],
+   "tau": 1.823,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|orange",
+   "at": [
+    33.067,
+    17.807,
+    32.817
+   ],
+   "tau": 2.461,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|orange",
+   "at": [
+    29.155,
+    34.646,
+    41.207
+   ],
+   "tau": 1.491,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|orange",
+   "at": [
+    36.585,
+    18.994,
+    42.979
+   ],
+   "tau": 1.477,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|orange",
+   "at": [
+    33.318,
+    18.999,
+    29.986
+   ],
+   "tau": 1.413,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|orange",
+   "at": [
+    13.987,
+    15.25,
+    55.555
+   ],
+   "tau": 1.394,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|orange",
+   "at": [
+    4.415,
+    5.786,
+    45.18
+   ],
+   "tau": 1.388,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|orange",
+   "at": [
+    29.611,
+    6.15,
+    71.639
+   ],
+   "tau": 1.373,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|orange",
+   "at": [
+    37.936,
+    19.813,
+    46.379
+   ],
+   "tau": 1.366,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|gold",
+   "at": [
+    -3.187,
+    -21.201,
+    28.58
+   ],
+   "tau": 1.337,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "brown|gold",
+   "at": [
+    -4.147,
+    -22.422,
+    28.134
+   ],
+   "tau": 1.279,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|orange",
+   "at": [
+    27.812,
+    -40.85,
+    45.816
+   ],
+   "tau": 1.555,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|orange",
+   "at": [
+    51.7,
+    -39.546,
+    41.87
+   ],
+   "tau": 1.349,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|orange",
+   "at": [
+    27.291,
+    -40.619,
+    44.414
+   ],
+   "tau": 1.285,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|orange",
+   "at": [
+    24.002,
+    -37.125,
+    20.201
+   ],
+   "tau": 1.268,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|orange",
+   "at": [
+    30.3,
+    -40.815,
+    52.759
+   ],
+   "tau": 1.251,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|gold",
+   "at": [
+    -4.062,
+    -21.726,
+    26.37
+   ],
+   "tau": 2.677,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|gold",
+   "at": [
+    -11.569,
+    -20.381,
+    19.742
+   ],
+   "tau": 2.21,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|gold",
+   "at": [
+    -2.835,
+    -20.45,
+    26.095
+   ],
+   "tau": 1.708,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|gold",
+   "at": [
+    -4.115,
+    -13.414,
+    21.975
+   ],
+   "tau": 1.466,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|gold",
+   "at": [
+    -0.795,
+    -19.013,
+    27.042
+   ],
+   "tau": 1.34,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|gold",
+   "at": [
+    -6.71,
+    -13.956,
+    18.554
+   ],
+   "tau": 1.292,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|gold",
+   "at": [
+    -5.42,
+    -13.491,
+    30.208
+   ],
+   "tau": 1.287,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "purple|gold",
+   "at": [
+    -1.037,
+    -2.702,
+    40.801
+   ],
+   "tau": 1.281,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    15.615,
+    -25.121,
+    100.76
+   ],
+   "tau": 2.004,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    25.716,
+    2.714,
+    83.824
+   ],
+   "tau": 1.954,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    17.372,
+    -26.027,
+    96.942
+   ],
+   "tau": 1.941,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    15.25,
+    1.062,
+    89.677
+   ],
+   "tau": 1.763,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    36.897,
+    -21.7,
+    84.632
+   ],
+   "tau": 1.751,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    31.101,
+    9.124,
+    71.563
+   ],
+   "tau": 1.732,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    34.723,
+    -17.571,
+    80.959
+   ],
+   "tau": 1.724,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  },
+  {
+   "type": "edge_sawtooth",
+   "pair": "hairline (skin|hair body)",
+   "at": [
+    9.718,
+    -10.389,
+    105.768
+   ],
+   "tau": 1.7,
+   "spread_mm": 0.75,
+   "area_mm2": 0.0,
+   "printable": false
+  }
+ ],
+ "printable": 33,
+ "verdict": "FAIL",
+ "seconds": 56.9
+}

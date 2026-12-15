@@ -1,0 +1,18 @@
+turn  -90: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn  -75: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn  -60: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn  -45: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn  -30: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn  -15: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn    0: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn   15: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn   30: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn   45: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn   60: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn   75: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+turn   90: 0:-  -15:-  -25:-  -35:-  -45:-  -55:-
+Traceback (most recent call last):
+  File "C:\Users\tejas\Documents\figurines\projects\couple_bust_glasses_saree\color_r1\tools\p1_plan.py", line 27, in <module>
+    print(f"tilt {tilt}: colour Z ranges:", {NAMES[k - 1]: (round(a, 1), round(b, 1)) for k, (a, b) in sorted(r.items())} if isinstance(r, dict) else r)
+                                                                                             ^^^^^^
+ValueError: too many values to unpack (expected 2)

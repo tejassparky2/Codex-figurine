@@ -1,0 +1,6 @@
+{"_doc": "couple_bust_glasses_saree r1: brown out of the groom's face (lip, lids, beard-edge streak) -> skin; specks; eyes protected",
+ "n_labels": 8,
+ "protect_boxes": [[-32.5, -18.5, 97.5, 104.5], [-13.0, -5.5, 97.5, 101.5], [7.5, 10.5, 88.8, 92.0], [10.8, 15.0, 88.8, 91.5]],
+ "moves": [{"box": [-45, 3, -70, 0, 86, 140], "from": [3], "to": 0},
+           {"box": [5, 60, -70, 0, 75, 140], "from": [3], "to": 0}],
+ "specks": {"mm2": 0.3, "face_mm2": 0.3, "face_boxes": []}}

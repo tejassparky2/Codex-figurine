@@ -1,0 +1,7 @@
+{"_doc": "r1 pass 2: glasses frame paint onto the frame|face crease (crease_cuts skin|black in the frame zone, eyes kept); groom cheek black specks; tiny specks everywhere",
+ "n_labels": 8,
+ "protect_boxes": [[-32.5, -18.5, 98.0, 103.0], [-13.5, -5.0, 97.5, 101.5], [6.5, 11.0, 88.5, 92.6], [10.5, 15.5, 88.5, 92.0], [6.8, 8.8, 93.5, 95.0]],
+ "crease_cuts": [{"person": 0, "labels": [0, 1], "box": [-37, 4, -70, -2, 92.5, 107.5], "lam": 3,
+                  "keep": [{"label": 1, "box": [-32.5, -18.5, -70, 0, 98.0, 103.0]}, {"label": 1, "box": [-13.5, -5.0, -70, 0, 97.5, 101.5]},
+                           {"label": 2, "box": [-37, 4, -70, 0, 92.5, 107.5]}]}],
+ "specks": {"mm2": 0.12, "face_mm2": 0.8, "face_boxes": [[-40, 4, -70, -2, 88, 98], [-40, 4, -70, -2, 103, 118]]}}

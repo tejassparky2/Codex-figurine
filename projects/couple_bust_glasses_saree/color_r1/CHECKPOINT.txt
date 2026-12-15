@@ -1,0 +1,26 @@
+CHECKPOINT 1 (2026-12-15 ~17:12, 18 min in)
+- JOB.yaml: bust, semi_real, 130 mm, 2 people, palette skin/black/white/brown/purple/orange/gold/red (dE table work/palette_dE.json).
+- intake: 1 head detected (groom); bride found by face_features (MediaPipe, view yaw 70).
+- body pass: auto_colour.py + rules work/rules_r1.json (skin/gold protos split by hue: texture gold hue 66-80, skin 54-58) -> work/a2.npz.
+- face pass: face_features.py --parts hair,brows,eyes,corners,teeth --corner-length 0 (variant A) -> work/f1.npz (3.33 M faces).
+- PAUSE PLAN: NO plan as one piece at any turn (-90..90) x tilt (0..-55); upright Z 48.9 has 6 colours
+  (skin, black, brown, purple, orange, gold), -45 Z 98.9 has 7.  One merge (gold->orange etc.) still leaves 5.  Owner decides.
+- next: brown/black specks in faces, bride near brow, bindi, glasses S1, bump_gate, gates, renders.
+CHECKPOINT 2 (2026-12-15 ~17:34, 40 min in)
+- c1: colour_cleanup (groom face brown -> skin 4.7 mm2, specks).  e2: bride near eye redesigned on the SCULPTED opening
+  (face_features had put it ~1 mm under the clay opening): white 7.2 mm2, iris on the sculpted iris, lash 0.45 mm + clay
+  spikes.  e3: bride near brow from the clay strokes (9.5 mm2; face_features left it skin).  e4: bindi flat red disc
+  1.1 mm between the brows (0.95 mm2).  c2: crease_cuts skin|black in the frame zone (+28 / -11.5 mm2), cheek specks.
+- g1 (frame by relief, lens holes black -> skin): REJECTED (2.2 mm2 only, added skin dashes on the rim inner walls).
+- Pause plan options (no plan as one piece even with gold hand-painted: 5 colours Z 48.9-81.5 upright):
+  split groom|bride (owner OK needed): groom 0 stops; bride no plan with gold printed; bride with gold brushed by hand
+  (gold printed purple, 846 mm2) = 1 stop at turn +60 / tilt -25 or -45, 2 stops upright.
+- next: bump_gate --fix, face_gate, clay_check, autocheck, renders, REPORT.
+CHECKPOINT 3 (2026-12-15 ~17:46, 52 min, FINAL for round 1)
+- final model work/bust_r1.npz (= b1: c2 + bump_gate --fix 5 faces). Renders in color_r1/renders/ (hero, turnaround, faces, vs_art, jewellery).
+- gates: bump_gate FAIL 33 (edge_sawtooth); face_gate FAIL 43 printable (hair_wall_rim 37 / 69.7 mm2, brow_tail 4, corner wedge 2);
+  clay_check HOLD (spill 4.46, gold-on-flat 88.7, offcrease 98.3 mm2); eye_rules groom FAIL 6 (iris d/W 0.75/0.67, white one side),
+  bride FAIL 13 (frame estimated from clay probes; near-eye lash cover 0.81, holes 0.56 mm2); autocheck 807 (report only).
+- fragile baseline (no slice): frame min section 1.55 / 1.78 mm2, free span 13.7 / 13.8 mm, FAIL. S1 not run (time box).
+- OPEN: bride back skin/brown patches (yaw 180/270), skin segment on the outer gold + purple bangle, nose-side black at the
+  left lens, pg1-3 / j-brow chains not ported, pause plan needs the owner's decision.

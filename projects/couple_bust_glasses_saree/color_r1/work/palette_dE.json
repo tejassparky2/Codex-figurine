@@ -1,0 +1,87 @@
+{
+ "jacket": {
+  "pixels": 203321,
+  "art_lab": [
+   39.4,
+   12.0,
+   21.9
+  ],
+  "art_hex": "#744F34",
+  "dE2000": {
+   "Rust Copper #8D4931": 8.6,
+   "Tan #976E52": 9.9,
+   "Dark Brown #4C2C21": 15.1,
+   "Matte Beige #B79A77": 26.2
+  },
+  "pick": "Rust Copper #8D4931"
+ },
+ "blouse": {
+  "pixels": 40377,
+  "art_lab": [
+   62.8,
+   29.0,
+   56.5
+  ],
+  "art_hex": "#D67926",
+  "dE2000": {
+   "Terracotta Orange #D67842": 6.6,
+   "Outrageous Orange #E25303": 12.9,
+   "Orange #F9A800": 14.3
+  },
+  "pick": "Terracotta Orange #D67842"
+ },
+ "saree": {
+  "pixels": 88049,
+  "art_lab": [
+   35.6,
+   19.4,
+   -13.7
+  ],
+  "art_hex": "#614260",
+  "dE2000": {
+   "Purple #854C83": 7.9
+  },
+  "pick": "Purple #854C83"
+ },
+ "gold": {
+  "pixels": 9574,
+  "art_lab": [
+   66.4,
+   10.2,
+   37.0
+  ],
+  "art_hex": "#BD8D54",
+  "dE2000": {
+   "Silk Gold #EFC13A": 15.7,
+   "Bahama Yellow #FFCC33": 18.5
+  },
+  "pick": "Silk Gold #EFC13A"
+ },
+ "skin": {
+  "pixels": 22882,
+  "art_lab": [
+   72.1,
+   15.5,
+   34.7
+  ],
+  "art_hex": "#D69B68",
+  "dE2000": {
+   "Matte Beige #B79A77": 9.3,
+   "Apricot #E6BAA8": 11.3
+  },
+  "pick": "Matte Beige #B79A77"
+ },
+ "hair": {
+  "pixels": 16968,
+  "art_lab": [
+   18.8,
+   1.4,
+   3.1
+  ],
+  "art_hex": "#2A2522",
+  "dE2000": {
+   "Black #0E0E10": 10.2
+  },
+  "pick": "Black #0E0E10"
+ }
+}

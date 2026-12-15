@@ -1,0 +1,281 @@
+{
+ "0,0": {
+  "max": 6,
+  "at_z": 48.9,
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ],
+  "mm_over4": 62.0
+ },
+ "0,-45": {
+  "max": 7,
+  "at_z": 98.9,
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ],
+  "mm_over4": 54.4
+ },
+ "-30,-45": {
+  "max": 7,
+  "at_z": 94.5,
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ],
+  "mm_over4": 69.0
+ },
+ "30,-45": {
+  "max": 6,
+  "at_z": 60.1,
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ],
+  "mm_over4": 47.0
+ },
+ "0,-25": {
+  "max": 6,
+  "at_z": 64.7,
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ],
+  "mm_over4": 59.8
+ },
+ "90,0": {
+  "max": 6,
+  "at_z": 48.9,
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ],
+  "mm_over4": 62.0
+ },
+ "-90,0": {
+  "max": 6,
+  "at_z": 48.9,
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ],
+  "mm_over4": 62.0
+ },
+ "0 [('red', 'black')]": {
+  "max": 6,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ]
+ },
+ "0 [('gold', 'orange')]": {
+  "max": 5,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange"
+  ]
+ },
+ "0 [('gold', 'brown')]": {
+  "max": 5,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange"
+  ]
+ },
+ "0 [('orange', 'gold')]": {
+  "max": 5,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "gold"
+  ]
+ },
+ "0 [('orange', 'skin')]": {
+  "max": 5,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "gold"
+  ]
+ },
+ "0 [('red', 'black'), ('gold', 'orange')]": {
+  "max": 5,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange"
+  ]
+ },
+ "0 [('red', 'black'), ('orange', 'gold')]": {
+  "max": 5,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "gold"
+  ]
+ },
+ "0 [('red', 'black'), ('gold', 'brown')]": {
+  "max": 5,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "brown",
+   "purple",
+   "orange"
+  ]
+ },
+ "-45 [('red', 'black')]": {
+  "max": 7,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "orange",
+   "gold"
+  ]
+ },
+ "-45 [('gold', 'orange')]": {
+  "max": 6,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "orange"
+  ]
+ },
+ "-45 [('gold', 'brown')]": {
+  "max": 6,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "orange"
+  ]
+ },
+ "-45 [('orange', 'gold')]": {
+  "max": 6,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "gold"
+  ]
+ },
+ "-45 [('orange', 'skin')]": {
+  "max": 6,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "gold"
+  ]
+ },
+ "-45 [('red', 'black'), ('gold', 'orange')]": {
+  "max": 6,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "orange"
+  ]
+ },
+ "-45 [('red', 'black'), ('orange', 'gold')]": {
+  "max": 6,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "gold"
+  ]
+ },
+ "-45 [('red', 'black'), ('gold', 'brown')]": {
+  "max": 6,
+  "stops": "-",
+  "colours": [
+   "skin",
+   "black",
+   "white",
+   "brown",
+   "purple",
+   "orange"
+  ]
+ }
+}
