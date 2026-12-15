@@ -1,0 +1,26 @@
+{
+ "feather": {
+  "outline_mm2": 297.8,
+  "web_mm2": 34.1,
+  "deepen_mm2": 91.8,
+  "thickness_median_mm": 1.84,
+  "fill_mm3": 210.3
+ },
+ "hem": {
+  "pocket_mm2": 23.6,
+  "filled_mm2": 16.5,
+  "left_open_edge_mm2": 7.1,
+  "fill_mm3": 18.1,
+  "used": false
+ },
+ "new_faces": 62324,
+ "new_labels": {
+  "1": 15757,
+  "3": 12862,
+  "5": 33705
+ },
+ "faces": [
+  1875650,
+  1929078
+ ]
+}

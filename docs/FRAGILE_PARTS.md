@@ -253,3 +253,20 @@ survive (v3 and v4 broke / printed as spaghetti). Gluing to the figure not yet r
   (crinkled rim visible from the front) - hair tips left at 3.3 / 4.5 mm2.
 - Default from now on for every big-head figure: solid neck band + easy-removal supports, and tell the owner to cut
   supports under the head with flush cutters while holding the head.
+
+## Hidden strengthening of free sheets (feather, crests) - Krishna READY-2, 2026-12-15
+Owner: "make feather strong everything should be strong in all models and look same from front" (standing rule: every
+fragile feature is strengthened, the change HIDDEN at yaw 0 and +-35).
+- Method (`projects/krishna_flute_seated/ready2/s1_strong.py`, deepen_frame idea for a sheet): rays straight back from the
+  front (0.1 mm). Feather mask = the largest green region from the front with its holes filled (ring + eye). Material
+  is added only BEHIND the feather and only where the pixel lies at least 0.7 x (depth of the added material from the
+  feather FRONT) + 0.25 mm inside the outline (tan 35 = 0.70, so it stays behind the feather at +-35):
+  web = feather back -> hair/crown behind (+0.4 mm sink) when that surface is within 8 mm of the feather front;
+  deepen = feather extended backward to 3.6 mm total (the gate's body is >= 3.5 mm thick), 0.3 mm clear of anything
+  behind. Voxels, marching cubes, manifold3d union (fragile_fix._union); new faces take the nearest original label.
+- Krishna feather (1.84 mm median thickness, 298 mm2 outline): web 34 mm2 + deepen 92 mm2, +210 mm3. Lit renders
+  r1h vs READY-2 at yaw 0 / +35 / -35: **0 pixels differ**; only the back view shows it. Static gate (feather box):
+  joined 33 % -> 100 %, free span 24.9 -> 0 mm, thin-feature volume 535 -> 220 mm3 (the core reads as body).
+- FAILED: filling the pocket under a hem curl at the plate (supports trapped there): the fill showed through the open
+  front slit (5,019 / 7,124 px at yaw 0 / +35). Used a support BLOCKER on the pocket's downward faces instead (37.7 mm2).
+- Always prove "hidden" with a pixel diff of lit renders at yaw 0 / +-35, not by eye.

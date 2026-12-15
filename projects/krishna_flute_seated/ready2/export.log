@@ -1,0 +1,13 @@
+krishna_flute_seated / krishna_r2_soled: Snapmaker U1, upright (straight). planned at the print tilt.
+Size 108.94 x 88.33 x 130.0 mm; height on the plate at this tilt 130.0 mm.
+  T1 #EFC13A: Silk Gold
+  T2 #E6BAA8: Apricot
+  T3 #FFCC33: Yellow -> Black
+  T4 #00B51B: Grass Green -> Pure White -> Grass Green
+  PAUSE at 52.8 mm (layer 330 at 0.16 mm; any height from 44.78 to 60.81 mm): T3 Yellow -> Black
+  PAUSE at 77.62 mm (layer 486 at 0.16 mm; any height from 69.33 to 85.92 mm): T4 Grass Green -> Pure White
+  PAUSE at 99.54 mm (layer 623 at 0.16 mm; any height from 91.42 to 107.66 mm): T4 Pure White -> Grass Green
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.
+
+krishna_r2_soled upright (straight), 3 pause(s), gate not run (--no-gate)

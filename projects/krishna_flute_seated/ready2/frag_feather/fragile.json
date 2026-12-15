@@ -1,0 +1,306 @@
+{
+ "model": "projects\\krishna_flute_seated\\ready2\\krishna_r2s.npz",
+ "pass": true,
+ "thresholds": {
+  "joined_pct": 70.0,
+  "free_span_mm": 13.0,
+  "free_section_mm2": 1.9,
+  "trapped_touches": 2,
+  "touch_joined_pct": 95.0,
+  "bridge_mm": 12.0
+ },
+ "settings": {
+  "vox": 0.2,
+  "core": 1.75,
+  "stick": 1.0,
+  "join": 6.0,
+  "tilt_x": 0.0,
+  "sliced": false
+ },
+ "features_found": 4,
+ "failing": [],
+ "slice": null,
+ "features": [
+  {
+   "id": 1,
+   "label": 5,
+   "volume_mm3": 220.4,
+   "centre": [
+    7.8,
+    -3.8,
+    120.8
+   ],
+   "bbox_min": [
+    -4.5,
+    -6.9,
+    109.5
+   ],
+   "bbox_max": [
+    16.1,
+    -0.1,
+    129.9
+   ],
+   "reach_mm": 7.9,
+   "weak_points": [
+    [
+     -1.8,
+     -4.6,
+     125.0,
+     0.47,
+     false
+    ],
+    [
+     -4.2,
+     -5.2,
+     121.8,
+     0.49,
+     false
+    ],
+    [
+     -4.0,
+     -5.2,
+     121.6,
+     0.6,
+     false
+    ],
+    [
+     14.6,
+     -2.2,
+     125.6,
+     0.62,
+     false
+    ],
+    [
+     -1.8,
+     -4.6,
+     124.4,
+     0.79,
+     false
+    ],
+    [
+     15.4,
+     -2.8,
+     121.6,
+     0.87,
+     false
+    ],
+    [
+     -4.0,
+     -5.2,
+     121.0,
+     1.01,
+     false
+    ],
+    [
+     15.0,
+     -3.0,
+     121.2,
+     1.08,
+     false
+    ]
+   ],
+   "free_xyz": [
+    [
+     -1.8,
+     -4.6,
+     125.2
+    ]
+   ],
+   "centre_line_mm": 138.1,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 1.18,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false
+  },
+  {
+   "id": 2,
+   "label": 3,
+   "volume_mm3": 9.8,
+   "centre": [
+    -0.3,
+    -9.2,
+    110.6
+   ],
+   "bbox_min": [
+    -2.7,
+    -11.5,
+    108.9
+   ],
+   "bbox_max": [
+    1.1,
+    -6.9,
+    112.5
+   ],
+   "reach_mm": 2.7,
+   "weak_points": [
+    [
+     -2.2,
+     -9.8,
+     110.4,
+     12.0,
+     false
+    ],
+    [
+     -1.6,
+     -9.8,
+     110.4,
+     12.0,
+     false
+    ],
+    [
+     -1.0,
+     -9.8,
+     110.4,
+     12.0,
+     false
+    ],
+    [
+     -0.4,
+     -9.6,
+     110.4,
+     12.0,
+     false
+    ],
+    [
+     -0.2,
+     -9.4,
+     110.2,
+     12.0,
+     false
+    ],
+    [
+     -0.2,
+     -9.0,
+     110.6,
+     12.0,
+     false
+    ],
+    [
+     -0.2,
+     -8.4,
+     111.0,
+     12.0,
+     false
+    ],
+    [
+     -0.2,
+     -7.6,
+     111.8,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 8.6,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false
+  },
+  {
+   "id": 3,
+   "label": 3,
+   "volume_mm3": 4.7,
+   "centre": [
+    10.4,
+    -1.4,
+    100.0
+   ],
+   "bbox_min": [
+    8.9,
+    -2.7,
+    99.5
+   ],
+   "bbox_max": [
+    11.7,
+    0.5,
+    101.1
+   ],
+   "reach_mm": 2.6,
+   "weak_points": [
+    [
+     10.2,
+     -1.8,
+     100.0,
+     12.0,
+     false
+    ],
+    [
+     10.8,
+     -1.2,
+     100.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 0.8,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false
+  },
+  {
+   "id": 4,
+   "label": 1,
+   "volume_mm3": 2.7,
+   "centre": [
+    13.5,
+    10.5,
+    103.4
+   ],
+   "bbox_min": [
+    12.9,
+    9.3,
+    101.7
+   ],
+   "bbox_max": [
+    14.1,
+    11.5,
+    105.1
+   ],
+   "reach_mm": 2.0,
+   "weak_points": [
+    [
+     13.4,
+     10.4,
+     103.6,
+     12.0,
+     false
+    ],
+    [
+     13.6,
+     10.4,
+     104.2,
+     12.0,
+     false
+    ],
+    [
+     13.6,
+     10.8,
+     103.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 1.5,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false
+  }
+ ]
+}

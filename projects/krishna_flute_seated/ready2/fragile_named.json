@@ -1,0 +1,1082 @@
+[
+ {
+  "id": 1,
+  "name": "dhoti hem / stole edge",
+  "label": "yellow",
+  "centre": [
+   -51.9,
+   0.2,
+   1.3
+  ],
+  "centre_line_mm": 10.2,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 2,
+  "name": "dhoti hem / stole edge",
+  "label": "yellow",
+  "centre": [
+   -51.9,
+   13.9,
+   1.6
+  ],
+  "centre_line_mm": 12.1,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 3,
+  "name": "dhoti hem / stole edge",
+  "label": "yellow",
+  "centre": [
+   -53.2,
+   -7.4,
+   4.4
+  ],
+  "centre_line_mm": 4.6,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 4,
+  "name": "dhoti hem / stole edge",
+  "label": "yellow",
+  "centre": [
+   -44.7,
+   -18.3,
+   1.5
+  ],
+  "centre_line_mm": 15.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 5,
+  "name": "dhoti hem / stole edge",
+  "label": "yellow",
+  "centre": [
+   -46.9,
+   22.8,
+   1.1
+  ],
+  "centre_line_mm": 8.4,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 6,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -30.7,
+   21.3,
+   77.5
+  ],
+  "centre_line_mm": 12.5,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 388,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 7,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -30.9,
+   18.9,
+   71.5
+  ],
+  "centre_line_mm": 5.4,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 0.48,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 8,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -31.0,
+   21.0,
+   83.6
+  ],
+  "centre_line_mm": 4.2,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 0.28,
+  "section_median_mm2": 0.39,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 9,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -27.7,
+   -4.6,
+   102.8
+  ],
+  "centre_line_mm": 8.1,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 0.29,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 130,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 10,
+  "name": "earring",
+  "label": "gold",
+  "centre": [
+   -28.4,
+   1.4,
+   90.2
+  ],
+  "centre_line_mm": 0.0,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": null,
+  "section_median_mm2": null,
+  "lever_N": null,
+  "touches": 197,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 11,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -27.5,
+   -3.1,
+   109.1
+  ],
+  "centre_line_mm": 10.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 12,
+  "name": "earring",
+  "label": "gold",
+  "centre": [
+   -27.6,
+   19.9,
+   91.1
+  ],
+  "centre_line_mm": 1.2,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 13,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -25.9,
+   9.3,
+   69.8
+  ],
+  "centre_line_mm": 6.5,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 14,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -24.2,
+   -7.3,
+   111.3
+  ],
+  "centre_line_mm": 23.6,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 15,
+  "name": "fingers / hand",
+  "label": "skin",
+  "centre": [
+   -20.8,
+   -2.1,
+   75.8
+  ],
+  "centre_line_mm": 20.3,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 16,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -22.2,
+   29.6,
+   83.3
+  ],
+  "centre_line_mm": 9.2,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 17,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -22.0,
+   27.4,
+   65.5
+  ],
+  "centre_line_mm": 2.5,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 18,
+  "name": "earring",
+  "label": "gold",
+  "centre": [
+   -20.2,
+   5.3,
+   76.9
+  ],
+  "centre_line_mm": 2.8,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 31,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 19,
+  "name": "foot / toes",
+  "label": "skin",
+  "centre": [
+   -15.7,
+   -39.9,
+   0.8
+  ],
+  "centre_line_mm": 25.8,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 20,
+  "name": "other",
+  "label": "gold",
+  "centre": [
+   -20.3,
+   -26.3,
+   13.4
+  ],
+  "centre_line_mm": 2.6,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 21,
+  "name": "crown / crown points",
+  "label": "gold",
+  "centre": [
+   -20.2,
+   -11.0,
+   106.6
+  ],
+  "centre_line_mm": 1.6,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 22,
+  "name": "crown / crown points",
+  "label": "gold",
+  "centre": [
+   -15.1,
+   -10.9,
+   113.5
+  ],
+  "centre_line_mm": 12.8,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 23,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -15.2,
+   31.4,
+   68.7
+  ],
+  "centre_line_mm": 2.8,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 24,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -15.6,
+   31.4,
+   77.7
+  ],
+  "centre_line_mm": 5.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 25,
+  "name": "crown / crown points",
+  "label": "gold",
+  "centre": [
+   -10.7,
+   -14.6,
+   101.6
+  ],
+  "centre_line_mm": 7.3,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 20,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 26,
+  "name": "beard / moustache",
+  "label": "black",
+  "centre": [
+   -9.5,
+   -13.5,
+   99.9
+  ],
+  "centre_line_mm": 9.1,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 27,
+  "name": "dhoti hem / stole edge",
+  "label": "yellow",
+  "centre": [
+   -1.7,
+   -4.8,
+   33.7
+  ],
+  "centre_line_mm": 79.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 54,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 28,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -9.7,
+   33.3,
+   79.8
+  ],
+  "centre_line_mm": 10.4,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 29,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -8.6,
+   32.0,
+   66.9
+  ],
+  "centre_line_mm": 1.4,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 173,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 30,
+  "name": "dhoti hem / stole edge",
+  "label": "yellow",
+  "centre": [
+   -4.2,
+   43.8,
+   0.7
+  ],
+  "centre_line_mm": 17.2,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 31,
+  "name": "fingers / hand",
+  "label": "skin",
+  "centre": [
+   -4.6,
+   -17.0,
+   38.9
+  ],
+  "centre_line_mm": 9.6,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 32,
+  "name": "fingers / hand",
+  "label": "skin",
+  "centre": [
+   -4.2,
+   -13.5,
+   44.2
+  ],
+  "centre_line_mm": 7.6,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 33,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   -4.5,
+   33.0,
+   66.1
+  ],
+  "centre_line_mm": 4.3,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 284,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 34,
+  "name": "flute",
+  "label": "gold",
+  "centre": [
+   -1.3,
+   -5.4,
+   50.0
+  ],
+  "centre_line_mm": 11.5,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 35,
+  "name": "necklace / armlet / bangle",
+  "label": "green",
+  "centre": [
+   -2.8,
+   -6.3,
+   42.9
+  ],
+  "centre_line_mm": 6.4,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 40,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 36,
+  "name": "peacock feather",
+  "label": "green",
+  "centre": [
+   7.9,
+   -3.7,
+   121.0
+  ],
+  "centre_line_mm": 135.0,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 11.38,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 650,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 37,
+  "name": "crown / crown points",
+  "label": "gold",
+  "centre": [
+   -0.3,
+   -9.2,
+   110.6
+  ],
+  "centre_line_mm": 6.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 38,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   7.1,
+   32.2,
+   72.6
+  ],
+  "centre_line_mm": 5.9,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 39,
+  "name": "crown / crown points",
+  "label": "gold",
+  "centre": [
+   10.3,
+   -1.2,
+   99.3
+  ],
+  "centre_line_mm": 0.0,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": null,
+  "section_median_mm2": null,
+  "lever_N": null,
+  "touches": 202,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 40,
+  "name": "earring",
+  "label": "gold",
+  "centre": [
+   10.6,
+   4.8,
+   83.7
+  ],
+  "centre_line_mm": 5.5,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 10,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 41,
+  "name": "necklace / armlet / bangle",
+  "label": "green",
+  "centre": [
+   13.3,
+   -4.2,
+   26.3
+  ],
+  "centre_line_mm": 9.5,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 42,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   13.9,
+   16.9,
+   102.0
+  ],
+  "centre_line_mm": 2.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 43,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   13.8,
+   7.0,
+   73.7
+  ],
+  "centre_line_mm": 1.1,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 44,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   13.5,
+   10.4,
+   103.6
+  ],
+  "centre_line_mm": 1.0,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 45,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   15.2,
+   22.7,
+   85.5
+  ],
+  "centre_line_mm": 4.1,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 46,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   17.1,
+   9.6,
+   74.7
+  ],
+  "centre_line_mm": 3.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 47,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   18.2,
+   10.4,
+   84.1
+  ],
+  "centre_line_mm": 13.5,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 48,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   18.3,
+   13.0,
+   90.1
+  ],
+  "centre_line_mm": 5.4,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 49,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   19.3,
+   13.7,
+   70.1
+  ],
+  "centre_line_mm": 1.9,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 50,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   21.4,
+   15.0,
+   80.0
+  ],
+  "centre_line_mm": 3.8,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 51,
+  "name": "hair lock",
+  "label": "black",
+  "centre": [
+   21.6,
+   16.5,
+   73.5
+  ],
+  "centre_line_mm": 5.8,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 5.39,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 52,
+  "name": "dhoti hem / stole edge",
+  "label": "yellow",
+  "centre": [
+   48.6,
+   19.9,
+   0.5
+  ],
+  "centre_line_mm": 11.4,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 53,
+  "name": "dhoti hem / stole edge",
+  "label": "green",
+  "centre": [
+   49.6,
+   -10.9,
+   3.4
+  ],
+  "centre_line_mm": 26.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ },
+ {
+  "id": 54,
+  "name": "dhoti hem / stole edge",
+  "label": "green",
+  "centre": [
+   52.9,
+   4.5,
+   0.4
+  ],
+  "centre_line_mm": 7.7,
+  "joined_pct": 100.0,
+  "free_span_mm": 0.0,
+  "section_min_mm2": 12.0,
+  "section_median_mm2": 12.0,
+  "lever_N": null,
+  "touches": 0,
+  "touches_free": 0,
+  "trapped": 0,
+  "fail": []
+ }
+]

@@ -1,0 +1,87 @@
+Krishna-130mm-U1-straight-READY.3mf   (krishna_flute_seated, colour r1h approved 2026-12-15: "krishna ok")
+Built 2026-12-15 ~19:30 from color_r1h/work/krishna_r1h.npz; paint and geometry are unchanged.
+
+Model: semi-real seated Krishna with flute, 130 mm. Size 108.94 x 88.33 x 130.00 mm, 1 body, 0 open edges
+(292 non-manifold edges: verify_3mf warns but passes), 1,875,650 faces. Hand-painting: 0 mm2.
+Base: 81 % of the footprint already touches the plate, so the base was not cut (fig.py soles; cut only below 80 %).
+Printer: Snapmaker U1, 4 heads, STRAIGHT (upright, face forward). At -45 deg tilt no pause plan exists, so the
+owner rule applies: print straight. 3 STOPS.
+Layers: 0.16 mm for the whole print (812 layers, top 129.92 mm). Infill gyroid 10 %, 3 walls.
+Plate: the model is moved +30 mm in X and the prime tower is at (15, 140). The first slice failed with "gcode path
+conflicts found between WipeTower and the object", and the football_dad_son file was fixed the same way.
+
+HEADS (real spools) and grams (Orca CLI; the per-spool split comes from the G-code at each pause):
+  T1 Silk Gold    #EFC13A  crown, jewellery, flute, beads (Haiteng silk gold)      35.5 g   whole print
+  T2 Apricot      #E6BAA8  skin                                                     50.7 g   whole print
+  T3 Yellow       #FFCC33  dhoti, stole                                             52.4 g   start -> 52.80 mm
+     Black        #0E0E10  hair, beard, moustache, brows, eyes, feather eye         34.0 g   52.80 mm -> end
+  T4 Grass Green  #00B51B  necklace beads, stole border, back panel                 33.7 g   start -> 77.62 mm
+     Pure White   #FFFFFF  eye whites                                                0.8 g   77.62 -> 99.54 mm
+     Grass Green  #00B51B  peacock feather                                           4.6 g   99.54 mm -> end
+  Total 211.6 g.  Estimated time 18 h 18 m 27 s (Snapmaker Orca CLI, owner template settings).
+
+PAUSES (Orca "Add pause" = M600; each one is in the file and in the G-code):
+  1. 52.80 mm, layer 330, about 9 h 36 min into the print:  T3 Yellow -> Black
+     (window 44.78-60.81: yellow ends at 44.48, black starts at 61.11)
+  2. 77.60 mm, layer 485, about 13 h 16 min:  T4 Grass Green -> Pure White
+     (window 69.33-85.92: green ends at 69.03, white starts at 86.22)
+  3. 99.52 mm, layer 622, about 15 h 59 min:  T4 Pure White -> Grass Green
+     (window 91.42-107.66: white ends at 91.12, the feather green starts at 107.96)
+  Plan: plan_final_r1h.json variant A. Variant B also needs 3 stops, but it puts a 7th spool (blue) on T2 for the
+  feather eye. A keeps the feather eye black, as in the approved r1h render. Each pause is at the middle of its window.
+
+SUPPORTS (easy removal: set_support.py, the settings that printed the bust upright with no face marks on 2026-12-11):
+  tree(auto), organic; top and bottom Z distance 0.2; XY distance 0.5; 2 interface layers at 0.3 spacing; no support walls.
+  BLOCKERS (paint_supports=8, ready/block_paint.py): 505,885 faces, 7,853 mm2 in total.
+    whole face front: skin, eyes, brows, moustache, beard, tilak                          3,700 mm2
+    front hair                                                                              510 mm2
+    hands: the fist at the cheek and the hand on the flute                                2,334 mm2
+    feet: skin below z 20                                                                 1,577 mm2
+    flute: two fitted segments, 39 + 34 mm                                                  495 mm2
+    Left open on purpose: the steep underside of the chin beard, 288 mm2 (hidden, like the kurta jaw).
+  Where the sliced supports touch (ready/support_contacts.json; support points within 0.45 mm of the surface,
+  30,021 of 444,197 support points):
+    FACE SKIN: 0
+    face front, other colours: 156 points, all on downward faces behind the jaw: black beard and the gold
+      earring under his left jaw (n_z -0.4), and the beard tip
+    chin beard underside (left open): 428 points;  beard tip underside: 41
+    hands: 7 under the wrist of the cheek fist, 20 under the flute hand (downward faces)
+    flute: 25 under its lower end;  feet: 208 on the bottom edges of the soles at the plate
+    unblocked skin: 3,392 points, all on DOWNWARD faces (n_z about -0.9): under the left elbow and forearm resting
+      on the knee (x -24..-30, z 42-50), and under the right forearm above the lap (x 6-24, z 30).
+      These are not seen from the front, but they are skin: cut these supports flush and carefully.
+    the rest is on the dhoti (17,696 points), the back hair (4,254), gold (2,960) and green (1,484).
+  Orca warns of 3 "Potentially lost branch" tree supports: look at the supports in the Orca preview before printing.
+
+NECK: the narrowest whole-layer section near the neck is 1,259 mm2 at z 67. The head rests on the beard, the fist
+  and the hair on the shoulders, not on a thin chibi neck, so no solid band was added.
+
+FRAGILE GATE (scripts/fragile_gate.py, straight, with the supports from the check_ready slice): FAIL,
+54 thin features, 2 failing (0.25 mm voxels; longest bridge on a thin feature 0.0 mm)
+  #36 PEACOCK FEATHER (green, z 107-130): centre line 128.5 mm, joined 31 %, free span 17.5 mm,
+      section >= 12 mm2, lever 10.6 N, 659 support touches (417 on free material, 0 trapped)
+      FAIL: span > 13 mm, joined < 70 %. Same finding in round r1 (24.9 mm, 33 %). The feather is a sheet standing
+      above the crown with supports under it. Fix needs the owner's OK: (a) print as is and take the feather
+      supports off gently, holding the feather at its base and pulling each branch away, never twisting; or
+      (b) add a hidden rib from the back of the feather into the hair or crown (geometry change, not done).
+  #4  DHOTI HEM FOLD at the front-left corner of the plate (yellow, z 1.5): centre line 15.7 mm, joined 100 %,
+      294 touches, 232 trapped in an opening. FAIL: supports grow into a small gap under the hem fold at the
+      plate. It is joined all round, so it will not snap: pick the support out of the gap with tweezers.
+  Every other feature passes, all joined 100 %:
+    flute (#34, by the hand, 11.5 mm): 0 touches. The rest of the flute is thicker than 3.5 mm, so it is not
+      a thin feature.
+    fingers (#15 cheek fist 20.3 mm; #31, #32 flute hand 9.6 / 7.6 mm): 0 touches
+    crown points (#21, #22, #25, #37, #39: 1.6-12.8 mm): 0-202 touches, all on joined material
+    earrings and the crown-band end at the left temple (#10, #12, #18, #40): 0-197 touches, all joined
+    hair locks (25 features, 1.0-23.6 mm): all joined. Tips #7, #8, #9 have a minimum section of 0.28-0.48 mm2
+      (a few nozzle lines), so they print as short tips.
+    necklaces (#35 green by the flute hand, #41 green): joined, 40 / 0 touches
+    anklet (#20) and foot (#19): joined, 0 touches
+    dhoti hem and stole edges at the plate (#1-3, #5, #27, #30, #52-54): joined, 0-54 touches
+
+CHECKS RUN: fig.py soles (81 %, no cut); fig.py export --upright --no-gate (export_paint swap check);
+  tilt_project --tilt-x 0 --pause 52.8:3 77.62:4 99.54:4 --layer 0.16 (3 pauses read back);
+  block_paint.py (face-order centroid error 0.0000 mm); set_support.py; ready_place.py (+30 mm X, tower (15, 140));
+  verify_3mf PASS; check_ready --expect 52.8:3 77.62:4 99.54:4: PASS (3 M600 at 52.80 / 77.60 / 99.52; every
+  layer 0.16 mm after the first; WARN 3 lost-branch); support_contacts (face skin 0); fragile_gate FAIL (above).
+  The file has been sliced by the Orca CLI, but not opened in the Orca GUI.

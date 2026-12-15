@@ -1,0 +1,18 @@
+{
+ "before": {
+  "footprint_mm2": 4939.1,
+  "contact_mm2": 3981.7,
+  "contact_share": 0.806,
+  "flat_enough": true
+ },
+ "cut_mm": 0.0,
+ "forced": false,
+ "after": {
+  "footprint_mm2": 4939.1,
+  "contact_mm2": 3981.7,
+  "contact_share": 0.806,
+  "flat_enough": true
+ },
+ "ok": true,
+ "faces": 1929078
+}

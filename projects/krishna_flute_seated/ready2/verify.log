@@ -1,0 +1,21 @@
+
+=== projects\krishna_flute_seated\models\print_ready\Krishna-130mm-U1-straight-READY.3mf
+      25.70 MB
+  ok   zip order: [Content_Types].xml first
+  ok   _rels/.rels present
+      Bambu project;  mesh in 3D/Objects/krishna_flute_seated-krishna_r2_soled_1.model;  build in 3D/3dmodel.model
+  ok   <build>: 1 item(s) -> objects [2]
+  ok   trimesh.load(process=False): 964,377 vertices, 1,929,078 faces
+      object 1: 964,377 vertices, 1,929,078 faces
+      W x D x H = 108.94 x 88.33 x 130.00 mm
+  warn open_edges=0, non_manifold=273, bodies=1
+  ok   Bambu paint_color: 4 code(s)
+        code (none) -> slot 1 #EFC13A   22.23% faces
+        code   0C -> slot 3 #FFCC33   51.05% faces
+        code   1C -> slot 4 #00B51B   13.36% faces
+        code    8 -> slot 2 #E6BAA8   13.36% faces
+      project filament_colour: #EFC13A, #E6BAA8, #FFCC33, #00B51B
+
+      => passed
+
+1/1 passed

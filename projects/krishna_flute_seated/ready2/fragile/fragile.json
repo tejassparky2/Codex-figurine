@@ -1,0 +1,4470 @@
+{
+ "model": "projects\\krishna_flute_seated\\ready2\\krishna_r2_soled.npz",
+ "pass": true,
+ "thresholds": {
+  "joined_pct": 70.0,
+  "free_span_mm": 13.0,
+  "free_section_mm2": 1.9,
+  "trapped_touches": 2,
+  "touch_joined_pct": 95.0,
+  "bridge_mm": 12.0
+ },
+ "settings": {
+  "vox": 0.25,
+  "core": 1.75,
+  "stick": 1.0,
+  "join": 6.0,
+  "tilt_x": 0.0,
+  "sliced": true
+ },
+ "features_found": 54,
+ "failing": [],
+ "slice": {
+  "support_interface_moves": 67929,
+  "touch_thin": 2179,
+  "touch_thin_free": 0,
+  "trapped": 0,
+  "per_feature": {},
+  "touch_model": 62852,
+  "touch_joined_pct": 100.0,
+  "bad_touch_xyz": [],
+  "longest_bridge_on_thin_mm": 0.0
+ },
+ "features": [
+  {
+   "id": 1,
+   "label": 4,
+   "volume_mm3": 40.9,
+   "centre": [
+    -51.9,
+    0.2,
+    1.3
+   ],
+   "bbox_min": [
+    -54.3,
+    -4.3,
+    -0.1
+   ],
+   "bbox_max": [
+    -49.3,
+    4.5,
+    3.4
+   ],
+   "reach_mm": 3.4,
+   "weak_points": [
+    [
+     -54.22,
+     -3.16,
+     1.75,
+     12.0,
+     false
+    ],
+    [
+     -53.97,
+     -2.66,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -53.72,
+     -2.16,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -53.47,
+     -1.66,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -52.97,
+     -1.16,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -52.47,
+     -0.66,
+     1.75,
+     12.0,
+     false
+    ],
+    [
+     -51.97,
+     -0.41,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -51.47,
+     0.09,
+     1.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 10.2,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 2,
+   "label": 4,
+   "volume_mm3": 17.3,
+   "centre": [
+    -51.9,
+    13.9,
+    1.6
+   ],
+   "bbox_min": [
+    -54.3,
+    9.2,
+    -0.1
+   ],
+   "bbox_max": [
+    -49.6,
+    19.5,
+    5.1
+   ],
+   "reach_mm": 2.5,
+   "weak_points": [
+    [
+     -53.72,
+     10.59,
+     3.5,
+     12.0,
+     false
+    ],
+    [
+     -53.22,
+     11.09,
+     3.0,
+     12.0,
+     false
+    ],
+    [
+     -53.22,
+     11.84,
+     2.25,
+     12.0,
+     false
+    ],
+    [
+     -52.97,
+     11.59,
+     2.5,
+     12.0,
+     false
+    ],
+    [
+     -52.97,
+     12.59,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -52.72,
+     13.09,
+     1.25,
+     12.0,
+     false
+    ],
+    [
+     -52.47,
+     13.59,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -52.22,
+     14.09,
+     0.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 12.1,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 3,
+   "label": 4,
+   "volume_mm3": 2.7,
+   "centre": [
+    -53.2,
+    -7.4,
+    4.4
+   ],
+   "bbox_min": [
+    -53.8,
+    -9.8,
+    2.9
+   ],
+   "bbox_max": [
+    -52.3,
+    -5.5,
+    5.9
+   ],
+   "reach_mm": 1.9,
+   "weak_points": [
+    [
+     -53.47,
+     -7.16,
+     4.25,
+     12.0,
+     false
+    ],
+    [
+     -53.47,
+     -6.41,
+     3.5,
+     12.0,
+     false
+    ],
+    [
+     -53.22,
+     -8.41,
+     5.25,
+     12.0,
+     false
+    ],
+    [
+     -53.22,
+     -7.91,
+     5.0,
+     12.0,
+     false
+    ],
+    [
+     -53.22,
+     -7.41,
+     4.5,
+     12.0,
+     false
+    ],
+    [
+     -52.97,
+     -9.66,
+     5.5,
+     12.0,
+     false
+    ],
+    [
+     -52.97,
+     -9.16,
+     5.5,
+     12.0,
+     false
+    ],
+    [
+     -52.97,
+     -8.66,
+     5.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 4.6,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 4,
+   "label": 4,
+   "volume_mm3": 37.9,
+   "centre": [
+    -44.7,
+    -18.3,
+    1.5
+   ],
+   "bbox_min": [
+    -50.3,
+    -21.8,
+    -0.1
+   ],
+   "bbox_max": [
+    -38.3,
+    -12.8,
+    4.1
+   ],
+   "reach_mm": 3.1,
+   "weak_points": [
+    [
+     -49.22,
+     -14.16,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -48.72,
+     -14.16,
+     1.25,
+     12.0,
+     false
+    ],
+    [
+     -48.47,
+     -14.41,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -47.97,
+     -14.91,
+     0.75,
+     12.0,
+     false
+    ],
+    [
+     -47.72,
+     -15.41,
+     0.75,
+     12.0,
+     false
+    ],
+    [
+     -47.47,
+     -16.16,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -47.22,
+     -16.66,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -46.97,
+     -16.91,
+     1.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 15.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 5,
+   "label": 4,
+   "volume_mm3": 8.2,
+   "centre": [
+    -46.9,
+    22.8,
+    1.1
+   ],
+   "bbox_min": [
+    -49.3,
+    20.5,
+    -0.1
+   ],
+   "bbox_max": [
+    -44.8,
+    24.7,
+    3.1
+   ],
+   "reach_mm": 2.2,
+   "weak_points": [
+    [
+     -47.97,
+     22.09,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     -47.97,
+     22.34,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -47.72,
+     22.59,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -47.22,
+     22.84,
+     1.25,
+     12.0,
+     false
+    ],
+    [
+     -46.97,
+     22.84,
+     1.25,
+     12.0,
+     false
+    ],
+    [
+     -46.72,
+     23.09,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     -46.72,
+     23.09,
+     2.0,
+     12.0,
+     false
+    ],
+    [
+     -46.47,
+     23.09,
+     2.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 8.4,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 6,
+   "label": 1,
+   "volume_mm3": 27.0,
+   "centre": [
+    -30.7,
+    21.3,
+    77.5
+   ],
+   "bbox_min": [
+    -32.6,
+    18.2,
+    74.9
+   ],
+   "bbox_max": [
+    -28.3,
+    23.2,
+    80.1
+   ],
+   "reach_mm": 4.2,
+   "weak_points": [
+    [
+     -31.22,
+     19.09,
+     78.0,
+     12.0,
+     false
+    ],
+    [
+     -30.97,
+     19.59,
+     78.25,
+     12.0,
+     false
+    ],
+    [
+     -30.97,
+     21.84,
+     77.75,
+     12.0,
+     false
+    ],
+    [
+     -30.72,
+     20.09,
+     78.25,
+     12.0,
+     false
+    ],
+    [
+     -30.72,
+     20.59,
+     78.5,
+     12.0,
+     false
+    ],
+    [
+     -30.72,
+     21.09,
+     78.5,
+     12.0,
+     false
+    ],
+    [
+     -30.72,
+     21.59,
+     77.25,
+     12.0,
+     false
+    ],
+    [
+     -30.72,
+     21.59,
+     77.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 12.5,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 388,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 7,
+   "label": 1,
+   "volume_mm3": 4.7,
+   "centre": [
+    -30.9,
+    18.9,
+    71.5
+   ],
+   "bbox_min": [
+    -31.8,
+    16.2,
+    70.1
+   ],
+   "bbox_max": [
+    -30.1,
+    20.2,
+    73.1
+   ],
+   "reach_mm": 3.3,
+   "weak_points": [
+    [
+     -31.72,
+     19.84,
+     72.75,
+     0.16,
+     false
+    ],
+    [
+     -31.47,
+     19.59,
+     72.25,
+     0.96,
+     false
+    ],
+    [
+     -31.22,
+     19.34,
+     71.75,
+     12.0,
+     false
+    ],
+    [
+     -30.97,
+     17.84,
+     71.0,
+     12.0,
+     false
+    ],
+    [
+     -30.97,
+     18.34,
+     71.25,
+     12.0,
+     false
+    ],
+    [
+     -30.97,
+     18.84,
+     71.25,
+     12.0,
+     false
+    ],
+    [
+     -30.72,
+     17.59,
+     71.0,
+     12.0,
+     false
+    ],
+    [
+     -30.47,
+     17.34,
+     70.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 5.4,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 0.48,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 8,
+   "label": 1,
+   "volume_mm3": 2.9,
+   "centre": [
+    -31.0,
+    21.0,
+    83.6
+   ],
+   "bbox_min": [
+    -31.8,
+    20.2,
+    80.9
+   ],
+   "bbox_max": [
+    -29.8,
+    21.7,
+    85.9
+   ],
+   "reach_mm": 2.8,
+   "weak_points": [
+    [
+     -30.47,
+     20.59,
+     81.25,
+     0.28,
+     false
+    ],
+    [
+     -30.97,
+     20.84,
+     81.75,
+     0.29,
+     false
+    ],
+    [
+     -31.47,
+     21.09,
+     82.25,
+     0.36,
+     false
+    ],
+    [
+     -31.22,
+     21.09,
+     82.5,
+     0.39,
+     false
+    ],
+    [
+     -31.47,
+     21.09,
+     83.0,
+     0.58,
+     false
+    ],
+    [
+     -31.22,
+     20.84,
+     83.5,
+     12.0,
+     false
+    ],
+    [
+     -30.97,
+     21.09,
+     84.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 4.2,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 0.28,
+   "section_median_mm2": 0.39,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 9,
+   "label": 1,
+   "volume_mm3": 2.4,
+   "centre": [
+    -27.7,
+    -4.6,
+    102.8
+   ],
+   "bbox_min": [
+    -29.8,
+    -6.5,
+    101.4
+   ],
+   "bbox_max": [
+    -26.1,
+    -2.3,
+    105.4
+   ],
+   "reach_mm": 2.0,
+   "weak_points": [
+    [
+     -29.22,
+     -2.91,
+     102.5,
+     0.23,
+     false
+    ],
+    [
+     -28.72,
+     -3.16,
+     102.25,
+     0.34,
+     false
+    ],
+    [
+     -29.72,
+     -2.41,
+     103.0,
+     12.0,
+     false
+    ],
+    [
+     -28.22,
+     -3.91,
+     102.25,
+     12.0,
+     false
+    ],
+    [
+     -27.97,
+     -4.16,
+     102.25,
+     12.0,
+     false
+    ],
+    [
+     -27.72,
+     -4.66,
+     102.5,
+     12.0,
+     false
+    ],
+    [
+     -27.47,
+     -5.16,
+     103.5,
+     12.0,
+     false
+    ],
+    [
+     -27.47,
+     -4.91,
+     103.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 8.1,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 0.29,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 130,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 10,
+   "label": 3,
+   "volume_mm3": 6.5,
+   "centre": [
+    -28.4,
+    1.4,
+    90.2
+   ],
+   "bbox_min": [
+    -29.6,
+    -0.0,
+    89.1
+   ],
+   "bbox_max": [
+    -26.8,
+    3.2,
+    91.6
+   ],
+   "reach_mm": 2.3,
+   "centre_line_mm": 0.0,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "fail": [],
+   "frame": false,
+   "touches": 197,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 11,
+   "label": 1,
+   "volume_mm3": 1.9,
+   "centre": [
+    -27.5,
+    -3.1,
+    109.1
+   ],
+   "bbox_min": [
+    -28.8,
+    -5.0,
+    107.4
+   ],
+   "bbox_max": [
+    -26.6,
+    -1.0,
+    110.1
+   ],
+   "reach_mm": 1.5,
+   "weak_points": [
+    [
+     -28.47,
+     -1.16,
+     109.75,
+     12.0,
+     false
+    ],
+    [
+     -28.22,
+     -1.66,
+     109.5,
+     12.0,
+     false
+    ],
+    [
+     -27.97,
+     -2.16,
+     109.25,
+     12.0,
+     false
+    ],
+    [
+     -27.72,
+     -2.66,
+     109.25,
+     12.0,
+     false
+    ],
+    [
+     -27.47,
+     -3.16,
+     109.25,
+     12.0,
+     false
+    ],
+    [
+     -27.22,
+     -3.91,
+     109.25,
+     12.0,
+     false
+    ],
+    [
+     -27.22,
+     -3.41,
+     109.25,
+     12.0,
+     false
+    ],
+    [
+     -26.97,
+     -4.41,
+     108.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 10.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 12,
+   "label": 3,
+   "volume_mm3": 1.8,
+   "centre": [
+    -27.6,
+    19.9,
+    91.1
+   ],
+   "bbox_min": [
+    -28.3,
+    18.2,
+    89.9
+   ],
+   "bbox_max": [
+    -26.6,
+    21.0,
+    92.1
+   ],
+   "reach_mm": 1.8,
+   "weak_points": [
+    [
+     -27.97,
+     19.09,
+     91.25,
+     12.0,
+     false
+    ],
+    [
+     -27.72,
+     19.59,
+     91.0,
+     12.0,
+     false
+    ],
+    [
+     -27.72,
+     20.09,
+     91.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 1.2,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 13,
+   "label": 1,
+   "volume_mm3": 10.5,
+   "centre": [
+    -25.9,
+    9.3,
+    69.8
+   ],
+   "bbox_min": [
+    -27.1,
+    7.7,
+    67.6
+   ],
+   "bbox_max": [
+    -23.8,
+    11.2,
+    72.9
+   ],
+   "reach_mm": 2.4,
+   "weak_points": [
+    [
+     -26.72,
+     9.84,
+     70.75,
+     12.0,
+     false
+    ],
+    [
+     -26.47,
+     9.59,
+     70.5,
+     12.0,
+     false
+    ],
+    [
+     -26.47,
+     10.09,
+     71.25,
+     12.0,
+     false
+    ],
+    [
+     -26.22,
+     9.34,
+     69.75,
+     12.0,
+     false
+    ],
+    [
+     -26.22,
+     10.09,
+     71.5,
+     12.0,
+     false
+    ],
+    [
+     -25.97,
+     9.09,
+     69.5,
+     12.0,
+     false
+    ],
+    [
+     -25.72,
+     9.09,
+     69.25,
+     12.0,
+     false
+    ],
+    [
+     -25.72,
+     10.09,
+     72.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 6.5,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 14,
+   "label": 1,
+   "volume_mm3": 3.1,
+   "centre": [
+    -24.2,
+    -7.3,
+    111.3
+   ],
+   "bbox_min": [
+    -26.3,
+    -9.8,
+    109.1
+   ],
+   "bbox_max": [
+    -21.3,
+    -4.5,
+    113.1
+   ],
+   "reach_mm": 1.5,
+   "weak_points": [
+    [
+     -25.47,
+     -6.41,
+     110.5,
+     12.0,
+     false
+    ],
+    [
+     -25.47,
+     -6.41,
+     111.0,
+     12.0,
+     false
+    ],
+    [
+     -25.22,
+     -6.91,
+     109.25,
+     12.0,
+     false
+    ],
+    [
+     -25.22,
+     -6.91,
+     109.75,
+     12.0,
+     false
+    ],
+    [
+     -25.22,
+     -6.66,
+     110.5,
+     12.0,
+     false
+    ],
+    [
+     -25.22,
+     -6.41,
+     111.0,
+     12.0,
+     false
+    ],
+    [
+     -24.97,
+     -6.66,
+     111.0,
+     12.0,
+     false
+    ],
+    [
+     -24.72,
+     -6.91,
+     111.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 23.6,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 15,
+   "label": 0,
+   "volume_mm3": 79.2,
+   "centre": [
+    -20.8,
+    -2.1,
+    75.8
+   ],
+   "bbox_min": [
+    -24.8,
+    -9.3,
+    70.6
+   ],
+   "bbox_max": [
+    -17.6,
+    1.7,
+    79.6
+   ],
+   "reach_mm": 4.0,
+   "weak_points": [
+    [
+     -24.72,
+     -4.16,
+     74.5,
+     12.0,
+     false
+    ],
+    [
+     -24.72,
+     -3.66,
+     74.0,
+     12.0,
+     false
+    ],
+    [
+     -24.22,
+     -4.16,
+     75.0,
+     12.0,
+     false
+    ],
+    [
+     -23.97,
+     -4.16,
+     75.25,
+     12.0,
+     false
+    ],
+    [
+     -23.72,
+     -3.66,
+     75.75,
+     12.0,
+     false
+    ],
+    [
+     -23.47,
+     -3.16,
+     76.0,
+     12.0,
+     false
+    ],
+    [
+     -22.97,
+     -2.66,
+     76.25,
+     12.0,
+     false
+    ],
+    [
+     -22.47,
+     -2.41,
+     76.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 20.3,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 16,
+   "label": 1,
+   "volume_mm3": 3.8,
+   "centre": [
+    -22.2,
+    29.6,
+    83.3
+   ],
+   "bbox_min": [
+    -24.1,
+    28.5,
+    81.4
+   ],
+   "bbox_max": [
+    -19.3,
+    30.0,
+    86.1
+   ],
+   "reach_mm": 1.7,
+   "weak_points": [
+    [
+     -23.72,
+     28.84,
+     85.5,
+     12.0,
+     false
+    ],
+    [
+     -23.47,
+     29.09,
+     85.25,
+     12.0,
+     false
+    ],
+    [
+     -23.47,
+     29.34,
+     85.0,
+     12.0,
+     false
+    ],
+    [
+     -23.22,
+     29.59,
+     84.5,
+     12.0,
+     false
+    ],
+    [
+     -22.72,
+     29.59,
+     83.75,
+     12.0,
+     false
+    ],
+    [
+     -22.47,
+     29.84,
+     83.5,
+     12.0,
+     false
+    ],
+    [
+     -21.97,
+     29.84,
+     83.0,
+     12.0,
+     false
+    ],
+    [
+     -21.47,
+     29.84,
+     82.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 9.2,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 17,
+   "label": 1,
+   "volume_mm3": 1.9,
+   "centre": [
+    -22.0,
+    27.4,
+    65.5
+   ],
+   "bbox_min": [
+    -23.1,
+    25.5,
+    64.4
+   ],
+   "bbox_max": [
+    -20.3,
+    29.0,
+    66.6
+   ],
+   "reach_mm": 1.7,
+   "weak_points": [
+    [
+     -22.22,
+     27.59,
+     65.75,
+     12.0,
+     false
+    ],
+    [
+     -21.72,
+     28.09,
+     65.5,
+     12.0,
+     false
+    ],
+    [
+     -21.22,
+     28.34,
+     65.25,
+     12.0,
+     false
+    ],
+    [
+     -20.72,
+     28.59,
+     65.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 2.5,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 18,
+   "label": 3,
+   "volume_mm3": 13.7,
+   "centre": [
+    -20.2,
+    5.3,
+    76.9
+   ],
+   "bbox_min": [
+    -21.8,
+    3.2,
+    75.1
+   ],
+   "bbox_max": [
+    -18.3,
+    7.2,
+    79.1
+   ],
+   "reach_mm": 2.8,
+   "weak_points": [
+    [
+     -20.72,
+     5.34,
+     78.25,
+     12.0,
+     false
+    ],
+    [
+     -20.47,
+     5.34,
+     77.5,
+     12.0,
+     false
+    ],
+    [
+     -20.47,
+     5.84,
+     77.25,
+     12.0,
+     false
+    ],
+    [
+     -20.22,
+     5.34,
+     77.25,
+     12.0,
+     false
+    ],
+    [
+     -19.72,
+     4.59,
+     76.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 2.8,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 31,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 19,
+   "label": 0,
+   "volume_mm3": 31.7,
+   "centre": [
+    -15.7,
+    -39.9,
+    0.8
+   ],
+   "bbox_min": [
+    -21.6,
+    -44.0,
+    -0.1
+   ],
+   "bbox_max": [
+    -9.3,
+    -32.0,
+    2.9
+   ],
+   "reach_mm": 2.7,
+   "weak_points": [
+    [
+     -21.22,
+     -33.16,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -20.97,
+     -33.66,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     -20.72,
+     -34.16,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     -20.47,
+     -34.41,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     -19.97,
+     -34.91,
+     0.0,
+     12.0,
+     false
+    ],
+    [
+     -19.72,
+     -36.91,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     -19.72,
+     -36.41,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     -19.72,
+     -35.91,
+     0.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 25.8,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 20,
+   "label": 3,
+   "volume_mm3": 1.7,
+   "centre": [
+    -20.3,
+    -26.3,
+    13.4
+   ],
+   "bbox_min": [
+    -21.6,
+    -27.0,
+    11.1
+   ],
+   "bbox_max": [
+    -18.8,
+    -25.5,
+    15.1
+   ],
+   "reach_mm": 1.4,
+   "weak_points": [
+    [
+     -20.97,
+     -25.91,
+     12.0,
+     12.0,
+     false
+    ],
+    [
+     -20.72,
+     -25.91,
+     12.25,
+     12.0,
+     false
+    ],
+    [
+     -20.47,
+     -26.16,
+     13.0,
+     12.0,
+     false
+    ],
+    [
+     -20.22,
+     -26.41,
+     13.75,
+     12.0,
+     false
+    ],
+    [
+     -19.97,
+     -26.41,
+     14.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 2.6,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 21,
+   "label": 3,
+   "volume_mm3": 2.6,
+   "centre": [
+    -20.2,
+    -11.0,
+    106.6
+   ],
+   "bbox_min": [
+    -21.1,
+    -12.0,
+    105.6
+   ],
+   "bbox_max": [
+    -18.8,
+    -9.5,
+    107.9
+   ],
+   "reach_mm": 2.3,
+   "weak_points": [
+    [
+     -20.47,
+     -10.91,
+     106.75,
+     12.0,
+     false
+    ],
+    [
+     -20.47,
+     -9.91,
+     107.25,
+     12.0,
+     false
+    ],
+    [
+     -20.22,
+     -10.16,
+     107.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 1.6,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 22,
+   "label": 3,
+   "volume_mm3": 20.5,
+   "centre": [
+    -15.1,
+    -10.9,
+    113.5
+   ],
+   "bbox_min": [
+    -18.1,
+    -12.8,
+    106.9
+   ],
+   "bbox_max": [
+    -10.3,
+    -9.3,
+    116.6
+   ],
+   "reach_mm": 4.0,
+   "weak_points": [
+    [
+     -17.72,
+     -11.66,
+     108.25,
+     12.0,
+     false
+    ],
+    [
+     -17.72,
+     -11.66,
+     108.75,
+     12.0,
+     false
+    ],
+    [
+     -17.72,
+     -11.41,
+     109.25,
+     12.0,
+     false
+    ],
+    [
+     -17.72,
+     -11.16,
+     109.75,
+     12.0,
+     false
+    ],
+    [
+     -17.47,
+     -11.16,
+     110.5,
+     12.0,
+     false
+    ],
+    [
+     -17.47,
+     -11.16,
+     111.0,
+     12.0,
+     false
+    ],
+    [
+     -17.22,
+     -11.16,
+     111.25,
+     12.0,
+     false
+    ],
+    [
+     -16.72,
+     -10.91,
+     111.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 12.8,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 23,
+   "label": 1,
+   "volume_mm3": 7.8,
+   "centre": [
+    -15.2,
+    31.4,
+    68.7
+   ],
+   "bbox_min": [
+    -17.3,
+    30.2,
+    66.4
+   ],
+   "bbox_max": [
+    -13.1,
+    32.2,
+    71.6
+   ],
+   "reach_mm": 2.2,
+   "weak_points": [
+    [
+     -16.22,
+     31.59,
+     70.0,
+     12.0,
+     false
+    ],
+    [
+     -15.72,
+     31.84,
+     69.5,
+     12.0,
+     false
+    ],
+    [
+     -15.22,
+     31.84,
+     69.0,
+     12.0,
+     false
+    ],
+    [
+     -14.97,
+     31.59,
+     68.75,
+     12.0,
+     false
+    ],
+    [
+     -14.72,
+     31.59,
+     68.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 2.8,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 24,
+   "label": 1,
+   "volume_mm3": 4.4,
+   "centre": [
+    -15.6,
+    31.4,
+    77.7
+   ],
+   "bbox_min": [
+    -16.8,
+    30.2,
+    75.1
+   ],
+   "bbox_max": [
+    -12.6,
+    32.0,
+    79.9
+   ],
+   "reach_mm": 2.0,
+   "weak_points": [
+    [
+     -16.47,
+     31.09,
+     78.75,
+     12.0,
+     false
+    ],
+    [
+     -16.22,
+     31.34,
+     78.5,
+     12.0,
+     false
+    ],
+    [
+     -15.97,
+     31.34,
+     78.25,
+     12.0,
+     false
+    ],
+    [
+     -15.47,
+     31.34,
+     77.5,
+     12.0,
+     false
+    ],
+    [
+     -14.97,
+     31.59,
+     77.25,
+     12.0,
+     false
+    ],
+    [
+     -14.72,
+     31.84,
+     76.75,
+     12.0,
+     false
+    ],
+    [
+     -14.22,
+     31.84,
+     76.5,
+     12.0,
+     false
+    ],
+    [
+     -13.72,
+     31.84,
+     76.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 5.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 25,
+   "label": 3,
+   "volume_mm3": 9.9,
+   "centre": [
+    -10.7,
+    -14.6,
+    101.6
+   ],
+   "bbox_min": [
+    -13.3,
+    -15.5,
+    100.1
+   ],
+   "bbox_max": [
+    -8.6,
+    -13.5,
+    104.1
+   ],
+   "reach_mm": 2.6,
+   "weak_points": [
+    [
+     -13.22,
+     -14.41,
+     102.5,
+     12.0,
+     false
+    ],
+    [
+     -12.97,
+     -14.41,
+     102.25,
+     12.0,
+     false
+    ],
+    [
+     -12.47,
+     -14.41,
+     101.5,
+     12.0,
+     false
+    ],
+    [
+     -11.97,
+     -14.41,
+     101.25,
+     12.0,
+     false
+    ],
+    [
+     -11.47,
+     -14.41,
+     101.25,
+     12.0,
+     false
+    ],
+    [
+     -10.97,
+     -14.41,
+     101.25,
+     12.0,
+     false
+    ],
+    [
+     -10.47,
+     -14.41,
+     101.25,
+     12.0,
+     false
+    ],
+    [
+     -9.97,
+     -14.41,
+     101.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 7.3,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 20,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 26,
+   "label": 1,
+   "volume_mm3": 2.3,
+   "centre": [
+    -9.5,
+    -13.5,
+    99.9
+   ],
+   "bbox_min": [
+    -13.3,
+    -14.0,
+    98.9
+   ],
+   "bbox_max": [
+    -7.1,
+    -13.0,
+    101.9
+   ],
+   "reach_mm": 2.0,
+   "weak_points": [
+    [
+     -12.97,
+     -13.66,
+     99.5,
+     12.0,
+     false
+    ],
+    [
+     -12.72,
+     -13.66,
+     99.25,
+     12.0,
+     false
+    ],
+    [
+     -12.47,
+     -13.66,
+     99.25,
+     12.0,
+     false
+    ],
+    [
+     -11.97,
+     -13.66,
+     99.25,
+     12.0,
+     false
+    ],
+    [
+     -11.47,
+     -13.66,
+     99.25,
+     12.0,
+     false
+    ],
+    [
+     -10.97,
+     -13.41,
+     99.25,
+     12.0,
+     false
+    ],
+    [
+     -10.47,
+     -13.41,
+     99.25,
+     12.0,
+     false
+    ],
+    [
+     -9.97,
+     -13.41,
+     99.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 9.1,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 27,
+   "label": 4,
+   "volume_mm3": 138.8,
+   "centre": [
+    -1.7,
+    -4.8,
+    33.7
+   ],
+   "bbox_min": [
+    -13.1,
+    -7.3,
+    17.4
+   ],
+   "bbox_max": [
+    10.7,
+    -2.5,
+    53.9
+   ],
+   "reach_mm": 3.9,
+   "weak_points": [
+    [
+     -12.22,
+     -3.41,
+     52.5,
+     12.0,
+     false
+    ],
+    [
+     -11.97,
+     -3.41,
+     51.75,
+     12.0,
+     false
+    ],
+    [
+     -11.97,
+     -3.41,
+     52.25,
+     12.0,
+     false
+    ],
+    [
+     -11.72,
+     -3.91,
+     50.25,
+     12.0,
+     false
+    ],
+    [
+     -11.72,
+     -3.66,
+     51.0,
+     12.0,
+     false
+    ],
+    [
+     -11.72,
+     -3.41,
+     51.5,
+     12.0,
+     false
+    ],
+    [
+     -11.47,
+     -3.91,
+     49.0,
+     12.0,
+     false
+    ],
+    [
+     -11.47,
+     -3.91,
+     49.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 79.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 54,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 28,
+   "label": 1,
+   "volume_mm3": 1.8,
+   "centre": [
+    -9.7,
+    33.3,
+    79.8
+   ],
+   "bbox_min": [
+    -11.8,
+    32.7,
+    78.4
+   ],
+   "bbox_max": [
+    -8.1,
+    33.7,
+    82.4
+   ],
+   "reach_mm": 1.6,
+   "weak_points": [
+    [
+     -11.72,
+     33.09,
+     80.5,
+     12.0,
+     false
+    ],
+    [
+     -11.22,
+     33.09,
+     80.75,
+     12.0,
+     false
+    ],
+    [
+     -10.72,
+     32.84,
+     82.25,
+     12.0,
+     false
+    ],
+    [
+     -10.72,
+     33.09,
+     81.25,
+     12.0,
+     false
+    ],
+    [
+     -10.47,
+     32.84,
+     81.75,
+     12.0,
+     false
+    ],
+    [
+     -10.47,
+     33.09,
+     81.0,
+     12.0,
+     false
+    ],
+    [
+     -9.97,
+     33.34,
+     80.5,
+     12.0,
+     false
+    ],
+    [
+     -9.72,
+     33.34,
+     80.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 10.4,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 29,
+   "label": 1,
+   "volume_mm3": 4.2,
+   "centre": [
+    -8.6,
+    32.0,
+    66.9
+   ],
+   "bbox_min": [
+    -10.6,
+    31.0,
+    65.6
+   ],
+   "bbox_max": [
+    -6.8,
+    32.7,
+    68.4
+   ],
+   "reach_mm": 2.3,
+   "weak_points": [
+    [
+     -9.47,
+     31.84,
+     66.5,
+     12.0,
+     false
+    ],
+    [
+     -8.97,
+     32.09,
+     66.75,
+     12.0,
+     false
+    ],
+    [
+     -8.47,
+     32.09,
+     67.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 1.4,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 173,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 30,
+   "label": 4,
+   "volume_mm3": 3.3,
+   "centre": [
+    -4.2,
+    43.8,
+    0.7
+   ],
+   "bbox_min": [
+    -8.8,
+    43.2,
+    -0.1
+   ],
+   "bbox_max": [
+    1.7,
+    44.2,
+    2.1
+   ],
+   "reach_mm": 1.4,
+   "weak_points": [
+    [
+     -8.72,
+     43.84,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -8.22,
+     43.84,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -7.72,
+     43.84,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -7.47,
+     43.84,
+     1.25,
+     12.0,
+     false
+    ],
+    [
+     -7.22,
+     43.84,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -7.22,
+     43.84,
+     2.0,
+     12.0,
+     false
+    ],
+    [
+     -6.97,
+     43.84,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     -6.72,
+     43.59,
+     0.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 17.2,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 31,
+   "label": 0,
+   "volume_mm3": 57.7,
+   "centre": [
+    -4.6,
+    -17.0,
+    38.9
+   ],
+   "bbox_min": [
+    -7.6,
+    -20.3,
+    34.6
+   ],
+   "bbox_max": [
+    -2.6,
+    -13.8,
+    43.6
+   ],
+   "reach_mm": 3.7,
+   "weak_points": [
+    [
+     -4.97,
+     -16.91,
+     37.5,
+     12.0,
+     false
+    ],
+    [
+     -4.97,
+     -16.91,
+     38.0,
+     12.0,
+     false
+    ],
+    [
+     -4.97,
+     -16.66,
+     37.0,
+     12.0,
+     false
+    ],
+    [
+     -4.97,
+     -15.91,
+     40.75,
+     12.0,
+     false
+    ],
+    [
+     -4.97,
+     -15.91,
+     41.25,
+     12.0,
+     false
+    ],
+    [
+     -4.72,
+     -17.16,
+     38.5,
+     12.0,
+     false
+    ],
+    [
+     -4.72,
+     -16.91,
+     37.0,
+     12.0,
+     false
+    ],
+    [
+     -4.72,
+     -16.91,
+     39.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 9.6,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 32,
+   "label": 0,
+   "volume_mm3": 17.2,
+   "centre": [
+    -4.2,
+    -13.5,
+    44.2
+   ],
+   "bbox_min": [
+    -6.6,
+    -15.8,
+    42.1
+   ],
+   "bbox_max": [
+    -2.3,
+    -11.0,
+    46.1
+   ],
+   "reach_mm": 2.8,
+   "weak_points": [
+    [
+     -6.47,
+     -11.91,
+     42.5,
+     12.0,
+     false
+    ],
+    [
+     -6.22,
+     -12.16,
+     42.5,
+     12.0,
+     false
+    ],
+    [
+     -6.22,
+     -11.91,
+     42.5,
+     12.0,
+     false
+    ],
+    [
+     -5.97,
+     -12.16,
+     43.0,
+     12.0,
+     false
+    ],
+    [
+     -5.47,
+     -12.66,
+     43.75,
+     12.0,
+     false
+    ],
+    [
+     -4.97,
+     -12.91,
+     43.75,
+     12.0,
+     false
+    ],
+    [
+     -4.47,
+     -13.16,
+     44.25,
+     12.0,
+     false
+    ],
+    [
+     -3.97,
+     -13.91,
+     44.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 7.6,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 33,
+   "label": 1,
+   "volume_mm3": 5.7,
+   "centre": [
+    -4.5,
+    33.0,
+    66.1
+   ],
+   "bbox_min": [
+    -6.6,
+    32.0,
+    65.1
+   ],
+   "bbox_max": [
+    -1.8,
+    34.2,
+    67.9
+   ],
+   "reach_mm": 2.2,
+   "weak_points": [
+    [
+     -6.22,
+     32.84,
+     67.0,
+     12.0,
+     false
+    ],
+    [
+     -5.72,
+     32.84,
+     66.5,
+     12.0,
+     false
+    ],
+    [
+     -5.22,
+     33.09,
+     66.25,
+     12.0,
+     false
+    ],
+    [
+     -4.72,
+     33.09,
+     66.0,
+     12.0,
+     false
+    ],
+    [
+     -4.22,
+     33.09,
+     66.0,
+     12.0,
+     false
+    ],
+    [
+     -3.72,
+     32.84,
+     65.75,
+     12.0,
+     false
+    ],
+    [
+     -3.22,
+     32.59,
+     65.75,
+     12.0,
+     false
+    ],
+    [
+     -2.72,
+     32.59,
+     65.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 4.3,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 284,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 34,
+   "label": 3,
+   "volume_mm3": 10.4,
+   "centre": [
+    -1.3,
+    -5.4,
+    50.0
+   ],
+   "bbox_min": [
+    -5.8,
+    -6.3,
+    47.4
+   ],
+   "bbox_max": [
+    3.4,
+    -4.5,
+    52.4
+   ],
+   "reach_mm": 2.0,
+   "weak_points": [
+    [
+     -4.47,
+     -5.16,
+     51.0,
+     12.0,
+     false
+    ],
+    [
+     -3.97,
+     -5.16,
+     50.5,
+     12.0,
+     false
+    ],
+    [
+     -3.47,
+     -5.41,
+     50.0,
+     12.0,
+     false
+    ],
+    [
+     -2.97,
+     -5.41,
+     49.75,
+     12.0,
+     false
+    ],
+    [
+     -2.47,
+     -5.41,
+     49.25,
+     12.0,
+     false
+    ],
+    [
+     -1.97,
+     -5.66,
+     48.0,
+     12.0,
+     false
+    ],
+    [
+     -1.97,
+     -5.66,
+     49.0,
+     12.0,
+     false
+    ],
+    [
+     -1.47,
+     -5.66,
+     48.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 11.5,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 35,
+   "label": 5,
+   "volume_mm3": 7.7,
+   "centre": [
+    -2.8,
+    -6.3,
+    42.9
+   ],
+   "bbox_min": [
+    -4.3,
+    -7.3,
+    40.1
+   ],
+   "bbox_max": [
+    -1.1,
+    -5.3,
+    44.9
+   ],
+   "reach_mm": 2.1,
+   "weak_points": [
+    [
+     -3.72,
+     -7.16,
+     40.5,
+     12.0,
+     false
+    ],
+    [
+     -3.22,
+     -6.66,
+     41.0,
+     12.0,
+     false
+    ],
+    [
+     -2.97,
+     -6.41,
+     41.5,
+     12.0,
+     false
+    ],
+    [
+     -2.97,
+     -6.41,
+     42.75,
+     12.0,
+     false
+    ],
+    [
+     -2.97,
+     -6.41,
+     43.25,
+     12.0,
+     false
+    ],
+    [
+     -2.72,
+     -6.41,
+     41.75,
+     12.0,
+     false
+    ],
+    [
+     -2.72,
+     -6.16,
+     42.25,
+     12.0,
+     false
+    ],
+    [
+     -2.22,
+     -6.16,
+     42.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 6.4,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 40,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 36,
+   "label": 5,
+   "volume_mm3": 210.2,
+   "centre": [
+    7.9,
+    -3.7,
+    121.0
+   ],
+   "bbox_min": [
+    -4.3,
+    -6.8,
+    109.4
+   ],
+   "bbox_max": [
+    16.2,
+    -0.0,
+    129.9
+   ],
+   "reach_mm": 7.9,
+   "weak_points": [
+    [
+     15.53,
+     -2.66,
+     122.25,
+     0.44,
+     false
+    ],
+    [
+     -3.97,
+     -5.16,
+     121.5,
+     0.64,
+     false
+    ],
+    [
+     -1.97,
+     -4.66,
+     124.5,
+     0.7,
+     false
+    ],
+    [
+     -3.97,
+     -5.41,
+     121.25,
+     0.75,
+     false
+    ],
+    [
+     -1.97,
+     -4.91,
+     124.0,
+     0.94,
+     false
+    ],
+    [
+     -3.97,
+     -5.41,
+     120.75,
+     1.03,
+     false
+    ],
+    [
+     -1.97,
+     -4.91,
+     123.5,
+     1.25,
+     false
+    ],
+    [
+     -3.97,
+     -5.41,
+     120.0,
+     1.59,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 135.0,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 11.38,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 650,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 37,
+   "label": 3,
+   "volume_mm3": 10.2,
+   "centre": [
+    -0.3,
+    -9.2,
+    110.6
+   ],
+   "bbox_min": [
+    -2.8,
+    -11.5,
+    108.9
+   ],
+   "bbox_max": [
+    1.2,
+    -6.8,
+    112.4
+   ],
+   "reach_mm": 2.5,
+   "weak_points": [
+    [
+     -0.97,
+     -9.91,
+     110.5,
+     12.0,
+     false
+    ],
+    [
+     -0.22,
+     -9.66,
+     110.25,
+     12.0,
+     false
+    ],
+    [
+     -0.22,
+     -7.66,
+     111.5,
+     12.0,
+     false
+    ],
+    [
+     0.03,
+     -10.41,
+     110.0,
+     12.0,
+     false
+    ],
+    [
+     0.03,
+     -9.66,
+     110.25,
+     12.0,
+     false
+    ],
+    [
+     0.03,
+     -9.16,
+     110.5,
+     12.0,
+     false
+    ],
+    [
+     0.03,
+     -8.41,
+     111.0,
+     12.0,
+     false
+    ],
+    [
+     0.03,
+     -7.91,
+     111.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 6.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 38,
+   "label": 1,
+   "volume_mm3": 8.8,
+   "centre": [
+    7.1,
+    32.2,
+    72.6
+   ],
+   "bbox_min": [
+    5.4,
+    30.7,
+    71.1
+   ],
+   "bbox_max": [
+    9.4,
+    33.5,
+    75.9
+   ],
+   "reach_mm": 2.9,
+   "weak_points": [
+    [
+     6.78,
+     32.09,
+     72.25,
+     12.0,
+     false
+    ],
+    [
+     7.28,
+     32.34,
+     72.75,
+     12.0,
+     false
+    ],
+    [
+     7.78,
+     32.34,
+     73.25,
+     12.0,
+     false
+    ],
+    [
+     7.78,
+     32.84,
+     75.25,
+     12.0,
+     false
+    ],
+    [
+     8.03,
+     32.34,
+     73.5,
+     12.0,
+     false
+    ],
+    [
+     8.03,
+     32.59,
+     74.0,
+     12.0,
+     false
+    ],
+    [
+     8.03,
+     32.59,
+     74.5,
+     12.0,
+     false
+    ],
+    [
+     8.03,
+     32.84,
+     74.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 5.9,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 39,
+   "label": 3,
+   "volume_mm3": 10.8,
+   "centre": [
+    10.3,
+    -1.2,
+    99.3
+   ],
+   "bbox_min": [
+    8.9,
+    -2.5,
+    97.9
+   ],
+   "bbox_max": [
+    11.7,
+    0.7,
+    101.1
+   ],
+   "reach_mm": 2.8,
+   "centre_line_mm": 0.0,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "fail": [],
+   "frame": false,
+   "touches": 202,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 40,
+   "label": 3,
+   "volume_mm3": 12.3,
+   "centre": [
+    10.6,
+    4.8,
+    83.7
+   ],
+   "bbox_min": [
+    9.4,
+    2.5,
+    81.9
+   ],
+   "bbox_max": [
+    12.2,
+    7.5,
+    85.9
+   ],
+   "reach_mm": 2.9,
+   "weak_points": [
+    [
+     10.03,
+     3.09,
+     84.25,
+     12.0,
+     false
+    ],
+    [
+     10.03,
+     3.59,
+     83.75,
+     12.0,
+     false
+    ],
+    [
+     10.28,
+     4.09,
+     83.5,
+     12.0,
+     false
+    ],
+    [
+     10.28,
+     4.34,
+     83.0,
+     12.0,
+     false
+    ],
+    [
+     10.28,
+     6.59,
+     84.75,
+     12.0,
+     false
+    ],
+    [
+     10.53,
+     4.59,
+     83.75,
+     12.0,
+     false
+    ],
+    [
+     10.53,
+     5.84,
+     84.5,
+     12.0,
+     false
+    ],
+    [
+     10.78,
+     4.84,
+     84.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 5.5,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 10,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 41,
+   "label": 5,
+   "volume_mm3": 17.3,
+   "centre": [
+    13.3,
+    -4.2,
+    26.3
+   ],
+   "bbox_min": [
+    11.2,
+    -7.3,
+    24.4
+   ],
+   "bbox_max": [
+    15.4,
+    -1.8,
+    29.6
+   ],
+   "reach_mm": 2.9,
+   "weak_points": [
+    [
+     11.53,
+     -3.91,
+     29.0,
+     12.0,
+     false
+    ],
+    [
+     11.53,
+     -3.91,
+     29.5,
+     12.0,
+     false
+    ],
+    [
+     12.03,
+     -4.16,
+     28.0,
+     12.0,
+     false
+    ],
+    [
+     12.03,
+     -4.16,
+     28.5,
+     12.0,
+     false
+    ],
+    [
+     12.53,
+     -4.16,
+     27.0,
+     12.0,
+     false
+    ],
+    [
+     12.53,
+     -4.16,
+     27.5,
+     12.0,
+     false
+    ],
+    [
+     13.03,
+     -4.16,
+     26.25,
+     12.0,
+     false
+    ],
+    [
+     13.28,
+     -5.16,
+     25.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 9.5,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 42,
+   "label": 1,
+   "volume_mm3": 2.7,
+   "centre": [
+    13.9,
+    16.9,
+    102.0
+   ],
+   "bbox_min": [
+    12.2,
+    15.5,
+    99.9
+   ],
+   "bbox_max": [
+    15.2,
+    17.7,
+    103.1
+   ],
+   "reach_mm": 1.6,
+   "weak_points": [
+    [
+     13.28,
+     17.34,
+     102.25,
+     12.0,
+     false
+    ],
+    [
+     13.78,
+     16.84,
+     102.0,
+     12.0,
+     false
+    ],
+    [
+     14.28,
+     16.59,
+     102.0,
+     12.0,
+     false
+    ],
+    [
+     14.53,
+     16.34,
+     102.0,
+     12.0,
+     false
+    ],
+    [
+     14.53,
+     16.84,
+     101.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 2.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 43,
+   "label": 1,
+   "volume_mm3": 2.5,
+   "centre": [
+    13.8,
+    7.0,
+    73.7
+   ],
+   "bbox_min": [
+    12.4,
+    6.5,
+    71.9
+   ],
+   "bbox_max": [
+    14.9,
+    7.7,
+    75.1
+   ],
+   "reach_mm": 1.7,
+   "weak_points": [
+    [
+     13.28,
+     6.84,
+     74.25,
+     12.0,
+     false
+    ],
+    [
+     13.78,
+     6.84,
+     73.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 1.1,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 44,
+   "label": 1,
+   "volume_mm3": 2.4,
+   "centre": [
+    13.5,
+    10.4,
+    103.6
+   ],
+   "bbox_min": [
+    12.9,
+    9.2,
+    101.9
+   ],
+   "bbox_max": [
+    14.2,
+    11.5,
+    105.1
+   ],
+   "reach_mm": 1.9,
+   "weak_points": [
+    [
+     13.28,
+     10.09,
+     104.0,
+     12.0,
+     false
+    ],
+    [
+     13.53,
+     10.34,
+     103.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 1.0,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 45,
+   "label": 1,
+   "volume_mm3": 2.2,
+   "centre": [
+    15.2,
+    22.7,
+    85.5
+   ],
+   "bbox_min": [
+    14.4,
+    21.7,
+    83.6
+   ],
+   "bbox_max": [
+    15.9,
+    23.7,
+    87.4
+   ],
+   "reach_mm": 1.8,
+   "weak_points": [
+    [
+     14.53,
+     23.59,
+     83.75,
+     12.0,
+     false
+    ],
+    [
+     15.03,
+     22.59,
+     86.75,
+     12.0,
+     false
+    ],
+    [
+     15.28,
+     22.34,
+     86.5,
+     12.0,
+     false
+    ],
+    [
+     15.28,
+     22.59,
+     86.0,
+     12.0,
+     false
+    ],
+    [
+     15.28,
+     22.84,
+     84.75,
+     12.0,
+     false
+    ],
+    [
+     15.28,
+     22.84,
+     85.25,
+     12.0,
+     false
+    ],
+    [
+     15.28,
+     23.09,
+     84.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 4.1,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 46,
+   "label": 1,
+   "volume_mm3": 10.0,
+   "centre": [
+    17.1,
+    9.6,
+    74.7
+   ],
+   "bbox_min": [
+    15.4,
+    8.5,
+    72.4
+   ],
+   "bbox_max": [
+    18.2,
+    11.5,
+    77.4
+   ],
+   "reach_mm": 2.4,
+   "weak_points": [
+    [
+     17.28,
+     9.59,
+     76.5,
+     12.0,
+     false
+    ],
+    [
+     17.28,
+     9.59,
+     77.0,
+     12.0,
+     false
+    ],
+    [
+     17.28,
+     9.84,
+     74.25,
+     12.0,
+     false
+    ],
+    [
+     17.53,
+     9.84,
+     74.75,
+     12.0,
+     false
+    ],
+    [
+     17.53,
+     9.84,
+     75.5,
+     12.0,
+     false
+    ],
+    [
+     17.53,
+     9.84,
+     76.0,
+     12.0,
+     false
+    ],
+    [
+     17.53,
+     10.09,
+     74.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 3.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 47,
+   "label": 1,
+   "volume_mm3": 6.0,
+   "centre": [
+    18.2,
+    10.4,
+    84.1
+   ],
+   "bbox_min": [
+    16.4,
+    8.7,
+    80.9
+   ],
+   "bbox_max": [
+    19.4,
+    12.2,
+    87.4
+   ],
+   "reach_mm": 2.1,
+   "weak_points": [
+    [
+     17.03,
+     9.84,
+     81.75,
+     12.0,
+     false
+    ],
+    [
+     17.53,
+     9.84,
+     82.25,
+     12.0,
+     false
+    ],
+    [
+     17.78,
+     8.84,
+     85.0,
+     12.0,
+     false
+    ],
+    [
+     17.78,
+     9.84,
+     82.75,
+     12.0,
+     false
+    ],
+    [
+     17.78,
+     11.09,
+     87.0,
+     12.0,
+     false
+    ],
+    [
+     18.03,
+     9.34,
+     84.25,
+     12.0,
+     false
+    ],
+    [
+     18.03,
+     9.59,
+     84.0,
+     12.0,
+     false
+    ],
+    [
+     18.03,
+     9.84,
+     83.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 13.5,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 48,
+   "label": 1,
+   "volume_mm3": 4.1,
+   "centre": [
+    18.3,
+    13.0,
+    90.1
+   ],
+   "bbox_min": [
+    17.2,
+    11.0,
+    87.9
+   ],
+   "bbox_max": [
+    18.9,
+    14.7,
+    92.1
+   ],
+   "reach_mm": 1.9,
+   "weak_points": [
+    [
+     18.03,
+     13.34,
+     90.75,
+     12.0,
+     false
+    ],
+    [
+     18.28,
+     11.59,
+     88.5,
+     12.0,
+     false
+    ],
+    [
+     18.28,
+     12.09,
+     88.75,
+     12.0,
+     false
+    ],
+    [
+     18.28,
+     13.09,
+     89.5,
+     12.0,
+     false
+    ],
+    [
+     18.28,
+     13.09,
+     90.0,
+     12.0,
+     false
+    ],
+    [
+     18.28,
+     13.34,
+     90.25,
+     12.0,
+     false
+    ],
+    [
+     18.28,
+     13.59,
+     88.5,
+     12.0,
+     false
+    ],
+    [
+     18.53,
+     12.09,
+     89.0,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 5.4,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 49,
+   "label": 1,
+   "volume_mm3": 3.8,
+   "centre": [
+    19.3,
+    13.7,
+    70.1
+   ],
+   "bbox_min": [
+    18.4,
+    12.5,
+    68.6
+   ],
+   "bbox_max": [
+    19.9,
+    15.2,
+    72.1
+   ],
+   "reach_mm": 2.2,
+   "weak_points": [
+    [
+     19.03,
+     13.59,
+     69.5,
+     12.0,
+     false
+    ],
+    [
+     19.28,
+     13.34,
+     71.25,
+     12.0,
+     false
+    ],
+    [
+     19.28,
+     13.59,
+     70.75,
+     12.0,
+     false
+    ],
+    [
+     19.28,
+     14.09,
+     70.5,
+     12.0,
+     false
+    ],
+    [
+     19.53,
+     14.84,
+     70.75,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 1.9,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 50,
+   "label": 1,
+   "volume_mm3": 4.7,
+   "centre": [
+    21.4,
+    15.0,
+    80.0
+   ],
+   "bbox_min": [
+    19.7,
+    13.2,
+    78.1
+   ],
+   "bbox_max": [
+    22.2,
+    16.7,
+    81.6
+   ],
+   "reach_mm": 2.3,
+   "weak_points": [
+    [
+     19.78,
+     14.09,
+     80.75,
+     12.0,
+     false
+    ],
+    [
+     20.28,
+     14.34,
+     80.5,
+     12.0,
+     false
+    ],
+    [
+     20.78,
+     14.84,
+     80.25,
+     12.0,
+     false
+    ],
+    [
+     21.28,
+     14.84,
+     80.0,
+     12.0,
+     false
+    ],
+    [
+     21.28,
+     15.59,
+     80.75,
+     12.0,
+     false
+    ],
+    [
+     21.53,
+     14.59,
+     79.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 3.8,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 51,
+   "label": 1,
+   "volume_mm3": 3.3,
+   "centre": [
+    21.6,
+    16.5,
+    73.5
+   ],
+   "bbox_min": [
+    19.9,
+    15.2,
+    71.9
+   ],
+   "bbox_max": [
+    22.7,
+    17.5,
+    76.1
+   ],
+   "reach_mm": 2.5,
+   "weak_points": [
+    [
+     22.03,
+     16.84,
+     74.25,
+     0.98,
+     false
+    ],
+    [
+     20.03,
+     16.09,
+     72.0,
+     12.0,
+     false
+    ],
+    [
+     21.03,
+     16.34,
+     72.75,
+     12.0,
+     false
+    ],
+    [
+     20.53,
+     15.84,
+     72.25,
+     12.0,
+     false
+    ],
+    [
+     21.53,
+     16.59,
+     73.25,
+     12.0,
+     false
+    ],
+    [
+     21.78,
+     16.84,
+     73.75,
+     12.0,
+     false
+    ],
+    [
+     22.28,
+     17.09,
+     74.75,
+     12.0,
+     false
+    ],
+    [
+     22.53,
+     16.84,
+     75.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 5.8,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 5.39,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 52,
+   "label": 4,
+   "volume_mm3": 6.2,
+   "centre": [
+    48.6,
+    19.9,
+    0.5
+   ],
+   "bbox_min": [
+    45.4,
+    15.5,
+    -0.1
+   ],
+   "bbox_max": [
+    51.7,
+    24.2,
+    1.9
+   ],
+   "reach_mm": 1.8,
+   "weak_points": [
+    [
+     46.03,
+     23.59,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     46.03,
+     24.09,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     46.28,
+     23.34,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     46.78,
+     22.59,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     47.03,
+     22.34,
+     0.75,
+     12.0,
+     false
+    ],
+    [
+     47.53,
+     21.59,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     47.78,
+     21.34,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     48.28,
+     20.34,
+     0.5,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 11.4,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 53,
+   "label": 5,
+   "volume_mm3": 15.0,
+   "centre": [
+    49.6,
+    -10.9,
+    3.4
+   ],
+   "bbox_min": [
+    46.7,
+    -14.5,
+    -0.1
+   ],
+   "bbox_max": [
+    53.7,
+    -7.3,
+    8.4
+   ],
+   "reach_mm": 2.2,
+   "weak_points": [
+    [
+     47.53,
+     -14.41,
+     1.0,
+     12.0,
+     false
+    ],
+    [
+     47.53,
+     -14.41,
+     1.5,
+     12.0,
+     false
+    ],
+    [
+     47.78,
+     -14.16,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     48.03,
+     -13.91,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     48.53,
+     -13.41,
+     0.0,
+     12.0,
+     false
+    ],
+    [
+     48.78,
+     -10.41,
+     6.0,
+     12.0,
+     false
+    ],
+    [
+     48.78,
+     -10.41,
+     6.5,
+     12.0,
+     false
+    ],
+    [
+     49.03,
+     -13.16,
+     0.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 26.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  },
+  {
+   "id": 54,
+   "label": 5,
+   "volume_mm3": 4.6,
+   "centre": [
+    52.9,
+    4.5,
+    0.4
+   ],
+   "bbox_min": [
+    51.7,
+    1.7,
+    -0.1
+   ],
+   "bbox_max": [
+    54.4,
+    7.7,
+    2.1
+   ],
+   "reach_mm": 2.3,
+   "weak_points": [
+    [
+     52.28,
+     2.59,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     52.28,
+     3.09,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     52.28,
+     3.59,
+     0.5,
+     12.0,
+     false
+    ],
+    [
+     52.53,
+     4.09,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     52.78,
+     4.59,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     53.28,
+     5.09,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     53.53,
+     5.59,
+     0.25,
+     12.0,
+     false
+    ],
+    [
+     53.53,
+     6.84,
+     0.25,
+     12.0,
+     false
+    ]
+   ],
+   "free_xyz": [],
+   "centre_line_mm": 7.7,
+   "joined_pct": 100.0,
+   "free_span_mm": 0.0,
+   "free_len_mm": 0.0,
+   "section_min_mm2": 12.0,
+   "section_median_mm2": 12.0,
+   "fail": [],
+   "frame": false,
+   "touches": 0,
+   "touches_free": 0,
+   "touches_trapped": 0
+  }
+ ]
+}

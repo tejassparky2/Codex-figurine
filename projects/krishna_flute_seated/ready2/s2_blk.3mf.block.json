@@ -1,0 +1,41 @@
+{
+ "face": 3699.7,
+ "front_hair": 504.8,
+ "hands": 2333.7,
+ "feet": 1577.2,
+ "flute": 477.3,
+ "hem_pocket": 37.7,
+ "all": 7870.1,
+ "flute_axis": [
+  {
+   "from": [
+    -10.3,
+    -15.9,
+    28.5
+   ],
+   "to": [
+    6.1,
+    -0.2,
+    60.3
+   ],
+   "length_mm": 39.1,
+   "inliers": 8504
+  },
+  {
+   "from": [
+    2.4,
+    -7.3,
+    50.6
+   ],
+   "to": [
+    26.9,
+    5.4,
+    70.4
+   ],
+   "length_mm": 34.0,
+   "inliers": 6408
+  }
+ ],
+ "chin_underside_open_mm2": 288.1,
+ "steep_down_blocked_mm2": 1231.5
+}

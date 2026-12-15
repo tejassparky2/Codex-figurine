@@ -1,0 +1,575 @@
+{
+ "support_points": 440941,
+ "touching_points": 29583,
+ "touch_face_front": 156,
+ "touch_face_skin": 0,
+ "touch_chin_underside_open": 428,
+ "touch_skin_any": 3626,
+ "touch_blocked": 550,
+ "interface_on_blocked": 327,
+ "touch_by_label": {
+  "skin": 3626,
+  "black": 4254,
+  "white": 0,
+  "gold": 2923,
+  "yellow": 17308,
+  "green": 1472
+ },
+ "touch_areas": [
+  {
+   "at_mm": [
+    -48,
+    8,
+    4
+   ],
+   "points": 378,
+   "labels": {
+    "yellow": 378
+   }
+  },
+  {
+   "at_mm": [
+    16,
+    28,
+    0
+   ],
+   "points": 321,
+   "labels": {
+    "yellow": 321
+   }
+  },
+  {
+   "at_mm": [
+    12,
+    28,
+    0
+   ],
+   "points": 315,
+   "labels": {
+    "yellow": 315
+   }
+  },
+  {
+   "at_mm": [
+    8,
+    -12,
+    32
+   ],
+   "points": 310,
+   "labels": {
+    "gold": 310
+   }
+  },
+  {
+   "at_mm": [
+    20,
+    24,
+    0
+   ],
+   "points": 308,
+   "labels": {
+    "yellow": 308
+   }
+  },
+  {
+   "at_mm": [
+    4,
+    4,
+    0
+   ],
+   "points": 295,
+   "labels": {
+    "yellow": 295
+   }
+  },
+  {
+   "at_mm": [
+    4,
+    28,
+    64
+   ],
+   "points": 293,
+   "labels": {
+    "black": 293
+   }
+  },
+  {
+   "at_mm": [
+    12,
+    -12,
+    32
+   ],
+   "points": 286,
+   "labels": {
+    "skin": 102,
+    "gold": 184
+   }
+  },
+  {
+   "at_mm": [
+    4,
+    28,
+    0
+   ],
+   "points": 284,
+   "labels": {
+    "yellow": 284
+   }
+  },
+  {
+   "at_mm": [
+    -44,
+    4,
+    0
+   ],
+   "points": 283,
+   "labels": {
+    "yellow": 283
+   }
+  },
+  {
+   "at_mm": [
+    44,
+    4,
+    0
+   ],
+   "points": 280,
+   "labels": {
+    "green": 280
+   }
+  },
+  {
+   "at_mm": [
+    0,
+    28,
+    0
+   ],
+   "points": 279,
+   "labels": {
+    "yellow": 279
+   }
+  },
+  {
+   "at_mm": [
+    -16,
+    28,
+    0
+   ],
+   "points": 275,
+   "labels": {
+    "yellow": 275
+   }
+  },
+  {
+   "at_mm": [
+    16,
+    -8,
+    32
+   ],
+   "points": 269,
+   "labels": {
+    "skin": 269
+   }
+  },
+  {
+   "at_mm": [
+    -4,
+    28,
+    0
+   ],
+   "points": 262,
+   "labels": {
+    "yellow": 262
+   }
+  },
+  {
+   "at_mm": [
+    -24,
+    20,
+    0
+   ],
+   "points": 254,
+   "labels": {
+    "yellow": 254
+   }
+  }
+ ],
+ "touch_face_blocked_or_skin_areas": [
+  {
+   "at_mm": [
+    -26,
+    16,
+    50
+   ],
+   "points": 111,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 111,
+   "normal_z": -0.9
+  },
+  {
+   "at_mm": [
+    -26,
+    0,
+    42
+   ],
+   "points": 109,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 109,
+   "normal_z": -0.91
+  },
+  {
+   "at_mm": [
+    20,
+    -10,
+    30
+   ],
+   "points": 102,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 102,
+   "normal_z": -0.92
+  },
+  {
+   "at_mm": [
+    -24,
+    0,
+    42
+   ],
+   "points": 97,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 97,
+   "normal_z": -0.9
+  },
+  {
+   "at_mm": [
+    4,
+    -14,
+    32
+   ],
+   "points": 92,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 92,
+   "normal_z": -0.99
+  },
+  {
+   "at_mm": [
+    -28,
+    4,
+    44
+   ],
+   "points": 90,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 90,
+   "normal_z": -0.89
+  },
+  {
+   "at_mm": [
+    -26,
+    14,
+    50
+   ],
+   "points": 89,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 89,
+   "normal_z": -0.89
+  },
+  {
+   "at_mm": [
+    -26,
+    4,
+    44
+   ],
+   "points": 89,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 89,
+   "normal_z": -0.91
+  },
+  {
+   "at_mm": [
+    14,
+    -12,
+    32
+   ],
+   "points": 83,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 83,
+   "normal_z": -0.92
+  },
+  {
+   "at_mm": [
+    -24,
+    14,
+    50
+   ],
+   "points": 83,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 83,
+   "normal_z": -0.91
+  },
+  {
+   "at_mm": [
+    6,
+    -14,
+    32
+   ],
+   "points": 78,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 78,
+   "normal_z": -0.98
+  },
+  {
+   "at_mm": [
+    -24,
+    2,
+    44
+   ],
+   "points": 78,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 78,
+   "normal_z": -0.88
+  },
+  {
+   "at_mm": [
+    18,
+    -10,
+    30
+   ],
+   "points": 78,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 78,
+   "normal_z": -0.95
+  },
+  {
+   "at_mm": [
+    14,
+    -10,
+    32
+   ],
+   "points": 77,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 77,
+   "normal_z": -0.94
+  },
+  {
+   "at_mm": [
+    18,
+    -8,
+    30
+   ],
+   "points": 76,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 76,
+   "normal_z": -0.95
+  },
+  {
+   "at_mm": [
+    16,
+    -12,
+    32
+   ],
+   "points": 72,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 72,
+   "normal_z": -0.9
+  },
+  {
+   "at_mm": [
+    16,
+    -8,
+    32
+   ],
+   "points": 71,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 71,
+   "normal_z": -0.9
+  },
+  {
+   "at_mm": [
+    20,
+    -6,
+    30
+   ],
+   "points": 71,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 71,
+   "normal_z": -0.94
+  },
+  {
+   "at_mm": [
+    -24,
+    -2,
+    42
+   ],
+   "points": 68,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 68,
+   "normal_z": -0.89
+  },
+  {
+   "at_mm": [
+    -2,
+    -4,
+    68
+   ],
+   "points": 66,
+   "labels": [
+    0,
+    1
+   ],
+   "face_front": 11,
+   "blocked": 16,
+   "interface": 64,
+   "normal_z": -0.82
+  },
+  {
+   "at_mm": [
+    -26,
+    -2,
+    42
+   ],
+   "points": 65,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 65,
+   "normal_z": -0.88
+  },
+  {
+   "at_mm": [
+    -28,
+    2,
+    44
+   ],
+   "points": 64,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 64,
+   "normal_z": -0.87
+  },
+  {
+   "at_mm": [
+    20,
+    -8,
+    30
+   ],
+   "points": 63,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 63,
+   "normal_z": -0.98
+  },
+  {
+   "at_mm": [
+    8,
+    2,
+    78
+   ],
+   "points": 61,
+   "labels": [
+    1
+   ],
+   "face_front": 61,
+   "blocked": 61,
+   "interface": 32,
+   "normal_z": -0.39
+  },
+  {
+   "at_mm": [
+    -26,
+    2,
+    44
+   ],
+   "points": 58,
+   "labels": [
+    0
+   ],
+   "face_front": 0,
+   "blocked": 0,
+   "interface": 58,
+   "normal_z": -0.91
+  }
+ ]
+}
