@@ -1,0 +1,5 @@
+r3h checkpoint (~50 min): groom beard DESIGNED (owner 4 circles "All should be stable and uniform").
+New shared tool scripts/beard_outline.py (spline outline from control points, nearest-visible-sample labelling, mirror report).
+Spec color_r3h/tools/h1_spec.json (hero front camera, u = world x, v = world z): cheek_L 15.97 mm2, cheek_R 14.43 mm2,
+lip_lower 10.89 mm2 skin -> black (41.29 mm2 total).  work/g_h1.npz = result; q2.jpg = yaw 0/+-35/+-60 check: pockets gone, no seams.
+Left: parts, final renders, sheets, gates, selftest, registry, report, pack.
