@@ -1,0 +1,8 @@
+{
+ "zone": "crown",
+ "passes": 4,
+ "zone_faces": 427416,
+ "flipped_faces": 575,
+ "to_black_mm2": 0.657,
+ "to_gold_mm2": 0.671
+}

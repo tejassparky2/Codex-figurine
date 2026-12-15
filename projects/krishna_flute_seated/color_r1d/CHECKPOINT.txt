@@ -1,0 +1,22 @@
+r1d checkpoints (start 16:49 IST, time box 60 min)
+16:55 (early note): before gates on r1c (+texture from color_r1/work/base.npz rgb[parent], d0_tex.py): face_gate FAIL 11/13 printable
+  (brow_tail R 0.163 / L 0.031 mm2 rough, 1 fragment 0.141; corners R inner 0.141 / outer 0.021, L inner 0.438; hair
+  wall 76.2 mm2 = known false positive, not in the fix list); bump_gate FAIL 198 printable (gold bumps with minority
+  150 / 82 printable / 179.9 mm2).  Beard (row 1): clay check (check/r1c_chin_clay.jpg) shows the r1c lobe edge
+  already sits on the strand boundary and the lobes are SMOOTH clay -> designed shrink d1_beard.py FRAC 0.75 (lobes
+  20.68 -> 13.24 mm2, 64 %, lips kept whole), check/d1_chin_cmp.jpg.  Next: brow R tail (rotated grid), corners, bumps.
+17:08 (20 min): rows 1-4 done on work/d4.npz, renders check/rd4/*.  1 beard lobes 20.68 -> 13.24 mm2 (d1_beard FRAC 0.75).
+  2 brow tails = sculpted pad in a grid rotated 55 deg about the head up axis (d2_brow.py SIDE -1 then +1): R fragments
+  1 -> 0 (gate tail_rough R 0.163 -> 0.247, L 0.031 -> 0.059: looked at the sides sheet, tails are one solid taper).
+  3 corners variant A (--corner-length 0): wedges R 0.141/0.021 -> 0/0, L 0.438 -> 0.007 mm2.  4 bump_gate --fix
+  gold,green + NEW --fix-vote (strand vote) + --fix-min-share 0.6 (a 35 mm2 merged part went all gold without it):
+  printable bump findings 198 -> 144, gold-majority two-colour bumps 82 -> 16 printable.  Next: crown edge (row 5) if
+  clean, final gates, pause plan, report.
+17:15 (end, 26 min): final work/krishna_r1d.npz = d5 (d4 + d5_islands: 57 -> 14 tiny single-host islands, 0.55 mm2).
+  Gates r1c -> r1d: face_gate printable 11 -> 9 (corners 2 -> 0, brow R 0.304 -> 0.236 mm2 no fragments, wall 76.2 =
+  known false positive); bump_gate printable 198 -> 144 (gold two-colour bumps 82 -> 16, green 20 -> 3); edge rows
+  black|gold 0.333 -> 0.415 and gold|green 0.461 -> 0.534 WORSE: the new edges sit on bead creases (rough 0.56/0.65
+  there, inside-part edges improved) - metric not crease-aware, renders show clean outlines.  Row 5 crown NOT done
+  (mode filter + spike filter tried, failed; flecks sub-resolution).  Pause plan STRAIGHT 3 stops unchanged
+  (52.80/77.76/104.48 inside all windows).  Renders: renders/r1d_*.  REPORT.md: harness blocked the worker writing it;
+  the full report is in the worker's handback (coordinator saves it).

@@ -1,0 +1,14 @@
+{
+ "brow_mm2_before": 28.77,
+ "a_range": [
+  -11.0,
+  -1.73
+ ],
+ "pad_tail_mm2": 9.38,
+ "SIDE": -1,
+ "PHI": 55.0,
+ "cut_faces": 559,
+ "faces": 1848914,
+ "skin_to_black_mm2": 4.173,
+ "black_to_skin_mm2": 2.006
+}

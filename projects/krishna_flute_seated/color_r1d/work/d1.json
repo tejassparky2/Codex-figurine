@@ -1,0 +1,11 @@
+{
+ "FRAC": 0.75,
+ "patch_mm2": 48.43,
+ "lips_mm2": 27.75,
+ "lobes_mm2": 20.68,
+ "lobes_new_mm2": 13.24,
+ "cut_faces": 338,
+ "faces": 1847838,
+ "skin_to_black_mm2": 8.9,
+ "black_to_skin_mm2": 0.01
+}

@@ -113,6 +113,14 @@ def main(argv=None):
                     "--fix-majority label when it already carries >= --bead-share of it and >= 20 %% of its border touches "
                     "parts of that label (a bead painted mostly skin among gold beads); 0 = off")
     ap.add_argument("--bead-share", type=float, default=0.25)
+    ap.add_argument("--fix-min-share", type=float, default=0.0, help="fix only bumps whose majority label already covers "
+                    ">= this share (krishna r1d: a 35 mm2 clay part = beads + flute + skin, 32 %% gold, went all gold; 0.6 "
+                    "keeps real two-colour beads and skips such merged parts); 0 = off")
+    ap.add_argument("--fix-vote", action="store_true", help="STRAND VOTE (krishna r1d 2026-12-15: a green bead in a "
+                    "green strand was half gold, gold won the majority and the strand lost a bead): a two-colour bump whose "
+                    "majority is in --fix-majority takes the label its NEIGHBOUR bumps carry (shared border length, clean "
+                    "neighbours only) when that label is in --fix-majority and already covers >= --bead-share of it; "
+                    "list e.g. --fix-majority gold,green so both bead colours are fixed")
     ap.add_argument("--pairs", default="", help="label pairs to score, e.g. skin:black,gold:red (default: all present)")
     a = ap.parse_args(argv)
     import clay_parts as CP
@@ -191,10 +199,36 @@ def main(argv=None):
     if a.fix:
         fm = [names.index(x) for x in a.fix_majority.split(",") if x in names]
         ff = [names.index(x) for x in a.fix_from.split(",") if x in names]
-        tgt = np.flatnonzero(B["is_bump"] & np.isin(B["maj"], fm))
+        msh = B["H"].max(1) / np.maximum(B["area"], 1e-12)
+        tgt = np.flatnonzero(B["is_bump"] & np.isin(B["maj"], fm) & (msh >= a.fix_min_share))
+        print(f"  fix: {int((B['is_bump'] & np.isin(B['maj'], fm) & (msh < a.fix_min_share)).sum())} bumps skipped "
+              f"(majority share < {a.fix_min_share})")
         inb = np.isin(part, tgt)
         ch = inb & np.isin(L, ff)
-        L2 = L.copy(); L2[ch] = B["maj"][part[ch]]
+        tl = B["maj"].copy()                                  # target label per part
+        if a.fix_vote and len(tgt):
+            Ev = P.edges(); pa_, pb_ = part[Ev["fa"]], part[Ev["fb"]]
+            elv = np.linalg.norm(P.V[Ev["e"][:, 0]] - P.V[Ev["e"][:, 1]], axis=1)
+            npart = len(B["area"]); isb = B["is_bump"]
+            clean = isb & ((B["H"].max(1) / np.maximum(B["area"], 1e-12)) >= 0.9)
+            dv = (pa_ != pb_)
+            # votes[p, label] = border length shared with clean neighbour bumps of that majority label
+            votes = np.zeros((npart, nl))
+            for x, y in ((pa_[dv], pb_[dv]), (pb_[dv], pa_[dv])):
+                ok_ = clean[y]
+                np.add.at(votes, (x[ok_], B["maj"][y[ok_]]), elv[dv][ok_])
+            nvote = 0
+            for p_ in tgt:
+                v = votes[p_]
+                if v.sum() <= 0:
+                    continue
+                w_ = int(v.argmax())
+                if w_ in fm and w_ != B["maj"][p_] and B["H"][p_, w_] >= a.bead_share * B["area"][p_]:
+                    tl[p_] = w_; nvote += 1
+            print(f"  fix vote: {nvote} bumps take their neighbours' label instead of the majority")
+            ff = sorted(set(ff) | set(fm))
+            ch = inb & np.isin(L, ff) & (L != tl[part])
+        L2 = L.copy(); L2[ch] = tl[part[ch]]
         if a.fix_beads > 0 and fm:
             g = fm[0]; Ee = P.edges(); fa_, fb_ = Ee["fa"], Ee["fb"]
             el_ = np.linalg.norm(P.V[Ee["e"][:, 0]] - P.V[Ee["e"][:, 1]], axis=1)
