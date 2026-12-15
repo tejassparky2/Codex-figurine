@@ -1,0 +1,30 @@
+{
+ "H_mean_mm": 1.387,
+ "K": 0.58,
+ "iris_r_mm": 0.805,
+ "lash_mm": 0.45,
+ "l": {
+  "W_mm": 5.525,
+  "H_mm": 1.562,
+  "opening_mm2": 6.695,
+  "iris_visible_mm2": 1.973,
+  "white_left_mm": 1.945,
+  "white_right_mm": 1.958,
+  "black_to_skin_mm2": 0.417,
+  "white_to_skin_mm2": 0.753,
+  "skin_to_eye_mm2": 0.327,
+  "faces_changed": 3278
+ },
+ "r": {
+  "W_mm": 5.088,
+  "H_mm": 1.212,
+  "opening_mm2": 5.212,
+  "iris_visible_mm2": 1.728,
+  "white_left_mm": 1.733,
+  "white_right_mm": 1.733,
+  "black_to_skin_mm2": 0.388,
+  "white_to_skin_mm2": 0.656,
+  "skin_to_eye_mm2": 0.435,
+  "faces_changed": 2805
+ }
+}

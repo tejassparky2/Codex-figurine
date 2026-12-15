@@ -1,0 +1,252 @@
+{
+ "mesh": "projects/couple_bust_glasses_saree/color_r3c/work/b_tex.npz",
+ "source": "texture",
+ "faces": [
+  {
+   "at": [
+    9.435061772664389,
+    -17.92721176147461,
+    90.29136912027995
+   ],
+   "iod_mm": 9.5,
+   "hair_lab": 1,
+   "view_yaw": 70,
+   "wall_mm2": 2.94,
+   "corner_R": {
+    "inner": 0.376,
+    "outer": 0.0,
+    "from_": [
+     "clay",
+     "clay"
+    ]
+   },
+   "corner_L": {
+    "inner": 0.05,
+    "outer": 0.066,
+    "from_": [
+     "clay",
+     "clay"
+    ]
+   }
+  }
+ ],
+ "findings": [
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    14.205,
+    -24.775,
+    99.925
+   ],
+   "area_mm2": 0.274,
+   "spread_mm": 1.04
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    18.419,
+    -25.881,
+    95.463
+   ],
+   "area_mm2": 0.081,
+   "spread_mm": 0.49
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    14.188,
+    -24.726,
+    100.13
+   ],
+   "area_mm2": 0.073,
+   "spread_mm": 0.36
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    14.298,
+    -24.739,
+    100.44
+   ],
+   "area_mm2": 0.16,
+   "spread_mm": 0.54
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": true,
+   "at": [
+    14.19,
+    -24.601,
+    101.227
+   ],
+   "area_mm2": 0.281,
+   "spread_mm": 0.74
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    14.737,
+    -24.702,
+    101.908
+   ],
+   "area_mm2": 0.122,
+   "spread_mm": 0.5
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    14.765,
+    -24.619,
+    102.284
+   ],
+   "area_mm2": 0.071,
+   "spread_mm": 0.28
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    15.206,
+    -24.689,
+    102.655
+   ],
+   "area_mm2": 0.05,
+   "spread_mm": 0.28
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    13.261,
+    -22.209,
+    104.797
+   ],
+   "area_mm2": 0.05,
+   "spread_mm": 0.29
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    11.912,
+    -19.643,
+    106.013
+   ],
+   "area_mm2": 0.058,
+   "spread_mm": 0.3
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    10.149,
+    -16.84,
+    105.693
+   ],
+   "area_mm2": 0.247,
+   "spread_mm": 0.57
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    11.087,
+    -17.07,
+    106.602
+   ],
+   "area_mm2": 0.161,
+   "spread_mm": 0.55
+  },
+  {
+   "type": "hair_wall_rim",
+   "printable": false,
+   "at": [
+    21.833,
+    -25.692,
+    93.171
+   ],
+   "area_mm2": 0.075,
+   "spread_mm": 0.32
+  },
+  {
+   "type": "eye_corner_wedge",
+   "side": "R",
+   "end": "inner",
+   "at": [
+    9.652,
+    -12.659,
+    90.604
+   ],
+   "area_mm2": 0.376,
+   "spread_mm": 0.5,
+   "printable": true
+  },
+  {
+   "type": "eye_corner_wedge",
+   "side": "L",
+   "end": "inner",
+   "at": [
+    11.514,
+    -18.555,
+    89.86
+   ],
+   "area_mm2": 0.05,
+   "spread_mm": 0.5,
+   "printable": true
+  },
+  {
+   "type": "eye_corner_wedge",
+   "side": "L",
+   "end": "outer",
+   "at": [
+    14.241,
+    -23.157,
+    89.917
+   ],
+   "area_mm2": 0.066,
+   "spread_mm": 0.5,
+   "printable": true
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    8.166,
+    -6.088,
+    95.859
+   ],
+   "area_mm2": 0.062,
+   "spread_mm": 3.29,
+   "side": "R",
+   "tail_rough_mm2": 0.062,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": false,
+   "printable": true
+  },
+  {
+   "type": "brow_tail",
+   "at": [
+    15.812,
+    -25.743,
+    92.203
+   ],
+   "area_mm2": 0.057,
+   "spread_mm": 3.53,
+   "side": "L",
+   "tail_rough_mm2": 0.057,
+   "fragments": 0,
+   "fragments_mm2": 0,
+   "runs_into_hair": false,
+   "printable": true
+  }
+ ],
+ "printable": 7,
+ "verdict": "FAIL",
+ "seconds": 45.0
+}

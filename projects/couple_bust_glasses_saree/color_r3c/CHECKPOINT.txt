@@ -1,0 +1,21 @@
+CHECKPOINT r3c (2026-12-15): ONLY the four eyes, proven semi-real eye (C3 / RULES 4.10).  Same mesh as r3b (labels only).
+- tools/c1_eyes.py (design in the eye_rules raster, face frame, glasses frame hidden):
+  groom: opening = clay eyeball (eye_rules interior + pointed corners), H 1.575 / 1.525 mm (< 1.8) -> K 0.58,
+         iris r 0.90 mm SAME both eyes, centred (gaze = head), white 0.59-0.68 mm both sides; lash band 0.45 mm,
+         square inner end, flick at the outer corner; old black/white outside the design -> skin.
+  bride: opening = hull of the r3b white, lower lid = robust quadratic through the white's lowest pixels (the inner
+         step's columns trimmed) -> smooth lower lid, no step; H 1.56 / 1.21 -> K 0.58, iris r 0.805 mm both eyes,
+         centred, white 1.7-1.9 mm both sides; lash band 0.45 + flick; sculpted lash SPIKES kept black (raised clay
+         ridges, clay column of work/q_c2_b.jpg); old lash / iris black outside the band -> skin 0.85 + 0.80 mm2.
+- t2b_holes: 1-face white holes in the irises -> black (catchlight rows).
+- first bride pass without LOWFIT (b_c1): the hull put white back on the lower-lid ledge at the inner end -> rejected.
+- eye_rules groom FAIL 3 rows: iris d/W 0.577 / 0.549 (the 0.40-0.50 band is the r3 0.45 x W rule the owner refused;
+  C3 sizes the iris from the opening HEIGHT), l hidden 9.7 % (>= 10). white sides, lash width (p05 0.40), holes PASS.
+- eye_rules bride FAIL 9 rows: the checker's clay interior = only the part of each eye beside her sculpted iris ring
+  (accepted limit), lash p05 0.28 / 0.33 (thin at the flick tips and spike roots; mean 0.44).
+- face_gate eye rows: groom corner wedges R 1.255 / 1.11, L 0.648 / 0.97 mm2 (r3 R 1.185 / 0.891): the texture-landmark
+  eye is wider than the clay eyeball; C3 = the sculpted opening, never enlarged -> those wedges are lid skin.  FAIL 10 of
+  14 (same count as r3; wall 20.0, brow tails 0.036 / 0.041).  bride corners R 0.376 / 0.0 (r3b 0.484), L 0.05 / 0.066;
+  FAIL 7 of 18 (r3b 8 of 19; wall 2.94, brow tails 0.062 / 0.057).
+- renders: r3c_eyes_vs_ref.jpg (teal design | green-saree r1e | r3b | r3c, per person, yaw 0 / +35 / -35, 60 px/mm),
+  r3c_faces.jpg, r3c_hero_front.png.
