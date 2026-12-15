@@ -3567,3 +3567,4 @@ Open after this worker: owner picks corner A/B/C (he painted A by hand); wall st
   (specificity); bump_gate nails + back-strand beads + bangle rim; the accepted-set gate sweep stopped at 9/23.
 - 2026-12-15 ~16:05 saint regenerate: Tripo multi-view task cf327df4-e7ca-4fcf-98d8-ec3914116dca (front+back of art v3), 70 cr, 510 -> 440.
 - 2026-12-15 ~16:45 kurta_boy_pixar (150 mm): Tripo H3.5 task 524ea921-6a4d-4354-8962-87bb2176be28, 70 cr, 440 -> 370. Saint cf327df4 still 'Generating' after ~55 min.
+- 2026-12-15 ~16:50 couple_bust_glasses_saree (130 mm): bindi inpainted, x4 upscale, Tripo H3.5 task a6817c96-0036-40d9-95a5-e5d94008a867, 70 cr, 370 -> 300.
