@@ -1,0 +1,27 @@
+r3d (groom only; bride = r3c), renders only.  Owner on r3c: "Where is men eyebrows and so many uncolored edges and eye
+white not following clay it still has skin color in eye".  Final part: color_r3d/parts/groom.npz (3,189,756 faces).
+Chain: run_r3d.sh.  Tools (color_r3d/tools):
+ d0_glasses_mask.py  glasses-only mask (black piece holding the bridge seed): 398,127 faces, 516 mm2.  The r3
+                     'groom_frame_d' mask held kurta + glasses, so earlier eye rasters never hid the glasses cleanly.
+ d2_eyes.py          c1_eyes + OPEN=ridge: the WHOLE sculpted opening = flood from the eye centre over the front
+                     heightmap, blocked by the lid-margin valleys (DoG 0.05/0.25 mm < -T, T grows until the flood would
+                     leak), hull.  W 4.18 / 3.46 mm (r3c inner almond 3.0 / 3.16); skin inside the opening -> white
+                     2.72 / 1.62 mm2; iris r 0.754 mm both eyes (0.58 x H 1.30), centred, white both sides; lash 0.45 + flick.
+ d1_brows.py         brows = dark Tripo texture (lum < 85) on the sculpted strand ridges above the top rim, Gaussian +
+                     closing + fill + 2 largest pieces + signed-distance smoothing, faces by centroid projection
+                     (strand-groove faces too): 13.8 mm2 skin -> black.  Visible above the rim at yaw 0 / +-35 / +-60.
+ d3_beard.py         beard on the clay: strand roughness |DoG 0.03/0.12| in 3 views (-55/0/+55), threshold = geometric
+                     mean of median roughness on painted black and on skin; best-facing view decides; skin -> black only
+                     within 1.2 mm of the old edge; nose, lower-lip and upper-lip boxes guarded; no black removed.
+                     First tries FAILED: Otsu threshold (0 mm2, the nan background), fill_holes (filled the mouth and lips
+                     black, 256 mm2), raw raster (nose silhouette steps read as strands).
+ d4_csmooth.py       proven csmooth.smooth_line on 4 crops (cheeks, mouth, chin), sigma 0.3, max dev 0.35.
+ d5_islands.py       skin islands enclosed by beard black < 3 mm2 -> black.
+ d6_close.py         mesh closing RC 0.65 mm: skin inlets between strands (< 1.3 mm wide) -> black, lips/nose guarded.
+Totals vs r3c: d3 +29.9 mm2 black, d6 +12.3 mm2, islands ~1 mm2.
+Gates (groom): face_gate FAIL 10 printable of 15 (brow_tail, eye_corner_wedge, hair_wall_rim; r3c 10 of 14);
+clay_check HOLD: uncoloured 0, spill 0.38 mm2 (2, ear/back hair), offcrease 17.6 mm (15: 3 on the face = eyes / brow L);
+eye_rules semi_real FAIL 6 rows: the checker traces its OWN opening = the inner almond the owner rejected (blue line in
+work/eye_rules_groom.png), so d/W 0.756/0.625, white sides R 0 and lash width 0.16-0.26 are measured against that, not
+the lid-crease opening now painted white (renders show white both sides, lash 0.45 band).
+OPEN (shown why): chin-beard tongue under the lower lip at the R mouth corner (~1 x 1.3 mm skin, inside the lower-lip guard).
