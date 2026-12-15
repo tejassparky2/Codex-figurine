@@ -185,3 +185,8 @@ Next: scripts/qa/face_gate.py (wall rim, corner wedge, brow tail) on the 47 face
   (v1 = first code, kept).  Bride face3 corner wedges R 0.27 / L 0.47 mm2 -> 0 after A/B/C (gate: only brow_tail left).
   Gate on bride: face2 FAIL wall+corner+brow, face3 FAIL corner+brow, A/B/C FAIL brow only (0.058/0.042 mm2 roughness).
   Running: run_face_gate.py on the 47 face circles (29 meshes), then the gate on 12 accepted + 11 face_features outputs.
+== CHECKPOINT 11, 2026-12-15 ~16:00 (worker end) ==
+  bump_gate.py on bride_face3e FAILS classes 1 (beads: 25 printable gold bumps, 30.7 mm2 minority), 2 (gold|red 42 %
+  rough), 3 (R stud ball 2.02 mm2 skin), 5 (hairline 36 % rough); 4 (nails) only as two-colour finger parts.  Fix
+  (--fix + --fix-beads 4): stud and ring clean, most beads gold; back-strand beads, bangle rim, nails NOT fixed.
+  Sheets projects/_perfect_colour_review/work/ff8/bump/*.jpg.  Corner sheets .../ff8/corners/eyes_*.jpg (owner picks).

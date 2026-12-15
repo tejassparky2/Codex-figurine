@@ -3559,3 +3559,9 @@ Worker (Opus), shared scripts only, nothing written into print_ready / accepted 
   Tried: crease 15 / 18 deg (1194 / 827 parts): the nails still do not become their own parts.
   face_gate on face3e: corners R 0.39 / L 0.22 mm2 (printable); temple wall pieces 0.06-0.11 mm2 (NOT printable: class
   5b "skin under strand edges" is not caught at the 0.25 limit).
+  NAILS (class 4) fix FAILED twice: clay_snap skin:red in the hand box finds no nail groove (edge on a valley 4-7 % ->
+  24-38 %, below its 60 % bar; reach 0.9/1.2/1.5, k0 0.6/0.4: 0 faces changed); edge_cut sigma 0.5 skin|red: 92
+  triangles (60 % of the hand faces are in face3e `protect`), --no-protect 1125 triangles / 0.33 mm2, sheet
+  `.../bump/bump_nails_ec2.jpg`: slightly smoother, most torn teeth stay.  Needs a designed nail shape (next).
+Open after this worker: owner picks corner A/B/C (he painted A by hand); wall stays opt-in; face_gate report-only
+  (specificity); bump_gate nails + back-strand beads + bangle rim; the accepted-set gate sweep stopped at 9/23.
