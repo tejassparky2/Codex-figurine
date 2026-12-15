@@ -1,0 +1,4 @@
+2026-12-15 ~16:45 owner "Boy 150 bust 130 go ahead with tripo". Input approved/kurta_boy_4k.png (owner art, Real-ESRGAN x4 via scripts/upscale_art.py, 1958x3400).
+Tripo Studio HD Model, single image, H3.5 Preview, Ultra Mesh, 4K, Remove Lighting, PBR, 2,000,000, Private.
+Task id: 524ea921-6a4d-4354-8962-87bb2176be28 (studio.tripo3d.ai/workspace/generate/524ea921-6a4d-4354-8962-87bb2176be28), 70 cr, 440 -> 370.
+Height 150 mm, style pixar.

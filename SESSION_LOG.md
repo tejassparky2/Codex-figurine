@@ -3566,3 +3566,4 @@ Worker (Opus), shared scripts only, nothing written into print_ready / accepted 
 Open after this worker: owner picks corner A/B/C (he painted A by hand); wall stays opt-in; face_gate report-only
   (specificity); bump_gate nails + back-strand beads + bangle rim; the accepted-set gate sweep stopped at 9/23.
 - 2026-12-15 ~16:05 saint regenerate: Tripo multi-view task cf327df4-e7ca-4fcf-98d8-ec3914116dca (front+back of art v3), 70 cr, 510 -> 440.
+- 2026-12-15 ~16:45 kurta_boy_pixar (150 mm): Tripo H3.5 task 524ea921-6a4d-4354-8962-87bb2176be28, 70 cr, 440 -> 370. Saint cf327df4 still 'Generating' after ~55 min.
