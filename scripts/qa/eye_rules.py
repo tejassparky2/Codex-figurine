@@ -11,6 +11,9 @@ person's head frame (frames.json: origin, right, up, normal, interocular_mm, opt
   skin inside  non-eye colour inside the almond (eroded 0.10 mm)                             FAIL > 0.15 mm2 (one nozzle dot)
   white on lids  white past the lid-margin shelf (0.6 mm x scale) round the almond              WARN > 0.15 mm2
              (both: the minimum over the equally lid-supported traces; trace with lid support < 0.85 = UNSURE, no FAIL)
+  iris disc  a SCULPTED iris disc found in both eyeballs (eye_opening.iris_discs; RULES 4.10, 2026-12-16): the painted
+             iris edges must lie on it, mean row distance <= 0.25 mm x scale    dish = FAIL, dome (cornea bulge?) = WARN;
+             with a dish disc "white on lids" is a FAIL too.  The bride of the couple bust was 0.47 / 0.69 mm off (r3i).
   iris d/W   iris = largest black component inside the opening; d = its widest row         semi_real FAIL outside 0.40-0.50
   hidden     % of the iris height under the upper lid = (d - visible height) / d            semi_real FAIL < 10 %
   white_above  white px above the iris inside the iris columns (mm2)                         semi_real FAIL > 0.02
@@ -65,10 +68,14 @@ def eye_point(k):
     return o + (-1 if k == "l" else 1) * 0.5 * D * R
 
 
+TR = {}
+
+
 def measure(k):
     e = eye_point(k)
     P = P0_; pad = a_.pad
     t = EO.trace_eye(V, F, e, R, U, N, D, keep=keep0, cent=C, front=a_.front) if a_.opening == "almond" else None
+    TR[k] = t
     if t is not None:           # everything below is measured in the trace's own raster
         hm, ids, fids, P = t["hm"], t["ids"], t["fids"], t["ppm"]
         hu, hv = t["frame"]["hu"], t["frame"]["hv"]; pad = 0.0
@@ -187,6 +194,16 @@ for k in ("l", "r"):
     if p_ is not None:
         pics.append(p_)
 rows = []
+# sculpted iris discs (RULES 4.10, 2026-12-16): when both eyeballs carry one (same polarity and radius), the painted
+# iris must sit on it; a DISH is an iris (FAIL), a DOME may be the cornea bulge (WARN); white on the lids then FAILs
+DISCS = {}
+if TR.get("l") is not None and TR.get("r") is not None:
+    try:
+        dl_, dr_ = EO.iris_discs(TR["l"], TR["r"])
+        if dl_["found"] and dr_["found"]:
+            DISCS = {"l": dl_, "r": dr_}
+    except Exception as ex:                                   # the disc search must never break the other rows
+        print("iris disc search failed:", ex)
 
 
 def row(name, val, ok, rule):
@@ -200,8 +217,18 @@ for k in ("l", "r"):
         rows.append((f"{k} sculpted almond W x H mm", [al["W_mm"], al["H_mm"]], "INFO",
                      f"lid support {al['lid_support']}; old crease W {m['crease_W_mm']}"))
         for nm, key, lim, bad in (("skin inside sculpted eye mm2", "skin_inside_mm2", a_.max_skin_inside, "FAIL"),
-                                  ("white on the lids mm2", "white_outside_mm2", a_.max_white_outside, "WARN")):
+                                  ("white on the lids mm2", "white_outside_mm2", a_.max_white_outside,
+                                   "FAIL" if (k in DISCS and DISCS[k]["polarity"] == 1) else "WARN")):
             rows.append((f"{k} {nm}", al[key], ("PASS" if al[key] <= lim else bad) if sure else ("UNSURE" if semi else "INFO"), f"<= {lim}"))
+        if k in DISCS:
+            d_ = DISCS[k]; ci_ = EO.check_iris(TR[k], L, BK, WH, disc=d_); dish = d_["polarity"] == 1
+            lim_ = round(EO.DISC["MAX_OFF"] * TR[k].get("s", 1.0), 3)
+            rows.append((f"{k} sculpted iris disc ({'dish' if dish else 'dome'}) centre, r mm", [round(d_["cx"], 3), round(d_["cy"], 3), round(d_["r"], 3)], "INFO",
+                         f"support {d_['support']}, arc {d_['arc']}"))
+            eo_ = ci_.get("edge_off_mm")
+            rows.append((f"{k} painted iris edge off the sculpted disc mm", eo_ if eo_ is not None else "no painted iris",
+                         "PASS" if ci_["verdict"] == "PASS" else ("FAIL" if dish else "WARN"), f"<= {lim_} (dish = FAIL, dome = WARN)"))
+            m["iris_disc"] = {q: v for q, v in ci_.items() if not q.startswith("_")}
     elif "almond_error" in m:
         rows.append((f"{k} sculpted almond", m["almond_error"], "UNSURE", "traced"))
     if "error" in m:

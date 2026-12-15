@@ -94,6 +94,17 @@ How to read it:
   plane on the mesh; put the irises mirror-symmetric about it, not at a fraction copied from the art's sideways look.
 - Narrow sculpted openings (< ~1.8 mm, a smiling face): the 0.8 x rule gives a flat black block; the teal bust used
   0.58 x with a solid 0.4 mm lash (owner asked "fix the eyes" on the 0.8 x version).
+- **SCULPTED IRIS DISC wins** (owner 2026-12-16, couple bust bride, both eyes circled: "Here iris still not good").
+  When the eyeball carries a sculpted iris disc (a raised or grooved circle; the bride: a shallow dish, r 1.02 mm,
+  toward the groom in both eyes as in the approved art), the iris is painted EXACTLY on that disc, clipped by the
+  lids: its centre, its size and its gaze come from the clay. This overrides "gaze = the head's direction,
+  mirror-symmetric" and the 0.8 x / 0.58 x size above. The bride's r3i irises followed those lines and sat
+  0.52 / 0.99 mm off the discs. Find the disc with `eye_opening.iris_discs` (same polarity and radius in both eyes);
+  `scripts/eye_opening.py --check` FAILs when the painted iris edges are on average more than 0.25 mm (x eye scale)
+  from the edges of a dish disc, and then white on the lid rim is a FAIL too (white = eyeball only,
+  ending at the inside of the lower lid rim; pointed corners). A DOME disc (may be the cornea bulge) only WARNs.
+  Paint with `scripts/beard_outline.py` regions (lash, opening, iris; `cut`, `own_pixel`): example specs
+  `projects/couple_bust_glasses_saree/color_r3k/tools/k4_eye_{l,r}.json` (generator `k4_spec.py`).
 - Brows = the full sculpted shape.
 - Source: MEM/printed-eye-construction (2026-11-21, 11-22, 11-28 entries); P/cap_bust/README.md (approved).
 

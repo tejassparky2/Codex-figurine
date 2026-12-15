@@ -26,6 +26,7 @@ import eye_opening as EO  # noqa: E402
 D = 13.93
 AW, AH = 2.7, 0.95          # almond half width / half height
 N_OK = 0; N_BAD = 0
+DISH = None
 
 
 def check(name, cond, info=""):
@@ -47,6 +48,8 @@ def surface(x, y):
     ball = np.sqrt(np.maximum(36.0 - x ** 2 - y ** 2, 1.0)) - 6.0
     r = np.hypot(x, y)
     cornea = 0.30 * np.clip(1 - (r / 1.1) ** 2, 0, None)
+    if DISH is not None:                                       # iris dish instead of the cornea dome
+        rd = np.hypot(x - DISH[0], y - DISH[1]); cornea = -0.10 * (1 - np.clip((rd - DISH[2] + 0.06) / 0.12, 0, 1))
     d = almond_sd(x, y)
     tt = np.clip(d / 0.12, 0, 1)
     # a lid = a 0.35 step at the margin, then a bulge that rises and falls back to the face (an exact offset of the
@@ -145,6 +148,27 @@ def synthetic():
     t5 = EO.trace_eye(Vg, Fg, e, FRAME["right"], FRAME["up"], FRAME["normal"], D)
     check("glasses NOT hidden: no almond is reported as sure", t5 is None or not t5["sure"] or abs(t5["W"] - t["W"]) > 0.5,
           "(a lens in front of the eye hides it: pass --exclude)")
+    # sculpted iris disc (2026-12-16): a shallow DISH r 1.0 at (-0.6, 0.05) instead of the cornea dome
+    global DISH
+    DISH = (-0.6, 0.05, 1.0)
+    Vd, Fd = make_mesh(); DISH = None
+    ed = np.array([0, float(Vd[np.argmin(np.hypot(Vd[:, 0], Vd[:, 2])), 1]), 0.0])
+    td = EO.trace_eye(Vd, Fd, ed, FRAME["right"], FRAME["up"], FRAME["normal"], D)
+    check("dish eye: trace found", td is not None)
+    if td is not None:
+        dd = EO.iris_disc(td)
+        check("dish disc found, polarity DISH", dd["found"] and dd["polarity"] == 1, f"support {dd['support']} arc {dd['arc']} polarity {dd.get('polarity')}")
+        check("dish disc centre x and radius within 0.12 mm", abs(dd["cx"] + 0.6) < 0.12 and abs(dd["r"] - 1.0) < 0.12, f"cx {dd['cx']:.2f} cy {dd['cy']:.2f} r {dd['r']:.2f}")
+        Cd = Vd[Fd].mean(1); xd, yd = Cd[:, 0], Cd[:, 2]; ins_ = almond_sd(xd, yd) < 0
+        def pd(cx):
+            L_ = np.zeros(len(Fd), np.int64); L_[ins_] = 2; L_[ins_ & (np.hypot(xd - cx, yd - 0.05) < 1.0)] = 1
+            L_[(almond_sd(xd, yd) >= 0) & (almond_sd(xd, yd) < 0.3) & (yd > 0)] = 1                      # lash
+            return L_
+        c1 = EO.check_iris(td, pd(-0.6), disc=dd); c2 = EO.check_iris(td, pd(0.0), disc=dd)
+        check("iris painted on the disc -> PASS", c1["verdict"] == "PASS", f"edge off {c1.get('edge_off_mm')}")
+        check("iris painted 0.6 mm beside the disc -> FAIL", c2["verdict"] == "FAIL", f"edge off {c2.get('edge_off_mm')}")
+        d0 = EO.iris_disc(t)
+        check("cornea-dome eye: no DISH disc (a dome, or none)", not (d0["found"] and d0["polarity"] == 1), f"found {d0['found']} polarity {d0.get('polarity')} r {d0.get('r')}")
     # frames.json helpers
     fr = dict(origin=[D / 2, 0, 0], interocular_mm=D, eye_l_3d=e.tolist(), **FRAME)
     check("eye_points reads eye_l_3d, derives the other from origin", np.allclose(EO.eye_points(fr)["l"], e)
@@ -158,11 +182,20 @@ JOBS = [  # name, npz, frames ("auto" = MediaPipe), who, exclude, style, expect
     ("couple bust bride r3c", f"{J}/color_r3c/parts/bride.npz", f"{J}/color_r1/work/frames.json", "bride", None, "semi_real", "FAIL"),
     ("couple bust groom r3e (head frame)", f"{J}/color_r3e/parts/groom.npz", f"{J}/color_r1/work/frames.json", "groom", f"{J}/color_r3e/work/glasses_e.npy", "semi_real", "PASS"),
     ("couple bust groom r3e (front camera)", f"{J}/color_r3e/parts/groom.npz", f"{J}/color_r3e/work/frames_front.json", "groom", f"{J}/color_r3e/work/glasses_e.npy", "semi_real", "PASS"),
+    ("couple bust bride r3i (iris off the sculpted disc)", f"{J}/color_r3i/parts/bride.npz", f"{J}/color_r1/work/frames.json", "bride", None, "semi_real", "FAIL"),
+    ("couple bust bride r3k (iris on the disc)", f"{J}/color_r3k/parts/bride.npz", f"{J}/color_r1/work/frames.json", "bride", None, "semi_real", "IRIS_OK"),
     ("saree bride v8 (approved)", f"{CA}/saree_bride.npz", "auto", "face0", None, "semi_real", None),
     ("saree groom v8 (approved)", f"{CA}/saree_groom.npz", "auto", "face0", None, "semi_real", None),
     ("teal bust (printed)", f"{CA}/teal_bust.npz", "auto", "face0", None, "semi_real", None),
     ("white tee (Pixar, approved)", f"{CA}/white_tee.npz", "auto", "face0", None, "pixar", None),
 ]
+
+
+# The disc check is NOT asserted on these: the couple bust groom has sculpted discs too (dish, r 1.30 mm) and his
+# painted irises (r 1.54, RULES 4.10 "0.8 x opening") reach 0.56 / 0.60 mm past their right edges.  The owner accepted
+# his eyes and circled only hers, so whether his are a fault is an OPEN question (reported 2026-12-16, r3k); the
+# fixture keeps asserting what was approved (the almond paint) and prints the disc result in the table.
+DISC_REPORT_ONLY = {"couple bust groom r3e (head frame)", "couple bust groom r3e (front camera)"}
 
 
 def jobs():
@@ -186,24 +219,35 @@ def jobs():
         V, F, L, z = EO.load_mesh(p)
         keep = ~np.load(ROOT / excl).astype(bool) if excl else None
         tr = EO.trace_person(V, F, frs[who], keep=keep)
-        verd = []; pics = []
+        verd = []; pics = []; iris_bad = []
+        dd = dict(zip(("l", "r"), EO.iris_discs(tr["l"], tr["r"]))) if tr.get("l") is not None and tr.get("r") is not None else {}
+        both = bool(dd) and dd["l"]["found"] and dd["r"]["found"]
         for k, t in tr.items():
             if t is None:
-                rows.append((name, k, "-", "-", "-", "-", "no trace")); verd.append("UNSURE"); continue
-            c = EO.check_paint(t, L)
+                rows.append((name, k, "-", "-", "-", "-", "no trace", "-")); verd.append("UNSURE"); continue
+            dish = both and dd[k]["polarity"] == 1
+            c = EO.check_paint(t, L, fail_white=dish)
+            ci = EO.check_iris(t, L, disc=dd[k]) if both else dict(verdict="NO_DISC")
+            if ci["verdict"] == "FAIL":
+                iris_bad.append(k)
+                if dish and c["verdict"] != "UNSURE" and name not in DISC_REPORT_ONLY:
+                    c["verdict"] = "FAIL"
+            disc_txt = (f"{'dish' if dd[k]['polarity'] == 1 else 'dome'} r {ci['disc_r']}, paint edge off {ci.get('edge_off_mm', '-')} mm: {ci['verdict']}" if both else "none")
             v = c["verdict"] if not (style == "pixar" and c["verdict"] == "FAIL") else "INFO"
             verd.append(v); pics.append(EO.debug_image(t, L, check=c))
             rows.append((name, k, f"{t['W']:.2f} x {t['H']:.2f}", f"{t['cornea_W']:.2f}", c["skin_inside_mm2"], c["white_outside_mm2"],
-                         f"{v}{' +WARN white' if c['warns'] else ''} (lid support {t['support']:.2f})"))
+                         f"{v}{' +WARN white' if c['warns'] else ''} (lid support {t['support']:.2f})", disc_txt))
         if pics:
             w = max(q.shape[1] for q in pics)
             Image.fromarray(np.concatenate([np.pad(q, ((0, 0), (0, w - q.shape[1]), (0, 0))) for q in pics], 0)).save(out / f"fx_{tag}.jpg", quality=88)
         got = "FAIL" if "FAIL" in verd else ("UNSURE" if ("UNSURE" in verd or "INFO" in verd) else "PASS")
-        if expect:
+        if expect == "IRIS_OK":
+            check(f"{name}: painted iris on the sculpted disc in both eyes, no eye FAILs", both and not iris_bad and got != "FAIL", f"got {got}, iris off in {iris_bad}")
+        elif expect:
             check(f"{name}: must {expect}", got == expect, f"got {got}")
         else:
             print(f"  info {name}: {got}")
-    md = ["| model | eye | almond W x H mm | cornea W | skin inside mm2 | white on lids mm2 | verdict |", "|---|---|---|---|---|---|---|"]
+    md = ["| model | eye | almond W x H mm | cornea W | skin inside mm2 | white on lids mm2 | verdict | sculpted iris disc |", "|---|---|---|---|---|---|---|---|"]
     md += ["| " + " | ".join(str(x) for x in r) + " |" for r in rows]
     (out / "fixtures.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))

@@ -36,6 +36,13 @@ CHECK (check_paint): in the same raster,
                      bust, printed and approved, has white on that shelf: white_on_lid_margin_mm2 1.3-1.7, info only),
                      within 1 mm beyond.  Same limit, but a WARN, not a FAIL
                      (--fail-white gates it): the printed teal bust still has 0.29-0.32 mm2 past the shelf at the corners.
+  iris disc          (2026-12-16, owner on the couple bust bride: "Here iris still not good") iris_discs() looks for a
+                     SCULPTED iris disc in both eyes (circle fit to the curvature edges inside the almond, same
+                     polarity and radius in both eyes).  When both eyes have one: FAIL if the painted iris edges are
+                     on average more than 0.25 x s mm from the disc edges (rows inside the almond), and white on the
+                     lids becomes a FAIL (a sculpt with iris discs has sculpted lid rims too).  This holds for a DISH
+                     disc (inside lower: an iris).  A DOME disc may be the cornea bulge: WARN only (--fail-dome gates
+                     it).  --no-disc skips the check.
   lid support        fraction of the outline with a lid step behind it; < 0.85 = UNSURE (reported, never a FAIL).
   A FAIL must hold for every equally supported candidate trace (10 variants: BACK 0.35 / 0.6 x sclera rounds 8 / 25
   x cornea neck cut strict / loose, + 2 with the first sclera fit on the ring's side lobes).
@@ -394,6 +401,12 @@ def check_paint(t, L, skin=0, white=2, eye_labels=(1, 2), margin=0.10, max_skin=
         return bad_in, wout, core, grown, win, win & ~grown & ok & (lab == white)
     O = t["O"]
     bad_in, wout, core, grown, win, wrim = one(O)
+    if "bpx" in t and len(t["bpx"]) and not t["good"].all():
+        # where the outline has no lid step behind it (debug image: yellow) the trace was cut short across the
+        # eyeball, so white beyond it is not "on the lid": not counted (bride r3k outer corner, 0.4 mm2)
+        un = np.zeros_like(O); bb = t["bpx"][~t["good"]]; un[bb[:, 0], bb[:, 1]] = True
+        dist_un = ndi.distance_transform_edt(~un); gd = np.zeros_like(O); bg = t["bpx"][t["good"]]; gd[bg[:, 0], bg[:, 1]] = True
+        wout = wout & ~(dist_un < ndi.distance_transform_edt(~gd))
     skin_in = float((bad_in & (lab == skin)).sum() / ppm ** 2); other_in = float((bad_in & (lab != skin)).sum() / ppm ** 2)
     raw_in = float((O & ok & ~iseye).sum() / ppm ** 2)
     white_out = float(wout.sum() / ppm ** 2)
@@ -429,6 +442,208 @@ def check_paint(t, L, skin=0, white=2, eye_labels=(1, 2), margin=0.10, max_skin=
     if not t.get("sure", True):
         r["note"] = f"trace not supported by lid margins ({r['lid_support']} < {MIN_SUPPORT}): look at the debug image"
     r["_bad_in"] = bad_in; r["_white_out"] = wout; r["_lab"] = lab
+    return r
+
+
+# ---------------------------------------------------------------- sculpted iris disc (2026-12-16, couple bust r3k)
+DISC = dict(R_MIN=0.80, R_MAX=1.60, SIG=0.03, IN=0.15, MIN_ARC=0.30, MIN_SUPPORT=0.55, K=3.0, STEP=0.10, LAM=0.5, MAX_OFF=0.25, MAX_DR=0.30)
+
+
+def _circle_fit(x, y):
+    """least-squares circle through points -> cx, cy, r."""
+    A = np.c_[2 * x, 2 * y, np.ones(len(x))]; b = x * x + y * y
+    c = np.linalg.lstsq(A, b, rcond=None)[0]
+    return float(c[0]), float(c[1]), float(np.sqrt(max(c[2] + c[0] ** 2 + c[1] ** 2, 0.0)))
+
+
+def iris_disc(t, params=None, polarity=None, radius=None):
+    """Find a SCULPTED iris disc on the eyeball of a trace (trace_eye result): a raised / grooved circular edge.
+    The edge map is the absolute curvature (Laplacian of the height map, smoothed SIG mm) inside the almond; circles
+    of radius R_MIN..R_MAX (x s) are scored by the share of their arc inside the almond that lies on an edge
+    (curvature > K x the median inside the almond), then refined by a least-squares fit to the edge pixels near the
+    winner.  The edge has a POLARITY: +1 = DISH (the surface just inside the circle is lower than just outside, after
+    removing the eyeball's own shape with a quadric fit: the iris is a shallow dish, couple bust bride), -1 = DOME
+    (inside higher).  Circles are scored per polarity, and both eyes of a face use the same one (iris_discs): scored
+    on |curvature| alone, or on groove / ridge lines, a circle on the WRONG SIDE of the one strong edge line won on
+    the bride's left eye (tried 2026-12-16).  polarity None = the better of the two.
+    -> dict(found, cx, cy (front-camera mm, origin = the eye point), r, support, arc, polarity, p3 (3-D centre),
+    both={+1: ..., -1: ...}); found = support >= MIN_SUPPORT and arc >= MIN_ARC.  A smooth eyeball gives found False."""
+    q = dict(DISC); q.update(params or {})
+    ppm = t["ppm"]; s = t.get("s", 1.0); ok = t["ok"]; O = t["O"]
+    hm = np.where(ok, t["hm"], np.nanmedian(t["hm"][ok])).astype(np.float64)
+    lapS = ndi.laplace(ndi.gaussian_filter(hm, q["SIG"] * s * ppm)) * ppm * ppm * s; lap = np.abs(lapS)
+    ins = ndi.binary_erosion(O, iterations=max(1, int(round(q["IN"] * s * ppm)))) & ok
+    if ins.sum() < 50:
+        return dict(found=False, support=0.0, arc=0.0)
+    med = float(np.median(lap[ins])); thr = q["K"] * max(med, 1e-9)
+    E = ndi.binary_dilation((lap > thr) & ins, iterations=1)
+    i_, j_ = np.nonzero(ins); x_ = j_ / ppm; y_ = i_ / ppm
+    Aq = np.c_[np.ones(len(x_)), x_, y_, x_ * x_, x_ * y_, y_ * y_]; cq = np.linalg.lstsq(Aq, hm[i_, j_], rcond=None)[0]
+    gi_, gj_ = np.mgrid[0:O.shape[0], 0:O.shape[1]]; xg = gj_ / ppm; yg = gi_ / ppm
+    res = ndi.gaussian_filter(hm, q["SIG"] * s * ppm) - (cq[0] + cq[1] * xg + cq[2] * yg + cq[3] * xg * xg + cq[4] * xg * yg + cq[5] * yg * yg)
+    H, W = O.shape; oc = np.flatnonzero(O.any(0)); orow = np.flatnonzero(O.any(1))
+    th = np.linspace(0, 2 * np.pi, 144, endpoint=False); ct, st = np.cos(th), np.sin(th)
+    rr = np.arange(q["R_MIN"], q["R_MAX"] + 1e-9, 0.025) * s * ppm
+    dl = max(3.0, q["STEP"] * s * ppm)
+    hu, hv = t["frame"]["hu"], t["frame"]["hv"]
+    e0, R, U, N = (np.asarray(t["frame"][k_], float) for k_ in ("eye", "right", "up", "normal"))
+
+    def samp(a, cj, ci, r):
+        pj = np.clip(np.round(cj[:, None] + r * ct[None]).astype(int), 0, W - 1)
+        pi = np.clip(np.round(ci[:, None] + r * st[None]).astype(int), 0, H - 1)
+        return a[pi, pj]
+
+    def score(cj, ci, r):
+        pj = np.round(cj[:, None] + r * ct[None]).astype(int); pi = np.round(ci[:, None] + r * st[None]).astype(int)
+        inb = (pj >= 0) & (pj < W) & (pi >= 0) & (pi < H)
+        pj = np.clip(pj, 0, W - 1); pi = np.clip(pi, 0, H - 1)
+        a = inb & ins[pi, pj]; e = a & E[pi, pj]
+        pol = samp(res, cj, ci, r + dl) - samp(res, cj, ci, r - dl)
+        arc = a.mean(1); n = np.maximum(a.sum(1), 1); w = (arc >= q["MIN_ARC"]) * r / (rr[-1] * len(th))
+        ep = (e & (pol > 0)).sum(1); em = (e & (pol < 0)).sum(1); sp = ep / n; sm = em / n
+        # score = edge LENGTH explained minus LAM x the arc inside the almond with no edge (a share-only score let a
+        # small circle lying wholly inside the almond beat the real, lid-clipped disc: bride left eye, r 0.72 for 1.05)
+        return (ep - q["LAM"] * (a.sum(1) - ep)) * w, (em - q["LAM"] * (a.sum(1) - em)) * w, sp, sm, arc
+    j0, j1, i0, i1 = oc.min(), oc.max(), orow.min() - int(0.5 * s * ppm), orow.max() + int(0.5 * s * ppm)
+    best = {1: (-9.0, 0, 0, 0, 0.0, 0.0), -1: (-9.0, 0, 0, 0, 0.0, 0.0)}
+    gj, gi = np.meshgrid(np.arange(j0, j1 + 1, 4), np.arange(i0, i1 + 1, 4)); gj = gj.ravel().astype(float); gi = gi.ravel().astype(float)
+    byr = {1: [], -1: []}
+    for r in rr:
+        a_, b_, sp, sm, arc = score(gj, gi, r)
+        for pz, sc, su in ((1, a_, sp), (-1, b_, sm)):
+            k = int(np.argmax(sc))
+            byr[pz].append((float(sc[k]), gj[k], gi[k], float(r), float(su[k]), float(arc[k])))
+            if sc[k] > best[pz][0]:
+                best[pz] = (float(sc[k]), gj[k], gi[k], float(r), float(su[k]), float(arc[k]))
+    out = {}
+    if radius is not None:                             # shared radius of both eyes (iris_discs): the best circle of that size
+        for pz in (1, -1):
+            best[pz] = min(byr[pz], key=lambda e_: abs(e_[3] - radius * ppm))
+    for pz in (1, -1):
+        _, bj, bi, br, _, _ = best[pz]
+        gj2, gi2 = np.meshgrid(np.arange(bj - 5, bj + 6), np.arange(bi - 5, bi + 6)); gj2 = gj2.ravel(); gi2 = gi2.ravel()
+        for r in br + (np.arange(-3, 4) if radius is None else np.zeros(1)):
+            a_, b_, sp, sm, arc = score(gj2, gi2, r)
+            sc, su = (a_, sp) if pz == 1 else (b_, sm)
+            k = int(np.argmax(sc))
+            if sc[k] > best[pz][0]:
+                best[pz] = (float(sc[k]), gj2[k], gi2[k], float(r), float(su[k]), float(arc[k]))
+        sc, cj, ci, r, sup, arc = best[pz]
+        ei, ej = np.nonzero(E); rad = np.hypot(ej - cj, ei - ci); m = np.abs(rad - r) < 0.06 * s * ppm
+        if m.any():                                    # refine on the edge pixels of this polarity near the winner
+            ux = (ej[m] - cj) / np.maximum(rad[m], 1e-9); uy = (ei[m] - ci) / np.maximum(rad[m], 1e-9)
+            def at(d_):
+                return res[np.clip(np.round(ei[m] + d_ * uy).astype(int), 0, H - 1), np.clip(np.round(ej[m] + d_ * ux).astype(int), 0, W - 1)]
+            mm = np.flatnonzero(m)[(at(dl) - at(-dl)) * pz > 0]
+            if len(mm) >= 30:
+                fj, fi, fr = _circle_fit(ej[mm].astype(float), ei[mm].astype(float))
+                if radius is None and abs(fr - r) < 0.15 * s * ppm and np.hypot(fj - cj, fi - ci) < 0.15 * s * ppm:
+                    cj, ci, r = fj, fi, fr
+        cx = (cj + 0.5) / ppm - hu; cy = hv - (ci + 0.5) / ppm
+        ii = int(np.clip(round(ci), 0, H - 1)); jj = int(np.clip(round(cj), 0, W - 1))
+        out[pz] = dict(found=bool(sup >= q["MIN_SUPPORT"] and arc >= q["MIN_ARC"]), cx=float(cx), cy=float(cy), r=float(r / ppm),
+                       score=round(float(sc), 3), support=round(float(sup), 3), arc=round(float(arc), 3), polarity=pz,
+                       p3=[float(v) for v in (e0 + cx * R + cy * U + hm[ii, jj] * N)], cpx=(float(cj), float(ci)), rpx=float(r))
+    pz = polarity if polarity in (1, -1) else (1 if out[1]["score"] >= out[-1]["score"] else -1)
+    d = dict(out[pz]); d["both"] = out; d["_E"] = E
+    d["by_r"] = {z: [(e_[3] / ppm, e_[0]) for e_ in byr[z]] for z in (1, -1)}
+    return d
+
+
+def iris_discs(tl, tr, params=None):
+    """Both eyes of one face: the same edge polarity AND the same radius in both (the pair with the larger summed
+    score; a sculpt has two equal irises, and one eye often shows only one side of its disc: the bride's left eye
+    alone fitted r 0.69 on its one strong edge line, the pair gives ~1.0).  -> (dl, dr)."""
+    a = iris_disc(tl, params) if tl is not None else None; b = iris_disc(tr, params) if tr is not None else None
+    if a is None or b is None or "by_r" not in a or "by_r" not in b:
+        return a, b
+    bestz = None
+    for z in (1, -1):
+        for (ra, sa), (rb, sb) in zip(a["by_r"][z], b["by_r"][z]):
+            if bestz is None or sa + sb > bestz[0]:
+                bestz = (sa + sb, z, 0.5 * (ra + rb))
+    _, z, r = bestz
+    return iris_disc(tl, params, polarity=z, radius=r), iris_disc(tr, params, polarity=z, radius=r)
+
+
+def painted_iris(t, L, black=1, white=2):
+    """The painted iris of a trace: the black blob inside the almond that touches white (lashes excluded by taking the
+    blob that owns the longest black/white border), circle fitted to that border. -> dict(cx, cy, r) or None."""
+    ppm = t["ppm"]; ok = t["ok"]; O = t["O"]
+    lab = np.where(ok, np.asarray(L)[t["fids"][np.maximum(t["ids"], 0)]], -1)
+    Og = ndi.binary_dilation(O, iterations=max(1, int(round(0.15 * t.get("s", 1.0) * ppm))))
+    bk = (lab == black) & Og; wh = (lab == white)
+    # only the border INSIDE the almond (0.15 x s mm from its edge): along the lids the black is the lash, and a solid
+    # lash touching the white all along the upper lid pulled the fit to r 1.6-2.6 mm (couple bust r3k, first run)
+    core = ndi.binary_erosion(O, iterations=max(1, int(round(0.15 * t.get("s", 1.0) * ppm))))
+    border = bk & core & ndi.binary_dilation(wh, iterations=1)
+    bi, bj = np.nonzero(border)
+    if len(bi) < 20:
+        return None
+    x, y = bj.astype(float), bi.astype(float); s_ = t.get("s", 1.0)
+    # RANSAC circle (r 0.5-1.8 x s mm), then a least-squares fit on its inliers: a plain robust fit followed the
+    # lash / white border when the trace leaked (bride r3k right eye: r 2.3 mm for a 1.0 mm iris)
+    rng = np.random.default_rng(0); best = None; n = len(x)
+    for _ in range(400):
+        i3 = rng.choice(n, 3, replace=False)
+        try:
+            cj, ci, r = _circle_fit(x[i3], y[i3])
+        except Exception:
+            continue
+        if not (0.5 * s_ * ppm <= r <= 1.8 * s_ * ppm):
+            continue
+        k_ = np.abs(np.hypot(x - cj, y - ci) - r) < 2.0
+        if best is None or k_.sum() > best.sum():
+            best = k_
+    if best is None or best.sum() < 20:
+        return None
+    cj, ci, r = _circle_fit(x[best], y[best])
+    hu, hv = t["frame"]["hu"], t["frame"]["hv"]
+    return dict(cx=float((cj + 0.5) / ppm - hu), cy=float(hv - (ci + 0.5) / ppm), r=float(r / ppm), cpx=(cj, ci), rpx=r)
+
+
+def check_iris(t, L, black=1, white=2, params=None, disc=None):
+    """Paint against the sculpted iris disc.  FAIL when a disc is found and the painted iris EDGES are on average
+    more than MAX_OFF x s mm from the disc edges (0.25: about half a nozzle line; the bride of the couple bust was
+    0.5-0.7 mm off and the owner circled both eyes), or there is no painted iris.  Centre and radius are reported."""
+    q = dict(DISC); q.update(params or {}); s = t.get("s", 1.0); q_off = q["MAX_OFF"]
+    d = iris_disc(t, params) if disc is None else disc
+    r = dict(disc_found=d["found"], disc_support=d.get("support"), disc_arc=d.get("arc"), disc_polarity=d.get("polarity"), fails=[])
+    if not d["found"]:
+        r["verdict"] = "NO_DISC"; return r
+    r.update(disc_cx=round(d["cx"], 3), disc_cy=round(d["cy"], 3), disc_r=round(d["r"], 3))
+    p = painted_iris(t, L, black, white)
+    if p is None:
+        r["fails"].append("sculpted iris disc but no painted iris found"); r["verdict"] = "FAIL"; return r
+    off = float(np.hypot(p["cx"] - d["cx"], p["cy"] - d["cy"])); dr = p["r"] - d["r"]
+    r.update(paint_cx=round(p["cx"], 3), paint_cy=round(p["cy"], 3), paint_r=round(p["r"], 3), centre_off_mm=round(off, 3), dr_mm=round(dr, 3))
+    # what decides: the iris EDGES, row by row inside the almond (0.15 x s mm from its outline).  The lids clip the
+    # disc, so only its left and right arcs show; a circle centre fitted to two side arcs is loose up / down (the same
+    # bride eye gave cy 0.70 and 0.53 on two meshes), the edges are not.  Per row: |paint left edge - disc left edge|
+    # and the same on the right; a row with no black at the disc counts its whole chord.
+    ppm = t["ppm"]; ok = t["ok"]; O = t["O"]
+    lab = np.where(ok, np.asarray(L)[t["fids"][np.maximum(t["ids"], 0)]], -1)
+    core = ndi.binary_erosion(O, iterations=max(1, int(round(0.15 * s * ppm)))); cj, ci = d["cpx"]; rp = d["rpx"]
+    dl_, dr_ = [], []
+    for i in np.flatnonzero(core.any(1)):
+        h2 = rp * rp - (i - ci) ** 2
+        if h2 <= 0:
+            continue
+        a_, b_ = cj - np.sqrt(h2), cj + np.sqrt(h2); cols = np.flatnonzero(core[i]); c0, c1 = cols.min(), cols.max()
+        bk = np.flatnonzero((lab[i] == black) & O[i])
+        if len(bk) == 0:
+            dl_.append(b_ - a_); dr_.append(b_ - a_); continue
+        runs = np.split(bk, np.flatnonzero(np.diff(bk) > 1) + 1)
+        ov = [max(0.0, min(q[-1], b_) - max(q[0], a_)) for q in runs]; q = runs[int(np.argmax(ov))]
+        if max(ov) <= 0:
+            dl_.append(b_ - a_); dr_.append(b_ - a_); continue
+        if c0 + 2 <= a_ <= c1 - 2: dl_.append(abs(q[0] - a_))            # an edge counts only where the row shows it
+        if c0 + 2 <= b_ <= c1 - 2: dr_.append(abs(q[-1] - b_))
+    el = float(np.mean(dl_) / ppm) if dl_ else 0.0; er = float(np.mean(dr_) / ppm) if dr_ else 0.0
+    eo = max(el, er); r.update(edge_off_left_mm=round(el, 3), edge_off_right_mm=round(er, 3), edge_off_mm=round(eo, 3))
+    if eo > q_off * s:
+        r["fails"].append(f"painted iris edge {eo:.2f} mm from the sculpted disc edge > {q_off * s:.2f}")
+    r["verdict"] = "FAIL" if r["fails"] else "PASS"
     return r
 
 
@@ -550,10 +765,16 @@ def public(t):
                 outline_mm=np.round(t["outline_mm"][::3], 3).tolist(), outline_3d=np.round(t["outline_3d"][::3], 3).tolist())
 
 
-def _one_person(a, who, fr, V, F, L, keep, cent, prm, SK, WH, EL):
+def _one_person(a, who, fr, V, F, L, keep, cent, prm, SK, WH, EL, BK=1):
     tr = trace_person(V, F, fr, keep=keep, params=prm, log=print, cent=cent)
     res = {}; pics = []; nf = 0; nu = 0
     print(f"eye_opening {a.npz} {who}")
+    discs = {}
+    if not a.no_disc and tr.get("l") is not None and tr.get("r") is not None:
+        discs = dict(zip(("l", "r"), iris_discs(tr["l"], tr["r"])))
+        if not (discs["l"]["found"] and discs["r"]["found"]):        # a sculpt has two discs or none
+            for d_ in discs.values():
+                d_["found"] = False
     for k, t in tr.items():
         if t is None:
             res[k] = dict(error="no eyeball surface at the eye point"); nf += 1; print(f"  {k}: no eyeball surface found: FAIL"); continue
@@ -561,7 +782,17 @@ def _one_person(a, who, fr, V, F, L, keep, cent, prm, SK, WH, EL):
         line = (f"  {k}: almond {t['W']:.2f} x {t['H']:.2f} mm ({t['area']:.2f} mm2; cornea alone {t['cornea_W']:.2f} wide; "
                 f"lid support {t['support']:.2f})")
         if a.check and L is not None:
-            c = check_paint(t, L, SK, WH, EL, a.margin, a.max_skin, a.max_white, fail_white=a.fail_white)
+            dk = discs.get(k); has = bool(dk and dk["found"])
+            c = check_paint(t, L, SK, WH, EL, a.margin, a.max_skin, a.max_white, fail_white=a.fail_white or (has and dk.get("polarity") == 1))
+            if dk is not None:
+                ci = check_iris(t, L, BK, WH, disc=dk); c["iris"] = ci
+                # a DISH is an iris; a DOME may be the cornea bulge of a semi-real eye (couple bust groom: r 1.3 dome,
+                # paint 0.6-0.7 mm lower: not judged yet), so a dome only WARNs unless --fail-dome
+                if ci["verdict"] == "FAIL" and (ci.get("disc_polarity") == 1 or a.fail_dome):
+                    if c["verdict"] != "UNSURE":
+                        c["fails"] = c["fails"] + ci["fails"]; c["verdict"] = "FAIL"
+                elif ci["verdict"] == "FAIL":
+                    c["warns"] = c["warns"] + ["dome disc: " + x for x in ci["fails"]]
             res[k]["check"] = {q: v for q, v in c.items() if not q.startswith("_")}
             if a.style.startswith("pixar") and c["verdict"] == "FAIL":
                 c["verdict"] = "INFO"
@@ -570,6 +801,11 @@ def _one_person(a, who, fr, V, F, L, keep, cent, prm, SK, WH, EL):
             line += (f" | skin inside {c['skin_inside_mm2']} mm2, white on lids {c['white_outside_mm2']} mm2, "
                      f"painted W / W {c['painted_W_over_W']} -> {c['verdict']}" + (": " + "; ".join(c["fails"]) if c["fails"] else "")
                      + (" WARN " + "; ".join(c["warns"]) if c["warns"] else ""))
+            if "iris" in c:
+                i_ = c["iris"]
+                line += ("\n      sculpted iris disc: " + (f"{'dish' if i_['disc_polarity'] == 1 else 'dome'}, centre ({i_['disc_cx']}, {i_['disc_cy']}) r {i_['disc_r']} mm (support {i_['disc_support']}, arc {i_['disc_arc']})"
+                         + (f"; painted iris centre ({i_['paint_cx']}, {i_['paint_cy']}) r {i_['paint_r']}: centre off {i_['centre_off_mm']} mm, EDGE off {i_['edge_off_mm']} mm (left {i_['edge_off_left_mm']}, right {i_['edge_off_right_mm']})" if "paint_cx" in i_ else "")
+                         if i_["disc_found"] else f"none (support {i_['disc_support']}, arc {i_['disc_arc']})"))
         print(line)
         pics.append(debug_image(t, L, check=c))
         if a.out:
@@ -593,7 +829,9 @@ def main(argv=None):
     ap.add_argument("--labels", default="0,1,2"); ap.add_argument("--eye-labels", default=None)
     ap.add_argument("--margin", type=float, default=0.10); ap.add_argument("--max-skin", type=float, default=0.15)
     ap.add_argument("--max-white", type=float, default=0.15); ap.add_argument("--pid", type=int, default=None)
-    ap.add_argument("--fail-white", action="store_true", help="white on the lids is a FAIL (default: WARN)")
+    ap.add_argument("--fail-white", action="store_true", help="white on the lids is a FAIL (default: WARN; always a FAIL when the sculpt has iris discs)")
+    ap.add_argument("--no-disc", action="store_true", help="skip the sculpted iris disc check")
+    ap.add_argument("--fail-dome", action="store_true", help="a painted iris off a DOME disc is a FAIL too (default: WARN)")
     ap.add_argument("--style", default="semi_real", help="pixar: report only (sculpted iris discs break the trace)")
     ap.add_argument("--param", action="append", default=[], help="trace constant, e.g. --param TOL2=0.10 (see P0)")
     a = ap.parse_args(argv)
@@ -616,7 +854,7 @@ def main(argv=None):
     cent = V[F].mean(1)
     nf = 0; nu = 0
     for who in whos:
-        f_, u_ = _one_person(a, who, frs[who], V, F, L, keep, cent, prm, SK, WH, EL)
+        f_, u_ = _one_person(a, who, frs[who], V, F, L, keep, cent, prm, SK, WH, EL, BK)
         nf += f_; nu += u_
     if a.check:
         print(f"  => {'FAIL' if nf else ('UNSURE' if nu else 'PASS')} ({nf} eye(s) failing, {nu} unsure)")

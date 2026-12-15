@@ -1,0 +1,3 @@
+r3k start 00:12:12
+40 min checkpoint 00:20: iris_disc() in scripts/eye_opening.py (circle fit to curvature edges inside the traced almond, dish/dome polarity, both eyes same). Bride r3i: discs found toward the viewer's left in both eyes; paint 0.5-0.9 mm off. Next: paint spec, checker FAIL rules, groom report.
+01:20 parts final (bride = k4 eyes on r3j + j8_fold; groom = r3j + k11 streak/speck). Gates done; selftest --jobs running; then commit.

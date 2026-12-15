@@ -29,6 +29,10 @@ Other region forms (2026-12-16, couple bust r3i: brows, lash clumps, hairline, s
   "invert_of": NAME, "box": [u0,u1,v0,v1]   everything in the box outside region NAME (old paint outside a new outline).
   "reach": 0.15                  per-region reach (small = only the visible faces; use it where another surface lies
                                  close behind, e.g. a glasses rim on the temple: reach 0.5 painted a 0.5 mm2 blot there);
+  spec "own_pixel": true         a face the camera SEES is decided by the pixel of its own centroid, only unseen faces by
+                                 the nearest visible sample.  Needed on steep walls (lid margins): there the samples are
+                                 sparse and the nearest one lies across the line, which left 0.1 mm skin gaps between a
+                                 lash and the eye white (couple bust r3k).  Default false = r3h / r3i behaviour.
   "cut": true                    cut the triangles along this region's outline first (face_trace.cut_split, watertight), for
                                  coarse meshes (hair, clothes, glasses: triangles of 0.2-1 mm give saw teeth without it).
 usage: beard_outline.py IN.npz SPEC.json OUT.npz [--protect MASK.npy] [--sheet OUT.jpg] [--dry]
@@ -171,6 +175,7 @@ def apply(V, F, L, spec, protect=None, log=print):
     tree = cKDTree(S)
     A = 0.5 * np.linalg.norm(np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]), axis=1)
     L = np.asarray(L).copy(); L0 = L.copy(); info = {"regions": {}}
+    own = bool(spec.get("own_pixel")); seen = np.zeros(len(F), bool); seen[sel[ids[ok]]] = True
     prot = np.zeros(len(F), bool) if protect is None else np.asarray(protect, bool)
     for r, m in zip(regs, ms):
         cand = sel[np.isin(L0[sel], np.atleast_1d(r["from"])) & ~prot[sel]]
@@ -179,6 +184,10 @@ def apply(V, F, L, spec, protect=None, log=print):
                                    (v[cand] > e[:, 1].min() - reach) & (v[cand] < e[:, 1].max() + reach)]
         d, k = tree.query(C[cand], distance_upper_bound=float(r.get("reach", reach)), workers=-1)
         hit = np.isfinite(d); inside = np.zeros(len(cand), bool); inside[hit] = m[ii[k[hit]], jj[k[hit]]]
+        if own:                                        # a SEEN face is decided by its own pixel (see "own_pixel")
+            vis = seen[cand]; pj = np.clip(((u[cand] - window[0]) * ppm).astype(int), 0, hm.shape[1] - 1)
+            pi = np.clip(((window[3] - v[cand]) * ppm).astype(int), 0, hm.shape[0] - 1)
+            inside[vis] = m[pi[vis], pj[vis]]
         ch = cand[inside]; L[ch] = r["to"]
         info["regions"][r["name"]] = {"faces": int(len(ch)), "mm2": round(float(A[ch].sum()), 3),
                                       "design_px_mm2": round(float((m & ok).sum() / ppm ** 2), 3)}
