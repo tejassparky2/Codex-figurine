@@ -590,3 +590,11 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-15 ~15:10 owner on the face3 bride (hairline fixed, eye corners not): "Will fix it hand it's urgent one i am sad that our system not even able to fix what I circled". -> build READY from bride_face3 now (r13_bride_face3.sh); the owner hand-paints the 4 lower eye corners in Orca. LESSON: circled eye corners on semi-real sculpts have no automatic fix yet (5 tries failed, see SESSION_LOG 2026-12-15 ~15:00); top item for the face tools.
 - 2026-12-15 ~15:10 owner: "again grass green yes opus 5.5 is nerfed" -> bride T3 = his dark green spool (as the groom), never Grass Green; load lists must name the spool actually used on the job, not the 3MF display hex.
 - 2026-12-15 ~15:40 owner (photos of the printed football 18 cm + the printed saree groom 20 cm): "This 18cm was so big why this 20cm one so small face not much visible all just gone to body height". Measured: football dad interocular 13.36 mm vs saree groom/bride 7.74 mm (face 1.7x wider, ~3x the area) because the football dad KNEELS (180 mm holds a body that would stand ~250 mm) and the art had bigger heads; the saree couple stands at true semi-real proportions (head ~1/7.5 of 200 mm). LESSON: choose the size by FACE size (interocular / head height), not by total height; tell the owner the face size before Tripo/print.
+- 2026-12-15 ~15:40 owner (8 Orca screenshots of FACE3-STRONGEAR-READY while hand-fixing before printing, kept locally in
+  projects/couple_green_saree/color_v8/owner_handfix_1215/): "there were so many color leaks uncolored parts which i did
+  manually there were still many". Fault classes seen (all passed our CLEAN audit + checkers):
+  1 NECKLACE / CHOKER BEADS: undersides and sides of gold beads left skin (pale crescents on every bead), skin gaps between
+    bead strands; 2 NECKLACE vs RED blouse: jagged gold|red edge with slivers; 3 EARRING TOP STUD: upper half of the ball
+    skin; 4 FINGERNAILS: red nail paint with ragged, torn edges on the fingers; 5 HAIRLINE: sawtooth edge along the
+    forehead and skin under hair-strand edges at the temple; 6 EYE CORNERS (painted by him, white to the corner).
+  LESSON: a sculpted bump (bead, stud, nail) must be ONE colour; checkers looked from the front and missed undersides.
