@@ -46,6 +46,7 @@ ap.add_argument("--labels", default="0,1,2"); ap.add_argument("--front", type=fl
 ap.add_argument("--opening", default="almond", choices=["almond", "crease"])
 ap.add_argument("--max-skin-inside", type=float, default=0.15); ap.add_argument("--max-white-outside", type=float, default=0.15)
 ap.add_argument("--exclude"); ap.add_argument("--json"); ap.add_argument("--png")
+ap.add_argument("--disc-info", action="store_true")   # iris disc row = INFO (eyes the owner approved as painted)
 ap.add_argument("--ppm", type=float, default=80); ap.add_argument("--crease-t", type=float, default=1.0)
 ap.add_argument("--pad", type=float, default=0.42); ap.add_argument("--lash-tol", type=float, default=0.15)
 a_ = ap.parse_args()
@@ -227,7 +228,7 @@ for k in ("l", "r"):
                          f"support {d_['support']}, arc {d_['arc']}"))
             eo_ = ci_.get("edge_off_mm")
             rows.append((f"{k} painted iris edge off the sculpted disc mm", eo_ if eo_ is not None else "no painted iris",
-                         "PASS" if ci_["verdict"] == "PASS" else (("FAIL" if dish else "WARN") if semi else "INFO"),
+                         "PASS" if ci_["verdict"] == "PASS" else (("FAIL" if dish else "WARN") if (semi and not a_.disc_info) else "INFO"),
                          f"<= {lim_} (dish = FAIL, dome = WARN; Pixar eyes are designed, RULES 4.9: INFO)"))
             m["iris_disc"] = {q: v for q, v in ci_.items() if not q.startswith("_")}
     elif "almond_error" in m:

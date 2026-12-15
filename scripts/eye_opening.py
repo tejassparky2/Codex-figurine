@@ -788,7 +788,9 @@ def _one_person(a, who, fr, V, F, L, keep, cent, prm, SK, WH, EL, BK=1):
                 ci = check_iris(t, L, BK, WH, disc=dk); c["iris"] = ci
                 # a DISH is an iris; a DOME may be the cornea bulge of a semi-real eye (couple bust groom: r 1.3 dome,
                 # paint 0.6-0.7 mm lower: not judged yet), so a dome only WARNs unless --fail-dome
-                if ci["verdict"] == "FAIL" and (ci.get("disc_polarity") == 1 or a.fail_dome):
+                if ci["verdict"] == "FAIL" and a.disc_info:
+                    c["warns"] = c["warns"] + ["INFO (--disc-info, eyes approved as painted): " + x for x in ci["fails"]]
+                elif ci["verdict"] == "FAIL" and (ci.get("disc_polarity") == 1 or a.fail_dome):
                     if c["verdict"] != "UNSURE":
                         c["fails"] = c["fails"] + ci["fails"]; c["verdict"] = "FAIL"
                 elif ci["verdict"] == "FAIL":
@@ -831,6 +833,7 @@ def main(argv=None):
     ap.add_argument("--max-white", type=float, default=0.15); ap.add_argument("--pid", type=int, default=None)
     ap.add_argument("--fail-white", action="store_true", help="white on the lids is a FAIL (default: WARN; always a FAIL when the sculpt has iris discs)")
     ap.add_argument("--no-disc", action="store_true", help="skip the sculpted iris disc check")
+    ap.add_argument("--disc-info", action="store_true", help="report the iris disc result as INFO only (eyes the owner approved as painted, e.g. the couple bust groom)")
     ap.add_argument("--fail-dome", action="store_true", help="a painted iris off a DOME disc is a FAIL too (default: WARN)")
     ap.add_argument("--style", default="semi_real", help="pixar: report only (sculpted iris discs break the trace)")
     ap.add_argument("--param", action="append", default=[], help="trace constant, e.g. --param TOL2=0.10 (see P0)")
