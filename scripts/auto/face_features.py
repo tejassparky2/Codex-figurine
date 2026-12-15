@@ -14,6 +14,13 @@ any figurine, with no per-model numbers:
      every shape is smoothed at print resolution (Gaussian --sigma mm on its signed distance) before it is lifted
   3 lift: every mesh face seen from the front whose centre falls in a shape takes the shape's colour.
 Skipped, and reported: a feature already covered by another colour (sunglasses), a closed mouth, a face not found.
+Opt-in fix parts (2026-12-15, owner: "make our tools strong ... eyes face eyebrows eyeedges hair edges"):
+  wall     the sculpted hair WALL painted skin (pale hairline rim) -> hair  (hair_wall; OFF by default: it also eats
+           forehead creases and strand ends on mala / saree groom)
+  corners  the designed eye-corner rule: the lash end meets the lower lid in one point; skin wedges inside the closed
+           eye outline -> white, optional tapered black join (eye_corners; --corner-length/--corner-width)
+  Run on accepted paint with `--parts wall` or `--parts corners --refine-edge 0 --no-clay-snap`: only the changed
+  faces and 0.5 mm round them are cut.  Faces that fail face_sane (a hand read as a face) are skipped.
 
 usage: python scripts/auto/face_features.py IN.npz OUT.npz --palette "skin=#..,black=#..,white=#.." [--style semi_real|pixar]
            [--parts brows,eyes,teeth] [--ppm 40] [--report R.json] [--debug DIR]
@@ -172,6 +179,32 @@ def face_view(RD, E, P, rgb, det, mp, f, ppm, yaws=(0, -20, 20, -40, 40, -60, 60
         return None
     c = np.array(img.shape[1::-1]) / 2
     return img, ids, fr, min(Ls, key=lambda q: np.linalg.norm(q[EYE["R"] + EYE["L"]].mean(0) - c)), best[1]
+
+
+def face_sane(img, ids, Lm):
+    """MediaPipe also 'finds' faces on hands and knees.  A real face here has (1) the two eyes about level, (2) eyes
+    that differ from the skin round them (white, iris or lash: texture or paint), (3) a nose below the eye line.
+    -> (ok, reason)."""
+    er, el = Lm[EYE["R"]].mean(0), Lm[EYE["L"]].mean(0)
+    iod = np.linalg.norm(er - el)
+    if iod < 4 or abs(er[1] - el[1]) > 0.35 * iod:
+        return False, f"eyes not level ({abs(er[1] - el[1]) / max(iod, 1e-6):.2f} of the eye distance)"
+    if (Lm[4][1] - (er[1] + el[1]) / 2) < 0.2 * iod:
+        return False, "no nose below the eyes"
+    import colorspace
+    Lab = colorspace.srgb_to_lab(img.reshape(-1, 3)).astype(np.float64).reshape(img.shape)
+    ok = ids >= 0
+    d = []
+    for side in ("R", "L"):
+        op = _poly_mask(img.shape, Lm[EYE[side]]) & ok
+        ring = ndi.binary_dilation(op, iterations=max(int(0.18 * iod), 2)) & ~ndi.binary_dilation(op, iterations=max(int(0.06 * iod), 1)) & ok
+        if op.sum() < 10 or ring.sum() < 10:
+            continue
+        # the eye holds pixels unlike the ring: spread of L inside vs the ring's median
+        d.append(np.percentile(np.abs(Lab[..., 0][op] - np.median(Lab[..., 0][ring])), 90))
+    if d and max(d) < 12:
+        return False, f"eyes look like the skin round them (dL p90 {max(d):.1f})"
+    return True, ""
 
 
 def _poly_mask(shape, pts):
@@ -406,6 +439,18 @@ def design_face(img, lab_img, ok, L, ppm, K, style, parts, a, rep):
     return out
 
 
+def _landmarks_3d(P, ids, Lm):
+    """MediaPipe landmarks (pixels of a face view) -> 3D points on the mesh (None where the pixel shows nothing)."""
+    out = []
+    for x, y in Lm[:478]:
+        xi, yi = int(round(x)), int(round(y))
+        if 0 <= yi < ids.shape[0] and 0 <= xi < ids.shape[1] and ids[yi, xi] >= 0:
+            out.append([round(float(c), 4) for c in P.cent[ids[yi, xi]]])
+        else:
+            out.append(None)
+    return out
+
+
 def _lift(P, fr, ids, ok, shapes, L_new, protect, depth, labf=None, guard=None):
     """paint every mesh face on the front surface of this view whose centre falls in a shape.  Front surface = within
     `depth` mm behind the first hit at its pixel (keeps grazing faces; a ray test per face left holes there)."""
@@ -445,6 +490,394 @@ def _lift(P, fr, ids, ok, shapes, L_new, protect, depth, labf=None, guard=None):
         if protect is not None and not tag.startswith(("hairline",) if PROTECT_BROWS else ("hairline", "brow_")) and not tag.endswith("_white"):
             protect[cand[hit]] = True
     return n
+
+
+def _sub(P, sel):
+    """sub-mesh of the selected faces -> (Part, face index into P)."""
+    from qa_az.core import Part
+    fi = np.flatnonzero(sel)
+    vid, inv = np.unique(P.F[fi].ravel(), return_inverse=True)
+    return Part(P.V[vid], inv.reshape(-1, 3), P.L[fi]), fi
+
+
+def _comps(n, fa, fb, m):
+    """connected components of the faces in bool mask m (face adjacency fa-fb)."""
+    import scipy.sparse as sp
+    from scipy.sparse.csgraph import connected_components
+    e = m[fa] & m[fb]
+    G = sp.coo_matrix((np.ones(int(e.sum())), (fa[e], fb[e])), shape=(n, n))
+    return connected_components(G, directed=False)[1]
+
+
+def wall_faces(Q, Lq, hair, skin, centre, up, prot=None, reach=1.2, deg=18.0, sr=1.2, above=0.5, not_hair=None, tilt=0.0):
+    """the sculpted HAIR WALL that is painted skin: skin faces within `reach` mm of the main hair body whose normal
+    deviates > `deg` from the normal smoothed over ~`sr` mm, connected to the hair boundary through such faces, above
+    the eye line (`above` mm over the face centre along `up`; sideburns and cheeks are never touched).
+    Q = head sub-mesh (Part), Lq its labels.  -> (wall bool per Q face, d = distance to the hair boundary, info)."""
+    import scipy.sparse as sp
+    from scipy.spatial import cKDTree
+    E = Q.edges(); fa, fb = E["fa"], E["fb"]; n = len(Q.F)
+    prot = np.zeros(n, bool) if prot is None else prot
+    hm = (Lq == hair) & ~prot
+    if not_hair is not None:                                 # brows, lashes, glasses round the eyes are not the hair body
+        hm &= ~not_hair
+    comp = _comps(n, fa, fb, hm)
+    cnt = np.bincount(comp[hm], weights=Q.area[hm], minlength=comp.max() + 1) if hm.any() else np.zeros(1)
+    if not hm.any() or cnt.max() < 20.0:
+        return np.zeros(n, bool), np.full(n, np.inf), dict(skipped="no main hair body (< 20 mm2) near this face")
+    main = hm & (comp == int(cnt.argmax()))
+    # smoothed vertex normals: Jacobi averaging on the vertex graph, ~ (sr / edge)^2 steps (hair_wall.py, face3)
+    V, F = Q.V, Q.F
+    fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    vn = np.zeros_like(V)
+    for k in range(3):
+        np.add.at(vn, F[:, k], fn)
+    ev = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    A = sp.coo_matrix((np.ones(2 * len(ev)), (np.r_[ev[:, 0], ev[:, 1]], np.r_[ev[:, 1], ev[:, 0]])), shape=(len(V), len(V))).tocsr()
+    A.data[:] = 1.0
+    deg_v = np.asarray(A.sum(1)).ravel(); deg_v[deg_v == 0] = 1
+    W = (sp.diags(1.0 / deg_v) @ A).tocsr()
+    el = float(np.median(np.linalg.norm(V[E["e"][:, 0]] - V[E["e"][:, 1]], axis=1)))
+    it = int(min(1500, (sr / max(el, 1e-4)) ** 2))
+    s = vn / np.maximum(np.linalg.norm(vn, axis=1), 1e-12)[:, None]
+    for _ in range(it):
+        s = W @ s
+    s /= np.maximum(np.linalg.norm(s, axis=1), 1e-12)[:, None]
+    fs = s[F].mean(1); fs /= np.maximum(np.linalg.norm(fs, axis=1), 1e-12)[:, None]
+    dev = np.degrees(np.arccos(np.clip(np.einsum("ij,ij->i", Q.normal, fs), -1, 1)))
+    hb = np.unique(np.r_[fa[main[fa] & (Lq[fb] == skin)], fb[main[fb] & (Lq[fa] == skin)]])
+    if not len(hb):
+        return np.zeros(n, bool), np.full(n, np.inf), dict(skipped="hair has no skin edge")
+    d, ih = cKDTree(Q.cent[hb]).query(Q.cent, distance_upper_bound=reach + 0.61)
+    upz = (Q.cent - centre) @ up
+    # optional lean test (--wall-lean): + the normal leans TOWARD the hair (the skin side of the hairline groove), - away
+    # from it, 0 off (face3 = off).  Measured 2026-12-15 (wall mm2 at lean -0.7 / 0 / +0.7): saree bride face2 3.8 /
+    # 14.6 / 11.4; mala 9.8 / 102.8 / 89.7; saree groom 4.1 / 54.3 / 39.4: no lean separates the bride's rim from the
+    # sculpted strand ends (mala) and forehead creases (groom), so the wall step is OFF by default.
+    g = np.zeros_like(Q.cent); okd = np.isfinite(d)
+    g[okd] = Q.cent[hb[ih[okd]]] - Q.cent[okd]
+    g -= np.einsum("ij,ij->i", g, fs)[:, None] * fs
+    g /= np.maximum(np.linalg.norm(g, axis=1), 1e-9)[:, None]
+    lean = np.einsum("ij,ij->i", Q.normal - fs, g)
+    away = (lean * np.sign(tilt) > abs(tilt) * np.sin(np.radians(deg))) if tilt != 0 else np.ones(n, bool)
+    near_prot = np.zeros(n, bool)
+    if prot.any():                                          # designed shapes (brows, lashes) and 0.3 mm round them
+        dp, _ = cKDTree(Q.cent[prot]).query(Q.cent, distance_upper_bound=0.3); near_prot = np.isfinite(dp)
+    cand = (Lq == skin) & (d <= reach) & (dev > deg) & (upz > above) & ~near_prot & (away | (d < 0.06) if tilt else True)
+    seed = cand & (d < 0.12)
+    c2 = _comps(n, fa, fb, cand)
+    wall = cand & np.isin(c2, np.unique(c2[seed]))
+    return wall, d, dict(edge_mm=round(el, 3), iters=it, main_hair_mm2=round(float(Q.area[main].sum()), 1),
+                         wall_mm2=round(float(Q.area[wall].sum()), 2), fa=fa, fb=fb, near_prot=near_prot, upz=upz, main=main)
+
+
+def hair_wall(P, L, faces, protect=None, keep=None, reach=1.2, deg=18.0, sr=1.2, smooth_r=0.15, pocket=2.5, head_r=2.4,
+              above=0.5, lean=0.0, detect_only=False, log=print):
+    """--parts wall (owner circles, saree bride 2026-12-15: a pale skin rim along the whole hairline).  The rim is the
+    SCULPTED hair wall painted skin; clay_snap reached only 56-61 % there.  Per face found: paint the wall hair, fill
+    skin pockets ENCLOSED by hair (< `pocket` mm2), majority-smooth the new edge (R `smooth_r` mm, 3 rounds; only
+    faces that were skin may change, so no hair strand, brow or lash is ever eaten).  -> (labels, report list)."""
+    from scipy.spatial import cKDTree
+    L = np.asarray(L).copy(); reps = []
+    for f in faces:
+        if "hair_lab" not in f or "up" not in f:
+            continue
+        hair, skin, iod = int(f["hair_lab"]), int(f["skin_lab"]), float(f["iod_mm"])
+        if hair == skin:
+            continue
+        centre = np.asarray(f["at"], float); up = np.asarray(f["up"], float)
+        sel = np.linalg.norm(P.cent - centre, axis=1) < head_r * iod
+        if sel.sum() < 100:
+            continue
+        Q, fi = _sub(P, sel); Lq = L[fi]
+        pq = np.zeros(len(fi), bool)
+        if protect is not None:
+            pq |= protect[fi]
+        if keep is not None:
+            pq |= keep[fi]
+        nh = np.zeros(len(fi), bool)
+        lm = f.get("landmarks_3d")
+        if lm is not None:                                   # brows, eyes (and glasses rims round them) are not hair
+            for side in ("R", "L"):
+                ep = np.array([lm[i] for i in EYE[side] if lm[i] is not None]); bp = np.array([lm[i] for i in BROW[side] if lm[i] is not None])
+                if len(ep):
+                    nh |= np.linalg.norm(Q.cent - ep.mean(0), axis=1) < 0.45 * iod
+                if len(bp):
+                    nh |= cKDTree(bp).query(Q.cent, distance_upper_bound=0.14 * iod)[0] < np.inf
+        wall, d, info = wall_faces(Q, Lq, hair, skin, centre, up, pq, reach, deg, sr, above, not_hair=nh, tilt=lean)
+        if "skipped" in info:
+            reps.append(dict(at=f["at"], **info)); continue
+        fa, fb, upz, near_prot = info.pop("fa"), info.pop("fb"), info.pop("upz"), info.pop("near_prot"); info.pop("main")
+        if detect_only:                                      # the gate: wall pieces, not painted
+            c4 = _comps(len(Q.F), fa, fb, wall)
+            ar4 = np.bincount(c4[wall], weights=Q.area[wall], minlength=c4.max() + 1)
+            for ci in np.flatnonzero(ar4 > 0):
+                m4 = wall & (c4 == ci)
+                k4 = np.flatnonzero(m4)[np.argmin(np.linalg.norm(Q.cent[m4] - Q.cent[m4].mean(0), axis=1))]
+                info.setdefault("pieces", []).append(dict(at=[round(float(x), 3) for x in Q.cent[k4]], area_mm2=round(float(ar4[ci]), 3),
+                                                          spread_mm=round(float(np.linalg.norm(Q.cent[m4] - Q.cent[k4], axis=1).max()), 2)))
+            reps.append(dict(at=f["at"], **info)); continue
+        L2 = Lq.copy(); L2[wall] = hair
+        free = (Lq == skin) & (d <= reach + 0.4) & (upz > above) & ~pq & ~near_prot   # faces the smoothing may decide
+        bi = np.flatnonzero(free)
+        nb = cKDTree(Q.cent).query_ball_point(Q.cent[bi], smooth_r, workers=-1) if len(bi) else []
+
+        def majority():
+            # area-weighted share of hair among ALL faces within R (hair faces count as hair); only free faces change
+            if not len(bi):
+                return
+            ish = (L2 == hair).astype(np.float64) * Q.area
+            fr_ = np.array([ish[x].sum() / max(Q.area[x].sum(), 1e-12) for x in nb])
+            L2[bi] = np.where(fr_ > 0.5, hair, skin)
+
+        def pockets():
+            sk = (L2 == skin)
+            c3 = _comps(len(Q.F), fa, fb, sk)
+            ca = np.bincount(c3[sk], weights=Q.area[sk], minlength=c3.max() + 1)
+            # enclosed = every non-skin neighbour of the pocket is hair or a protected / kept face (sindoor at the
+            # parting), and at least half of them are hair
+            e1 = sk[fa] & ~sk[fb]; e2 = sk[fb] & ~sk[fa]
+            pc = np.r_[c3[fa[e1]], c3[fb[e2]]]; nf = np.r_[fb[e1], fa[e2]]
+            nh = np.bincount(pc, weights=(L2[nf] == hair).astype(float), minlength=len(ca))
+            other = np.bincount(pc, weights=((L2[nf] != hair) & ~pq[nf]).astype(float), minlength=len(ca))
+            pk = sk & (ca[c3] < pocket) & (other[c3] == 0) & (nh[c3] > 0) & (d <= reach + 0.6) & (upz > above) & ~pq
+            nall = np.bincount(pc, minlength=len(ca)).astype(float)
+            pk &= (nh[c3] >= 0.5 * nall[c3])
+            L2[pk] = hair
+            return float(Q.area[pk].sum())
+
+        p0 = pockets()
+        for _ in range(3):
+            majority()
+        p1 = pockets(); majority(); p2 = pockets()
+        ch = L2 != Lq
+        L[fi] = L2
+        info.update(at=[round(float(x), 2) for x in centre], to_hair_mm2=round(float(Q.area[ch & (L2 == hair)].sum()), 2),
+                    to_skin_mm2=round(float(Q.area[ch & (L2 == skin)].sum()), 2), pockets_mm2=round(p0 + p1 + p2, 2))
+        reps.append(info)
+        log(f"  hair wall: {info}")
+    return L, reps
+
+
+CORNER_IDS = dict(R=(133, 33), L=(362, 263))          # (inner, outer) eye-corner landmarks
+
+
+def _resample(img, p0, ex, ey, T, S, order=0, cval=-1):
+    """sample an image on the rectified eye grid: pixel = p0 + t ex + s ey (x, y order)."""
+    X = p0[0] + T[None, :] * ex[0] + S[:, None] * ey[0]
+    Y = p0[1] + T[None, :] * ex[1] + S[:, None] * ey[1]
+    return ndi.map_coordinates(img, [Y, X], order=order, cval=cval, mode="constant")
+
+
+def eye_corners(P, L, faces, K, protect=None, keep=None, length=0.6, width=0.42, taper=1.0, reach=0.45, ppm=100.0,
+                kv=1.5, snap=0.15, fill=True, depth=0.35, detect_only=False, debug=None, log=print):
+    """--parts corners: the DESIGNED eye-corner rule (owner circles, saree bride 2026-12-15: skin wedges at the lower
+    inner and lower outer corners of both eyes, between the end of the upper lash and the lower lid).
+    Per eye, in a rectified view along the eye axis (t along the eye from inner to outer corner, s down, `ppm` px/mm):
+      corner C   = the landmark eye corner moved onto the deepest clay valley within `snap` mm (curvature < -kv 1/mm,
+                   sigma 0.12: the lid-margin loop closes there); the landmark itself when no valley is that deep
+      outline    = the convex hull of the eye paint (white + iris + lash) and both corners, plus the region under the
+                   lash and above one cubic through the bottom of the open eye pinned at both corners (the lower lid
+                   follows its own curve to the corner, never below the paint where the eye is open);
+                   U(t) = lower edge of the lash, past the lash end a straight line down to the corner (a point)
+      fill       = skin inside the outline and below the lash -> white (opened by 0.05 mm: no sub-resolution slivers)
+      join       = a black taper along the outline's lower edge from each corner inward: `width` mm at C (>= 0.4
+                   prints), 0 after `length` mm (0 = fill only): the lash end meets the lower lid in one clean point.
+    detect_only: paint nothing, report the skin inside the closed outline per corner (the gate's "corner wedge").
+    -> (labels, report list)."""
+    from qa_az import render as RD
+    import clay_lines as CL
+    L = np.asarray(L).copy(); reps = []
+    E = RD.EmbreeIds(P.V, P.F)
+    for f in faces:
+        sk, wh = K["skin"], K["white"]
+        bk = int(f.get("hair_lab", K["black"]))                  # the label the eye black was painted with
+        lm = f.get("landmarks_3d"); d = f.get("view_d")
+        if lm is None or d is None:
+            continue
+        d = np.asarray(d, float)
+        for side in ("R", "L"):
+            iin, iout = CORNER_IDS[side]
+            pts = [lm[i] for i in EYE[side] if lm[i] is not None]
+            if lm[iin] is None or lm[iout] is None or len(pts) < 8:
+                reps.append(dict(side=side, skipped="corner landmarks not on the mesh")); continue
+            c_in, c_out = np.asarray(lm[iin]), np.asarray(lm[iout])
+            elen = float(np.linalg.norm(c_out - c_in))
+            centre = np.mean(pts, 0)
+            hw = 0.5 * elen + reach + 0.6; hh = 0.45 * elen + 0.5
+            ids, fr = RD.ortho(E, P, d, centre, hw, hh, ppm)
+            ok = ids >= 0
+            if ok.mean() < 0.5:
+                reps.append(dict(side=side, skipped="eye not seen")); continue
+            lab = np.where(ok, L[np.clip(ids, 0, None)], -1)
+            # clay curvature in the eye window (valley < 0)
+            box = np.linalg.norm(P.cent - centre, axis=1) < hw + 0.5
+            Q, bi = CL.crop(P, P.cent[box].min(0) - 0.01, P.cent[box].max(0) + 0.01)
+            kap = np.zeros(len(P.F), np.float32); kap[bi] = CL.curvature(Q, 0.12)[0]
+            kimg = np.where(ok, kap[np.clip(ids, 0, None)], 0.0)
+            pi, po = RD.project(fr, c_in)[0], RD.project(fr, c_out)[0]
+            ex = (po - pi) / max(np.linalg.norm(po - pi), 1e-9); ey = np.array([-ex[1], ex[0]])
+            if ey[1] < 0:
+                ey = -ey                                          # s grows DOWN the face
+            p0 = pi
+            Ln = np.linalg.norm(po - pi)
+            T = np.arange(-reach * ppm - 0.4 * ppm, Ln + reach * ppm + 0.4 * ppm + 1)
+            S = np.arange(-0.45 * elen * ppm, 0.45 * elen * ppm + 1)
+            g = _resample(lab.astype(float), p0, ex, ey, T, S).astype(int)
+            gk = _resample(kimg.astype(float), p0, ex, ey, T, S, order=1, cval=0.0)
+            eye = (g == wh) | (g == bk)
+            cc, nc = ndi.label(eye)
+            if nc == 0:
+                reps.append(dict(side=side, skipped="no eye paint")); continue
+            wcnt = np.bincount(cc[g == wh], minlength=nc + 1); wcnt[0] = 0
+            if wcnt.max() < 0.05 * ppm ** 2:
+                reps.append(dict(side=side, skipped="no eye white")); continue
+            em = cc == int(wcnt.argmax())
+            W_ = em & (g == wh); B_ = em & (g == bk)
+            cols_w = np.flatnonzero(W_.any(0))
+            if len(cols_w) < 0.3 * ppm:
+                reps.append(dict(side=side, skipped="eye white too small")); continue
+            # the eye outline = the convex hull of the painted eye (white + iris + lash).  Where the lash runs past the
+            # white at a corner, the hull edge from the lash tip to the white closes the corner; the skin inside it is the
+            # wedge the owner circles.  (2-D closing could not: the corner is convex; 2026-12-15 face3.)
+            from skimage.morphology import convex_hull_image
+            Sg = np.broadcast_to(S[:, None], g.shape); Tg = np.broadcast_to(T[None, :], g.shape)
+            # keep the eye paint within `reach` of the landmark corners (a brow or hair touching the lash is cut off)
+            em &= (Tg >= -reach * ppm) & (Tg <= Ln + reach * ppm)
+            em = _largest(em, must=W_)
+            W_ = em & (g == wh); B_ = em & (g == bk)
+            top_w = np.where(W_.any(0), np.where(W_, Sg, np.inf).min(0), np.inf)
+            # columns between white columns with no white (a Pixar iris filling the whole opening): the top of the white
+            # is interpolated, else the whole iris counted as lash and the fill went UNDER the eye (white tee 2026-12-15)
+            # a white top in the LOWER half of the column's eye paint is the sliver under the iris, not the upper outline
+            etop_ = np.where(em.any(0), np.where(em, Sg, np.inf).min(0), np.nan)
+            ebot_ = np.where(em.any(0), np.where(em, Sg, -np.inf).max(0), np.nan)
+            low_ = np.isfinite(top_w) & np.isfinite(etop_) & (top_w > etop_ + 0.5 * (ebot_ - etop_))
+            top_w[low_] = np.inf
+            cw_ = np.flatnonzero(np.isfinite(top_w))
+            if len(cw_) >= 2:
+                mid_ = np.arange(cw_[0], cw_[-1] + 1)
+                top_w[mid_] = np.interp(mid_, cw_, top_w[cw_])
+            lash = B_ & (Sg < top_w[None, :] - 0.02 * ppm)
+            if lash.sum() < 0.02 * ppm ** 2:
+                reps.append(dict(side=side, skipped="no lash")); continue
+            # the corners: the landmark eye corners (texture), moved onto the deepest clay valley within `snap` mm (the
+            # clay decides: the lid-margin loop closes there, see face2/eyes_kappa.jpg).  The hull is taken over the eye
+            # paint AND both corners, so the wedge between the lash end, the white and the corner is inside it.
+            cpts = []
+            for tl in (0.0, Ln):
+                j0 = int(np.argmin(np.abs(T - tl))); i0 = int(np.argmin(np.abs(S - 0.0)))
+                r = int(round(snap * ppm))
+                win = gk[max(i0 - r, 0):i0 + r + 1, max(j0 - r, 0):j0 + r + 1]
+                yy_, xx_ = np.mgrid[:win.shape[0], :win.shape[1]]
+                disk = (yy_ + max(i0 - r, 0) - i0) ** 2 + (xx_ + max(j0 - r, 0) - j0) ** 2 <= r * r
+                wv_ = np.where(disk, win, 0.0)
+                if wv_.min() < -kv:
+                    k_ = np.unravel_index(int(wv_.argmin()), wv_.shape)
+                    cpts.append((max(i0 - r, 0) + k_[0], max(j0 - r, 0) + k_[1], "clay"))
+                else:
+                    cpts.append((i0, j0, "landmark"))
+            em_c = em.copy()
+            for i_, j_, _ in cpts:
+                em_c[i_, j_] = True
+            hull = convex_hull_image(em_c)
+            U = np.where(lash.any(0), np.where(lash, Sg, -np.inf).max(0), np.nan)
+            okU = np.isfinite(U)
+            Ui = np.interp(T, T[okU], U[okU])
+            # past the end of the lash the upper outline runs straight from the lash tip down to the corner point, so the
+            # eye closes in a point (not a block)
+            jl0, jl1 = np.flatnonzero(okU)[[0, -1]]
+            (ci0, cj0, _), (ci1, cj1, _) = cpts
+            if cj0 < jl0:                                         # inner corner beyond the lash start
+                seg = np.arange(cj0, jl0 + 1); Ui[seg] = np.interp(T[seg], [T[cj0], T[jl0]], [S[ci0] - 0.5, Ui[jl0]])
+                Ui[:cj0] = np.inf
+            if cj1 > jl1:                                         # outer corner beyond the lash end
+                seg = np.arange(jl1, cj1 + 1); Ui[seg] = np.interp(T[seg], [T[jl1], T[cj1]], [Ui[jl1], S[ci1] - 0.5])
+                Ui[cj1 + 1:] = np.inf
+            # the lower lid near the corners follows the lid's own curve, not the hull's straight chord: one cubic through
+            # the bottom of the open eye (columns open > 45 % of the widest) pinned at the two corners, never more than
+            # 0.05 mm below the paint where the eye is open (the lower lid rim stays skin)
+            opn = em & ~lash
+            bot = np.where(opn.any(0), np.where(opn, Sg, -np.inf).max(0), np.nan)
+            topo = np.where(opn.any(0), np.where(opn, Sg, np.inf).min(0), np.nan)
+            hgt = bot - topo; full = np.isfinite(hgt) & (hgt > 0.45 * np.nanmax(hgt))
+            if full.sum() >= 6:
+                tc_ = [T[cpts[0][1]], T[cpts[1][1]]]; sc_ = [S[cpts[0][0]], S[cpts[1][0]]]
+                w_ = np.r_[np.ones(int(full.sum())), [2.0 * full.sum()] * 2]
+                co = np.polyfit(np.r_[T[full], tc_], np.r_[bot[full], sc_], 3, w=w_)
+                Dc = np.polyval(co, T)
+                Dc = np.where(np.isfinite(bot) & full, np.minimum(Dc, bot), Dc)   # no sliver under the open eye (mala)
+                inside = (T >= min(tc_)) & (T <= max(tc_))
+                hull = hull | (inside[None, :] & (Sg > Ui[None, :]) & (Sg <= Dc[None, :]))
+            H = np.where(hull.any(0), np.where(hull, Sg, -np.inf).max(0), np.nan)
+            cols = np.flatnonzero(hull.any(0))
+            cor = dict(inner=(float(T[cols[0]]), float(Ui[cols[0]])), outer=(float(T[cols[-1]]), float(Ui[cols[-1]])))
+            fill_m = hull & (g == sk) & (Sg > Ui[None, :])
+            join = np.zeros_like(fill_m)
+            if length > 0:
+                for end, sgn in (("inner", -1), ("outer", +1)):
+                    tc = cor[end][0]
+                    u = np.abs(T - tc) / ppm
+                    inward = (T <= tc) if sgn > 0 else (T >= tc)
+                    wv = np.where(inward & (u <= length) & np.isfinite(H), width * np.clip(1 - u / length, 0, 1) ** taper, 0.0) * ppm
+                    Hn = np.nan_to_num(H, nan=-1e9)
+                    # inside the outline only (from its lower edge up): nothing black spills below the eye
+                    join |= (Sg <= Hn[None, :]) & (Sg >= Hn[None, :] - wv[None, :]) & (wv[None, :] > 0) & (Sg > Ui[None, :])
+                join &= (g == sk) | (g == wh)
+                # only join pieces that touch the lash / iris black (white tee: loose black specks at the lower corners)
+                lj, nj = ndi.label(join | B_, structure=np.ones((3, 3)))
+                keep_j = np.unique(lj[B_]); join &= np.isin(lj, keep_j[keep_j > 0])
+            # the fill is printed: nothing thinner than ~0.1 mm (sub-resolution slivers along the lid)
+            fill_m = ndi.binary_opening(fill_m, iterations=max(int(round(0.05 * ppm)), 1)) if fill_m.any() else fill_m
+            fill_m &= ~join
+            # per corner wedge area (the gate number): skin inside the closed outline within 0.3 eye of each corner
+            q = []
+            for end in ("inner", "outer"):
+                near_c = np.abs(T - cor[end][0])[None, :] < 0.3 * Ln
+                q.append(round(float((fill_m & near_c).sum()) / ppm ** 2, 3))
+            rp = dict(side=side, eye_mm=round(elen, 2), corner_t_mm=[round(cor["inner"][0] / ppm, 2), round((cor["outer"][0] - Ln) / ppm, 2)],
+                      wedge_inner_mm2=q[0], wedge_outer_mm2=q[1], fill_mm2=round(float(fill_m.sum()) / ppm ** 2, 3),
+                      join_mm2=round(float(join.sum()) / ppm ** 2, 3), corner_from=[c_[2] for c_ in cpts],
+                      at_inner=[round(float(x), 3) for x in c_in], at_outer=[round(float(x), 3) for x in c_out])
+            D = H
+            reps.append(rp)
+            log(f"  eye corners {side}: {rp}")
+            if debug:
+                from PIL import Image
+                im = np.full(g.shape + (3,), 200, np.uint8)
+                im[g == sk] = (230, 186, 168); im[g == bk] = (20, 20, 20); im[g == wh] = (255, 255, 255)
+                im[fill_m] = (120, 200, 255); im[join] = (255, 0, 0)
+                for t_i in range(len(T)):
+                    for yv, col in ((D[t_i], (0, 160, 0)), (Ui[t_i], (200, 0, 200))):
+                        if not np.isfinite(yv):
+                            continue
+                        si = int(round(yv - S[0]))
+                        if 0 <= si < len(S):
+                            im[si, t_i] = col
+                kk = np.clip(-gk / 3, 0, 1)
+                kim = (255 - 255 * np.stack([kk, kk, 0 * kk], -1)).astype(np.uint8)
+                Path(debug).mkdir(parents=True, exist_ok=True)
+                Image.fromarray(np.concatenate([im, kim], 0)).resize((im.shape[1] * 2, im.shape[0] * 2 * 2), Image.NEAREST).save(
+                    Path(debug) / f"corner_{len(reps)}_{side}.png")
+            if detect_only:
+                continue
+            # back to the eye view: every pixel -> (t, s) -> masks; then paint the mesh faces seen there
+            yy, xx = np.mgrid[:ids.shape[0], :ids.shape[1]]
+            rel = np.stack([xx - p0[0], yy - p0[1]], -1)
+            ti = np.round(rel @ ex - T[0]).astype(int); si = np.round(rel @ ey - S[0]).astype(int)
+            inn = (ti >= 0) & (ti < len(T)) & (si >= 0) & (si < len(S))
+            def back(m):
+                o = np.zeros(ids.shape, bool); o[inn] = m[si[inn], ti[inn]]; return o
+            shp = []
+            if fill:
+                shp.append((back(fill_m), wh, f"eye_{side}_cornerfill_white"))
+            if length > 0:
+                shp.append((back(join), bk, f"eye_{side}_cornerjoin"))
+            pr = protect if protect is not None else np.zeros(len(P.F), bool)
+            gd = keep if keep is not None else None
+            fr["ppm"] = ppm
+            _lift(P, fr, ids, ok, shp, L, pr, depth, None, gd)
+    return L, reps
 
 
 def mesh_smooth(P, L0, L_new, protect, sigma=0.15, drift=0.2, reach=1.0, log=print):
@@ -487,6 +920,10 @@ def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth
             report["faces"].append(dict(at=f["p"].tolist(), status="landmarks not found at zoom")); log(f"  face {i}: landmarks not found at zoom"); continue
         img, ids, fr, Lm, yaw = got
         ok = ids >= 0
+        sane, why = face_sane(img, ids, Lm)
+        if not sane:
+            # a hand or a knee read as a face (teal bust, gown groom 2026-12-15): nothing is painted there
+            report["faces"].append(dict(at=f["p"].tolist(), status=f"rejected: not a face ({why})")); log(f"  face {i}: rejected, not a face ({why})"); continue
         if getattr(a, "flat_texture", False):
             # design from the texture itself, not the shaded render: shading darkened the oblique temple, and the brow
             # darkness test then grew the brow tail down the temple (saree bride 2026-12-15)
@@ -495,6 +932,9 @@ def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth
         rep = dict(at=[round(float(x), 2) for x in f["p"]], iod_mm=round(f["iod"], 2), view_yaw=yaw)
         K = dict(K0)
         shapes = design_face(img, lab_img, ok, Lm, ppm, K, style, parts, a, rep)
+        rep.update(hair_lab=int(K["black"]), skin_lab=int(K["skin"]), up=[round(float(x), 5) for x in fr["u"]],
+                   view_d=[round(float(x), 5) for x in fr["d"]], view_centre=[round(float(x), 4) for x in fr["centre"]],
+                   landmarks_3d=_landmarks_3d(P, ids, Lm))
         n_set = _lift(P, fr, ids, ok, shapes, L_new, protect, a.depth, labf)
         if "hair" in parts:                                     # the temples: two more views, hairline only
             for dy in (-45, 45):
@@ -511,7 +951,7 @@ def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth
                 n_set += _lift(P, fr2, ids2, ok2, shp2, L_new, None, a.depth, labf, protect)
         rep["faces_painted"] = n_set
         report["faces"].append(rep)
-        log(f"  face {i}: " + "; ".join(f"{k} {v}" for k, v in rep.items() if k not in ("at",)))
+        log(f"  face {i}: " + "; ".join(f"{k} {v}" for k, v in rep.items() if k not in ("at", "landmarks_3d", "up", "view_d", "view_centre")))
         if debug:
             from PIL import Image
             ov = img.copy()
@@ -574,7 +1014,22 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inp"); ap.add_argument("out"); ap.add_argument("--palette", required=True)
     ap.add_argument("--style", default="semi_real", choices=["semi_real", "pixar"])
-    ap.add_argument("--parts", default="hair,brows,eyes,teeth"); ap.add_argument("--ppm", type=float, default=40.0)
+    ap.add_argument("--parts", default="hair,brows,eyes,teeth",
+                    help="hair (texture hairline), wall (sculpted hair wall painted skin -> hair), brows, eyes, corners "
+                         "(designed eye-corner closure, see --corner-*), teeth")
+    ap.add_argument("--ppm", type=float, default=40.0)
+    ap.add_argument("--corner-length", type=float, default=0.6, help="eye corners: black join along the lower lid, mm (0 = fill only)")
+    ap.add_argument("--corner-width", type=float, default=0.42, help="eye corners: join width at the corner, mm (>= 0.4 prints)")
+    ap.add_argument("--corner-taper", type=float, default=1.0, help="eye corners: taper exponent of the join (1 = straight)")
+    ap.add_argument("--corner-reach", type=float, default=0.45, help="eye corners: the corner may sit this far from the landmark corner, mm")
+    ap.add_argument("--corner-ppm", type=float, default=100.0, help="eye corners: px per mm of the rectified eye view")
+    ap.add_argument("--no-corner-fill", action="store_true", help="eye corners: do not fill the skin inside the closed outline")
+    ap.add_argument("--wall-reach", type=float, default=1.2, help="hair wall: skin this near the hair may turn hair, mm")
+    ap.add_argument("--wall-deg", type=float, default=18.0, help="hair wall: normal deviation from the smoothed surface, deg")
+    ap.add_argument("--wall-sr", type=float, default=1.2, help="hair wall: smoothing radius of the reference surface, mm")
+    ap.add_argument("--wall-smooth", type=float, default=0.15, help="hair wall: majority-smoothing radius, mm (0.30 left a skin tooth)")
+    ap.add_argument("--wall-lean", type=float, default=0.0, help="hair wall: + only faces leaning toward the hair, - away, 0 off")
+    ap.add_argument("--wall-pocket", type=float, default=2.5, help="hair wall: fill skin pockets enclosed by hair below this, mm2")
     ap.add_argument("--sigma", type=float, default=0.12, help="edge smoothing of every shape, mm")
     ap.add_argument("--lash-max", type=float, default=0.75, help="mm, widest texture-following lash")
     ap.add_argument("--lash", type=float, default=0.45, help="upper lash width, mm (0.40-0.50 prints; thinner vanishes)")
@@ -643,7 +1098,7 @@ def main(argv=None):
         protect |= keep["protect"].astype(bool)
     keep[lk] = L.astype(z[lk].dtype); keep["protect"] = protect
     faces = [f for f in rep["faces"] if "iod_mm" in f]
-    if faces and not (a.no_clay_snap and a.no_cut):
+    if faces and not (a.no_clay_snap and a.no_cut and not {"wall", "corners"} & set(a.parts.split(","))):
         import clay_snap as CS
         import edge_cut as EC
         V_, F_ = P.V, P.F
@@ -660,6 +1115,7 @@ def main(argv=None):
                 zone[zi[np.isfinite(d_)]] = False
             zone &= ~KEEP
         L = L.astype(np.int64)
+        fix_only = not ({"hair", "brows", "eyes", "teeth"} & set(a.parts.split(",")))
         if not a.no_clay_snap:
             # designed shapes (iris, lash, catchlight, teeth outline) have no clay line: nothing within 1 mm of them is
             # snapped, except the skin|white edge (eye corners, tooth row), which goes to the lid / lip valley
@@ -672,6 +1128,21 @@ def main(argv=None):
                 L, srep2 = CS.snap_region(V_, F_, L, zone & near & ~protect & np.isin(L, (sk, wh)), pairs={tuple(sorted((sk, wh)))}, reach=0.5)
                 srep = srep + [dict(r, where="beside designed shapes") for r in srep2]
             rep["clay_snap"] = srep; keep[lk] = L.astype(z[lk].dtype)
+        if "wall" in a.parts.split(","):
+            L, rep["hair_wall"] = hair_wall(P, L, faces, protect, KEEP, reach=a.wall_reach, deg=a.wall_deg, sr=a.wall_sr,
+                                            smooth_r=a.wall_smooth, pocket=a.wall_pocket, lean=a.wall_lean)
+            keep[lk] = L.astype(z[lk].dtype)
+        if "corners" in a.parts.split(","):
+            Kc = {n: names.index(n) for n in ("skin", "black", "white")}
+            L, rep["eye_corners"] = eye_corners(P, L, faces, Kc, protect, KEEP, length=a.corner_length, width=a.corner_width,
+                                                taper=a.corner_taper, reach=a.corner_reach, ppm=a.corner_ppm,
+                                                fill=not a.no_corner_fill, debug=a.debug)
+            keep[lk] = L.astype(z[lk].dtype)
+        if fix_only:
+            # a fix on accepted paint (wall / corners only): cut only round what this run changed, leave the rest as is
+            from scipy.spatial import cKDTree
+            chg = np.flatnonzero(L != P.L)
+            zone &= np.isfinite(cKDTree(P.cent[chg]).query(P.cent, distance_upper_bound=0.5)[0]) if len(chg) else False
         if not a.no_cut:
             nF = len(F_)
             # pass 1: take out the triangle / pixel staircase everywhere (small, cannot leave a valley: drift 0.12 mm);

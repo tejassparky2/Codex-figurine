@@ -222,6 +222,61 @@ def main():
     Lr, n = FFK.restore_keep(L_out, L_in, par, keep_in, [3, 5])
     check("face_features --keep-labels: jewellery restored exactly, no new jewellery colour, other changes kept",
           Lr.tolist() == [1, 3, 3, 5, 1, 0, 0] and n == 3, f"({Lr.tolist()}, {n} restored)")
+    # face_features --parts wall: a raised hair block whose sloped WALL is painted skin (the pale hairline rim, saree
+    # bride 2026-12-15).  Above the eye line the wall turns hair; below it (sideburn) nothing moves; the flat skin
+    # stays skin; a thin fringe strand at the wall foot is never eaten.
+    nw, hw_ = 200, 0.1
+    xw = np.arange(nw + 1) * hw_; Xw, Yw = np.meshgrid(xw, xw, indexing="ij")
+    dout = np.hypot(np.maximum(np.abs(Xw - 10) - 4, 0), np.maximum(np.abs(Yw - 10) - 4, 0))
+    Vw = np.stack([Xw.ravel(), Yw.ravel(), (0.8 * np.clip(1 - dout / 0.8, 0, 1)).ravel()], 1)
+    iw, jw = np.meshgrid(np.arange(nw), np.arange(nw), indexing="ij")
+    aw = (iw * (nw + 1) + jw).ravel(); bw = aw + 1; cw = aw + nw + 1; dw_ = cw + 1
+    Fw = np.concatenate([np.stack([aw, cw, bw], 1), np.stack([bw, cw, dw_], 1)])
+    Cw = Vw[Fw].mean(1); zmn = Vw[Fw][:, :, 2].min(1); zmx = Vw[Fw][:, :, 2].max(1)
+    Lw = np.where(zmn >= 0.799, 1, 0)
+    Lw[(np.abs(Cw[:, 0] - 12.0) < 0.09) & (Cw[:, 1] > 3.0) & (Cw[:, 1] < 5.25)] = 1
+    Pw = Part(Vw, Fw, Lw)
+    L2w, _ = FFK.hair_wall(Pw, Lw, [dict(at=[10.0, 10.0, 0.0], iod_mm=10.0, up=[0.0, 1.0, 0.0], hair_lab=1, skin_lab=0)], log=quiet)
+    wl = (zmx > 0.01) & (zmn < 0.799) & (Lw == 0); abv = (Cw[:, 1] - 10) > 0.5
+    from scipy.spatial import cKDTree as _KD
+    far = (Lw == 0) & (zmx <= 0.01) & (_KD(Cw[(zmx > 0.01) & (zmn < 0.799)]).query(Cw)[0] > 0.3)
+    r_up, r_lo = np.mean(L2w[wl & abv] == 1), np.mean(L2w[wl & ~abv & (Cw[:, 1] < 9)] == 0)
+    r_far, r_hair = np.mean(L2w[far] == 0), np.mean(L2w[Lw == 1] == 1)
+    check("face_features --parts wall: skin-painted hair wall -> hair above the eye line only, flat skin and strands kept",
+          r_up > 0.97 and r_lo == 1.0 and r_far > 0.999 and r_hair == 1.0,
+          f"(wall above {r_up:.3f} hair, below {r_lo:.3f} skin, flat {r_far:.4f} skin, hair kept {r_hair:.4f})")
+    # face_features --parts corners: an almond eye whose white stops 0.45 mm short of both corners under a lash that
+    # runs to the corners (the skin wedges the owner circled on the saree bride).  The rule closes the outline: the
+    # wedge (detect mode = the gate number) drops, the skin inside the true opening drops, nothing changes > 0.3 mm away.
+    nx, ny, hc = 160, 100, 0.05
+    xc = np.arange(nx + 1) * hc; yc = np.arange(ny + 1) * hc; Xc, Yc = np.meshgrid(xc, yc, indexing="ij")
+    Vq = np.stack([Xc.ravel(), Yc.ravel(), np.zeros(Xc.size)], 1)
+    iq, jq = np.meshgrid(np.arange(nx), np.arange(ny), indexing="ij")
+    aq = (iq * (ny + 1) + jq).ravel(); bq = aq + 1; cq = aq + ny + 1; dq = cq + 1
+    Fq = np.concatenate([np.stack([aq, cq, bq], 1), np.stack([bq, cq, dq], 1)])
+    Cq = Vq[Fq].mean(1); ex_, ey_ = 4.0, 2.5
+    alm = ((Cq[:, 0] - ex_) / 1.6) ** 2 + ((Cq[:, 1] - ey_) / 0.6) ** 2 <= 1
+    topq = ey_ + 0.6 * np.sqrt(np.clip(1 - ((Cq[:, 0] - ex_) / 1.6) ** 2, 0, 1))
+    lashq = (Cq[:, 1] >= topq - 0.02) & (Cq[:, 1] <= topq + 0.35) & (np.abs(Cq[:, 0] - ex_) < 1.62)
+    Lq = np.zeros(len(Fq), np.int64); Lq[alm & (np.abs(Cq[:, 0] - ex_) < 1.15)] = 2; Lq[lashq] = 1
+    Lq[(np.hypot(Cq[:, 0] - ex_, Cq[:, 1] - ey_) < 0.45) & alm] = 1
+    lmq = [None] * 478; tq = np.linspace(0, 2 * np.pi, 17)[:-1]
+    for k_, idx in enumerate(FFK.EYE["R"]):
+        lmq[idx] = [ex_ + 1.6 * np.cos(tq[k_]), ey_ + 0.6 * np.sin(tq[k_]), 0.0]
+    lmq[33] = [ex_ - 1.6, ey_, 0.0]; lmq[133] = [ex_ + 1.6, ey_, 0.0]
+    fq = dict(at=[ex_, ey_, 0.0], iod_mm=8.0, up=[0, 1.0, 0], view_d=[0, 0, -1.0], hair_lab=1, skin_lab=0, landmarks_3d=lmq)
+    Kq = dict(skin=0, black=1, white=2)
+    Pq = Part(Vq, Fq, Lq)
+    _, r0q = FFK.eye_corners(Pq, Lq, [fq], Kq, detect_only=True, log=quiet)
+    L2q, _ = FFK.eye_corners(Pq, Lq, [fq], Kq, length=0.6, width=0.42, log=quiet)
+    _, r2q = FFK.eye_corners(Part(Vq, Fq, L2q), L2q, [fq], Kq, detect_only=True, log=quiet)
+    from scipy.spatial import cKDTree as _KD2
+    farq = _KD2(Cq[alm | lashq]).query(Cq)[0] > 0.3
+    w0q = r0q[0]["wedge_inner_mm2"] + r0q[0]["wedge_outer_mm2"]; w2q = r2q[0]["wedge_inner_mm2"] + r2q[0]["wedge_outer_mm2"]
+    s0q, s2q = Pq.area[alm & (Lq == 0)].sum(), Pq.area[alm & (L2q == 0)].sum()
+    check("face_features --parts corners: skin wedges at the eye corners closed, nothing changed away from the eye",
+          w0q > 0.2 and w2q < 0.03 and s2q < 0.2 * s0q and not (L2q != Lq)[farq].any(),
+          f"(wedge {w0q:.3f} -> {w2q:.3f} mm2, skin in the opening {s0q:.3f} -> {s2q:.3f} mm2, far changes {int((L2q != Lq)[farq].sum())})")
     print(f"selftest_spec: {N_OK} passed, {N_BAD} failed")
     return 1 if N_BAD else 0
 
