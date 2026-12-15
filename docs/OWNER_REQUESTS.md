@@ -619,3 +619,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-15 ~18:25 Krishna r1e: "Please match krishna beard to art and send me how geometry clay on beard" + circles (projects/krishna_flute_seated/color_r1e/renders/owner_circles_r1e_beard.jpg, owner_circles_r1e_art.jpg): whole beard + moustache vs the art's short trimmed beard (thin moustache, skin cheeks, thin jaw band, narrow goatee). Owner wants to see the beard clay. Round r1f started.
 - 2026-12-15 ~18:30 Krishna: "Beard like this not full" + art close-up (projects/krishna_flute_seated/color_r1e/renders/owner_beard_target_art.jpg): trimmed beard, NOT a full beard.
 - 2026-12-15 ~18:40 Krishna after the beard clay sheet: "Try to main both beard and mustache like art" (moustache outline to the art too, not only the beard).
+- 2026-12-15 ~18:10 saint v3: "Yes start saint colouring use the same script we used to that model before so it can be speed up".
