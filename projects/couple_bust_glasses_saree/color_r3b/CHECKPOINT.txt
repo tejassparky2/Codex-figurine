@@ -1,0 +1,40 @@
+CHECKPOINT r3b-1 (2026-12-15 19:50, 25 min)
+- coordinator decisions: glue = keep the matching curved faces (glue_fit PASS) -> row closed; bride eye_rules = checker limit
+  accepted, fix the lower-lid white crumbs.
+- tools/b1_bride.py (csmooth.smooth_line on crops, couple r8 / green saree r1c pattern): palm folds 2 chains 18 + 14 mm
+  (max dev 0.26), chest border 3 chains (0.14), front sleeve hem 38 mm (0.32), stud rim (0.14, max dev 0.30), lower-lid
+  ledge white -> skin 3.29 mm2 + lid csmooth.  Palm / chest / sleeve look smooth (work/q_b1.jpg).
+- left eye: ledge removal left white crumbs BELOW the ledge (lid front face) -> next: white pieces not joined to the main
+  eye white -> skin.  bangle ends: only 0.17 mm2 found; checking the clay at the purple band end.
+- next: groom islands, autocheck --kinds island with eyes/mouth/frame protected, gates, sheets.
+CHECKPOINT r3b-2 (2026-12-15 ~20:20, time box end)
+DONE (renders/r3b_fixes.jpg, r3 | r3b at 60 px/mm):
+- saree folds by her palm: csmooth 0|4 sigma 0.45, 2 chains 18.0 + 14.0 mm, max dev 0.26 mm (+0.63 / -0.66 mm2): smooth, bands kept.
+- chest border: csmooth 0|4, 3 chains 10.2 / 10.7 / 9.4 mm, max dev 0.14 mm: smooth.
+- front sleeve end: csmooth 0|5 sigma 0.5 along the hem, chains 38.3 + 5.3 mm, max dev 0.32 mm: smooth.
+- jhumka stud: csmooth 0|4 sigma 0.25 on the rim only (max dev 0.30 mm cap; actual 0.14 mm; 0.20 / 0.08 mm2 moved).
+- her lower lids: lower-lid LEDGE white -> skin 3.29 mm2 (white faces below the eye centre facing up, n.up > 0.45),
+  white specks 0.17 mm2, lid csmooth 2|0 sigma 0.25 (lower half only), white crumbs not joined to the eye white
+  0.49 + 0.09 mm2 -> skin.  bump_gate skin|white rough edge 43.3 -> 27.3 mm.  A small step stays at the inner end of
+  each lower lid where the ledge meets the eye corner (visible at 80 px/mm, q_b2.jpg).
+- groom corner wedges / brow tails: q_groom_corners.jpg: white sits on the clay eyeball, no wedge at 60 px/mm or at
+  8 px/mm (print 1:1); face_gate's corners are texture landmarks wider than the clay eyeball (lid skin). Brow tails
+  0.034 / 0.044 mm2 = below one 0.4 mm nozzle line (0.16 mm2).
+REJECTED:
+- bangle hand-end ring (b2 B2): art starts the stack with a GOLD ring at the hand; the model's ribbed ring is gold only
+  on top, skin elsewhere since r1.  Flood over skin inside the ring's own axial range (t 7.43-9.87 on the stack axis)
+  painted 26.2 mm2 but ran onto the hand skin (q_b2.jpg) -> not used.  b1's on-clay skin bits: 0.17 mm2 only.
+- strands: not auto-fixed (autocheck --fix would erase sculpted beard spikes and the upper-lip band; r3 eyes wrecked by
+  it before).  Classified per region: work/strands_groom.json, strands_bride.json.
+GATES r3b (bride part; groom part = r3 unchanged, its r3 numbers stand)
+- glue_fit PASS: overlap 0.2736 mm3, cap p95 0.0, slide 0.355 mm3 at 2 mm (row closed: keep the curved matching faces).
+- clay_check bride HOLD: uncoloured 1.77 -> 0.80 mm2, spill 5.84 -> 3.88 mm2, offcrease 70.1 -> 63.3; stud spill
+  0.93 -> ~0.26 (3 rim bits 0.12-0.14); palm fold spill 1.00 stays (csmooth smooths along the edge, it does not move it
+  onto the fold crease); jhumka bells z 73: 0.22 + 0.21.
+- bump_gate bride FAIL 41 -> 64 findings listed, 21 bumps of 206 parts (18 purple, 3 skin) unchanged; skin|white rough
+  edge 43.3 -> 27.3 mm, skin|purple 300.9 -> 301.6 mm.
+- face_gate bride FAIL 8 printable of 19 (r3 6 of 17): wall 2.94 mm2, corner R inner 0.288 -> 0.484 (the inner end of
+  the lower-lid ledge), brow tails 0.062 / 0.057.
+- autocheck bride 96 printable (r3 92): folds/borders 45 (19.0 mm2), eye box 22 (8.5), base rim 4 (3.7), mouth 7
+  (3.5), hairline 13 (3.0), jhumka 5 (1.3) -> work/strands_bride.json.
+- eye_rules bride FAIL 5 rows (unchanged; checker limit accepted by the coordinator).

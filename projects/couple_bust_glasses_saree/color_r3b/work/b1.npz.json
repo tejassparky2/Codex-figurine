@@ -1,0 +1,222 @@
+{
+ "E_ledge_white_to_skin_mm2": 3.2856,
+ "E_white_specks_mm2": 0.1727,
+ "E_csmooth": [
+  {
+   "chains": [
+    {
+     "length": 4.15,
+     "closed": false,
+     "max_dev": 0.164,
+     "mid": [
+      8.1,
+      -9.55,
+      90.62
+     ]
+    },
+    {
+     "length": 5.42,
+     "closed": false,
+     "max_dev": 0.081,
+     "mid": [
+      8.7,
+      -10.95,
+      90.84
+     ]
+    },
+    {
+     "length": 6.13,
+     "closed": true,
+     "max_dev": 0.16,
+     "mid": [
+      8.7,
+      -11.58,
+      90.65
+     ]
+    }
+   ],
+   "band": 0.314,
+   "cut_faces": 687,
+   "faces_added": 1354,
+   "to_a_mm2": 0.2195,
+   "to_b_mm2": 0.1524
+  },
+  {
+   "chains": [
+    {
+     "length": 4.25,
+     "closed": false,
+     "max_dev": 0.08,
+     "mid": [
+      12.43,
+      -21.4,
+      89.4
+     ]
+    },
+    {
+     "length": 1.76,
+     "closed": false,
+     "max_dev": 0.099,
+     "mid": [
+      11.7,
+      -20.14,
+      89.53
+     ]
+    },
+    {
+     "length": 0.89,
+     "closed": false,
+     "max_dev": 0.08,
+     "mid": [
+      11.62,
+      -20.09,
+      89.42
+     ]
+    }
+   ],
+   "band": 0.3,
+   "cut_faces": 312,
+   "faces_added": 612,
+   "to_a_mm2": 0.1366,
+   "to_b_mm2": 0.0565
+  }
+ ],
+ "palm": {
+  "chains": [
+   {
+    "length": 18.02,
+    "closed": false,
+    "max_dev": 0.262,
+    "mid": [
+     -0.61,
+     -7.26,
+     40.22
+    ]
+   },
+   {
+    "length": 14.03,
+    "closed": false,
+    "max_dev": 0.146,
+    "mid": [
+     -0.39,
+     -3.85,
+     42.59
+    ]
+   }
+  ],
+  "band": 0.45,
+  "cut_faces": 219,
+  "faces_added": 424,
+  "to_a_mm2": 0.6314,
+  "to_b_mm2": 0.6562
+ },
+ "chest": {
+  "chains": [
+   {
+    "length": 10.22,
+    "closed": false,
+    "max_dev": 0.14,
+    "mid": [
+     16.91,
+     -16.16,
+     57.23
+    ]
+   },
+   {
+    "length": 10.66,
+    "closed": false,
+    "max_dev": 0.129,
+    "mid": [
+     17.27,
+     -14.71,
+     58.02
+    ]
+   },
+   {
+    "length": 9.35,
+    "closed": false,
+    "max_dev": 0.105,
+    "mid": [
+     18.07,
+     -12.82,
+     58.87
+    ]
+   }
+  ],
+  "band": 0.45,
+  "cut_faces": 285,
+  "faces_added": 564,
+  "to_a_mm2": 0.4058,
+  "to_b_mm2": 0.4197
+ },
+ "sleeve": {
+  "chains": [
+   {
+    "length": 38.28,
+    "closed": false,
+    "max_dev": 0.321,
+    "mid": [
+     34.25,
+     -52.43,
+     16.07
+    ]
+   },
+   {
+    "length": 5.31,
+    "closed": false,
+    "max_dev": 0.182,
+    "mid": [
+     21.59,
+     -39.13,
+     18.65
+    ]
+   }
+  ],
+  "band": 0.471,
+  "cut_faces": 755,
+  "faces_added": 1506,
+  "to_a_mm2": 0.326,
+  "to_b_mm2": 0.4116
+ },
+ "stud": {
+  "chains": [
+   {
+    "length": 9.85,
+    "closed": true,
+    "max_dev": 0.136,
+    "mid": [
+     32.34,
+     -23.23,
+     80.24
+    ]
+   }
+  ],
+  "band": 0.45,
+  "cut_faces": 177,
+  "faces_added": 352,
+  "to_a_mm2": 0.1964,
+  "to_b_mm2": 0.0839
+ },
+ "B_fit": {
+  "axis": [
+   -0.555,
+   0.694,
+   0.459
+  ],
+  "ring_r": 6.64,
+  "bangle_r_p10": 5.79,
+  "t_range": [
+   -7.02,
+   9.63
+  ]
+ },
+ "B_skin_bits_to_bangle_mm2": 0.1735,
+ "B_wrist_changed_mm2": 0.0,
+ "_mesh": {
+  "faces_in": 2236724,
+  "faces_out": 2241536,
+  "open_edges": 0,
+  "nonmanifold": 0,
+  "seconds": 7.3
+ }
+}

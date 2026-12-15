@@ -1,0 +1,4 @@
+C:\Users\tejas\.venvs\e3d\Lib\site-packages\numpy\lib\_function_base_impl.py:1541: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+round 0: 483 findings {'island': 295, 'strand': 174, 'jaggy': 14}, 0 faces changed, 63 s
+findings in the last round: 483
