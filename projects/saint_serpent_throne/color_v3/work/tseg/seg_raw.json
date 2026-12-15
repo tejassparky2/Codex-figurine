@@ -1,0 +1,36 @@
+{
+ "orig_world_verts": 1029039,
+ "orig_v3_verts": 1029039,
+ "affine_rms_mm": 2.225235581283915e-06,
+ "node0": {
+  "name": "meshes[2]",
+  "verts": 24868,
+  "faces": 47812
+ },
+ "node1": {
+  "name": "meshes[1]",
+  "verts": 442019,
+  "faces": 845656
+ },
+ "node2": {
+  "name": "meshes[0]",
+  "verts": 566013,
+  "faces": 1097644
+ },
+ "seg_faces": 1991112,
+ "seg_vert_to_orig_max_mm": 0.005736813402303277,
+ "seg_vert_to_orig_p99_mm": 0.004811201132084869,
+ "bbox": [
+  [
+   -52.94,
+   -33.28,
+   -0.35
+  ],
+  [
+   52.94,
+   33.28,
+   150.0
+  ]
+ ],
+ "sec": 1.2
+}

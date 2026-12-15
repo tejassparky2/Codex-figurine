@@ -1,0 +1,87 @@
+{
+ "lambda": 0.04,
+ "G": [
+  0.2,
+  0.4,
+  0.2
+ ],
+ "union": {
+  "volume": 474278.2,
+  "a_plus_b": 474278.2,
+  "old_glue_faces_left_mm2": 842.13
+ },
+ "owner_mm2": {
+  "free": 845.2,
+  "saint": 18462.1,
+  "cobra": 37831.8
+ },
+ "moved_from_tripo_mm2": {
+  "saint>cobra": 635.1,
+  "cobra>saint": 110.6
+ },
+ "sec_solve": 20.2,
+ "columns_no_room": 7,
+ "Rs_status": "Error.NoError",
+ "islands_given_to_the_other_part_mm3": {
+  "saint>cobra": [
+   0.48,
+   0.06,
+   0.04,
+   0.03
+  ],
+  "cobra>saint": [
+   0.1,
+   0.08,
+   0.06,
+   0.05,
+   0.03,
+   0.03,
+   0.03,
+   0.02,
+   0.02
+  ]
+ },
+ "saint": {
+  "faces": 1177790,
+  "volume": 142726.1,
+  "loose_bodies": [],
+  "n_loose": 0,
+  "outer_mm2": 18450.4,
+  "glue_mm2": 10529.9,
+  "outer_colours_mm2": {
+   "skin": 6995.3,
+   "orange": 7810.2,
+   "red": 2622.2,
+   "white": 996.9,
+   "black": 19.5,
+   "brown": 6.3
+  },
+  "topology": {
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "bodies": 1
+  }
+ },
+ "cobra": {
+  "faces": 1417414,
+  "volume": 331551.4,
+  "loose_bodies": [],
+  "n_loose": 0,
+  "outer_mm2": 37842.6,
+  "glue_mm2": 10395.0,
+  "outer_colours_mm2": {
+   "skin": 10.3,
+   "orange": 2013.1,
+   "red": 55.6,
+   "white": 1323.5,
+   "black": 22176.4,
+   "brown": 12263.6
+  },
+  "topology": {
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "bodies": 1
+  }
+ },
+ "sec": 53.9
+}

@@ -216,3 +216,28 @@ CHECKS: glue_fit saint|part1 overlap 0, caps p95 0 / 0, slide 0.0 mm3 along +y; 
   Front vs r9: el 0 1 / 0 / 0 / 0 / 0 px, el 15 96 / 6 / 49 / 0 / 0 px, all skin > black = the recolour itself.
 OPEN (unchanged from r9): seam wedges (saint loops 16.0 mm2, part 1 right loop rear 48.8 mm2), 4 px at seams at el 0,
   pot cap row, 362 nodes at the solver's y cap.
+
+== tseg (2026-12-15 23:24 - 2026-12-16 00:15, renders only; final meshes work/tseg_saint, tseg_cobra, tseg_pot; run work/tseg/tseg_run.sh) ==
+Owner: "Why this much complicated glue can't you sit glued like sitting on that base and snake backside normally?", "For saint try using
+tripo segment in website".  Input models/tripo_seg/saint_tripo_seg_export.glb (cobra 1,097,644 / saint 845,656 / pot 47,812 faces).
+MAPPING: every Tripo face is an original face (<= 0.006 mm); r9b colours carried over (50,619 mm2 from r9b, 6,218 from r5 at old seams).
+A. TRIPO SPLIT AS EXPORTED: open shells, one shared cut loop 672 mm + one 17 mm hole (-35, 2.6, 63.5); pot 67 mm. Hidden fill = nearest part
+  (Voronoi 0.35 mm): watertight, 1 body each, but it does NOT assemble: saint|cobra >= 1,055 mm3 overlap in every direction, saint|pot 24.3.
+  The fill is the cause, not the loops: from the outer faces alone only 26.9 mm2 stand in the way straight forward, 96 % of it the seat
+  block (z 8-28) that Tripo put on the saint. Plans: saint 2 stops (seat brown is his 6th colour), cobra 0, pot 0, after recolouring strays.
+B. HYBRID (final): r9b solid + our r9b pot; ownership from Tripo; brown seat block -> cobra part; joint y = h(x,z) (0.2 mm columns,
+  visible faces x6-30, 1.2 mm away from outer faces where there is room). 54 s.
+  Both hip coil loops are whole on the cobra part. Saint 142,726 mm3, cobra+base 331,551 mm3, 1 body each, 0 open edges.
+  ASSEMBLY: saint pushed straight back (+y): overlap 0.0 mm3 at 0.5 .. 40 mm. Straight down is blocked (1,250 mm3 at 2 mm lift).
+  glue_fit saint|cobra overlap 0.0001, caps p95 0/0, slide 0.0 PASS; pot slides 0.012 / 0.002; overall FAIL only on the old pot cap rows
+  (p95 0.869 / 0.823, r9b 0.853). Seat contact (faces up, z < 45) 2,477 mm2, snake back (faces front) 4,301 mm2.
+  PLANS: saint 1 stop at -45 turn 0, window 56.09-71.38, red -> black (r9b 2 stops); cobra+base 0 stops (r9b 1); pot 0. Hand-paint 0.
+  Strays recoloured: saint 16.4 mm2 (seen 5.0), cobra 65.9 mm2 (seen 3.9; 52.7 of it = old red patches on the REAR of the coils -> black).
+  THIN (< 1.2 mm over a glue face): saint 149.6 (r9b 93.2), cobra 74.3 (r9b part 1 190.9); farther than 1 mm from the seam 0.4 + 0.7
+  (r9b 2.6 + 6.2), so what is left is seam edge. This is the split's own thin area; the fragile gate was NOT run.
+  FRONT vs r9b (900x1300, el 0): yaw 0/+35/-35/+60/-60 = 169/197/262/204/220 px, above the hem (z 30) 14/45/36/124/67.
+  SEAM seen (px el 0): 756/1151/1289/1348/1446 (r9b 520/1228/1119/1443/1513). Mostly along the hem on the seat.
+TRIED, FAILED: seat strip on the saint along the hem (31 mm2 seen) at 0.4 mm columns, and at 0.2 mm with light outer weights (24 mm2):
+  the solver cut the corner; fixed by weights 6 / 30. Red on the rear of the coils counted as "saint" dragged 31 mm2 seen coil black onto him.
+NOT CHANGED, question: the rear of both hip coils is orange (388.8 mm2 behind y 5, from r5, also in r9b; seen from the back and at +-35).
+  It is on the cobra part now, so it could be black with no extra stop.

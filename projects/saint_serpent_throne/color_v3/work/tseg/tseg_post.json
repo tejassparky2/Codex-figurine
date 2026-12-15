@@ -1,0 +1,71 @@
+{
+ "saint": {
+  "stray_outer_mm2": {
+   "gold": 35.11
+  },
+  "stray_seen_front_mm2": {
+   "gold": 29.76
+  },
+  "became": {
+   "orange": 26.08,
+   "red": 8.57,
+   "black": 0.46
+  },
+  "outer_colours_mm2": {
+   "skin": 6917.7,
+   "orange": 7849.5,
+   "red": 2615.1,
+   "white": 995.1,
+   "black": 91.0,
+   "brown": 559.6
+  }
+ },
+ "seat_block_brown_mm2": {
+  "outer": 559.6,
+  "seen_front": 551.8,
+  "z_range": [
+   8.3,
+   27.0
+  ]
+ },
+ "cobra": {
+  "stray_outer_mm2": {
+   "skin": 89.54,
+   "red": 72.16,
+   "gold": 7.86
+  },
+  "stray_seen_front_mm2": {
+   "skin": 5.95,
+   "red": 19.64,
+   "gold": 4.08
+  },
+  "became": {
+   "orange": 26.47,
+   "white": 0.99,
+   "black": 124.19,
+   "brown": 17.91
+  },
+  "outer_colours_mm2": {
+   "orange": 2023.8,
+   "white": 1326.4,
+   "black": 22229.4,
+   "brown": 5510.2
+  }
+ },
+ "pot": {
+  "stray_outer_mm2": {
+   "orange": 3.3,
+   "black": 0.41
+  },
+  "stray_seen_front_mm2": {
+   "orange": 2.15,
+   "black": 0.08
+  },
+  "became": {
+   "gold": 3.71
+  },
+  "outer_colours_mm2": {
+   "gold": 483.9
+  }
+ }
+}

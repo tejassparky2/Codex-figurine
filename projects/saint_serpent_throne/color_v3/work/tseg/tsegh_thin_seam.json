@@ -1,0 +1,24 @@
+{
+ "r9b_saint": {
+  "thin_mm2": 93.2,
+  "more_than_1mm_from_seam": 2.6,
+  "more_than_2mm": 0.2
+ },
+ "r9b_part1": {
+  "thin_mm2": 190.9,
+  "more_than_1mm_from_seam": 6.2,
+  "more_than_2mm": 0.0
+ },
+ "hybrid_saint": {
+  "thin_mm2": 149.6,
+  "more_than_1mm_from_seam": 0.4,
+  "more_than_2mm": 0.0
+ },
+ "hybrid_cobra": {
+  "thin_mm2": 74.3,
+  "more_than_1mm_from_seam": 0.7,
+  "more_than_2mm": 0.0
+ },
+ "orange_on_hip_coils_mm2": 422.7,
+ "of_it_rear_y>5": 388.8
+}

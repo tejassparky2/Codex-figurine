@@ -72,3 +72,6 @@ r9 50-min CHECKPOINT 21:59 (38 min in):
 r9 done 22:35 (start 21:22): shelves closed (saint loops 100.5 -> 17.4 mm2 under 1.2 mm, all of it seam wedge), slide 0.0, plans kept,
 front 0/0/1/0/3 px, pot re-carved +2.2 mm3. Numbers and what failed: NOTES_v3 r9.
 r9b done 22:36 (start 22:23, box 30): film 35.58 mm2 -> black, cap at x 15.6-19.1 gone (strip 3.8 -> 2.4 mm2, p5 0.97 -> 1.38 mm), slide/plans/pot = r9; front el 0 1/0/1/0/3 px, el 15 100/6/49/0/3 (film). NOTES_v3 r9b.
+tseg checkpoint 23:41 (start 23:24): seg mapped (0.006 mm), labels from r9b 50,619 / r5 6,218 mm2, solids built (Voronoi 0.35 mm), seams measured; next glue_fit, path, plans, walls, renders
+tseg checkpoint 23:58: Tripo split as exported cannot assemble (undercut), saint 2 stops; hybrid (Tripo ownership on r9b shape, seat to cobra, y height-field joint) built: tseg/tsegh_*.npz, checks running
+tseg DONE 00:15: hybrid final work/tseg_{saint,cobra,pot}.npz (saint 1 stop, cobra 0, pot 0; push straight back, 0 overlap). No READY, no slice. Next: owner's OK.

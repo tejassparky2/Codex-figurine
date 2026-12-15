@@ -1,0 +1,88 @@
+{
+ "part": "tseg/tseghp_pot.npz",
+ "plans_found": 2,
+ "best": [
+  {
+   "turn": 0.0,
+   "tilt": -45.0,
+   "max_colours": 1,
+   "over4_mm": 0.0,
+   "stops": 0,
+   "windows": [],
+   "heads": [
+    [
+     [
+      0.0,
+      22.2,
+      "gold"
+     ]
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "turn": 0.0,
+   "tilt": 0.0,
+   "max_colours": 1,
+   "over4_mm": 0.0,
+   "stops": 0,
+   "windows": [],
+   "heads": [
+    [
+     [
+      0.0,
+      18.19,
+      "gold"
+     ]
+    ],
+    [],
+    [],
+    []
+   ]
+  }
+ ],
+ "all": [
+  {
+   "turn": 0.0,
+   "tilt": 0.0,
+   "max_colours": 1,
+   "over4_mm": 0.0,
+   "stops": 0,
+   "windows": [],
+   "heads": [
+    [
+     [
+      0.0,
+      18.19,
+      "gold"
+     ]
+    ],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "turn": 0.0,
+   "tilt": -45.0,
+   "max_colours": 1,
+   "over4_mm": 0.0,
+   "stops": 0,
+   "windows": [],
+   "heads": [
+    [
+     [
+      0.0,
+      22.2,
+      "gold"
+     ]
+    ],
+    [],
+    [],
+    []
+   ]
+  }
+ ]
+}

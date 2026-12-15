@@ -1,0 +1,208 @@
+{
+ "mode": "pairwise",
+ "parts": {
+  "saint": "tseghp_saint.npz",
+  "cobra": "tseghp_cobra.npz",
+  "pot": "tseghp_pot.npz"
+ },
+ "saint_status": "Error.NoError",
+ "saint_volume_mm3": 142726.1,
+ "cobra_status": "Error.NoError",
+ "cobra_volume_mm3": 331551.4,
+ "pot_status": "Error.NoError",
+ "pot_volume_mm3": 2164.1,
+ "saint|cobra": {
+  "overlap_mm3": 0.0001,
+  "saint_caps_on_a_third_part_skipped": 533,
+  "saint_cap_to_cobra_cap_mm": {
+   "faces": 294079,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "cobra_caps_on_a_third_part_skipped": 678,
+  "cobra_cap_to_saint_cap_mm": {
+   "faces": 294504,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   -0.0218,
+   0.9995,
+   -0.0218
+  ],
+  "slide_overlap_mm3_at_2mm": 0.0,
+  "slide_top5": [
+   [
+    0.0,
+    [
+     -0.0218,
+     0.9995,
+     -0.0218
+    ]
+   ],
+   [
+    0.0,
+    [
+     -0.0218,
+     0.9998,
+     0.0
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.0,
+     0.999,
+     -0.0436
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.0,
+     0.9998,
+     -0.0218
+    ]
+   ],
+   [
+    0.0,
+    [
+     0.0,
+     0.9998,
+     0.0218
+    ]
+   ]
+  ]
+ },
+ "saint|pot": {
+  "overlap_mm3": 0.0,
+  "saint_caps_on_a_third_part_skipped": 1127,
+  "saint_cap_to_pot_cap_mm": {
+   "faces": 8613,
+   "median": 0.0,
+   "p95": 0.8693
+  },
+  "pot_caps_on_a_third_part_skipped": 985,
+  "pot_cap_to_saint_cap_mm": {
+   "faces": 4878,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   -0.6071,
+   -0.4673,
+   0.6427
+  ],
+  "slide_overlap_mm3_at_2mm": 0.012,
+  "slide_top5": [
+   [
+    0.012,
+    [
+     -0.6071,
+     -0.4673,
+     0.6427
+    ]
+   ],
+   [
+    0.012,
+    [
+     -0.6071,
+     -0.4673,
+     0.6427
+    ]
+   ],
+   [
+    0.017,
+    [
+     -0.607,
+     -0.4495,
+     0.6554
+    ]
+   ],
+   [
+    0.031,
+    [
+     -0.6065,
+     -0.4316,
+     0.6677
+    ]
+   ],
+   [
+    0.038,
+    [
+     -0.5896,
+     -0.475,
+     0.6533
+    ]
+   ]
+  ]
+ },
+ "cobra|pot": {
+  "overlap_mm3": 0.0,
+  "cobra_caps_on_a_third_part_skipped": 1139,
+  "cobra_cap_to_pot_cap_mm": {
+   "faces": 7492,
+   "median": 0.0405,
+   "p95": 0.823
+  },
+  "pot_caps_on_a_third_part_skipped": 416,
+  "pot_cap_to_cobra_cap_mm": {
+   "faces": 5042,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   -0.4625,
+   -0.8528,
+   0.2426
+  ],
+  "slide_overlap_mm3_at_2mm": 0.002,
+  "slide_top5": [
+   [
+    0.002,
+    [
+     -0.4625,
+     -0.8528,
+     0.2426
+    ]
+   ],
+   [
+    0.003,
+    [
+     -0.3835,
+     -0.9085,
+     0.166
+    ]
+   ],
+   [
+    0.003,
+    [
+     -0.4039,
+     -0.8958,
+     0.1854
+    ]
+   ],
+   [
+    0.003,
+    [
+     -0.4434,
+     -0.868,
+     0.2238
+    ]
+   ],
+   [
+    0.004,
+    [
+     -0.4238,
+     -0.8823,
+     0.2047
+    ]
+   ]
+  ]
+ },
+ "fails": [
+  "saint cap does not meet pot cap (p95 0.869 mm)",
+  "cobra cap does not meet pot cap (p95 0.823 mm)"
+ ],
+ "result": "FAIL"
+}

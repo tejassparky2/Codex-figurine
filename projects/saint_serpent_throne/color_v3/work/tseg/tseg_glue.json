@@ -1,0 +1,209 @@
+{
+ "mode": "pairwise",
+ "parts": {
+  "saint": "tseg/tseg_saint.npz",
+  "cobra": "tseg/tseg_cobra.npz",
+  "pot": "tseg/tseg_pot.npz"
+ },
+ "saint_status": "Error.NoError",
+ "saint_volume_mm3": 160585.8,
+ "cobra_status": "Error.NoError",
+ "cobra_volume_mm3": 314512.4,
+ "pot_status": "Error.NoError",
+ "pot_volume_mm3": 1617.9,
+ "saint|cobra": {
+  "overlap_mm3": 0.002,
+  "saint_caps_on_a_third_part_skipped": 2231,
+  "saint_cap_to_cobra_cap_mm": {
+   "faces": 415767,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "cobra_caps_on_a_third_part_skipped": 3231,
+  "cobra_cap_to_saint_cap_mm": {
+   "faces": 417990,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   0.0,
+   0.9808,
+   -0.1951
+  ],
+  "slide_overlap_mm3_at_2mm": 1055.025,
+  "slide_top5": [
+   [
+    1055.025,
+    [
+     0.0,
+     0.9808,
+     -0.1951
+    ]
+   ],
+   [
+    1055.025,
+    [
+     0.0,
+     0.9808,
+     -0.1951
+    ]
+   ],
+   [
+    1055.998,
+    [
+     0.0,
+     0.9763,
+     -0.2164
+    ]
+   ],
+   [
+    1057.663,
+    [
+     0.0,
+     0.9848,
+     -0.1737
+    ]
+   ],
+   [
+    1059.255,
+    [
+     0.0,
+     0.9713,
+     -0.2377
+    ]
+   ]
+  ]
+ },
+ "saint|pot": {
+  "overlap_mm3": 0.0027,
+  "saint_caps_on_a_third_part_skipped": 2479,
+  "saint_cap_to_pot_cap_mm": {
+   "faces": 18005,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "pot_caps_on_a_third_part_skipped": 2269,
+  "pot_cap_to_saint_cap_mm": {
+   "faces": 17687,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   -0.1646,
+   -0.0683,
+   0.984
+  ],
+  "slide_overlap_mm3_at_2mm": 24.277,
+  "slide_top5": [
+   [
+    24.277,
+    [
+     -0.1646,
+     -0.0683,
+     0.984
+    ]
+   ],
+   [
+    24.376,
+    [
+     -0.1431,
+     -0.0685,
+     0.9873
+    ]
+   ],
+   [
+    24.432,
+    [
+     -0.1861,
+     -0.068,
+     0.9802
+    ]
+   ],
+   [
+    24.433,
+    [
+     -0.1861,
+     -0.068,
+     0.9802
+    ]
+   ],
+   [
+    24.492,
+    [
+     -0.1646,
+     -0.0465,
+     0.9853
+    ]
+   ]
+  ]
+ },
+ "cobra|pot": {
+  "overlap_mm3": 0.0017,
+  "cobra_caps_on_a_third_part_skipped": 3436,
+  "cobra_cap_to_pot_cap_mm": {
+   "faces": 13362,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "pot_caps_on_a_third_part_skipped": 2226,
+  "pot_cap_to_cobra_cap_mm": {
+   "faces": 10817,
+   "median": 0.0,
+   "p95": 0.0
+  },
+  "slide_best_dir": [
+   -0.1737,
+   -0.9848,
+   0.0
+  ],
+  "slide_overlap_mm3_at_2mm": 0.976,
+  "slide_top5": [
+   [
+    0.976,
+    [
+     -0.1737,
+     -0.9848,
+     0.0
+    ]
+   ],
+   [
+    1.013,
+    [
+     -0.1951,
+     -0.9808,
+     0.0
+    ]
+   ],
+   [
+    1.013,
+    [
+     -0.1951,
+     -0.9808,
+     0.0
+    ]
+   ],
+   [
+    1.079,
+    [
+     -0.1736,
+     -0.9846,
+     0.0218
+    ]
+   ],
+   [
+    1.091,
+    [
+     -0.1736,
+     -0.9846,
+     -0.0218
+    ]
+   ]
+  ]
+ },
+ "fails": [
+  "saint|cobra cannot be assembled: every direction overlaps >= 1055.02 mm3 after a 2 mm slide (undercut joint)",
+  "saint|pot cannot be assembled: every direction overlaps >= 24.28 mm3 after a 2 mm slide (undercut joint)",
+  "cobra|pot cannot be assembled: every direction overlaps >= 0.98 mm3 after a 2 mm slide (undercut joint)"
+ ],
+ "result": "FAIL"
+}

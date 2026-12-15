@@ -1,0 +1,57 @@
+{
+ "forward": {
+  "blocked_mm2": 26.9,
+  "cobra_faces_share_by_z": {
+   "base<8": 0.0,
+   "seat 8-28": 0.96,
+   "28-44": 0.0,
+   "loops 44-71": 0.03,
+   "71-105": 0.0,
+   "hood>105": 0.0
+  }
+ },
+ "up 20 + forward": {
+  "blocked_mm2": 12.8,
+  "cobra_faces_share_by_z": {
+   "base<8": 0.0,
+   "seat 8-28": 0.92,
+   "28-44": 0.0,
+   "loops 44-71": 0.07,
+   "71-105": 0.01,
+   "hood>105": 0.0
+  }
+ },
+ "up 45 + forward": {
+  "blocked_mm2": 7.8,
+  "cobra_faces_share_by_z": {
+   "base<8": 0.0,
+   "seat 8-28": 0.15,
+   "28-44": 0.29,
+   "loops 44-71": 0.23,
+   "71-105": 0.34,
+   "hood>105": 0.0
+  }
+ },
+ "up 70 + forward": {
+  "blocked_mm2": 39.7,
+  "cobra_faces_share_by_z": {
+   "base<8": 0.0,
+   "seat 8-28": 0.06,
+   "28-44": 0.1,
+   "loops 44-71": 0.23,
+   "71-105": 0.61,
+   "hood>105": 0.0
+  }
+ },
+ "up": {
+  "blocked_mm2": 233.6,
+  "cobra_faces_share_by_z": {
+   "base<8": 0.0,
+   "seat 8-28": 0.01,
+   "28-44": 0.01,
+   "loops 44-71": 0.06,
+   "71-105": 0.26,
+   "hood>105": 0.67
+  }
+ }
+}
