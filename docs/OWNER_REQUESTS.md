@@ -598,3 +598,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
     skin; 4 FINGERNAILS: red nail paint with ragged, torn edges on the fingers; 5 HAIRLINE: sawtooth edge along the
     forehead and skin under hair-strand edges at the temple; 6 EYE CORNERS (painted by him, white to the corner).
   LESSON: a sculpted bump (bead, stud, nail) must be ONE colour; checkers looked from the front and missed undersides.
+- 2026-12-15 ~15:50 saint regenerate: "And let's regenerate sainth model as we discussed yesterday night"; on the ChatGPT back view
+  copying the Narasimha: "Not seven because there is difference in where snake head sands on Narasimha and this the heads are
+  different so back matches proportions"; then "Just match back to real photo" (temple photo: seven separate straight necks
+  down behind the saint). Art v3 made; waiting for his OK before Tripo.
