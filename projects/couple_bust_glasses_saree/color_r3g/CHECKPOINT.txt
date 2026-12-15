@@ -1,0 +1,15 @@
+r3g (2026-12-15 ~21:56-22:10): owner chose "Black lashes" (r3f option B = color_r3f/parts/bride.npz; skin-fin version kept as
+color_r3f/parts/bride_skinspikes.npz), then on the hero: "Looks like skin colors on lashesh? And fix both you found".
+BRIDE: tools/g1_shelf.py (= r3f f2_fins inverted): the sculpted upper lash is one thin shelf; faces whose inward ray leaves the
+mesh within THK mm are 'thin', thin faces near the eyes form blades (shared edges), every blade carrying the black band turns
+black on all its skin faces (white / iris untouched): THK 0.25 -> 7.02 mm2, THK 0.40 (used) -> 7.26 mm2 (fewer skin flecks on
+the shelf top from the hero camera).  Lower lid ridge has no black seed -> stays skin.  Checked at the hero direction and her
+front / +-35 / +-60 (renders/r3g_bride_eyes_yaws.jpg, r3g_spots_before_after.jpg).
+GROOM speck: brown (label 3) component at hero px (484,527) = (-25.91,-5.36,85.73) -> black, 0.323 mm2 (455 faces).
+GROOM pocket: NOT changed.  The skin lobe at hero (470-500, 480-520) between the beard and the moustache/beard junction: the
+clay roughness map (DoG std; skin median 0.010, beard 0.044) shows it is smooth cheek clay down to its painted edge; only
+edge strips (<= 0.25 mm) read rough, and filling them gave stepped vertical notches (work/qg3.jpg, qg4.jpg): rejected.
+Ask: which exact spot (a circle on faces_crop.png) if this is not the one.
+Gates: bride face_gate 5 printable (= r3f; her r eye inner corner wedge 0.316 -> 0.439 mm2: the black shelf enlarges the eye-paint
+hull the gate closes, the skin there is lid, unchanged), clay_check HOLD identical to r3f (nothing within 4.5 mm of the eyes);
+groom face_gate 8 printable, clay_check HOLD, both identical to r3e (the speck was not a gate row).
