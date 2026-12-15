@@ -3479,3 +3479,18 @@ Running: bench rule_ff7 (all of the above) on 11 figurines + zoom sheets at 110 
 - Durable local copies (gitignored): `projects/_perfect_colour_review/cache/` (13 accepted figurines, 682 MB) and
   `.../work/` (latest outputs, zoom sheets, recall runs). The 12 GB bench folder stays in Temp (disk 96 % full).
 - No job was running at the switch. Nothing half-written. selftest_spec 32/32 at the last edit.
+
+### 2026-12-15 ~15:00: saree bride face3 (owner circles: hairline rim + 4 lower eye corners)
+- Worker face2 (`ready/final/bride_face2.npz`): brows = full texture brow, jewellery protected (`--keep-labels/--keep-mask`);
+  hairline and eye corners NOT fixed (clay_snap 10 -> 56-61 %, rim stayed; three clay corner fills failed).
+- Coordinator face3 (`ready/face3/hair_wall.py`, reusable idea): the pale rim is the SCULPTED HAIR WALL painted skin.
+  Wall = skin face within 1.2 mm of the main hair component whose normal deviates > 18 deg from the normal smoothed
+  over 1.2 mm (563 Jacobi iterations on the vertex graph, 8 s), grown from the hair boundary; then majority smoothing
+  R 0.15 mm x3, enclosed skin pockets < 2.5 mm2 filled, smoothed again. R 0.30 was worse (skin tooth). 17.9 mm2 skin
+  -> hair, z 175-184 only, geometry identical, protected faces restored, head islands < 0.05 mm2: 19 (face2 22).
+  Debug sheets face3/hl_wall_dbg*.jpg, hl_a/b/c.jpg. Output `ready/final/bride_face3.npz`.
+- Eye corners: two more tries FAILED. 2D closing of the eye mask in 6 views (R 0.35 mm) adds 0.05 mm2: the corner
+  skin is not a concave notch, the eye outline is convex there. Eyeball sphere fit (white faces) residual 0.07-0.3 mm:
+  only slivers on the lower edge, not the corners. The corner skin is lid / caruncle clay (~0.3 mm), not eyeball.
+- Owner sheet renders/face3_compare.jpg (CLEAN-READY vs face3, lit). READY chain prepared: ready/r12_bride_face2.sh
+  (run with SRC=bride_face3) after the owner's OK.
