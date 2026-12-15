@@ -1,0 +1,38 @@
+ready3 = change_reduce (owner 2026-12-15: "reduce useless color changes and time"). Tool: scripts/change_reduce.py
+(+ scripts/selftest_change_reduce.py 19/19). READY-2 stays the print file; nothing in print_ready changed.
+
+KRISHNA (READY-2, straight, 1,929,078 faces, 812 layers)
+  visibility: 124 directions (100 upper hemisphere + 24 horizon), 4096 px, 0.042 mm/px, RTX 3050, 43 s; 83.8 % of faces
+  seen; hidden after a 1-ring margin 117,413 faces = 2,497 mm2.
+  (head, layer) slots 2,588: HIDDEN-ONLY 0. Visible area < 0.05 mm2: 19 slots, < 0.2: 53, < 1: 171.
+  G-code cross-check: 2,556 slots printed vs 2,588 painted; printed-but-not-painted 2 (support at z 0.32/0.48);
+  painted-but-dropped-by-Orca 34 (slivers). Orca's top/bottom shell projection adds no head to any layer.
+  strict repaint: 3,035 hidden faces (0.17 mm2) -> heads already printing there; 0 head-layer slots added; pauses OK.
+  file ready3/Krishna-130mm-U1-straight-READY-lowchange.3mf: verify_3mf PASS; check_ready --expect 52.8:3 77.62:4
+  99.54:4 PASS (M600 52.80 9h35 / 77.60 13h16 / 99.52 15h59, all 0.16 mm, 3 lost-branch WARN as READY-2).
+                          READY-2 (orig zip)  READY-2 re-zipped (identical content)  lowchange   sliver 0.067
+  filament changes        1,749               1,749                                  1,749       1,748
+  layers with a change    771                 771                                    771
+  changes/layer hist      1:54 2:456 3:261    same                                   same
+  heads/layer (G-code)    1:42 2:57 3:455 4:259                                      same
+  time                    18h07m41 (18h07m51 on a 2nd slice)  18h19m20               18h19m19    18h19m08
+  grams [T1..T4]          35.35 50.16 85.06 38.89 = 209.46     211.65                 35.44 50.65 86.50 39.06 = 211.65   211.63
+  prime tower share       31.4 % of printed filament (XY extrusion moves)            31.1 %
+  => saving 0 changes, 0 min. The 1,749 changes are forced by VISIBLE colour (seen from some side, top or back).
+  Orca CLI: the same paint in a re-zipped container slices 11.5 min / 2.2 g differently (tree supports): compare like with like.
+  proof renders (ready3/change_reduce_before_after.jpg, lit, printed colours with the pause swaps): front, yaw +-35,
+  +-60, back, above 45: 0 px differ in all 7; repainted faces winning a pixel 0 in all 7. Cross-check from 72 other
+  directions: 3 repainted faces win a pixel (2 not grazing): the visibility test is not perfect at sub-pixel scale.
+
+ORCA SETTINGS (one test slice each on a copy; vs the re-zipped baseline 1,749 / 18h19m20 / 211.65 g; NOT changed in any file)
+  mmu_segmented_region_max_width 0 -> 1.2   1,808 changes, 18h48m54, 194.43 g (interior goes to T1 silk gold 91.5 g)  WORSE
+  prime_volume 20 -> 10                     1,749, 17h46m46 (-33 min), 198.58 g (-13 g), tower 26.6 %                  owner decision
+  enable_prime_tower 1 -> 0                 1,749, 13h32m34 (-4h47), 145.86 g (-66 g)                                  owner decision, quality risk untested
+  flush_into_infill 0 -> 1                  1,749, 18h29m33, 211.65 g                                                  no gain
+
+OTHER READY FILES (report mode)
+  KurtaBoy-150mm-U1-upright-READY: 1,748,640 faces, 86.8 % seen, slots 1,371, hidden-only 0, est. changes 485 -> 485
+  CoupleGreenSaree-Groom-200mm-U1-v8-tilt45-STRONG-D (display up = untilt -45): slots 2,819, hidden-only 1, est. 1,890 -> 1,890
+  CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-FACE3-STRONGEAR (untilt -15): slots 2,962, hidden-only 0, est. 1,888 -> 1,888
+  (the bride's T1 pause at 171.43 sits inside a T1 run in the shell-extended paint model already before any repaint;
+   the guard now fails only when a repaint makes a pause worse)

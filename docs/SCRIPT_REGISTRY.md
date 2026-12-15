@@ -56,6 +56,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Preview sheets from a 3MF | `scripts/preview_sheets.py` | A | cgs cgr tb wtj |
 | 3MF check | `scripts/verify_3mf.py` | A | 30 jobs |
 | READY file (tilt, pauses, support enforcer, 0.16 mm) | `projects/family_70th_birthday/color/tools_ac/tilt_project.py` | A | 7 jobs |
+| Useless colour changes from HIDDEN paint (READY step, after tilt_project, before check_ready) | `scripts/change_reduce.py READY.3mf --report-only [--gcode-before plate_1.gcode]`; write only when the report shows `hidden_only` slots > 0: `-o OUT.3mf --renders DIR --swap 3=HEX ...` (repaints hidden triangles in place, byte-level; selftest `selftest_change_reduce.py` 19/19) | C (new 2026-12-15) | krishna READY-2: 0 hidden-only (head, layer) slots of 2,588, 0 changes saved (1,749 -> 1,749, check_ready PASS); kurta boy 0/1,371, saree bride 0/2,962, groom 1/2,819. The G-code head sets match the SURFACE paint (krishna 2,556 printed vs 2,588 painted slots): changes are forced by visible colour; the time lever is the prime tower (RULES 5.16b). Numbers: `projects/krishna_flute_seated/ready3/REPORT.txt` |
 | READY check (pauses + layers, one slice) | `scripts/check_ready.py --expect Z:HEAD` | A | cgs cgr f70 fds |
 | Glue caps / split pinches | `scripts/f1/cap_fill.py --mode all`, `.../tools_ac/split_pinch.py` | A | cgs cgr fds / cgr f70 fds |
 

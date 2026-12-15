@@ -1,0 +1,10 @@
+ready3 = change_reduce worker (owner 2026-12-15: useless colour changes on hidden faces). Checkpoint ~21:05.
+Built scripts/change_reduce.py (visibility id-buffer 124 views 4096 px 0.042 mm/px, per-layer head sets, hidden-face
+repaint plan, byte-level paint_color rewrite, G-code stats/compare, proof renders).
+Baseline slice READY-2 (Orca CLI, 1.5 min): 1749 changes, 18h 7m 41s, 209.46 g [35.35 50.16 85.06 38.89], 812 layers,
+changes/layer {1: 54, 2: 456, 3: 261}, heads/layer (G-code) {1: 42, 2: 57, 3: 455, 4: 259}.
+FINDING so far: at full resolution 83.8 % of faces are seen; after the 1-ring erosion EVERY (head, layer) slot has a
+visible face (0 hidden-only slots). The G-code head sets match the surface paint: 2557 G-code slots vs 2588 surface
+slots; only 2 extra (support at z 0.32/0.48), 33 sliver slots Orca already drops. So Orca's shell projection adds no
+heads, and hidden-face repaint saves ~0 changes on Krishna. Visible area per slot: 21 slots < 0.05 mm2, 61 < 0.2 mm2.
+Next: setting test slices (prime_volume, prime tower off, max width), report mode on KurtaBoy + couple, lowchange file.
