@@ -3,3 +3,4 @@ then Real-ESRGAN x4 (scripts/upscale_art.py) -> approved/couple_bust_nobindi_4k.
 Tripo Studio HD Model, single image, H3.5 Preview, Ultra Mesh, 4K, Remove Lighting, PBR, 2,000,000, Private.
 Task id: a6817c96-0036-40d9-95a5-e5d94008a867 (studio.tripo3d.ai/workspace/generate/a6817c96-0036-40d9-95a5-e5d94008a867), 70 cr, 370 -> 300.
 Height 130 mm, semi_real bust. Watch: glasses (fragile gate, PROVEN_METHODS glasses rows), jhumka (fragile), 6 colours -> pause plan.
+GLB: models/couple_bust_textured.glb, 78.5 MB, sha1 228b8deca5a7..., 1,943,860 faces (Tripo export, 4K, ORIGINAL download).
