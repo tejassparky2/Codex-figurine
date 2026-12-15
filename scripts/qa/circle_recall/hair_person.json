@@ -1,0 +1,210 @@
+{
+ "projects/football_dad_son/color_r1/final/football_dad_son.npz": {
+  "cmd": [
+   "C:/Users/tejas/.venvs/e3d/Scripts/python.exe",
+   "C:\\Users\\tejas\\Documents\\figurines\\scripts\\hair_edge_score.py",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\color_r1\\final\\football_dad_son.npz",
+   "--job",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\JOB.yaml",
+   "--person",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\football_dad_son\\person.npy",
+   "--report",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\football_dad_son\\hair_edge.json",
+   "--no-render"
+  ],
+  "rc": 1,
+  "runtime_s": 4.9,
+  "person_ids": [
+   0,
+   1
+  ],
+  "heads": [
+   "head_1"
+  ],
+  "findings": 10,
+  "circles": [
+   {
+    "id": "r1-dad-soulpatch",
+    "hit": false,
+    "near": 2.88
+   },
+   {
+    "id": "r1-dad-lowerlip",
+    "hit": true,
+    "near": 0.97
+   },
+   {
+    "id": "r1b-dad-goatee-edge-L",
+    "hit": false,
+    "near": 4.43
+   },
+   {
+    "id": "r1b-dad-goatee-edge-R",
+    "hit": false,
+    "near": 2.62
+   },
+   {
+    "id": "r1b-boy-teeth-upper",
+    "hit": false,
+    "near": 40.83
+   },
+   {
+    "id": "r1b-boy-teeth-lower",
+    "hit": false,
+    "near": 40.94
+   },
+   {
+    "id": "r1b-boy-mouth-inside",
+    "hit": false,
+    "near": 40.54
+   },
+   {
+    "id": "r1b-boy-fringe-edge",
+    "hit": false,
+    "near": 41.6
+   }
+  ]
+ },
+ "projects/football_dad_son/color_r1b/work/hl7.npz": {
+  "cmd": [
+   "C:/Users/tejas/.venvs/e3d/Scripts/python.exe",
+   "C:\\Users\\tejas\\Documents\\figurines\\scripts\\hair_edge_score.py",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\color_r1b\\work\\hl7.npz",
+   "--job",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\JOB.yaml",
+   "--person",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\hl7\\person.npy",
+   "--report",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\hl7\\hair_edge.json",
+   "--no-render"
+  ],
+  "rc": 0,
+  "runtime_s": 4.9,
+  "person_ids": [
+   0,
+   1
+  ],
+  "heads": [
+   "head_1"
+  ],
+  "findings": 4,
+  "circles": []
+ },
+ "projects/football_dad_son/color_r1b/work/t12.npz": {
+  "cmd": [
+   "C:/Users/tejas/.venvs/e3d/Scripts/python.exe",
+   "C:\\Users\\tejas\\Documents\\figurines\\scripts\\hair_edge_score.py",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\color_r1b\\work\\t12.npz",
+   "--job",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\JOB.yaml",
+   "--person",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\t12\\person.npy",
+   "--report",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\t12\\hair_edge.json",
+   "--no-render"
+  ],
+  "rc": 0,
+  "runtime_s": 5.4,
+  "person_ids": [
+   0,
+   1
+  ],
+  "heads": [
+   "head_1"
+  ],
+  "findings": 4,
+  "circles": [
+   {
+    "id": "r1b-boy-mouth-inner-skin",
+    "hit": false,
+    "near": 41.56
+   }
+  ]
+ },
+ "projects/football_dad_son/color_r1b/work/t13.npz": {
+  "cmd": [
+   "C:/Users/tejas/.venvs/e3d/Scripts/python.exe",
+   "C:\\Users\\tejas\\Documents\\figurines\\scripts\\hair_edge_score.py",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\color_r1b\\work\\t13.npz",
+   "--job",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\JOB.yaml",
+   "--person",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\t13\\person.npy",
+   "--report",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\t13\\hair_edge.json",
+   "--no-render"
+  ],
+  "rc": 0,
+  "runtime_s": 4.9,
+  "person_ids": [
+   0,
+   1
+  ],
+  "heads": [
+   "head_1"
+  ],
+  "findings": 4,
+  "circles": [
+   {
+    "id": "r1b-boy-crown-top-1",
+    "hit": false,
+    "near": 36.99
+   },
+   {
+    "id": "r1b-boy-crown-top-2",
+    "hit": false,
+    "near": 40.91
+   },
+   {
+    "id": "r1b-boy-crown-top-3",
+    "hit": false,
+    "near": 41.81
+   },
+   {
+    "id": "r1b-boy-crown-top-4",
+    "hit": false,
+    "near": 43.57
+   },
+   {
+    "id": "r1b-boy-gum-spill-5",
+    "hit": false,
+    "near": 36.74
+   },
+   {
+    "id": "r1b-boy-gum-spill-6",
+    "hit": false,
+    "near": 40.08
+   },
+   {
+    "id": "r1b-boy-gum-spill-7",
+    "hit": false,
+    "near": 41.29
+   }
+  ]
+ },
+ "projects/football_dad_son/color_r1b/work/t14.npz": {
+  "cmd": [
+   "C:/Users/tejas/.venvs/e3d/Scripts/python.exe",
+   "C:\\Users\\tejas\\Documents\\figurines\\scripts\\hair_edge_score.py",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\color_r1b\\work\\t14.npz",
+   "--job",
+   "C:\\Users\\tejas\\Documents\\figurines\\projects\\football_dad_son\\JOB.yaml",
+   "--person",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\t14\\person.npy",
+   "--report",
+   "C:\\Users\\tejas\\AppData\\Local\\Temp\\claude\\s\\388240270332\\scratchpad\\pc\\circle_recall\\runs\\hair_edge_person\\t14\\hair_edge.json",
+   "--no-render"
+  ],
+  "rc": 0,
+  "runtime_s": 5.2,
+  "person_ids": [
+   0,
+   1
+  ],
+  "heads": [
+   "head_1"
+  ],
+  "findings": 4,
+  "circles": []
+ }
+}

@@ -3472,3 +3472,10 @@ Running: bench rule_ff7 (all of the above) on 11 figurines + zoom sheets at 110 
   "face" on teal and gown groom (nothing is painted there, but the zoom sheet shows it as face 0 on the groom);
   moustache / beard are not part of the face step (mala moustache missing in the first pass); bindi, nose ring: not made.
 - selftest_spec 32/32 after all edits.
+
+### 2026-12-15 morning: HANDOFF (owner: "am swicthing account to my old agent save all so it continues")
+- Read `docs/perfect_colour/HANDOFF_2026-12-15.md` first: paths, numbers, open list, questions waiting for the owner.
+- Circle recall harness + results moved from the Temp scratchpad into `scripts/qa/circle_recall/` (tracked).
+- Durable local copies (gitignored): `projects/_perfect_colour_review/cache/` (13 accepted figurines, 682 MB) and
+  `.../work/` (latest outputs, zoom sheets, recall runs). The 12 GB bench folder stays in Temp (disk 96 % full).
+- No job was running at the switch. Nothing half-written. selftest_spec 32/32 at the last edit.

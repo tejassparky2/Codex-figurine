@@ -21,6 +21,9 @@
 >   including every Tripo GLB, so nobody pays for a model twice.
 > - Log what failed as well as what worked, with numbers.
 
+## PERFECT COLOUR WORK (2026-12-15): continue from `docs/perfect_colour/HANDOFF_2026-12-15.md`
+Face step, clay-line check, circle recall: paths, numbers, open list and the questions waiting for the owner.
+
 ## SIMPLE 3-STEP DEFAULT (owner 2026-12-14 "Yes"): `docs/SIMPLE_DEFAULT.md`
 Body in one pass, face in one pass with the FIXED proven scripts (no new methods), one render round, then READY. Target ~3-4 h + one owner round; small leftovers the owner brushes in Orca.
 

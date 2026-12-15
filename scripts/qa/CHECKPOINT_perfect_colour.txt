@@ -163,3 +163,7 @@ edge_cut). Tools: scripts/qa/clay_lines.py, scripts/auto/clay_snap.py, scripts/a
 Saree bride: skin|hair edge on a clay valley 16 % -> 76-90 %, rim gone, 18 s. Accepted paint is NOT a clean truth at
 hairline / eye corners / brow tails (owner circled it). Running: bench rule_ff5; Opus runner on circle recall.
 Work dir W = %TEMP%/claude/s/388240270332/scratchpad/pc (ff3/, zoom5/, bench/rule_ff5, circle_recall/). Details: SESSION_LOG.
+
+== CHECKPOINT 8, 2026-12-15 morning: account switch ==
+Handoff: docs/perfect_colour/HANDOFF_2026-12-15.md. Cache now also at projects/_perfect_colour_review/cache/,
+work at projects/_perfect_colour_review/work/. Recall harness: scripts/qa/circle_recall/. Next: open list 1-7 there.
