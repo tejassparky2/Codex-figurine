@@ -611,3 +611,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-15 ~17:15 owner: "Boy 150 bust 130 go ahead with tripo" (kurta boy 150 mm, couple bust 130 mm, ~70 cr each approved).
 - 2026-12-15 ~17:00 owner: "Until then color krishna one to print" -> Krishna round r1d (brief color_r1d/BRIEF.md, renders only).
 - 2026-12-15 ~17:15 owner: "Start colouring the boy and bust too" -> color_r1 briefs for kurta_boy_pixar and couple_bust_glasses_saree (renders only).
+- 2026-12-15 ~17:30 Krishna r1d: "Fix eye and make beard like art" + circles (projects/krishna_flute_seated/color_r1d/renders/owner_circles_r1d_1215.jpg):
+  (1) both eyes + brows; (2) the two skin lobes beside the goatee / under the moustache corners -> beard like the art;
+  (3) top of the green strand at his left shoulder (gold beads in the green strand); (4) green strand + gold strand junction on his right chest.
