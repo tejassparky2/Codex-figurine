@@ -614,3 +614,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-15 ~17:30 Krishna r1d: "Fix eye and make beard like art" + circles (projects/krishna_flute_seated/color_r1d/renders/owner_circles_r1d_1215.jpg):
   (1) both eyes + brows; (2) the two skin lobes beside the goatee / under the moustache corners -> beard like the art;
   (3) top of the green strand at his left shoulder (gold beads in the green strand); (4) green strand + gold strand junction on his right chest.
+- 2026-12-15 ~18:05 couple bust (glasses + saree), after r1 (no pause plan as one piece, 8 colours): "Split it, brush gold by hand and fix color leaks and uncolored edges". = owner OK to SPLIT groom | bride (option a); bride gold printed purple and brushed by hand; round 2 fixes leaks + uncoloured edges.
