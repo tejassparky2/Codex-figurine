@@ -602,3 +602,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   copying the Narasimha: "Not seven because there is difference in where snake head sands on Narasimha and this the heads are
   different so back matches proportions"; then "Just match back to real photo" (temple photo: seven separate straight necks
   down behind the saint). Art v3 made; waiting for his OK before Tripo.
+- 2026-12-15 ~16:00 saint: owner sent the full v3 and said "Yes go ahead with Tripo" (approves art v3 + ~70 credits).

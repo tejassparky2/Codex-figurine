@@ -78,3 +78,12 @@ Owner 2026-12-14: "See how we can print this", then "simplify so it can be print
   - GLB: `models/saint_h35_textured.glb`, sha1 ff5fd7dc…
 - Owner: height **150 mm** for the assembled piece.
 - Worker: split, colour and renders (simple default).
+
+## Art round 8 (2026-12-15, owner: "regenerate saint model as we discussed": serpent body as coils, Tripo again)
+- ChatGPT (owner's account, Chrome) from `approved/saint_optionA_pot.png` + `input/ref_narasimha_coil_back.jpg`, one image front|back.
+- v1 `renders/coils_v1_chatgpt_narasimha_back.png`: front OK (coils at the sides), back copied the Narasimha's single narrow neck.
+- Owner: "Not seven because there is difference in where snake head sands on Narasimha ... so back matches proportions", then
+  "Just match back to real photo" (+ temple photo, `input/ref_real_temple_photo.jpg`).
+- v2: seven hood backs in the wide fan, necks merging into stacked coils above the waist.
+- v3 (from the temple photo): seven hood backs, seven straight parallel necks down behind him, one coil at seat level.
+  Screen preview `renders/coils_v3_screen_preview.png`; full-res `renders/coils_v3_chatgpt_real_back.png` (owner sent it).

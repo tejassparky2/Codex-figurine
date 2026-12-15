@@ -1,3 +1,6 @@
 2026-12-14 ~20:30 owner "Yes": approved spend of ~60 credits, one Tripo Studio H3.5 model from approved/saint_optionA_pot.png.
 Settings: H3.5, ~2 M polycount, Ultra, 4K texture, Remove Lighting on. Export GLB.
 Task id: de7b1f5e-a572-4fa4-9e87-8d0d6c5221d3 (studio.tripo3d.ai/workspace/generate/de7b1f5e-a572-4fa4-9e87-8d0d6c5221d3), started ~20:35, 70 credits (owner OK 70), balance 580 -> 510
+2026-12-15 ~16:05 REGENERATE (owner "Yes go ahead with Tripo", art v3 coils): Tripo Studio HD Model, MULTI-VIEW (Front = approved/saint_coils_v3_front.png, Back = approved/saint_coils_v3_back.png), Ultra Mesh, 4K, Remove Lighting, PBR, 2,000,000 polycount.
+Task id: cf327df4-e7ca-4fcf-98d8-ec3914116dca (studio.tripo3d.ai/workspace/generate/cf327df4-e7ca-4fcf-98d8-ec3914116dca), 70 credits, balance 510 -> 440.
+Note: multi-view tab used (the "batch" tab would have made 2 separate models for 140). Model version not shown in the multi-view panel.
