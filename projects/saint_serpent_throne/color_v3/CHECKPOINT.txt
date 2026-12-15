@@ -50,3 +50,24 @@ r6_split.py b7 = seat block + base go to part 1 (serpent+seat+base). Scan with t
 114 mm2 brown left on the saint hidden: 7 plans, turn 0 tilt -50/-52/-55 = 2 stops. Next: make those 130 mm2 real
 (part 1 or hidden), glue_fit, pot carve, loops strength, renders.
 r8 done 21:23 (start 20:23, 60 min vs 45 box): fix 1 done, fix 3 sub-assembly + full path (glue_fit channel caps FAIL), fix 2 OPEN (5 methods failed, see NOTES r8).
+
+== r9 start 2026-12-15 ~21:22 IST (box 2 h, checkpoint ~22:12): loop walls >= 1.2 mm with the slide kept ==
+Finding (r9_state dump of r6_split.py b8r9): the shelves are not only "ramp between 0.4 mm rows". The floors of the air pockets
+behind the forearms (coil TOPS, z 63-65) carry a film of skin/orange texture faces (seed = saint). Those faces set lo = 8.5-11.5
+in 2-4 rows, the rows below sit at y 1.5-5: the joint jumps 7-9 mm in one 0.4 mm row right under the coil top -> 0.4 mm skin.
+Method: scripts/joint_minwall.py (new shared tool, selftest 7/7): the whole loop-zone joint as ONE minimum cut (Ishikawa graph,
+5 M nodes, ~4 min): joint area costs x25 inside the solid nearer than 1.5 mm to the surface, ~0 in air; still y = h(x,z), so the
+slide is kept by construction. Ownership: skin/red/white saint faces seen at yaw 0/+-35/+-60 hard; unseen ones soft.
+Tried: v1/v2 every saint face seen from yaw -90..90 (el up to 45 / 15) hard -> nothing can move (shallow joint 1163 -> 965 mm2).
+r9 50-min CHECKPOINT 21:59 (38 min in):
+- v3 (only seen skin/red/white hard): shallow joint 643 mm2 but 67 mm2 SEEN robe + 163 mm2 SEEN loop black went to part 1 -> rejected.
+- v4 (every face seen at yaw 0/+-35/+-60 keeps its r8 side; unseen faces soft): split + r8 post chain run (work/r9_run.sh).
+  Thin walls to the glue joint, every outer face in the zone, both parts (work/r9_walls.py; r8 -> r9 v4):
+  saint 197.8 -> 120.9 mm2, part 1 138.9 -> 116.4 mm2. Further than 1 mm from a seam (= real shelves, not the wedge at a seam):
+  saint 81.7 -> 39.3 (left coil top 20.4, strip coil top 18.9, right 0), part 1 32.8 -> 29.7 (right loop rear 21.2).
+  r7_loops_strength table: left 66.3 -> 48.8, right 20.0 -> 10.0, strip 34.9 -> 29.6 mm2 under 1.2 mm. NOT yet closed.
+  Fault found: bounds sat on one node per cell while the slab is interpolated over 4 nodes -> 12.7 mm2 seen skin/red slipped to
+  part 1; 297 seam nodes frozen at the stale r8 value. v5 running: bounds on all 4 nodes, seam nodes free between the 2 faces.
+- Not yet run on r9: plan scan, glue_fit, front diff, renders.
+r9 done 22:35 (start 21:22): shelves closed (saint loops 100.5 -> 17.4 mm2 under 1.2 mm, all of it seam wedge), slide 0.0, plans kept,
+front 0/0/1/0/3 px, pot re-carved +2.2 mm3. Numbers and what failed: NOTES_v3 r9.

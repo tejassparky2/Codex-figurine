@@ -129,6 +129,12 @@ if OPT.startswith("b8"):   # r8 seat rim: the seat top is horizontal; the joint'
             for dk in (0, 1):
                 np.minimum.at(h, (i0_ + di, k0_ + dk), yb)
     rep["b8_seat_rim"] = {"iterations": it + 1, "brown_faces_still_in_front": int(bad.sum())}
+if OPT == "b8r9":   # r9: dump the split state for scripts/joint_minwall.py, or take the joint it returned (R9_H)
+    if os.environ.get("R9_H"):
+        h = np.load(os.environ["R9_H"]); rep["r9_h"] = os.environ["R9_H"]
+    else:
+        np.savez("r9_state.npz", V=V, F=F.astype(np.int32), L=L.astype(np.int8), own=own.astype(np.int8), capleft=capleft, big=big, h=h,
+                 lo=lo, hi=hi, conf=conf, choice=choice, S=S, Pn=Pn, Pb=Pb, G=G, X0=X0, Z0=Z0)
 if OPT.startswith("b7t"):   # r7 strength: the loops on the saint had 0.05-0.4 mm walls where the joint ran close
     # behind them -> push the joint 1.5 mm further back on the loop columns (+1 mm round), never past 2 mm before the
     # serpent's rear; the coil faces in front of the new joint print black on the saint (black is loaded there)
@@ -186,7 +192,7 @@ def out(M, name, base=None):
     mv = ~cap & (ow >= 0) & (ow != po)
     ar_ = meshops.face_areas(v, f)
     rep[name + "_moved_outer_mm2"] = {pal.NAMES[k]: round(float(ar_[mv & (l == k)].sum()), 1) for k in range(7) if (mv & (l == k)).any()}
-    np.savez(f"r6{OPT}_{name}.npz", v=v, f=f.astype(np.int32), l=l.astype(np.int8), cap=cap, newcap=newcap)
+    np.savez(f"{OUTTAG}_{name}.npz", v=v, f=f.astype(np.int32), l=l.astype(np.int8), cap=cap, newcap=newcap)
     rep[name] = {"faces": len(f), "volume": round(M.volume(), 1), "bodies": len(M.decompose()), "topology": meshops.topology(f, len(v)),
                  "cap_mm2": round(float(meshops.face_areas(v, f[cap]).sum()), 1), "new_cut_mm2": round(float(meshops.face_areas(v, f[newcap]).sum()), 1)}
     print(name, rep[name], f"{time.time()-t0:.0f}s", flush=True)
@@ -234,6 +240,7 @@ if OPT.startswith("e"):   # cut the hip coil loops off the saint side as pieces 
     keepb = sorted(keepb, key=lambda p: p.bounding_box()[0])
     for p, nm in zip(keepb, ("loopL", "loopR", "loopC", "loopD")):
         out(p, nm)
+OUTTAG = os.environ.get("R9_TAG", "r6" + OPT)
 if OPT.startswith("b8"):
     C_ = np.load("r5_base.npz"); Mbase = mk(C_["v"], C_["f"], np.arange(len(C_["f"])))
     BID = int(np.asarray(Mbase.to_mesh().run_original_id)[0]); Serp = Serp + Mbase
@@ -241,4 +248,4 @@ if OPT.startswith("b8"):
 else:
     out(Saint, "saint"); out(Serp, "serpent")
 rep["sec"] = round(time.time() - t0, 1)
-json.dump(rep, open(f"r6{OPT}_split.json", "w"), indent=1); print("done", rep["sec"])
+json.dump(rep, open(f"{OUTTAG}_split.json", "w"), indent=1); print("done", rep["sec"])

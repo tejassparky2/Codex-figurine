@@ -130,3 +130,65 @@ FIX 3 pot: sub-assembly. The pot is wrapped by fingers, robe and loop (saint wit
   hidden channel 283.6 + 33.8 mm2 with no contact; glue_fit counts those old glue faces -> FAIL saint 0.869 / part1 0.779.
 glue_fit (r8_glue3.json): saint|part1 overlap 0, caps p95 0, slide 0.003 along +y PASS; saint|pot overlap 0, pot caps p95 0,
   slide 0.127 at 2 mm along (-0.61,-0.47,0.64); part1|pot overlap 0, slide 0.0; FAIL only on the channel cap gaps above.
+
+== r9 (2026-12-15 21:22-22:35, renders only; final meshes work/r9g_saint, r9g_part1, r9g_pot) loop walls ==
+CAUSE (finer than r8's): the floors of the air pockets behind the forearms are coil TOPS (z 63-65) carrying a film of skin /
+orange texture faces (seed = saint). Those few faces forced the joint to y 8.5-11.5 in 2-4 rows while the rows below sat at
+y 1.5-5: a 7-9 mm jump in one 0.4 mm row right under the coil top = the 0.4 mm skin. And the bounds sat on one node per cell
+while the slab is interpolated over 4 nodes. No local repair can fix that (r8: 5 failed).
+METHOD: scripts/joint_minwall.py (NEW shared tool, --selftest 8/8, SCRIPT_REGISTRY row): the whole loop-zone joint (x -50..50,
+z 42..71, 18,323 nodes x 261 y levels of 0.1 mm) as ONE minimum cut (Ishikawa graph, PyMaxflow, 2 x 2.5 M nodes, 4-5 min each,
+~1.2 GB). Joint area costs x25 inside the solid nearer than 1.5 mm to the outer surface, x1 deep inside, ~0 in air. It is still
+y = h(x,z): the slide along +y holds by construction. Outside the zone the joint is r8's, node for node.
+Driver work/r9_joint.py, chain work/r9_run.sh. Ownership rule that worked (v6):
+  hard: skin/red/white faces SEEN at yaw 0/+-35/+-60 (el 0/15) keep their r8 side; part-1 brown/orange/white stay on part 1;
+  soft per mm2: unseen saint skin/red/white 5, seen black/orange 2 (they print the same on both parts), unseen orange and
+  part-1 black 1, unseen saint loop black 0; bounds on all 4 nodes round a face; 52 seam nodes free between their 2 faces.
+RESULT (r8 -> r9):
+  shallow joint (inside the solid, < 1.5 mm from the surface): 1163 -> 514 mm2.
+  Saint loop black z 44-68, wall < 1.2 mm with a glue face behind, EVERY face, by area (work/r9_loops_table.py):
+    left 50.7 -> 12.2 mm2 (19.3 -> 4.3 %), strip 44.7 -> 3.8 (91 -> 3.5 %), right 5.1 -> 1.4 (2.7 -> 0.6 %).
+    Shelves (thin AND more than 1 mm from a seam): left 26.4 -> 0.0, strip 24.2 -> 0.8, right 0 -> 0.
+    What is left is the wedge where the joint meets the surface (within 1 mm of the seam): 12.2 + 3.0 + 1.4 mm2.
+    Strip wall p5 / p50: 0.01 / 0.41 -> 0.97 / 4.62 mm. Sampled r8 method (r7_loops_strength.py, share of faces x area, small cut
+    faces count like big ones): left 66.3 -> 30.0, right 20.0 -> 2.1, strip 34.9 -> 5.4 mm2.
+  All colours, both parts, zone (work/r9_walls.py): saint 197.8 -> 42.6 mm2 (more than 1 mm from a seam 81.7 -> 3.6);
+    part 1 138.9 -> 85.7 mm2 (more than 1 mm from a seam 32.8 -> 6.2; the rest is one seam wedge on the right loop rear,
+    x 38-45, y 6-16, z 48-64, 48.8 mm2, 64 mm2 of part 1 is under 0.6 mm). No new shelf on part 1.
+  How: at x 16-26 the joint sits 2-5 mm further back at z 55-61 (y 3.0-7.0; r8 y -1.2 to 4.5), so the strip is a 2-6 mm piece
+  with the coil front on the saint (saint volume 153,385 -> 154,521 mm3); at x -25 the joint is a vertical wall at y 1.4 and
+  the coil top there is part 1 (renders/r9_loop_sections.png, sections at x 22.13 / 16.13 / -25.13: off the grid lines).
+  Moved (estimate by node, all / seen): to part 1 orange 146 / 42, black 60 / 23, skin 23.5 / 0.2, red 9.9 / 0.1 mm2;
+  to the saint black 177 / 130, orange 4 / 2 mm2.
+CHECKS:
+  glue_fit --pairs --slide (r9_glue.json): saint|part1 overlap 0, caps p95 0 / 0, slide 0.0 mm3 at 2 mm along +y PASS.
+    saint|pot overlap 0, slide 0.144 mm3 (r8 0.127) along (-0.61,-0.47,0.64); part1|pot overlap 0, slide 0.0.
+    Result FAIL only on the old row "saint cap does not meet pot cap" p95 0.853 (r8 0.869: the hidden channel of the pot path).
+  POT CHANGED A LITTLE (not "unchanged"): with the r8 pot the slide was 0.562 mm3 (coil next to the pot is now saint). Re-carved
+    with the same script and direction (r8_pot.py, -0.6,-0.48,0.641, clear after 12.25 mm): removed 273.5 mm3 = 11.22 %
+    (r8 271.3 = 11.13 %), full path max 0.277 mm3 (r8 0.246), carved faces 0 px in all 10 views.
+  Plans (r7_scan / assign_heads_min_pauses): saint 2 stops at turn 0 / -48, windows 53.65-54.99 and 81.32-95.97 = r8, same heads.
+    Part 1: 1 stop at 0/-15/-30/-45/-48 (-45: 59.75-69.73 = r8).
+  Front r8 vs r9 (r8_diff.py, 900x1300, el 0): yaw 0 / +35 / -35 / +60 / -60 = 0 / 0 / 1 / 0 / 3 px, all above z 30. NOT 0:
+    single pixels at seams on the right loop (43.1,11.0,61.1 orange>black; 32.7,-1.1,58.0 black>red; 41.9,13.7,51.2 red>black).
+    el 15: 4 / 0 / 0 / 0 / 3 px (2 px = skin film on the strip's coil top now black at 17.9,10.4,63.4; 1 px pupil re-cut).
+  Colours: work/r9_keep_look.py puts the r8 colour back on every face that changed part where the part can print it
+    (exact triangle lookup). Left: 28.2 mm2 on part 1 that was skin/red on the saint in r8 and is now black (22.7) or orange
+    (5.5): r7_post, as r8. 11.9 mm2 of it is seen from yaw -90..90 x el -15..45 (r8: 2.8), mostly from above/side into the
+    pockets; in the owner's views it is the pixels above. No skin/red on part 1.
+  Bodies: saint 1 body + 6 zero-volume crumbs (r8: 1 + 4), part 1 one body.
+FAILED / DROPPED in r9 (numbers):
+  v1 hard = every saint-seed face seen from yaw -90..90, el -15..45; r8 conflict nodes fixed: shallow joint 1163 -> 965 only.
+  v2 same with el <= 15: 966 (the pocket floors are seen from the side).
+  v3 only seen skin/red/white hard, orange cheap: 643, but 67 mm2 SEEN robe and 163 mm2 SEEN loop black went to part 1.
+  v4 every seen face hard on its r8 side, one node per cell, 297 seam nodes frozen: 766; saint thin 197.8 -> 120.9, coil-top
+     shelves stay (left 20.4, strip 18.9 mm2): a seen coil front on part 1 under a seen skin film on the coil top leaves no
+     room for a thick wall in a y heightfield. 12.7 mm2 seen skin/red slipped to part 1.
+  v5 (4-node bounds, old rule) stopped at 3 min to run v6.
+  keep_look v1 (nearest r8 face CENTRE): wrong colour next to colour edges for cut faces; replaced by the triangle lookup.
+OPEN: ONE thin cap is left on the saint: x 15.6-19.1, y 0.6-10.1, z 60.6-63.9, 8.6 mm2 (skin + black), up to ~1 mm thick
+  (r9_loop_sections.png, x 16.13: the joint still runs flat at z 62.7-63.0 under the coil top). Cause: the skin film on that
+  coil top is SEEN at el 15 (hard on the saint) and the coil front below it stays part 1. Next: recolour that film black
+  first (it is coil), or make it soft, then re-solve (2 px at el 15 already changed there).
+  Also open: seam wedges (above); 4 px front; the pot cap row; 362 nodes sit at the y cap (17 mm) of the solver: the cut has no
+  cost for depth in solid, add a small |h - h0| term if that matters.

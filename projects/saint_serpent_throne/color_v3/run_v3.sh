@@ -60,3 +60,10 @@ $PY ../../../../scripts/qa/glue_fit.py r8g_saint.npz r8g_part1.npz r8g_pot.npz -
 $PY r8_diff.py r7g_saint.npz r7g_part1.npz r5_pot.npz r8g_saint.npz r8g_part1.npz r8g_pot.npz r8_diff_final.json
 TAG=r8 $PY r5_renders.py r8g saint,part1,pot "[0,-10.3,115.6]" "[2,-14.3,58.1]"
 # experiments (not in the delivered parts): r8_thin.py (node targets), r8_open.py (thin-shelf transfer / thicken; undercuts)
+# r9 (renders only): loop-zone joint as a minimum cut (scripts/joint_minwall.py); see NOTES_v3 r9
+$PY r6_split.py b8r9                 # state dump r9_state.npz + r6b8r9_saint/serpent (= r8 rebuilt)
+$PY r9_joint.py                      # r9_h.npy (2 x 2.5 M nodes, ~10 min, 1.2 GB)
+bash r9_run.sh all                   # split with R9_H, r8 post chain, keep_look, pot re-carve, walls, scan, glue_fit, front diff
+TAG=r9 $PY r5_renders.py r9g saint,part1,pot "[0,-10.3,115.6]" "[2,-14.3,58.1]"
+$PY r9_sections.py ../renders/r9_loop_sections.png 22.13,16.13,-25.13 r7:r7g_saint.npz:r7g_part1.npz r8:r8g_saint.npz:r8g_part1.npz r9:r9g_saint.npz:r9g_part1.npz
+$PY r9_walls.py r9_walls_r8.json r8saint:r8g_saint.npz r8part1:r8g_part1.npz ; $PY r9_fixes.py
