@@ -24,3 +24,11 @@ Gates (groom): face_gate FAIL 8 printable of 15 (r3d 10 of 15); clay_check HOLD 
 offcrease 15.25 mm (13; on the face only the brow L edge 1.275 mm, both r3d eye rows gone); eye_rules FAIL 4 rows (r3d 6):
 lash width now PASS (p05 0.54 / 0.44 mm); iris d/W 0.756/0.753 and white sides 0 are measured against the checker's own
 opening W 3.14/3.30 = the cornea dome (the r3c/r3d mistake), not the sculpted almond (5.35/4.98 mm, trace sheet).
+~20:55 face_gate corner wedges left: viewer-left eye INNER 0.373 mm2 (r3d 0.713) and viewer-right eye outer 0.141 (r3d 0.516);
+r3d's other two (0.273, 0.486) are gone.  The 0.373 wedge is the taper between the white tip (~0.3 mm tall) and where the
+two lid lines meet ~0.4-0.5 mm further on (renders/r3e_corner_wedges.jpg): narrower than the 0.4 mm nozzle.
+TRIED, NOT ADOPTED: shared face_features.eye_corners fill (fill only, length 0; tools/e4_corners.py, work/g_k2.npz,
+1,360 faces skin -> white, 1.02 mm2): it reaches the corner but leaves white flecks on the lower-lid edge and skin dots in
+the new white (renders/r3e_corner_fill_tried.jpg) = white on the lid outside the eye.  face_features.py --parts corners
+as a CLI also re-cuts every colour edge on the face (110 k faces repainted): never run it for a corner-only fix.
+Installed part stays the r3e-a groom (eyes + chin).
