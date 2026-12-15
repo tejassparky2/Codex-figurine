@@ -104,6 +104,23 @@ def find_faces(RD, E, P, rgb, det, mp, log=print):
 
 PROTECT_BROWS = True   # brows keep their smooth texture shape: clay_snap chased the strand valleys of sculpted brows (mala, teal: ragged)
 GATES = {}          # tag -> ("dark", L_skin, min_dL) | ("hair"|"skin", proto_skin, proto_hair): per-face texture test at lift time
+BROW_FACING = -0.45  # brows are lifted only on faces whose smoothed normal faces the view this much (--brow-facing)
+KEEP = None         # bool per face of the mesh being painted: faces that no step may repaint (--keep-labels / --keep-mask)
+
+
+def restore_keep(L_out, L_in, parent, keep_in, keep_ids=()):
+    """--keep-labels / --keep-mask, applied LAST (after clay_snap and edge_cut): every output face whose parent in IN is
+    kept gets its IN label back, and no other face may carry a kept label it did not have in IN.  So jewellery, bindi
+    and sindoor stay exactly as in IN, triangle for triangle (saree bride 2026-12-15: the face step on the first-pass
+    paint lost the bindi and turned the nath to skin).  -> (new labels, number of faces restored)"""
+    L_out = np.asarray(L_out).copy()
+    Lp = np.asarray(L_in)[parent]
+    kp = np.asarray(keep_in, bool)[parent]
+    bad = (kp & (L_out != Lp))
+    if len(keep_ids):
+        bad |= (~kp & np.isin(L_out, list(keep_ids)) & (L_out != Lp))
+    L_out[bad] = Lp[bad]
+    return L_out, int(bad.sum())
 
 
 def _gate(tag, labf, idx):
@@ -351,7 +368,20 @@ def design_face(img, lab_img, ok, L, ppm, K, style, parts, a, rep):
                 band, t_mm = _brow_band(blob, L[BROW[side]], ppm, max(a.min_w, a.brow_w * iod_px / ppm), 0.15 * iod_px / ppm)
                 if band is not None:
                     blob = band; src += f"; designed band {t_mm:.2f} mm thick"
+            gap_mm = getattr(a, "brow_hair_gap", 0.0)
+            if gap_mm > 0:
+                # the brow tail ends BEFORE the hair, with skin between (owner circles, saree bride 2026-12-15: brow tails
+                # ran into the temple hair as ragged black pieces)
+                labh, nh = ndi.label(ok & (lab_img == bk))
+                if nh:
+                    big = np.flatnonzero(np.bincount(labh.ravel())[1:] >= (3.0 * ppm) ** 2) + 1
+                    hb = np.isin(labh, big) & ~ndi.binary_dilation(poly, iterations=max(int(0.02 * iod_px), 1))
+                    hgap = ndi.binary_dilation(hb, iterations=max(int(round(gap_mm * ppm)), 1))
+                    blob = _largest(blob & ~hgap, must=poly) if (blob & ~hgap).any() else blob
+                    src += f"; >= {gap_mm} mm from the hair"
             blob = _smooth(ndi.binary_fill_holes(blob), sig, a.min_w * ppm) & ok
+            if gap_mm > 0 and nh:
+                blob &= ~ndi.binary_dilation(hb, iterations=max(int(round(0.6 * gap_mm * ppm)), 1))
             GATES.pop(f"brow_{side}", None)       # no per-triangle darkness test (it shredded strand brows); _lift keeps
             #                                       brows off faces that are edge-on to the camera instead
             out.append((blob, bk, f"brow_{side}"))
@@ -400,11 +430,13 @@ def _lift(P, fr, ids, ok, shapes, L_new, protect, depth, labf=None, guard=None):
                 wgt = ndi.gaussian_filter(ok.astype(float), 0.3 * fr["ppm"]) if "ppm" in fr else None
                 sgm = 0.3 * (fr["ppm"] if "ppm" in fr else ids.shape[1] / (2 * fr["half_w"]))
                 facing = ndi.gaussian_filter(fimg, sgm) / np.maximum(ndi.gaussian_filter(ok.astype(float), sgm), 1e-6)
-            mask = mask & (facing < -0.45)
+            mask = mask & (facing < BROW_FACING)
         hit = mask[px[:, 1], px[:, 0]]
         hit[hit] = _gate(tag, labf, cand[hit])
         if guard is not None:
             hit &= ~guard[cand]
+        if KEEP is not None:
+            hit &= ~KEEP[cand]
         if protect is not None and tag.startswith("hairline"):
             hit &= ~protect[cand]
         L_new[cand[hit]] = lab; n += int(hit.sum())
@@ -455,6 +487,10 @@ def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth
             report["faces"].append(dict(at=f["p"].tolist(), status="landmarks not found at zoom")); log(f"  face {i}: landmarks not found at zoom"); continue
         img, ids, fr, Lm, yaw = got
         ok = ids >= 0
+        if getattr(a, "flat_texture", False):
+            # design from the texture itself, not the shaded render: shading darkened the oblique temple, and the brow
+            # darkness test then grew the brow tail down the temple (saree bride 2026-12-15)
+            img = np.full(ids.shape + (3,), 235, np.uint8); img[ok] = np.clip(rgb[ids[ok]], 0, 255).astype(np.uint8)
         lab_img = np.where(ok, L_new[np.clip(ids, 0, None)], -1)
         rep = dict(at=[round(float(x), 2) for x in f["p"]], iod_mm=round(f["iod"], 2), view_yaw=yaw)
         K = dict(K0)
@@ -464,6 +500,8 @@ def run(P, rgb, names, style="semi_real", parts=("hair", "brows", "eyes", "teeth
             for dy in (-45, 45):
                 img2, ids2, fr2 = _tex_render(RD, E, P, rgb, RD.view_dir(yaw + dy, 0), fr["centre"], fr["half_w"], fr["half_h"], ppm)
                 ok2 = ids2 >= 0
+                if getattr(a, "flat_texture", False):
+                    img2 = np.full(ids2.shape + (3,), 235, np.uint8); img2[ok2] = np.clip(rgb[ids2[ok2]], 0, 255).astype(np.uint8)
                 lab2 = np.where(ok2, L_new[np.clip(ids2, 0, None)], -1)
                 Lab2 = colorspace.srgb_to_lab(img2.reshape(-1, 3)).astype(np.float64).reshape(img2.shape)
                 prot2 = np.zeros(ids2.shape, bool); prot2[ok2] = protect[ids2[ok2]]
@@ -526,6 +564,7 @@ def prerefine(inp, tmp, a, log=print):
     keep[vk] = V.astype(z[vk].dtype); keep[fk] = F.astype(z[fk].dtype)
     if "parent" not in z.files:
         keep["parent"] = par
+    a.refine_parent = par                                        # refined face -> IN face (for --keep-*)
     np.savez(tmp, **keep)
     log(f"  refined the faces: {n0} -> {len(F)} triangles (edges > {a.refine_edge} mm within {a.refine_reach} eye distances)")
     return tmp
@@ -557,18 +596,43 @@ def main(argv=None):
     ap.add_argument("--refine-levels", type=int, default=2); ap.add_argument("--refine-reach", type=float, default=1.7)
     ap.add_argument("--report"); ap.add_argument("--debug")
     ap.add_argument("--brow-clay", action="store_true", help="let clay_snap move the brow edge to the clay pad (smooth pads only)")
+    ap.add_argument("--flat-texture", action="store_true", help="design brows/lashes/hairline from the unshaded texture (no view shading)")
+    ap.add_argument("--brow-facing", type=float, default=-0.45, help="brows only on faces facing the view at least this "
+                    "(smoothed normal . view dir); -0.15 keeps the brow tail whole where the temple turns away")
+    ap.add_argument("--brow-hair-gap", type=float, default=0.0, help="mm of skin kept between a brow and the hair (0 = off)")
+    ap.add_argument("--snap-reach", type=float, default=0.9, help="clay_snap: an edge may move this far (mm) to reach a valley")
+    ap.add_argument("--snap-min-valley", type=float, default=0.6, help="clay_snap moves a colour pair only if this share of its new edge is on a valley")
+    ap.add_argument("--keep-labels", help="comma list of palette names (e.g. gold,red,green) whose faces stay EXACTLY as in "
+                    "IN: jewellery, bindi, sindoor.  No step paints them, none paints into them; restored by parent at the end")
+    ap.add_argument("--keep-mask", help=".npy, bool per IN face: these faces stay exactly as in IN")
+    ap.add_argument("--keep-ring", type=float, default=0.4, help="mm: clay_snap / edge_cut leave faces this near kept faces alone")
     a = ap.parse_args(argv)
-    global PROTECT_BROWS
+    global PROTECT_BROWS, KEEP, BROW_FACING
+    BROW_FACING = a.brow_facing
     PROTECT_BROWS = not a.brow_clay
     import clay_parts as CP
     from qa_az.core import Palette
     t0 = time.time()
     names = list(Palette.parse(a.palette).names)
+    z_in = np.load(a.inp)
+    lk_in = [k for k in z_in.files if k.lower() == "l"][0]
+    L_in = z_in[lk_in].astype(np.int64); n_in = len(L_in)
+    keep_ids = [names.index(n) for n in a.keep_labels.split(",")] if a.keep_labels else []
+    keep_in = np.isin(L_in, keep_ids) if keep_ids else np.zeros(n_in, bool)
+    if a.keep_mask:
+        km = np.load(a.keep_mask).astype(bool)
+        if len(km) != n_in:
+            raise SystemExit(f"face_features: --keep-mask has {len(km)} faces, IN has {n_in}")
+        keep_in |= km
+    z_in.close()
     tmp = None
+    a.refine_parent = None
     if a.refine_edge > 0:
         tmp = prerefine(a.inp, str(a.out) + ".refined.tmp.npz", a)
         if tmp:
             a.inp = tmp
+    par_in = a.refine_parent if a.refine_parent is not None else np.arange(n_in)
+    KEEP = keep_in[par_in] if keep_in.any() else None
     P = CP.load_part(a.inp)
     z = np.load(a.inp)
     rgb = (z["frgb"] if "frgb" in z.files else z["rgb"]).astype(np.float64)
@@ -586,6 +650,15 @@ def main(argv=None):
         zone = np.zeros(len(F_), bool)
         for f in faces:
             zone |= np.linalg.norm(P.cent - np.asarray(f["at"]), axis=1) < a.face_reach * f["iod_mm"]
+        if KEEP is not None and KEEP.any():
+            # kept faces and a ring round them are not snapped or cut (restore_keep makes it exact afterwards)
+            from scipy.spatial import cKDTree
+            kz = np.flatnonzero(KEEP & zone)
+            if len(kz):
+                zi = np.flatnonzero(zone)
+                d_, _ = cKDTree(P.cent[kz]).query(P.cent[zi], distance_upper_bound=a.keep_ring)
+                zone[zi[np.isfinite(d_)]] = False
+            zone &= ~KEEP
         L = L.astype(np.int64)
         if not a.no_clay_snap:
             # designed shapes (iris, lash, catchlight, teeth outline) have no clay line: nothing within 1 mm of them is
@@ -593,7 +666,7 @@ def main(argv=None):
             from scipy.spatial import cKDTree
             pr = np.flatnonzero(protect & zone)
             near = np.isfinite(cKDTree(P.cent[pr]).query(P.cent, distance_upper_bound=1.0)[0]) if len(pr) else np.zeros(len(F_), bool)
-            L, srep = CS.snap_region(V_, F_, L, zone & ~near)
+            L, srep = CS.snap_region(V_, F_, L, zone & ~near, min_valley=a.snap_min_valley, reach=a.snap_reach)
             sk, wh = names.index("skin"), names.index("white")
             if near.any():
                 L, srep2 = CS.snap_region(V_, F_, L, zone & near & ~protect & np.isin(L, (sk, wh)), pairs={tuple(sorted((sk, wh)))}, reach=0.5)
@@ -613,7 +686,15 @@ def main(argv=None):
             vk = "v" if "v" in z.files else "vertices"; fk = "f" if "f" in z.files else "faces"
             keep[vk] = V2.astype(z[vk].dtype); keep[fk] = F2.astype(z[fk].dtype); keep[lk] = L2.astype(z[lk].dtype)
             keep["parent"] = z["parent"][par] if "parent" in z.files and len(z["parent"]) == nF else par
+            par_in = par_in[par]
             rep["faces_out"] = int(len(F2))
+    if keep_in.any():
+        lk2 = [k for k in keep if k.lower() == "l"][0]
+        Lr, nres = restore_keep(keep[lk2].astype(np.int64), L_in, par_in, keep_in, keep_ids)
+        keep[lk2] = Lr.astype(keep[lk2].dtype)
+        keep["protect"] = keep["protect"].astype(bool) | keep_in[par_in]
+        rep["keep"] = dict(labels=a.keep_labels, in_faces=int(keep_in.sum()), restored_faces=nres)
+        print(f"  keep: {int(keep_in.sum())} IN faces kept exactly; {nres} output faces restored")
     np.savez(a.out, **keep)
     if tmp:
         z.close(); Path(tmp).unlink(missing_ok=True)

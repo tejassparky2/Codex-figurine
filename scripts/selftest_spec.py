@@ -214,6 +214,14 @@ def main():
     fr2 = np.zeros(len(Fc), bool)
     V3, F3, L3, par3 = EC.cut_region(Vc, Fc, Lc, fr2, log=quiet)
     check("edge_cut: nothing free = nothing changes", len(F3) == len(Fc) and (L3 == Lc).all())
+    # face_features --keep-labels: kept faces come back exactly (by parent); nothing else may take a kept label
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "auto"))
+    import face_features as FFK
+    L_in = np.array([0, 3, 5, 1, 0]); par = np.array([0, 1, 1, 2, 3, 4, 4]); keep_in = np.isin(L_in, [3, 5])
+    L_out = np.array([1, 0, 3, 0, 1, 3, 0])       # face 1 lost gold, face 4 took gold, face 0 skin->black (allowed)
+    Lr, n = FFK.restore_keep(L_out, L_in, par, keep_in, [3, 5])
+    check("face_features --keep-labels: jewellery restored exactly, no new jewellery colour, other changes kept",
+          Lr.tolist() == [1, 3, 3, 5, 1, 0, 0] and n == 3, f"({Lr.tolist()}, {n} restored)")
     print(f"selftest_spec: {N_OK} passed, {N_BAD} failed")
     return 1 if N_BAD else 0
 

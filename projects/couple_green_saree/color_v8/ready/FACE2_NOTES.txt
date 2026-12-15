@@ -1,0 +1,57 @@
+FACE2: green-saree BRIDE, face round 2 (worker, 2026-12-15 13:32 -> ~14:40; coordinator box 45 min from 13:57)
+Start   color_v8/ready/final/bride_clean.npz (+ frgb from projects/_perfect_colour_review/cache/saree_bride.npz: same
+        mesh, f equal, v diff 0, l equal) -> face2/in.npz
+Output  color_v8/ready/final/bride_face2.npz  (keys v f l cap parent protect; parent -> bride_clean faces)
+        bride_clean.npz untouched.  Groom untouched.
+
+WHAT CHANGED (vs bride_clean, all inside the face zone -6.13,43.16,-22.55,6.70,149.5,198.9; 0 mm2 outside)
+  brows: the full texture brow, inner end to tail, one solid shape per side ........ skin->black 2.55, black->skin 0.16 mm2
+    right brow (x < face centre) = the clay-pad brow (face_features --brow-clay = clay_snap on the brow): it follows the
+    sculpted brow ridge to the end of the tail; left brow = the texture brow (--brow-clay broke it: holes, inner half
+    lost); brow majority filter r 0.18 mm, specks < 0.08 mm2, two edge_cut passes.  Tails end before the hair
+    (--brow-hair-gap 0.35).  Renders: renders/bride_f2_face_y{0,-35,35,-60,60}.jpg.
+  eyes: accepted eyes kept; corner step (face2/eyes_clay.grow_white) added only 83 + 22 faces (0.03 mm2 white):
+    the 4 lower corner wedges the owner circled are NOT fixed (renders/bride_f2_eyecorners.jpg).
+  hairline: accepted hairline kept (only edge_cut smoothing, 0.35 mm2 incl. brow-zone rest).  NOT fixed.
+  bindi, sindoor, nath + chain, earrings, tikka, necklace, all gold/red/green: 0.0000 mm2 changed (--keep-labels).
+
+CHECKS (face2/checks_face2.json, checks.py)
+  topology   open edges 0, non-manifold 0, 1 body (bride_clean the same); faces 1,656,048 -> 2,232,202
+  geometry   old vertices moved 0.0 mm; every new vertex on its parent triangle (plane distance 2.2e-14 mm,
+             min barycentric -4e-8); area 27930.1168 mm2 in and out
+  glue_fit   vs glasses/g_D.npz (printed groom): PASS, overlap 0.08 mm3 (face2/glue_fit_face2.json)
+  pause plan at turn +15 / tilt -15: white 172.06-173.44 (>= 171.43 OK), gold max 170.79 (<= 171.43 OK),
+             black min 156.07 (>= 153.50 OK); identical to bride_clean apart from white max +0.01
+  wrong_colour (island,strand,jagged; face circle r 12 mm): bride_clean 6 strands + 2 islands printable (the designed
+             brows / lashes / bindi), 20 jagged sub-res; face2 (brows+eyes version) the same 6 + 2, 25 jagged sub-res.
+  colour_cleanup.py specks: NOT run (needs the job cleanup.json + person map; compose.py flips enclosed specks < 0.08 mm2
+             inside the face zone instead: 158 pieces, 0.04 mm2).
+  selftest_spec 33/33 (new: --keep-labels case).
+
+TRIED AND REJECTED (numbers)
+  r1 face_features defaults + keep: brow tails grew down the temple into the hair (view shading darkened the temple);
+     skin|hair snap refused by the guard (on a valley 10 % -> 53 % < 60 %).
+  r2 --flat-texture --brow-hair-gap 0.35 --snap-min-valley 0.5: hairline snapped (10 -> 61 % on a valley, 11.0 mm2 ->
+     skin, 17.2 -> hair) but the pale rim stays at the parting and both temples and new notches appear at the right
+     temple (renders face2/hl_cmp.jpg); face-step eyes: ragged white wedges at the inner corners at yaw +-35 (worse than
+     accepted) -> eyes and hairline reverted to accepted.
+  r3 --brow-facing -0.15: tails as ragged strands down the temple.
+  A2/A3 hair band 2.0 / snap reach 1.6: 16-21 mm2 hair -> skin, pale rim kept, worse at the left brow.
+  eyes_clay.opening (grey closing recess): the eyeball is convex, found the lid fold instead.  Valley-loop flood: the
+     loop does not close at the corners (opening 1.6-2.0 mm2, white shrank).  grow_white without the eye hull: white ran
+     down the tear trough; with the hull: 105 faces, no visible change.
+
+OPEN (owner targets of this round)
+  1 HAIRLINE pale rim (parting -> both temples): not fixed.  Measured: clay valley at the hair foot is clear in
+    clay_lines (sigma 0.12); clay_snap within 0.9-1.6 mm reaches 56-61 % only.  Next: a per-face height-above-skull test
+    (hair wall = raised above a smooth skull fit) or snap with the valley as a hard boundary, then a temple-only render.
+  2 LOWER EYE CORNERS x4: not fixed.  The clay curvature (sigma 0.12) shows each opening as a convex eyeball inside a
+    blue lid-margin valley loop with red lid-rim ridges outside (face2/eyes_kappa.jpg); the loop is open at the corners.
+    Next: close the opening between the ends of the upper and lower lid ridges (chord), fill white up to the ridges.
+  3 Brow edges carry sub-0.1 mm fringe at 110 px/mm (below print resolution).
+
+FILES  face2/compose.py (A/B composition + eyes + specks + cut + keep + zone revert), face2/eyes_clay.py, face2/hz.py
+       (lit close-ups), face2/checks.py, face2/grid.py.  Commands: face2/*.log, face2/nc_*.json.
+       final = compose.py face2 face2/f_Anh.npz 0.08 nc_Anh, with
+       nc_Anh = face_features in.npz --keep-labels gold,red,green --flat-texture --brow-hair-gap 0.35 --parts brows,eyes
+                --no-clay-snap --no-cut;  nc_B = the same with --parts hair,brows,eyes,teeth --snap-min-valley 0.5 --brow-clay.
