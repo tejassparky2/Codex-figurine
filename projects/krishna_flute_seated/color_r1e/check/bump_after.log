@@ -1,0 +1,31 @@
+C:\Users\tejas\Documents\figurines\scripts\qa\bump_gate.py:192: RuntimeWarning: Mean of empty slice
+  sm = np.array([np.nanmean(tau[q]) if len(q) else np.nan for q in cKDTree(X).query_ball_point(X, 0.5)]) if len(X) < 60000 else tau
+  clay_parts: 1864278 faces, crease edges 0.123, band faces 0.393, 7795 raw -> 2706 parts, 3.5 s
+  bumps: 484 of 2706 clay parts; {'skin': 11, 'black': 31, 'white': 0, 'gold': 344, 'yellow': 63, 'green': 35}
+    majority black: {'bumps_with_minority': 11, 'printable': 8, 'minority_mm2': 29.396}
+    majority gold: {'bumps_with_minority': 14, 'printable': 14, 'minority_mm2': 61.101}
+    majority skin: {'bumps_with_minority': 9, 'printable': 5, 'minority_mm2': 5.799}
+    majority yellow: {'bumps_with_minority': 24, 'printable': 12, 'minority_mm2': 48.097}
+    majority green: {'bumps_with_minority': 4, 'printable': 4, 'minority_mm2': 12.782}
+  edge skin|black: {'length_mm': 593.6, 'tau_p50': 1.267, 'tau_p90': 2.37, 'rough_share': 0.481, 'rough_mm': 276.0, 'printable': True}
+  edge skin|white: {'length_mm': 22.8, 'tau_p50': 1.461, 'tau_p90': 3.921, 'rough_share': 0.647, 'rough_mm': 12.8, 'printable': True}
+  edge skin|gold: {'length_mm': 791.3, 'tau_p50': 1.163, 'tau_p90': 1.583, 'rough_share': 0.327, 'rough_mm': 255.0, 'printable': False}
+  edge skin|yellow: {'length_mm': 398.2, 'tau_p50': 1.17, 'tau_p90': 1.705, 'rough_share': 0.337, 'rough_mm': 129.5, 'printable': False}
+  edge skin|green: {'length_mm': 391.3, 'tau_p50': 1.162, 'tau_p90': 1.834, 'rough_share': 0.341, 'rough_mm': 127.3, 'printable': False}
+  edge black|white: {'length_mm': 35.8, 'tau_p50': 1.68, 'tau_p90': 2.572, 'rough_share': 0.773, 'rough_mm': 16.0, 'printable': True}
+  edge black|gold: {'length_mm': 510.5, 'tau_p50': 1.215, 'tau_p90': 1.87, 'rough_share': 0.414, 'rough_mm': 209.5, 'printable': True}
+  edge black|green: {'length_mm': 115.0, 'tau_p50': 1.289, 'tau_p90': 2.536, 'rough_share': 0.568, 'rough_mm': 64.0, 'printable': True}
+  edge gold|yellow: {'length_mm': 375.2, 'tau_p50': 1.195, 'tau_p90': 2.06, 'rough_share': 0.53, 'rough_mm': 187.3, 'printable': True}
+  edge gold|green: {'length_mm': 483.9, 'tau_p50': 1.262, 'tau_p90': 2.138, 'rough_share': 0.557, 'rough_mm': 261.7, 'printable': True}
+  edge yellow|green: {'length_mm': 526.8, 'tau_p50': 1.174, 'tau_p90': 1.745, 'rough_share': 0.32, 'rough_mm': 156.0, 'printable': False}
+  edge hairline (skin|hair body): {'length_mm': 449.5, 'tau_p50': 1.243, 'tau_p90': 1.976, 'rough_share': 0.414, 'rough_mm': 181.4, 'printable': True}
+  edge skin|black inside bumps: {'length_mm': 40.7, 'tau_p50': 1.166, 'tau_p90': 2.424, 'rough_share': 0.365, 'rough_mm': 14.8, 'printable': True}
+  edge skin|gold inside bumps: {'length_mm': 22.3, 'tau_p50': 1.131, 'tau_p90': 1.455, 'rough_share': 0.371, 'rough_mm': 8.1, 'printable': True}
+  edge skin|yellow inside bumps: {'length_mm': 22.0, 'tau_p50': 1.194, 'tau_p90': 1.609, 'rough_share': 0.34, 'rough_mm': 7.2, 'printable': False}
+  edge skin|green inside bumps: {'length_mm': 19.4, 'tau_p50': 1.17, 'tau_p90': 1.698, 'rough_share': 0.455, 'rough_mm': 8.8, 'printable': True}
+  edge black|gold inside bumps: {'length_mm': 42.8, 'tau_p50': 1.203, 'tau_p90': 1.604, 'rough_share': 0.37, 'rough_mm': 15.6, 'printable': True}
+  edge black|green inside bumps: {'length_mm': 2.8, 'tau_p50': 1.097, 'tau_p90': 1.694, 'rough_share': 0.279, 'rough_mm': 0.8, 'printable': False}
+  edge gold|yellow inside bumps: {'length_mm': 106.9, 'tau_p50': 1.124, 'tau_p90': 1.565, 'rough_share': 0.282, 'rough_mm': 30.0, 'printable': False}
+  edge gold|green inside bumps: {'length_mm': 68.1, 'tau_p50': 1.315, 'tau_p90': 1.91, 'rough_share': 0.625, 'rough_mm': 42.1, 'printable': True}
+  edge yellow|green inside bumps: {'length_mm': 67.7, 'tau_p50': 1.153, 'tau_p90': 1.784, 'rough_share': 0.364, 'rough_mm': 24.4, 'printable': True}
+bump_gate FAIL: 149 printable findings in 8.2 s

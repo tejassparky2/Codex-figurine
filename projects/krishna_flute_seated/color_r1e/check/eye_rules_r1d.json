@@ -1,0 +1,157 @@
+{
+ "measure": {
+  "l": {
+   "W_mm": 1.115,
+   "interior_mm2": 0.081,
+   "iris_d_mm": 0.25,
+   "iris_d_over_W": 0.224,
+   "iris_hidden_pct": 0.0,
+   "white_above_iris_mm2": 0.0,
+   "white_sides_mm": [
+    0.0,
+    0.0
+   ],
+   "catchlight_mm2": 0.0,
+   "painted_W_mm": 0.375,
+   "lash_holes_mm2": 0.0006,
+   "lash_cover": 1.0,
+   "lash_w_min_p05_mm": 0.231,
+   "lash_w_mean_mm": 0.283
+  },
+  "r": {
+   "W_mm": 1.027,
+   "interior_mm2": 0.017,
+   "iris_d_mm": 0.3,
+   "iris_d_over_W": 0.292,
+   "iris_hidden_pct": 29.2,
+   "white_above_iris_mm2": 0.0,
+   "white_sides_mm": [
+    0.0,
+    0.0
+   ],
+   "catchlight_mm2": 0.0,
+   "painted_W_mm": 0.287,
+   "lash_holes_mm2": 0.0,
+   "lash_cover": 1.0,
+   "lash_w_min_p05_mm": 0.48,
+   "lash_w_mean_mm": 0.494
+  }
+ },
+ "rows": [
+  [
+   "l iris d/W",
+   "0.224",
+   "FAIL",
+   "0.40-0.50"
+  ],
+  [
+   "l iris hidden %",
+   "0.0",
+   "FAIL",
+   ">= 10"
+  ],
+  [
+   "l white above iris mm2",
+   "0.0",
+   "PASS",
+   "<= 0.02"
+  ],
+  [
+   "l catchlight mm2",
+   "0.0",
+   "PASS",
+   "none (semi_real)"
+  ],
+  [
+   "l white sides mm",
+   "[0.0, 0.0]",
+   "FAIL",
+   "both >= 0.2"
+  ],
+  [
+   "l lash cover",
+   "1.0",
+   "PASS",
+   ">= 0.95"
+  ],
+  [
+   "l lash holes mm2",
+   "0.0006",
+   "PASS",
+   "<= 0.01"
+  ],
+  [
+   "l lash width min(p05)/mean mm",
+   "[0.231, 0.283]",
+   "FAIL",
+   "min >= 0.38"
+  ],
+  [
+   "r iris d/W",
+   "0.292",
+   "FAIL",
+   "0.40-0.50"
+  ],
+  [
+   "r iris hidden %",
+   "29.2",
+   "PASS",
+   ">= 10"
+  ],
+  [
+   "r white above iris mm2",
+   "0.0",
+   "PASS",
+   "<= 0.02"
+  ],
+  [
+   "r catchlight mm2",
+   "0.0",
+   "PASS",
+   "none (semi_real)"
+  ],
+  [
+   "r white sides mm",
+   "[0.0, 0.0]",
+   "FAIL",
+   "both >= 0.2"
+  ],
+  [
+   "r lash cover",
+   "1.0",
+   "PASS",
+   ">= 0.95"
+  ],
+  [
+   "r lash holes mm2",
+   "0.0",
+   "PASS",
+   "<= 0.01"
+  ],
+  [
+   "r lash width min(p05)/mean mm",
+   "[0.48, 0.494]",
+   "PASS",
+   "min >= 0.38"
+  ],
+  [
+   "L/R W_mm",
+   "[1.115, 1.027]",
+   "PASS",
+   "within 15 %"
+  ],
+  [
+   "L/R iris_d_mm",
+   "[0.25, 0.3]",
+   "FAIL",
+   "within 15 %"
+  ],
+  [
+   "L/R lash_w_mean_mm",
+   "[0.283, 0.494]",
+   "FAIL",
+   "within 15 %"
+  ]
+ ],
+ "fail": 8
+}

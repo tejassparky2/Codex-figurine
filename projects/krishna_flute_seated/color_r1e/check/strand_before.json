@@ -1,0 +1,144 @@
+{
+ "beads": 469,
+ "findings": [
+  {
+   "type": "strand_colour_run",
+   "chain_colour": "gold",
+   "chain_beads": 33,
+   "run_colour": [
+    "yellow"
+   ],
+   "run_beads": 2,
+   "where": "inside",
+   "at": [
+    -7.48,
+    -4.36,
+    36.04
+   ],
+   "parts": [
+    1039,
+    1143
+   ],
+   "run_mm2": 43.658,
+   "printable": true
+  },
+  {
+   "type": "strand_colour_switch",
+   "chain_beads": 13,
+   "runs": [
+    "black",
+    "gold",
+    "green"
+   ],
+   "at": [
+    -10.55,
+    -0.33,
+    58.34
+   ],
+   "parts": [
+    785,
+    870,
+    754,
+    724,
+    725,
+    727,
+    914,
+    1020,
+    1024,
+    1019,
+    928,
+    927,
+    926
+   ],
+   "printable": true,
+   "fix": "--set X,Y,Z=COLOUR:chain (art decides the strand colour)"
+  },
+  {
+   "type": "strand_colour_run",
+   "chain_colour": "gold",
+   "chain_beads": 9,
+   "run_colour": [
+    "skin"
+   ],
+   "run_beads": 1,
+   "where": "end",
+   "at": [
+    -11.66,
+    4.8,
+    66.52
+   ],
+   "parts": [
+    869
+   ],
+   "run_mm2": 2.247,
+   "printable": true
+  },
+  {
+   "type": "strand_colour_run",
+   "chain_colour": "gold",
+   "chain_beads": 6,
+   "run_colour": [
+    "black"
+   ],
+   "run_beads": 1,
+   "where": "end",
+   "at": [
+    8.32,
+    0.44,
+    111.39
+   ],
+   "parts": [
+    1996
+   ],
+   "run_mm2": 4.629,
+   "printable": true
+  },
+  {
+   "type": "strand_colour_run",
+   "chain_colour": "gold",
+   "chain_beads": 8,
+   "run_colour": [
+    "green"
+   ],
+   "run_beads": 2,
+   "where": "inside",
+   "at": [
+    9.24,
+    4.08,
+    66.7
+   ],
+   "parts": [
+    2016,
+    2017
+   ],
+   "run_mm2": 9.95,
+   "printable": true
+  },
+  {
+   "type": "strand_colour_switch",
+   "chain_beads": 7,
+   "runs": [
+    "gold",
+    "green",
+    "gold"
+   ],
+   "at": [
+    12.34,
+    4.06,
+    65.37
+   ],
+   "parts": [
+    2055,
+    2056,
+    2145,
+    2020,
+    2021,
+    2024,
+    2104
+   ],
+   "printable": true,
+   "fix": "--set X,Y,Z=COLOUR:chain (art decides the strand colour)"
+  }
+ ],
+ "result": "FAIL"
+}

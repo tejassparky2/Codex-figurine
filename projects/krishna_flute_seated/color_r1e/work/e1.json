@@ -1,0 +1,82 @@
+{
+ "IRIS_F": 0.45,
+ "HID": 0.17,
+ "LASH": 0.4,
+ "iris_r": 1.284,
+ "W_open": {
+  "eye_l": 5.529,
+  "eye_r": 5.881
+ },
+ "brow_guard_px": {
+  "eye_l": 0,
+  "eye_r": 0
+ },
+ "eye_l": {
+  "cuts": [
+   1049,
+   2042
+  ],
+  "zone_before": {
+   "0": 12.687,
+   "1": 10.022,
+   "2": 6.371
+  },
+  "zone_after": {
+   "0": 13.139,
+   "1": 11.417,
+   "2": 4.524
+  },
+  "iris_centre_ab": [
+   -6.34,
+   -0.03
+  ],
+  "open_top_bot_at_iris": [
+   0.818,
+   -0.757
+  ],
+  "iris_hidden_top_pct": 17.0,
+  "iris_hidden_bottom_pct": 21.7,
+  "white_sides_mm": [
+   1.125,
+   1.125
+  ],
+  "iris_d_over_open_W": 0.464,
+  "white_mm2_2d": 2.54,
+  "iris_mm2_2d": 3.672,
+  "upper_lash_mm2": 2.581
+ },
+ "eye_r": {
+  "cuts": [
+   956,
+   1964
+  ],
+  "zone_before": {
+   "0": 12.441,
+   "1": 9.872,
+   "2": 8.78
+  },
+  "zone_after": {
+   "0": 13.672,
+   "1": 12.195,
+   "2": 5.226
+  },
+  "iris_centre_ab": [
+   6.92,
+   -0.232
+  ],
+  "open_top_bot_at_iris": [
+   0.615,
+   -1.094
+  ],
+  "iris_hidden_top_pct": 17.0,
+  "iris_hidden_bottom_pct": 16.5,
+  "white_sides_mm": [
+   1.062,
+   1.062
+  ],
+  "iris_d_over_open_W": 0.437,
+  "white_mm2_2d": 3.08,
+  "iris_mm2_2d": 3.96,
+  "upper_lash_mm2": 2.79
+ }
+}
