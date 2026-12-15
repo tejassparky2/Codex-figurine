@@ -40,7 +40,15 @@ def main():
                     st = p.stat()
                 except OSError:
                     continue
-                rows.append((rel, st.st_size, time.strftime("%Y-%m-%d", time.localtime(st.st_mtime))))
+                size = st.st_size
+                if rel.endswith(".packed.json"):          # npz_store.py: list the packed mesh under its own name
+                    try:
+                        import json
+                        size = json.loads(p.read_text())["orig_size"]
+                        rel = rel[: -len(".packed.json")]
+                    except Exception:
+                        pass
+                rows.append((rel, size, time.strftime("%Y-%m-%d", time.localtime(st.st_mtime))))
     rows.sort()
     if "--tsv" in __import__("sys").argv:
         with open(R / "docs" / "DATA_MANIFEST.tsv", "w", encoding="utf-8", newline="\n") as fh:

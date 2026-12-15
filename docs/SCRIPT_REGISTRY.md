@@ -24,6 +24,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 |---|---|---|---|
 | Job file, measure, plan, parts, export, gate, base | `scripts/fig.py` (init/validate/measure/plan/parts/export/gate/base) | A | cgs cgr f70 fds ssm tb wtj |
 | Intake (GLB measure, frames, eye/brow uv) | `scripts/intake.py` / `pipeline/intake.py` | A | cgs cgr ssm tb wtj |
+| Storage after each round (lossless dedup of npz/npy) | `scripts/npz_store.py pack projects/<job>` (+ `unpack`, `stats`, `gc`) | A (new 2026-12-15, selftest 10/10) | all jobs |
 | Pause plan + stop count | `scripts/pause_plan.py` (`assign_heads_min_pauses`, `count_stops`) | A | cgs cgr f70 fds ssm |
 | Turn x tilt scan | `projects/couple_gown_sherwani/tools/orient_scan.py` | B | cgs cgr |
 | Mesh decimate to the P3 edge | `scripts/f1/bambu_simplify.py` (Bambu QEC) | C | ssm (Hausdorff p99 0.005 mm) |

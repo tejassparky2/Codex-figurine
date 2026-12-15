@@ -83,3 +83,4 @@
 - [Keep all rounds for training](keep-all-rounds-for-training.md) — owner 2026-12-14: never delete old/rejected rounds, painted files, GLBs; they are ML training data; archive, ask before cleanup
 - [vast.ai GPU rental](vast-ai-gpu-rental.md) — owner account, $8.33 credit (2026-12-14); stages 2/4 only, estimate + OK first, Secure Cloud for customer data, destroy after
 - [Regions + edges are the goal](regions-and-edges-are-the-goal.md) — owner 2026-12-15: colour identity/spool does not matter; colours stay in their region, clean non-jagged edges, face first (lashes, brows, hairline, teeth)
+- [Pack meshes after rounds](pack-meshes-after-rounds.md) — run scripts/npz_store.py pack on the job after every round (lossless dedup, np.load auto-restores); disk hit 99 % on 2026-12-15
