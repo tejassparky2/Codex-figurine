@@ -22,3 +22,15 @@ Chain (repo root): `partmap.py` (prompts `color_r1/prompts.json`, 348 s) -> `too
 - Part map in real use: brown spill 219 mm2 and grey 34 mm2 in the sons' hair, removed by the per-person zones; body edges good.
 - Heights at -45 deg: brown 0.1-25.7, white 54.2-113.0 mm -> 1 pause (brown -> white) should work; not planned with pause_plan yet.
 - NOT run yet: autocheck, B4 sweep, fragile gate (glasses), pause_plan, soles cut, export, slice.
+
+## Print file + base (2026-12-17, owner "Yes do rest")
+Files and numbers: `models/print_ready/PRINT_NOTES.txt`. Scripts in `ready/` (repo root):
+`p1_specks.py` (51 small wrong pieces, 1.07 mm2) -> `deepen_frame.py p2o g2 --label 1 --seed -21.9 -17.4 130 --box -38 -12 -22 -10 119 133
+--front 0 -1 0 --max-thick 2.5 --clear -0.35 --depth 2.0 --depth-level 5` -> `s1_glasses.py p2 g2 g3` (join painted skin, arms thicker
+inward) -> `fig.py soles` -> `d1_light.py s1 d1 2000000` -> `scripts/weld_safe.py d1 w1` -> `r1_ready.sh w1` (export, tilt, supports, blockers, band, slice).
+- Worked: deep rims only on the level stretches (hidden at 0 and +-35 deg), upright stretches 2.0 mm. Weakest free section 0.9 -> 2.05 mm2.
+- Worked: 4.97 -> 2.00 M faces away from colour edges: shape moved <= 0.06 mm, area per colour within 0.04 %.
+- Failed: all rims 3.2 mm deep (goggles at 35 deg); right arm 1.35 mm (1.65 mm2, gate FAIL) and 2.4 mm (black block through the lens).
+- Failed: `compact_paint.py` removes nothing on this mesh (no coplanar stars). Collapse alone left 6 doubled edges in the 3MF: `weld_safe.py` fixed them.
+- autocheck: 376 findings, the big ones looked at and false (grey/black trousers overlap, brows, glasses, belts).
+- Necks: smallest cut 173 mm2 (right man), so only the solid band was added.

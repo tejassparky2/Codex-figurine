@@ -49,6 +49,11 @@ ap.add_argument("--max-thick", type=float, default=3.0, help="only frame thinner
 ap.add_argument("--px", type=float, default=0.05, help="ray spacing, mm")
 ap.add_argument("--frame-axis", action="store_true", help="deepen along the frame's own normal instead of the level view "
                 "(the 70th grandma's frame faces 14 deg down: material would rise above the upper rim seen level)")
+ap.add_argument("--depth-level", type=float, default=0.0, help="other total depth for LEVEL rim stretches (unbroken run along the "
+                "eye line >= --level-run): hidden at yaw 0 and +-35, so they may reach the face; upright sides keep --depth "
+                "(three men 2026-12-17: 3.2 everywhere looked like goggles at 35 deg)")
+ap.add_argument("--level-run", type=float, default=2.0, help="mm of unbroken rim along the eye line that counts as level")
+ap.add_argument("--level-ends", type=float, default=3.0, help="keep --depth this near the frame's outer ends, mm")
 a = ap.parse_args()
 
 z = dict(np.load(a.part))
@@ -105,7 +110,22 @@ gp = np.where(h1 & h2 & h3, t3, np.inf)
 onf = h1 & frame[np.maximum(p1, 0)] & inbox[np.maximum(p1, 0)]
 rim = (onf & (ex < a.max_thick)).reshape(H, W)
 rim = ndimage.binary_erosion(rim, iterations=2)                       # stay 0.1 mm inside the front silhouette
-add = np.minimum(a.depth - ex, gp - a.clear).reshape(H, W)              # how much deeper, keeping clear of what is behind
+DEP = np.full((H, W), a.depth)
+if a.depth_level > 0:
+    n_ = int(a.level_run / a.px); ang = max((-20, -15, -10, -5, 0, 5, 10, 15, 20), key=lambda q: ndimage.binary_opening(
+        ndimage.rotate(rim.astype(np.uint8), q, order=0) > 0, np.ones((1, n_))).sum())      # the eye line of a tipped head
+    lv = ndimage.binary_opening(ndimage.rotate(rim.astype(np.uint8), ang, order=0) > 0, np.ones((1, n_)))
+    back = ndimage.rotate(lv.astype(np.uint8), -ang, order=0); o0, o1 = (back.shape[0] - H) // 2, (back.shape[1] - W) // 2
+    lv = (back[o0:o0 + H, o1:o1 + W] > 0) & rim
+    lv = ndimage.binary_opening(lv, np.ones((3, int(1.0 / a.px))))
+    xs_ = np.nonzero(rim.any(0))[0]; lv[:, :xs_[0] + int(a.level_ends / a.px)] = lv[:, xs_[-1] - int(a.level_ends / a.px):] = False  # outer corners stay slim
+    g_ = lambda q, s_: ndimage.gaussian_filter(np.where(rim, q, 0.0), s_) / np.maximum(ndimage.gaussian_filter(rim.astype(float), s_), 1e-6)
+    w_ = g_(lv.astype(float), 0.5 / a.px)                                  # blend, no steps or slats at the ends
+    DEP = a.depth + (a.depth_level - a.depth) * np.clip(2 * w_ - 0.5, 0, 1)
+    print(f"level rim {lv.sum() * a.px ** 2:.1f} of {rim.sum() * a.px ** 2:.1f} mm2 (eye line {ang} deg) may go {a.depth_level} mm deep")
+add = np.minimum(DEP - ex.reshape(H, W), gp.reshape(H, W) - a.clear)
+if a.depth_level > 0:                                                      # an even back surface
+    add = np.where(rim & np.isfinite(add), np.minimum(g_(np.where(np.isfinite(add), add, 0), 0.25 / a.px), gp.reshape(H, W) - a.clear), np.nan)              # how much deeper, keeping clear of what is behind
 grow = rim & np.isfinite(add) & (add > 0.08)
 print(f"rim seen from the front {rim.sum() * a.px ** 2:.1f} mm2; deepened over {grow.sum() * a.px ** 2:.1f} mm2, "
       f"median +{np.median(add[grow]) if grow.any() else 0:.2f} mm (depth {np.median(ex.reshape(H, W)[grow]) if grow.any() else 0:.2f} "

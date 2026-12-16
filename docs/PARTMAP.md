@@ -19,3 +19,6 @@ Held-out recall: skin 96.6, black 93.5, gold 95.6, purple 95.5 %. 2,504 of 42,22
 **Decision (rule set before the test: < 7 % on the second figure):** keep as first body pass on the next real order. No more tuning, no rented GPU, no training until it has been used on an order.
 Failed / no gain: clay edge price and lambda rule in auto_colour (area unchanged), pieces as hard units, votes spread to hidden faces (lost a bangle), texture off (5.9 % but small parts lost),
 SAM 2.1 (no names; 89 % vs 94.5 % in 2D). Research: `research_notes/Own mesh colour segmentation tool/`.
+
+## First real order (three men, 2026-12-17)
+Used as the body pass, owner approved round 1. Spill: brown 219 mm2 and grey 34 mm2 in the sons' hair, removed by colour zones per person (`projects/birthday_dad_three_men/color_r1/tools/b1_body.py`). Body edges were good; faces were ours.

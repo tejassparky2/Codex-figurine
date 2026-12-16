@@ -270,3 +270,8 @@ fragile feature is strengthened, the change HIDDEN at yaw 0 and +-35).
 - FAILED: filling the pocket under a hem curl at the plate (supports trapped there): the fill showed through the open
   front slit (5,019 / 7,124 px at yaw 0 / +35). Used a support BLOCKER on the pocket's downward faces instead (37.7 mm2).
 - Always prove "hidden" with a pixel diff of lit renders at yaw 0 / +-35, not by eye.
+
+## 2026-12-17 deep rims only where they run level (three men, 150 mm)
+- `deepen_frame.py --depth 2.0 --depth-level 5` (`--level-run` 2.0, `--level-ends` 3.0): level stretches go back to the face, upright ones stay 2.0 mm, so nothing looks like goggles at 35 deg. Paint the join deeper than 2.1 mm skin, or a black strip shows between rim and brow from above.
+- Left man: joined 58 -> 96 %, free span 15.3 -> 3.2 mm, free section 0.9 -> 2.05 mm2. Sliced gate PASS, 0 support touches. Not printed.
+- An arm beside another head: 1.7 mm inward is the most that stays hidden; 2.4 mm showed through the lens at yaw 0.

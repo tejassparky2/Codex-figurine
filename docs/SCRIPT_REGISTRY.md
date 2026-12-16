@@ -88,7 +88,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Brows on the WHOLE sculpted plateau (only when the art brow is as wide as the pad) | `projects/couple_gown_sherwani/color_r8/s_brows2.py` (+ relief, hmap, r6) | B | cgs (4 brows), cgr r1h (running) |
 | Earrings / medallions by shape | `projects/couple_gown_sherwani/f1/claude_parts/sp_earring.py` | B | cgs cgr |
 | Pixar face design on a front camera | `projects/white_tee_jeans/color/tools/design_fig.py` + `grow_features.py` + `protect_fig.py` | C | wtj (owner OK in 1-2 rounds) |
-| Glasses strength | `.../family_70th_birthday/color/tools_ac/deepen_frame.py`, `color/glasses_fuse/fuse70.py`, `tools_ac/block_lens_supports.py` | B | f70 cgr |
+| Glasses strength | `.../family_70th_birthday/color/tools_ac/deepen_frame.py` (`--depth-level` = deep only on level rims, 2026-12-17), `color/glasses_fuse/fuse70.py`, `tools_ac/block_lens_supports.py` | B | f70 cgr |
 | Coordinator close-up sweep | `projects/couple_green_saree/color_r1d/coord_sweep.py` | C | cgr |
 | Bead necklace / mala by sphere fit | `projects/seated_sweatshirt_mala/color_r1/s2_mala.py` | C | ssm (59 beads, rms 0.098) |
 | Whole-body clay-vs-paint check (magenta sheets, HOLD exit 2, circle fixtures) | `scripts/clay_check.py` | B (new 2026-12-14; 1 model) | cgr groom li trial |

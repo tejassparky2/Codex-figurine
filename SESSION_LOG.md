@@ -3692,3 +3692,9 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - Tripo 70 credits (80 left; the plan's 750 credits came on 2026-11-17 14:06, next batch expected 2026-12-17 ~14:06). GLB watertight, all hands and faces good. README has numbers.
 - One piece = 7 colours at one height. Asked: split by person, or one piece in fewer colours. No colouring before his answer. Base is separate (one heart).
 - Three men (`birthday_dad_three_men`): owner approved r1 ("Yes do rest"); print file + base run in their own session.
+
+## 2026-12-17 three men (`projects/birthday_dad_three_men`): print file + base DONE
+- READY `models/print_ready/ThreeMen-150mm-U1-tilt45-READY.3mf`: -45, 1 pause 39.97 mm (T2 Rust Copper -> Pure White, 4 h 55 in), 17 h 45, all 0.16. check_ready, verify, fragile gate (sliced, head 0.15 + whole) PASS.
+- Base `base/ThreeMen-Base-HappyBirthdayDad-A1.3mf`: 117 x 66 x 15, 85 min, Bambu warning empty.
+- `deepen_frame.py` got `--depth-level / --level-run / --level-ends` (default off): deep rims only where they run level. Glasses 0.9 -> 2.05 mm2 (under the 2.7 target; thicker arm showed through the lens).
+- New job tools to reuse: `ready/d1_light.py` (fewer faces away from colour edges) + `weld_safe.py` after it; `color_r1/tools/sweep.py` (B4 sheets). Next: owner prints; nothing printed or opened by hand yet.
