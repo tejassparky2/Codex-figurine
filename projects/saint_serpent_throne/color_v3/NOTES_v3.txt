@@ -340,3 +340,5 @@ edges + customer changes (2026-12-16 17:15-18:05)
    then arm3.py -> d3 -> chest_smooth -> edge/u_final.npz (A, round U)  and  arm_box.py -> d4 -> chest_smooth -> edge/box_final.npz (B, box U).  Both watertight, 1 body; nothing else moved.
    Renders: edge/render_pair.sh -> renders/v2/saint_namam_A_B*.jpg, saint_4sides_u.jpg, saint_4sides_box.jpg.  b3.npz is replaced.
    WAITING: owner / customer chooses A or B; then chain.sh with edge/u_final.npz or edge/box_final.npz.
+ FIT RE-CHECK before the seat print (owner ~19:25 "It's glues perfectly? Would I start printing serpent?"): glue_fit --pairs --slide on edge/u_final + c4 + g_pot = same numbers as the accepted glue_fit_final.json
+   (saint|seat overlap 0.0 mm3, gap p5 0.03 / median 0.30; pot 0.36 p95).  Says FAIL only at --clearance 0.35, 0.01 mm under the designed pot gap.  Seat glue face = same cap figures as before; fits arm A and B alike.
