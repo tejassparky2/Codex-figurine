@@ -1,23 +1,25 @@
-SAINT ON THE SERPENT THRONE, 150 mm, Snapmaker U1, 3 files (round tseg2, 2026-12-16)
-All: 0.16 mm layers for the whole print, tree supports on, no hand-painting.
+SAINT ON THE SERPENT THRONE, 150 mm, Snapmaker U1, 3 files, ALL UPRIGHT (2026-12-16; owner: "For sainth all up right")
+All: 0.16 mm layers for the whole print, no hand-painting.  The tilted files are kept as *-HOLD.
 
-FILE                                        TILT        STOPS  TIME       GRAMS   T1             T2             T3                          T4
-Saint-150mm-U1-tilt45-READY.3mf             -45 deg     1      11 h 10    127.4   Orange 52.5    Rust Copper 40.6  Red -> Black 23.6        Pure White 10.8
-Serpent-seat-150mm-U1-tilt45-READY.3mf      -45 deg     0      16 h 22    216.3   Dark Brown 75.7  Black 109.7    Orange 12.2              Pure White 18.8
-Pot-U1-upright-READY.3mf                    upright     0      14 min       1.5   Silk Gold 1.5  -              -                           -
-Total 27 h 46 min, 345 g (slicer numbers, supports and purge included).
+FILE                                        STOPS  TIME       GRAMS   T1               T2                 T3                          T4
+Serpent-seat-150mm-U1-upright-READY.3mf     0      12 h 52    192.8   Dark Brown 43.4  Black 107.5        Orange 15.6                 Pure White 26.3
+Saint-150mm-U1-upright-READY.3mf            1      13 h 34    153.6   Orange 58.2      Rust Copper 42.4   Red -> Black 39.7           Pure White 13.5
+Pot-U1-upright-READY.3mf                    0      14 min       1.5   Silk Gold 1.5    -                  -                           -
+Total 26 h 40 min, 348 g (slicer numbers, supports and purge included).  Tilted it was 27 h 46 min, 345 g.
 Hexes: Orange #F9A800, Rust Copper #8D4931, Red #BB1D11, Pure White #FFFFFF, Dark Brown #4C2C21, Black #0E0E10, Silk Gold #EFC13A.
 
-THE ONE STOP (saint): the printer pauses at 63.5 mm, about 10 h 41 min in.  Take Red out of T3, load Black, purge until it runs black, resume.
+THE ONE STOP (saint): the printer pauses at 99.6 mm, about 12 h 31 min in.  Take Red out of T3, load Black (his pupils), purge until it runs black, resume.
 
-SUPPORTS
- Saint: marks land on his back (glue face) and 330 mm2 of outside skin/cloth, 23 mm2 of it facing front.
- Serpent: marks land on the plain black back, about 1,500 mm2, and not on the snake faces.
-   Upright it would be 12 h 55 and 191 g, but then supports touch about 55 mm2 under the chins of the outer snake heads.
-   (Measured on the build just before this one; the fragile check was not run upright.)
- Pot: marks land on its glue face.
- Scrape the GLUE FACES clean before gluing: a 0.2 mm support scar there is more than the whole gap and will hold the joint open.
- The pin holes are blocked for support; clear a string with a 2 mm drill turned by hand.
+SUPPORTS (easy removal, set_support.py: organic tree, 0.2 mm gap top and bottom, 2 loose interface layers, no support walls)
+ Blockers are painted on everything that shows from the front: face, hands, chest, cloth, snake faces and lips; also in the pin holes.
+ Picture: color_v3/renders/tseg2_upright_supports.jpg.  What supports still touch, all on undersides that would otherwise start in the air:
+  Saint: under the jaw and ear lobes, under both forearms, under the lowest flowers, the bottom hem edges (about 415 mm2 of visible surface).
+  Serpent: under the chins of the 4 outer snakes, black (about 68 mm2).
+ THE SAINT STANDS ON HIS SUPPORTS: only the front hem tips reach the plate.  Clean plate, watch the first layers, keep the brim on.
+ Take supports off slowly, from the bottom up.  Hold the head while you cut under the jaw; never twist the head or the raised hand.
+ Scrape the GLUE FACES clean: a 0.2 mm support scar there is more than the whole gap and will hold the joint open.
+ Orca warns of possible lost support branches (5 on the saint, 1 on the serpent).  The 13 + 4 places that start in the air were checked in the
+ G-code: all have support right under them, except one 0.06 mm2 speck on the serpent.  Still look at the preview before printing.
 
 GLUING (picture: color_v3/renders/tseg2_assembly.jpg)
  1. Cut 4 pins from 1.75 mm filament, 9 mm long, straight, ends trimmed square.  Each goes about 4.5 mm into each part.
@@ -29,5 +31,6 @@ GLUING (picture: color_v3/renders/tseg2_assembly.jpg)
     The glue's own label decides the times.  Leave it 24 h before shipping.
  5. Glue the pot the same way.  Turn it until its edge meets the cloth: it can turn about 1 degree on its pin (0.2 mm at the edge).
 
-CHECKS RUN: check_ready (one slice each) PASS x3, verify_3mf PASS x3, fragile-parts gate with supports PASS x3, glue_fit PASS.
-NOT CLEAN: the job gate (fig.py gate) says FAIL, see NOTES_v3 "tseg2".  The files were sliced from the command line, not opened in the Orca window.
+CHECKS RUN: check_ready (one slice each) PASS x3, verify_3mf PASS x3, fragile-parts gate with these supports PASS x3.
+Shape and colours are the same as in the tilted files; glue_fit was PASS on them and was not run again.
+NOT CLEAN: the job gate (fig.py gate) said FAIL on these parts, see NOTES_v3 "tseg2".  Sliced from the command line, not opened in the Orca window.

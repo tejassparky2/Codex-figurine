@@ -1,0 +1,33 @@
+SAINT ON THE SERPENT THRONE, 150 mm, Snapmaker U1, 3 files (round tseg2, 2026-12-16)
+All: 0.16 mm layers for the whole print, tree supports on, no hand-painting.
+
+FILE                                        TILT        STOPS  TIME       GRAMS   T1             T2             T3                          T4
+Saint-150mm-U1-tilt45-READY.3mf             -45 deg     1      11 h 10    127.4   Orange 52.5    Rust Copper 40.6  Red -> Black 23.6        Pure White 10.8
+Serpent-seat-150mm-U1-tilt45-READY.3mf      -45 deg     0      16 h 22    216.3   Dark Brown 75.7  Black 109.7    Orange 12.2              Pure White 18.8
+Pot-U1-upright-READY.3mf                    upright     0      14 min       1.5   Silk Gold 1.5  -              -                           -
+Total 27 h 46 min, 345 g (slicer numbers, supports and purge included).
+Hexes: Orange #F9A800, Rust Copper #8D4931, Red #BB1D11, Pure White #FFFFFF, Dark Brown #4C2C21, Black #0E0E10, Silk Gold #EFC13A.
+
+THE ONE STOP (saint): the printer pauses at 63.5 mm, about 10 h 41 min in.  Take Red out of T3, load Black, purge until it runs black, resume.
+
+SUPPORTS
+ Saint: marks land on his back (glue face) and 330 mm2 of outside skin/cloth, 23 mm2 of it facing front.
+ Serpent: marks land on the plain black back, about 1,500 mm2, and not on the snake faces.
+   Upright it would be 12 h 55 and 191 g, but then supports touch about 55 mm2 under the chins of the outer snake heads.
+   (Measured on the build just before this one; the fragile check was not run upright.)
+ Pot: marks land on its glue face.
+ Scrape the GLUE FACES clean before gluing: a 0.2 mm support scar there is more than the whole gap and will hold the joint open.
+ The pin holes are blocked for support; clear a string with a 2 mm drill turned by hand.
+
+GLUING (picture: color_v3/renders/tseg2_assembly.jpg)
+ 1. Cut 4 pins from 1.75 mm filament, 9 mm long, straight, ends trimmed square.  Each goes about 4.5 mm into each part.
+ 2. Put pins A, B, C in the serpent.  DRY-FIT: push the saint straight back.  He fits one way only.  The seam at the hem and shoulders
+    should close by hand.  If not, look for a support scar on the glue face; do not force it.
+ 3. Dry-fit the pot with pin D: it goes in last, down and inward along the pin.
+ 4. Take apart.  Thin layer of glue on the saint's back only, 2 mm away from the visible edge.  Push straight back, hold.
+    Suggestion, not tested on this model: gel super glue, press 1-2 min, rubber bands 30 min; or 5-min epoxy if you want time to adjust.
+    The glue's own label decides the times.  Leave it 24 h before shipping.
+ 5. Glue the pot the same way.  Turn it until its edge meets the cloth: it can turn about 1 degree on its pin (0.2 mm at the edge).
+
+CHECKS RUN: check_ready (one slice each) PASS x3, verify_3mf PASS x3, fragile-parts gate with supports PASS x3, glue_fit PASS.
+NOT CLEAN: the job gate (fig.py gate) says FAIL, see NOTES_v3 "tseg2".  The files were sliced from the command line, not opened in the Orca window.

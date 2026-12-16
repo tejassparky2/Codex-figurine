@@ -279,3 +279,12 @@ PRINT TIME TEST 2026-12-16 (owner: "Man that huge for 15cm model"; copies of the
   seat : as is 16h20 216.2 g | prime_volume 10: 16h00 207.8 g | prime tower off: 13h44 177.3 g   (904 tool changes, 607 of 741 layers)
   saint: as is 11h10 127.4 g | prime_volume 10: 10h51 120.0 g | prime tower off:  8h32  89.8 g   (949 tool changes, 397 of 480 layers)
   Tower = 18 % (seat) / 30 % (saint) of the filament. Print quality without the tower is NOT tested on this printer.
+
+UPRIGHT READY 2026-12-16 (owner: "For sainth all up right", "Just paint support blocker on needed place and make support easy to remove which don't leaves subbron marks")
+  work/tseg2_up: same exports (parts_tseg2) -> tilt_project --tilt-x 0 (saint --pause 99.6:3; red ends z 100.5, black pupils start 115.4) ->
+  block_visible.py (blockers on outer faces with n_y < 0.2 and n_z > -0.5 + snake lips) -> set_support.py -> check_ready PASS x3.
+  seat 12h52 192.8 g 0 stops | saint 13h34 153.6 g 1 stop (12h31 in) | pot 14 min.  Tilted: 16h22 | 11h10 | 14 min.  Seat upright + saint tilted = 24h16.
+  Visible support contact (marks_up.py): saint down 396 / side 5 / up 14 mm2, face front 0; seat 68 mm2, nearly all under the 4 outer chins.
+  TRAP: blocking ALL of the snake lips left a 0.81 mm2 island under one chin (-32.4, 9.2, 120.2) without support; lips now stay open within
+  1.8 mm of a spot that starts in the air.  islands.py (slices at 0.16 mm, lists layers that start in the air) finds these: run it before blocking.
+  The saint touches the plate only at the front hem tips (5.8 mm2); first layer has ~2,800 mm2 of support under him.  Fragile gate PASS x3.
