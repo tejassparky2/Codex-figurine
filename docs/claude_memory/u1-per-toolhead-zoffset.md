@@ -28,3 +28,7 @@ that ends in "re-run calibration" reproduces the fault.
 **How to apply:** do NOT run auto Z-offset calibration after fixing this — it
 overwrites the working values. Keep a backup of printer.cfg. If prints suddenly
 gap again, check all six z_offset entries before anything else.
+
+**2026-12-16:** owner updated the U1 to firmware 2.2.0 (seen on the screen at 37 %), right before the serpent seat print.
+If prints gap after this date, check the z_offset values first. New in it: Nozzle Clumping Detection (reminder only) and
+Motor Vibration Compensation (off until calibrated in Settings > Device Calibration).
