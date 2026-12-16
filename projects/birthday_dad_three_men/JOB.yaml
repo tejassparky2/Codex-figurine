@@ -1,0 +1,32 @@
+# JOB.yaml - one spec per job (docs/WORKFLOW_V2.md S0).  No customer names here: job ids only.
+job: birthday_dad_three_men
+product: figure_group
+style: pixar
+height_mm: 150.0          # owner 2026-12-17: "150mm"
+approved: approved/three_men_art.png
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
+palette:
+  skin: Apricot
+  black: Black
+  white: Pure White
+  grey: Simply Silver       # dad's hair + brows, right man's trousers (art is dark grey, no such spool)
+  brown: Rust Copper        # left man's shoes, nearest shelf spool to the art (dE 28)
+people:
+  - id: left
+    objects: {skin: skin, hair: black, brows: black, glasses: black, eyes: {style: pixar}, mouth: {teeth: true},
+      garments: [{name: polo, colour: white}, {name: belt, colour: black}, {name: trousers, colour: black}, {name: shoes, colour: brown}]}
+  - id: dad
+    objects: {skin: skin, hair: grey, brows: grey, eyes: {style: pixar}, mouth: {teeth: false},
+      garments: [{name: polo, colour: white}, {name: cardigan, colour: black}, {name: trousers, colour: black}, {name: shoes, colour: black}]}
+  - id: right
+    objects: {skin: skin, hair: black, brows: black, eyes: {style: pixar}, mouth: {teeth: true},
+      garments: [{name: polo, colour: white}, {name: belt, colour: black}, {name: trousers, colour: grey}, {name: shoes, colour: black}]}
+base: {text: ["Happy Birthday Dad!"], heart: false, flat_top: false}
+soles: {max_cut_mm: 1.5}
+parts: {island_share: 0.05}
+measured: {}
+files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
+decisions:
+  - "2026-12-13 customer approved the art; base text 'Happy Birthday Dad!'"
+  - "2026-12-17 owner: 'This is urgent order generate model and coloring' (same image): one Tripo generation, 70 credits"
+  - "2026-12-17 owner: 150mm"

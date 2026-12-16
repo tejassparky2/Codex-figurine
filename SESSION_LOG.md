@@ -3681,3 +3681,9 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - `docs/PARTMAP.md`. Bust 6.57 % (Tripo 7.01 %), held-out gown couple 5.09 % in one run (auto_colour 35.25 %). Bodies near right, faces poor. Rule set before the test was < 7 %.
 - Bug found by the test: partmap ignored --height for npz input (ran at 150, not 130 mm); fixed, result scaled for scoring, not re-run. My first score (17 %) was a bad alignment (9 mm off, 85 % left out): always read "left out".
 - NEXT: use it on the next real order. Bust r3p waits for the owner's OK; then the open checks (autocheck, B4 sweep, fragile gate, pause plan) before READY.
+
+## 2026-12-17 three men (`projects/birthday_dad_three_men`, URGENT): model + colour r1 sent, waiting for the owner's OK
+- Tripo 70 credits (150 left), GLB watertight at 2 M. Height 150 mm (owner). Chain and what failed: the job README, "Colour round 1".
+- First real order with our part-map tool: body right in one 6 min pass, after per-person colour zones; faces redrawn on the clay.
+- NEXT, only after his OK: autocheck + B4 sweep, fragile gate (glasses), soles cut 0.8 mm, pause_plan (1 pause expected), READY + check_ready, base on the A1 ("Happy Birthday Dad!").
+- Open with the owner: Rust Copper shoes are redder than the art. Bust r3p still waits for his yes / no.

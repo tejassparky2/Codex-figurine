@@ -683,3 +683,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-16 ~22:30 owner: "I also have access to sam 3 3.1 all sam family" (Hugging Face, gated access granted). Bust r3p (both spots) sent.
 - 2026-12-16 ~22:38 owner: "huuging face loggedin" (signed in on Chrome himself; chose Meta's own files over the Unsloth copy).
 - 2026-12-16 ~23:10 owner: "Is this is better way or we over doing?" Answer given: better start, not a finish; finish the version, one test on a second figure, then stop (no rented GPU, no training).
+- 2026-12-16 ~23:40 owner, with the approved art of three men: "This is urgent order generate model and coloring"; then "150mm". One Tripo run (70 credits), colour r1 sent 2026-12-17; no print file until he approves.
