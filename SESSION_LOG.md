@@ -3687,3 +3687,8 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - First real order with our part-map tool: body right in one 6 min pass, after per-person colour zones; faces redrawn on the clay.
 - NEXT, only after his OK: autocheck + B4 sweep, fragile gate (glasses), soles cut 0.8 mm, pause_plan (1 pause expected), READY + check_ready, base on the A1 ("Happy Birthday Dad!").
 - Open with the owner: Rust Copper shoes are redder than the art. Bust r3p still waits for his yes / no.
+
+## 2026-12-17 family of 4 (`projects/family_four_heart`, URGENT): model made, colour plan waits for the owner
+- Tripo 70 credits (80 left; the plan's 750 credits came on 2026-11-17 14:06, next batch expected 2026-12-17 ~14:06). GLB watertight, all hands and faces good. README has numbers.
+- One piece = 7 colours at one height. Asked: split by person, or one piece in fewer colours. No colouring before his answer. Base is separate (one heart).
+- Three men (`birthday_dad_three_men`): owner approved r1 ("Yes do rest"); print file + base run in their own session.
