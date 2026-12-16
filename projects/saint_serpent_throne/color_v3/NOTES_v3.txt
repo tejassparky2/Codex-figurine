@@ -288,3 +288,10 @@ UPRIGHT READY 2026-12-16 (owner: "For sainth all up right", "Just paint support 
   TRAP: blocking ALL of the snake lips left a 0.81 mm2 island under one chin (-32.4, 9.2, 120.2) without support; lips now stay open within
   1.8 mm of a spot that starts in the air.  islands.py (slices at 0.16 mm, lists layers that start in the air) finds these: run it before blocking.
   The saint touches the plate only at the front hem tips (5.8 mm2); first layer has ~2,800 mm2 of support under him.  Fragile gate PASS x3.
+
+FASTEST POSITION 2026-12-16 (owner: "go for whatever position makes time lower for this"), work/tseg2_fast, easy supports + visible-surface blockers
+  saint: 0 13h34 | -45 11h09 | -60 10h19 | -65 10h01 | -70 9h45 (281 layers, 1 stop 39.2, red ends 36.1, black 42.4).  seat: 0 12h52 | -45 16h22 | -60 17h34 | -75 15h56 | -90 13h17.
+  SENT: seat upright + saint -70 + pot = 22h51 (first 27h46).  Backup saint -45 with easy supports.
+  FACE: share of face area with steps > 0.3 mm is 22 % at -45 and 18 % at -70, but the simulated picture shows rings on cheeks / eyes at -60 and -70 that -45 does not have:
+  the number alone is not enough, look at the picture (renders/tseg2_face_steps.jpg).
+  Fragile gate at -60 / -65 / -70 FAIL only on "trapped" touches in an open dish on the glue face (30,-30,10): false alarm of the concave-hem case.
