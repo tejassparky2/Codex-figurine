@@ -3638,3 +3638,6 @@ Saint: jagged colour edges re-cut on the sculpted lines, mudra hand and orange c
 
 ## 2026-12-16 ~18:55 saint: finger rebuilt, full namam on the right arm
 Final saint mesh `color_v3/work/edge/a3.npz`; customer render v2 sent, waiting for the customer's OK, then the print file (NOTES_v3 last part). Serpent seat is the owner's next print (tonight), then Krishna READY-3.
+
+## 2026-12-16 ~19:10 saint: arm namam bottom made round
+Final saint mesh is now `color_v3/work/edge/b3.npz` (not a3). Render sent, waiting for the customer's OK, then the print file.

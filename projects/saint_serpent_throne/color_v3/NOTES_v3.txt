@@ -325,7 +325,7 @@ edges + customer changes (2026-12-16 17:15-18:05)
    at the thinnest height (edge/join.py); tip pressed in -> 4.3 mm2 minimum.
  CHEST LINE: edge/chest.py: orange, 2.3 mm wide, raised 0.25 mm, 24 mm2.  edge/chestfix.py: 1.8 mm2 of orange on the bare chest beside the cloth -> skin.
  FINAL SAINT = edge/n4.npz (watertight, 1 body), seat = edge/c4.npz, pot = gluesim/g_pot.npz.  Customer render: renders/v2/saint_customer_4sides_v2.jpg.
- NEXT, only after the customer's OK: gluesim/chain.sh saint edge/a3.npz (back face is unchanged; re-run glue_fit), fragile check on the new finger, check_ready.
+ NEXT, only after the customer's OK: gluesim/chain.sh saint edge/b3.npz (back face is unchanged; re-run glue_fit), fragile check on the new finger, check_ready.
  MUDRA round 2 (owner: smoother, size, position): edge/mudra2.py.  Round 1 was 2.8 mm thick (others 2.4), with a radius bump at each joint and a flat sideways bridge.  A plain spline arch
    was smooth but looked like a tube.  WORKED: bones as a corner-cut polyline (straight bones, rounded joints), radius only falling 1.34 -> 0.98, 0.1 mm creases on the palm side, shallow nail.
    Joint to the thumb 3.6 mm2 at the thinnest height.  FINAL SAINT = edge/n6.npz (replaces n4.npz; watertight, 1 body).  Only the finger changed.
@@ -334,3 +334,5 @@ edges + customer changes (2026-12-16 17:15-18:05)
    edge/chest_smooth.py: contact step of the removed straight finger on the chest smoothed (hidden behind the hand, a trace is left).
    FINAL SAINT = edge/a3.npz (replaces n6.npz; watertight, 1 body).  Close-up: renders/v2/saint_namam_closeup.jpg.
    METHOD worth reusing: any mark on a curved part = flat map (LSCM) + signed distance in mm + conforming cut + raise.
+ ROUND U (owner ~19:00): edge/arm3.py arm_flat.npz b2.npz (half circle R 5.15 outside / 2.05 inside, orange end round, leg tops without spikes), then chest_smooth.py b2 -> b3.
+   White 150 mm2, orange 40 mm2; only the arm mark differs from a3.  FINAL SAINT = edge/b3.npz (replaces a3.npz; watertight, 1 body).  arm2.py (square bottom) was refused.
