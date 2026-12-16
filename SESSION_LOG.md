@@ -3675,3 +3675,4 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - Bar (fixed): below 7.1 % wrong on the couple bust, then a second figure that never influenced a setting.
 - SAM 3.1: owner has access on Hugging Face; this PC is not logged in. Half-precision need about 2 GB is reported for SAM 3, not measured on a 4 GB card.
 - Reported by the research, not checked by us: Tripo segmentation `v1.0-20250506` retired 2026-12-01 (HTTP 400); use v2.
+- SAM 3 (official facebook/sam3, 3.44 GB, sha256 checked) is at `C:\Users\tejas\models\facebook_sam3`, downloaded through Chrome with the owner's own sign-in (the `hf` command line is NOT logged in). Not run yet; the builder tests memory first. partfield venv already has transformers 5.5.4 with Sam3Model.
