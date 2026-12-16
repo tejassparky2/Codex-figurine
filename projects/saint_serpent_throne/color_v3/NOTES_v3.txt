@@ -325,7 +325,12 @@ edges + customer changes (2026-12-16 17:15-18:05)
    at the thinnest height (edge/join.py); tip pressed in -> 4.3 mm2 minimum.
  CHEST LINE: edge/chest.py: orange, 2.3 mm wide, raised 0.25 mm, 24 mm2.  edge/chestfix.py: 1.8 mm2 of orange on the bare chest beside the cloth -> skin.
  FINAL SAINT = edge/n4.npz (watertight, 1 body), seat = edge/c4.npz, pot = gluesim/g_pot.npz.  Customer render: renders/v2/saint_customer_4sides_v2.jpg.
- NEXT, only after the customer's OK: gluesim/chain.sh saint edge/n6.npz (back face is unchanged; re-run glue_fit), fragile check on the new finger, check_ready.
+ NEXT, only after the customer's OK: gluesim/chain.sh saint edge/a3.npz (back face is unchanged; re-run glue_fit), fragile check on the new finger, check_ready.
  MUDRA round 2 (owner: smoother, size, position): edge/mudra2.py.  Round 1 was 2.8 mm thick (others 2.4), with a radius bump at each joint and a flat sideways bridge.  A plain spline arch
    was smooth but looked like a tube.  WORKED: bones as a corner-cut polyline (straight bones, rounded joints), radius only falling 1.34 -> 0.98, 0.1 mm creases on the palm side, shallow nail.
    Joint to the thumb 3.6 mm2 at the thinnest height.  FINAL SAINT = edge/n6.npz (replaces n4.npz; watertight, 1 body).  Only the finger changed.
+ ARM NAMAM (owner ~18:30): edge/arm1.py takes the old 4.9 mm white band back to bare skin (biharmonic fill) and makes a flat map of the arm (LSCM, stretch on the band 0.91-1.12);
+   edge/arm2.py draws the U in that map (legs 3.1, gaps 0.95, orange 2.2, base 2.7, 20.9 mm long, 10.3 wide, raised 0.28 mm), front edge where the old band had it.  White 160 mm2, orange 42 mm2.
+   edge/chest_smooth.py: contact step of the removed straight finger on the chest smoothed (hidden behind the hand, a trace is left).
+   FINAL SAINT = edge/a3.npz (replaces n6.npz; watertight, 1 body).  Close-up: renders/v2/saint_namam_closeup.jpg.
+   METHOD worth reusing: any mark on a curved part = flat map (LSCM) + signed distance in mm + conforming cut + raise.

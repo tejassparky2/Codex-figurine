@@ -3635,3 +3635,6 @@ Three rounds of painting the sculpted lash comb failed (r3k camera polygon, r3l 
 
 ## 2026-12-16 ~18:05 saint edges + customer changes, Krishna READY-3
 Saint: jagged colour edges re-cut on the sculpted lines, mudra hand and orange chest line for the customer (NOTES_v3 "edges + customer changes"); render sent, waiting for the customer. Serpent seat: new READY file, 12 h 32, 0 stops. Krishna: gold/yellow bead mix-ups fixed, READY-3, pause 1 later (README). New shared tool `scripts/patch3mf.py`; `clay_snap --skeleton`. Learnt: never take render colours from the npz `rgb` (Tripo texture), use the spool palette. Next: after the customer's OK make the saint print file; couple bust waits for the owner's OK.
+
+## 2026-12-16 ~18:55 saint: finger rebuilt, full namam on the right arm
+Final saint mesh `color_v3/work/edge/a3.npz`; customer render v2 sent, waiting for the customer's OK, then the print file (NOTES_v3 last part). Serpent seat is the owner's next print (tonight), then Krishna READY-3.
