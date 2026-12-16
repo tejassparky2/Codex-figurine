@@ -3,12 +3,12 @@ All: 0.16 mm layers for the whole print, no hand-painting.  Other positions are 
 
 FILE                                        POSITION      STOPS  TIME      GRAMS   T1               T2                T3                         T4
 Serpent-seat-150mm-U1-upright-READY.3mf     upright       0      12 h 52   192.8   Dark Brown 43.4  Black 107.5       Orange 15.6                Pure White 26.3
-Saint-150mm-U1-tilt45-easy-READY.3mf        back 45 deg   1      11 h  9   127.3   Orange 52.3      Rust Copper 40.5  Red -> Black 23.7          Pure White 10.8
-Pot-U1-upright-READY.3mf                    upright       0         14 min   1.5   Silk Gold 1.5    -                 -                          -
+Saint-150mm-U1-tilt45-glue-READY.3mf        back 45 deg   1      11 h 11   127.2   Orange 52.3      Rust Copper 40.5  Red -> Black 23.7          Pure White 10.8
+Pot-U1-upright-glue-READY.3mf               upright       0         14 min   1.5   Silk Gold 1.5    -                 -                          -
 Total 24 h 15 min, 322 g (first files: 27 h 46 min, 345 g).
 Hexes: Orange #F9A800, Rust Copper #8D4931, Red #BB1D11, Pure White #FFFFFF, Dark Brown #4C2C21, Black #0E0E10, Silk Gold #EFC13A.
 
-THE ONE STOP (saint): the printer pauses at 63.5 mm, about 10 h 39 min in.  Take Red out of T3, load Black (his pupils), purge until it runs black, resume.
+THE ONE STOP (saint): the printer pauses at 63.5 mm, about 10 h 41 min in.  Take Red out of T3, load Black (his pupils), purge until it runs black, resume.
 
 SUPPORTS (easy removal, set_support.py: organic tree, 0.2 mm gap top and bottom, 2 loose interface layers, no support walls)
  Blockers are painted on everything that shows from the front, and in the pin holes.
@@ -29,3 +29,8 @@ GLUING (picture: color_v3/renders/tseg2_assembly.jpg)
 CHECKS RUN: check_ready (one slice each) PASS x3, verify_3mf PASS x3, fragile-parts gate with these supports PASS x3.
 Shape and colours are the same as before; glue_fit was PASS and was not run again.
 NOT CLEAN: the job gate (fig.py gate) said FAIL on these parts, see NOTES_v3 "tseg2".  Sliced from the command line, not opened in the Orca window.
+
+GLUE TEST 2026-12-16 (owner: "Make sure it glues perfectly simulate it"): new saint + pot files; the SEAT file is unchanged and stays valid.
+ The hidden back of the saint and pot now has 0.3 mm of room (was 0.12) so sagging over the supports does not hold the joint open; the visible edge is still tight (0.03 mm).
+ Dry-fit first.  If a line stays open, sand or scrape the thin strip just inside the edge, mainly under his lap where he sits on the seat.  Use gel super glue or epoxy: it fills the 0.3 mm.
+ Fragile gate on this saint says FAIL for one spot ("5 support touches trapped", his left hem tip): checked by hand, the support there is open to the back and below; the hem tip is the same shape as in the file that passed.

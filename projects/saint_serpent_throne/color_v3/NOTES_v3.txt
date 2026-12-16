@@ -296,3 +296,18 @@ FASTEST POSITION 2026-12-16 (owner: "go for whatever position makes time lower f
   the number alone is not enough, look at the picture (renders/tseg2_face_steps.jpg).
   Fragile gate at -60 / -65 / -70 FAIL only on "trapped" touches in an open dish on the glue face (30,-30,10): false alarm of the concave-hem case.
   OWNER 2026-12-16: "Ok use 45 one for sainth" -> Saint-150mm-U1-tilt45-easy-READY.3mf (work/tseg2_fast/b_v45.3mf); 70 deg = HOLD.  Face look beat 1 h 24 of print time.
+
+GLUE SIMULATION 2026-12-16 (owner: "Make sure it glues perfectly simulate it i want it to glue perfectly and from front look like art"), work/gluesim
+  METHOD: beads.py reads the printed lines of each part from the real G-code (plate -> assembly frame, wall position error < 0.005 mm); fit.py pushes part A's printed surface into part B's beads.
+  Share of 0.25 mm joint cells that touch when seated, saint|seat (supported undersides sag 0 / 0.1 / 0.2 mm; the sag values are assumed, not measured on the U1):
+    sent file (0.12 mm gap)     1.1 / 26.0 / 58.0 %      <- perfect print closes, a normal sag holds it open
+    g  0.30 gap, band 0.5-1.2   0.5 /  2.9 /  4.8 %      fragile 18 trapped
+    h  0.30 gap, band 0.2-0.6   0.3 /  1.6 /  3.4 %      fragile 18 trapped
+    i  + thin cloth keeps 0.12  0.6 /  3.8 /  5.9 %      fragile 3 trapped
+    j  whole hem keeps 0.12     0.7 / 10.0 / 19.6 %      fragile PASS
+    m  FINAL: only his left hem tip keeps 0.12   0.4 / 3.0 / 6.8 %   fragile 5 trapped = false alarm (open14.py: open to the back / below)
+  Pot|saint 1.5 / 38 / 65 % -> 0.6 / 3.9 / 9.0 %.  Left-over touches sit within 1.6 mm of the seam, mostly under the lap.
+  FAILED: gap faded by distance to the outline only: cut 5.9 mm2 of thin front edges back (up to 0.69 mm).  Fix: extra gap only where the part has > 0.2-0.6 mm of its own material (t4g_parts.py fade()).
+  offset_nodes() is limited to 0.095 mm sideways, steep walls stayed tight: relief() = lower envelope of balls.
+  Front vs the sent file: 30 of 1.93 M pixels change (yaw 0), 0.2 mm open: 0.08 %.  Render: renders/glue_front_vs_art.jpg, glue_seams_close.jpg.
+  Parts: gluesim/m_saint.npz, gluesim/g_pot.npz, seat = tseg2/f_cobra.npz unchanged (sha equal).
