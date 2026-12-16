@@ -3668,3 +3668,10 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 ## 2026-12-16 ~22:50 couple bust r3p (blouse edge + sideburn) sent; own part-map tool started
 - `projects/couple_bust_glasses_saree/color_r3p/REPORT.md`. The orange spill was the person split 1 mm off the crease, fixed by moving the rim to his piece.
 - Own "Tripo colour mode" tool: 4 research agents running -> `research_notes/Own mesh colour segmentation tool/*.md` (models_3d done: shortlist SegviGen on a rented 24 GB GPU, SAM multi-view lift locally; no model has evidence on eyes / brows / teeth). Then Fable 5.2 builds. Bar: Tripo colour mode 7.1 % (color_tseg). Owner has SAM 3 / 3.1 access.
+
+## 2026-12-16 ~23:10 own part-map tool: research in, Fable 5.2 building
+- Notes: `research_notes/Own mesh colour segmentation tool/` (models_3d, models_2d, lifting_edges, community). Nothing in them was run on our meshes.
+- No source shows any model getting eyes, brows, teeth or jewellery right, so our face tools stay. Recipe = section 8 of lifting_edges.md. Builder works in `projects/_partmap/` (CHECKPOINT.txt), shared code to `scripts/`.
+- Bar (fixed): below 7.1 % wrong on the couple bust, then a second figure that never influenced a setting.
+- SAM 3.1: owner has access on Hugging Face; this PC is not logged in. Half-precision need about 2 GB is reported for SAM 3, not measured on a 4 GB card.
+- Reported by the research, not checked by us: Tripo segmentation `v1.0-20250506` retired 2026-12-01 (HTTP 400); use v2.
