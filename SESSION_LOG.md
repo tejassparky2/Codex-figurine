@@ -3664,3 +3664,7 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - Couple bust: 21 parts in 2 min, 7.1 % differs from r3o. Hair / skin / clothes split well; eyes, brows, teeth, some bangles, back of the blouse and the hidden arm wrong; triangle saw-teeth on edges. `projects/couple_bust_glasses_saree/color_tseg/REPORT.md` (prompt, numbers, compare tools).
 - Plan for the next NEW order (ask for the 40 credits first): colour mode -> check parts vs art -> clay_snap + edge_cut -> face tools. Untested on full-body / Pixar.
 - Found in ours while comparing: blouse orange spills ~1 mm onto his jacket; her sideburn stops short of the sculpted strands. Not fixed, owner asked.
+
+## 2026-12-16 ~22:50 couple bust r3p (blouse edge + sideburn) sent; own part-map tool started
+- `projects/couple_bust_glasses_saree/color_r3p/REPORT.md`. The orange spill was the person split 1 mm off the crease, fixed by moving the rim to his piece.
+- Own "Tripo colour mode" tool: 4 research agents running -> `research_notes/Own mesh colour segmentation tool/*.md` (models_3d done: shortlist SegviGen on a rented 24 GB GPU, SAM multi-view lift locally; no model has evidence on eyes / brows / teeth). Then Fable 5.2 builds. Bar: Tripo colour mode 7.1 % (color_tseg). Owner has SAM 3 / 3.1 access.
