@@ -3652,3 +3652,7 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - Saint: `models/print_ready/Saint-150mm-U1-tilt45-glue-READY.3mf`, 11 h 12, 127.5 g, one pause at 63.5 mm = 10 h 44 (T3 Red -> Black). check_ready, verify_3mf, glue_fit PASS; fragile gate flags only the known hem-tip false alarm. chain.sh needs an ABSOLUTE mesh path and the `base` tag (`edge/box_final_b.npz`); it ends with exit 0 even when a step failed: read q.log.
 - Couple bust r3n (`projects/couple_bust_glasses_saree/color_r3n/REPORT.md`): groom irises on the sculpted disc + thin lash, bride irises toward him, her lower-lid comb smoothed. Waiting for the OK; no print files.
 - Print order: serpent seat -> saint -> Krishna (3 pauses).
+
+## 2026-12-16 ~21:30 couple bust r3o: hairline + bangles fixed, renders sent
+- `projects/couple_bust_glasses_saree/color_r3o/REPORT.md`. New method worth sharing: seed in the middle of every sculpted part, watershed on clay curvature, edge_cut = one colour per part (8 bangles clean all round).
+- Owner idea: Tripo segmentation as a part map (paint only, one-piece print). Known: v1 on a lone head = 205 fragments (EXP-013, June); v2 custom prompt split the saint into 3 clean parts (2026-12-16); v2 never tested on face details. Needs his OK for 40 credits.

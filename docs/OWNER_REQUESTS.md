@@ -675,3 +675,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-16 ~19:30 owner: "B box for sainth": the arm namam is the BOX U (version B, edge/box_final.npz). Round U is kept, not used.
 - 2026-12-16 ~20:05 owner: "Customer approved, make the sainth print file and send me render of couple bust": saint READY file built and sent (11 h 12, 1 pause).
 - 2026-12-16 ~20:10 owner: "Bust both bride and groom eyes need rework": round r3n, new eyes rendered and sent; waiting for the OK.
+- 2026-12-16 ~21:00 owner (two circles on the bust front render: his hairline, her bangles): both fixed in r3o, renders sent.
+- 2026-12-16 ~21:10 owner idea: "When i had a1 only I was doing segmentation in tripo3d which gives seperate parts ... it can even seperate eye iries eyebrows so i am thinking can we use same method like map all parts correctly like tripo does and the perfectly color so no leaks i don't want a1 setup of seperate parts": use Tripo's segmentation only as a PART MAP for the paint, print stays one piece. Answered with our past tests; a paid test (40 credits) waits for his OK.
