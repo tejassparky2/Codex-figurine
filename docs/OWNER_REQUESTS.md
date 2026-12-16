@@ -672,3 +672,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-16 ~19:08 owner: "Boy print done now give next quick": kurta boy printed (7.33 h logged); serpent seat READY file sent as the next print (T1 Dark Brown).
 - 2026-12-16 ~19:10 owner: "And orange line in chest don't looks center to v make is correctly and give me render of both that u and previous box u": line moved to the centre of the V (x 0.25 -> 0.84); both arm versions being rendered.
 - 2026-12-16 ~19:15 owner (photo: U1 firmware 2.2.0 installing): "Check what all new version gives and what's useful": answered.
+- 2026-12-16 ~19:30 owner: "B box for sainth": the arm namam is the BOX U (version B, edge/box_final.npz). Round U is kept, not used.

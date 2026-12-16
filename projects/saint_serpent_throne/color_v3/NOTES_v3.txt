@@ -325,7 +325,7 @@ edges + customer changes (2026-12-16 17:15-18:05)
    at the thinnest height (edge/join.py); tip pressed in -> 4.3 mm2 minimum.
  CHEST LINE: edge/chest.py: orange, 2.3 mm wide, raised 0.25 mm, 24 mm2.  edge/chestfix.py: 1.8 mm2 of orange on the bare chest beside the cloth -> skin.
  FINAL SAINT = edge/n4.npz (watertight, 1 body), seat = edge/c4.npz, pot = gluesim/g_pot.npz.  Customer render: renders/v2/saint_customer_4sides_v2.jpg.
- NEXT, only after the customer's OK: gluesim/chain.sh saint edge/u_final.npz (A) or edge/box_final.npz (B), as chosen, (back face is unchanged; re-run glue_fit), fragile check on the new finger, check_ready.
+ NEXT, only after the customer's OK: gluesim/chain.sh saint edge/box_final.npz (owner chose B, box U, 2026-12-16) (back face is unchanged; re-run glue_fit), fragile check on the new finger, check_ready.
  MUDRA round 2 (owner: smoother, size, position): edge/mudra2.py.  Round 1 was 2.8 mm thick (others 2.4), with a radius bump at each joint and a flat sideways bridge.  A plain spline arch
    was smooth but looked like a tube.  WORKED: bones as a corner-cut polyline (straight bones, rounded joints), radius only falling 1.34 -> 0.98, 0.1 mm creases on the palm side, shallow nail.
    Joint to the thumb 3.6 mm2 at the thinnest height.  FINAL SAINT = edge/n6.npz (replaces n4.npz; watertight, 1 body).  Only the finger changed.
@@ -339,6 +339,6 @@ edges + customer changes (2026-12-16 17:15-18:05)
  CHEST LINE CENTRED + TWO ARM VERSIONS (owner ~19:10): white bars' inner edges at z 95 are x -2.89 and +4.57, centre +0.84 (the line was at +0.25).  edge/chest_c.py h6 -> d1, chestfix_c.py -> d2, arm1.py -> d_flat,
    then arm3.py -> d3 -> chest_smooth -> edge/u_final.npz (A, round U)  and  arm_box.py -> d4 -> chest_smooth -> edge/box_final.npz (B, box U).  Both watertight, 1 body; nothing else moved.
    Renders: edge/render_pair.sh -> renders/v2/saint_namam_A_B*.jpg, saint_4sides_u.jpg, saint_4sides_box.jpg.  b3.npz is replaced.
-   WAITING: owner / customer chooses A or B; then chain.sh with edge/u_final.npz or edge/box_final.npz.
+   OWNER CHOSE B (box U): FINAL SAINT = edge/box_final.npz.  Print file after the go-ahead.
  FIT RE-CHECK before the seat print (owner ~19:25 "It's glues perfectly? Would I start printing serpent?"): glue_fit --pairs --slide on edge/u_final + c4 + g_pot = same numbers as the accepted glue_fit_final.json
    (saint|seat overlap 0.0 mm3, gap p5 0.03 / median 0.30; pot 0.36 p95).  Says FAIL only at --clearance 0.35, 0.01 mm under the designed pot gap.  Seat glue face = same cap figures as before; fits arm A and B alike.
