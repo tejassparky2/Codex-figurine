@@ -85,3 +85,4 @@
 - [Regions + edges are the goal](regions-and-edges-are-the-goal.md) — owner 2026-12-15: colour identity/spool does not matter; colours stay in their region, clean non-jagged edges, face first (lashes, brows, hairline, teeth)
 - [Pack meshes after rounds](pack-meshes-after-rounds.md) — run scripts/npz_store.py pack on the job after every round (lossless dedup, np.load auto-restores); disk hit 99 % on 2026-12-15
 - [Strong, hidden from the front](strong-hidden-from-front.md) — every fragile FAIL is strengthened by default on every model (ribs/webs/fills from behind), front at yaw 0/±35 unchanged (owner 2026-12-15)
+- [Next couple: 6.5 heads](semi-real-couple-6-5-heads.md) — next 200 mm standing semi-real couple drawn 6.5 heads tall, body slightly wider, beside a natural version; trial (owner 2026-12-16)

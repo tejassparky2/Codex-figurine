@@ -32,6 +32,7 @@ approves both.
 - **Pixar** = chibi caricature: big head, big round eyes, small smooth toy body, and still the person (hair,
   beard, smile, face shape). Attach a `projects/style_reference/` example to every prompt (RULES 3.1).
 - **Semi-realistic** = natural proportions; the face must match the approved render exactly.
+  Next 200 mm standing couple: 6.5 heads tall, body slightly wider, shown beside a natural version (RULES 3.12).
 
 ## Art rules to apply BEFORE the owner sees it (RULES 3)
 
