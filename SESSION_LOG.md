@@ -3536,8 +3536,10 @@ Worker (Opus), shared scripts only, nothing written into print_ready / accepted 
   the default face step (sweep stopped at 9 of 23 for the bump work): saree bride acc brow 1 / ff7 1, groom 2 / 1, mala
   2 / 1, teal 0 / 2 printable brow_tail findings; corner wedges acc 0-3 / ff7 3-4.  The brow measure does not separate
   (see the circle numbers), so this is NOT evidence either way.
-- face_sane: the "eyes differ from the skin" test was DROPPED: it rejected the football son (closed painted eyes,
-  dL p90 1.7).  Kept: eyes level, nose below the eyes.
+- face_sane: the "eyes differ from the skin" test was DROPPED: it rejected a real football face (the lower
+  head, eye distance 12.0 mm, dL p90 1.7).  Kept: eyes level, nose below the eyes.  CORRECTED 2026-12-16: this line
+  first said "the son with closed painted eyes"; that was guessed from the logs.  Rendered and looked at: the face
+  wears black SUNGLASSES.
 - NEW `scripts/qa/bump_gate.py` (coordinator, after the owner hand-fixed FACE3-STRONGEAR-READY in Orca: bead
   undersides skin, jagged gold|red, half-skin stud ball, ragged red nails, sawtooth hairline, eye corners = A):
   BUMP = ONE COLOUR on clay parts (clay_parts crease 25 deg, close 0.10, min 0.15 mm2 -> 384 parts, 108 bumps on the

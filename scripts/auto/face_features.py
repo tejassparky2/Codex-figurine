@@ -191,8 +191,8 @@ def face_sane(img, ids, Lm):
         return False, f"eyes not level ({abs(er[1] - el[1]) / max(iod, 1e-6):.2f} of the eye distance)"
     if (Lm[4][1] - (er[1] + el[1]) / 2) < 0.2 * iod:
         return False, "no nose below the eyes"
-    # tried and DROPPED (2026-12-15): "the eye region must differ from the skin round it" rejected the football son
-    # (a real face with CLOSED painted eyes, dL p90 1.7); the hand on the teal bust already fails at the zoom step
+    # tried and DROPPED (2026-12-15): "the eye region must differ from the skin round it" rejected a real
+    # football face (the lower head, black SUNGLASSES over both eyes, dL p90 1.7); the hand on the teal bust already fails at the zoom step
     return True, ""
 
 
