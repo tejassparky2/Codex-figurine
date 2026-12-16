@@ -1,0 +1,50 @@
+PARTMAP (own colour-mode segmentation) - checkpoint.  Brief: build order 0-6; pass bar: clearly below 7.1 % on the bust,
+then a second, held-out figure.  STATE 2026-12-17 ~01:30: steps 0-4 done on the bust; steps 5 (second figure) and 6
+(selftest, docs/PARTMAP.md, registry rows) NOT started.  Nothing committed (the coordinator commits).
+
+FILES
+  scripts/qa/partmap_score.py      shared scorer (step 0)                                  NEW
+  scripts/auto/partmap.py          the tool, one command (mesh, clay, views, lift, fuse, cut) NEW
+  scripts/auto/partmap_masks.py    mask plug-ins, runs in the torch venv: sam3 (text), sam2 (point grid)  NEW
+  scripts/auto/auto_colour.py      + --edge-price clay, + --lam-rule W (defaults unchanged)  EDITED
+  projects/_partmap/bust/          mesh.npz, clay.npz, truth.npz (experiments only), views/ (68 views + masks),
+                                   prompts.json / prompts_b.json (+ "arm"), pm_v*.npz, scores/*.txt|json, sheet_*.jpg
+  projects/_partmap/tools/         p2_truth, p3_oracle (risk test A), p4_sheet, p5_2d (SAM 2.1 vs SAM 3), p1_showmasks
+One command (bust, 130 mm):
+  python scripts/auto/partmap.py MODEL.glb OUT.npz --job JOB.yaml --prompts prompts.json --work WORK --masks sam3
+  (e3d venv; it calls the partfield venv for SAM 3: C:\Users\tejas\models\facebook_sam3, transformers Sam3Model, bf16)
+
+NUMBERS, bust, scorer partmap_score.py vs color_r3p (accepted), all on 60,464 mm2
+  Tripo colour mode (best colour per part = flattered)   7.01 %   edges: median 0.31 mm, 95 % 8.2 mm
+  Tripo parts mode  (same)                              20.51 %
+  auto_colour.py default, straight from the texture     28.07 %   (names the colours wrongly: skin -> gold, orange -> red)
+  auto_colour.py + ORACLE prototypes (flattered)        11.40 %   edge within 0.2 mm 53.7 %
+     same + --edge-price clay                           11.59 %   edge within 0.2 mm 56.6 %  (step 1: edges a little better, area not)
+     same + clay + --lam-rule 0.5 (lam 2.66)            11.78 %   edge within 0.2 mm 57.5 %, more extra edges
+  partmap v1 (SAM 3 names + texture + clay cut)          7.20 %
+  partmap v2 (+ unseen faces texture x0.1)               7.10 %
+  partmap v3 (+ flat underside no data, votes spread 2 mm into unseen faces, hidden 0.1)   6.11 %  but 1 purple bangle lost
+  partmap v4 (same, hidden 0.5)                          6.27 %  1 purple bangle lost
+  partmap v5 (underside no data, NO spreading)           6.57 %  all 3 small purple pieces kept   <- current default
+  Risk test A (oracle, pieces with majority accepted colour): 0.5 mm 0.36 %, 1 mm 0.69 %, 2 mm 1.22 %, 4 mm 2.06 %;
+     without border terms 1 mm 1.01 %, 2 mm 2.05 %.  scores/oracle_pieces.json
+  SAM 3 memory test (RTX 3050 4 GB, bf16): 1645 MiB loaded, peak 2017 MiB, ~3 s per 1024 px view with 22 prompts, load 8 s.
+  SAM 2.1 tiny vs SAM 3, 2D, 5 views, oracle naming: right of all figure pixels 89.0 % vs 94.5 % (SAM 3 with its own names 95.9 %).
+KNOWN FAULTS: white spills (teeth masks hold lips; precision ~11-22 %); her back / far arm orange instead of skin (texture
+  there is one orange-brown gradient; the accepted colours are a design decision); split line on the flat underside differs
+  (~890 mm2, nobody sees it); hidden palm gold (169 mm2); bindi not found (no prompt found it).
+MISTAKE: ~2 min with two GPU jobs (SAM 2.1 + SAM 3) because pgrep/pkill do not exist in Git Bash; stopped my SAM 2.1 job.
+RUNNING at 01:30: projects/_partmap/bust/chain3.sh (pm_v5_votes_only, then pm_v6 = + "arm" prompt (tag sam3c), pm_v6_piece05).
+NEXT: step 5 held-out figure (never tune on it); step 6 selftest + docs/PARTMAP.md + registry rows; prompts from JOB.yaml
+  automatically; a rule for sloppy small masks (teeth / lips); AO term of risk test B not built.
+
+UPDATE 01:50 (final for this session; nothing running, GPU free)
+  partmap v5_votes_only (texture off)                     5.92 %  but small parts lost: white 2/10, black 2/7, purple 1/3; edge 95 % 6.4 mm
+  partmap v6 (v5 + prompt "arm", masks tag sam3c)         6.34 %  far arm skin->orange 381 -> 219 mm2; skin small pieces 1/3
+  partmap v6 + --piece-mix 0.5 (1 mm pieces)              6.14 %  fewer extra edges (3990 -> 3657 mm of predicted edge)
+  Sheet: projects/_partmap/bust/sheet_bust_tripo_ours_accepted.jpg (Tripo / ours v5 / accepted / two difference maps).
+  scripts/selftest.py after the auto_colour.py edit: 25 passed.
+  Defaults in partmap.py now = v5 settings (--hidden 1.0 --hidden-reach 0, --piece-mix 0).  Disk: projects/_partmap = 2.8 GB
+  (views/*_ids.npy 1.1 GB can be re-rendered in 61 s; pm_v1..v4 are superseded variants).
+  PASS BAR: number below 7.0 % (6.1-6.6 %), but NOT "clearly", and gaps remain in skin (533 mm2), purple / brown (underside
+  split), gold recall 80 %.  Second figure not run.  => bar as written NOT met yet.

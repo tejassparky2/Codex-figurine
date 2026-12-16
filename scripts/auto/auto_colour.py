@@ -199,6 +199,11 @@ def main(argv=None):
     ap.add_argument("--edge-model", help="learned edge price (scripts/ml/edge_model.py model file); off by default")
     ap.add_argument("--edge-mix", default="replace", choices=["replace", "min"], help="replace the crease price, or take the cheaper")
     ap.add_argument("--edge-gamma", type=float, default=2.0, help="price = (1 - P(edge)) ** gamma")
+    ap.add_argument("--edge-price", default="dihedral", choices=["dihedral", "clay"], help="dihedral = angle between the two "
+                    "triangles (default, unchanged); clay = curvature of smoothed normals at 0.12 mm, the price clay_snap.py "
+                    "uses: sees the soft Tripo creases that single triangle angles miss (scripts/auto/partmap.py)")
+    ap.add_argument("--lam-rule", type=float, default=None, metavar="W_MIN_MM", help="set lam = W_MIN x median data contrast "
+                    "per mm2 / 3.6, so a feature W_MIN mm wide survives the smoothing (replaces --lam)")
     a = ap.parse_args(argv)
     t0 = time.time()
     z = np.load(a.inp)
@@ -287,7 +292,17 @@ def main(argv=None):
     U[~allowed] = 1e9
     fa, fb, ev = meshops.face_adjacency(F, len(V))
     EL = np.linalg.norm(V[ev[:, 0]] - V[ev[:, 1]], axis=1)
+    if a.lam_rule or a.edge_price == "clay":
+        sys.path.insert(0, str(ROOT / "scripts" / "auto"))
+        import partmap as PMAP
+    if a.lam_rule:
+        lam, dcon = PMAP.lam_rule(U, area, allowed, a.lam_rule)
+        print(f"  lambda rule: data contrast {dcon:.2f} per mm2 x {a.lam_rule} mm / 3.6 -> lam {lam:.2f}", flush=True)
     w = crease_weights(V, nrm, C, fa, fb, ev, lam)
+    if a.edge_price == "clay":
+        ke, _ = PMAP.clay_curvature(V, F, fa, fb, ev, 0.12)
+        w = lam * EL * PMAP.edge_price(ke)
+        print(f"  clay edge price (smoothed-normal curvature, sigma 0.12 mm; {time.time() - t0:.0f} s)", flush=True)
     if a.edge_model:                                           # learned edge price (scripts/ml/edge_model.py), default OFF
         from ml import edge_model as EM
         pe, geo = EM.predict(a.edge_model, V, F, rgb, hexes, log=lambda m: print(m, flush=True))

@@ -1,0 +1,68 @@
+{
+ "names": [
+  "skin",
+  "black",
+  "white",
+  "brown",
+  "purple",
+  "orange",
+  "gold",
+  "red"
+ ],
+ "labels": {
+  "skin": {
+   "prompts": [
+    "skin",
+    "face",
+    "hand",
+    "arm",
+    "neck",
+    "ear"
+   ]
+  },
+  "black": {
+   "prompts": [
+    "black hair",
+    "beard",
+    "mustache",
+    "eyeglasses",
+    "eyebrow"
+   ]
+  },
+  "white": {
+   "prompts": [
+    "teeth"
+   ]
+  },
+  "brown": {
+   "prompts": [
+    "brown jacket",
+    "brown cloth"
+   ]
+  },
+  "purple": {
+   "prompts": [
+    "purple sari",
+    "purple cloth",
+    "purple bracelet"
+   ]
+  },
+  "orange": {
+   "prompts": [
+    "orange blouse",
+    "orange cloth"
+   ]
+  },
+  "gold": {
+   "prompts": [
+    "gold border",
+    "gold stripe",
+    "earring",
+    "gold bracelet"
+   ]
+  },
+  "red": {
+   "prompts": []
+  }
+ }
+}
