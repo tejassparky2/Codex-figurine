@@ -3641,3 +3641,6 @@ Final saint mesh `color_v3/work/edge/a3.npz`; customer render v2 sent, waiting f
 
 ## 2026-12-16 ~19:10 saint: arm namam bottom made round
 Final saint mesh is now `color_v3/work/edge/b3.npz` (not a3). Render sent, waiting for the customer's OK, then the print file.
+
+## 2026-12-16 ~19:20 saint: chest line centred, two arm versions sent (A round U, B box U)
+Final meshes `color_v3/work/edge/u_final.npz` / `box_final.npz` (b3 is old). Waiting for the choice. Serpent seat READY sent as the next print; U1 firmware updated to 2.2.0 just before it.
