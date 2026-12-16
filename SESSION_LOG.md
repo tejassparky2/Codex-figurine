@@ -3659,3 +3659,8 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 
 ## 2026-12-16 ~22:15 Tripo Studio segmentation tested as a paint part map (couple bust, 40 credits, 260 left)
 - Parts mode with every part named: 19 parts. Clean: jhumka, sleeve, long border, glasses, beard. Failed: hair + face + jacket in one part (both people), no irises / whites / brows, bangles mixed. Painting by part = 20.6 % of the surface wrong vs r3o. Do NOT pay for parts mode again for colouring. `projects/couple_bust_glasses_saree/color_tseg/REPORT.md`. Studio also has a COLOUR mode (palette icon): untested.
+
+## 2026-12-16 ~22:30 Tripo COLOUR mode (Segment > Custom > palette icon) = useful first pass (40 credits, 220 left)
+- Couple bust: 21 parts in 2 min, 7.1 % differs from r3o. Hair / skin / clothes split well; eyes, brows, teeth, some bangles, back of the blouse and the hidden arm wrong; triangle saw-teeth on edges. `projects/couple_bust_glasses_saree/color_tseg/REPORT.md` (prompt, numbers, compare tools).
+- Plan for the next NEW order (ask for the 40 credits first): colour mode -> check parts vs art -> clay_snap + edge_cut -> face tools. Untested on full-body / Pixar.
+- Found in ours while comparing: blouse orange spills ~1 mm onto his jacket; her sideburn stops short of the sculpted strands. Not fixed, owner asked.

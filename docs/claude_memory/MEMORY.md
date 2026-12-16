@@ -86,3 +86,4 @@
 - [Pack meshes after rounds](pack-meshes-after-rounds.md) — run scripts/npz_store.py pack on the job after every round (lossless dedup, np.load auto-restores); disk hit 99 % on 2026-12-15
 - [Strong, hidden from the front](strong-hidden-from-front.md) — every fragile FAIL is strengthened by default on every model (ribs/webs/fills from behind), front at yaw 0/±35 unchanged (owner 2026-12-15)
 - [Realistic couples: 6.5 heads](semi-real-couple-6-5-heads.md) — standing semi-real couples of ANY size drawn 6.5 heads tall, body slightly wider, still realistic, beside a natural version (owner 2026-12-16)
+- [Tripo COLOUR mode = first body pass](tripo-colour-mode-first-pass.md) — Segment > Custom > palette icon, 40 cr (ask first): 7 % off ours on the bust; then our edge + face tools; never parts mode for colour
