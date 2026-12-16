@@ -274,3 +274,8 @@ JOB GATE (fig.py gate) = FAIL, run on the 01:47 export, print_gate repeated on t
   but two are larger than in tseg: red/orange edge at (-44,-22..-26,24), 0.2 -> 1.04 and 0.17 -> 1.05 mm2.
 TOOL BUG, not fixed: fragile_gate.py / slice_cli.py --slice: "preset not found: machine/Snapmaker U1 (0.4 nozzle)" since the Orca update
   (profiles are packed as .opc now).  Way round: fragile_gate.py --gcode-dir on the check_ready slice.
+
+PRINT TIME TEST 2026-12-16 (owner: "Man that huge for 15cm model"; copies of the READY files, Orca CLI, READY files unchanged)
+  seat : as is 16h20 216.2 g | prime_volume 10: 16h00 207.8 g | prime tower off: 13h44 177.3 g   (904 tool changes, 607 of 741 layers)
+  saint: as is 11h10 127.4 g | prime_volume 10: 10h51 120.0 g | prime tower off:  8h32  89.8 g   (949 tool changes, 397 of 480 layers)
+  Tower = 18 % (seat) / 30 % (saint) of the filament. Print quality without the tower is NOT tested on this printer.
