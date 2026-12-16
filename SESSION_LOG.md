@@ -3656,3 +3656,6 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 ## 2026-12-16 ~21:30 couple bust r3o: hairline + bangles fixed, renders sent
 - `projects/couple_bust_glasses_saree/color_r3o/REPORT.md`. New method worth sharing: seed in the middle of every sculpted part, watershed on clay curvature, edge_cut = one colour per part (8 bangles clean all round).
 - Owner idea: Tripo segmentation as a part map (paint only, one-piece print). Known: v1 on a lone head = 205 fragments (EXP-013, June); v2 custom prompt split the saint into 3 clean parts (2026-12-16); v2 never tested on face details. Needs his OK for 40 credits.
+
+## 2026-12-16 ~22:15 Tripo Studio segmentation tested as a paint part map (couple bust, 40 credits, 260 left)
+- Parts mode with every part named: 19 parts. Clean: jhumka, sleeve, long border, glasses, beard. Failed: hair + face + jacket in one part (both people), no irises / whites / brows, bangles mixed. Painting by part = 20.6 % of the surface wrong vs r3o. Do NOT pay for parts mode again for colouring. `projects/couple_bust_glasses_saree/color_tseg/REPORT.md`. Studio also has a COLOUR mode (palette icon): untested.
