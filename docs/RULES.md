@@ -50,7 +50,7 @@ How to read it:
 | 3.9 | Bad hands: add the missing finger to the original Tripo hand, or regenerate. No SDF hands, no procedural re-poses. | MEM/fix-hands-add-finger; P/family_70th_birthday/README.md "DECISION, keep Tripo's original arms" |
 | 3.10 | Crumpled cheek bands on a Tripo face cannot be smoothed out; regenerate. | MEM/tripo-crumpled-cheek-bands |
 | 3.11 | A face that has to read needs size: a 150 mm couple gives ~20 mm heads; say so before colouring, or print the bust. | MEM/figurine-faces-need-scale |
-| 3.12 | NEXT 200 mm standing semi-realistic couple: draw each person **6.5 heads tall** (chin to top of hair = height / 6.5, ~31 mm on a 200 mm person) with slightly wider shoulders and body. Set it in the ART, never by stretching a mesh. Show it next to a natural (~7.5 heads) version; the owner picks, and the customer OKs the proportions, before any Tripo spend. Trial on one couple: the default only if he keeps it. | Owner 2026-12-16: "Yes use 6.5 heads for next couple" |
+| 3.12 | Standing semi-realistic couples, ANY size (130 / 150 / 180 / 200 mm): a bigger head that still looks realistic. Draw each person **6.5 heads tall** (chin to top of hair = height / 6.5: about 20 / 23 / 28 / 31 mm) with slightly wider shoulders and body; never chibi. Set it in the ART, never by stretching a mesh. Show it next to a natural (~7.5 heads) version; the owner picks, and the customer OKs the proportions, before any Tripo spend. | Owner 2026-12-16: "Yes use 6.5 heads for next couple", then "Not 200mm any size couple try bigger head but realstic one" |
 
 ## 4. Colour
 

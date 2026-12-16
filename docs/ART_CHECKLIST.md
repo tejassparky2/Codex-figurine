@@ -23,7 +23,7 @@ tripo-fails-truncated-crops, fix-hands-add-finger.)
 - [ ] Clothes plain solid colours, borders and trims only (no all-over motifs, buttis, paisleys).
 - [ ] The whole figure is in frame: nothing cut off by the image edge or by lettering.
 - [ ] Style matches the request (Pixar = chibi: head ~1/3 of height, big round eyes, toy body).
-- [ ] Next 200 mm standing semi-realistic couple: each person 6.5 heads tall, body slightly wider, measured on the art; natural version shown beside it (RULES 3.12).
+- [ ] Standing semi-realistic couple, any size: each person 6.5 heads tall, body slightly wider, still realistic (not chibi), measured on the art; natural version shown beside it (RULES 3.12).
 - [ ] Faces still match the customer-approved likeness after every edit (compare side by side).
 - [ ] Baby/child faces: no dimples or creases that will sculpt as dents, unless the owner wants them.
 
