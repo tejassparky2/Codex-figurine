@@ -38,7 +38,7 @@ def edge_price(ke, k0=0.6, ridge=2.0, floor=0.03):
     return np.clip(np.exp(ke / k0), floor, ridge)
 
 
-def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, min_len=1.0, min_valley=0.6, min_gain=0.1, log=print):
+def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, min_len=1.0, min_valley=0.6, min_gain=0.1, skeleton=0.0, log=print):
     """-> new labels, report.  P = qa_az Part (a crop is fine)."""
     import maxflow
     import clay_lines as CL
@@ -53,6 +53,14 @@ def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, m
     a_ = np.minimum(L[fa[be]], L[fb[be]]); b_ = np.maximum(L[fa[be]], L[fb[be]])
     key = a_ * K + b_; eidx = np.flatnonzero(be)
     rep = []
+    spine = np.zeros(len(L), bool)
+    if skeleton > 0 and len(eidx):                  # the middle line of every part stays (thin stripes, tips, lip corners are never eaten)
+        dany = np.minimum(cKDTree(mid[eidx]).query(P.cent)[0], 3.0)
+        from scipy.ndimage import maximum_filter
+        q = np.floor((P.cent - P.cent.min(0)) / 0.35).astype(int)
+        for k_ in np.unique(L):
+            mk = L == k_; G = np.zeros(q.max(0) + 1, np.float32); np.maximum.at(G, tuple(q[mk].T), dany[mk])
+            spine[mk] = dany[mk] >= skeleton * maximum_filter(G, 3)[tuple(q[mk].T)]
     for kk in np.unique(key):
         a, b = int(kk // K), int(kk % K)
         if pairs is not None and (a, b) not in pairs:
@@ -76,7 +84,7 @@ def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, m
         same = isa[ia] == isa[ib]
         ncomp, comp = connected_components(sparse.coo_matrix((np.ones(same.sum()), (ia[same], ib[same])), shape=(n, n)), directed=False)
         dmax = np.zeros(ncomp); np.maximum.at(dmax, comp, d)
-        pin = (d >= np.minimum(reach, 0.6 * dmax[comp])) | ~free[idx]
+        pin = (d >= np.minimum(reach, 0.6 * dmax[comp])) | ~free[idx] | spine[idx]
         w = el[ke_in] * price[ke_in]
         # the present edge where the clay has no line: cutting there is cheaper by `stay`
         cur = isa[ia] != isa[ib]
@@ -137,6 +145,7 @@ def main(argv=None):
     ap.add_argument("--reach", type=float, default=0.9); ap.add_argument("--sigma", type=float, default=0.12)
     ap.add_argument("--k0", type=float, default=0.6); ap.add_argument("--mu", type=float, default=0.3)
     ap.add_argument("--stay", type=float, default=0.5)
+    ap.add_argument("--skeleton", type=float, default=0.0, help="0.7 = keep the middle line of every part (thin stripes, tips); 0 = off")
     ap.add_argument("--pairs"); ap.add_argument("--palette"); ap.add_argument("--no-protect", action="store_true"); ap.add_argument("--report")
     ap.add_argument("--findings", help="CHECK: write every piece that is off the clay line (JSON)"); ap.add_argument("--dry", action="store_true")
     ap.add_argument("--min-mm2", type=float, default=0.15)
@@ -156,7 +165,7 @@ def main(argv=None):
         from qa_az.core import Palette
         nm = list(Palette.parse(a.palette).names)
         pairs = {tuple(sorted((nm.index(x), nm.index(y)))) for x, y in (p.split(":") for p in a.pairs.split(","))}
-    L2, rep = snap_region(V, F, L, free, reach=a.reach, sigma=a.sigma, k0=a.k0, mu=a.mu, stay=a.stay, pairs=pairs)
+    L2, rep = snap_region(V, F, L, free, reach=a.reach, sigma=a.sigma, k0=a.k0, mu=a.mu, stay=a.stay, pairs=pairs, skeleton=a.skeleton)
     if a.findings:
         # CHECK mode: every piece the snap would move is a finding = paint that is off the clay line (pale rim along
         # hair, colour past the foot of a raised part).  Pieces >= --min-mm2, with place, area and colours.

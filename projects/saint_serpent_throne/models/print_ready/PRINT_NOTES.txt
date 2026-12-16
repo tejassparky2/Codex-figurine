@@ -1,3 +1,8 @@
+STATUS 2026-12-16 evening
+ Serpent-seat-150mm-U1-upright-READY.3mf = NEW file, smooth colour edges, same shape and supports: 12 h 32 min, 186.4 g, 0 stops.  check_ready + verify_3mf PASS.  Old one: ...-v1-HOLD.
+ SAINT: DO NOT PRINT YET.  The customer asked for two changes (hand mudra, orange line on the chest); the file is made after the customer's OK.  Old one: Saint-...-glue-v1-HOLD.
+ Pot: unchanged, valid.
+====================================================================================================
 SAINT ON THE SERPENT THRONE, 150 mm, Snapmaker U1 (2026-12-16; owner: "Ok use 45 one for sainth")
 All: 0.16 mm layers for the whole print, no hand-painting.  Other positions are kept as *-HOLD.
 

@@ -314,3 +314,15 @@ GLUE SIMULATION 2026-12-16 (owner: "Make sure it glues perfectly simulate it i w
 
 PINS (2026-12-16, t6_shift.py on gluesim/m_saint + g_pot): saint seated +-0.02-0.07 mm, turn 0.047 deg, the same without pins; held 1 mm open up-play 0.33 -> 0.16 with pins.  Pot up-play 0.42 -> 0.19 with pin D, turn 1.5 deg either way.
 CUSTOMER RENDER: gluesim/studio4.py (= couple_green_saree studio_gold.py, locked lens, the model turns) HERO_EXPOSURE=-0.42 HERO_LIGHT=0.5 HERO_DENOISE_CPU=1; sheet4.py.  rv "lit" loses all detail on a black back; default exposure clips white.
+
+edges + customer changes (2026-12-16 17:15-18:05)
+ WHY JAGGED: colour edges sat 0.2-0.6 mm beside the sculpted lines, and edge_cut pins an edge that lies near a groove (valley_k0), so it never smoothed it.
+ WORKED: clay_snap reach 0.9 --skeleton 0.7 (new option: the middle line of every stripe/tip may not change colour), then edge_cut with crease_deg=181, valley_k0=0
+   (no pins), sigma 0.45/0.35/0.25 saint, 0.6/0.45/0.3 seat.  Left-over roughness about 0.05 mm.  edge/e5.py (saint s5.npz), edge/e4.py (seat c4.npz).
+ FAILED: reach 0.55 missed lines; reach 0.9 without skeleton ate thin tips; edge_cut with its default pins left the saw-tooth.
+ PATCH IN PLACE: scripts/patch3mf.py READY OLD.npz NEW.npz OUT (vertex fit 1e-6 mm, open edges 0).  check_ready PASS saint 11 h 07 / seat 12 h 32.
+ MUDRA: edge/mudra.py removes the straight index finger and unions a bent one (spline tube, nail, smoothed seam).  First tip only touched the thumb: 0.9 mm2
+   at the thinnest height (edge/join.py); tip pressed in -> 4.3 mm2 minimum.
+ CHEST LINE: edge/chest.py: orange, 2.3 mm wide, raised 0.25 mm, 24 mm2.  edge/chestfix.py: 1.8 mm2 of orange on the bare chest beside the cloth -> skin.
+ FINAL SAINT = edge/n4.npz (watertight, 1 body), seat = edge/c4.npz, pot = gluesim/g_pot.npz.  Customer render: renders/v2/saint_customer_4sides_v2.jpg.
+ NEXT, only after the customer's OK: gluesim/chain.sh saint edge/n4.npz (back face is unchanged; re-run glue_fit), fragile check on the new finger, check_ready.

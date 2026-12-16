@@ -1,3 +1,12 @@
+READY-3 (2026-12-16, replaces READY-2 = Krishna-130mm-U1-straight-v2-HOLD.3mf; same shape, supports, settings and heads; patched in place)
+ Colour: all necklace beads and the pendant are gold (several were yellow or half yellow); the dhoti cuff, waist beads and 3 specks are yellow; edges between
+ skin, gold, yellow and green re-cut smooth.  Face, hair and eyes unchanged.
+ Yellow now ends at 42.67 mm, so pause 1 moved later (52.80 -> 60.48 mm; black starts at 61.11).
+ PAUSES: 60.48 mm 10 h 22 min T3 Yellow -> Black | 77.60 mm 12 h 57 min T4 Grass Green -> Pure White | 99.52 mm 15 h 40 min T4 Pure White -> Grass Green.
+ Time 18 h 00 min, 208.6 g (T1 34.5, T2 51.0, T3 87.3, T4 35.9).  check_ready PASS, verify_3mf PASS, 4 "Potentially lost branch" warnings (READY-2 had 3).
+ Not opened in the Orca window.  The fragile gate was not run again (shape unchanged).
+ THE PAUSE HEIGHTS, TIMES AND GRAMS BELOW ARE FOR THE OLD FILE (READY-2).
+====================================================================================================
 Krishna-130mm-U1-straight-READY.3mf   READY-2 (krishna_flute_seated, colour r1h approved 2026-12-15: "krishna ok")
 Built 2026-12-15 ~19:58 from color_r1h/work/krishna_r1h.npz + a HIDDEN feather web (owner: "for krishna yes make
 feather strong everything should be strong in all models and look same from front"). Paint is unchanged elsewhere.
