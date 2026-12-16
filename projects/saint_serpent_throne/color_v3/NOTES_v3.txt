@@ -295,3 +295,4 @@ FASTEST POSITION 2026-12-16 (owner: "go for whatever position makes time lower f
   FACE: share of face area with steps > 0.3 mm is 22 % at -45 and 18 % at -70, but the simulated picture shows rings on cheeks / eyes at -60 and -70 that -45 does not have:
   the number alone is not enough, look at the picture (renders/tseg2_face_steps.jpg).
   Fragile gate at -60 / -65 / -70 FAIL only on "trapped" touches in an open dish on the glue face (30,-30,10): false alarm of the concave-hem case.
+  OWNER 2026-12-16: "Ok use 45 one for sainth" -> Saint-150mm-U1-tilt45-easy-READY.3mf (work/tseg2_fast/b_v45.3mf); 70 deg = HOLD.  Face look beat 1 h 24 of print time.
