@@ -3647,3 +3647,8 @@ Final meshes `color_v3/work/edge/u_final.npz` / `box_final.npz` (b3 is old). Wai
 
 ## 2026-12-16 ~19:30 saint: owner chose B (box U)
 Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fragile check on the finger, check_ready) once the customer has approved.
+
+## 2026-12-16 ~20:30 saint READY file sent (customer approved); couple bust eyes r3n sent
+- Saint: `models/print_ready/Saint-150mm-U1-tilt45-glue-READY.3mf`, 11 h 12, 127.5 g, one pause at 63.5 mm = 10 h 44 (T3 Red -> Black). check_ready, verify_3mf, glue_fit PASS; fragile gate flags only the known hem-tip false alarm. chain.sh needs an ABSOLUTE mesh path and the `base` tag (`edge/box_final_b.npz`); it ends with exit 0 even when a step failed: read q.log.
+- Couple bust r3n (`projects/couple_bust_glasses_saree/color_r3n/REPORT.md`): groom irises on the sculpted disc + thin lash, bride irises toward him, her lower-lid comb smoothed. Waiting for the OK; no print files.
+- Print order: serpent seat -> saint -> Krishna (3 pauses).
