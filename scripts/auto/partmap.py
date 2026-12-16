@@ -5,9 +5,9 @@ The free, local counterpart of Tripo Studio > Segment > Custom > colour mode.  O
     python scripts/auto/partmap.py MODEL.glb OUT.npz --job JOB.yaml --prompts partmap.json [--work DIR]
            [--masks sam3] [--height MM] [--lam L | --w-min 0.5] [--piece-mix 0..1] [--hidden-reach MM]
 
-STATE 2026-12-17: EXPERIMENTAL.  Measured on ONE figure (couple bust): 6.1-6.6 % of the surface differs from the accepted
-colours, Tripo colour mode 7.0 % (projects/_partmap/CHECKPOINT.txt).  Not yet run on a second, held-out figure; no
-selftest yet.  Do not treat it as a proven method.
+STATE 2026-12-17: FIRST BODY PASS.  Wrong area vs the accepted colours: couple bust 6.6 % (Tripo colour mode 7.0 %), held-out
+gown couple 5.1 % in one run (auto_colour.py 35 %).  Faces are NOT usable (beard, eyes, brows, stray gold / white patches):
+face_features.py and the face step always follow.  Two figures only, no selftest yet.  docs/PARTMAP.md.
 
 OUT.npz: v, f (welded, Z up, front -Y, mm, as scripts/intake.py), l (JOB.yaml palette order), frgb (texture per face),
          conf (0..1, how sure the colour is), piece (super-face id, with --piece-mix).  The layout auto_colour.py
@@ -116,6 +116,9 @@ def load_mesh(path, height=None):
     rgb = rgb.astype(np.float64)
     if len(rgb) == len(V) and len(rgb) != len(F):
         rgb = rgb[F].mean(1)
+    if height:                                          # npz used to ignore --height (found on the second figure)
+        V[:, 2] -= V[:, 2].min()
+        V *= float(height) / float(V[:, 2].max())
     return V, F, np.clip(rgb + 0.5, 0, 255).astype(np.uint8)
 
 

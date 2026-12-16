@@ -1,0 +1,7 @@
+{"names": ["skin","black","white","gold","purple"],
+ "labels": {
+  "skin": {"prompts": ["skin","face","hand","arm","neck","ear"]},
+  "black": {"prompts": ["black hair","beard","mustache","eyebrow","black shoe","black wristwatch"]},
+  "white": {"prompts": ["teeth"]},
+  "gold": {"prompts": ["beige dress","beige cape","earring","gold necklace","gold bracelet","gold button","gold border","gold pocket square"]},
+  "purple": {"prompts": ["purple jacket","purple cloth","purple pants"]}}}

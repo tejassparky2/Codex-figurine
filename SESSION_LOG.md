@@ -3676,3 +3676,8 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - SAM 3.1: owner has access on Hugging Face; this PC is not logged in. Half-precision need about 2 GB is reported for SAM 3, not measured on a 4 GB card.
 - Reported by the research, not checked by us: Tripo segmentation `v1.0-20250506` retired 2026-12-01 (HTTP 400); use v2.
 - SAM 3 (official facebook/sam3, 3.44 GB, sha256 checked) is at `C:\Users\tejas\models\facebook_sam3`, downloaded through Chrome with the owner's own sign-in (the `hf` command line is NOT logged in). Not run yet; the builder tests memory first. partfield venv already has transformers 5.5.4 with Sam3Model.
+
+## 2026-12-17 own part-map tool: second figure passed, tuning stopped
+- `docs/PARTMAP.md`. Bust 6.57 % (Tripo 7.01 %), held-out gown couple 5.09 % in one run (auto_colour 35.25 %). Bodies near right, faces poor. Rule set before the test was < 7 %.
+- Bug found by the test: partmap ignored --height for npz input (ran at 150, not 130 mm); fixed, result scaled for scoring, not re-run. My first score (17 %) was a bad alignment (9 mm off, 85 % left out): always read "left out".
+- NEXT: use it on the next real order. Bust r3p waits for the owner's OK; then the open checks (autocheck, B4 sweep, fragile gate, pause plan) before READY.

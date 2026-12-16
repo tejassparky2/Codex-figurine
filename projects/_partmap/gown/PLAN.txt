@@ -1,0 +1,1 @@
+2026-12-17 held-out test. Prompts written from approved/couple_v2.png + JOB.yaml BEFORE any run. Settings = partmap.py defaults. Pass: < 7 % wrong. One run only.
