@@ -34,3 +34,6 @@ GLUE TEST 2026-12-16 (owner: "Make sure it glues perfectly simulate it"): new sa
  The hidden back of the saint and pot now has 0.3 mm of room (was 0.12) so sagging over the supports does not hold the joint open; the visible edge is still tight (0.03 mm).
  Dry-fit first.  If a line stays open, sand or scrape the thin strip just inside the edge, mainly under his lap where he sits on the seat.  Use gel super glue or epoxy: it fills the 0.3 mm.
  Fragile gate on this saint says FAIL for one spot ("5 support touches trapped", his left hem tip): checked by hand, the support there is open to the back and below; the hem tip is the same shape as in the file that passed.
+
+PINS OR PLAIN GLUE (2026-12-16): glue the saint like the family of 6 (shaped joint + 5-min epoxy); pins A, B, C are optional.  Simulated play when closed: 0.07 mm with or without them.
+ Use pin D for the pot: up-play 0.42 mm without, 0.19 mm with it.  Holes are hidden, no new files needed.

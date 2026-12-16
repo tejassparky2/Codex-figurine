@@ -311,3 +311,6 @@ GLUE SIMULATION 2026-12-16 (owner: "Make sure it glues perfectly simulate it i w
   offset_nodes() is limited to 0.095 mm sideways, steep walls stayed tight: relief() = lower envelope of balls.
   Front vs the sent file: 30 of 1.93 M pixels change (yaw 0), 0.2 mm open: 0.08 %.  Render: renders/glue_front_vs_art.jpg, glue_seams_close.jpg.
   Parts: gluesim/m_saint.npz, gluesim/g_pot.npz, seat = tseg2/f_cobra.npz unchanged (sha equal).
+
+PINS (2026-12-16, t6_shift.py on gluesim/m_saint + g_pot): saint seated +-0.02-0.07 mm, turn 0.047 deg, the same without pins; held 1 mm open up-play 0.33 -> 0.16 with pins.  Pot up-play 0.42 -> 0.19 with pin D, turn 1.5 deg either way.
+CUSTOMER RENDER: gluesim/studio4.py (= couple_green_saree studio_gold.py, locked lens, the model turns) HERO_EXPOSURE=-0.42 HERO_LIGHT=0.5 HERO_DENOISE_CPU=1; sheet4.py.  rv "lit" loses all detail on a black back; default exposure clips white.
