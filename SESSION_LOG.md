@@ -3880,3 +3880,5 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Tilted faces: nothing on the face fronts in any of them -> keep the tilted READY files. Upright variants were only sliced for the comparison (no fragile check).
 - The kick girl's mm2 number is misleading (default box misses her leaning head): the picture decides.
 - Owner 2026-12-18 ~00:18: "Send family of 3 print ready and all checks completed on it? The frame specs is strong enough to survive shipping and support removal?" -> v3-earlypause resent; glasses 2.1 mm2 or more at the thinnest spot, 100 % joined, 0 support touches; measured, not printed.
+
+- 2026-12-18 ~00:40: orders matched to jobs by their reference renders (website session; owner idea): krishna #40, saint #41, couple bust #42, kurta boy #43, family of 4 #45, three men #46, clock #47, kick girl #48, beach couple #49, saree couple #34. The elf has no open order. Three men started 00:34 on the U1, pause 04:09; skin spool is Apricot (owner).
