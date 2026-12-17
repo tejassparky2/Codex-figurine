@@ -30,7 +30,6 @@
     <string name="next_swap">Next swap in</string>
     <string name="ringing_now">Ringing now</string>
     <string name="rings_again">Rings again in</string>
-    <string name="later_title">After that</string>
     <string name="history_title">Done</string>
     <string name="waiting_for">Printer waiting %1$s</string>
     <string name="done_line">%1$s, %2$s. Waited %3$s.</string>
@@ -46,10 +45,11 @@
         <item quantity="other">Your phone has to allow %d more things</item>
     </plurals>
 
-    <string name="from_now">Time from now</string>
-    <string name="hours">hours</string>
-    <string name="minutes">min</string>
-    <string name="pick_clock">Pick a clock time</string>
+    <string name="from_now">from now</string>
+    <string name="dial_time">%1$d h %2$d min</string>
+    <string name="minus_hour">−1 h</string>
+    <string name="plus_hour">+1 h</string>
+    <string name="pick_clock">Clock time</string>
     <string name="take_out_name">Take out: %1$s</string>
     <string name="put_in_name">Put in: %1$s</string>
     <string name="job_hint">Print name (optional)</string>

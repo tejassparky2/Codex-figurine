@@ -43,7 +43,7 @@ public class NextWidget extends AppWidgetProvider {
         long at = e.waiting ? e.at : e.due();
         v.setImageViewBitmap(R.id.pair, Spool.pairBitmap(c, Ui.dp(c, 72), Ui.dp(c, 46), e.swap));
         v.setTextViewText(R.id.label, e.waiting ? c.getString(R.string.widget_waiting)
-                : c.getString(R.string.two_parts, When.day(c, at), When.clock(c, at)));
+                : c.getString(R.string.two_parts, When.weekday(at), When.clock(c, at)));
         v.setTextViewText(R.id.what, e.swap.hasColours() ? c.getString(R.string.from_to, e.swap.from, e.swap.to) : e.text);
         v.setChronometerCountDown(R.id.left, !e.waiting);
         v.setChronometer(R.id.left, SystemClock.elapsedRealtime() + at - System.currentTimeMillis(), null, true);

@@ -6,6 +6,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Shader;
 
 /** Draws a filament spool from the front: the plastic side plate, the wound filament, the hub. */
@@ -86,6 +87,36 @@ final class Spool {
         p.setStyle(Paint.Style.FILL);
         p.setColor(hole);
         c.drawCircle(x, y, r * 0.15f, p);
+    }
+
+    /** One strand of filament along a line. */
+    static void strand(Canvas c, Paint p, Path line, int rgb, float thick) {
+        strand(c, p, line, rgb, thick, false);
+        strand(c, p, line, rgb, thick, true);
+    }
+
+    /** Its edge or its light: pieces that join are drawn edge, edge, light, light, so no seam shows. */
+    static void strand(Canvas c, Paint p, Path line, int rgb, float thick, boolean light) {
+        int base = lift(rgb);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeWidth(Math.max(1, light ? thick * 0.45f : thick));
+        p.setColor(0xFF000000 | (light ? mix(base, 0xFFFFFF, Swap.isLight(rgb) ? 0.35f : 0.12f) : mix(base, 0, 0.18f)));
+        c.drawPath(line, p);
+    }
+
+    /** Black filament is never quite black under a lamp. */
+    static int lift(int rgb) {
+        int max = Math.max(rgb >> 16 & 255, Math.max(rgb >> 8 & 255, rgb & 255));
+        return max >= 70 ? rgb & 0xFFFFFF : mix(rgb, 0xFFFFFF, 0.12f * (1 - max / 70f) + 0.02f);
+    }
+
+    static int mix(int a, int b, float t) {
+        int r = Math.round((a >> 16 & 255) * (1 - t) + (b >> 16 & 255) * t);
+        int g = Math.round((a >> 8 & 255) * (1 - t) + (b >> 8 & 255) * t);
+        return r << 16 | g << 8 | Math.round((a & 255) * (1 - t) + (b & 255) * t);
     }
 
     /** Two spools: the old one behind, the new one in front. */

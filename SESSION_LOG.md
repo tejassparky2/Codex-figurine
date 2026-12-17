@@ -3827,3 +3827,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Kick girl round base APPROVED and sent (A1, 4 h 52); website ready + docs/print_files.json. Family of 4 v2 still waits for his OK.
 - Family of 4 eyes v3 (`projects/family_four_heart/eyes/`, meshes `ready/parts5`): before/now picture sent, waiting for his OK; then print files for boy, mom, girl (dad v2 unchanged), full checks, website.
 - Family of 4 eyes round 2: mom + girl simple lash, spikes removed, brows filled (`eyes/men.py`); picture sent, waiting for his OK, then print files.
+
+## 2026-12-17 ~22:50 Print alarm app v3.0 (owner: "make ui more cool and cretive ... will this costs my battery much?")
+- New look: countdown on a filament spool (1 turn = 1 h), its strand runs through the list of swaps; time dial to wind by finger; ring screen: old spool rolls out, new one rolls in.
+- Rejected by him on the way: a figure that prints itself layer by layer ("I don't like that printing layer thing"). Removed with all layer lines.
+- Battery, measured: 10 ms CPU in 6 min 23 s with the screen off, no wake-ups. Fixed: the widget woke the phone every 30 min. Open: mAh on his Samsung.
+- Website button "Set alarms": his request is with the website session.

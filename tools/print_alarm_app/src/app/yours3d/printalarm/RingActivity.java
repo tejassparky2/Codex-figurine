@@ -1,5 +1,6 @@
 package app.yours3d.printalarm;
 
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
@@ -25,6 +26,7 @@ public class RingActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable change = this::show;
     private String waitingId;
+    private ValueAnimator demo;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -65,6 +67,7 @@ public class RingActivity extends Activity {
         super.onStop();
         if (RingService.onChange == change) RingService.onChange = null;
         handler.removeCallbacksAndMessages(null);
+        demo(false);
         // not when he switched the screen off: the pop-up would switch it on again at once
         if (getSystemService(PowerManager.class).isInteractive()) RingService.screenOpen(false);
     }
@@ -112,9 +115,41 @@ public class RingActivity extends Activity {
             c.setBase(SystemClock.elapsedRealtime() - Math.max(0, now - e.at));
             c.start();
         }
-        ((SpoolView) findViewById(R.id.out_spool)).turning(rings);
-        ((SpoolView) findViewById(R.id.in_spool)).turning(rings);
+        demo(rings);
         handler.postDelayed(change, 1_000);
+    }
+
+    /** Shows the job while it rings: the old spool rolls out, the new one rolls in. */
+    private void demo(boolean on) {
+        if (!on || !ValueAnimator.areAnimatorsEnabled()) {
+            if (demo != null) demo.cancel();
+            demo = null;
+            place(0, 0);
+            return;
+        }
+        if (demo != null) return;
+        demo = ValueAnimator.ofFloat(0, 1);
+        demo.setDuration(5_000);
+        demo.setRepeatCount(ValueAnimator.INFINITE);
+        demo.setInterpolator(null);
+        demo.addUpdateListener(a -> {
+            float t = (float) a.getAnimatedValue();
+            place(ease((t - 0.10f) / 0.22f) - ease((t - 0.86f) / 0.14f), 1 - ease((t - 0.34f) / 0.24f) + ease((t - 0.86f) / 0.14f));
+        });
+        demo.start();
+    }
+
+    private static float ease(float t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+
+    /** 0 = in its place, 1 = rolled off the screen. */
+    private void place(float out, float in) {
+        float way = Ui.dp(this, 170);
+        for (int id : new int[] {R.id.out_spool, R.id.in_spool}) {
+            float off = id == R.id.out_spool ? out : in;
+            View v = findViewById(id);
+            v.setTranslationX(off * way);
+            v.setRotation(off * 78); // it rolls: way / radius
+        }
     }
 
     private void paint(AlarmBook.Entry e) {

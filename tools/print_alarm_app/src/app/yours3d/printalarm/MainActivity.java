@@ -16,7 +16,7 @@ import android.widget.Toast;
 
 import java.util.List;
 
-/** Home: the next swap as an emptying spool, the pauses after it, and the swaps that are done. */
+/** Home: the time to the next swap on a spool, its filament running down through all pauses, and the swaps that are done. */
 public class MainActivity extends Activity {
     private static final long MIN = 60_000;
     private static final int HISTORY_SHOWN = 5;
@@ -32,7 +32,6 @@ public class MainActivity extends Activity {
         findViewById(R.id.settings).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
         findViewById(R.id.problems).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
         findViewById(R.id.add).setOnClickListener(v -> startActivity(new Intent(this, AddActivity.class)));
-        ((SpoolView) findViewById(R.id.empty_spool)).one(Swap.UNKNOWN_COLOUR, 0);
     }
 
     @Override
@@ -48,6 +47,7 @@ public class MainActivity extends Activity {
         Ui.show(findViewById(R.id.problems), n > 0);
         ((TextView) findViewById(R.id.problems_text)).setText(getResources().getQuantityString(R.plurals.problems, n, n));
         shown = null;
+        ((CoilView) findViewById(R.id.coil)).windUp();
         tick();
     }
 
@@ -77,9 +77,9 @@ public class MainActivity extends Activity {
         for (int i = 0; i < waiting.size(); i++) {
             Ui.text(waitBox.getChildAt(i), R.id.when, getString(R.string.waiting_for, When.about(now - waiting.get(i).at)));
         }
-        for (int i = 1; i < coming.size(); i++) {
+        for (int i = 0; i < coming.size(); i++) {
             AlarmBook.Entry e = coming.get(i);
-            Ui.text(later.getChildAt(i - 1), R.id.when, e.ringsAgain()
+            Ui.text(later.getChildAt(i), R.id.when, e.ringsAgain()
                     ? getString(R.string.rings_again) + " " + When.span(e.due() - now)
                     : getString(R.string.two_parts, e.swap.layer > 0 ? e.swap.place() : When.day(this, e.at), When.left(e.at, now)));
         }
@@ -93,10 +93,9 @@ public class MainActivity extends Activity {
         long target = rings ? e.at : e.due();
         Ui.text(hero, R.id.hero_label, getString(rings ? R.string.ringing_now : again ? R.string.rings_again : R.string.next_swap));
         Ui.text(hero, R.id.hero_left, rings ? When.clock(this, e.at) : When.span(target - now));
-        Ui.text(hero, R.id.hero_at, getString(R.string.two_parts, When.day(this, target), When.clock(this, target)));
-        float left = (target - now) / (float) Math.max(1, target - e.since);
-        ((SpoolView) findViewById(R.id.hero_spool)).one(e.swap.hasColours() ? e.swap.fromColour : Swap.UNKNOWN_COLOUR,
-                Math.max(0.06f, Math.min(1, left)));
+        Ui.text(hero, R.id.hero_at, rings ? "" : When.clock(this, target));
+        ((CoilView) findViewById(R.id.coil)).show(e.swap.hasColours() ? e.swap.fromColour : Swap.UNKNOWN_COLOUR,
+                Math.max(0.02f, (target - now) / 3_600_000f));
     }
 
     private void build(AlarmBook b, List<AlarmBook.Entry> coming, List<AlarmBook.Entry> waiting) {
@@ -115,22 +114,22 @@ public class MainActivity extends Activity {
         }
 
         View hero = findViewById(R.id.hero);
-        Ui.show(hero, !coming.isEmpty());
-        if (!coming.isEmpty()) {
-            AlarmBook.Entry next = coming.get(0);
-            Ui.text(hero, R.id.hero_job, next.swap.hasColours() ? next.swap.job : "");
-            Ui.text(hero, R.id.hero_what, next.swap.hasColours() ? getString(R.string.from_to, next.swap.from, next.swap.to) : next.text);
-            Ui.text(hero, R.id.hero_place, next.swap.hasColours() ? next.swap.place() : "");
-            hero.setOnClickListener(v -> sheet(next.id));
+        Ui.show(hero, !coming.isEmpty() || waiting.isEmpty());
+        if (coming.isEmpty()) { // an empty spool
+            for (int id : new int[] {R.id.hero_label, R.id.hero_left, R.id.hero_at}) Ui.text(hero, id, "");
+            ((CoilView) findViewById(R.id.coil)).show(Swap.UNKNOWN_COLOUR, 0);
+            hero.setOnClickListener(null);
+            hero.setClickable(false);
+        } else {
+            String next = coming.get(0).id;
+            hero.setOnClickListener(v -> sheet(next));
         }
 
         box = findViewById(R.id.later);
         box.removeAllViews();
-        Ui.show(findViewById(R.id.later_title), coming.size() > 1);
-        for (int i = 1; i < coming.size(); i++) {
-            AlarmBook.Entry e = coming.get(i);
+        for (AlarmBook.Entry e : coming) {
             View row = getLayoutInflater().inflate(R.layout.row_alarm, box, false);
-            ((SpoolView) row.findViewById(R.id.pair)).pair(e.swap);
+            ((ThreadView) row.findViewById(R.id.thread)).swap(e.swap);
             Ui.text(row, R.id.time, When.clock(this, e.at));
             Ui.text(row, R.id.text, what(e.swap, e.text));
             row.setOnClickListener(v -> sheet(e.id));
@@ -189,7 +188,8 @@ public class MainActivity extends Activity {
     private void fillSheet(AlarmBook.Entry e) {
         ((TextView) sheet.findViewById(R.id.time)).setText(When.clock(this, e.at));
         ((TextView) sheet.findViewById(R.id.when)).setText(
-                getString(R.string.two_parts, When.day(this, e.at), When.left(e.at, System.currentTimeMillis())));
+                e.ringsAgain() ? getString(R.string.rings_again) + " " + When.span(e.due() - System.currentTimeMillis())
+                : getString(R.string.two_parts, When.day(this, e.at), When.left(e.at, System.currentTimeMillis())));
         ((TextView) sheet.findViewById(R.id.text)).setText(e.text);
         Ui.show(sheet.findViewById(R.id.move_note), Alarms.book(this).hasLater(e));
     }

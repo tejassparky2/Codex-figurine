@@ -6,16 +6,18 @@
                 <ImageButton android:id="@+id/back" style="@style/Btn.Icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/back" android:src="@drawable/ic_back" />
                 <TextView style="@style/Title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="4dp" android:text="@string/add_alarm" />
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card" android:gravity="center_horizontal" android:orientation="vertical" android:padding="18dp">
-                <TextView style="@style/Soft" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/from_now" />
-                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
-                    <NumberPicker android:id="@+id/hours" android:layout_width="84dp" android:layout_height="176dp" />
-                    <TextView style="@style/Soft" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_marginEnd="24dp" android:text="@string/hours" />
-                    <NumberPicker android:id="@+id/minutes" android:layout_width="84dp" android:layout_height="176dp" />
-                    <TextView style="@style/Soft" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:text="@string/minutes" />
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
+                <app.yours3d.printalarm.DialView android:id="@+id/dial" android:layout_width="match_parent" android:layout_height="332dp" />
+                <LinearLayout android:layout_width="132dp" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center_horizontal" android:orientation="vertical">
+                    <TextView android:id="@+id/dial_time" android:layout_width="match_parent" android:layout_height="38dp" android:autoSizeTextType="uniform" android:autoSizeMaxTextSize="28dp" android:autoSizeMinTextSize="14dp" android:fontFamily="sans-serif-black" android:fontFeatureSettings="tnum" android:gravity="center" android:letterSpacing="-0.02" android:maxLines="1" android:textColor="@color/ink" android:textSize="28dp" />
+                    <TextView style="@style/Soft" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/from_now" android:textSize="15dp" />
                 </LinearLayout>
-                <TextView android:id="@+id/rings_at" style="@style/Title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="22sp" />
-                <Button android:id="@+id/clock" style="@style/Btn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:minHeight="48dp" android:text="@string/pick_clock" />
+            </FrameLayout>
+            <TextView android:id="@+id/rings_at" style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:textSize="24sp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:baselineAligned="false">
+                <Button android:id="@+id/less" style="@style/Btn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:paddingHorizontal="4dp" android:text="@string/minus_hour" />
+                <Button android:id="@+id/more" style="@style/Btn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:layout_marginHorizontal="8dp" android:paddingHorizontal="4dp" android:text="@string/plus_hour" />
+                <Button android:id="@+id/clock" style="@style/Btn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="3" android:paddingHorizontal="4dp" android:text="@string/pick_clock" />
             </LinearLayout>
             <TextView android:id="@+id/from_title" style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:paddingStart="8dp" android:paddingEnd="8dp" />
             <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginStart="-16dp" android:layout_marginEnd="-16dp" android:clipToPadding="false" android:paddingHorizontal="12dp" android:scrollbars="none"><LinearLayout android:id="@+id/from_row" android:layout_width="wrap_content" android:layout_height="wrap_content" /></HorizontalScrollView>

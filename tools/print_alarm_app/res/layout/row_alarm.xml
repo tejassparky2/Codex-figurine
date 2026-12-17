@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/card_tap" android:gravity="center_vertical" android:padding="16dp">
-    <app.yours3d.printalarm.SpoolView android:id="@+id/pair" android:layout_width="66dp" android:layout_height="42dp" android:importantForAccessibility="no" />
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="16dp" android:orientation="vertical">
-        <TextView android:id="@+id/text" style="@style/Strong" android:layout_width="match_parent" android:layout_height="wrap_content" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackground" android:minHeight="92dp" android:paddingStart="8dp" android:paddingEnd="8dp">
+    <app.yours3d.printalarm.ThreadView android:id="@+id/thread" android:layout_width="24dp" android:layout_height="match_parent" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_gravity="center_vertical" android:layout_weight="1" android:layout_marginStart="18dp" android:orientation="vertical" android:paddingVertical="12dp">
+        <TextView android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:letterSpacing="-0.02" android:textColor="@color/ink" android:textSize="26sp" />
+        <TextView android:id="@+id/text" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" android:textSize="17sp" />
         <TextView android:id="@+id/when" style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" />
     </LinearLayout>
-    <TextView android:id="@+id/time" style="@style/Strong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:fontFeatureSettings="tnum" />
 </LinearLayout>

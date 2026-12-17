@@ -20,7 +20,7 @@ yours3dalarm://cancel?id=<print or print/n>      also everything below it: `sain
 | spool | The name, up to 30 letters, optionally with its colour: `Red#BB1D11`. The owner's spools are known by name, others are grey without a colour. |
 | `job` | Print name, up to 30 letters. Optional. |
 | `layer` | The pause layer only. Optional. |
-| `start` | When the print started. Optional, only for the picture of the emptying spool. |
+| `start` | When the print started. Optional, for the app, at present not shown. |
 | `text` | Instead of `from` and `to`: one plain line, cut at 120, e.g. `Print finished`. |
 
 **Never a toolhead number, never the total of layers** (owner 2026-12-17: he maps colours to heads in the slicer).
@@ -51,8 +51,8 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   (more than 12 h late: only a "Missed alarm" notification).
 - His own sound: Settings > "Song or file" or "Phone ringtones". The app keeps a copy (up to 50 MB), so it rings when the
   song is deleted and before the first unlock. A file that cannot be played is refused; if the copy breaks, the Beacon rings.
-- App screen: the next swap with a countdown and a spool that empties, the later ones, the last swaps with their waiting
-  time. Tap an alarm: -5 / +5 / +15 min (later pauses move too) or Delete. Add an alarm by hand. Home screen widget.
+- App screen: the time to the next swap as filament on a spool (one turn = one hour, countdown in the middle); the strand
+  runs down through the list of swaps and changes colour at each cut. Below: the last swaps with their waiting time. Tap an alarm: -5 / +5 / +15 min (later pauses move too) or Delete. Add an alarm by hand: wind the time on a spool with a finger (one turn = 1 h, one click = 1 min), or a clock time. Home screen widget.
   Follows the phone's light or dark mode.
 - Other apps and pages can only use the links above; nothing is loaded or executed.
 
@@ -76,7 +76,7 @@ python tools\print_alarm_app\build.py --test   # tests only
   `android.exe --no-metrics --sdk=C:\Android-build\sdk sdk install platforms/android-36`.
 
 - Pretend phone for screenshots (2026-12-17, owner said yes; about 6 GB, can be deleted: `emulator`, `system-images`, `avd`):
-  set `ANDROID_AVD_HOME=C:\Android-build\avd`, then `sdk\emulator\emulator.exe -avd test -no-window -no-audio -gpu swiftshader_indirect`.
+  set `ANDROID_AVD_HOME=C:\Android-build\avd`, then `sdk\emulator\emulator.exe -avd test -no-window -no-audio -gpu host`.
 
 ## Code
 
@@ -89,6 +89,7 @@ python tools\print_alarm_app\build.py --test   # tests only
 | `AlarmReceiver`, `RingService`, `RingActivity` | the ring: wake, sound, full screen |
 | `LinkActivity`, `MainActivity`, `AddActivity`, `SettingsActivity`, `Checks` | confirmation, app screen, add by hand, sound and phone settings |
 | `OwnSound` | copies and checks the sound he picks |
+| `CoilView`, `ThreadView`, `DialView` | the spool with the countdown, the strand in the list, the time dial |
 | `NextWidget`, `Spool`, `SpoolView`, `Voice`, `Ui` | widget, drawn spools, speech, small helpers |
 | `RestoreReceiver` | sets the alarms again after a restart or an update |
 
@@ -105,6 +106,21 @@ python tools\print_alarm_app\build.py --test   # tests only
 - v2.1 own sound, pretend phone: song picked and played, broken file refused, phone ringtone picked, song deleted + restart:
   the alarm rang with the copy. Open on his phone: Samsung's own file and ringtone pickers.
 
+- v3.0 look, pretend phone: all screens in dark, light and text size 1.6, ring over a locked dark screen, snooze, widget.
+
+## Battery (measured on the pretend phone, 2026-12-17, v3.0)
+
+- Waiting with 4 alarms, widget on, screen off 6 min 23 s: 10 ms of CPU, no wake lock, no wake-up, no service. Android's alarm clock
+  does the waiting.
+- App open: 5 ms CPU per second (a first try that moved all the time: 370 ms). Keep screens still; animate once, under 1 s.
+- Ringing is the only real use: screen + sound, at most 5 min at a time, 6 times.
+- Up to v2.1 the widget woke the phone every 30 min (`updatePeriodMillis`) to keep the word "Today" right. Now 0: it names the weekday.
+- mAh on his Samsung: not measured. He can see it in Settings > Battery.
+
+## Owner's taste
+
+- 2026-12-17 "I don't like that printing layer thing": no figure growing layer by layer, no layer lines in digits or colours. Removed.
+
 ## Learnt
 
 - `directBootAware` on `<application>` does not reach the parts: each activity, service and receiver needs its own,
@@ -115,5 +131,6 @@ python tools\print_alarm_app\build.py --test   # tests only
 - The ring notification pops up over the app's own ring screen: use a quiet channel while that screen is open, and the loud
   one again when he leaves it, but not when the screen goes off (it would switch on again at once).
 - `SweepGradient` leaves a dotted line where it starts. Autosizing text needs a fixed height (weight), else it overlaps.
-- An old `adb` (version 32) on this PC fights with ours on port 5037: use another `ANDROID_ADB_SERVER_PORT` (5041). It can
-  still cut in for a moment: repeat the step. Never kill it, it is not ours.
+- An old `adb` (version 32) on this PC fights with ours on port 5037: use another `ANDROID_ADB_SERVER_PORT` (5041).
+  Never kill it, it is not ours. The emulator starts the `adb` it finds in PATH on OUR port: put `sdk\platform-tools` first in PATH.
+- The emulator crashed once with `-gpu swiftshader_indirect`; `-gpu host` ran without trouble.

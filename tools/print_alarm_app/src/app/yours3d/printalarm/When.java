@@ -19,6 +19,9 @@ final class When {
         return DateFormat.format("EEE d MMM", t).toString();
     }
 
+    /** "Friday": stays right overnight, so the widget never has to wake the phone to change "Tomorrow". */
+    static String weekday(long t) { return DateFormat.format("EEEE", t).toString(); }
+
     /** "in 2 h 41 min" */
     static String left(long t, long now) { return "in " + span(t - now); }
 
