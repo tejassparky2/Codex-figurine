@@ -57,8 +57,10 @@ def _round_q(n):
         return {"quality": m3.CircularQuality.for_divisions(n, 360.0)}
     return {"circular_segments": n}
 
-def measure_fit(V, F, ppm=4.0):
-    """Bounds, the flat-bottom contact patch and the top-down silhouette of a standing figure (x right, y back)."""
+def measure_fit(V, F, ppm=4.0, low_mm=None):
+    """Bounds, the flat-bottom contact patch and the top-down silhouette of a standing figure (x right, y back).
+    low_mm: silhouette of the lowest low_mm only, for a raised leg or arm far outside the feet (kick girl 2026-12-17:
+    the whole figure gave a 198 mm base, hand + foot give 148).  Check the centre of mass then."""
     import cv2
     V = np.asarray(V, float)
     F = np.asarray(F, np.int64)
@@ -85,7 +87,7 @@ def measure_fit(V, F, ppm=4.0):
         im = cv2.morphologyEx(raster(tz <= z0 + dz), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
         out[name], out[name + "_mm2"] = polys(im, 0.4)
         out[name + "_mm2"] = round(float(out[name + "_mm2"]), 1)
-    out["silhouette"], _ = polys(raster(np.ones(len(F), bool)), 0.5)
+    out["silhouette"], _ = polys(raster(np.ones(len(F), bool) if low_mm is None else tz <= z0 + low_mm), 0.5)
     return out
 
 

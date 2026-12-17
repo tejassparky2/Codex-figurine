@@ -20,3 +20,10 @@ State: READY file at 180 mm sent 2026-12-17 (`models/print_ready/PRINT_NOTES.txt
 - Solid HEIGHT band for the neck = also the whole big head solid: 481 g, 27 h 35. `solid_boxes.py` (modifier boxes, only the limb) = 340 g, 25 h 01.
 - My first neck measurement (244 mm2) was the CHIN: the search drifted 14 mm. `neck3.py` proves each cut really takes the head off: ~970 mm2.
 - After boxes are added, readers that take all vertices of the .model file are wrong (fragile gate said PASS on 0.0 cm3): run the gate on the file before the boxes + the final G-code.
+
+## Round base (2026-12-17 night), owner: "For kick girl the need round base as in reference image"
+`scripts/round_base.py ready/w1.npz base --text "Travels Light, Kicks Hard" --name KickGirl-RoundBase` -> `scripts/a1_base_project.py` = `base/KickGirl-RoundBase-A1.3mf`.
+Disc 150 x 15 mm (smallest circle round hand + foot + 3.5 mm rim), black, white letters 7.5 mm raised 0.85 mm round the front edge, 1 mm pocket for hand and foot.
+A1, 0.20 mm: 237 min, black 96.4 g, white 11.0 g. Bambu warning empty, verify PASS (watertight, 1 body). Tips at 18.8 deg at worst. Waiting for his OK; not printed.
+- Failed: rectangle base 198 mm (sized to the kicking leg), then 146 x 79.5 mm (`fig.py base --low 10`, kept in base/old_rectangle): he wants it round.
+- Failed: letters cut flush to the disc before the union: 77 doubled edges; simplify: 9 bodies. Letters reaching 1 mm into the disc: clean.

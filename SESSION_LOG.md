@@ -3816,3 +3816,10 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-17 ~22:15 Print alarm app v2.1 (owner: "Add option to set my own ring")
 - Settings > "Song or file" / "Phone ringtones". The app keeps its own copy; a broken file is refused; the Beacon is the fallback. Seen on the pretend phone incl. song deleted + restart. Samsung's pickers: only on his phone.
 - The file picker opened at an empty "Recent": now opens at "Audio" (`EXTRA_INITIAL_URI`).
+
+### 2026-12-17 ~22:40: round base tool, AirPods head pictures, website grams
+- NEW `scripts/round_base.py` (disc + letters round the edge + pocket); `fig.py base --low MM` sizes a base to the feet only. selftest_build 49/49.
+- Kick girl round base built + A1 check PASS, picture sent, waiting for the owner's OK.
+- AirPods head (customer's STL, unchanged, Light Blue): pictures sent; quote Rs 2,800 for 2.
+- Website: layers shown, no heads; base texts live in GET (`baseTexts`, `ordersWithoutJob`); family of 4 pauses + grams posted. Filament API: GET/POST /api/admin/filament, piece `grams` by exact stock name.
+- NEXT: owner's OK on family of 4 and the round base; which couple order (42 or 49) is the beach couple, for its base text.

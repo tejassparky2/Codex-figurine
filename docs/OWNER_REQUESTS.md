@@ -739,3 +739,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 ~21:50: "Well printing petg for single order seems not worth" -> no PETG; solid Light Blue PLA from the shelf (customer picked that spool).
 - 2026-12-17 ~21:50: "Make the 3d model on the same clock session" + "They shared the 3d model don't make from scratch just change color in this only so it matches our spool" (head-shaped AirPods holder, customer's own file) -> handed to the clock session: recolour only, white 4-side pictures, no print file before his OK.
 - 2026-12-17 ~21:50 owner, on the alarm app: "Add option to set my own ring" -> v2.1: any song, file or phone ringtone.
+- 2026-12-17 ~22:10: "That session seems to building from scratch say it to only change color from customer stl" -> checked: it used the customer's STL unchanged; pictures (4 sides + open) finished and sent from this session.
+- 2026-12-17 ~22:20: "What price to quote of 2 piece of it?" / "Say me price to quote quick" -> AirPods head x2: Rs 2,800 incl. courier (floor 2,200), single Rs 1,600. Slice: 96 g + 6.6 h each (A1, 0.16 mm). Machine Rs 50/h is our assumption.
+- 2026-12-17 ~22:20: "For kick girl the need round base as in reference image" -> round disc base with his text round the front edge.

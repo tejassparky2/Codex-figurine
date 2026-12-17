@@ -200,7 +200,7 @@ def cmd_base(a):
     V, F = np.vstack(Vs), np.vstack(Fs)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    fit = BK.measure_fit(V, F)
+    fit = BK.measure_fit(V, F, low_mm=a.low)
     (out / "fit.json").write_text(json.dumps(fit))
     try:
         built = BK.build(fit, spec)
@@ -447,6 +447,7 @@ def main(argv=None):
     p = sub.add_parser("base")
     p.add_argument("job"); p.add_argument("out_dir"); p.add_argument("--figure", nargs="+", required=True)
     p.add_argument("--text", nargs="*"); p.add_argument("--flat-top", action="store_true")
+    p.add_argument("--low", type=float, help="size the base to the lowest MM of the figure only (raised leg or arm outside the feet)")
     p.add_argument("--render", action="store_true"); p.add_argument("--name"); p.set_defaults(fn=cmd_base)
     p = sub.add_parser("export")
     p.add_argument("job"); p.add_argument("out_dir"); p.add_argument("parts", nargs="+")

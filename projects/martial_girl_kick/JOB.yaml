@@ -10,7 +10,7 @@ people:
   - id: girl
     objects: {skin: skin, hair: hair, brows: black, eyes: {style: pixar}, mouth: {teeth: true},
       garments: [{name: tee, colour: white}, {name: trousers, colour: white}, {name: belt, colour: yellow}, {name: wristband_up, colour: black}, {name: wristband_floor, colour: white}]}
-base: {text: [], heart: false, flat_top: true}   # round plate in the art; made separately, text not given
+base: {text: ["Travels Light, Kicks Hard"], heart: false, flat_top: false}   # ROUND (owner 2026-12-17, reference image): scripts/round_base.py, not fig.py base; text from the website orders tab
 soles: {max_cut_mm: 2.2}
 parts: {island_share: 0.05}
 measured: {}
