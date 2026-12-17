@@ -765,3 +765,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 ~00:02: "Anyway I wake up till 4am if pause comes around that time It will be good" -> three men pause moved to layer 166 (3 h 35).
 - 2026-12-18 ~00:05, photos of real prints: "The stubborn supports like this sticks hard and not able to remove settings won't help it?" / "And the bindi you draw didn't printed well" / "Earrings came off" -> causes measured, see PROVEN_METHODS F1d, F1e.
 - 2026-12-18 ~00:35: "Well we can't avoided stuck bits with any settings?" then, on a support test piece: "No i think tilted better bust bust upright of previous model printed well" -> full figures tilted, busts upright; no test piece; support settings stay.
+- 2026-12-18 00:33: "started print now" (three men, U1): pause ~04:08, skin first prints at layer 292 (~06:00). Colour of the loaded skin spool looked light yellow on the send screen: asked the owner to check.
+- 2026-12-18 ~00:34: "cant that match order by seeing reference render all orders has refernce render in there order card" -> passed on to the website session (elf, saint, krishna, couple bust, beach couple).

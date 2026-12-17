@@ -41,6 +41,13 @@
    "file": "Saint-150mm-U1-tilt45-glue-READY.3mf",
    "date": "2026-12-17",
    "status": "printed"
+  },
+  {
+   "job": "birthday_dad_three_men",
+   "hours": 17.57,
+   "file": "ThreeMen-150mm-U1-tilt45-READY-v3-earlypause.3mf",
+   "date": "2026-12-18",
+   "status": "printing"
   }
  ],
  "maintenance": [
