@@ -8,14 +8,15 @@
         <app.yours3d.printalarm.SpoolView android:id="@+id/pair" android:layout_width="100dp" android:layout_height="64dp" android:importantForAccessibility="no" />
     </LinearLayout>
     <TextView android:id="@+id/text" style="@style/Strong" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp">
-        <Button android:id="@+id/minus5" style="@style/Btn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingHorizontal="4dp" android:text="@string/minus5" />
-        <Button android:id="@+id/plus5" style="@style/Btn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="8dp" android:paddingHorizontal="4dp" android:text="@string/plus5" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:baselineAligned="false">
+        <Button android:id="@+id/minus5" style="@style/Btn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:paddingHorizontal="4dp" android:text="@string/minus5" />
+        <Button android:id="@+id/plus5" style="@style/Btn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginHorizontal="8dp" android:paddingHorizontal="4dp" android:text="@string/plus5" />
         <Button android:id="@+id/plus15" style="@style/Btn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingHorizontal="4dp" android:text="@string/plus15" />
     </LinearLayout>
     <TextView android:id="@+id/move_note" style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/move_note" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp">
-        <Button android:id="@+id/delete" style="@style/Btn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/delete" android:textColor="@color/danger" />
-        <Button android:id="@+id/close" style="@style/Btn.Main" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="@string/close" />
+        <Button android:id="@+id/delete" style="@style/Btn" android:paddingHorizontal="4dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/delete" android:textColor="@color/danger" />
+        <Button android:id="@+id/edit" style="@style/Btn.Main" android:paddingHorizontal="4dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="@string/edit" />
+        <Button android:id="@+id/close" style="@style/Btn" android:paddingHorizontal="4dp" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="8dp" android:text="@string/close" />
     </LinearLayout>
 </LinearLayout>

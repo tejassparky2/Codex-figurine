@@ -5,6 +5,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PathMeasure;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -15,7 +16,9 @@ import android.view.View;
 public class CoilView extends View {
     private static final long WIND_MS = 900;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Path coil = new Path(), tail = new Path();
+    private static final int PIECES = 48;
+    private final Path coil = new Path(), tail = new Path(), piece = new Path();
+    private final PathMeasure tailLine = new PathMeasure();
     private final int plate, edge, bg;
     private final float dp;
     private int rgb = Swap.UNKNOWN_COLOUR;
@@ -68,7 +71,14 @@ public class CoilView extends View {
             tail.cubicTo(x - r, y + out * 0.75f, ex, y + out * 0.45f, ex, h - 12 * dp);
             tail.lineTo(ex, h + 8 * dp);
             for (int light = 0; light < 2; light++) {
-                Spool.strand(c, p, tail, rgb, 11 * dp, light == 1);
+                // many hours make thin turns: the strand gets wider on its way down, so there is no lump where it leaves
+                tailLine.setPath(tail, false);
+                for (int i = 0; i < PIECES; i++) {
+                    float s = i / (float) PIECES, wide = thick + (11 * dp - thick) * Math.min(1, s * 1.6f);
+                    piece.rewind();
+                    tailLine.getSegment(tailLine.getLength() * s, tailLine.getLength() * (i + 1) / PIECES, piece, true);
+                    Spool.strand(c, p, piece, rgb, wide, light == 1);
+                }
                 Spool.strand(c, p, coil, rgb, thick, light == 1);
             }
         }

@@ -17,12 +17,14 @@ import java.util.Collections;
 import java.util.Locale;
 import java.util.Map;
 
-/** Set an alarm by hand: wind the time from now on the spool, or a clock time, the two spools. */
+/** Set or change an alarm by hand: wind the time from now on the spool, or a clock time, the two spools. */
 public class AddActivity extends Activity {
+    static final String EDIT = "edit"; // the id of the alarm to change
     private final Handler handler = new Handler(Looper.getMainLooper());
     private DialView dial;
+    private AlarmBook.Entry old; // null = a new alarm
     private String from = "Red", to = "Black";
-    private long exact; // set by "Pick a clock time"; 0 = use the wheels
+    private long exact; // a clock time; 0 = use the dial
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -32,6 +34,12 @@ public class AddActivity extends Activity {
         dial = findViewById(R.id.dial);
         dial.minutes(60);
         dial.onChange = () -> { exact = 0; showTime(); };
+        String id = getIntent().getStringExtra(EDIT);
+        if (id != null) {
+            old = Alarms.book(this).get(id);
+            if (old == null || old.waiting) { finish(); return; }
+            fill(saved == null);
+        }
         if (saved != null) {
             dial.minutes(saved.getInt("m"));
             from = saved.getString("from");
@@ -46,6 +54,29 @@ public class AddActivity extends Activity {
         spools(R.id.from_row, true);
         spools(R.id.to_row, false);
         show();
+    }
+
+    /** The alarm as it is now. first: not after a turn of the phone, then his own changes come back. */
+    private void fill(boolean first) {
+        ((TextView) findViewById(R.id.title)).setText(R.string.edit_alarm);
+        ((TextView) findViewById(R.id.save)).setText(R.string.save_changes);
+        Ui.show(findViewById(R.id.move_note), Alarms.book(this).hasLater(old));
+        Ui.show(findViewById(R.id.swap_fields), old.swap.hasColours()); // a plain text: only its time
+        if (!first) return;
+        exact = old.at;
+        dial.minutes((int) Math.max(0, (old.at - System.currentTimeMillis()) / 60_000));
+        if (!old.swap.hasColours()) return;
+        from = old.swap.from;
+        to = old.swap.to;
+        ((EditText) findViewById(R.id.job)).setText(old.swap.job);
+        if (old.swap.layer > 0) ((EditText) findViewById(R.id.layer)).setText(String.valueOf(old.swap.layer));
+    }
+
+    /** The website may name a spool that is not in our list: then its own colour stays. */
+    private int colour(String name) {
+        if (old != null && name.equals(old.swap.from)) return old.swap.fromColour;
+        if (old != null && name.equals(old.swap.to)) return old.swap.toColour;
+        return Swap.SPOOLS.containsKey(name) ? Swap.SPOOLS.get(name) : Swap.UNKNOWN_COLOUR;
     }
 
     @Override
@@ -110,13 +141,14 @@ public class AddActivity extends Activity {
 
     private void showTime() {
         long at = at();
-        ((TextView) findViewById(R.id.dial_time)).setText(getString(R.string.dial_time, dial.minutes() / 60, dial.minutes() % 60));
+        long min = exact > 0 ? Math.max(0, (at - System.currentTimeMillis() + 30_000) / 60_000) : dial.minutes();
+        ((TextView) findViewById(R.id.dial_time)).setText(getString(R.string.dial_time, min / 60, min % 60));
         ((TextView) findViewById(R.id.rings_at)).setText(getString(R.string.two_parts, When.day(this, at), When.clock(this, at)));
     }
 
     private void show() {
         showTime();
-        dial.colour(Swap.SPOOLS.get(from));
+        dial.colour(old != null && !old.swap.hasColours() ? Swap.UNKNOWN_COLOUR : colour(from));
         select(R.id.from_row, from);
         select(R.id.to_row, to);
         ((TextView) findViewById(R.id.from_title)).setText(getString(R.string.take_out_name, from));
@@ -128,13 +160,22 @@ public class AddActivity extends Activity {
         for (int i = 0; i < row.getChildCount(); i++) row.getChildAt(i).setSelected(name.equals(row.getChildAt(i).getTag()));
     }
 
+    private void change(long at, Swap s) {
+        boolean text = !old.swap.hasColours();
+        boolean done = Alarms.edit(this, old.id, at, text ? old.text : s.text(), text ? old.swap : s);
+        Toast.makeText(this, done ? getString(R.string.alarm_set, When.clock(this, at)) : getString(R.string.not_changed), Toast.LENGTH_LONG).show();
+        finish();
+    }
+
     private void save() {
         long now = System.currentTimeMillis(), at = at();
-        if (at - now < 5_000) { Toast.makeText(this, R.string.pick_time, Toast.LENGTH_LONG).show(); return; }
+        boolean sameTime = old != null && at == old.at; // also right while it is snoozed
+        if (!sameTime && at - now < 5_000) { Toast.makeText(this, R.string.pick_time, Toast.LENGTH_LONG).show(); return; }
         String name = LinkParser.clean(((EditText) findViewById(R.id.job)).getText().toString(), LinkParser.MAX_NAME);
         String l = ((EditText) findViewById(R.id.layer)).getText().toString();
         int layer = l.matches("[0-9]{1,6}") ? Integer.parseInt(l) : 0;
-        Swap s = new Swap(name, from, Swap.SPOOLS.get(from), to, Swap.SPOOLS.get(to), layer);
+        Swap s = new Swap(name, from, colour(from), to, colour(to), layer);
+        if (old != null) { change(at, s); return; }
         // the same name = the same print, so "Printing again" moves its later pauses
         String print = "hand-" + (name.isEmpty() ? String.valueOf(now) : Integer.toHexString(name.toLowerCase(Locale.ROOT).hashCode()));
         AlarmBook.Entry e = new AlarmBook.Entry(print + "/" + now, at, s.text(), s, now);

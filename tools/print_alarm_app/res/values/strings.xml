@@ -54,6 +54,10 @@
     <string name="put_in_name">Put in: %1$s</string>
     <string name="job_hint">Print name (optional)</string>
     <string name="layer_hint">Layer (optional)</string>
+    <string name="edit">Edit</string>
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="save_changes">Save</string>
+    <string name="not_changed">Not changed. The alarm is over, or the time is in the past.</string>
     <string name="save">Set alarm</string>
     <string name="pick_time">Pick a time first.</string>
 

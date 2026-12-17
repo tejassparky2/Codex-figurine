@@ -181,6 +181,10 @@ public class MainActivity extends Activity {
             });
         }
         sheet.findViewById(R.id.delete).setOnClickListener(v -> { Alarms.remove(this, id); sheet.dismiss(); show(); });
+        sheet.findViewById(R.id.edit).setOnClickListener(v -> {
+            startActivity(new Intent(this, AddActivity.class).putExtra(AddActivity.EDIT, id));
+            sheet.dismiss();
+        });
         sheet.findViewById(R.id.close).setOnClickListener(v -> sheet.dismiss());
         sheet.show();
     }

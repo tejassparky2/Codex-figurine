@@ -113,6 +113,14 @@ final class Alarms {
         return true;
     }
 
+    static synchronized boolean edit(Context c, String id, long at, String text, Swap swap) {
+        AlarmBook b = book(c);
+        if (!b.edit(id, at, text, swap, System.currentTimeMillis())) return false;
+        save(c, b);
+        clockAll(c, b);
+        return true;
+    }
+
     static synchronized AlarmBook.Entry fired(Context c, String id) {
         AlarmBook b = book(c);
         AlarmBook.Entry e = b.fired(id, System.currentTimeMillis());

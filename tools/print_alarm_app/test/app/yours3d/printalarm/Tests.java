@@ -288,12 +288,31 @@ public class Tests {
         eq(20, b.history().size(), "history stays short");
     }
 
+    static void edits() {
+        AlarmBook b = new AlarmBook();
+        b.set(alarm("s/1", NOW + HOUR, "Saint: Red to Black, layer 397"), NOW);
+        b.set(alarm("s/2", NOW + 3 * HOUR, "Saint: Black to White"), NOW);
+        b.set(alarm("k/1", NOW + 4 * HOUR, "Krishna: Yellow to Black"), NOW);
+        Swap s = new Swap("Saint", "Pink", 1, "Black", 2, 400);
+        ok(b.edit("s/1", NOW + 2 * HOUR, s.text(), s, NOW), "edit time, colour and layer");
+        AlarmBook.Entry e = AlarmBook.load(b.save()).get("s/1");
+        ok(e.at == NOW + 2 * HOUR && e.next == e.at && e.swap.from.equals("Pink") && e.swap.layer == 400 && e.text.equals("Saint: Pink to Black, layer 400"), "all of it is saved");
+        ok(b.get("s/2").at == NOW + 4 * HOUR && b.get("k/1").at == NOW + 4 * HOUR, "later pauses of this print move, other prints stay");
+        ok(!b.edit("s/1", NOW - 1, s.text(), s, NOW) && b.get("s/1").at == NOW + 2 * HOUR, "not into the past");
+        ok(!b.edit("gone", NOW + HOUR, "x", s, NOW), "a deleted alarm stays deleted");
+        b.fired("s/1", NOW + 2 * HOUR); b.snooze("s/1", NOW + 2 * HOUR);
+        ok(b.edit("s/1", NOW + 2 * HOUR, s.text(), s, NOW + 2 * HOUR + 1) && b.get("s/1").next == NOW + 2 * HOUR + AlarmBook.SNOOZE_MS, "a new name does not end a snooze");
+        b.stop("s/1");
+        ok(!b.edit("s/1", NOW + 9 * HOUR, s.text(), s, NOW + 2 * HOUR), "not while the printer waits");
+    }
+
     public static void main(String[] args) {
         links();
         colours();
         plans();
         book();
         printerWaits();
+        edits();
         System.out.println(passed + " checks passed");
     }
 }

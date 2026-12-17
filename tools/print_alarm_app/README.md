@@ -52,7 +52,8 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
 - His own sound: Settings > "Song or file" or "Phone ringtones". The app keeps a copy (up to 50 MB), so it rings when the
   song is deleted and before the first unlock. A file that cannot be played is refused; if the copy breaks, the Beacon rings.
 - App screen: the time to the next swap as filament on a spool (one turn = one hour, countdown in the middle); the strand
-  runs down through the list of swaps and changes colour at each cut. Below: the last swaps with their waiting time. Tap an alarm: -5 / +5 / +15 min (later pauses move too) or Delete. Add an alarm by hand: wind the time on a spool with a finger (one turn = 1 h, one click = 1 min), or a clock time. Home screen widget.
+  runs down through the list of swaps and changes colour at each cut. Below: the last swaps with their waiting time. Tap an alarm: -5 / +5 / +15 min (later pauses move too), Edit (time, spools, name, layer)
+  or Delete. A new tap on the website button puts the website's values back. Add an alarm by hand: wind the time on a spool with a finger (one turn = 1 h, one click = 1 min), or a clock time. Home screen widget.
   Follows the phone's light or dark mode.
 - Other apps and pages can only use the links above; nothing is loaded or executed.
 
@@ -107,6 +108,9 @@ python tools\print_alarm_app\build.py --test   # tests only
   the alarm rang with the copy. Open on his phone: Samsung's own file and ringtone pickers.
 
 - v3.0 look, pretend phone: all screens in dark, light and text size 1.6, ring over a locked dark screen, snooze, widget.
+
+- v3.1 Edit, pretend phone: time, spool and layer of a website alarm changed, the later pause moved, plain-text alarm: time only.
+- Owner's Samsung 2026-12-17 23:00: v3.0 runs, the website button set its alarm (seen in his screenshot).
 
 ## Battery (measured on the pretend phone, 2026-12-17, v3.0)
 

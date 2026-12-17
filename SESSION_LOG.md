@@ -3835,3 +3835,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Website button "Set alarms": his request is with the website session.
 - Family of 4 eyes round 3: boy round irises, mom matching smooth brows (`eyes/boy_iris.py`, `eyes/mom_brow.py`); picture sent, waiting for his OK, then print files.
 - Family of 4 eyes round 4: `eyes/wedge.py` (clean white crescents), `eyes/lump.py` (our own glasses join showed through the lens: cut back, 3.05 mm2 left); waiting for his OK, then print files + fragile check on the glasses.
+
+## 2026-12-17 ~23:10 Print alarm app v3.1 (owner: "Where edit alarm button a similar feature?")
+- Tap an alarm > Edit: time, both spools, name, layer; later pauses of that print move with it. The strand no longer has a lump where it leaves a full spool.
+- The website button works on his Samsung (his screenshot). OPEN: that alarm says 9:43 am, the website said 11:25 PM at 22:38; asked the website session whether the start time was reset, told the owner.

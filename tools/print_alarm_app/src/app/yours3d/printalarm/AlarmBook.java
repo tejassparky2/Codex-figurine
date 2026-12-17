@@ -195,6 +195,17 @@ final class AlarmBook {
         return true;
     }
 
+    /** He changed this alarm by hand. A new time also moves the later pauses of that print, like shift(). */
+    boolean edit(String id, long at, String text, Swap swap, long now) {
+        Entry e = entries.get(id);
+        if (e == null || e.waiting || (at != e.at && !shift(id, at - e.at, now))) return false;
+        Entry n = new Entry(id, at, text, swap, Math.min(e.since, now));
+        n.next = e.next;
+        n.rings = e.rings;
+        entries.put(id, n); // keeps its place
+        return true;
+    }
+
     private static void move(Entry e, long by) {
         e.at += by;
         e.next = e.at;

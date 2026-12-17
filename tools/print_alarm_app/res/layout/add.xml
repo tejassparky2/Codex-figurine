@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
     <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <LinearLayout android:id="@+id/content" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="24dp">
+        <LinearLayout android:id="@+id/content" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="24dp">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
                 <ImageButton android:id="@+id/back" style="@style/Btn.Icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/back" android:src="@drawable/ic_back" />
-                <TextView style="@style/Title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="4dp" android:text="@string/add_alarm" />
+                <TextView android:id="@+id/title" style="@style/Title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="4dp" android:text="@string/add_alarm" />
             </LinearLayout>
             <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp">
                 <app.yours3d.printalarm.DialView android:id="@+id/dial" android:layout_width="match_parent" android:layout_height="332dp" />
@@ -19,6 +19,8 @@
                 <Button android:id="@+id/more" style="@style/Btn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:layout_marginHorizontal="8dp" android:paddingHorizontal="4dp" android:text="@string/plus_hour" />
                 <Button android:id="@+id/clock" style="@style/Btn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="3" android:paddingHorizontal="4dp" android:text="@string/pick_clock" />
             </LinearLayout>
+            <TextView android:id="@+id/move_note" style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:text="@string/move_note" android:visibility="gone" />
+            <LinearLayout android:id="@+id/swap_fields" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
             <TextView android:id="@+id/from_title" style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:paddingStart="8dp" android:paddingEnd="8dp" />
             <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginStart="-16dp" android:layout_marginEnd="-16dp" android:clipToPadding="false" android:paddingHorizontal="12dp" android:scrollbars="none"><LinearLayout android:id="@+id/from_row" android:layout_width="wrap_content" android:layout_height="wrap_content" /></HorizontalScrollView>
             <TextView android:id="@+id/to_title" style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:paddingStart="8dp" android:paddingEnd="8dp" />
@@ -26,6 +28,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:baselineAligned="false">
                 <EditText android:id="@+id/job" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="3" android:layout_marginEnd="8dp" android:background="@drawable/card" android:hint="@string/job_hint" android:importantForAutofill="no" android:inputType="textCapSentences" android:maxLength="30" android:minHeight="56dp" android:paddingHorizontal="16dp" android:textColor="@color/ink" android:textColorHint="@color/soft" android:textSize="16sp" />
                 <EditText android:id="@+id/layer" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:layout_marginEnd="0dp" android:background="@drawable/card" android:hint="@string/layer_hint" android:importantForAutofill="no" android:inputType="number" android:maxLength="6" android:minHeight="56dp" android:paddingHorizontal="16dp" android:textColor="@color/ink" android:textColorHint="@color/soft" android:textSize="16sp" />
+            </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
