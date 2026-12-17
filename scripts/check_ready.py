@@ -97,6 +97,12 @@ def main(argv=None):
         print(f"  pause T{h} asked at {z:.2f} mm -> M600 on layer Z {gz:.2f} ({at})")
         if gz is None or abs(gz - z) > a.tol:
             bad.append(f"pause at {z} mm sliced at Z {gz}")
+    if m600:
+        import pause_time as PT    # real minutes: the slicer is about 3 % slow (docs/pause_times_real.json)
+        lay, stops, _ = PT.read(g)
+        for s in stops:
+            v = PT.real(*lay[s])
+            print(f"  pause at layer {s}: REAL TIME {int(v[0] // 60)} h {int(v[0] % 60):02d} min after the start = h {v[0] / 60:.2f} (tell the owner and the website this one)")
     lost = log.count("Potentially lost branch")
     if lost:
         print(f"  WARN {lost} 'Potentially lost branch' tree-support warning(s): look at the supports in Orca")

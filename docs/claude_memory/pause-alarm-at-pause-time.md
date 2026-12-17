@@ -11,3 +11,8 @@ NEVER name a toolhead in a pause (owner 2026-12-17: "I don't want tool head to b
 
 **Why:** he sets the alarm on his phone himself, and maps colours to heads in the slicer when he sends the print, so our head numbers are wrong for him.
 **How to apply:** "11:25 PM: Red out, Black in (layer 397)". No "10 min before", no "head 3" / "T3", in chat, website, alarm, bot and print notes. See [[open-print-file-from-website]].
+
+**Within 3 minutes** (owner 2026-12-17: "Well make that 10 minutes estimate to 3 minutes", after the saint's pause came 23:15, not 23:25):
+never give the slicer's minutes. `scripts/pause_time.py plate_1.gcode --at LAYER HH:MM` (layer on the printer screen + clock; best 1-3 h
+before the pause), or `--start HH:MM`; website `h` = its corrected hours (check_ready prints it). Never use the screen's "Remaining"
+(27 min wrong). Measured on 1 print so far: after every pause he reports, add a row to `docs/pause_times_real.json`.

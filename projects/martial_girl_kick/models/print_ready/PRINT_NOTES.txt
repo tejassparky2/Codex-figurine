@@ -1,5 +1,5 @@
 PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
-  layer 520 (83.2 mm, 15 h 04 min): Yellow out, Black in
+  layer 520 (83.2 mm, 14 h 41 min = REAL time, slicer said 15 h 04): Yellow out, Black in
 
 Kick girl, 180 mm, one piece (Pixar). Snapmaker U1. Owner 2026-12-17: "Looks for any leaks any uncolored edges size 180mm".
 FIGURE  KickGirl-180mm-U1-tilt45-READY.3mf
