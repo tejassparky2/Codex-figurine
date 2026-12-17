@@ -1,4 +1,4 @@
-READY-v4 (2026-12-17 evening) = Krishna-130mm-U1-straight-READY-v4.3mf   WAITING FOR THE OWNER'S OK ON THE PICTURES
+READY-v4 (2026-12-17 evening) = Krishna-130mm-U1-straight-READY-v4.3mf   OWNER OK 2026-12-17 ~21:15 ("Yes send the file"), file sent
  Full chain ("make print file" rule): leak sheet -> fixes -> strength -> slice.  Same shape, place, supports, blockers and heads as READY-3 (= v3-HOLD, do not print it).
  Colour fixed: upper lashes and brow tops were bare; white ran over the lower lid; belt was half green, now all yellow; green cloth edge at the knee was torn;
  green inside both gold armbands; gold crumbs on the green cloth; bare stripe in the green back.  The gap between moustache and beard is the owner's wish: kept.
