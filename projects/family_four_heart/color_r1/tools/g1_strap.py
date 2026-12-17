@@ -22,7 +22,7 @@ V,F,(L,rgb,prot),*_=split(V,F,sv,[L,rgb,prot]); C=V[F].mean(1); i=np.flatnonzero
 off=i[(t<=0)&(L[i]==7)]; on=i[(t>0)&np.isin(L[i],[0,1])]; print("strap: spill -> shirt",A(off),"mm2; shirt -> strap",A(on)); L[off]=1; L[on]=7; prot[i[np.abs(np.nan_to_num(t,nan=9))<.4]]=True
 c2=np.array([7.,-12,91]); f2=RD.ortho(E,None,RD.view_dir(25,0),c2,1,1,10)[1]; u=(C-c2)@f2["s"]      # top end under the hair: left edge read off the clay (z3.jpg)
 w=(L==7)&(C[:,2]>90)&(C[:,2]<96)&(C[:,1]<2)&(C[:,0]<12)&((u<-1.95)|(C[:,2]>94.75)); w&=u>-6; print("strap top flare -> black",A(np.flatnonzero(w)),"u range",u[w].min().round(1) if w.any() else 0); L[w]=1; prot|=(np.abs(u+1.95)<.5)&(np.abs(C[:,2]-92.5)<2.5)&(C[:,1]<2)&(C[:,0]<12)
-for nm,c in HD.items():                                                # closing of black against skin, 3D
+for nm,c in ():
     i=np.flatnonzero((np.abs(C[:,0]-c[0])<12)&(np.abs(C[:,2]-c[2]-1)<9)&(C[:,1]<c[1]+9)); sk=i[L[i]==0]; bk=i[L[i]==1]
     d1=cKDTree(C[bk]).query(C[sk])[0]; deep=sk[d1>.24]; near=sk[d1<=.24]; d2=cKDTree(C[deep]).query(C[near])[0]; w=near[d2>.3]; print(nm,"skin slivers -> black",A(w)); L[w]=1
 np.savez(sys.argv[2],v=V,f=F.astype(np.int32),l=L,frgb=rgb,protect=prot,parent=np.arange(len(F)))

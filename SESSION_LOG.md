@@ -3704,3 +3704,16 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - Learnt: `clay_snap.py --zone --pairs` changed 0 faces on the strap (reason not found); a top-hat height map from a 20 deg camera gave the strap edge (13.7 mm2 spill removed).
   Far eye of a turned head: the sphere fit fails (R 1.3 instead of 3.8 mm) -> trace the opening on the clay. `studio4.py` renders all 4 sides per call: never loop it.
 - Waiting: owner's OK on the colours, and split by person or one piece (7 colours at one height as one piece). No print files before that.
+
+## 2026-12-17 Family of 4: colour round 2 sent (hair edges + leaks)
+Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_strap -> **k1_hair_brows -> k2_fix -> edge_all** -> h1), then
+`cp ../work/h4.npz ../work/final_r2.npz`, `hero.sh r2`, `sheet.py .. faces`.
+- clay_check r1 -> r2: uncoloured 12.8 -> 4.3 mm2, spill 23.5 -> 11.9 mm2, edges off the crease 94.5 -> 12.9 mm. Still HOLD by its
+  rule; the biggest left is a 2.3 mm edge and 1.5 mm2. Watertight, 0 open, 0 non-manifold. wrong_colour was not re-run on the final file.
+- Worked: hair fold, 8 brows, fringe notches, glasses arm, fingertips and strap TRACED as polygons on the clay (`gridzoom.py` gives a 1 mm
+  grid, PAINT=1 shows the paint) and cut with a conforming cut; brow side walls grown where the clay is steep (> 24 deg) against the
+  skin round it; `edge_all.py` (crease pins off) for the saw teeth; `sweep.py` (heads, 8 views) + `body.py` (body, 8 views).
+- Failed: face_features `--parts wall` painted 1-2 mm of forehead black on all four; clay_snap skin:black changed 0 faces; automatic
+  brow outline (texture + top-hat) spilled under the brow; wall growth without a distance cap made a black bridge brow -> fringe.
+- Render: white shorts looked orange/red from light bouncing off the shirts. `HERO_BOUNCE=0` (studio4.py) removes it; now the default in hero.sh.
+- WAITING: owner's OK on r2; split by person or one piece (4 colours). No print file before both.

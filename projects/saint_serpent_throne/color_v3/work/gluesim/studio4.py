@@ -160,5 +160,6 @@ x0, x1, y0, y1 = extent()
 print('frame: lens %.1f mm  shift %.3f %.3f  x %.3f..%.3f  y %.3f..%.3f'
       % (cd.lens, cd.shift_x, cd.shift_y, x0, x1, y0, y1), flush=True)
 sc.render.image_settings.file_format = 'PNG'
+if 'HERO_BOUNCE' in os.environ: sc.cycles.diffuse_bounces = int(os.environ['HERO_BOUNCE'])      # 0 = no coloured light from one garment onto the next (looks like a colour leak)
 for nm, y in (('front', 0), ('right', 90), ('back', 180), ('left', -90)):      # the model turns, camera + lens + lights stay locked
     ob.rotation_euler = (0, 0, math.radians(y)); sc.render.filepath = str(OUT.resolve()) + f'_{nm}.png'; bpy.ops.render.render(write_still=True); print('wrote', nm, flush=True)

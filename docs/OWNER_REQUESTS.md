@@ -687,3 +687,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 ~04:00 owner on the three men r1: "Yes do rest" = approved: checks, print file, base.
 - 2026-12-17 ~04:05 owner, family of 4 art with our base: "This is another one urgent order remove base as we will be doing it seperate and make model" -> Tripo run done (70 credits).
 - 2026-12-17 ~05:00 owner: "Both 3 and 4 peoples are 150mm" (three men + family of 4). Split / one piece for the family: not answered yet.
+
+- 2026-12-17 (family of 4, colour round 1): "There are uncolored hair edges and colors leaks"

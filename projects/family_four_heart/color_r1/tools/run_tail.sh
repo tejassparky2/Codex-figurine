@@ -4,5 +4,7 @@ PY=C:/Users/tejas/.venvs/e3d/Scripts/python.exe; R=C:/Users/tejas/Documents/figu
 $PY f2_design.py $W/b1.npz >/dev/null; $PY f3_apply.py $W/b1.npz $W/f3.npz; $PY h1_details.py $W/f3.npz $W/h1.npz
 $PY $R/scripts/auto/clay_snap.py $W/h1.npz $W/h2.npz --reach 1.0 --skeleton 0.7 | tail -4
 $PY g1_strap.py $W/h2.npz $W/h2b.npz
-$PY $R/scripts/auto/edge_cut.py $W/h2b.npz $W/h3.npz --sigma 0.35 --drift 0.35 --band 0.9 --palette "$PAL" | tail -2
+$PY k1_hair_brows.py $W/h2b.npz $W/k1.npz
+$PY k2_fix.py $W/k1.npz $W/k2.npz
+$PY edge_all.py $W/k2.npz $W/h3.npz
 $PY h1_details.py $W/h3.npz $W/h4.npz

@@ -28,3 +28,16 @@ No spool: hot pink (Pink is pale), dark grey (Simply Silver). Mom's and girl's h
 - Read on the clay because the texture was wrong: rim corner at the nose (skin in the texture), girl's far eye opening and near brow, strap edge (0.7 mm off).
 - Differs from the art: polo Dark Brown (art olive brown), clogs Pink (art hot pink), boy's yellow clog stripe left white, hoops and buckle in the bag's beige (art gold), hair black.
 - Not done: autocheck / colour_cleanup / gate, fragile check, soles, pause plan. Split by person or one piece: owner has not answered.
+
+## Colour round 2 (2026-12-17), owner on r1: "There are uncolored hair edges and colors leaks"
+Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_strap -> **k1_hair_brows -> k2_fix -> edge_all** -> h1), then
+`cp ../work/h4.npz ../work/final_r2.npz`, `hero.sh r2`, `sheet.py .. faces`.
+- clay_check r1 -> r2: uncoloured 12.8 -> 4.3 mm2, spill 23.5 -> 11.9 mm2, edges off the crease 94.5 -> 12.9 mm. Still HOLD by its
+  rule; the biggest left is a 2.3 mm edge and 1.5 mm2. Watertight, 0 open, 0 non-manifold. wrong_colour was not re-run on the final file.
+- Worked: hair fold, 8 brows, fringe notches, glasses arm, fingertips and strap TRACED as polygons on the clay (`gridzoom.py` gives a 1 mm
+  grid, PAINT=1 shows the paint) and cut with a conforming cut; brow side walls grown where the clay is steep (> 24 deg) against the
+  skin round it; `edge_all.py` (crease pins off) for the saw teeth; `sweep.py` (heads, 8 views) + `body.py` (body, 8 views).
+- Failed: face_features `--parts wall` painted 1-2 mm of forehead black on all four; clay_snap skin:black changed 0 faces; automatic
+  brow outline (texture + top-hat) spilled under the brow; wall growth without a distance cap made a black bridge brow -> fringe.
+- Render: white shorts looked orange/red from light bouncing off the shirts. `HERO_BOUNCE=0` (studio4.py) removes it; now the default in hero.sh.
+- WAITING: owner's OK on r2; split by person or one piece (4 colours). No print file before both.
