@@ -22,7 +22,11 @@ final class Alarms {
         return c.createDeviceProtectedStorageContext().getSharedPreferences("alarms", Context.MODE_PRIVATE);
     }
 
-    static synchronized AlarmBook book(Context c) { return AlarmBook.load(prefs(c).getString(KEY, "")); }
+    static synchronized AlarmBook book(Context c) {
+        AlarmBook b = AlarmBook.load(prefs(c).getString(KEY, ""));
+        b.tidy(System.currentTimeMillis());
+        return b;
+    }
 
     private static void save(Context c, AlarmBook b) {
         prefs(c).edit().putString(KEY, b.save()).commit();

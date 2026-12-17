@@ -227,6 +227,23 @@ public class Tests {
         eq(2, b.cancel("krishna/figure").size(), "cancel a whole print");
         eq(1, b.coming().size(), "the other print stays");
         eq(1, b.cancel("saint/figure/1").size(), "cancel one");
+        b.set(alarm("try/one/1", NOW + HOUR, "x"), NOW);
+        b.set(alarm("try/all/1", NOW + HOUR, "x"), NOW);
+        b.set(alarm("try2/all/1", NOW + HOUR, "x"), NOW);
+        AlarmBook w = new AlarmBook();
+        w.set(alarm("p/1", NOW + HOUR, "x"), NOW);
+        w.set(alarm("p/2", NOW + 3 * HOUR, "y"), NOW);
+        w.fired("p/1", NOW + HOUR);
+        w.stop("p/1");
+        w.tidy(NOW + 2 * HOUR);
+        eq(1, w.waiting().size(), "still waiting after an hour");
+        w.fired("p/2", NOW + 3 * HOUR);
+        ok(w.waiting().isEmpty() && w.history().get(0).waited() == 0, "the next pause closes a forgotten card");
+        w.stop("p/2");
+        w.tidy(NOW + 16 * HOUR);
+        ok(w.waiting().isEmpty() && w.history().size() == 2, "a forgotten card closes after 12 h");
+        eq(2, b.cancel("try").size(), "cancel all pieces of a print, not a similar name");
+        eq(1, b.cancel("try2/all").size(), "the similar name is still there");
     }
 
     static void printerWaits() {

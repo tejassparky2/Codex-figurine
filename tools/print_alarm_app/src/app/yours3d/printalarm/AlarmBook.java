@@ -59,6 +59,8 @@ final class AlarmBook {
         long waited() { return Math.max(0, resumed - at); }
     }
 
+    static final long FORGOTTEN_MS = 12 * 60 * 60_000L;
+
     private final Map<String, Entry> entries = new LinkedHashMap<>();
     private final List<Done> history = new ArrayList<>(); // newest first
 
@@ -111,12 +113,12 @@ final class AlarmBook {
 
     Entry remove(String id) { return entries.remove(id); }
 
-    /** The alarm with this id, and all alarms of the print with this id. */
+    /** The alarm with this id, and everything below it: "saint" also takes "saint/figure/1", not "saint2/figure/1". */
     List<Entry> cancel(String id) {
         List<Entry> gone = new ArrayList<>();
         for (Iterator<Entry> it = entries.values().iterator(); it.hasNext();) {
             Entry e = it.next();
-            if (e.id.equals(id) || e.group().equals(id)) { gone.add(e); it.remove(); }
+            if (e.id.equals(id) || e.id.startsWith(id + "/")) { gone.add(e); it.remove(); }
         }
         return gone;
     }
@@ -125,6 +127,7 @@ final class AlarmBook {
     Entry fired(String id, long now) {
         Entry e = entries.get(id);
         if (e == null || e.next == 0 || e.next - now > EARLY_OK_MS) return null;
+        if (e.rings == 0) for (Entry w : waiting()) if (w.group().equals(e.group()) && w.at < e.at) close(w, w.at); // it ran on
         e.rings++;
         e.next = e.rings < MAX_RINGS ? now + RING_MS + SNOOZE_MS : 0;
         return e;
@@ -170,6 +173,11 @@ final class AlarmBook {
     boolean hasLater(Entry e) {
         for (Entry l : entries.values()) if (!l.waiting && l != e && l.group().equals(e.group()) && l.at > e.at) return true;
         return false;
+    }
+
+    /** He forgot "Printing again": after 12 h the card goes to the history, without a waiting time. */
+    void tidy(long now) {
+        for (Entry w : waiting()) if (now - w.at > FORGOTTEN_MS) close(w, w.at);
     }
 
     private void close(Entry e, long now) {

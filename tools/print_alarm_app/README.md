@@ -9,7 +9,7 @@ rings by itself. Plain Java, no libraries, no trackers, **no internet permission
 ```
 yours3dalarm://plan?id=<print>&job=<name>&start=<time>&p1=<pause>&p2=<pause>...   all pauses of a print, one tap
 yours3dalarm://set?id=<print>/<n>&at=<time>&from=<spool>&to=<spool>&job=&layer=&start=   one pause
-yours3dalarm://cancel?id=<print or print/n>
+yours3dalarm://cancel?id=<print or print/n>      also everything below it: `saint` removes `saint/figure/1`
 ```
 
 | Field | Rule |
@@ -45,6 +45,7 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   "Layer 397"), sound (Beacon, Bells or Siren), vibration, and a voice that says the swap (can be switched off). Stop,
   Snooze 5 min. Alarm volume at least 80 % while it rings, put back after. Soft during a call.
 - After Stop: "Printer waiting 04:12". **Printing again** moves the later pauses of that print by the waiting time.
+  Forgotten: the card closes when the next pause of that print rings, or after 12 h; nothing moves.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).
@@ -90,11 +91,11 @@ python tools\print_alarm_app\build.py --test   # tests only
 
 ## Tested
 
-- PC, v2.0: 140 checks on links, plan, shift, waiting, snooze, missed, restart rules, v1.0 alarms kept; lint without issues;
+- PC, v2.0: 145 checks on links, plan, shift, waiting, snooze, missed, restart rules, v1.0 alarms kept; lint without issues;
   signature, permissions and entry points read back from the finished APK.
 - Pretend phone (Android 16, 1080x2340), v2.0: update over v1.0 keeps the alarm; locked and dark screen wakes and rings
   full screen; Stop (screen and pop-up), Snooze, nobody answers (rings again), Printing again moves later pauses; restart
-  with an alarm waiting; real taps on `test/try_link.html` in a browser for set, move and plan; widget; light, dark, text size 1.6.
+  with an alarm waiting; real taps on `test/try_link.html` in a browser for set, move, plan and remove; widget; light, dark, text size 1.6.
 - Owner's phone: v1.0 "It rings". **Open on his phone:** the tap from Chrome, the voice (the pretend phone has no speech
   engine and no speaker), the loudness of the three sounds, the widget on Samsung's home screen, Samsung's battery rules.
 

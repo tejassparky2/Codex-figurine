@@ -90,7 +90,7 @@ public class MainActivity extends Activity {
         View hero = findViewById(R.id.hero);
         boolean rings = RingService.ringingIds().contains(e.id);
         boolean again = !rings && e.ringsAgain(); // snoozed, or nobody answered
-        long target = e.due();
+        long target = rings ? e.at : e.due();
         Ui.text(hero, R.id.hero_label, getString(rings ? R.string.ringing_now : again ? R.string.rings_again : R.string.next_swap));
         Ui.text(hero, R.id.hero_left, rings ? When.clock(this, e.at) : When.span(target - now));
         Ui.text(hero, R.id.hero_at, getString(R.string.two_parts, When.day(this, target), When.clock(this, target)));
@@ -145,7 +145,9 @@ public class MainActivity extends Activity {
             View row = getLayoutInflater().inflate(R.layout.row_done, box, false);
             ((SpoolView) row.findViewById(R.id.pair)).pair(d.swap);
             Ui.text(row, R.id.text, what(d.swap, d.text));
-            Ui.text(row, R.id.when, getString(R.string.done_line, When.day(this, d.at), When.clock(this, d.at), When.about(d.waited())));
+            Ui.text(row, R.id.when, d.waited() == 0
+                    ? getString(R.string.two_parts, When.day(this, d.at), When.clock(this, d.at))
+                    : getString(R.string.done_line, When.day(this, d.at), When.clock(this, d.at), When.about(d.waited())));
             box.addView(row);
         }
     }
