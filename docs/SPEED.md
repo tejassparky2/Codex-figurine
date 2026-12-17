@@ -45,6 +45,14 @@ Measured on the beach couple round (2 M faces, `color_r1/tools/run_r1.sh` + chec
 
 Profiled with py-spy (`py-spy record --subprocesses -r 200 -f raw`; the venv python is a launcher, so --subprocesses is needed). Left: cut_region/c_fix spread thin (V[F].mean on 2 M faces per call, edge_lock Ctx), distance_transform_edt in f_face (~2 s), python start-up + imports ~2 s per step x 11 steps.
 
+## Part map (2026-12-18, owner: "Yes speed up the part map"; then "quality and improvements first then speed")
+Beach couple, 1.92 M faces, from the GLB, nothing cached: **453 s -> 233 s (1.9x), pm.npz identical array by array** (v, f, l, frgb, conf).
+- SAM 3 text features computed once per prompt (`get_text_features` -> `text_embeds`), not once per prompt per view: masks bit-identical (2 views x 17 prompts tested).
+- The mask process starts right after the views; clay + texture clusters run on the CPU meanwhile; votes are read view by view as each mask file appears (same view order, so the float sums are identical; mask files are written to `.part.npz` and renamed).
+- Tried and dropped: all 17 prompts in one batch: 12 s instead of 2 s a view on the 4 GB card, and 78-986 pixels differ.
+- One full run showed the cut's pass 1 at 85 s (normally 3-8 s): the PC was busy, not the code.
+- Left: SAM 3 decoder ~0.11 s per prompt per view (~4 min). Fewer / smaller views would change the result: only if the score against approved colours is equal or better (owner: quality first here).
+
 ## Next, biggest first (measured, not done)
 1. Orca slicing ~60 s per file: cannot replace (it IS the printer's slicer); slice once, reuse the G-code for every check (done in ready_checks).
 2. verify_3mf 43-53 s: most is trimesh (the deliberately independent second reader). Keep it, it runs beside the slice now.

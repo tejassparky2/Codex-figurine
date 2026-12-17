@@ -786,3 +786,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 ~04:20: "Ok now speed up the colour and fix rounds" -> docs/SPEED.md colour round table (~7 min -> 1 min 51 s a round, output identical).
 - 2026-12-18 ~05:15 (three men printing, pause at layer 166): "And copper swap would have came earlier after shoes only" -> last copper layer 161; pause was 4 layers later. Next files: colour-out pause on the first layer after the colour ends.
 - 2026-12-18 ~05:50: "We will plan pause according to my wake and sleep cycle" -> memory pause-in-wake-hours (supersedes "always earliest layer").
+- 2026-12-18 ~06:30: "see how we can tune and improve it [part map] more for better results"; "If it takes few minutes and giving good quality it's still good. For this mainly quality and improvements first then speed" -> memory own-partmap-first-body-pass.

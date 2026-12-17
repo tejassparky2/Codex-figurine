@@ -274,7 +274,7 @@ def render_views(V, F, frgb, out_dir, views=None, W=1024, ss=2, min_fill=0.03):
 
 
 # ---------------------------------------------------------------------------------------------- 5 masks -> faces
-def lift_votes(views_dir, source, n_faces, K, face_normal, min_cos=0.15, min_score=0.0, in_share=0.5):
+def lift_votes(views_dir, source, n_faces, K, face_normal, min_cos=0.15, min_score=0.0, in_share=0.5, wait=None):
     """named 2D masks -> votes per triangle through the exact face-id buffers.
     A triangle is IN a mask when at least `in_share` of its pixels are.  Per view and label the vote is the best score
     of that label's masks holding the triangle; views are weighted by how squarely they see it (cos^2; grazing views
@@ -286,6 +286,10 @@ def lift_votes(views_dir, source, n_faces, K, face_normal, min_cos=0.15, min_sco
     used = 0
     for v in views:
         mp = views_dir / f"{v['name']}_{source}.npz"
+        while wait is not None and not mp.exists() and wait.poll() is None:     # the mask process is still writing views
+            time.sleep(0.2)
+        if wait is not None and not mp.exists() and wait.returncode not in (None, 0):
+            raise RuntimeError(f"mask process failed (exit {wait.returncode})")
         if not mp.exists():
             continue
         ids = np.load(views_dir / f"{v['name']}_ids.npy")
@@ -417,20 +421,22 @@ def run(a):
     fa, fb, ev = meshops.face_adjacency(F, len(V))
     nrm, area = meshops.face_normals_areas(V, F)
     C = V[F].mean(1)
-    # 2 clay + smoothed texture
-    cp = work / "clay.npz"
-    if cp.exists():
-        c = np.load(cp); ke = c["ke"].astype(np.float64); feat = c["feat"].astype(np.float64)
-    else:
-        ke, _N = clay_curvature(V, F, fa, fb, ev, a.sigma)
-        lab = colorspace.srgb_to_lab(frgb).astype(np.float64); lab[:, 0] *= a.luma
-        el = np.linalg.norm(V[ev[:, 0]] - V[ev[:, 1]], axis=1)
-        feat = smooth_field(lab, area, fa, fb, el / (np.linalg.norm(C[fa] - C[fb], axis=1) + 1e-9), 0.06)
-        np.savez(cp, ke=ke.astype(np.float32), feat=feat.astype(np.float32))
-    log(f"  clay curvature + smoothed texture  ({time.time() - t0:.0f} s)")
     P = json.loads(Path(a.prompts).read_text()) if a.prompts else {}
-    # 3 texture clusters
-    clus, cen = texture_clusters(feat, a.clusters)
+
+    def clay_and_clusters():
+        # 2 clay + smoothed texture, 3 texture clusters (CPU; runs while the GPU makes the masks, 2026-12-18)
+        cp = work / "clay.npz"
+        if cp.exists():
+            c = np.load(cp); ke = c["ke"].astype(np.float64); feat = c["feat"].astype(np.float64)
+        else:
+            ke, _N = clay_curvature(V, F, fa, fb, ev, a.sigma)
+            lab = colorspace.srgb_to_lab(frgb).astype(np.float64); lab[:, 0] *= a.luma
+            el = np.linalg.norm(V[ev[:, 0]] - V[ev[:, 1]], axis=1)
+            feat = smooth_field(lab, area, fa, fb, el / (np.linalg.norm(C[fa] - C[fb], axis=1) + 1e-9), 0.06)
+            np.savez(cp, ke=ke.astype(np.float32), feat=feat.astype(np.float32))
+        log(f"  clay curvature + smoothed texture  ({time.time() - t0:.0f} s)")
+        clus, cen = texture_clusters(feat, a.clusters)
+        return ke, feat, clus, cen
     # 5 masks
     src = a.masks
     if src in ("sam3", "sam2"):
@@ -446,12 +452,19 @@ def run(a):
             py = os.environ.get("PARTMAP_TORCH_PY", TORCH_PY)
             cmd = [py, str(ROOT / "scripts/auto/partmap_masks.py"), src, str(vd)] + ([str(pj)] if src == "sam3" else []) + ["--tag", tag]
             log("  " + " ".join(cmd))
-            subprocess.run(cmd, check=True)
+            mproc = subprocess.Popen(cmd)
+        else:
+            mproc = None
+        ke, feat, clus, cen = clay_and_clusters()
+        vote, seen, nv, used = lift_votes(vd, tag, n, K, nrm, wait=mproc)
+        if mproc is not None:
+            if mproc.wait() != 0:
+                raise subprocess.CalledProcessError(mproc.returncode, cmd)
             log(f"  masks  ({time.time() - t0:.0f} s)")
-        vote, seen, nv, used = lift_votes(vd, tag, n, K, nrm)
         log(f"  votes from {used} views: {100 * area[nv > 0].sum() / area.sum():.1f} % of the surface seen, "
             f"{100 * area[vote.sum(1) > 0.05].sum() / area.sum():.1f} % named  ({time.time() - t0:.0f} s)")
     else:
+        ke, feat, clus, cen = clay_and_clusters()
         vote = np.zeros((n, K), np.float32); seen = np.zeros(n, np.float32)
     # faces no view sees: (a) the flat underside takes no data at all (it stands on the plate or the base: it takes
     # the colours of what stands on it); (b) gaps between bodies take the votes of the seen surface round them,

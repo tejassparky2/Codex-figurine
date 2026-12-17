@@ -27,9 +27,13 @@ SAM3_DIR = "C:/Users/tejas/models/facebook_sam3"
 
 
 def save(path, masks, score, label, prompt):
+    """written to a side file and renamed, so partmap.py can read each view the moment it is complete"""
+    import os
     m = np.asarray(masks, bool).reshape(len(masks), -1) if len(masks) else np.zeros((0, 8), bool)
-    np.savez_compressed(path, bits=np.packbits(m, axis=1), score=np.asarray(score, np.float32), label=np.asarray(label, np.int16),
+    tmp = str(path) + ".part.npz"
+    np.savez_compressed(tmp, bits=np.packbits(m, axis=1), score=np.asarray(score, np.float32), label=np.asarray(label, np.int16),
                         prompt=np.asarray(prompt, dtype="U64"), shape=np.asarray(masks.shape[1:] if len(masks) else (0, 0)))
+    os.replace(tmp, path)
 
 
 def run_sam3(a):
@@ -60,9 +64,10 @@ def run_sam3(a):
             pv = ii["pixel_values"].to(dt)
             vis = model.get_vision_features(pixel_values=pv)
             for lab, text in todo:
-                if text not in text_cache:
+                if text not in text_cache:      # text features once per prompt, not once per prompt per view (same masks, 2026-12-18)
                     ti = proc(text=text, return_tensors="pt").to("cuda")
-                    text_cache[text] = {k: ti[k] for k in ("input_ids", "attention_mask") if k in ti}
+                    text_cache[text] = dict(text_embeds=model.get_text_features(input_ids=ti["input_ids"], attention_mask=ti["attention_mask"]).pooler_output,
+                                            attention_mask=ti["attention_mask"])
                 o = model(vision_embeds=vis, **text_cache[text])
                 r = proc.post_process_instance_segmentation(o, threshold=a.thr, mask_threshold=0.5, target_sizes=[img.size[::-1]])[0]
                 m = r["masks"]; s = r["scores"].float().cpu().numpy()
