@@ -3762,3 +3762,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - NEW: `projects/martial_girl_kick/ready/solid_boxes.py` (solid only at neck / wrists / ankles by modifier boxes; a height band fills a big head too: +141 g, +2 h 33), `set_tower.py` (large figures: tower to a free corner), `neck3.py` (proved neck cut).
 - Clock on the black wire stand ("For clock stand like this"): `match/sides.py ... stand` + `sheet4.py SIZE views s`, sent on white.
 - U1 queue: saint (printing) -> KICK GIRL (urgent) -> three men v2 -> family of 4 (after the fix) -> pot -> Krishna. NEXT: her base (text to ask).
+
+## 2026-12-17 ~19:20 print / ship tracker (new, owner request)
+- Asked the website session whether the tracker belongs in the website's admin order card. Nothing built yet. Start data (12 orders, every piece, status, hours, pauses): `docs/print_tracker_seed.json`.
+- Kylo #00037: deadline 19 December, figure printed, base and shipping unknown: ask the owner.
