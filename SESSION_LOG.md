@@ -3896,3 +3896,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - `scripts/quick_render.py`: one geometry pass at 2x, 320 soft lights each with its own 3072 px shadow map. 5.5 M faces: load 3 s, 1.6 s a picture at 1600x2000 (Blender: 1:13 to 3:28 a picture, log times). `scripts/selftest_quick_render.py` PASS on couple bust, three men, beach couple, kick girl, family mom: 99.998 % or more pixels equal to Embree, 0 wrong away from colour edges, same picture twice = identical.
 - Known differences from Blender: no bounced light, simpler gold reflections.
 - Forma 0.4.6: its CLI and MCP refuse files from disk by path (sandbox), JS `insertAsset` works but max 200 000 faces per file; 1.16 M faces in 7+ pieces took 21 s and drew dark lines at the joins -> not used for pictures.
+### 2026-12-18 ~02:00: bride hairline, no-light checks
+- Bust r3q steps 5-6: hairline traced on the bare clay in 3 fixed views (`hz.py` VIEWS), one smooth 3D curve (sigma 0.45 mm), conforming cut, hair / skin set within 2 mm of it, 9 leftover strands smoothed (max 0.273 mm). About 15 mm2 went hair -> skin. Edges not shared by 2 faces: 0; white, red, purple, orange areas unchanged.
+- Failed first: two traced points hit the hair tip in front of the skin (34 mm jumps -> black spikes). Fix: take the NEAREST hit within 0.3 mm of the ray, print the largest gap between traced points (now 1.73 mm).
+- `quick_render.py --fast`: 3 plain lamps, no shadow maps: 0.06-0.1 s a picture at 900 px against ~0.6 s lit. Several Studios in one process now work (each call enters its own GL context; before, the second one drew over the first).
+- Seen, NOT fixed (hidden behind the groom, bride alone only): ragged purple edge at the front of her neck, small skin / orange teeth where the hair meets the blouse on her right shoulder. For the final sweep.
+- Open: colours OK from the owner, then the print-file chain.

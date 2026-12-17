@@ -35,7 +35,7 @@ Do all of it unasked: leak sheet + fixes -> fragile check + strength (hidden fro
 Read the job's log first: some gaps are his wishes (Krishna: the moustache must not join the beard).
 
 ## PICTURES AND CLAY (owner 2026-12-18)
-- All pictures: `scripts/quick_render.py OUT mesh.npz --pal JOB.yaml` (1-2 s each; `--shot name:yaw:box`, `--clay`), never wait for Blender. Forma was measured: slower, 200 000-face limit.
+- All pictures: `scripts/quick_render.py OUT mesh.npz --pal JOB.yaml` (1-2 s each; `--shot name:yaw:box`, `--clay`), never wait for Blender. Own working checks: add `--fast` (no shadows, 0.06-0.1 s; owner 2026-12-18); the lit mode is for pictures the owner or a customer sees. Forma was measured: slower, 200 000-face limit.
 - **Clay follows paint**: paint drawn to match the art but off the sculpted line = smooth the leftover clay (`scripts/auto/clay_smooth.py`).
 
 ## PROVEN METHODS ARE THE DEFAULT (owner 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries")
