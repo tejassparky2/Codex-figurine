@@ -79,3 +79,8 @@ Order: `leak/f_{boy,dad,mom,girl}.py` -> `leak/back.py` (boy rims, mom strap) ->
   `eyes/men.py` = the reusable tool: flatten the spikes outside a smooth lash line, iron the band (25 steps), repaint. Moves up to 0.85 mm. `eyes/brow_{g,m}.py` = brow outlines traced on the clay edge.
   Checked: 0 open / non-manifold; shape and colours more than 7 mm from eyes + brows unchanged. A few folded triangles (about 15 pairs on mom) in the flattened skin: look for them in the slicer check. Not sliced yet.
 - LESSON: printed Pixar figures: use the simple smooth lash for women too, unless he asks for spikes.
+- Round 3 (owner: "Boy iris not looks round and mother eyebrows should be uniform and same on both eyes"): `eyes/boy_iris.py` -> `boy_b.npz`, `eyes/mom_brow.py` -> `mom_c.npz` -> `ready/parts5` (round 2 kept in `ready/parts5_r2`); picture `eyes/ba3.py`.
+  - Iris = one true circle in the front view (L r 2.33, R r 2.15); black that stuck out beside it goes back to skin; black is only allowed within 0.14 mm of the old eye, else it lands on the socket wall (seen from the side).
+  - Brows: measure both in the head frame (yaw 8, roll -4.6 deg), average into ONE mirrored outline, flatten the old clay to skin (least bending), raise the same smooth 0.5 mm pad on both sides. Old pads were 0.7-1.0 mm with hair grooves.
+  - Worked: cut the patch out as its own small mesh, work there, put it back by exact rim vertices: 26 s instead of > 2 min. Failed: cutting the outline before flattening (ragged edge); cutting rim edges (188 open edges).
+  - Checked: 0 open / non-manifold, unchanged outside the edit zones. NOT done: slice, gate, fragile, print files.
