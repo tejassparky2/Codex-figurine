@@ -1,132 +1,354 @@
 {
- "asOf": "2026-12-17",
- "note": "start data for the filament stock on the website. gramsLeft is UNKNOWN for every spool: only the owner can weigh or estimate. gramsUsed comes from the slicer (supports, purge and tower included), per spool; tool scripts/grams_by_spool.py. Family of 4 and Krishna files may still change a little.",
+ "asOf": "2026-12-17 ~20:25",
+ "note": "Spools read from the owner's 8 photos of 2026-12-17. Open-spool grams are ROUGH ESTIMATES from how thick the winding looks (+-150 g), not weighed. Sealed = label weight. gramsUsed comes from the slicer (supports, purge and tower included), per spool; tool scripts/grams_by_spool.py. Family of 4 and Krishna files may still change a little.",
  "spools": [
   {
    "name": "Pure White",
    "hex": "#FFFFFF",
    "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
+   "open": [
+    {
+     "where": "U1",
+     "gramsEstimated": 150
+    }
+   ],
+   "sealedGrams": [
+    1000,
+    1000
+   ],
+   "note": "open spool on the U1 is low; name of the open spool not readable"
   },
   {
-   "name": "Apricot",
-   "hex": "#E6BAA8",
+   "name": "Cool White",
+   "hex": "#EEF3F8",
    "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
+   "open": [
+    {
+     "where": "A1",
+     "gramsEstimated": 400
+    }
+   ],
+   "sealedGrams": [],
+   "note": "label read on the A1 spool"
+  },
+  {
+   "name": "White SnapSpeed",
+   "hex": "#FFFFFF",
+   "maker": "Snapmaker SnapSpeed PLA",
+   "open": [],
+   "sealedGrams": [
+    500
+   ],
+   "note": "500 g spool in its bag"
   },
   {
    "name": "Black",
    "hex": "#0E0E10",
    "maker": "Numakers PLA+",
-   "gramsLeft": null,
+   "open": [
+    {
+     "where": "A1",
+     "gramsEstimated": 700
+    },
+    {
+     "where": "table",
+     "gramsEstimated": 550
+    }
+   ],
+   "sealedGrams": [
+    1000
+   ],
+   "note": "sealed box = Pitch Black"
+  },
+  {
+   "name": "Black SnapSpeed",
+   "hex": "#0E0E10",
+   "maker": "Snapmaker SnapSpeed PLA",
+   "open": [],
+   "sealedGrams": [
+    500
+   ],
+   "note": "500 g spool in its bag"
+  },
+  {
+   "name": "Apricot",
+   "hex": "#E6BAA8",
+   "maker": "Numakers PLA+",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 700
+    }
+   ],
+   "sealedGrams": [
+    1000
+   ],
    "note": ""
+  },
+  {
+   "name": "Skin, small spool (Apricot or Matte Beige?)",
+   "hex": "#E6BAA8",
+   "maker": "?",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 300
+    }
+   ],
+   "sealedGrams": [],
+   "note": "ASK OWNER: small spool beside the pink one"
   },
   {
    "name": "Matte Beige",
    "hex": "#B79A77",
-   "maker": "PLA matte",
-   "gramsLeft": null,
-   "note": ""
+   "maker": "Numakers PLA Matte",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 650
+    }
+   ],
+   "sealedGrams": [
+    1000
+   ],
+   "note": "sealed box = PLA Matte, Beige"
+  },
+  {
+   "name": "Light Beige",
+   "hex": "#D7CAAB",
+   "maker": "Numakers PLA+",
+   "open": [],
+   "sealedGrams": [
+    1000
+   ],
+   "note": "new"
+  },
+  {
+   "name": "Beige Brown",
+   "hex": null,
+   "maker": "Numakers PLA+",
+   "open": [],
+   "sealedGrams": [
+    1000
+   ],
+   "note": "new; swatch not measured yet"
   },
   {
    "name": "Dark Brown",
    "hex": "#4C2C21",
    "maker": "Numakers PLA+",
-   "gramsLeft": null,
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 350
+    }
+   ],
+   "sealedGrams": [],
+   "note": "no sealed spare"
+  },
+  {
+   "name": "Rust Copper",
+   "hex": "#8D4931",
+   "maker": "Numakers PLA+",
+   "open": [
+    {
+     "where": "U1",
+     "gramsEstimated": 950
+    }
+   ],
+   "sealedGrams": [],
    "note": ""
   },
   {
    "name": "Simply Silver",
    "hex": "#8C979D",
    "maker": "Numakers PLA+",
-   "gramsLeft": null,
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 800
+    }
+   ],
+   "sealedGrams": [
+    1000
+   ],
    "note": ""
-  },
-  {
-   "name": "Royal Blue",
-   "hex": "#01387B",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Light Blue",
-   "hex": "#7FB2E5",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Orange",
-   "hex": "#F9A800",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Yellow",
-   "hex": "#FFCC33",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Red",
-   "hex": "#BB1D11",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Imperial Red",
-   "hex": "#6E0B05",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Pink",
-   "hex": "#F1B3C0",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Purple",
-   "hex": "#854C83",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Grass Green",
-   "hex": "#00B51B",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Rust Copper",
-   "hex": "#8D4931",
-   "maker": "Numakers PLA+",
-   "gramsLeft": null,
-   "note": ""
-  },
-  {
-   "name": "Dark Green",
-   "hex": "#4B5320",
-   "maker": "WOL3D",
-   "gramsLeft": null,
-   "note": "Swatch colour is a guess, real one looks bottle green."
   },
   {
    "name": "Silk Gold",
    "hex": "#EFC13A",
    "maker": "Haiteng silk PLA",
-   "gramsLeft": null,
-   "note": "Almost empty on 2026-12-13. Next spool decided: Numakers Silk Molten Gold."
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 200
+    }
+   ],
+   "sealedGrams": [],
+   "note": "old gold"
+  },
+  {
+   "name": "Silk Molten Gold",
+   "hex": null,
+   "maker": "Numakers PLA Silk",
+   "open": [],
+   "sealedGrams": [
+    1000
+   ],
+   "note": "next gold (owner 2026-12-13); measure a print before use"
+  },
+  {
+   "name": "Yellow",
+   "hex": "#FFCC33",
+   "maker": "cardboard spool",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 650
+    }
+   ],
+   "sealedGrams": [],
+   "note": ""
+  },
+  {
+   "name": "Orange",
+   "hex": "#F9A800",
+   "maker": "?",
+   "open": [
+    {
+     "where": "U1",
+     "gramsEstimated": 550
+    }
+   ],
+   "sealedGrams": [],
+   "note": ""
+  },
+  {
+   "name": "Red",
+   "hex": "#BB1D11",
+   "maker": "cardboard spool",
+   "open": [
+    {
+     "where": "U1",
+     "gramsEstimated": 300
+    }
+   ],
+   "sealedGrams": [],
+   "note": ""
+  },
+  {
+   "name": "Traffic Red",
+   "hex": null,
+   "maker": "Dream Polymers PLA PRO",
+   "open": [],
+   "sealedGrams": [
+    1000
+   ],
+   "note": "sealed; may be the same red as the open spool: ASK OWNER"
+  },
+  {
+   "name": "Imperial Red (maroon)",
+   "hex": "#6E0B05",
+   "maker": "?",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 900
+    }
+   ],
+   "sealedGrams": [],
+   "note": ""
+  },
+  {
+   "name": "Pink",
+   "hex": "#F1B3C0",
+   "maker": "?",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 950
+    }
+   ],
+   "sealedGrams": [],
+   "note": "spool looks stronger pink than our swatch"
+  },
+  {
+   "name": "Purple",
+   "hex": "#854C83",
+   "maker": "?",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 900
+    }
+   ],
+   "sealedGrams": [],
+   "note": "spool looks deeper violet than our swatch"
+  },
+  {
+   "name": "Blue, bright",
+   "hex": null,
+   "maker": "?",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 600
+    }
+   ],
+   "sealedGrams": [],
+   "note": "ASK OWNER: name of this blue"
+  },
+  {
+   "name": "Blue, dark",
+   "hex": null,
+   "maker": "?",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 850
+    }
+   ],
+   "sealedGrams": [],
+   "note": "ASK OWNER: name of this blue (Royal Blue?)"
+  },
+  {
+   "name": "Light Blue",
+   "hex": "#7FB2E5",
+   "maker": "?",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 600
+    }
+   ],
+   "sealedGrams": [],
+   "note": ""
+  },
+  {
+   "name": "Grass Green",
+   "hex": "#00B51B",
+   "maker": "?",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 1000
+    }
+   ],
+   "sealedGrams": [],
+   "note": "spool looks lighter / more lime than our swatch"
+  },
+  {
+   "name": "Dark Green",
+   "hex": null,
+   "maker": "WOL3D",
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 800
+    }
+   ],
+   "sealedGrams": [],
+   "note": "bottle green; swatch not measured"
   }
  ],
  "gramsUsed": {

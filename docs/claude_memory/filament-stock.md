@@ -142,3 +142,8 @@ Molten Gold ~#EFC304 is much brighter, lemon-yellow (would not match earlier pri
 **DECISION 2026-12-13: next gold = Numakers Silk Molten Gold** (owner: "brass gold looks too dull"; Haiteng out of stock).
 Brighter/more lemon than Haiteng (~#DAB610 vs ~#D09A2E in the same screenshot). When it arrives, measure a print and
 update rules.py SHELF/PREVIEW_HEX "Silk Gold" if renders no longer match the spool.
+
+**FULL STOCK, owner photos 2026-12-17 (replaces every older shelf list above; data: docs/filament_seed.json, website stock page).**
+Sealed 1 kg: Pure White x2, Pitch Black, Apricot, Simply Silver, Matte Beige, Light Beige (new), Beige Brown (new), Silk Molten Gold, Dream Polymers Traffic Red. Sealed 500 g Snapmaker SnapSpeed: black, white.
+Open: Apricot, Matte Beige, a small skin spool (which of the two: unconfirmed), dark brown (~1/3, no spare), black x2, Haiteng silk gold (~200 g), yellow, orange, red, maroon, pink, purple, bright blue, dark blue, light blue, grass green (looks more lime than #00B51B), WOL3D dark bottle green, silver, rust copper, white on the U1 (low), Cool White on the A1.
+Grams of open spools are eye estimates (+-150 g). Grams per print: scripts/grams_by_spool.py.
