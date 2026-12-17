@@ -28,6 +28,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
 import mesh3mf  # noqa: E402
+import fastzip  # noqa: E402  (writes the big mesh on all cores)
+fastzip.install()
 
 ap = argparse.ArgumentParser()
 ap.add_argument("part"); ap.add_argument("template"); ap.add_argument("out")

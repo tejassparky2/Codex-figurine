@@ -15,7 +15,7 @@ x0, x1, y0, y1, z0, z1 = a.box
 zi = zipfile.ZipFile(a.src)
 name = [n for n in zi.namelist() if n.startswith("3D/Objects/") and n.endswith(".model")][0]
 xml = zi.read(name)
-import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts")); import fast3mf
+import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts")); import fast3mf, fastzip; fastzip.install()
 V, F = fast3mf.parse_mesh(xml)[:2]
 C = V[F].mean(1)
 sel = (C[:, 0] >= x0) & (C[:, 0] <= x1) & (C[:, 1] >= y0) & (C[:, 1] <= y1) & (C[:, 2] >= z0) & (C[:, 2] <= z1)

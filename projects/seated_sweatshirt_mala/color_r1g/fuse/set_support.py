@@ -1,6 +1,11 @@
 """Set easy-removal support settings in a READY 3MF (owner 2026-12-11: "give with this support settings upfront").
 usage: python set_support.py in.3mf out.3mf"""
 import json, sys, zipfile
+from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts"))
+try:
+    import fastzip; fastzip.install()     # big mesh written on all cores
+except ImportError:
+    pass
 src, dst = sys.argv[1:3]
 SET = {"support_top_z_distance": "0.2", "support_bottom_z_distance": "0.2", "support_object_xy_distance": "0.5",
        "support_interface_top_layers": "2", "support_interface_spacing": "0.3", "support_type": "tree(auto)",

@@ -4,6 +4,10 @@ Owner, 2026-12-18: "See what all we use and what all we can speed and do better,
 Measured on the couple bust bride (1.9 M triangles), the same PC, cProfile + wall clock. Every new path was checked
 against the old one on real files: same numbers, same bytes (`scripts/selftest_fast3mf.py`).
 
+## Why it was not found earlier
+Earlier speed work (scripts/speed.py: GPU, Numba) sped up the maths we guessed was slow. Nobody timed the whole chain.
+Rule now: profile first (memory `profile-before-speedup`).
+
 ## Found
 The maths was never the slow part. Reading and writing TEXT was: a print file holds the mesh as ~100 MB of XML, and
 every tool re-read it with Python regular expressions (8-15 s each, 5-6 times per print file). G-code (~60 MB) the same.
@@ -20,10 +24,14 @@ every tool re-read it with Python regular expressions (8-15 s each, 5-6 times pe
 | Glue-fit cut (`qa/joint_relief.py`) | did not finish in 15 min | 81 s | cut only where it still bites, small blocks, one subtraction |
 | All checks of a READY file | one after another, 149 s | 87 s | `scripts/ready_checks.py`: verify ‖ slice, then fragile ‖ touch ‖ readback |
 | Whole bride print file (export -> READY -> all checks) | ~260 s | 120 s | the above |
+| Writing the mesh text (`mesh3mf._mesh_xml`, every export) | 5.0 s | 1.3 s | `fast3mf.mesh_xml`, machine code; byte-identical (400 000 edge numbers + the real mesh) |
+| Zip compression of the 100 MB mesh (every READY step) | 4-6.6 s | ~1.2 s | `scripts/fastzip.py`: pieces squeezed on all 12 cores, joined pigz-style; content identical, file +0.08 % |
+| Building the bride file (export, tilt, supports, blockers) | 72 s | 25 s | the three above |
+| Whole bride print file, 2nd pass | 120 s | 114 s | (the rest is Orca 71 s + the independent check beside it) |
 | Pictures (earlier, 2026-12-18) | Blender 1-3.5 min | 1-2 s | `scripts/quick_render.py` |
 
 ## Next, biggest first (measured, not done)
 1. Orca slicing ~60 s per file: cannot replace (it IS the printer's slicer); slice once, reuse the G-code for every check (done in ready_checks).
 2. verify_3mf 43-53 s: most is trimesh (the deliberately independent second reader). Keep it, it runs beside the slice now.
-3. tilt_project 22-28 s and fig.py export 11-16 s: XML writing + zip compression (3.8 s at level 6). A numba writer would save ~15 s.
+3. DONE 2026-12-18 (see table): writer + all-core zip. Left: Orca 71 s and verify_3mf 50 s side by side.
 4. Selftests: `selftest_gate` slice_cli and 2 sliced cases of `selftest_fragile` fail on the OLD code too (slicer path), to fix.

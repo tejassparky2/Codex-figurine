@@ -203,3 +203,74 @@ def set_support_paint(xml, sel, code):
         if b"paint_supports" in t: t = re.sub(rb'\s*paint_supports="[^"]*"', b"", t)
         o.append(xml[q:a]); o.append(t[:-2] + add); q = e
     o.append(xml[q:]); return b"".join(o)
+
+
+# ------------------------------------------------------------------ writing (2026-12-18)
+@njit(cache=True)
+def _put_int(o, p, v):
+    if v < 0: o[p] = 45; p += 1; v = -v
+    if v == 0: o[p] = 48; return p + 1
+    q = p
+    while v > 0: o[q] = 48 + v % 10; v //= 10; q += 1
+    a, b = p, q - 1
+    while a < b: t = o[a]; o[a] = o[b]; o[b] = t; a += 1; b -= 1
+    return q
+
+
+@njit(cache=True)
+def _put_fix6(o, p, m, neg):          # m = |value| x 1e6 as an integer -> "123.456789"
+    if neg: o[p] = 45; p += 1
+    p = _put_int(o, p, m // 1000000); o[p] = 46; p += 1; r = m % 1000000; d = 100000
+    for _ in range(6): o[p] = 48 + r // d; r %= d; d //= 10; p += 1
+    return p
+
+
+@njit(cache=True)
+def _xml(V, M, NEG, F, A, AT, AL, AB, out):
+    p = 0; h1 = b'<vertex x="'; h2 = b'" y="'; h3 = b'" z="'; h4 = b'"/>'; t1 = b'<triangle v1="'; t2 = b'" v2="'; t3 = b'" v3="'; t4 = b'"'; t5 = b'/>'
+    for i in range(V.shape[0]):
+        for k in range(len(h1)): out[p + k] = h1[k]
+        p += len(h1); p = _put_fix6(out, p, M[i, 0], NEG[i, 0])
+        for k in range(len(h2)): out[p + k] = h2[k]
+        p += len(h2); p = _put_fix6(out, p, M[i, 1], NEG[i, 1])
+        for k in range(len(h3)): out[p + k] = h3[k]
+        p += len(h3); p = _put_fix6(out, p, M[i, 2], NEG[i, 2])
+        for k in range(len(h4)): out[p + k] = h4[k]
+        p += len(h4)
+    mid = p
+    for i in range(F.shape[0]):
+        for k in range(len(t1)): out[p + k] = t1[k]
+        p += len(t1); p = _put_int(out, p, F[i, 0])
+        for k in range(len(t2)): out[p + k] = t2[k]
+        p += len(t2); p = _put_int(out, p, F[i, 1])
+        for k in range(len(t3)): out[p + k] = t3[k]
+        p += len(t3); p = _put_int(out, p, F[i, 2])
+        out[p] = 34; p += 1
+        if A[i] >= 0:
+            s = AT[A[i]]
+            for k in range(AL[A[i]]): out[p + k] = AB[s + k]
+            p += AL[A[i]]
+        out[p] = 47; out[p + 1] = 62; p += 2
+    return mid, p
+
+
+def fix6(x):
+    """integers m, signs: '%.6f' % x == ('-' if sign) + m//1e6 '.' m%1e6, exactly as Python prints it (round half to even on the true binary value)"""
+    x = np.asarray(x, np.float64); v = np.abs(x) * 1e6; m = np.rint(v); fr = v - np.floor(v)
+    near = np.abs(fr - .5) < 1e-6 * np.maximum(1, v) * 1e-9 + 1e-7       # the product may be off by one ulp right at a half: ask Python there
+    for i in zip(*np.nonzero(near | (v > 9e15))):
+        s = "%.6f" % x[i]; m[i] = int(s.lstrip("-").replace(".", ""))
+    return m.astype(np.int64), np.signbit(x)
+
+
+def mesh_xml(vertices, triangles, face_attr=None):
+    """same text as mesh3mf._mesh_xml, byte for byte, made in machine code"""
+    V = np.ascontiguousarray(vertices, np.float64); F = np.ascontiguousarray(triangles, np.int64); M, NEG = fix6(V)
+    if face_attr is None: A = np.full(len(F), -1, np.int64); names = []
+    else:
+        u, A = np.unique(np.asarray(face_attr, object).astype(str), return_inverse=True); names = list(u); A = A.astype(np.int64)
+        if "" in names: A[A == names.index("")] = -1
+    enc = [s.encode() for s in names] or [b""]; AL = np.array([len(e) for e in enc], np.int64); AT = np.r_[0, np.cumsum(AL)[:-1]].astype(np.int64); AB = np.frombuffer(b"".join(enc) or b"\0", np.uint8)
+    size = len(V) * (3 * (24 + 7) + 20) + len(F) * (40 + 3 * 20 + int(AL.max())) + 100
+    out = np.empty(size, np.uint8); mid, end = _xml(V, M, NEG, F, A, AT, AL, AB, out); b = out.tobytes()
+    return "<mesh><vertices>" + b[:mid].decode() + "</vertices><triangles>" + b[mid:end].decode() + "</triangles></mesh>"

@@ -295,6 +295,11 @@ def _write_zip(path: str | Path, entries: list[tuple[str, bytes]]):
     some consumers (and our own verifier) reject archives that bury it."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        import fastzip               # big entries squeezed on all cores (same content)
+        fastzip.install()
+    except ImportError:
+        pass
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for name, data in entries:
             z.writestr(name, data)
@@ -303,6 +308,12 @@ def _write_zip(path: str | Path, entries: list[tuple[str, bytes]]):
 def _mesh_xml(vertices: np.ndarray, triangles: np.ndarray,
               face_attr: list[str] | None = None) -> str:
     """Serialise <mesh>.  face_attr[i] is extra attribute text for triangle i."""
+    if len(triangles) > 100_000:      # machine-code writer, byte-identical (fast3mf.mesh_xml, 4x faster)
+        try:
+            import fast3mf
+            return fast3mf.mesh_xml(vertices, triangles, face_attr)
+        except ImportError:
+            pass
     out = ["<mesh><vertices>"]
     # Fixed 6 decimals (1 nm), NOT "%.6g": six SIGNIFICANT digits keep only
     # 0.001 mm above 100 mm, which collapsed contour-split micro edges into
