@@ -3919,3 +3919,6 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ### 2026-12-18 ~04:00: file writing on all cores
 - NEW `scripts/fastzip.py` (all-core deflate, pigz-style, stdlib only; `selftest_fastzip.py` identical content on 3 files + edge sizes) and `fast3mf.mesh_xml` (byte-identical mesh text). Hooked into mesh3mf._write_zip/_mesh_xml, tilt_project, set_support, block_lens_supports. Bride file build 72 s -> 25 s, whole chain 114 s, output identical entry for entry; selftest/p2/pipeline/consolidate/build all pass.
 - Owner: website base texts are always right (never ask); bust bride blouse = shelf Orange. Next: Krishna, bust and beach couple bases from the website texts.
+
+### 2026-12-18 ~04:30: three bases (Krishna, couple bust, beach couple)
+- Website texts used as they are (owner rule). basekit now draws emojis as clean shapes: crown -> gold crown, heart -> red heart (a font emoji looked wrong on the kurta plaque). NEW `scripts/base_show.py` (figure standing on its base, quick_render). A1 files Bambu Success, warning empty, verify PASS, selftest_build 49/49. Sent; website + print_files.json = ready. Details: projects/couple_bust_glasses_saree/base/README.md.

@@ -55,7 +55,7 @@
   },
   "beach-couple/base": {
    "printer": "A1",
-   "file": null
+   "file": "projects/beach_couple_wave/base/BeachCouple-Base-MyLifeHerRules-A1.3mf"
   },
   "krishna/figure": {
    "printer": "U1",
@@ -63,7 +63,7 @@
   },
   "krishna/base": {
    "printer": "A1",
-   "file": null
+   "file": "projects/krishna_flute_seated/base/Krishna-Base-LimitedEdition-A1.3mf"
   },
   "couple-bust/groom-and-bride": {
    "printer": "U1",
@@ -120,6 +120,10 @@
   "couple-bust/bride": {
    "printer": "U1",
    "file": "projects/couple_bust_glasses_saree/models/print_ready/CoupleBust-Bride-v2-130mm-U1-upright-READY.3mf"
+  },
+  "couple-bust/base": {
+   "printer": "A1",
+   "file": "projects/couple_bust_glasses_saree/base/CoupleBust-Base-QueenWithHer-A1.3mf"
   }
  }
 }

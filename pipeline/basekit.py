@@ -223,6 +223,14 @@ def build(fit, spec=None, log=print):
         raise BaseError(f"unknown base setting(s): {', '.join(unknown)}; known: {', '.join(sorted(DEFAULTS))}")
     p.update({k: v for k, v in (spec or {}).items() if v is not None})
     lines = [str(s) for s in ([p["text"]] if isinstance(p["text"], str) else p["text"]) if str(s).strip()]
+    # emojis in the website text are DRAWN as clean shapes after the text, never taken from an emoji font (owner 2026-12-17:
+    # a font emoji at 7 mm "looks weird"): crown -> gold crown, heart -> red heart (2026-12-18, "Queen with Her <crown>")
+    for ch, icon in (("\U0001F451", "crown"), ("\u2764\ufe0f", "heart"), ("\u2764", "heart"), ("\u2665", "heart")):
+        if any(ch in L for L in lines):
+            lines = [L.replace(ch, "").strip() for L in lines]; lines = [L for L in lines if L]
+            p["heart"] = icon if p["heart"] in (False, None, True, icon) else p["heart"]
+            if icon == "crown" and p["colours"] == DEFAULTS["colours"]:
+                p["colours"] = ["Black", "Pure White", "Silk Gold"]
     # no text = a PLAIN base (owner 2026-12-04, couple: "no note just plain base"): wedge + locating pocket, no plaque
     # recess, no plaque, one black object
     # heart without text (family of 4, 2026-12-17: the customer's art has one red heart on the plaque) = plaque + centred heart
@@ -337,7 +345,15 @@ def build(fit, spec=None, log=print):
         txt = cs if txt is None else txt + cs
     stroke = min_stroke_mm(txt) if lines else None
     parts = [(0, plate)] + ([(1, slab(txt, PT - 0.01, PT + RAISE))] if lines else [])
-    if p["heart"]:
+    if p["heart"] == "crown":           # band + three points with a ball on each, 9 x 7.6 mm like the heart
+        body = m3.CrossSection([np.array([[0, 0], [10, 0], [10, 2.4], [10.6, 7.0], [7.4, 4.2], [5, 8.0], [2.6, 4.2], [-0.6, 7.0], [0, 2.4]], float)], m3.FillRule.NonZero)
+        for cx_, cy_ in ((-0.6, 7.0), (5, 8.0), (10.6, 7.0)):
+            body = body + m3.CrossSection.circle(0.95, 48).translate([cx_, cy_])
+        hb = np.array(body.bounds()).reshape(2, 2)
+        heart = body.translate(-hb[0]).scale([heart_w / (hb[1, 0] - hb[0, 0]), heart_h / (hb[1, 1] - hb[0, 1])])
+        heart = heart.translate([-row_w / 2 + wmax * k + heart_gap, -heart_h / 2])
+        parts.append((2, slab(heart, PT - 0.01, PT + RAISE)))
+    elif p["heart"]:
         t = np.linspace(0, 2 * np.pi, 241)[:-1]
         hx = 16 * np.sin(t) ** 3
         hy = 13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)
@@ -363,7 +379,7 @@ def build(fit, spec=None, log=print):
     Vi = Vp @ M[:, :3].T + M[:, 3]
     cols = [R.SHELF.get(c, c) for c in p["colours"]][:3 if p["heart"] else 2]
     info = {
-        "lines": lines, "text_engine": sorted({h for _, h in outl}), "flat_top": flat_top, "heart": bool(p["heart"]),
+        "lines": lines, "text_engine": sorted({h for _, h in outl}), "flat_top": flat_top, "heart": bool(p["heart"]), "icon": (p["heart"] if isinstance(p["heart"], str) else "heart") if p["heart"] else None,
         "base_mm": [round(BW, 1), round(BD, 1), round(Hh, 1)], "top_depth_mm": round(top_depth, 1),
         "slope_deg": round(float(np.degrees(np.arctan2(Hh, SB))), 1),
         "plaque_mm": [round(pw, 1), round(phh, 1), PT], "text_mm": [round(wmax * k, 1), round(total_h, 1)],
@@ -398,7 +414,7 @@ def notes(info, name="figure"):
             f"Two objects, print together, flat as laid out: base {info['base_mm'][0]:.0f} x {info['base_mm'][1]:.1f} x "
             f"{info['base_mm'][2]:.0f} mm and plaque {info['plaque_mm'][0]:.1f} x {info['plaque_mm'][1]:.1f} mm.\n"
             f"T1 Black {c[0]} (base and plaque)  T2 White {c[1]} (letters)"
-            + (f"  T3 Red {c[2]} (heart)" if info["heart"] else "") + ". No pauses, no supports, upright (0 deg tilt).\n"
+            + ((f"  T3 Silk Gold {c[2]} (crown)" if info.get("icon") == "crown" else f"  T3 Red {c[2]} (heart)") if info["heart"] else "") + ". No pauses, no supports, upright (0 deg tilt).\n"
             "Plaque: glue into the pocket on the sloped front, letters upright.\n"
             + ("Figure: plain flat top (no socket): glue the flat soles on, centred, facing the plaque.\n"
                if info["flat_top"] else

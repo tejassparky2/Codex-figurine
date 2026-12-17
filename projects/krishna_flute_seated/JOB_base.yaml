@@ -1,0 +1,41 @@
+# JOB.yaml - one spec per job (docs/WORKFLOW_V2.md S0).  No customer names here: job ids only.
+job: krishna_flute_seated
+product: figure          # figure | couple | figure_group | bust | idol | cake_topper | base | keychain | clock
+style: semi_real              # pixar | semi_real | statue  (ask the owner when the job does not say)
+height_mm: 130.0
+approved: approved/         # the approved render file; the only input to 3D
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
+palette:                    # colour name -> spool on the shelf (pipeline/rules.py SHELF); hexes are filled in
+  skin: Apricot
+  black: Black
+  white: Pure White
+  gold: Silk Gold
+  yellow: Yellow
+  green: Grass Green
+people:
+  - id: person1
+    objects:                # every object the customer would name, with its colour
+      skin: skin
+      hair: black
+      brows: black
+      eyes: {style: semi_real}
+      mouth: {teeth: false}
+      garments:
+        - {name: dhoti, colour: yellow}
+        - {name: stole, colour: green}
+      accessories:
+        - {name: crown, colour: gold}
+        - {name: peacock feather, colour: green}
+        - {name: flute, colour: gold}
+        - {name: jewellery, colour: gold}
+        - {name: tilak, colour: gold, note: painted flat on the forehead (removed from the art before Tripo)}
+base: {text: ["LIMITED EDITION"], heart: false, flat_top: false}   # kit.py base; more keys: pipeline/basekit.py DEFAULTS
+soles: {max_cut_mm: 1.5}     # kit.py soles: plane cut when under 80 % of the footprint touches (RULES 5.7)
+parts: {island_share: 0.05}  # kit.py split: one part per entry of `people`, in that order
+measured: {}                # filled by tools: eyes: {person1: {left_opening_mm: 0.0, right_opening_mm: 0.0}}
+files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
+decisions:
+  - "2026-12-13 owner: 'Next make model for this' (art + Tripo spend), 'Krishna 130mm', 'Krishna skin Apricot'"
+  - "2026-12-13 gold = Silk Gold (current Haiteng; next spool Numakers Silk Molten Gold)"               # dated owner rulings for this job
+
+# base text from the website orders tab (owner 2026-12-18: always correct, never ask)
