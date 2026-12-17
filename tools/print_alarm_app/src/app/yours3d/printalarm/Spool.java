@@ -123,7 +123,7 @@ final class Spool {
     void pair(Canvas c, float w, float h, Swap s) {
         float r = Math.min(h / 2, w / 3.1f);
         if (!s.hasColours()) {
-            draw(c, w / 2, h / 2, r, Swap.UNKNOWN_COLOUR, 1, 0);
+            draw(c, w / 2, h / 2, r, s.strand(), 1, 0);
             return;
         }
         draw(c, r, h / 2, r, s.fromColour, 1, 20);

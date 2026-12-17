@@ -12,17 +12,19 @@ public class ThreadView extends View {
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path cut = new Path(), line = new Path();
     private Swap swap = Swap.NONE;
+    private boolean end;
 
     public ThreadView(Context c, AttributeSet a) { super(c, a); }
 
-    void swap(Swap s) { swap = s; invalidate(); }
+    /** end: the print is finished, no new strand starts. */
+    void swap(Swap s, boolean end) { swap = s; this.end = end; invalidate(); }
 
     @Override
     protected void onDraw(Canvas c) {
         float dp = getResources().getDisplayMetrics().density, x = getWidth() / 2f, mid = getHeight() / 2f, half = 5.5f * dp, gap = 2.5f * dp;
-        int from = swap.hasColours() ? swap.fromColour : Swap.UNKNOWN_COLOUR, to = swap.hasColours() ? swap.toColour : Swap.UNKNOWN_COLOUR;
+        int from = swap.strand(), to = swap.hasColours() ? swap.toColour : from;
         piece(c, from, x, -half, mid, half, gap, true);
-        piece(c, to, x, mid, getHeight() + half, half, gap, false);
+        if (!end) piece(c, to, x, mid, getHeight() + half, half, gap, false);
     }
 
     private void piece(Canvas c, int rgb, float x, float top, float bottom, float half, float gap, boolean upper) {

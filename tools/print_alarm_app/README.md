@@ -16,6 +16,7 @@ yours3dalarm://cancel?id=<print or print/n>      also everything below it: `sain
 |---|---|
 | `id` | Always the same for that print / pause, e.g. `saint/figure` and `saint/figure/1`. Letters, digits and `. _ : / -`, up to 80. **The same id replaces the old alarm**; `plan` replaces all alarms of that print and gives them `<id>/1`, `<id>/2`, ... |
 | `p1`...`p20` | `time|out|in|layer`, e.g. `1797529500000|Red#BB1D11|Black|397` (layer may be left out). Pauses that are over are skipped. |
+| `end` | v3.2 and later, in `plan`: `time|text`, e.g. `1797619980000|Saint finished. Next on U1: Krishna`. The print is finished: alarm `<id>/done`. Over: skipped. Older versions ignore it. |
 | `at`, time | The pause time itself, never earlier. Epoch **milliseconds** (13 digits), or ISO time with a zone. In the future, at most 7 days ahead. |
 | spool | The name, up to 30 letters, optionally with its colour: `Red#BB1D11`. The owner's spools are known by name, others are grey without a colour. |
 | `job` | Print name, up to 30 letters. Optional. |
@@ -36,6 +37,7 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
 - The app never reports back: the page cannot know whether an alarm was set. When a pause moves, offer the button
   again with the same ids.
 - If the app is not installed, Chrome does nothing on a tap.
+- Finish alarm alone: `set?id=<print>/done&at=<time>&job=<name>&text=<text>`. An id ending in `/done` is never read as a swap.
 - A wrong link sets nothing and the app says why. Unknown extra fields are ignored.
 
 ## What it does
@@ -46,6 +48,7 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   Snooze 5 min. Alarm volume at least 80 % while it rings, put back after. Soft during a call.
 - After Stop: "Printer waiting 04:12". **Printing again** moves the later pauses of that print by the waiting time.
   Forgotten: the card closes when the next pause of that print rings, or after 12 h; nothing moves.
+- Print finished (`/done`): green screen with its text. After Stop it goes to Done, no "Printer waiting". "Printing again" moves it too.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).
@@ -111,6 +114,7 @@ python tools\print_alarm_app\build.py --test   # tests only
 
 - v3.1 Edit, pretend phone: time, spool and layer of a website alarm changed, the later pause moved, plain-text alarm: time only.
 - Owner's Samsung 2026-12-17 23:00: v3.0 runs, the website button set its alarm (seen in his screenshot).
+- v3.2 finish alarm, pretend phone: plan with `end`, ring over a locked dark screen, Stop -> Done. 167 checks on the PC.
 
 ## Battery (measured on the pretend phone, 2026-12-17, v3.0)
 

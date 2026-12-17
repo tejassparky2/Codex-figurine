@@ -306,6 +306,39 @@ public class Tests {
         ok(!b.edit("s/1", NOW + 9 * HOUR, s.text(), s, NOW + 2 * HOUR), "not while the printer waits");
     }
 
+    static void finish() {
+        String p = "yours3dalarm://plan?id=saint/saint&job=Saint", p1 = "&p1=" + (NOW + HOUR) + "%7CRed%7CBlack%7C397";
+        LinkParser.Link l = good(p + p1 + "&end=" + (NOW + 5 * HOUR) + "%7CSaint+finished.+Next+on+U1:+Red+to+Black");
+        AlarmBook.Entry e = l.alarms.get(1);
+        eq("saint/saint/done", e.id, "finish alarm of the plan");
+        eq("Saint finished. Next on U1: Red to Black", e.text, "its text");
+        ok(e.isEnd() && !e.swap.hasColours() && e.swap.strand() == Swap.colour("Black") && e.swap.job.equals("Saint"), "no swap, but the filament that is loaded");
+        eq("Saint finished", good(p + "&end=" + (NOW + HOUR)).alarms.get(0).text, "without text");
+        eq(1, good(p + "&p1=" + (NOW - 1) + "%7CRed%7CBlack&end=" + (NOW + HOUR) + "%7Cx").alarms.size(), "pauses over, finish still to come");
+        eq(1, good(p + p1 + "&end=" + (NOW - 1) + "%7Cx").alarms.size(), "a finish that is over is skipped");
+        bad(p + "&end=" + (NOW - 1) + "%7Cx", "already passed");
+        bad(p + p1 + "&end=soon%7Cx", "time");
+        bad(p + p1 + "&end=" + (NOW + 8 * 24 * HOUR) + "%7Cx", "7 days");
+        e = one("yours3dalarm://set?id=saint/saint/done&at=" + (NOW + HOUR) + "&text=Saint+finished.+Next:+Red+to+Black");
+        ok(e.isEnd() && !e.swap.hasColours(), "set link: never read as a swap");
+
+        AlarmBook b = new AlarmBook();
+        b.plan(l.id, l.alarms, NOW);
+        b.fired("saint/saint/1", NOW + HOUR); b.stop("saint/saint/1");
+        b.resumed("saint/saint/1", NOW + HOUR + 20 * MIN);
+        eq(NOW + 5 * HOUR + 20 * MIN, b.get("saint/saint/done").at, "Printing again moves the finish too");
+        b = AlarmBook.load(b.save());
+        long at = b.get("saint/saint/done").at;
+        b.fired("saint/saint/done", at); b.stop("saint/saint/done");
+        ok(b.waiting().isEmpty() && b.coming().isEmpty() && b.history().get(0).waited() == 0, "after Stop it is done, nothing waits");
+        b.plan(l.id, l.alarms, NOW);
+        b.plan(l.id, good(p + p1).alarms, NOW);
+        ok(b.get("saint/saint/done") == null, "a new plan without a finish removes it");
+        b.plan(l.id, good(p + p1 + "&end=" + (NOW + 5 * HOUR)).alarms, NOW); // fresh: the book above changed the old ones
+        eq(2, b.restore(NOW + 30 * HOUR, Collections.emptyList()).size(), "phone off for a day: both missed");
+        ok(b.waiting().size() == 1 && b.get("saint/saint/done") == null, "only the pause waits");
+    }
+
     public static void main(String[] args) {
         links();
         colours();
@@ -313,6 +346,7 @@ public class Tests {
         book();
         printerWaits();
         edits();
+        finish();
         System.out.println(passed + " checks passed");
     }
 }

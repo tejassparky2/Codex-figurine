@@ -14,6 +14,7 @@
     <color name="plate">#DADDE3</color>
     <color name="plate_edge">#AEB4BF</color>
     <color name="plate_hole">#F6F7F9</color>
+    <color name="ring_end">#1E7A46</color>
     <color name="ring_plain">#23272F</color>
     <color name="controls">#0B0C0F</color>
     <color name="controls_soft">#262A32</color>

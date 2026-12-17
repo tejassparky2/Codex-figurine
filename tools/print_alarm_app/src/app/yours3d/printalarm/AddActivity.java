@@ -148,7 +148,7 @@ public class AddActivity extends Activity {
 
     private void show() {
         showTime();
-        dial.colour(old != null && !old.swap.hasColours() ? Swap.UNKNOWN_COLOUR : colour(from));
+        dial.colour(old != null && !old.swap.hasColours() ? old.swap.strand() : colour(from));
         select(R.id.from_row, from);
         select(R.id.to_row, to);
         ((TextView) findViewById(R.id.from_title)).setText(getString(R.string.take_out_name, from));

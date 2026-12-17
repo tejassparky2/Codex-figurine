@@ -72,6 +72,8 @@ final class LinkParser {
         if (p.containsKey("from") || p.containsKey("to")) {
             swap = swap(p.get("job"), p.get("from"), p.get("to"), p.get("layer"));
             if (text.isEmpty()) text = swap.text();
+        } else if (id.endsWith(AlarmBook.END)) {
+            swap = Swap.end(clean(p.get("job"), MAX_NAME), 0);
         } else if (!text.isEmpty()) {
             swap = Swap.fromText(text);
         }
@@ -79,10 +81,11 @@ final class LinkParser {
         return new Link(Kind.SET, id, Collections.singletonList(new AlarmBook.Entry(id, at, text, swap, since)));
     }
 
-    /** plan?id=krishna/figure&job=Krishna&p1=TIME|Red#BB1D11|Black|378&p2=... Past pauses are skipped. */
+    /** plan?id=krishna/figure&job=Krishna&p1=TIME|Red#BB1D11|Black|378&p2=...&end=TIME|Krishna finished. Past times are skipped. */
     private static Link plan(String print, Map<String, String> p, long since, long now) throws BadLink {
         List<AlarmBook.Entry> list = new ArrayList<>();
         boolean any = false;
+        int loaded = 0;
         for (int i = 1; i <= MAX_PAUSES; i++) {
             String value = p.get("p" + i);
             if (value == null) continue;
@@ -91,11 +94,24 @@ final class LinkParser {
             if (f.length < 3 || f.length > 4) throw new BadLink("Pause " + i + " in the link is not valid.");
             long at = time(f[0]);
             Swap swap = swap(p.get("job"), f[1], f[2], f.length > 3 ? f[3] : "");
+            loaded = swap.toColour;
             if (at <= now) continue;
             checkTime(at, now);
             String id = print + "/" + i;
             if (!ID.matcher(id).matches()) throw new BadLink("The link has no valid alarm id.");
             list.add(new AlarmBook.Entry(id, at, swap.text(), swap, since));
+        }
+        if (p.containsKey("end")) {
+            any = true;
+            String[] f = p.get("end").split("\\|", 2);
+            long at = time(f[0]);
+            String text = clean(f.length > 1 ? f[1] : "", MAX_TEXT), job = clean(p.get("job"), MAX_NAME), id = print + AlarmBook.END;
+            if (text.isEmpty()) text = job.isEmpty() ? "Print finished" : job + " finished";
+            if (!ID.matcher(id).matches()) throw new BadLink("The link has no valid alarm id.");
+            if (at > now) {
+                checkTime(at, now);
+                list.add(new AlarmBook.Entry(id, at, text, Swap.end(job, loaded), since));
+            }
         }
         if (!any) throw new BadLink("The link has no pauses.");
         if (list.isEmpty()) throw new BadLink("All pauses of this print have already passed.");

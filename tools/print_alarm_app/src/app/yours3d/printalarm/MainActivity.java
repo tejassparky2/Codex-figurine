@@ -91,10 +91,10 @@ public class MainActivity extends Activity {
         boolean rings = RingService.ringingIds().contains(e.id);
         boolean again = !rings && e.ringsAgain(); // snoozed, or nobody answered
         long target = rings ? e.at : e.due();
-        Ui.text(hero, R.id.hero_label, getString(rings ? R.string.ringing_now : again ? R.string.rings_again : R.string.next_swap));
+        Ui.text(hero, R.id.hero_label, getString(rings ? R.string.ringing_now : again ? R.string.rings_again : e.isEnd() ? R.string.next_end : R.string.next_swap));
         Ui.text(hero, R.id.hero_left, rings ? When.clock(this, e.at) : When.span(target - now));
         Ui.text(hero, R.id.hero_at, rings ? "" : When.clock(this, target));
-        ((CoilView) findViewById(R.id.coil)).show(e.swap.hasColours() ? e.swap.fromColour : Swap.UNKNOWN_COLOUR,
+        ((CoilView) findViewById(R.id.coil)).show(e.swap.strand(),
                 Math.max(0.02f, (target - now) / 3_600_000f));
     }
 
@@ -129,7 +129,7 @@ public class MainActivity extends Activity {
         box.removeAllViews();
         for (AlarmBook.Entry e : coming) {
             View row = getLayoutInflater().inflate(R.layout.row_alarm, box, false);
-            ((ThreadView) row.findViewById(R.id.thread)).swap(e.swap);
+            ((ThreadView) row.findViewById(R.id.thread)).swap(e.swap, e.isEnd());
             Ui.text(row, R.id.time, When.clock(this, e.at));
             Ui.text(row, R.id.text, what(e.swap, e.text));
             row.setOnClickListener(v -> sheet(e.id));

@@ -104,7 +104,7 @@ public class RingActivity extends Activity {
         View root = findViewById(R.id.root);
         long now = System.currentTimeMillis(), late = (now - e.at) / 60_000;
         Ui.text(root, R.id.top_line, When.clock(this, now) + (e.swap.job.isEmpty() ? "" : "  ·  " + e.swap.job));
-        Ui.text(root, R.id.since, late < 1 ? getString(R.string.pause_now) : getString(R.string.pause_was, When.clock(this, e.at), late));
+        Ui.text(root, R.id.since, late < 1 ? getString(e.isEnd() ? R.string.end_now : R.string.pause_now) : getString(e.isEnd() ? R.string.end_was : R.string.pause_was, When.clock(this, e.at), late));
         int more = RingService.ringing.size() - 1;
         Ui.text(root, R.id.more, more > 0 ? getString(R.string.more_alarms, more) : "");
 
@@ -159,12 +159,14 @@ public class RingActivity extends Activity {
         Ui.show(findViewById(R.id.out_spool), two);
         Ui.text(findViewById(R.id.root), R.id.place, two ? s.place() : "");
 
-        int out = two ? s.fromColour : getColor(R.color.ring_plain) & 0xFFFFFF;
+        int out = two ? s.fromColour : getColor(e.isEnd() ? R.color.ring_end : R.color.ring_plain) & 0xFFFFFF;
         findViewById(R.id.out_panel).setBackgroundColor(0xFF000000 | out);
         for (int id : new int[] {R.id.top_line, R.id.since, R.id.more, R.id.out_name}) {
             ((TextView) findViewById(id)).setTextColor(Swap.isLight(out) ? DARK_INK : LIGHT_INK);
         }
-        ((TextView) findViewById(R.id.out_name)).setText(two ? named(R.string.take_out, s.from) : e.text);
+        View name = findViewById(R.id.out_name); // no spool beside it: use the whole width
+        name.setPaddingRelative(0, 0, two ? Ui.dp(this, 134) : 0, name.getPaddingBottom());
+        ((TextView) name).setText(two ? named(R.string.take_out, s.from) : e.text);
         View decor = getWindow().getDecorView(); // dark or light clock in the status bar
         int flags = decor.getSystemUiVisibility(), light = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
         decor.setSystemUiVisibility(Swap.isLight(out) ? flags | light : flags & ~light);

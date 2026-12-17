@@ -36,7 +36,7 @@ final class Notes {
                 new Intent(c, RingActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = new Notification.Builder(c, screenOpen ? RING_QUIET : RING)
                 .setSmallIcon(R.drawable.ic_note)
-                .setContentTitle(c.getString(R.string.printer_pause))
+                .setContentTitle(c.getString(!ringing.isEmpty() && ringing.get(0).isEnd() ? R.string.print_finished : R.string.printer_pause))
                 .setContentText(texts(ringing))
                 .setStyle(new Notification.BigTextStyle().bigText(texts(ringing)))
                 .setCategory(Notification.CATEGORY_ALARM)

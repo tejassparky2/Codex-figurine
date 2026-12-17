@@ -27,6 +27,7 @@ final class AlarmBook {
     static final long WAIT_LIMIT_MS = 24 * 60 * 60_000L;
     static final int MAX_ALARMS = 50;
     static final int MAX_HISTORY = 20;
+    static final String END = "/done";    // saint/figure/done: the print is finished
     static final String TEST_ID = "_test"; // links cannot use this id
 
     static final class Entry {
@@ -47,6 +48,9 @@ final class AlarmBook {
         long due() { return Math.max(at, next); }
 
         boolean ringsAgain() { return next > at; }
+
+        /** The print is finished: nothing waits for a new spool. */
+        boolean isEnd() { return id.endsWith(END); }
 
         String group() { return AlarmBook.group(id); }
     }
@@ -146,7 +150,8 @@ final class AlarmBook {
         if (e == null) return;
         if (id.equals(TEST_ID)) { entries.remove(id); return; }
         e.next = 0;
-        e.waiting = true;
+        if (e.isEnd()) close(e, e.at);
+        else e.waiting = true;
     }
 
     /** 5 minutes of sound are over and nobody answered. Returns the alarm if it is now missed. */
@@ -182,6 +187,10 @@ final class AlarmBook {
 
     private void close(Entry e, long now) {
         entries.remove(e.id);
+        past(e, now);
+    }
+
+    private void past(Entry e, long now) {
         history.add(0, new Done(e.at, now, e.text, e.swap));
         while (history.size() > MAX_HISTORY) history.remove(history.size() - 1);
     }
@@ -226,6 +235,7 @@ final class AlarmBook {
             } else if (e.next == 0 || now - e.next > LATE_LIMIT_MS) {
                 missed.add(e);
                 if (e.id.equals(TEST_ID)) it.remove();
+                else if (e.isEnd()) { it.remove(); past(e, e.at); }
                 else { e.next = 0; e.waiting = true; }
             } else if (e.next <= now) {
                 e.next = now + LATE_DELAY_MS;

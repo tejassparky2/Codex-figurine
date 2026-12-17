@@ -62,6 +62,12 @@ final class Swap {
         this.layer = layer;
     }
 
+    /** The end of a print: no swap. colour: the filament that is loaded then, 0 = not known. */
+    static Swap end(String job, int colour) { return new Swap(job, "", colour, "", 0, 0); }
+
+    /** The filament that runs until this moment, for the pictures. */
+    int strand() { return fromColour != 0 ? fromColour : UNKNOWN_COLOUR; }
+
     boolean hasColours() { return !from.isEmpty() && !to.isEmpty(); }
 
     /** The colour of a spool name, or -1. */

@@ -754,3 +754,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 ~23:10: "Give bases to print 200mm couple one and krutha boy" -> couple base v8 sent (A1); kurta boy base sent in two versions (text of order 43 / plain), he picks.
 - 2026-12-17 23:16: "The sainth pause came for 11:15 not 11:25 calculated wrong?" -> my time was 10 min late over 5 h (slicer time; the printer's own screen would have said 22:48). Layer and colours were right.
 - 2026-12-17 ~23:25 (pause times): "Well make that 10 minutes estimate to 3 minutes" -> `scripts/pause_time.py` corrects the slicer with real times; website pauses updated.
+- 2026-12-17 ~23:21 owner (website session): "Also i want print finishe time alarm so i can print next once running print completes" -> alarm app v3.2.
