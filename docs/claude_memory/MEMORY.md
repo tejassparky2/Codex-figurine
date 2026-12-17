@@ -76,7 +76,7 @@
 - [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before changing anything else (owner 2026-12-14, earrings changed with the nath)
 - [Clay is the target](clay-is-the-target.md) — ART decides WHICH colour each sculpted part gets, CLAY decides every edge (owner 2026-12-14 twice); score vs clay, art IoU info only
 - [Print resolution is the bar](print-resolution-is-the-bar.md) — fix only faults a 0.4 mm nozzle / 0.16 mm layer will print; list sub-resolution ones, don't chase them (owner 2026-12-14)
-- [Glue fit before READY](glue-fit-before-ready.md) — split models: scripts/qa/glue_fit.py must PASS (no ~1 mm Tripo overlap at contacts) before any READY; owner paints READY at once (2026-12-14)
+- [Glue fit before READY](glue-fit-before-ready.md) — split models: scripts/qa/glue_fit.py must PASS (no ~1 mm Tripo overlap at contacts) AND scripts/qa/joint_path.py (a free way in + 0.12 mm gap; saree couple print could not close, 2026-12-18) before any READY; owner paints READY at once (2026-12-14)
 - [Simple 3-step default](simple-3-step-default.md) — owner 2026-12-14 "Yes": docs/SIMPLE_DEFAULT.md: body 1 pass, face 1 pass with fixed proven scripts, 1 render round, READY; ~3-4 h
 - [Spool = measured match to photo](spool-match-photo-measured.md) — pick spools by ΔE to the customer photo + show the table before approval; never by name (Grass Green cost a 2 h groom print, 2026-12-14)
 - [Reusable scripts first](reusable-scripts-first.md) — owner 2026-12-14: no new per-model scripts unless strong need; extend wrong_colour/auto_colour/glue_fit/pin_holes; every owner circle -> detector class
@@ -98,3 +98,5 @@
 - [Printed lessons 2026-12-18](printed-lessons-2026-12-18.md) — bindi min 2.2 mm, hanging earrings must be fused or glued separately, support top gap 0.2 = one layer in places (0.28 + spacing 0.5 to test)
 - [Clay follows paint](clay-follows-paint.md) — owner rule 2026-12-18: paint drawn to match the art but off the clay line = smooth the leftover clay (scripts/auto/clay_smooth.py), check past both ends and the side facing the partner
 - [Quick render engine](quick-render-engine.md) — pictures = scripts/quick_render.py (ours, 1-2 s), not Blender (1-3.5 min) nor Forma (200k-face limit)
+- [Tripo 2-year plan](tripo-plan-2-year.md) — Starter, 750 credits a month until ~Dec 2028 (~13 models at 55 cr; 2190 on 2026-12-18 + $20 referral), Studio + MCP, 3 at once; still ask before each spend
+- [Strong jewel, hidden](strong-jewel-hidden.md) — hanging earrings: strength only behind (a6_keel.py), never a visible block, never lean it back; front exactly like the art (owner 2026-12-18)

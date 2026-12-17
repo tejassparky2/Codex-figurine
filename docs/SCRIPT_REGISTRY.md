@@ -122,3 +122,8 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Thin glasses rims / free arm | `projects/birthday_dad_three_men/ready/s2_rims.py` | three men | rims 0.45 -> 1.1 mm wide outward; arm as a beam into the head |
 | **Start of a Pixar colour job** (all tools of the last good job, with a list of the numbers to change) | `scripts/quick_start.py NEW_JOB --from couple/solo/group`; `docs/QUICK_PIXAR_RECIPE.md` | three men, family of 4, kick girl, beach couple (2026-12-17) | DEFAULT for Pixar |
 | One face script for every head (head frame + 1 mm clay grid) | `projects/beach_couple_wave/color_r1/tools/heads.py`, `fgrid.py`, `f_face.py`, `d_lash.py` | kick girl, beach couple | |
+| Can the glued part really be slid in? (every split model, before any print file) | `scripts/qa/joint_path.py A.npz B.npz` ; fix `scripts/qa/joint_relief.py A B OUT --dir el,az` (exact cut + 0.12 mm gap) | saree couple print failed without it, bust pair PASS with it (2026-12-18) | MUST, with glue_fit |
+| Colours that will really print (paint codes + pause changes at the tilted height) | `scripts/qa/readback.py READY.3mf MESH.npz --heads "..."` | bust groom, beach couple: 0.00 mm2 wrong | MUST, every READY file |
+| Hanging earring made strong, hidden from the front | `projects/couple_bust_glasses_saree/ready/a6_keel.py` (extrude backwards, inset plate, spine, link bar) | bust bride 2026-12-18 | never a visible block, never lean the jewel back |
+| Repaint one small area along an outline traced on the clay | `scripts/auto/retouch.py look / apply` | beach couple brows + tooth | |
+| Fewer triangles without touching colour edges | `scripts/light_mesh.py IN OUT TARGET` | bust pair, beach couple | |

@@ -63,7 +63,7 @@ class Studio:
         w, h = W * ss, H * ss; g0, g1, ac = c.texture((w, h), 4, dtype="f4"), c.texture((w, h), 4, dtype="f2"), c.texture((w, h), 4, dtype="f4"); dp = c.depth_renderbuffer((w, h)); fb = c.framebuffer([g0, g1], dp); fa = c.framebuffer([ac]); o = c.texture((W, H), 4); fo = c.framebuffer([o])
         # floor plane z = 0 (under the model), written into the geometry buffer as label 99
         fb.use(); c.viewport = (0, 0, w, h); fb.clear(); floor = c.program(vertex_shader="#version 430\nin vec2 q; uniform mat4 M; uniform float r; out vec3 P; void main(){P=vec3(q*r,-.02); gl_Position=M*vec4(P,1);}", fragment_shader="#version 430\nin vec3 P; layout(location=0) out vec4 a; layout(location=1) out vec4 b; void main(){a=vec4(P,100); b=vec4(0,0,1,1);}")
-        fv = c.vertex_array(floor, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "q")]); c.enable(moderngl.DEPTH_TEST); floor["M"].write(mat(M)); floor["r"] = s.rad * 6; fv.render(moderngl.TRIANGLE_STRIP)
+        fv = c.vertex_array(floor, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "q")]); c.enable(moderngl.DEPTH_TEST); floor["M"].write(mat(M)); floor["r"] = s.rad * 6; elev > -5 and fv.render(moderngl.TRIANGLE_STRIP)         # looking from below: no floor, or it hides the model
         for p in (s.pg, s.ps): p["R"].write(mat(R)); p["c"].write(s.c.tobytes())
         s.lb.bind_to_storage_buffer(0); s.pg["M"].write(mat(M)); s.vg.render(); fa.use(); fa.clear(); mid = np.array([0, 0, s.h / 2]); full = 0; s.pl["eye"] = tuple(eye); s.pl["px"] = 2 * s.rad / s.sm; s.pl["g0"], s.pl["g1"], s.pl["sh"] = 0, 1, 2
         if flat:                                               # filament number + 1 per pixel (0 nothing, 100 floor), for the self test

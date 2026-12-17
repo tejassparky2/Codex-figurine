@@ -3902,3 +3902,11 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - `quick_render.py --fast`: 3 plain lamps, no shadow maps: 0.06-0.1 s a picture at 900 px against ~0.6 s lit. Several Studios in one process now work (each call enters its own GL context; before, the second one drew over the first).
 - Seen, NOT fixed (hidden behind the groom, bride alone only): ragged purple edge at the front of her neck, small skin / orange teeth where the hair meets the blouse on her right shoulder. For the final sweep.
 - Open: colours OK from the owner, then the print-file chain.
+
+### 2026-12-18 ~03:00: saree couple glue fit, bust + beach couple print files
+- **Printed saree couple does not close** (owner photos): `scripts/qa/joint_path.py` = there is NO direction the bride can slide in. Old `glue_fit.py` only tested the overlap at rest (0.08 mm3), never the way in, and left 0 clearance. Hooks on her piece: back strap 2.35 mm (owner cut it), blouse top under his arm 2.14 mm, tip by the hand 0.9 mm. Marked picture sent: shave 3 mm / 1 mm, dry fit, then glue. A new saree bride part only if he asks.
+- **Bust joint**: same fault found before printing (hooks 0.87-1.38 mm). `scripts/qa/joint_relief.py` cut the way in exactly (boolean) + 0.12 mm gap: PASS. Failed first: pushing vertices along normals ran away to 60 mm.
+- **Bust bride jhumka** (owner: strong for support removal + shipping, hidden from front, front like the art). Refused: solid block behind it (seen at 30-45 deg), earring leaned back on the neck (does not hang like the art). FINAL `ready/a6_keel.py`: same outline extruded 1 mm backwards + skin plate behind disc and drops, 0.95 mm inside the outline + narrow spine to the neck + bar behind the stud link. Front outline changed 3 %; link 1.27 -> 9.8 mm2, drop necks 0.6-1.6 -> 4.2-4.5 mm2, spine 20 mm2.
+- Bust: groom g7, bride b7 in `ready/work`; groom READY passes everything. Beach couple: her last tooth was skin (1.7 mm2) -> white (`ready/tooth.json` with retouch.py), soles cut 0.4 mm, READY passes everything.
+- NEW shared: `qa/joint_path.py`, `qa/joint_relief.py`, `qa/readback.py` (colours that will really print, all pauses, against the mesh), `light_mesh.py`, `auto/retouch.py`, `auto/trace_line.py`, `qa/leak_fast.py`.
+- Open: blouse spool, 3 base texts, gold (1,124 mm2) is brushed by hand on the bust bride.

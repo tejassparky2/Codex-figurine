@@ -1,0 +1,34 @@
+"""joint_relief.py A.npz B.npz OUT_B.npz --dir el,az [--clear .12] : make B slide into A (run joint_path.py first, it gives the way out = --dir).
+Exact boolean: B minus A moved back along the way in (takes off every hook) and minus A shifted by --clear to 5 sides (room for glue and print error).  Colours and caps are carried over by face id; new faces = glue face (cap) in the nearest colour of B.
+Prints what went off on the visible side.  Tried first and refused: pushing vertices along their normal (thin seam lips have normals that point the wrong way; it ran away to 60 mm)."""
+import argparse, sys, time, numpy as np, manifold3d as m3
+from pathlib import Path
+from scipy.spatial import cKDTree
+sys.path.insert(0, str(Path(__file__).parent)); sys.path[:0] = [str(Path(__file__).resolve().parents[2])]
+from joint_path import vec
+
+
+def mk(v, f, i): return m3.Manifold(m3.Mesh(run_index=np.array([0, 3 * len(f)], "u4"), run_original_id=np.array([i], "u4"), vert_properties=np.ascontiguousarray(v.astype("f4")), tri_verts=np.ascontiguousarray(f.astype("u4")), face_id=np.arange(len(f), dtype="u4")))
+
+
+def back(M, i, z, n):      # labels back by face id
+    o = M.to_mesh(); r = np.asarray(o.run_index) // 3; f = np.asarray(o.tri_verts).astype("i8"); v = np.asarray(o.vert_properties)[:, :3]; fid = np.asarray(o.face_id).astype("i8"); src = np.full(len(f), -1, "i8")
+    for a, c, q in zip(r[:-1], r[1:], np.asarray(o.run_original_id)):
+        if q == i: src[a:c] = fid[a:c]
+    out = {k: z[k][np.maximum(src, 0)] for k in z if k not in "vf" and len(z[k]) == n}; return dict(v=v, f=f, **out), src
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("out"); ap.add_argument("--dir", required=True); ap.add_argument("--clear", type=float, default=.12); ap.add_argument("--steps", default=".3,.6,1,1.4,1.9,2.5,3.2,4,5,6.5"); a = ap.parse_args(); t = time.time(); A = np.load(a.a); Z = {k: np.load(a.b)[k] for k in np.load(a.b).files}; d = vec(*[float(q) for q in a.dir.split(",")]); u = np.cross(d, [0, 0, 1.]); u /= np.linalg.norm(u); w = np.cross(d, u); i = m3.Manifold.reserve_ids(2)
+    G, B = mk(A["v"], A["f"], i), mk(Z["v"], Z["f"], i + 1); v0 = B.volume(); print(G.status(), B.status()); lo, hi = Z["v"].min(0) - 12, Z["v"].max(0) + 12; lo[2] -= 5; G = G ^ m3.Manifold.cube((hi - lo).tolist()).translate(lo.tolist())
+    sh = [d * a.clear, u * a.clear, -u * a.clear, w * a.clear, -w * a.clear] + [-d * float(s) for s in a.steps.split(",")]
+    for s in sh: s = np.array(s); B = B - G.translate(s.tolist())
+    p = sorted(B.decompose(), key=lambda m: -m.volume()); print("off %.2f mm3, loose crumbs %d (%.3f mm3)" % (v0 - p[0].volume(), len(p) - 1, sum(q.volume() for q in p[1:])), round(time.time() - t, 1), "s"); z, src = back(p[0], i + 1, Z, len(Z["f"])); new = src < 0; c = z["v"][z["f"]].mean(1); c0 = Z["v"][Z["f"]].mean(1); j = cKDTree(c0).query(c[new])[1]; cap0 = Z["cap"].astype(bool)
+    for k in z:
+        if k in "vf": continue
+        z[k][new] = Z[k][j]
+    z["cap"] = z["cap"].astype(bool); z["cap"][new] = True; dd = cKDTree(z["v"]).query(Z["v"])[0]; vis = np.zeros(len(Z["v"]), bool); vis[np.unique(Z["f"][~cap0])] = 1; vis &= dd > a.clear + .15
+    print("new glue faces", int(new.sum()), "| visible side moved by more than %.2f mm at %d corners, up to %.2f mm" % (a.clear + .15, vis.sum(), dd[vis].max() if vis.any() else 0)); P = Z["v"][vis]; [print("   ", P[q].round(1), round(float(dd[vis][q]), 2)) for q in np.argsort(-dd[vis])[::max(1, len(P) // 10)][:10]]; np.savez(a.out, **z)
+
+
+if __name__ == "__main__": main()
