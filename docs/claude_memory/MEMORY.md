@@ -94,5 +94,5 @@
 - [Quick Pixar recipe](quick-pixar-recipe.md) — EVERY Pixar colour job: scripts/quick_start.py + docs/QUICK_PIXAR_RECIPE.md (owner 2026-12-17: "quick and good"; first pictures in 22-37 min)
 - ["Make print file" = the whole chain](make-print-file-means.md) — owner 2026-12-17: leak + bare-edge fixes, fragile fixes, strong to ship, our settings, support paint, checks; pictures first, file after his OK
 - [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in; never early, NEVER a toolhead number (he maps colours himself); website, alarm, bot, notes (owner 2026-12-17)
-- [Upright or tilted: always report](upright-or-tilted-report.md) — owner 2026-12-18: slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; pause while he is awake (up till ~4 AM)
+- [Upright or tilted: always report](upright-or-tilted-report.md) — owner 2026-12-18: slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; pause while he is awake (up till ~4 AM); default: full figures TILTED, busts UPRIGHT
 - [Printed lessons 2026-12-18](printed-lessons-2026-12-18.md) — bindi min 2.2 mm, hanging earrings must be fused or glued separately, support top gap 0.2 = one layer in places (0.28 + spacing 0.5 to test)

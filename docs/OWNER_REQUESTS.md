@@ -764,3 +764,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 ~00:00: "Printing 3 men upstraight saves time? Always check upstairs or tilted and report me" -> upright 1 h faster but supports on the faces; tilted kept; `scripts/qa/up_or_tilt.py` for every model from now on.
 - 2026-12-18 ~00:02: "Anyway I wake up till 4am if pause comes around that time It will be good" -> three men pause moved to layer 166 (3 h 35).
 - 2026-12-18 ~00:05, photos of real prints: "The stubborn supports like this sticks hard and not able to remove settings won't help it?" / "And the bindi you draw didn't printed well" / "Earrings came off" -> causes measured, see PROVEN_METHODS F1d, F1e.
+- 2026-12-18 ~00:35: "Well we can't avoided stuck bits with any settings?" then, on a support test piece: "No i think tilted better bust bust upright of previous model printed well" -> full figures tilted, busts upright; no test piece; support settings stay.
