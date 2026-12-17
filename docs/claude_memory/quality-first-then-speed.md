@@ -1,6 +1,6 @@
 ---
 name: quality-first-then-speed
-description: Owner 2026-12-05 - quality perfection first, speed second; never trade a fixture, leak or visible edge for seconds
+description: Owner 2026-12-05 - quality first, speed second; 2026-12-18 - spend the time speed saves on more checks and fixes, not on sending sooner
 metadata:
   type: feedback
 ---
@@ -28,3 +28,7 @@ test numbers are logged. Example: leak_fix's crease-fraction check was tested an
 "And please keep improving and speeding up". Speed rows T1-T4 in docs/PROVEN_METHODS.md: every designed feature in
 the first pass, small changes as 30-45 min crop-local rounds, coordinator close-up sweep inside the round, heavy steps
 in the background once. Quality still first.
+
+Owner, 2026-12-18 (after the speed pass: pictures ~70x, print file 2.3x): "the faster it is the more you can check and
+fix and more better it will be". Spend the time saved on MORE checks, never on sending sooner: every head from all
+angles, leak sheet above and below, hands, a second look after each fix, before anything goes to him.
