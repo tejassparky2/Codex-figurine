@@ -3724,3 +3724,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-17 Saint printing; couple base re-cut for the printed v8 model
 - Details: projects/couple_green_saree/base_v8/README.md. The old base (base_txt1) does not fit the v8 feet (485 of 927 mm2 of the soles outside its pockets).
 - 2026-12-17 FAMILY OF 4 print files (owner "family of 4 colours ok, split by person are minimalist possible"): 4 pieces = minimum with the approved colours; boy 7 h 16 / 2 pauses, dad 8 h 39 / 1, mom 8 h 24 / 2, girl 5 h 11 / 1, all -45, 0 mm2 hand paint; heart-only base A1 92 min. All gates PASS (verify, check_ready, fragile on real slices, glue_fit, soles in pocket). NEW shared `scripts/joint_smooth.py` (glue faces that cannot fold: 15.1 -> 0.13 mm3 at a hug) and basekit heart without text. LESSON: a 3MF reader that expects `<triangle v1=` misses every face with paint_supports (soles!): parse attributes by name. NEXT: owner prints; bust r3p still waiting for his yes/no.
+
+## 2026-12-17 three men: one piece stays (owner asked "split or minimal possible")
+- One piece, 1 pause at 39.97 mm, 17 h 45, is the minimum: at -45 deg never more than 4 colours at one height. READY file re-verified (PASS, M600 in place), nothing rebuilt.
+- Next: owner prints. U1 order advised: family of 4 and three men (both urgent) after the saint; bases on the A1.
