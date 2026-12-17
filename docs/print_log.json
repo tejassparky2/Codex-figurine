@@ -27,6 +27,20 @@
    "file": "KurtaBoy-150mm-U1-upright-READY.3mf",
    "date": "2026-12-16",
    "status": "printed"
+  },
+  {
+   "job": "saint_serpent_throne_seat",
+   "hours": 12.53,
+   "file": "Serpent-seat-150mm-U1-upright-READY.3mf",
+   "date": "2026-12-17",
+   "status": "printed"
+  },
+  {
+   "job": "saint_serpent_throne_saint",
+   "hours": 11.2,
+   "file": "Saint-150mm-U1-tilt45-glue-READY.3mf",
+   "date": "2026-12-17",
+   "status": "planned"
   }
  ],
  "maintenance": [

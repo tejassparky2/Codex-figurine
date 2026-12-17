@@ -689,3 +689,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 ~05:00 owner: "Both 3 and 4 peoples are 150mm" (three men + family of 4). Split / one piece for the family: not answered yet.
 
 - 2026-12-17 (family of 4, colour round 1): "There are uncolored hair edges and colors leaks"
+- 2026-12-17 owner: "serpant printed give next": serpent seat printed (12.53 h logged). Sent the saint (11 h 12, 1 pause at 63.5 mm Red -> Black) and the pot (14 min). After them: Krishna (3 pauses).

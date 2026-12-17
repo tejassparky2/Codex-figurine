@@ -3717,3 +3717,6 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
   brow outline (texture + top-hat) spilled under the brow; wall growth without a distance cap made a black bridge brow -> fringe.
 - Render: white shorts looked orange/red from light bouncing off the shirts. `HERO_BOUNCE=0` (studio4.py) removes it; now the default in hero.sh.
 - WAITING: owner's OK on r2; split by person or one piece (4 colours). No print file before both.
+
+## 2026-12-17 Serpent seat printed; saint + pot files sent as the next prints
+- Files unchanged from 2026-12-16 ~20:30 (customer approved). Then Krishna READY (3 pauses).
