@@ -1,0 +1,122 @@
+{
+ "note": "key -> print file on this PC, for scripts/open_print_file.py. Update it when a new READY file replaces an old one; remove \"hold\" when a fixed file is in place.",
+ "files": {
+  "saint/serpent-seat": {
+   "printer": "U1",
+   "file": "projects/saint_serpent_throne/models/print_ready/Serpent-seat-150mm-U1-upright-READY.3mf"
+  },
+  "saint/saint": {
+   "printer": "U1",
+   "file": "projects/saint_serpent_throne/models/print_ready/Saint-150mm-U1-tilt45-glue-READY.3mf"
+  },
+  "saint/pot": {
+   "printer": "U1",
+   "file": "projects/saint_serpent_throne/models/print_ready/Pot-U1-upright-glue-READY.3mf"
+  },
+  "kick-girl/figure": {
+   "printer": "U1",
+   "file": "projects/martial_girl_kick/models/print_ready/KickGirl-180mm-U1-tilt45-READY.3mf"
+  },
+  "kick-girl/base": {
+   "printer": "A1",
+   "file": null
+  },
+  "three-men/figure": {
+   "printer": "U1",
+   "file": "projects/birthday_dad_three_men/models/print_ready/ThreeMen-150mm-U1-tilt45-READY-v2.3mf"
+  },
+  "three-men/base": {
+   "printer": "A1",
+   "file": "projects/birthday_dad_three_men/base/ThreeMen-Base-HappyBirthdayDad-A1.3mf"
+  },
+  "family-4/boy": {
+   "printer": "U1",
+   "file": "projects/family_four_heart/models/print_ready/Family4-Boy-150mm-U1-tilt45-READY.3mf",
+   "hold": "The leak check found faults (bare hair tips, thin glasses). A new file follows."
+  },
+  "family-4/dad": {
+   "printer": "U1",
+   "file": "projects/family_four_heart/models/print_ready/Family4-Dad-150mm-U1-tilt45-READY.3mf",
+   "hold": "The leak check found faults (eye corner). A new file follows."
+  },
+  "family-4/mom": {
+   "printer": "U1",
+   "file": "projects/family_four_heart/models/print_ready/Family4-Mom-150mm-U1-tilt45-READY.3mf",
+   "hold": "The leak check found faults (brow edges). A new file follows."
+  },
+  "family-4/girl": {
+   "printer": "U1",
+   "file": "projects/family_four_heart/models/print_ready/Family4-Girl-150mm-U1-tilt45-READY.3mf",
+   "hold": "The leak check found faults (brow, eye). A new file follows."
+  },
+  "family-4/base": {
+   "printer": "A1",
+   "file": "projects/family_four_heart/base/Family4-Base-Heart-A1.3mf"
+  },
+  "beach-couple/figure": {
+   "printer": "U1",
+   "file": null
+  },
+  "beach-couple/base": {
+   "printer": "A1",
+   "file": null
+  },
+  "krishna/figure": {
+   "printer": "U1",
+   "file": "projects/krishna_flute_seated/models/print_ready/Krishna-130mm-U1-straight-READY.3mf",
+   "hold": "Leak check (scripts/qa/leak_sheet.py) not run on this file yet."
+  },
+  "krishna/base": {
+   "printer": "A1",
+   "file": null
+  },
+  "couple-bust/groom-and-bride": {
+   "printer": "U1",
+   "file": null
+  },
+  "clock/clock": {
+   "printer": "U1",
+   "file": null
+  },
+  "saree-couple/groom": {
+   "printer": "U1",
+   "file": "projects/couple_green_saree/models/print_ready/CoupleGreenSaree-Groom-200mm-U1-v8-tilt45-STRONG-D-READY.3mf"
+  },
+  "saree-couple/bride": {
+   "printer": "U1",
+   "file": "projects/couple_green_saree/models/print_ready/CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-FACE3-STRONGEAR-READY.3mf"
+  },
+  "saree-couple/base": {
+   "printer": "A1",
+   "file": "projects/couple_green_saree/base_v8/Couple-base-StillFalling-v8-A1.3mf"
+  },
+  "kylo/figure": {
+   "printer": "U1",
+   "file": "projects/pet_kylo_poodle/models/print_ready/Kylo-130mm-U1-upright-ORANGE-READY.3mf"
+  },
+  "kylo/base": {
+   "printer": "A1",
+   "file": "projects/pet_kylo_poodle/base/Kylo-base-A1.3mf"
+  },
+  "kurta-boy/figure": {
+   "printer": "U1",
+   "file": "projects/kurta_boy_pixar/models/print_ready/KurtaBoy-150mm-U1-upright-READY.3mf"
+  },
+  "kurta-boy/base": {
+   "printer": "A1",
+   "file": null
+  },
+  "elf/figure": {
+   "printer": "U1",
+   "file": "projects/anime_elf_staff/models/print_ready/Elf-Figure-150mm-U1-tilt45-READY.3mf"
+  },
+  "elf/wand": {
+   "printer": "A1",
+   "file": "projects/anime_elf_staff/models/print_ready_a1/Elf-Wand-150mm-A1-flat.3mf"
+  },
+  "elf/base": {
+   "printer": "A1",
+   "file": "projects/anime_elf_staff/base_txt4/Elf-base-oneline-18mm-A1.3mf"
+  }
+ }
+}

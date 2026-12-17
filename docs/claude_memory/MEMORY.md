@@ -90,3 +90,4 @@
 - [Own part map = first body pass](own-partmap-first-body-pass.md) — scripts/auto/partmap.py, free, 6 min, 5-7 % wrong; run first on the next order, faces stay ours; no more tuning (2026-12-17)
 - [Leak check before every print file](leak-check-every-print-file.md) — owner 2026-12-17: scripts/qa/leak_sheet.py (clay | paint, every head, above + below) on the final mesh BEFORE any print file; approved colours can still have bare edges
 - [Customer renders: white, 4 sides](customer-renders-white-no-files.md) — plain white + all 4 sides, never their photo background; "send 3D model" = pictures, not files (owner 2026-12-17)
+- [Open print file from website](open-print-file-from-website.md) — tracker in website admin, no 3D files there; update docs/print_files.json for every READY/base file (owner 2026-12-17)

@@ -3766,3 +3766,5 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-17 ~19:20 print / ship tracker (new, owner request)
 - Asked the website session whether the tracker belongs in the website's admin order card. Nothing built yet. Start data (12 orders, every piece, status, hours, pauses): `docs/print_tracker_seed.json`.
 - Kylo #00037: deadline 19 December, figure printed, base and shipping unknown: ask the owner.
+- Website session's answer: tracker fits in the website admin (own routes, customer pages untouched); it waits for the owner's go-ahead. No separate claude.ai page.
+- NEW `scripts/open_print_file.py` (links `y3dprint://open|show/<key>`), list `docs/print_files.json` (28 pieces; family of 4 figures and Krishna on hold). Tested with dry runs: good keys, held, missing, 5 bad links refused. NOT done: `register` (switch the links on in Windows) needs the owner's yes; no click from a real browser tested.
