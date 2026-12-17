@@ -1,12 +1,12 @@
 PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
-  layer 334 (53.4 mm, 6 h 28 min = REAL time): Rust Copper out, Pure White in
+  layer 166 (26.5 mm, 3 h 35 min = REAL time; the late-pause file is on HOLD): Rust Copper out, Pure White in
 
 Three men, 150 mm, one piece (Pixar). Owner OK on colours 2026-12-17 ("Yes do rest"). Snapmaker U1.
 
-FIGURE  ThreeMen-150mm-U1-tilt45-READY-v3.3mf   (2026-12-17 23:56; v2 and the first file are WITHDRAWN: bare edges)
+FIGURE  ThreeMen-150mm-U1-tilt45-READY-v3-earlypause.3mf   (2026-12-18 00:03; v2 and the first file are WITHDRAWN: bare edges)
   Tilt -45 deg about X (faces up). 109.0 x 48.0 x 149.2 mm (on plate 109 x 122 x 125 high).
   Heads: T1 Black #0E0E10, T2 Rust Copper #8D4931 (the left man's shoes), T3 Simply Silver #8C979D, T4 Apricot skin #E6BAA8.
-  1 PAUSE at 53.40 mm (M600 on layer 53.44, put late on purpose so it comes in the morning): T2 Rust Copper -> PURE WHITE. Any height 26.0-53.9 would do.
+  1 PAUSE at 26.50 mm (M600 on layer 26.56, put early on purpose: the owner is awake till 4 AM): T2 Rust Copper -> PURE WHITE. Any height 26.0-53.9 would do.
   17 h 46 by the slicer, about 17 h 15 real; filament g (with purge): T1 81.2, T2 49.2 (brown then white), T3 38.4, T4 45.0. 781 layers, all 0.16 mm, gyroid 10 %.
   Tree supports (easy to remove), support enforcer on the soles, supports blocked in the lenses, solid band through the necks
   (plate z 78.9-93.5 mm). Hand painting: 0 mm2. Soles cut flat 0.8 mm (87 % contact) for gluing.

@@ -3862,3 +3862,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Start 00:30 -> pause layer 334 at about 06:58 (Rust Copper -> Pure White) -> done about 17:45. Next idea: kick girl on the evening of the 18th (pause 14.7 h after start), then family of 4 (ship by 21 Dec).
 - `projects/birthday_dad_three_men/ready/move_pause.py` moves the single pause of a READY file inside its free window: use it to keep pauses out of the night.
 - (The entry above dated 12-18 ~00:30 was really about 23:35 on 12-17.)
+
+## 2026-12-18 ~00:25: three men pause at layer 166, upright/tilted check, lessons from the prints
+- Three men: print `...READY-v3-earlypause.3mf` (tilted, pause layer 166 = 3 h 35). Upright was sliced only to compare (16 h 10 vs 17 h 15).
+- NEW `scripts/qa/up_or_tilt.py`, `support_touch.py` (mm2 of support contact per area, picture), `support_gap.py` (real air gap from the G-code).
+- Real print faults (owner photos): stuck support bits under the kurta boy's chin; bride's bindi smeared (1.4 x 1.1 mm); bride's hanging earring broke off.
+- OPEN: earring repair (glue the piece, or print spare drops for the A1): asked the owner. Softer support setting: needs one test print.

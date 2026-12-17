@@ -761,3 +761,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 ~23:40: "Yes make three men print file" -> READY-v3 sent, pause moved to the morning.
 - 2026-12-17 ~23:45: "Light beige seems same like apricote" (#D7CAAB / #E6BAA8) -> measured: colour difference 15 (dE2000), same lightness but no pink; skin stays Apricot, Light Beige for clothes.
 - 2026-12-17 ~23:52: "Next what to print at night with minimal or no swap and urgent one" / "When it's pause comes if we start at 12:30?" / "When it finishes" -> three men on the U1 (pause 6:58 AM, done about 5:45 PM); kick girl base on the A1.
+- 2026-12-18 ~00:00: "Printing 3 men upstraight saves time? Always check upstairs or tilted and report me" -> upright 1 h faster but supports on the faces; tilted kept; `scripts/qa/up_or_tilt.py` for every model from now on.
+- 2026-12-18 ~00:02: "Anyway I wake up till 4am if pause comes around that time It will be good" -> three men pause moved to layer 166 (3 h 35).
+- 2026-12-18 ~00:05, photos of real prints: "The stubborn supports like this sticks hard and not able to remove settings won't help it?" / "And the bindi you draw didn't printed well" / "Earrings came off" -> causes measured, see PROVEN_METHODS F1d, F1e.
