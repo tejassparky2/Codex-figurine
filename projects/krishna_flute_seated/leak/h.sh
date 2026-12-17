@@ -1,0 +1,2 @@
+C:/Users/tejas/.venvs/e3d/Scripts/python.exe leak/rl.py $1 ${1%.npz}p.npz; bash leak/v1.sh ${1%.npz}p.npz leak/$2y.jpg
+C:/Users/tejas/.venvs/e3d/Scripts/python.exe ../../scripts/qa/leak_sheet.py ${1%.npz}p.npz leak/$2h.jpg --palette '#C9A227,#E6BAA8,#FFE14D,#26262C,#00B51B,#FFFFFF' --px 640 --at=-4,-12,86,14,0 --at=-4,-12,86,14,40 --at=-4,-12,86,14,-40 --at=-4,-12,86,14,0,35 --at=-4,-12,86,14,0,-35 --at=-3,-12,78,8,-25 --at=-5,-12,78,8,20 --at=-4,-8,80,14,75 --at=-4,-8,80,14,-75 --at=20,10,36,7,-110

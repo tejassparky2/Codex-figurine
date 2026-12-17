@@ -17,3 +17,9 @@ splits the area at the sculpted grooves into pieces (`clay_lines.curvature`), `g
 smooths the edges (face, hair and eyes locked) -> `gold_fix/k1.npz`. `scripts/patch3mf.py` wrote it into the READY file in place; pause 1 moved 52.80 -> 60.48 mm.
 check_ready PASS: 18 h 00, 208.6 g, pauses 10 h 22 / 12 h 57 / 15 h 40. Customer render: `renders/customer/` (pal.json = spool colours; never use the npz `rgb`, that is Tripo's).
 Left as it was: the green cloth edge at his back waist has small steps.
+
+## READY-v4 (2026-12-17 evening): leak check, strength, print file -> waiting for the owner's OK
+Folder `leak/`: `readback.py` (file -> colours as printed), `b1.py` (pieces), `clay_snap` yellow:green, `b3.py` (belt crease, stole, cord), `f1.py` (lashes, brows), `c1.py` (crumbs),
+`p1_file.sh` (patch3mf + `solid_boxes.py`), `tr.py` = trace kit (polygon in a camera view -> conforming cut; numbers read off `gz.py`, clay | paint with a mm grid), `ba.py` (before | now). Numbers: `models/print_ready/PRINT_NOTES.txt`.
+Learnt: (1) read the job log before closing gaps: I first joined moustache and beard, which the owner had asked to keep apart. (2) `fragile_gate --slice` cannot find the U1 machine preset any more
+("preset not found"); use `--gcode-dir` with the check_ready slice (+ the single-object 3MF as `sliced.3mf`), which also tests the real settings. (3) polygons must overlap where two views meet, or a notch stays.

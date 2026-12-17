@@ -3773,3 +3773,11 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 
 ## 2026-12-17 ~20:00 the day's Pixar colouring saved as the default
 - 4 models, 10 people: three men, family of 4, kick girl, beach couple. Recipe with times, steps, hiding places of leaks and failures: `docs/QUICK_PIXAR_RECIPE.md`. Starter: `scripts/quick_start.py` (tested for couple / solo / group: files copied, names replaced, all compile; not yet used on a real new job).
+
+## 2026-12-17 ~21:40 Krishna leak check + print file (owner: "Start Krishna leak check and print file")
+- NEW STANDING RULE "make print file" = leaks + bare edges fixed, fragile parts fixed, strong to ship, our settings, support paint, checks (CLAUDE.md, memory make-print-file-means).
+- Krishna READY-v4 built, all checks PASS, 18 h 29, 212.9 g, 3 pauses (60.48 / 77.62 / 99.54). NOT sent: pictures sent, waiting for his OK. The old file is now `...-v3-HOLD.3mf`. After the OK: set `file` in `docs/print_files.json`, drop `hold`, tell the website list (state ready + fileKey).
+- Faults fixed: bare lashes and brow tops, white over a lower lid, half-green belt, torn green edge at the knee, green inside gold armbands. Solid boxes in flute, flute wrist, feather. Method + numbers: `projects/krishna_flute_seated/README.md`.
+- FAILED / learnt: I joined moustache and beard, then found the owner's 2026-12-15 wish to keep them apart: read the log first. `fragile_gate --slice` no longer finds the U1 preset: use `--gcode-dir`. `studio_white.py` renders all 4 sides in ONE call (5 min): do not loop over yaws.
+- Print list is LIVE in the website admin (built by the website session, owner asked there). API address + key in the user folder `.config/yours3d/print-queue.env` (never in the repo). Krishna set to "waiting owner". Owner: parts of one figurine = one group (passed on; the list already has one job per figurine with its pieces).
+- NEXT: Krishna OK; family of 4 file fixes; beach couple colours OK; base texts (beach couple, kick girl).

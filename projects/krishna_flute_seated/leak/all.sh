@@ -1,0 +1,2 @@
+PY=C:/Users/tejas/.venvs/e3d/Scripts/python.exe
+$PY leak/b1.py && $PY ../../scripts/auto/clay_snap.py leak/b1.npz leak/b2.npz --reach 1.3 --skeleton 0.6 --pairs yellow:green --palette "skin=#E6BAA8,black=#0E0E10,white=#FFFFFF,gold=#C9A227,yellow=#FFE14D,green=#00B51B" && $PY leak/b3.py && $PY leak/f1.py && bash leak/h.sh leak/f1.npz q2 && $PY leak/gz.py leak/f1.npz leak/g7.jpg 2k -10,25,34,7,95 -18,15,34,7,95 8,30,34,7,180 21,14,34,8,-105 38,-20,7,6,-20 -20,6,36,6,150; echo DONE

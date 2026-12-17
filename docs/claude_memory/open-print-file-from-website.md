@@ -15,3 +15,5 @@ Owner 2026-12-17: "I don't want to save 3d model in website ... I click open 3d 
 - Links: `y3dprint://open/<key>` (slicer), `y3dprint://show/<key>` (folder). Switched on in Windows 2026-12-17 and tested; after moving the repo or the venv run `register` again from a normal terminal (the app's own HKCU is a private copy). `unregister` switches them off.
 
 See [[slice-only-after-approval]], [[leak-check-every-print-file]], [[no-open-rows-before-sending]].
+
+Owner 2026-12-17: "In website seperate parts of same figurine should be in 1 group not seperate": one card per figurine, its parts (figure, base, seat, pot) as rows inside it.

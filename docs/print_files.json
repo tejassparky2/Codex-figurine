@@ -64,7 +64,7 @@
   "krishna/figure": {
    "printer": "U1",
    "file": null,
-   "hold": "Leak check (scripts/qa/leak_sheet.py) not run on this file yet."
+   "hold": "Finished and checked; waiting for the owner's OK on the pictures (READY-v4)."
   },
   "krishna/base": {
    "printer": "A1",

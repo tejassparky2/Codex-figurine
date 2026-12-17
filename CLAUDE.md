@@ -28,6 +28,12 @@ Face step, clay-line check, circle recall: paths, numbers, open list and the que
 Body in one pass, face in one pass with the FIXED proven scripts (no new methods), one render round, then READY. Target ~3-4 h + one owner round; small leftovers the owner brushes in Orca.
 **Every Pixar colour job starts with `python scripts/quick_start.py NEW_JOB --from couple|solo|group` and follows `docs/QUICK_PIXAR_RECIPE.md`** (owner 2026-12-17: "today's colors were quick and good please save this for future models").
 
+## "MAKE PRINT FILE" = THE WHOLE CHAIN (owner 2026-12-17)
+"leaks check and fix uncolored eged fix frglie fix all parts strong to ship and remove supporte and all our print settings and support paints".
+Do all of it unasked: leak sheet + fixes -> fragile check + strength (hidden from the front) -> our settings (0.16 mm, tilt rule, easy supports, pauses)
+-> support enforcers / blockers painted -> verify_3mf, ONE check_ready, leak sheet on the file's own paint -> pictures to the owner -> the file after his OK.
+Read the job's log first: some gaps are his wishes (Krishna: the moustache must not join the beard).
+
 ## PROVEN METHODS ARE THE DEFAULT (owner 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries")
 **`docs/PROVEN_METHODS.md`** lists what worked, per feature: glasses strength, eyes, jewellery, borders, pause plan,
 print files. Every brief links it. Every worker applies every row without being asked. **`docs/SCRIPT_REGISTRY.md`** names the exact script per step (reuse what passed on >= 3 models; new code only for GAP rows; ~45 min time box). Every report ends with a row
