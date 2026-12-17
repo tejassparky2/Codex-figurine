@@ -782,3 +782,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 ~03:50: "All base text from website are always correct don't ask the bride use orange" -> bases built from the website text without asking; bust bride blouse = shelf Orange.
 - 2026-12-18 ~04:40: "Always replace with latest new files in website" -> scripts/publish_file.py (set = list + website in one step, check = every link is the newest file).
 - 2026-12-18 ~05:00: "That's good the faster it is the more you can check and fix and more better it will be" -> memory quality-first-then-speed: time saved goes into more checks.
+- 2026-12-18 ~05:05: "Yes quality first but speed also matters for better quality" -> same memory: keep speeding up slow steps, output unchanged.

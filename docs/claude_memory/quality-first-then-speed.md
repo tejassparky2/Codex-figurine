@@ -32,3 +32,5 @@ in the background once. Quality still first.
 Owner, 2026-12-18 (after the speed pass: pictures ~70x, print file 2.3x): "the faster it is the more you can check and
 fix and more better it will be". Spend the time saved on MORE checks, never on sending sooner: every head from all
 angles, leak sheet above and below, hands, a second look after each fix, before anything goes to him.
+Owner, same night: "Yes quality first but speed also matters for better quality". So keep making slow steps faster too
+(time the whole chain first: [[profile-before-speedup]]); a slow step means fewer checks. Never a speed-up that changes the output.
