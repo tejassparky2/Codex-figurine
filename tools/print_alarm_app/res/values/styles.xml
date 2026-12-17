@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="App.Dialog" parent="@android:style/Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:windowBackground">@drawable/card</item>
+        <item name="android:windowMinWidthMajor">80%</item>
+        <item name="android:windowMinWidthMinor">88%</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+    </style>
+    <style name="App.Ring" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ring_bg</item>
+        <item name="android:statusBarColor">@color/ring_bg</item>
+        <item name="android:navigationBarColor">@color/ring_bg</item>
+    </style>
+</resources>

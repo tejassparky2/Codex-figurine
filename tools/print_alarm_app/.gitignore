@@ -1,0 +1,8 @@
+# never commit builds or keys (this repo is public)
+build/
+*.apk
+*.idsig
+*.jks
+*.keystore
+*.p12
+*pass*.txt

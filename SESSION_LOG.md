@@ -3784,3 +3784,10 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Later the same evening (real time ~20:15; the entry above is also ~20:00): owner wants on the website: pause ALARM times (pause - 10 min), a SEPARATE Telegram print bot, filament stock, all phone-first. All passed to the website session, none live yet except the grouped print list. Start data `docs/filament_seed.json`; NEW `scripts/grams_by_spool.py`. WAITING for his new full spool list: then update memory filament-stock, `pipeline/rules.py` SHELF and the website stock.
 - ~20:30: the owner's new spool photos read: stock in `docs/filament_seed.json` (open-spool grams = eye estimates), SHELF + memory updated, passed to the website session. Every waiting print is covered. U1 as loaded: red is in head 3, so the 11:25 PM pause (head 3 Red -> Black) matches the real machine.
 - ~21:15 Krishna READY-v4 APPROVED ("Yes send the file") and sent; released in `docs/print_files.json` and on the website list. U1 order: saint (pause 23:25) -> Krishna -> kick girl -> three men. Alarm app: own session `alarm-app`, folder `tools/print_alarm_app/`.
+
+## 2026-12-17 ~21:00 Print alarm app v1.0 (own session, owner: "Yes install and build the alarm app")
+- NEW `tools/print_alarm_app/`: Android app, one tap on `yours3dalarm://set?id=&at=&text=` sets a ringing alarm at the pause time; the same id moves it; `yours3dalarm://cancel?id=`. Link rules, build, code map, learnt: its README.
+- Built and signed with a JDK + Google's command-line tools in `C:\Android-build` (no Gradle, no libraries). 87 checks, lint, and the read-back of the finished APK pass. NOT run on a phone or emulator yet: the owner tests.
+- Signing key outside the repo: `Documents\print-alarm-key\` (updates need the same key).
+- FOUND: `directBootAware` must be on each part, not only on `<application>`; lint with a source folder reads no Java (checked by breaking a copy).
+- NEXT: owner's phone test -> then the link format goes to the website session for a "Set alarm" button per pause.

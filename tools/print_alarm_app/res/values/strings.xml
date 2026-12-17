@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Print alarm</string>
+    <string name="printer_pause">Printer pause</string>
+    <string name="stop">Stop</string>
+    <string name="snooze">Snooze 5 min</string>
+    <string name="pause_now">The printer is stopping now</string>
+    <string name="pause_was">Pause time was %1$s, %2$d min ago</string>
+    <string name="alarm_set">Alarm set %1$s</string>
+    <string name="alarm_moved">Alarm moved to %1$s</string>
+    <string name="was">It was %1$s before.</string>
+    <string name="alarm_removed">Alarm removed</string>
+    <string name="nothing_to_remove">No such alarm was set</string>
+    <string name="not_set">Alarm NOT set</string>
+    <string name="too_many">There are already 50 alarms. Delete some first.</string>
+    <string name="not_ready">Your phone may still hide or silence this alarm. Tap Fix.</string>
+    <string name="fix">Fix</string>
+    <string name="ok">OK</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="missed">Missed alarm, %1$s</string>
+    <string name="channel_ring">Ringing alarm</string>
+    <string name="channel_missed">Missed alarms</string>
+    <string name="alarms_title">Alarms</string>
+    <string name="empty">No alarms set. Open your print page and tap Set alarm next to a pause.</string>
+    <string name="ringing_now">Ringing now</string>
+    <string name="rings_again">Rings again at %1$s</string>
+    <string name="delete">Delete</string>
+    <string name="delete_this">Delete the %1$s alarm</string>
+    <string name="test">Test alarm (rings in 10 s)</string>
+    <string name="test_hint">Lock your phone now. It rings in 10 seconds.</string>
+    <string name="test_text">Test: Red to Black, head 3, layer 397</string>
+    <string name="allow">Allow</string>
+    <string name="checks_ok">Phone settings are OK</string>
+    <string name="checks_bad">Your phone still has to allow this</string>
+    <string name="p_notes">Notifications</string>
+    <string name="p_notes_why">Without this you hear the alarm but see no Stop button.</string>
+    <string name="p_full">Full-screen alarms</string>
+    <string name="p_full_why">Shows the alarm over the lock screen.</string>
+    <string name="p_exact">Alarms and reminders</string>
+    <string name="p_exact_why">Without this no alarm can be set.</string>
+    <string name="p_battery">Battery: unrestricted</string>
+    <string name="p_battery_why">Samsung puts apps to sleep. A sleeping app may not ring.</string>
+    <string name="p_silent">Do not disturb is on total silence</string>
+    <string name="p_silent_why">It blocks alarm sounds too. Turn it off, or let alarms through.</string>
+</resources>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the print alarm</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 18px/1.45 system-ui, sans-serif; margin: 0 auto; padding: 24px 20px 48px; max-width: 34rem; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  ol { list-style: none; padding: 0; margin: 24px 0 0; }
+  li { margin: 0 0 22px; }
+  a.b { display: block; padding: 16px 18px; border-radius: 14px; background: #B8420B; color: #fff; font-weight: 600; text-decoration: none; }
+  a.b.quiet { background: none; color: inherit; border: 2px solid #8888; }
+  p { margin: 6px 2px 0; opacity: .8; font-size: 16px; }
+</style>
+<h1>Try the print alarm</h1>
+<p>Open this page in Chrome, after the Print alarm app is installed.</p>
+<ol>
+  <li><a class="b" data-id="try/1" data-min="2" data-text="Red to Black, head 3, layer 397" href="#">Set alarm: 2 minutes from now</a>
+      <p>You should see "Alarm set" and come back here.</p></li>
+  <li><a class="b" data-id="try/1" data-min="4" data-text="Red to Black, head 3, layer 397" href="#">Move it: 4 minutes from now</a>
+      <p>Should say "Alarm moved". The app then shows one alarm, not two.</p></li>
+  <li><a class="b quiet" data-cancel="try/1" href="yours3dalarm://cancel?id=try/1">Remove the alarm</a>
+      <p>Should say "Alarm removed".</p></li>
+  <li><a class="b quiet" data-id="try/2" data-min="-5" data-text="This must not be set" href="#">Wrong time (5 minutes ago)</a>
+      <p>Should say "Alarm NOT set".</p></li>
+</ol>
+<script>
+  // The same code the print page can use: a plain link, made when it is tapped.
+  for (const a of document.querySelectorAll('a[data-id]')) {
+    a.addEventListener('click', () => {
+      a.href = 'yours3dalarm://set?' + new URLSearchParams({
+        id: a.dataset.id, at: Date.now() + a.dataset.min * 60000, text: a.dataset.text });
+    });
+  }
+</script>
+</html>

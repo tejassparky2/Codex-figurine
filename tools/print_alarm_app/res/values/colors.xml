@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F4F5F7</color>
+    <color name="card">#FFFFFF</color>
+    <color name="ink">#14181F</color>
+    <color name="soft">#59616E</color>
+    <color name="accent">#B8420B</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="ring_bg">#10141B</color>
+    <color name="ring_ink">#FFFFFF</color>
+    <color name="ring_soft">#B4BCC8</color>
+    <color name="ring_accent">#FF9D4D</color>
+    <color name="ring_on_accent">#1A0E04</color>
+    <color name="ripple">#33808080</color>
+    <color name="icon_bg">#1B2230</color>
+</resources>
