@@ -3934,3 +3934,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ### 2026-12-18 ~06:40: part map 1.9x faster, identical (owner: "Yes speed up the part map")
 - 453 s -> 233 s on the beach couple from the GLB; pm.npz identical. Text features cached in partmap_masks.py; masks run beside clay + clusters + votes in partmap.py. Details docs/SPEED.md.
 - NEXT (owner: "see how we can tune and improve it more for better results", quality first): score pm.npz of three men / family of 4 / kick girl / beach couple against their approved finals (scripts/qa/partmap_score.py), group the errors, fix the biggest types, keep only what helps held-out jobs.
+
+### 2026-12-18 ~06:55: part map scored on 4 orders + auto reviewer handed to Fable
+- Part map vs approved finals: kick 0.8 % (hair/black naming merged), three men 1.1 %, beach 1.2 %, family of 4 3.2 %. Biggest: head edges (hairline, fringe, beard), family white shoes -> pink/grey ~400 mm2 (soles near the plate), edge slivers < 3 mm2 (80-660 mm2 a job). Scores: projects/_partmap/orders/*.txt (local).
+- Owner asked to automate his review, given to a Fable 5.2 worker (circle-recall harness, SAM 3 art-vs-render, own vision pass; no outside AI with customer images). It must not touch scripts/auto/partmap*.py.
