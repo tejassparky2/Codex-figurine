@@ -91,3 +91,4 @@
 - [Leak check before every print file](leak-check-every-print-file.md) — owner 2026-12-17: scripts/qa/leak_sheet.py (clay | paint, every head, above + below) on the final mesh BEFORE any print file; approved colours can still have bare edges
 - [Customer renders: white, 4 sides](customer-renders-white-no-files.md) — plain white + all 4 sides, never their photo background; "send 3D model" = pictures, not files (owner 2026-12-17)
 - [Open print file from website](open-print-file-from-website.md) — send/list/link a print file ONLY when finished AND owner-approved, never one still being fixed (2026-12-17); tracker in website admin; list = docs/print_files.json
+- [Quick Pixar recipe](quick-pixar-recipe.md) — EVERY Pixar colour job: scripts/quick_start.py + docs/QUICK_PIXAR_RECIPE.md (owner 2026-12-17: "quick and good"; first pictures in 22-37 min)

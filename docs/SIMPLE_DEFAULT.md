@@ -1,5 +1,7 @@
 # The simple 3-step default (owner 2026-12-14: "Yes")
 
+**Pixar jobs: use `docs/QUICK_PIXAR_RECIPE.md`** (owner 2026-12-17: "today's colors were quick and good"; first pictures in 22-37 min). Start with `scripts/quick_start.py`.
+
 Why: the couple green saree took days and was still "not perfect nor good". Owner: "we need to try other ways may be
 we just doing over complicated overdoing which takes days". The fast jobs were the teal bust (the owner painted it
 himself in Orca: "came out quick and good") and white tee + jeans (designed eyes, OK in 1-2 rounds).

@@ -26,6 +26,7 @@ Face step, clay-line check, circle recall: paths, numbers, open list and the que
 
 ## SIMPLE 3-STEP DEFAULT (owner 2026-12-14 "Yes"): `docs/SIMPLE_DEFAULT.md`
 Body in one pass, face in one pass with the FIXED proven scripts (no new methods), one render round, then READY. Target ~3-4 h + one owner round; small leftovers the owner brushes in Orca.
+**Every Pixar colour job starts with `python scripts/quick_start.py NEW_JOB --from couple|solo|group` and follows `docs/QUICK_PIXAR_RECIPE.md`** (owner 2026-12-17: "today's colors were quick and good please save this for future models").
 
 ## PROVEN METHODS ARE THE DEFAULT (owner 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries")
 **`docs/PROVEN_METHODS.md`** lists what worked, per feature: glasses strength, eyes, jewellery, borders, pause plan,

@@ -3770,3 +3770,6 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - NEW `scripts/open_print_file.py` (links `y3dprint://open|show/<key>`), list `docs/print_files.json` (28 pieces; family of 4 figures and Krishna on hold). Tested with dry runs: good keys, held, missing, 5 bad links refused. NOT done: `register` (switch the links on in Windows) needs the owner's yes; no click from a real browser tested.
 - Links switched on in Windows (owner yes) and tested with real link calls: `open/saint/pot` started Snapmaker Orca with the pot file, `show/three-men/base` opened the folder with the base selected. Not tested: a click inside a browser (the website button does not exist yet).
 - NEW OWNER RULE: print files are sent, listed or linked only when finished AND approved by him; never one still being fixed.
+
+## 2026-12-17 ~20:00 the day's Pixar colouring saved as the default
+- 4 models, 10 people: three men, family of 4, kick girl, beach couple. Recipe with times, steps, hiding places of leaks and failures: `docs/QUICK_PIXAR_RECIPE.md`. Starter: `scripts/quick_start.py` (tested for couple / solo / group: files copied, names replaced, all compile; not yet used on a real new job).

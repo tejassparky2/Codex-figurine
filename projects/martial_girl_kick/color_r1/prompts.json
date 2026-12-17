@@ -1,0 +1,7 @@
+{"names": ["skin","brown","white","black","yellow"],
+ "labels": {
+  "skin": {"prompts": ["skin","face","hand","arm","foot","neck","ear"]},
+  "brown": {"prompts": ["dark brown hair","ponytail","eyebrow"]},
+  "white": {"prompts": ["white t-shirt","white trousers","white wristband","pearl earring","teeth"]},
+  "black": {"prompts": ["black wristband"]},
+  "yellow": {"prompts": ["yellow belt","yellow rope"]}}}
