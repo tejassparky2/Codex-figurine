@@ -48,3 +48,4 @@ GLUE TEST 2026-12-16 (owner: "Make sure it glues perfectly simulate it"): new sa
 
 PINS OR PLAIN GLUE (2026-12-16): glue the saint like the family of 6 (shaped joint + 5-min epoxy); pins A, B, C are optional.  Simulated play when closed: 0.07 mm with or without them.
  Use pin D for the pot: up-play 0.42 mm without, 0.19 mm with it.  Holes are hidden, no new files needed.
+POT ON THE A1 (owner 2026-12-17: "Saint pot goes on A1"): print Pot-A1-upright-glue-READY.3mf, Bambu A1, Silk Gold, 0.16 mm, easy tree supports, 22 min, 1.3 g, no pause.  Same mesh and size as the U1 file; Bambu slice Success, warning empty.  Not printed yet.

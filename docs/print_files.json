@@ -10,8 +10,8 @@
    "file": "projects/saint_serpent_throne/models/print_ready/Saint-150mm-U1-tilt45-glue-READY.3mf"
   },
   "saint/pot": {
-   "printer": "U1",
-   "file": "projects/saint_serpent_throne/models/print_ready/Pot-U1-upright-glue-READY.3mf"
+   "printer": "A1",
+   "file": "projects/saint_serpent_throne/models/print_ready/Pot-A1-upright-glue-READY.3mf"
   },
   "kick-girl/figure": {
    "printer": "U1",
@@ -23,7 +23,8 @@
   },
   "three-men/figure": {
    "printer": "U1",
-   "file": "projects/birthday_dad_three_men/models/print_ready/ThreeMen-150mm-U1-tilt45-READY-v2.3mf"
+   "file": null,
+   "hold": "Bare edges repainted (edge/e5.npz); waiting for the owner's OK on the picture, then a new file (v3). Do not print v2."
   },
   "three-men/base": {
    "printer": "A1",
@@ -31,23 +32,19 @@
   },
   "family-4/boy": {
    "printer": "U1",
-   "file": null,
-   "hold": "v2 file is made and checked; waiting for the owner's OK on the pictures."
+   "file": "projects/family_four_heart/models/print_ready/Family4-Boy-150mm-U1-tilt45-READY-v3.3mf"
   },
   "family-4/dad": {
    "printer": "U1",
-   "file": null,
-   "hold": "v2 file is made and checked; waiting for the owner's OK on the pictures."
+   "file": "projects/family_four_heart/models/print_ready/Family4-Dad-150mm-U1-tilt45-READY-v3.3mf"
   },
   "family-4/mom": {
    "printer": "U1",
-   "file": null,
-   "hold": "v2 file is made and checked; waiting for the owner's OK on the pictures."
+   "file": "projects/family_four_heart/models/print_ready/Family4-Mom-150mm-U1-tilt45-READY-v3.3mf"
   },
   "family-4/girl": {
    "printer": "U1",
-   "file": null,
-   "hold": "v2 file is made and checked; waiting for the owner's OK on the pictures."
+   "file": "projects/family_four_heart/models/print_ready/Family4-Girl-150mm-U1-tilt45-READY-v3.3mf"
   },
   "family-4/base": {
    "printer": "A1",
@@ -103,7 +100,7 @@
   },
   "kurta-boy/base": {
    "printer": "A1",
-   "file": null
+   "file": "projects/kurta_boy_pixar/base_36/KurtaBoy-Base-36-StillMyLittleMenace-A1.3mf"
   },
   "elf/figure": {
    "printer": "U1",

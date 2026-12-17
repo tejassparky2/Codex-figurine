@@ -1,18 +1,19 @@
-*** v2 files, 2026-12-17 night: waiting for the owner's OK.  The v1-HOLD files are old: do not print them. ***
+*** v3 files, 2026-12-18 00:xx: faces approved by the owner ("Colors ok make print file of family of 4").  The v1-HOLD and v2-HOLD files are old: do not print them. ***
+Times below are REAL times (slicer corrected with scripts/pause_time.py, from one measured print).
 
-Family of 4, 150 mm, 4 pieces (Pixar), Snapmaker U1.  Files: Family4-{Boy,Dad,Mom,Girl}-150mm-U1-tilt45-READY-v2.3mf
+Family of 4, 150 mm, 4 pieces (Pixar), Snapmaker U1.  Files: Family4-{Boy,Dad,Mom,Girl}-150mm-U1-tilt45-READY-v3.3mf
 All: tilted -45 deg (faces up), 0.16 mm, gyroid 10 %, easy tree supports, support enforcer on the soles, solid band through the neck. 0 mm2 hand painting.
 
 PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
-BOY   7 h 16   layer 219 (2 h 26 min): Silver out, Black in       layer 456 (5 h 32 min): Orange out, Royal Blue in
+BOY   7 h 15   layer 219 (2 h 22 min): Silver out, Black in       layer 456 (5 h 21 min): Orange out, Royal Blue in
       colours: Pure White, Simply Silver, Apricot, Orange, then Black, Royal Blue
-DAD   7 h 51   layer 305 (3 h 17 min): Silver out, Black in
+DAD   7 h 59   layer 305 (3 h 14 min): Silver out, Black in
       colours: Pure White, Simply Silver, Apricot, Dark Brown, then Black
-MOM   8 h 16   layer 222 (2 h 04 min): White out, Matte Beige in   layer 450 (5 h 57 min): Red out, White in
+MOM   8 h 16   layer 222 (2 h 01 min): White out, Matte Beige in   layer 450 (5 h 46 min): Red out, White in
       colours: Pure White, Apricot, Red, Black, then Matte Beige
-GIRL  5 h 10   layer 163 (1 h 22 min): Pink out, Black in
+GIRL  5 h 11   layer 163 (1 h 19 min): Pink out, Black in
       colours: Pink, Apricot, Light Blue, Pure White, then Black
-Total 28.5 h, 333 g with purge (boy 77.5, dad 101.3, mom 100.2, girl 55.3).
+Total 28.7 h, 334 g with purge (boy 77.5, dad 101.3, mom 100.1, girl 55.3).
 
 BASE  base/Family4-Base-Heart-A1.3mf (Bambu A1): 119 x 76 x 15 mm, plaque 98.7 x 13.9 mm with one red heart, no text. 92 min, 0.20 mm,
   black 46.4 g, red 0.4 g. White is in the list but not used.
@@ -21,7 +22,7 @@ GLUE (renders/ready/glue_guide.jpg): dry-fit all four in the base pocket first. 
   Every joint has 0.12 mm glue room inside and closes at the edge. The seams are on sleeve hems, hairlines and the tank-top edge.
   Dad's sleeve end at mom's arm is now one closed hem that sits 0.12 mm in front of her arm: push mom in from behind-right and slightly above (the way glue_fit found free), do not force.
 
-Checks on the v2 files: verify_3mf PASS x4 (watertight, 1 body); check_ready PASS x4 (6 pauses in place, all 0.16); fragile gate on the real slices PASS x4
+Checks on the v3 files: verify_3mf PASS x4 (watertight, 1 body); check_ready PASS x4 (6 pauses in place, all 0.16); fragile gate on the real slices PASS x4
   (boy rims 1.2 -> 2.0-2.3 mm2, mom's bag strap link 0.53 -> 2.0 mm2, thickened from behind only); paint read back with the pauses: 0 wrong triangles x4;
   glue_fit PASS (overlap max 0.05 mm3, all slide apart); glue faces carry the neighbour's colour, so no coloured line shows from the front even with a 0.3 mm joint.
 NOT checked: not opened by hand in Orca, no real dry fit, nothing printed.  Behind, dad's left arm and mom's right arm end short (Tripo's shape, as approved).

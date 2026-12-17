@@ -755,3 +755,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 23:16: "The sainth pause came for 11:15 not 11:25 calculated wrong?" -> my time was 10 min late over 5 h (slicer time; the printer's own screen would have said 22:48). Layer and colours were right.
 - 2026-12-17 ~23:25 (pause times): "Well make that 10 minutes estimate to 3 minutes" -> `scripts/pause_time.py` corrects the slicer with real times; website pauses updated.
 - 2026-12-17 ~23:21 owner (website session): "Also i want print finishe time alarm so i can print next once running print completes" -> alarm app v3.2.
+- 2026-12-17 ~23:50 (kurta boy base): sent the order card, "This is kurta boy base"; "Lol the emoji looks weird and so middle finger lol"; "Well remove that emoji" -> "36 Still My Little Menace" + red heart, sent.
+- 2026-12-17 ~23:55: "Colors ok make print file of family of 4 and also do the same check you did on family of 4 to family of 3" -> four v3 files sent; three men: bare edges fixed, picture sent, waiting for OK.
+- 2026-12-18 ~00:20: "Saint pot goes on A1 anything with little and no color changes goes to A1" -> pot file for the A1 sent; rule 5.15 updated.

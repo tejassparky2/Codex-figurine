@@ -1,6 +1,6 @@
 ---
 name: bases-on-a1
-description: Printer split - every BASE prints on the Bambu Lab A1, every FIGURINE on the Snapmaker U1 (owner 2026-12-06)
+description: Printer split - bases AND any small part with few or no colour changes on the Bambu A1, coloured figurines on the Snapmaker U1 (owner 2026-12-06, 2026-12-17)
 metadata:
   type: feedback
 ---
@@ -12,3 +12,5 @@ Bases (plinths, name plaques) always go to the **Bambu Lab A1**; figurines alway
 **How to apply:** deliver every base as a Bambu A1 project 3MF: `scripts/slice_cli.py base.3mf -o out --slicer-exe "C:/Program Files/Bambu Studio/bambu-studio.exe" --machine "Bambu Lab A1 0.4 nozzle" --process "0.20mm Standard @BBL A1" --filament "Generic PLA @BBL A1" --filaments N --set "machine.curr_bed_type=Textured PEI Plate" --set process.wall_loops=3 --set process.sparse_infill_density=10% --set process.sparse_infill_pattern=crosshatch`, then set `filament_colour` per slot in the exported project (one filament.json gives every slot the same colour), re-slice it with bambu-studio on its own settings and require an empty `warning_message` ([[check-in-bambu-before-sending]]). Example: projects/family_70th_birthday/base/out/Family70-base-A1.3mf. Figurine READY files stay U1 ([[print-tilt-face-up]]).
 
 Base print settings (owner 2026-12-07, Bambu screenshot): **0.20 mm layers (0.20mm Standard @BBL A1), 3 walls, sparse infill 10 %, Cross Hatch** (0.20 confirmed 2026-12-07; figurines stay 0.16) (Bambu key `crosshatch`). Plain bases (no text) are 10 mm tall, not the 22 mm plaque height.
+
+**Owner 2026-12-17: "Saint pot goes on A1 anything with little and no color changes goes to A1".** So single-colour or nearly single-colour parts (pot, stands, props) are made as A1 files from the start; the U1 is only for pieces with many colour changes. Tool: `scripts/a1_base_project.py in.3mf out.3mf WORK HEX enable_support=1 layer_height=0.16 ...` (saint pot: 22 min, warning empty).

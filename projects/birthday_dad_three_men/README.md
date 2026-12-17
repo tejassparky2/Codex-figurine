@@ -49,3 +49,10 @@ lighten -> weld -> READY v2). Numbers: `models/print_ready/PRINT_NOTES.txt`. Sec
 - Trap 2: an outline seen from above or past an edge also paints what lies 0.6 mm behind it: use `only=1` (added glasses faces only) or a trim, and look from the front again.
 - Trap 3: `ready/parts/threemen.npz` is overwritten by every export: take the "before" picture from `p2.npz`.
 - wrong_colour on an earlier paint: 29 findings, the main ones looked at = eye whites, teeth, belt loops, buckle, collar, glasses. Not re-run on the final paint.
+
+## 2026-12-18: bare-edge check (owner: "also do the same check you did on family of 4 to family of 3")
+Input `ready/w5.npz` (the mesh of READY-v2). `edge/be3.sh` runs `scripts/qa/bare_edge.py` per head and on the body, eyes declared (`edge/dec.json`).
+Real bare edges: left man's brow top edge 7 mm x 0.33 from above; dad's brow end; skin strips inside the collars of both sons (up to 7 x 0.6 mm); white strips on dad's jacket edges and cuff (up to 6.8 x 0.5 mm); skin along pocket edges.
+Repairs, paint only: e1 (left), e2 (dad), e3 (right), e4 (pockets), e5 (white -> black jacket, 26.9 mm2). `edge/e5.npz`: 0 open, 0 non-manifold, volume unchanged. Pictures: `edge/before_now.py`.
+Left alone: lid/lash hits (designed) and the skin join between the left man's brow and glasses rim.
+WAITING for the owner's OK -> then `ready/r1_ready.sh edge/e5.npz` as READY-v3 + fragile gate + readback. Do not print v2.

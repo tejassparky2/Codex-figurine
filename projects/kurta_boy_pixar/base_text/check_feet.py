@@ -12,5 +12,5 @@ def ras(V,F,lo,hw):
     return im>0
 lo=PV.min(0)[:2]-3; hw=((np.ptp(PV,0)[:2]+6)*10).astype(int); A,B=ras(PV,PF,lo,hw),ras(V,F,lo,hw); print("soles mm2",A.sum()/100,B.sum()/100,"IoU",round((A&B).sum()/(A|B).sum(),3))
 a,b,c=V[F[:,0]],V[F[:,1]],V[F[:,2]]; w=np.einsum("ij,ij->i",a,np.cross(b,c))/6; g=((a+b+c)/4*w[:,None]).sum(0)/w.sum()
-for d in ("base_text","base_plain"):
+for d in ("base_text","base_plain","base_36"):
     fit=json.load(open(K+d+"/fit.json")); info=json.load(open(K+d+"/KurtaBoy-base.base.json")); h=cv2.convexHull(np.array([q for c in fit["contact"] for q in c],np.float32)); o=np.array(info["figure_offset_mm"]); print(d,"centre of mass inside soles' outline by %.1f mm"%cv2.pointPolygonTest(h,(float(g[0]),float(g[1])),True),"| on base x,y",(g[:2]+o[:2]).round(1),"base",info["base_mm"],"| figure box on base",(PV.min(0)[:2]+o[:2]).round(1),(PV.max(0)[:2]+o[:2]).round(1))

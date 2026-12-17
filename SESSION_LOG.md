@@ -3850,3 +3850,10 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-17 ~23:32 Print alarm app v3.2 (owner, via the website session: "Also i want print finishe time alarm so i can print next once running print completes")
 - Plan link takes `end=<ms>|<text>` -> alarm `<print>/done`: own green screen, Stop puts it in Done (no "Printer waiting"), "Printing again" moves it. Website side: the website session.
 - The 9:43 am Saint alarm: its start time had been reset on the print page about 22:58; the website session put 12:41 PM back, pause 11:25 PM. Owner told to reload and tap Set alarm again.
+
+## 2026-12-18 ~00:30: family of 4 print files v3, three men edge check, pot on the A1, kurta base
+- Family of 4 APPROVED; READY-v3 x4 sent, all checks PASS, website = ready. Times: boy 7 h 15, dad 7 h 59, mom 8 h 16, girl 5 h 11.
+- Three men: bare edges fixed in `edge/e5.npz` (README there). WAITING for OK -> READY-v3. Website = waiting, v2 is on hold.
+- Owner rule: parts with few or no colour changes go to the A1. `scripts/a1_base_project.py` now takes key=value process settings; with > 3 colours it moves the prime tower inside the plate (slice error -104).
+- Kurta boy base final (no emoji) sent, website = ready. Saint is printed (website, 23:39); only the pot is left, then glue.
+- Not yet printed or dry-fitted: all files above.

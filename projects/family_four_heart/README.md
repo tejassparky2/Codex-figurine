@@ -98,3 +98,7 @@ Order: `leak/f_{boy,dad,mom,girl}.py` -> `leak/back.py` (boy rims, mom strap) ->
   - The tool still says HOLD on all four (boy 9, dad 8, mom 3, girl 12 findings). Looked at on the sheets: joins of glasses and skin, folds inside hair, lash / lid edges drawn on purpose, strips under about 0.3 mm. Its "black on skin clay" class is often false.
   - The tool did NOT report the blob on mom's temple (an island, not an edge): also list small colour islands. I found it by eye.
   - Checked: 0 open / non-manifold, volume unchanged (boy +0.02 mm3), 8.2 / 9.9 / 4.6 / 1.9 mm2 recoloured. NOT done: slice, gate, fragile, print files. Dad's v2 print file is now old too.
+
+## 2026-12-18: round 5 approved, print files v3
+Owner: "Colors ok make print file of family of 4". `ready/r3_ready.sh NAME Nice` (parts5 -> w3_NAME -> READY-v3). All four: verify_3mf PASS, check_ready PASS (6 pauses, all 0.16 mm),
+fragile gate on the real slices PASS (0 of 15 / 10 / 10 / 8 thin features failing), paint read back with the pauses: 0 wrong triangles (`ready/readback3.py`), glue_fit PASS. Sent. v2 files renamed HOLD.
