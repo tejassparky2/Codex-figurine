@@ -75,3 +75,7 @@ Order: `leak/f_{boy,dad,mom,girl}.py` -> `leak/back.py` (boy rims, mom strap) ->
 - Checked: 0 open / 0 non-manifold edges; faces more than 7 mm from the eyes identical in shape, colour areas equal (boy, mom, girl). NOT done: slice, gate, fragile check, print files (after his OK; dad's v2 file stays valid).
 - Worked: eyeball triangles are too coarse for a thin white wedge: cut a 0.13 mm grid into the eyeball first, then the design lines.
 - Failed: closing the lash outline through the iris (flat-bottomed eye: close it well below the ball); lash edge from "stands proud of the skin" on mom's right and girl's right eye (fills the gaps between spikes: mom's kept as it was, girl's drawn by hand); Mesh.smooth on the lash edge (> 2 min, stopped).
+- Round 2 (owner: "Do same men simple eye lashesh for both girls and fix that skin patch on brows and cut that extra sculpted clay of lashesh"): `eyes/{girl,mom}_men.py 1` after girl.py / mom.py -> `eyes/*_b.npz` -> `ready/parts5`.
+  `eyes/men.py` = the reusable tool: flatten the spikes outside a smooth lash line, iron the band (25 steps), repaint. Moves up to 0.85 mm. `eyes/brow_{g,m}.py` = brow outlines traced on the clay edge.
+  Checked: 0 open / non-manifold; shape and colours more than 7 mm from eyes + brows unchanged. A few folded triangles (about 15 pairs on mom) in the flattened skin: look for them in the slicer check. Not sliced yet.
+- LESSON: printed Pixar figures: use the simple smooth lash for women too, unless he asks for spikes.

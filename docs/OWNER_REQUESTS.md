@@ -745,3 +745,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 ~22:50 (kick girl base): "Leave little space as in photo" -> disc 150 -> 180 mm, picture sent, waiting for OK. A round base copies the space in the reference picture, not the smallest circle.
 - 2026-12-17 ~23:00: "Base ok, send kick girl base print file" -> KickGirl-RoundBase-180mm-A1.3mf sent; website = ready.
 - 2026-12-17 ~23:20 (family of 4): "Family of 4 need little work on lashesh and girl iries" + "Men lashesh good for boy" -> boy = clean men's lash like dad's, girl round irises + clean lashes, mom lashes tidied, dad unchanged; picture sent, waiting for OK before print files v3.
+- 2026-12-17/18 night (family of 4, girl brow circled): "Do same men simple eye lashesh for both girls and fix that skin patch on brows and cut that extra sculpted clay of lashesh" -> mom + girl smooth lash, spike clay removed, brows painted to the clay edge; picture sent, waiting for OK.

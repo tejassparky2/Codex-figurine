@@ -8,4 +8,4 @@ for i,(n,t,c,h,y) in enumerate(V):
     for j,q in enumerate(("ready/parts4","ready/parts5")):
         z=np.load(f"{q}/{n}.npz"); k=rv.Look(z["v"].astype(float),z["f"].astype(np.int64),z["l"].astype(int),H); s.paste(Image.fromarray(np.asarray(k.shot(np.array(c,float),h,y,0,px,mode="lit")[0])[...,:3]),(i*(px+14),50+j*(px+50)))
     d.text((i*(px+14)+px/2,25),t+" - before",font=T,fill=(90,90,90),anchor="mm"); d.text((i*(px+14)+px/2,px+75),t+" - now",font=T,fill=(20,120,40),anchor="mm")
-s.save("eyes/before_now_faces.jpg",quality=92)
+s.save("eyes/before_now_faces2.jpg",quality=92)
