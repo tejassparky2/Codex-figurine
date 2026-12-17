@@ -3738,3 +3738,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - OPEN, family of 4: the same check on the 4 sent files finds bare hair tips and ragged brows (boy), brow drips and a pointed eye (girl), ragged eye corner (dad), small
   brow teeth (mom); boy's glasses rims only ~1.2 mm2. DO NOT PRINT those 4 until repainted (same method: c1_trace + s2_rims, then `ready/r1_ready.sh NAME Nice`).
 - U1 queue: saint (printing) -> three men v2 -> family of 4 (after the fix) -> pot -> Krishna.
+
+## 2026-12-17 Aeternum clock: 3D display model matched to the customer's picture
+- Owner: "Send that clock model render", then "Now match with this 1:1". Camera solved from the hour marks, traced, rebuilt in Blender, rendered at the same view + front + side. Edges: median 2.0 px, 82 % within 5 px at 1500 px width.
+- Sent: side by side, same view, front, side. Not printable yet; the list of what must change is in projects/clock_aeternum_quote/README.md. NEXT: customer's yes, then a printable version + new slice for the price.
