@@ -88,3 +88,4 @@
 - [Realistic couples: 6.5 heads](semi-real-couple-6-5-heads.md) — standing semi-real couples of ANY size drawn 6.5 heads tall, body slightly wider, still realistic, beside a natural version (owner 2026-12-16)
 - [Tripo COLOUR mode = first body pass](tripo-colour-mode-first-pass.md) — Segment > Custom > palette icon, 40 cr (ask first): 7 % off ours on the bust; then our edge + face tools; never parts mode for colour
 - [Own part map = first body pass](own-partmap-first-body-pass.md) — scripts/auto/partmap.py, free, 6 min, 5-7 % wrong; run first on the next order, faces stay ours; no more tuning (2026-12-17)
+- [Leak check before every print file](leak-check-every-print-file.md) — owner 2026-12-17: scripts/qa/leak_sheet.py (clay | paint, every head, above + below) on the final mesh BEFORE any print file; approved colours can still have bare edges

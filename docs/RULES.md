@@ -144,6 +144,7 @@ How to read it:
 | 6.4 | Before calling anything done: render the EXPORTED file from every side and show large face close-ups. | MEM/verify-before-declaring-done |
 | 6.5 | Never sign off from `colorize_3mf.py --preview` or from slicer screenshots. | EXP-020; CLAUDE.md |
 | 6.6 | **Fragile-parts check: ALWAYS, ONCE per job**, only after the owner approves the model COLOURING (owner 2026-12-11: "Only after model coloring is approved by me"), before any READY file: `fig.py gate --fragile --slice` (or `fragile_gate.py`, with supports, at the print tilt). Fix what fails (glasses, locks, strands: docs/FRAGILE_PARTS.md), then report every thin feature in plain words with numbers: joined %, free span, thinnest section, reach (bust mala example: 100 % joined, 0 mm free, >= 12 mm2, reach 3.7 mm). Not repeated on every colour round; repeat only if the geometry changes. | Owner 2026-12-11 (after "The bust's Mala is strong and won't break?"): "Always run this all check fragile parts check only once after art approved" |
+| 6.6b | **Leak check on EVERY print file, before it is handed over**: `scripts/qa/leak_sheet.py` on the final mesh (clay beside paint: every head at 0 / +-35 / +-60, from above and below, plus the body), every sheet looked at; uncoloured edges and leaks fixed first. Also after a geometry fix. Approved colours do not replace it. | Owner 2026-12-17, circling the three men: "Please always check for uncolored edges and color leak before giving print file" |
 
 ## 7. Previews for the customer
 

@@ -39,3 +39,13 @@ inward) -> `fig.py soles` -> `d1_light.py s1 d1 2000000` -> `scripts/weld_safe.p
 No dark grey on the shelf list. Measured on `ready/parts/threemen.npz` at -45 deg: trousers 4.4-68.7 mm, dad's grey hair 84.2-116.1 mm.
 So a dark grey spool still prints as ONE piece: T3 Dark Grey -> Simply Silver with one more pause near 76 mm (any height 69.0-83.9);
 the two belt buckles (17 mm2) then print dark grey. Waiting for the owner: dark grey spool, or keep silver. READY file unchanged.
+
+## READY v2: strong glasses + clean edges (2026-12-17, owner: "it should be strong and should not snap", then "Please always check for uncolored edges and color leak")
+The first READY file is withdrawn. Run: `ready/s2_rims.py` + `ready/d2_jitter.py` (geometry `g5.npz`) -> `bash ready/r2_chain.sh` (paint `c1_trace.py` -> soles ->
+lighten -> weld -> READY v2). Numbers: `models/print_ready/PRINT_NOTES.txt`. Section tools: `ready/tools/rims.py, leftarm.py, sec.py`; before/after `ready/tools/ab.py`.
+- Found on the LEAK SHEETS of the finished print mesh, after two rounds of "clean" by eye: a hook under the hair tip (my own el 50 outline ran on to the
+  forehead), dad's brow tail bare from above, the right man's brow tail and underside, skin on the inner edge of the glasses arm. All fixed.
+- Trap 1: the soles cut lowers the print mesh 0.8 mm, so outlines traced on `w5.npz` must go up 0.8 x cos(elevation) on `c1` input.
+- Trap 2: an outline seen from above or past an edge also paints what lies 0.6 mm behind it: use `only=1` (added glasses faces only) or a trim, and look from the front again.
+- Trap 3: `ready/parts/threemen.npz` is overwritten by every export: take the "before" picture from `p2.npz`.
+- wrong_colour on an earlier paint: 29 findings, the main ones looked at = eye whites, teeth, belt loops, buckle, collar, glasses. Not re-run on the final paint.

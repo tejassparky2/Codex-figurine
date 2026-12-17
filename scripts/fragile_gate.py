@@ -43,6 +43,8 @@ Thresholds, and the measurement behind each (2026-12-02, scratchpad "fable" stud
   free section >= 1.9 mm2 (median)    r3 rims 1.9-2.0 mm2 and 70th free stretches 1.9-2.4 mm2; the glued v3 pair
                                       that BROKE was 1.95 mm2 at its weakest with only 26-30 mm2 of contact, so
                                       1.9 is the floor only together with the two rules above.
+  thinnest section >= 1.5 mm2         frames and any centre line >= 25 mm, 5th percentile over the WHOLE centre line.  "Joined" is a path length, so a
+                                      0.4 mm2 arm root and 0.45 mm wide side rims passed on 2026-12-17 (three men).
   0 trapped support touches           grandpa had 188 interface moves under the lens tops, inside the rings; with
                                       the lintel + support blockers (fragile_fix.py) it is 0.  One or two stray
                                       moves are mapping noise (a hair curl gave 1), so the gate fails from 3.
@@ -76,7 +78,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 TH = {"joined_pct": 70.0, "free_span_mm": 13.0, "free_section_mm2": 1.9, "trapped_touches": 2,
-      "touch_joined_pct": 95.0, "bridge_mm": 12.0}
+      "touch_joined_pct": 95.0, "bridge_mm": 12.0,
+      "neck_mm2": 1.5}            # 2026-12-17: thinnest section ANYWHERE on a frame, joined or not (three men: arm root 0.4, rims 0.84 passed)
 MAX_VOX = 9.0e7                 # voxel budget (about 2 GB of working memory)
 SIGMA = 30.0                    # MPa, PLA across layers (conservative)
 DEFAULT_HEX = ["#DEA485", "#141414", "#F4F4F2", "#7FB2E5", "#A0A0A0", "#3A2A22", "#C8202C", "#D9A520", "#C49A6C",
@@ -374,6 +377,8 @@ def judge(feats, frame_labels=()):
             why.append(f"joined {f['joined_pct']:.0f} % < {TH['joined_pct']:.0f} %")
         if fl >= 2.0 and f.get("free_section_median_mm2", 99) < TH["free_section_mm2"]:
             why.append(f"free section {f['free_section_median_mm2']} mm2 < {TH['free_section_mm2']}")
+        if (f["label"] in tuple(frame_labels) or f.get("centre_line_mm", 0) >= 25) and f.get("section_min_mm2", 99) < TH["neck_mm2"]:
+            why.append(f"thinnest section {f['section_min_mm2']} mm2 < {TH['neck_mm2']} (joined parts count too)")
         f["fail"] = why
         f["frame"] = f["label"] in tuple(frame_labels)
     return feats

@@ -3729,3 +3729,12 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - One piece, 1 pause at 39.97 mm, 17 h 45, is the minimum: at -45 deg never more than 4 colours at one height. READY file re-verified (PASS, M600 in place), nothing rebuilt.
 - Next: owner prints. U1 order advised: family of 4 and three men (both urgent) after the saint; bases on the A1.
 - Owner then: "But 3rd one has different pant right". True: art trousers are dark grey, our file prints Simply Silver (no dark grey on the shelf list). Dark grey spool = same one piece + 2nd pause near 76 mm (T3 -> Simply Silver). Asked which; nothing rebuilt.
+
+## 2026-12-17 three men: READY v2 sent (strong glasses, clean edges), next U1 print
+- Owner: trousers stay silver; glasses must not snap; always check bare edges and leaks before a print file. First READY file withdrawn, `...-READY-v2.3mf` replaces it.
+- Glasses: rims 0.8 -> 2.1+ mm2, arm beside dad 0.36 -> 2.7+ mm2 (`ready/s2_rims.py`). Old gate missed it ("joined" hid the section) -> `fragile_gate.py` neck_mm2 1.5.
+- NEW rule RULES 6.6b + NEW tool `scripts/qa/leak_sheet.py` (clay | paint, 12 views a head, body; run it on the mesh INSIDE the print file). It found 5 spots my own look had passed.
+- All checks PASS: verify, check_ready (1 pause 39.97, 17 h 47), fragile (head + whole), leak sheets. Details: projects/birthday_dad_three_men/README.md.
+- OPEN, family of 4: the same check on the 4 sent files finds bare hair tips and ragged brows (boy), brow drips and a pointed eye (girl), ragged eye corner (dad), small
+  brow teeth (mom); boy's glasses rims only ~1.2 mm2. DO NOT PRINT those 4 until repainted (same method: c1_trace + s2_rims, then `ready/r1_ready.sh NAME Nice`).
+- U1 queue: saint (printing) -> three men v2 -> family of 4 (after the fix) -> pot -> Krishna.

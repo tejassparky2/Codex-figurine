@@ -275,3 +275,16 @@ fragile feature is strengthened, the change HIDDEN at yaw 0 and +-35).
 - `deepen_frame.py --depth 2.0 --depth-level 5` (`--level-run` 2.0, `--level-ends` 3.0): level stretches go back to the face, upright ones stay 2.0 mm, so nothing looks like goggles at 35 deg. Paint the join deeper than 2.1 mm skin, or a black strip shows between rim and brow from above.
 - Left man: joined 58 -> 96 %, free span 15.3 -> 3.2 mm, free section 0.9 -> 2.05 mm2. Sliced gate PASS, 0 support touches. Not printed.
 - An arm beside another head: 1.7 mm inward is the most that stays hidden; 2.4 mm showed through the lens at yaw 0.
+
+## 2026-12-17: "joined" hid thin rims and a thin arm root (three men, family-of-4 boy)
+- Owner: "please check for glass it should be strong and should not snap while removing support or shipping".
+- Blind spot: the gate called a stretch "joined" when material led back to the body somewhere, and then skipped its section. The left
+  man's side rims (0.41-0.50 mm wide, 0.8-1.0 mm2) and the arm root beside dad (0.36-0.48 mm2 over 3 mm) therefore passed.
+- Gate rule added (`fragile_gate.py`, `neck_mm2` = 1.5): the 5th-percentile section of every frame label and of every centre line >= 25 mm
+  must be >= 1.5 mm2, joined or not. The old three-men file now FAILS (0.83), the family-of-4 boy FAILS (1.26).
+- Fix that worked: `projects/birthday_dad_three_men/ready/s2_rims.py`: rims grown OUTWARD to ~1.1 mm wide (lens opening kept), 2.5 mm deep
+  (3.4 at the corners), tapered at both ends; the arm as one 1.9 x 1.7 mm beam that runs into the head. Seen from the front: the frame is
+  a little bolder, nothing else.
+- Failed: a thin web arm -> temple (visible through the lens); untapered rim ends (lumps); skin paint on the deep part of the new fills
+  down to the rim (shows as a skin patch at yaw -35: only the upward faces more than 2 mm deep may be skin).
+- A geometry fix makes new faces and new colour edges: run the leak check again (RULES 6.6b).
