@@ -4,10 +4,22 @@ Every circle or named fault, the same turn it arrives: picture saved locally as 
 (never pushed), one row here, and after the fix the circle goes into the circle-recall harness (`scripts/qa/circle_recall/`) so every
 automatic checker is scored on it. Columns: when (IST) | job / round | place + fault type | his words | fix | caught by our checks first?
 
-Earlier circles (144, up to 2026-12-16): `scripts/qa/circle_recall/` (zones.json, results.json) and `docs/perfect_colour/`.
+Earlier circles (144, up to 2026-12-15): `scripts/qa/circle_recall/` (zones.json, results.json) and `docs/perfect_colour/`.
 
 | When (IST) | Job / round | Place + fault type | His words | Fix | Our checks first? | Picture |
 |---|---|---|---|---|---|---|
+| 12-16 ~09:55 | couple bust / r3f | bride upper lash shows skin from the hero camera; groom red speck on the beard edge; skin pocket at moustache/beard (lash colour, speck, bare pocket) | "Looks like skin colors on lashesh? And fix both you found" | r3g: lash shelf black, speck + pocket filled | partly (he found the lash) | couple_bust_glasses_saree/color_r3f/renders/owner_circles_r3f_bride_lash.jpg |
+| 12-16 | couple bust / r3g | groom beard, 4 circles: moustache-beard gap, skin pockets at both mouth corners, skin wedge under the lower lip (bare pockets, uneven beard) | "All should be stable and uniform" | r3h beard shape | no | couple_bust_glasses_saree/color_r3g/renders/owner_circles_r3g_beard.jpg |
+| 12-16 | couple bust / r3h | bride face, 6 circles: right brow + skin above, both outer eye corners (lash/skin spikes), top-right hairline, mouth corner / teeth end (spikes, jagged, hairline) | (picture only) | r3i | partly | couple_bust_glasses_saree/color_r3h/renders/owner_circles_r3h_bride.jpg |
+| 12-16 | couple bust / r3h | groom: temple behind the glasses hinge, brow above the right rim (thin), moustache end hooking into the lip corner; hero: bride neckline (bare/thin, shape) | (picture only) | r3i, r3j (gold neckline border) | no | couple_bust_glasses_saree/color_r3h/renders/owner_circles_r3h_groom.jpg, owner_circles_r3h_hero.jpg |
+| 12-16 | couple bust / r3i | bride irises off the sculpted iris discs (eye position vs clay) | "Here iris still not good" | r3k: irises on the sculpted discs (edge error 0.47 -> 0.09 mm) | no | couple_bust_glasses_saree/color_r3i/renders/owner_circles_r3i_bride_eyes.jpg |
+| 12-16 ~17:15 | saint + serpent seat / v3 | many jagged lines, colour out of its region (jagged edges, leaks) | "There are so many jagged lines and the colour going our of there region fix it in the same file don't make from scratch" | edges re-cut on the sculpted lines, 3MF patched in place | no | saint_serpent_throne/color_v3/owner_circles_edges_1216.jpg |
+| 12-16 ~18:07 | saint / customer change | index finger shape (geometry) | "Can you make finger more smooth and size,position" | finger rebuilt | n/a | not saved |
+| 12-16 ~18:30-19:10 | saint / namam | arm namam incomplete; bottom box -> U; chest line off-centre (paint design vs reference) | "it should be same nama as in chest" / "Can you make that box u shape" / "orange line in chest don't looks center to v" | full namam, U bottom, line centred; he chose the box U | n/a | not saved |
+| 12-16 ~20:10 | couple bust / r3m | both bride and groom eyes (eye design) | "Bust both bride and groom eyes need rework" | r3n | no | not saved |
+| 12-16 ~21:00 | couple bust / r3n | his hairline, her bangles (2 circles: jagged hairline, bangle colour) | (picture only) | r3o | no | not saved |
+| 12-17 | kick girl / r1 | leaks and bare edges anywhere | "Looks for any leaks any uncolored edges size 180mm" | edges fixed before READY | partly | not saved |
+| 12-17 ~23:20 | family of 4 / lashes | lashes of girls, girl irises (eye design) | "Family of 4 need little work on lashesh and girl iries" + "Men lashesh good for boy" | men's lash for the boy, round girl irises | no | not saved |
 | 12-17 | three men / r1 | bare hair tip, brow edges, skin patch, ragged black on the glasses (bare edge, leak, jagged) | "Please always check for uncolored edges and color leak before giving print file" | leak_sheet.py made, fixed before resend | no | not saved (transcript has none) |
 | 12-17 | family of 4 / r1 | hair edges bare, colour leaks (bare edge, leak) | "There are uncolored hair edges and colors leaks" | edge pass | no | not saved |
 | 12-17 ~22:30 | family of 4 / lashes round | girl brow: skin patch on the brow, spiky lash clay (bare edge, off-clay paint) | "Do same men simple eye lashesh for both girls and fix that skin patch on brows and cut that extra sculpted clay of lashesh" | smooth lash both girls, spike clay removed, brows painted to the clay edge | no | family_four_heart/color_r1/renders/owner_circles_1217_girl_brow.jpg |
@@ -18,6 +30,8 @@ Earlier circles (144, up to 2026-12-16): `scripts/qa/circle_recall/` (zones.json
 | 12-18 ~01:15 | couple bust / r3q | past the bride's brow tail (off-clay paint) | "Good job just little left this is rules from now if any painted to match art our of clay then clay must be smoothed" | clay_smooth.py | no | not saved |
 | 12-18 ~01:40 | couple bust / r3q | hairline notches (jagged) | "Clean the hairline notches first well" | hairline redrawn | no | not saved |
 | 12-18 ~02:25 | couple bust / jhumka | block behind the earring; thin link; earring leaning on the neck (strength, looks) | "Won't that extra piece looks odd?" / "Make this part more joint from behind and should not show from front" | hangs straight, strength only behind (a6_keel.py) | no | not saved |
+| 12-18 ~00:05 | printed pieces (real prints) | supports stuck hard; bindi did not print; earrings came off (print faults) | "The stubborn supports like this sticks hard..." / "And the bindi you draw didn't printed well" / "Earrings came off" | PROVEN_METHODS F1d, F1e: bindi min 2.2 mm, hanging earrings fused or glued apart | no | not saved |
+| 12-18 ~02:05 | printed saree couple | glue joint would not close (fit) | "Couples don't seems to fit glue well..." | hooks in the joint found; joint_path.py way-in test + 0.12 mm gap | no | not saved |
 | 12-18 ~04:20 | three men / print | copper shoes: pause could have come right after the shoes (pause plan) | "And copper swap would have came earlier after shoes only" | rule pause-in-wake-hours (pause layer chosen for his awake hours) | n/a | not saved |
 
 Pictures marked "not saved" were not in the saved chat history; from now on every picture is saved the turn it arrives.
