@@ -68,3 +68,10 @@ Order: `leak/f_{boy,dad,mom,girl}.py` -> `leak/back.py` (boy rims, mom strap) ->
   triangles from the boolean) -> `jit.py` (corners < 3 um pushed 6 um apart) fixed it in 4 passes; glue_fit said FAIL 0.855 mm until the new hem's hidden faces
   were marked as glue (`mark.py`): false alarm, the real gap is 0.02-0.12 mm.
 - White shorts still catch a little orange/red bounce in the render (studio_white.py has no HERO_BOUNCE switch): light, not paint (read back: 0 wrong triangles).
+
+## v3 eyes (2026-12-17 ~23:45): "Family of 4 need little work on lashesh and girl iries", "Men lashesh good for boy". Waiting for the owner's OK
+`PYTHONPATH=eyes python eyes/{boy,girl,mom}.py` (from this folder; input `ready/parts4`, output `eyes/*_a.npz`) -> `ready/parts5/` (dad copied unchanged) -> `eyes/ba.py` = before/now picture.
+- Boy: sculpted lash spikes flattened (max about 0.8 mm patches), smooth men's lash like dad's. Girl: round irises, one clean white wedge, black only on the lash. Mom: black only on the spikes; irises unchanged.
+- Checked: 0 open / 0 non-manifold edges; faces more than 7 mm from the eyes identical in shape, colour areas equal (boy, mom, girl). NOT done: slice, gate, fragile check, print files (after his OK; dad's v2 file stays valid).
+- Worked: eyeball triangles are too coarse for a thin white wedge: cut a 0.13 mm grid into the eyeball first, then the design lines.
+- Failed: closing the lash outline through the iris (flat-bottomed eye: close it well below the ball); lash edge from "stands proud of the skin" on mom's right and girl's right eye (fills the gaps between spikes: mom's kept as it was, girl's drawn by hand); Mesh.smooth on the lash edge (> 2 min, stopped).
