@@ -703,3 +703,7 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 owner: "Why new session rather then agent? New session is better? Or agent" -> explained.
 - 2026-12-17 owner (clock): "White background the one you sent looks like taking there photo and expanding background with ai i want all 4 side 3d render of clock to show for custome" -> 4 sides + angle on pure white sent. Rule: customer renders always on white, never on the photo's own background.
 - 2026-12-17 owner (kick girl): "For karate girl the skin color is beige matte" -> skin Matte Beige #C1A084.
+- 2026-12-17 ~18:00 owner: "For clock stand like this" (black wire stand) -> clock rendered on it, sent. "130mm make 3d model" (beach couple, Pixar) -> projects/beach_couple_wave.
+- 2026-12-17 owner: "The pause comes on layer 396 can you say me time" (saint) -> ~23:25, alarm 23:15.
+- 2026-12-17 owner (beach couple): "skin color is matte beige i think I should also buy normal beige too", "Is pla + biege brown is same as biege matte?" -> no: Beige Brown #986E52 is much darker than Matte Beige #B79A77. Then "Beige skin so Apricot short" -> shorts Apricot, final.
+- 2026-12-17 owner: "Will matte pla make nozzle go break faster then normal pla +?" -> slightly faster wear, not breakage; U1 stock nozzles are stainless steel, hardened steel only needed for glow / carbon / glass filament.

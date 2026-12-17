@@ -1,0 +1,22 @@
+# JOB.yaml - one spec per job.  No customer names here: job ids only.
+job: beach_couple_wave
+product: couple
+style: pixar
+height_mm: 130.0          # owner 2026-12-17: "130mm make 3d model"
+approved: approved/couple_art.png
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
+palette: {skin: Matte Beige, black: Black, white: Pure White, shorts: Apricot}
+people:
+  - id: woman
+    objects: {skin: skin, hair: black, brows: black, eyes: {style: pixar}, mouth: {teeth: true},
+      garments: [{name: dress, colour: black}]}
+  - id: man
+    objects: {skin: skin, hair: black, beard: black, brows: black, eyes: {style: pixar}, mouth: {teeth: true},
+      garments: [{name: shirt, colour: white}, {name: shorts, colour: shorts}, {name: watch, colour: black}]}
+base: {text: [], heart: false, flat_top: true}
+soles: {max_cut_mm: 1.5}
+parts: {island_share: 0.05}
+measured: {}
+files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
+decisions:
+  - "2026-12-17 owner: '130mm make 3d model' (art sent with it = approval of the art and one Tripo run)"

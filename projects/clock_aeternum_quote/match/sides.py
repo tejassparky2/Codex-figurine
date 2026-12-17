@@ -1,7 +1,7 @@
 """Clock alone on white, all sides.  blender -b clock_front.blend -P sides.py -- OUT_DIR SPP SIZE yaw[,yaw..]   (yaw: 0 front, 90 right side, 180 back, 270 left side; the clock turns, lights and camera stay)
 Back = our proposal: the customer's picture does not show it.  Standard quartz movement 56 x 56 x 16 mm in a pocket, hanger loop on top (1 unit = 67 mm)."""
 import bpy, bmesh, math, sys; from mathutils import Vector, Matrix
-a=sys.argv[sys.argv.index('--')+1:]; OUT,SPP,SZ=a[0],int(a[1]),int(a[2]); YAW=[float(x) for x in a[3].split(',')]; S=bpy.context.scene; COL=S.collection; D=bpy.data
+a=sys.argv[sys.argv.index('--')+1:]; OUT,SPP,SZ=a[0],int(a[1]),int(a[2]); YAW=[float(x) for x in a[3].split(',')]; STAND=len(a)>4 and a[4]=='stand'; S=bpy.context.scene; COL=S.collection; D=bpy.data
 for n in ('back','sheen'): D.objects.remove(D.objects[n])
 for o in [o for o in D.objects if o.type=='LIGHT']: D.objects.remove(o)
 clk=[o for o in D.objects if o.type in('MESH','CURVE','FONT')]
@@ -27,6 +27,21 @@ bat=cyl('bat',(0,-.24,mz-.035),.10,.70,ST,.01,48,'X'); new+= [bat, cyl('knob',(.
 new.append(box('tab',(0,.50,mz+.02),(.30,.20,.03),ST,.012)); t=box('slot',(0,.53,mz+.02),(.14,.06,.2),ST,.02); b=new[-1].modifiers.new('c','BOOLEAN'); b.object=t; b.solver='EXACT'; t.hide_render=True
 piv=D.objects.new('piv',None); COL.objects.link(piv); piv.location=(0,0,-.2); bpy.context.view_layer.update()
 for o in clk+new+[t]: o.parent=piv; o.matrix_parent_inverse=piv.matrix_world.inverted()
+if STAND:     # black wire plate stand with ball tips (owner's picture 2026-12-17): two bent wires, back bar, cross bar; the clock leans back 14 degrees
+    TH=math.radians(14); r=.045; hw=.5; Y0=-1.495; BK=mat('stand',(.010,.010,.011),.36,.6)
+    def wire(n,P,fil=.13):
+        P=[Vector(p) for p in P]; Q=[P[0]]
+        for p,q,s_ in zip(P,P[1:],P[2:]):
+            u=(p-q).normalized(); w=(s_-q).normalized(); f=min(fil,(p-q).length*.45,(s_-q).length*.45); Q+=[(1-t)**2*(q+u*f)+2*t*(1-t)*q+t*t*(q+w*f) for t in [k/12 for k in range(13)]]
+        Q.append(P[-1]); cu=D.curves.new(n,'CURVE'); cu.dimensions='3D'; sp=cu.splines.new('POLY'); sp.points.add(len(Q)-1)
+        for a_,b_ in zip(sp.points,Q): a_.co=(b_.x,b_.y+Y0,b_.z,1)
+        cu.bevel_depth=r; cu.bevel_resolution=10; cu.use_fill_caps=True; cu.materials.append(BK); o=D.objects.new(n,cu); COL.objects.link(o); o.parent=piv; o.matrix_parent_inverse=piv.matrix_world.inverted(); return o
+    H_=2.15; top=(H_,-H_*math.tan(TH)); fz=.905; bz=-1.35
+    wire('frame',[(-hw,.36,fz),(-hw,r,fz),(-hw,r,0),(-hw,top[0],top[1]),(-hw,r,bz),(hw,r,bz),(hw,top[0],top[1]),(hw,r,0),(hw,r,fz),(hw,.36,fz)]); wire('cross',[(-hw,r,-.045),(hw,r,-.045)])
+    for x in (-hw,hw):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=64,ring_count=32,radius=.088,location=(x,.40+Y0,fz)); b=bpy.context.object; b.data.materials.append(BK); b.data.shade_smooth(); b.parent=piv; b.matrix_parent_inverse=piv.matrix_world.inverted()
+    M=Matrix.Translation((0,1.604+Y0,.241))@Matrix.Rotation(-TH,4,'X')
+    for o in clk+new+[t]: o.matrix_parent_inverse=o.matrix_parent_inverse@Matrix.Identity(4); o.matrix_world=M@o.matrix_world
 def area(n,loc,size,power,sy=None):
     l=D.lights.new(n,'AREA'); l.energy=power; l.size=size
     if sy: l.shape='RECTANGLE'; l.size_y=sy
@@ -37,4 +52,4 @@ fl=box('floor',(0,-1.495-.01,0),(60,.02,60),WH:=mat('floor',(.8,.8,.8),.8),0); f
 c=S.camera; el=math.radians(5); d=11.5; c.location=(0,d*math.sin(el),d*math.cos(el)); zc=(c.location-Vector((0,-.02,-.15))).normalized(); xc=Vector((0,1,0)).cross(zc).normalized(); c.rotation_euler=Matrix((xc,zc.cross(xc),zc)).transposed().to_euler(); c.data.lens=36*d/3.75
 S.render.film_transparent=True; S.render.image_settings.color_mode='RGBA'; S.render.resolution_x=S.render.resolution_y=SZ; S.cycles.samples=SPP; S.cycles.use_denoising=True; S.view_settings.exposure=-.30
 pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='OPTIX'; pr.get_devices(); [setattr(q,'use',q.type!='CPU') for q in pr.devices]; S.cycles.device='GPU'
-for y in YAW: piv.rotation_euler=(0,math.radians(-y),0); S.render.filepath=f'{OUT}/w_{int(y)}.png'; bpy.ops.render.render(write_still=True)
+for y in YAW: piv.rotation_euler=(0,math.radians(-y),0); S.render.filepath=f'{OUT}/{"s" if STAND else "w"}_{int(y)}.png'; bpy.ops.render.render(write_still=True)

@@ -3749,3 +3749,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Hair: Dark Brown is the nearest spool by measurement (dE 9.6 / 5.4), Black is next.
 - 5 colours, 1 stop (Yellow -> Black) upright or tilted. NEXT: owner's OK on colours + size (130 / 150 / 180), then sole cut, fragile check, print file.
 - Clock: on white, 4 sides + angle, sent for the customer (dark wall version refused: looked like an edited photo). Kick girl skin = Matte Beige (owner).
+
+## 2026-12-17 ~19:15 beach couple 130 mm (new): model + colours done, pictures sent
+- projects/beach_couple_wave/README.md. 70 Tripo credits (690 left). 4 colours, 0 pauses. Skin Matte Beige, shorts Apricot (owner). Leak sheets clean. NEXT: owner's OK on colours + base text, then soles, fragile check, READY file.
+- Clock on a black wire stand rendered on white (4 sides + angle), sent: `sides.py ... stand`, `sheet4.py SIZE views s`.
+- Saint print: pause (layer 396, head 3 Red -> Black) expected ~23:25, alarm 23:15.
+- Kick girl 180 mm print file runs in its own session.

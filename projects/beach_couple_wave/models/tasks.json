@@ -1,0 +1,24 @@
+{
+ "tripo_studio": [
+  {
+   "task": "ca6c3347-c861-4bd2-a075-7b6cc2aa06eb",
+   "url": "https://studio.tripo3d.ai/workspace/generate/ca6c3347-c861-4bd2-a075-7b6cc2aa06eb",
+   "date": "2026-12-17",
+   "model": "H3.5",
+   "credits": 70,
+   "balance": "760 -> 690",
+   "polycount": 2000000,
+   "texture": "4K",
+   "ultra": true,
+   "remove_lighting": true,
+   "pbr": true,
+   "input": "art/tripo_input.jpg (= approved/couple_art.png)"
+  }
+ ],
+ "export": {
+  "file": "models/couple_textured.glb",
+  "sha1": "911c090c752b11fa95f98e677aaee669e42d3bea",
+  "faces": 1919382,
+  "downloaded": "2026-12-17"
+ }
+}

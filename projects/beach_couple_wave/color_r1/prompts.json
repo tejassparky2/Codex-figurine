@@ -1,0 +1,6 @@
+{"names": ["skin","black","white","shorts"],
+ "labels": {
+  "skin": {"prompts": ["skin","face","hand","arm","leg","foot","neck","ear"]},
+  "black": {"prompts": ["black hair","black dress","eyebrow","beard","black watch"]},
+  "white": {"prompts": ["white shirt","teeth"]},
+  "shorts": {"prompts": ["beige shorts","khaki shorts"]}}}
