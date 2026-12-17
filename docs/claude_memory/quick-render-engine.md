@@ -6,5 +6,5 @@ metadata:
 ---
 Owner 2026-12-18 asked to stop waiting for Blender ("use forma for everything currently blender does", then "should we use forma or make our own fast quick engine"; on seeing ours: "2-3 minutes to 1 seconds we should have do it before").
 
-**Why:** measured on the 5.5 M-face couple bust: Blender 2-6 min a picture, ours 1.6 s. Forma 0.4.6: 21 s for a 1.2 M-face crop, max 200 000 faces per file, draws dark lines at the joins.
+**Why:** measured on the 5.5 M-face couple bust: Blender about 1-3.5 min a picture, ours 1.6 s. Forma 0.4.6: 21 s for a 1.2 M-face crop, max 200 000 faces per file, draws dark lines at the joins.
 **How to apply:** `scripts/quick_render.py OUT mesh.npz --pal JOB.yaml [--shot name:yaw:box] [--clay]`; after changing it run `scripts/selftest_quick_render.py` (pixels against an independent ray tracer). Differences from Blender: no bounced light, gold reflections simpler. Forma stays for designing simple CAD parts. [[lit-previews]] [[customer-renders-white-no-files]]
