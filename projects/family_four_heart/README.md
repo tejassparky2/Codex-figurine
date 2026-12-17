@@ -41,3 +41,18 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
   brow outline (texture + top-hat) spilled under the brow; wall growth without a distance cap made a black bridge brow -> fringe.
 - Render: white shorts looked orange/red from light bouncing off the shirts. `HERO_BOUNCE=0` (studio4.py) removes it; now the default in hero.sh.
 - WAITING: owner's OK on r2; split by person or one piece (4 colours). No print file before both.
+
+## Print files: 4 pieces + heart base (2026-12-17, owner "family of 4 colours ok, split by person are minimalist possible")
+Numbers: `models/print_ready/PRINT_NOTES.txt`. Scripts in `ready/` (repo root). 4 is the minimum: every group of 2+ people needs >= 5 colours at one
+height at every turn x tilt (`s2_groups.py`), so no pair can stay joined with the approved colours.
+Order: `s1_person.py` (person map, graph cut on colour edges and creases) -> `fig.py soles --cut 0.6` -> `fig.py parts --person` ->
+`scripts/joint_smooth.py` (mom | girl) -> `s3_joints.py` (0.12 mm glue room) -> `s4_own.py` (own colours, glue faces = colour around) ->
+boy: `deepen_frame.py --label 6 --seed -38 -19.2 92 --box -51 -23 -22 -10 82.5 96.5 --max-thick 2.5 --clear -0.35 --depth 1.9 --depth-level 5` ->
+`s6_glasses.py` -> `r1_ready.sh NAME Name` -> `check_ready_parts.py` (sole / pocket / balance / final meshes) -> `fit.sh`, `path.py`.
+- Worked: cuts on hems, hairlines and the armhole: dad's hand prints with the boy, mom's arm + dad's hand with the girl; no seam on bare skin or cloth.
+- Failed: plain membrane at the hug (mom | girl): it folded through itself in the armpit, 5.7 mm3 overlap, 15.1 after glue room. Carving one part by
+  the other (`s3_joints.py --carve`) did not help (the fold is inside one part). `scripts/joint_smooth.py` (level set of a harmonic field between the
+  two skins) fixed it: 0.13 mm3, slides free.
+- Failed: glasses arm thickened to 1.65 mm showed a blue nub in the lens from the front: its inner part is painted skin.
+- Glasses: rims 0.98 -> 1.95 mm deep (level stretches to the face), arms 1.2 -> 2.0 mm2; gate 55/59 % joined, 0.7 mm2 -> 100 % joined.
+- basekit: `text: []` + `heart: true` now gives a plaque with one centred heart (was: plain base, heart silently dropped).

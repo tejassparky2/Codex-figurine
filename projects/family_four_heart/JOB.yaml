@@ -38,3 +38,4 @@ files: {circles: circles.json, objects: objects.json, contacts: contacts.json, c
 decisions:
   - "2026-12-17 owner: model without the base, base made separately"
   - "2026-12-17 owner: 150 mm"
+  - "2026-12-17 owner: colours OK; split by person, as few pieces as possible (= 4)"

@@ -1,0 +1,31 @@
+Family of 4, 150 mm, 4 pieces (Pixar). Owner 2026-12-17: "family of 4 colours ok, split by person are minimalist possible". Snapmaker U1.
+All files: tilted -45 deg (faces up), 0.16 mm, gyroid 10 %, easy tree supports, support enforcer on the soles, solid band through the neck. 0 mm2 hand painting.
+
+BOY   (with dad's hand on his shoulder)   7 h 16   36 x 90 x 96 mm on the plate
+  T1 Pure White   T2 Simply Silver   T3 Apricot skin   T4 Orange
+  PAUSE 1 at 35.04 mm (2 h 27 in): T2 Silver -> BLACK        (any height 22.2-47.9)
+  PAUSE 2 at 73.00 mm (5 h 33 in): T4 Orange -> ROYAL BLUE   (any height 70.5-75.5)
+DAD   8 h 39   49 x 120 x 126 mm
+  T1 Pure White   T2 Simply Silver   T3 Apricot skin   T4 Dark Brown
+  PAUSE at 42.89 mm (2 h 57 in): T2 Silver -> BLACK          (any height 20.9-64.9)
+MOM   8 h 24   46 x 112 x 112 mm
+  T1 Pure White   T2 Apricot skin   T3 Red   T4 Black
+  PAUSE 1 at 35.66 mm (2 h 06 in): T1 White -> MATTE BEIGE   (any height 19.6-51.7)
+  PAUSE 2 at 71.96 mm (6 h 01 in): T3 Red -> PURE WHITE      (any height 57.2-86.8)
+GIRL  (with mom's arm and dad's hand)   5 h 11   36 x 87 x 73 mm
+  T1 Pink   T2 Apricot skin   T3 Light Blue   T4 Pure White
+  PAUSE at 26.02 mm (1 h 23 in): T1 Pink -> BLACK            (any height 17.5-34.6)
+Total 29.5 h. Filament g (with purge) per head T1-T4: boy 15.8/18.3/25.4/18.2, dad 21.9/31.9/30.9/21.5, mom 14.0/32.0/15.3/39.8, girl 19.1/20.6/5.9/9.8.
+
+BASE  base/Family4-Base-Heart-A1.3mf (Bambu A1): 119 x 76 x 15 mm, plaque 98.7 x 13.9 mm with one red heart, no text. 92 min, 0.20 mm,
+  black 46.4 g, red 0.4 g. White is in the list but not used.
+
+GLUE (renders/ready/glue_guide.jpg): dry-fit all four in the base pocket first. Then dad + mom, boy onto dad's right side, girl onto mom, then the base.
+  Every joint has 0.12 mm glue room inside and closes at the edge. The seams are on sleeve hems, hairlines and the tank-top edge.
+  Sharp thin tips stay on dad's two sleeve ends (they close round the arms): do not break them when removing supports.
+
+Checks: verify_3mf PASS x4 (watertight, 1 body); check_ready PASS x4 (pauses in place, all 0.16); fragile gate on the real slices PASS x4
+  (glasses rims and arms joined, no support touches a free thin part); glue_fit on the print files PASS (overlap max 0.06 mm3, all slide apart);
+  soles inside the pocket, centre of mass 14.4 mm inside the feet; base: Bambu slice Success, no warning.
+NOT checked: not opened by hand in Orca/Bambu, no real dry fit, nothing printed. autocheck / colour gate not re-run (owner approved the colours).
+  Model as approved: behind, dad's left arm and mom's right arm end short (Tripo's shape), not changed.

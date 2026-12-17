@@ -223,7 +223,8 @@ def build(fit, spec=None, log=print):
     lines = [str(s) for s in ([p["text"]] if isinstance(p["text"], str) else p["text"]) if str(s).strip()]
     # no text = a PLAIN base (owner 2026-12-04, couple: "no note just plain base"): wedge + locating pocket, no plaque
     # recess, no plaque, one black object
-    plain = not lines
+    # heart without text (family of 4, 2026-12-17: the customer's art has one red heart on the plaque) = plaque + centred heart
+    plain = not lines and not p["heart"]
     Hh, SB, CR = float(p["height_mm"]), float(p["setback_mm"]), float(p["corner_r_mm"])
     flat_top = bool(p["flat_top"])
     SL = float(np.hypot(SB, Hh))
@@ -244,7 +245,7 @@ def build(fit, spec=None, log=print):
     ph_ = SL - 2 * REC_TB - 2 * REC_CHAMFER - 2 * PLAQUE_CLEAR                     # plaque height on the slope
     k0 = (ph_ - 2 * LINE_MARGIN - (len(lines) - 1) * LINE_GAP) / max(len(lines), 1) / allh
     k0 = min(k0, float(p["ink_height_mm"]) / allh)
-    heart_w, heart_h, heart_gap = 9.0, 7.6, 3.2
+    heart_w, heart_h, heart_gap = 9.0, 7.6, (3.2 if lines else 0.0)
     extra = (heart_gap + heart_w) if p["heart"] and not plain else 0.0
     sil = np.concatenate([np.array(q) for q in fit["silhouette"]])
     smin, smax = sil.min(0), sil.max(0)
@@ -321,7 +322,7 @@ def build(fit, spec=None, log=print):
     pw, phh, pr = in_w - 2 * PLAQUE_CLEAR, in_h - 2 * PLAQUE_CLEAR, in_r - PLAQUE_CLEAR
     PT, RAISE = float(p["plaque_t_mm"]), float(p["raise_mm"])
     plate = slab(rrect(pw, phh, pr), 0, PT)
-    k = min(k0, (pw - 2 * TEXT_SIDE - extra) / wmax)
+    k = min(k0, (pw - 2 * TEXT_SIDE - extra) / wmax) if lines else 0.0
     lh = allh * k
     total_h = len(lines) * lh + (len(lines) - 1) * LINE_GAP
     row_w = wmax * k + extra
@@ -332,8 +333,8 @@ def build(fit, spec=None, log=print):
         cs = cs.translate([-e0[0], -y0]).scale([k, k]).translate([-row_w / 2 + (wmax * k - w_) / 2,
                                                                   total_h / 2 - (i + 1) * lh - i * LINE_GAP])
         txt = cs if txt is None else txt + cs
-    stroke = min_stroke_mm(txt)
-    parts = [(0, plate), (1, slab(txt, PT - 0.01, PT + RAISE))]
+    stroke = min_stroke_mm(txt) if lines else None
+    parts = [(0, plate)] + ([(1, slab(txt, PT - 0.01, PT + RAISE))] if lines else [])
     if p["heart"]:
         t = np.linspace(0, 2 * np.pi, 241)[:-1]
         hx = 16 * np.sin(t) ** 3
@@ -370,7 +371,7 @@ def build(fit, spec=None, log=print):
     for nm, c in checks.items():
         if c["open_edges"] or c["bodies"] != 1:
             info["problems"].append(f"{nm}: {c['open_edges']} open edges, {c['bodies']} bodies")
-    if stroke < MIN_STROKE_MM:
+    if stroke is not None and stroke < MIN_STROKE_MM:
         info["problems"].append(f"thinnest letter stroke {stroke} mm is under {MIN_STROKE_MM} mm: fewer letters per "
                                 f"line, a bolder font, or a wider base")
     info["ok"] = not info["problems"]
@@ -389,7 +390,9 @@ def notes(info, name="figure"):
                 + ("Figure: plain flat top (no socket): glue the flat soles on, centred.\n" if info["flat_top"] else
                    f"Figure: glue the feet into the {info['pocket_depth_mm']} mm pocket on top (it is shaped like the "
                    f"feet: each part drops in at its own place).\n"))
-    return (f"Snapmaker U1: display base for {name}, text \"{' / '.join(info['lines'])}\".\n"
+    return (f"Snapmaker U1: display base for {name}, " 
+            + (f"text \"{' / '.join(info['lines'])}\".\n" if info["lines"] else "one heart, no text.\n")
+            +
             f"Two objects, print together, flat as laid out: base {info['base_mm'][0]:.0f} x {info['base_mm'][1]:.1f} x "
             f"{info['base_mm'][2]:.0f} mm and plaque {info['plaque_mm'][0]:.1f} x {info['plaque_mm'][1]:.1f} mm.\n"
             f"T1 Black {c[0]} (base and plaque)  T2 White {c[1]} (letters)"
