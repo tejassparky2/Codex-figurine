@@ -30,6 +30,21 @@ every tool re-read it with Python regular expressions (8-15 s each, 5-6 times pe
 | Whole bride print file, 2nd pass | 120 s | 114 s | (the rest is Orca 71 s + the independent check beside it) |
 | Pictures (earlier, 2026-12-18) | Blender 1-3.5 min | 1-2 s | `scripts/quick_render.py` |
 
+## Colour round (2026-12-18, owner: "Ok now speed up the colour and fix rounds")
+Measured on the beach couple round (2 M faces, `color_r1/tools/run_r1.sh` + checks + pictures), output identical at every stage (h1, h2, h3, final_r1, final_r2 compared array by array).
+
+| Step | Before | Now | How |
+|---|---|---|---|
+| clay_snap | 30.7 s | 12.3 s | nearest-edge search with a 3 mm bound (it was unbounded over every face) + all 12 cores (`workers=-1`) |
+| edge_all (edge_cut x2) | 34.6 s | 22.2 s | all cores in the band search; conforming_cut no longer builds a KD tree of ALL vertices per cut (27-cell grid prefilter, same answer) |
+| face, her / his | 19.9 / 17.3 s | 11.5 / 10.9 s | the above + `qa_az.render.ortho` builds the ray scene of the window's faces only (ids identical, 4 views tested) |
+| c_fix / d_lash | 20.1 / 6.1 s | 18.5 / 5.4 s | the above |
+| Computing, whole round | 136 s | 88 s | 1.55x |
+| Pictures (hero.sh) | ~4.5 min (Blender) | 10 s | `quick_start.py` now writes a quick_render hero.sh; every kit's hero.sh still called Blender |
+| Round + checks + pictures | ~7 min | 1 min 51 s | ~3.8x |
+
+Profiled with py-spy (`py-spy record --subprocesses -r 200 -f raw`; the venv python is a launcher, so --subprocesses is needed). Left: cut_region/c_fix spread thin (V[F].mean on 2 M faces per call, edge_lock Ctx), distance_transform_edt in f_face (~2 s), python start-up + imports ~2 s per step x 11 steps.
+
 ## Next, biggest first (measured, not done)
 1. Orca slicing ~60 s per file: cannot replace (it IS the printer's slicer); slice once, reuse the G-code for every check (done in ready_checks).
 2. verify_3mf 43-53 s: most is trimesh (the deliberately independent second reader). Keep it, it runs beside the slice now.

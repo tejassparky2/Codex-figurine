@@ -13,13 +13,27 @@ import numpy as np
 from pipeline.camera import Camera
 
 
+def _scene(tri):
+    import embreex.rtcore_scene as rtcs
+    from embreex.mesh_construction import TriangleMesh
+    sc = rtcs.EmbreeScene()
+    TriangleMesh(sc, np.ascontiguousarray(tri))
+    return sc
+
+
 class EmbreeIds:
+    """The full scene is built on first use only.  ortho() of a small window builds a scene of just the faces that
+    can be hit inside that window (2026-12-18: a 30 mm head window on a 2 M-face couple built the whole 2 M-face BVH)."""
     def __init__(self, V, F):
-        import embreex.rtcore_scene as rtcs
-        from embreex.mesh_construction import TriangleMesh
-        self.scene = rtcs.EmbreeScene()
-        TriangleMesh(self.scene, np.ascontiguousarray(np.asarray(V, np.float32)[np.asarray(F)]))
+        self._V = np.asarray(V, np.float32); self._F = np.asarray(F)
+        self._full = None
         self.ctx = contextlib.nullcontext()
+
+    @property
+    def scene(self):
+        if self._full is None:
+            self._full = _scene(self._V[self._F])
+        return self._full
 
     def cast(self, org, dirs, chunk=1_000_000):
         prim = np.empty(len(org), np.int64); dist = np.empty(len(org), np.float32)
@@ -65,7 +79,22 @@ def ortho(E: EmbreeIds, part, d, centre, half_w, half_h, ppm):
     back = 1000.0
     org = np.asarray(centre, float)[None] + gx.reshape(-1, 1) * s + gy.reshape(-1, 1) * u - d * back
     dirs = np.repeat(d[None], len(org), 0)
-    prim, dist = E.cast(org, dirs)
+    sel = None
+    if isinstance(E, EmbreeIds) and E._full is None:     # crop: faces whose projection overlaps the window
+        Vp = E._V.astype(np.float64) - np.asarray(centre, float)
+        ps, pu = (Vp @ s)[E._F], (Vp @ u)[E._F]
+        m = 1.0 / ppm
+        sel = np.flatnonzero((ps.max(1) >= -half_w - m) & (ps.min(1) <= half_w + m) & (pu.max(1) >= -half_h - m) & (pu.min(1) <= half_h + m))
+        if len(sel) > 0.6 * len(E._F):
+            sel = None
+    if sel is None:
+        prim, dist = E.cast(org, dirs)
+    else:
+        sub = EmbreeIds.__new__(EmbreeIds); sub._full = _scene(E._V[E._F[sel]]) if len(sel) else None
+        if len(sel):
+            prim, dist = sub.cast(org, dirs); prim = np.where(prim >= 0, sel[np.clip(prim, 0, None)], -1)
+        else:
+            prim = np.full(len(org), -1, np.int64)
     ids = prim.reshape(H, W)
     return ids, dict(d=d, s=s, u=u, centre=np.asarray(centre, float), half_w=half_w, half_h=half_h, ppm=ppm, W=W, H=H)
 

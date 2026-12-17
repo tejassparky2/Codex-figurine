@@ -49,7 +49,7 @@ def _fields(c, L, free, band, sigma, pairs=None, min_len=1.0, pin_mm=0.12):
         if len(e) == 0 or c.el[e].sum() < min_len:
             continue
         cand = np.flatnonzero((L == a) | (L == b))
-        d, _ = cKDTree(c.mid[e]).query(P.cent[cand], distance_upper_bound=band)
+        d, _ = cKDTree(c.mid[e]).query(P.cent[cand], distance_upper_bound=band, workers=-1)
         m = np.isfinite(d)
         idx, d = cand[m], d[m]
         if len(idx) < 8:
@@ -64,7 +64,7 @@ def _fields(c, L, free, band, sigma, pairs=None, min_len=1.0, pin_mm=0.12):
         pin = (~free[idx]) | (d > band * 0.85)
         ce = e[c.crease[e]]
         if len(ce):
-            pin |= np.isfinite(cKDTree(c.mid[ce]).query(P.cent[idx], distance_upper_bound=pin_mm)[0])
+            pin |= np.isfinite(cKDTree(c.mid[ce]).query(P.cent[idx], distance_upper_bound=pin_mm, workers=-1)[0])
         Aw = P.area[idx] * np.where(pin, 1e4, 1.0)
         M = (sparse.diags(Aw) + (sigma ** 2 / 2.0) * Lap).tocsr()
         x = speed.solve_spd(M, Aw * sd, x0=sd, maxiter=200, rtol=1e-5)

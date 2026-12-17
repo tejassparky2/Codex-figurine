@@ -55,7 +55,7 @@ def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, m
     rep = []
     spine = np.zeros(len(L), bool)
     if skeleton > 0 and len(eidx):                  # the middle line of every part stays (thin stripes, tips, lip corners are never eaten)
-        dany = np.minimum(cKDTree(mid[eidx]).query(P.cent)[0], 3.0)
+        dany = np.minimum(cKDTree(mid[eidx]).query(P.cent, distance_upper_bound=3.0, workers=-1)[0], 3.0)   # bound + all cores: same numbers, 2026-12-18
         from scipy.ndimage import maximum_filter
         q = np.floor((P.cent - P.cent.min(0)) / 0.35).astype(int)
         for k_ in np.unique(L):
@@ -70,7 +70,7 @@ def snap(P, free, reach=0.9, sigma=0.12, k0=0.6, mu=0.3, stay=0.5, pairs=None, m
         if len(e) == 0 or el[e].sum() < min_len:
             continue
         cand = np.flatnonzero((L == a) | (L == b))
-        d, _ = cKDTree(mid[e]).query(P.cent[cand], distance_upper_bound=reach * 1.3)
+        d, _ = cKDTree(mid[e]).query(P.cent[cand], distance_upper_bound=reach * 1.3, workers=-1)
         m = np.isfinite(d)
         idx, d = cand[m], d[m]
         n = len(idx)

@@ -783,3 +783,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 ~04:40: "Always replace with latest new files in website" -> scripts/publish_file.py (set = list + website in one step, check = every link is the newest file).
 - 2026-12-18 ~05:00: "That's good the faster it is the more you can check and fix and more better it will be" -> memory quality-first-then-speed: time saved goes into more checks.
 - 2026-12-18 ~05:05: "Yes quality first but speed also matters for better quality" -> same memory: keep speeding up slow steps, output unchanged.
+- 2026-12-18 ~04:20: "Ok now speed up the colour and fix rounds" -> docs/SPEED.md colour round table (~7 min -> 1 min 51 s a round, output identical).
+- 2026-12-18 ~05:15 (three men printing, pause at layer 166): "And copper swap would have came earlier after shoes only" -> last copper layer 161; pause was 4 layers later. Next files: colour-out pause on the first layer after the colour ends.

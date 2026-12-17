@@ -3925,3 +3925,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 
 ### 2026-12-18 ~04:40: website always on the newest file
 - NEW `scripts/publish_file.py` set/check. Check run: every linked file is the newest one in its folder; kylo + elf are linked but not on the website list (older orders). Old couple-bust "groom-and-bride" row (no file) is still on the website: the API cannot delete it; the owner deletes it.
+
+### 2026-12-18 ~05:40: colour round faster (owner: "Ok now speed up the colour and fix rounds")
+- Beach couple round timed + py-spy: computing 136 s -> 88 s, with checks + pictures ~7 min -> 1 min 51 s; outputs identical array by array. Changes: clay_snap, edge_cut, edge_lock (KD searches bounded + all cores), pipeline/conforming_cut (grid prefilter instead of a whole-mesh KD tree per cut), qa_az/render (window-only ray scene), quick_start.py (hero.sh = quick_render, kits still called Blender). Selftests 25/105/99/49/26/32 + round4 + spec PASS. Table: docs/SPEED.md.
+- Three men print: pause at layer 166 came at ~04:11 (alarm 04:09, ~2 min early). Owner: "copper swap would have came earlier after shoes only" -> last copper is layer 161 (25.8 mm, the shoes stand tall at -45 deg); the pause was 4 layers after. OPEN: pause planner should put a colour-out pause on the first layer after that colour's last layer (here 162, not 166).

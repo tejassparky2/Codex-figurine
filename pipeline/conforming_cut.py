@@ -84,7 +84,19 @@ def split(V, F, s, face_arrays, tmin=0.03, eps=EPS_SNAP, emin=EPS_EDGE, return_i
         # A cutoff greater than a weld-cell diagonal also covers a rigid
         # rotation or translation before the final 0.1-micron weld.
         probe = positions[active]
-        distance, _ = cKDTree(V).query(probe, distance_upper_bound=emin)
+        # only vertices in the 27 grid cells round a probe can lie within emin of it: build the tree on those
+        # (exactly the same answer as a tree on all of V, without building a 1-2 M point tree for every cut; 2026-12-18)
+        h = max(emin * 4, 1e-3)
+        qv = np.floor(V / h).astype(np.int64); qp = np.floor(probe / h).astype(np.int64)
+        lo = np.minimum(qv.min(0), qp.min(0) - 1); qv -= lo; qp -= lo; dim = np.maximum(qv.max(0), qp.max(0) + 1) + 1
+        kv = (qv[:, 0] * dim[1] + qv[:, 1]) * dim[2] + qv[:, 2]
+        off = np.array([[i, j, k] for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)])
+        qn = (qp[:, None, :] + off[None]).reshape(-1, 3)
+        kn = np.unique((qn[:, 0] * dim[1] + qn[:, 1]) * dim[2] + qn[:, 2])
+        near_v = np.flatnonzero(np.isin(kv, kn))
+        distance = np.full(len(probe), np.inf)
+        if len(near_v):
+            distance, _ = cKDTree(V[near_v]).query(probe, distance_upper_bound=emin, workers=-1)
         snap[active[np.isfinite(distance)]] = True
         distance, _ = cKDTree(probe).query(probe, k=2, distance_upper_bound=emin)
         snap[active[np.isfinite(distance[:, 1])]] = True

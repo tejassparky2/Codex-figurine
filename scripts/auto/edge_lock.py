@@ -232,7 +232,7 @@ def smooth_pairs(c, L, free, band, sigma, drift, min_len=1.0, pin_mm=0.12):
         pin = (~free[idx]) | (d > band * 0.85)
         ce = e[c.crease[e]]
         if len(ce):
-            pin |= np.isfinite(cKDTree(c.mid[ce]).query(P.cent[idx], distance_upper_bound=pin_mm)[0])
+            pin |= np.isfinite(cKDTree(c.mid[ce]).query(P.cent[idx], distance_upper_bound=pin_mm, workers=-1)[0])
         Aw = A * np.where(pin, 1e4, 1.0)
         M = sparse.diags(Aw) + (sigma ** 2 / 2.0) * Lap
         x, _ = cg(M, Aw * sd, x0=sd, maxiter=200, rtol=1e-5)
