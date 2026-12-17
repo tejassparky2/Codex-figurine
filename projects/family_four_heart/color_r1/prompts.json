@@ -1,0 +1,13 @@
+{"names": ["skin","black","white","brown","orange","red","blue","beige","denim","grey","pink"],
+ "labels": {
+  "skin": {"prompts": ["skin","face","hand","arm","leg","neck","ear"]},
+  "black": {"prompts": ["black hair","dark brown hair","eyebrow","black tank top","black bracelet"]},
+  "white": {"prompts": ["white shorts","white t-shirt","white sneaker","white shoe sole"]},
+  "brown": {"prompts": ["brown polo shirt","brown shirt"]},
+  "orange": {"prompts": ["orange t-shirt"]},
+  "red": {"prompts": ["red shorts"]},
+  "blue": {"prompts": ["blue eyeglasses"]},
+  "beige": {"prompts": ["beige handbag","beige bag strap"]},
+  "denim": {"prompts": ["light blue denim shorts"]},
+  "grey": {"prompts": ["gray shoe","gray clog"]},
+  "pink": {"prompts": ["pink clog","pink shoe"]}}}

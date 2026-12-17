@@ -12,9 +12,19 @@ Open: height (130/150/180), Tripo sign-in, base text (heart only?).
 ## Model (2026-12-17, owner: "urgent order remove base as we will be doing it seperate and make model")
 The sent art = the approved art with our base pasted under it, so the base-free original was used (local upscale, `art/tripo_input.png`).
 Tripo 53b70b51-5cac-4924-ae0a-71828875690f (H3.5 Ultra, 2 M, 4K, remove lighting, 70 credits, 150 -> 80). GLB sha1 8ac44a96...,
-1,960,658 faces, watertight, 1 body, 111.0 x 58.1 x 150.0 mm (150 mm assumed, owner has not said). Soles 72 % on the floor (0.1 mm cut).
+1,960,658 faces, watertight, 1 body, 111.0 x 58.1 x 150.0 mm (150 mm: owner 2026-12-17). Soles 72 % on the floor (0.1 mm cut).
 Looked at 4 sides, 4 heads at 0/+-35, hands, shoes (`color_r1/tools/look0.py`): no fault found; a free Tripo retry is still there.
 Plan (`color_r1/tools/p0_plan.py`, rough texture labels, NOT pause_plan): one piece has 7 colours at one height (48-66 mm upright,
 36-60 mm at -45), so no 4-head plan with the art's colours. Per person: 4 or fewer at every height, 1-2 changes each (estimate).
 Owner decides: split by person, or one piece in skin / white / black / orange (polo black, shorts orange, bag white).
 No spool: hot pink (Pink is pale), dark grey (Simply Silver). Mom's and girl's hair: black or Dark Brown.
+
+## Colour round 1 (2026-12-17, 150 mm, full art colours, waiting for the owner's OK)
+- Body: `scripts/auto/partmap.py` (color_r1/prompts.json) -> `tools/b1_body.py` (each colour only in its garment's zone; Tripo's red shoe lining, yellow
+  clog stripe and salmon sole removed) -> `work/b1.npz`.
+- Faces and edges: `cd color_r1/tools; bash run_tail.sh` (about 2 min): `f2_design.py` (eyes on the clay eyeball, brows on the clay pad, rim) ->
+  `f3_apply.py` -> `h1_details.py` (hoops beige by clay thickness, islands) -> `clay_snap.py` -> `g1_strap.py` (strap edge from the clay height,
+  skin slivers closed) -> `edge_cut.py` -> `work/final_r1.npz` (1,988,360 faces, 0 open edges). Pictures: `hero.sh` (ONE studio4 call = 4 sides).
+- Read on the clay because the texture was wrong: rim corner at the nose (skin in the texture), girl's far eye opening and near brow, strap edge (0.7 mm off).
+- Differs from the art: polo Dark Brown (art olive brown), clogs Pink (art hot pink), boy's yellow clog stripe left white, hoops and buckle in the bag's beige (art gold), hair black.
+- Not done: autocheck / colour_cleanup / gate, fragile check, soles, pause plan. Split by person or one piece: owner has not answered.

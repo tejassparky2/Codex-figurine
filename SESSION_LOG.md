@@ -3698,3 +3698,9 @@ Final saint = `color_v3/work/edge/box_final.npz`. Next: print file (chain.sh, fr
 - Base `base/ThreeMen-Base-HappyBirthdayDad-A1.3mf`: 117 x 66 x 15, 85 min, Bambu warning empty.
 - `deepen_frame.py` got `--depth-level / --level-run / --level-ends` (default off): deep rims only where they run level. Glasses 0.9 -> 2.05 mm2 (under the 2.7 target; thicker arm showed through the lens).
 - New job tools to reuse: `ready/d1_light.py` (fewer faces away from colour edges) + `weld_safe.py` after it; `color_r1/tools/sweep.py` (B4 sheets). Next: owner prints; nothing printed or opened by hand yet.
+
+## 2026-12-17 Family of 4 (`projects/family_four_heart`): colour round 1 sent
+- partmap body + clay-traced faces (tools copied from birthday_dad_three_men), 11 art colours, 0 open edges. Chain and numbers: the job README.
+- Learnt: `clay_snap.py --zone --pairs` changed 0 faces on the strap (reason not found); a top-hat height map from a 20 deg camera gave the strap edge (13.7 mm2 spill removed).
+  Far eye of a turned head: the sphere fit fails (R 1.3 instead of 3.8 mm) -> trace the opening on the clay. `studio4.py` renders all 4 sides per call: never loop it.
+- Waiting: owner's OK on the colours, and split by person or one piece (7 colours at one height as one piece). No print files before that.
