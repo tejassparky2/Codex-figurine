@@ -3742,3 +3742,10 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-17 Aeternum clock: 3D display model matched to the customer's picture
 - Owner: "Send that clock model render", then "Now match with this 1:1". Camera solved from the hour marks, traced, rebuilt in Blender, rendered at the same view + front + side. Edges: median 2.0 px, 82 % within 5 px at 1500 px width.
 - Sent: side by side, same view, front, side. Not printable yet; the list of what must change is in projects/clock_aeternum_quote/README.md. NEXT: customer's yes, then a printable version + new slice for the price.
+
+## 2026-12-17 kick girl (new urgent order): model made, coloured, pictures sent
+- Owner: "Make 3d model this 1 urgent order", "Add that nose piercing", "Any other filament closest match for render hair color?". Job: projects/martial_girl_kick/README.md (70 Tripo credits, 760 left).
+- Tripo gave 6 digits on the raised hand, hidden at the back: removed. Nose stud added as a white dome. Leak sheets found 5 spots the front picture hid; all fixed.
+- Hair: Dark Brown is the nearest spool by measurement (dE 9.6 / 5.4), Black is next.
+- 5 colours, 1 stop (Yellow -> Black) upright or tilted. NEXT: owner's OK on colours + size (130 / 150 / 180), then sole cut, fragile check, print file.
+- Clock: on white, 4 sides + angle, sent for the customer (dark wall version refused: looked like an edited photo). Kick girl skin = Matte Beige (owner).

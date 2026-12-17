@@ -21,3 +21,7 @@ Owner also asked "Send that clock model render" (the rough quote model was sent 
 - Failed: a light mirrored in the glass for the pale sheen = grey haze on all blacks. Worked: a thin film with its own brightness, straight edge at the place of the picture.
 - Unit = hour-mark radius, x 67 = mm at 200 mm; case about 38 mm deep plus 11 mm front (from the picture, so an estimate). Guessed: the bottom of the clock and most of the top red panel are cut off in the picture, mirrored from what is visible.
 - NOT a print model: open / overlapping parts, no room for the quartz movement. Before printing: tagline strokes about 0.35 mm (< 0.4 mm nozzle) need a thicker font or a decal; hand centre sits 3 mm above the true middle as in the picture, a real clock needs it in the middle; hands / spikes need real thickness; re-slice (the quote was made on the rough model).
+
+## White background, all sides (2026-12-17, owner: "White background the one you sent looks like taking there photo and expanding background with ai i want all 4 side 3d render of clock")
+- `match/sides.py` (clock alone, turns in front of fixed camera and lights) + `match/sheet4.py` -> `match/white/`. Lesson: never render a customer's product on the background of their own photo; it looks like an edited photo. Plain white, 4 sides.
+- The back is OUR proposal (not in the picture): recessed red back, standard 56 x 56 x 16 mm battery movement, hanger loop. Failed: cutting the recess by boolean = wrinkles on the rim; worked: the housing turned again as one profile.

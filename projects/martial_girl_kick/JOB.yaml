@@ -1,0 +1,19 @@
+# JOB.yaml - one spec per job.  No customer names here: job ids only.
+job: martial_girl_kick
+product: figure
+style: pixar
+height_mm: 150.0          # NOT confirmed by the owner (asked 2026-12-17); 150 as the last two orders
+approved: approved/kick_girl_art.png
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
+palette: {skin: Matte Beige, hair: Dark Brown, white: Pure White, black: Black, yellow: Yellow}
+people:
+  - id: girl
+    objects: {skin: skin, hair: hair, brows: black, eyes: {style: pixar}, mouth: {teeth: true},
+      garments: [{name: tee, colour: white}, {name: trousers, colour: white}, {name: belt, colour: yellow}, {name: wristband_up, colour: black}, {name: wristband_floor, colour: white}]}
+base: {text: [], heart: false, flat_top: true}   # round plate in the art; made separately, text not given
+soles: {max_cut_mm: 1.5}
+parts: {island_share: 0.05}
+measured: {}
+files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
+decisions:
+  - "2026-12-17 owner: 'Make 3d model this 1 urgent order' (art sent with it = approval of the art and one Tripo run)"
