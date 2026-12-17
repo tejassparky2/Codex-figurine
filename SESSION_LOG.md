@@ -3798,3 +3798,11 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - 145 checks + lint + APK checks pass. Seen on a pretend phone (Google emulator, owner said yes): update from v1.0, locked ring, snooze, restart, real link taps, widget, large text. NOT tested: voice and loudness (no speaker there), Chrome and Samsung rules: only on his phone.
 - FIXED on the way: pop-up over the ring screen, countdown over the spool, long names over each other at large text, text under the phone's clock.
 - NEXT: owner installs v2.0 over v1.0; website session builds the button from the link format.
+
+### 2026-12-17 night: family of 4 v2 print files (waiting for the owner's OK), pauses without head numbers
+- Family of 4: leaks, brows, hair tips repaired; joints hidden from the front; boy rims + mom's strap thickened from behind; dad's torn sleeve end rebuilt (`leak/hem.py`).
+  4 files `Family4-*-READY-v2.3mf`: verify, check_ready, fragile gate on slices, glue_fit PASS; paint read back 0 wrong triangles. 28.5 h, 6 pauses. v1 files renamed HOLD. Pictures sent.
+- OWNER RULE: pauses = layer + colour out -> in + time, NEVER a toolhead number (he maps colours in the slicer). Website and alarm app sessions told; print notes of saint, Krishna, kick girl, three men now start with that list.
+- Krishna's approved v4 first pause is layer 378 (older notes said 330).
+- Head-shaped AirPods holder (customer's own file): given to the clock session: recolour to our Light Blue PLA only, white pictures. No PETG (owner).
+- NEXT: owner's OK -> `docs/print_files.json` + website state ready; base texts from the website (asked the website session for `baseText`).

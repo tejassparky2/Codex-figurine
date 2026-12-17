@@ -1,3 +1,6 @@
+PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
+  layer 397 (63.5 mm, 10 h 44 min): Red out, Black in
+
 STATUS 2026-12-16 evening
  Serpent-seat-150mm-U1-upright-READY.3mf = NEW file, smooth colour edges, same shape and supports: 12 h 32 min, 186.4 g, 0 stops.  check_ready + verify_3mf PASS.  Old one: ...-v1-HOLD.
  Saint-150mm-U1-tilt45-glue-READY.3mf = NEW file 2026-12-16 ~20:30, customer approved (hand mudra, orange line on the chest, box-shaped namam on the right arm): 11 h 12 min, 127.5 g, 1 stop.

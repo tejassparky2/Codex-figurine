@@ -1,3 +1,6 @@
+PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
+  layer 520 (83.2 mm, 15 h 04 min): Yellow out, Black in
+
 Kick girl, 180 mm, one piece (Pixar). Snapmaker U1. Owner 2026-12-17: "Looks for any leaks any uncolored edges size 180mm".
 FIGURE  KickGirl-180mm-U1-tilt45-READY.3mf
   Tilt -45 deg about X (face up). 190.6 x 91.8 x 178 mm (on the plate 190.6 x 157.5 x 158.4 high).

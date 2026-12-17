@@ -56,3 +56,15 @@ boy: `deepen_frame.py --label 6 --seed -38 -19.2 92 --box -51 -23 -22 -10 82.5 9
 - Failed: glasses arm thickened to 1.65 mm showed a blue nub in the lens from the front: its inner part is painted skin.
 - Glasses: rims 0.98 -> 1.95 mm deep (level stretches to the face), arms 1.2 -> 2.0 mm2; gate 55/59 % joined, 0.7 mm2 -> 100 % joined.
 - basekit: `text: []` + `heart: true` now gives a plaque with one centred heart (was: plain base, heart silently dropped).
+
+## v2 print files (2026-12-17 night): leaks, hidden joints, strength. Waiting for the owner's OK
+Order: `leak/f_{boy,dad,mom,girl}.py` -> `leak/back.py` (boy rims, mom strap) -> `leak/hem.py` (dad's sleeve end) -> `leak/jit.py` -> `leak/mark.py` -> `ready/parts4/` ->
+`ready/fit.sh` -> `ready/r2_ready.sh NAME Nice` -> `fragile_gate.py --gcode-dir` -> `ready/readback.py` -> `studio_white.py` (HERO_BOUNCE=0) + `leak/white.py`.
+- Worked: `capfill` (glue faces take the part's own colour walked over the mesh from the rim): no coloured line from the front even with a 0.3 mm joint.
+- Worked: `hem.py`: the cut had left a ragged bite (2 x 2 mm) in dad's sleeve in open front view. A smooth slab joined to dad, the same slab + 0.12 mm taken out of mom.
+  Only the white studio render showed it; the leak sheet per part could not (it needs the glued pair). Look at joints on the GLUED model.
+- Worked: `back.py` thickens thin parts from behind within their own front outline: boy rims 1.2 -> 2.0-2.3 mm2, mom's strap 0.53 -> 2.0 mm2.
+- Failed: capfill by nearest point (mixed colours on the bag); strap backing with a join (lumpy from the side); `weld_safe` refused mom (2 plate-degenerate
+  triangles from the boolean) -> `jit.py` (corners < 3 um pushed 6 um apart) fixed it in 4 passes; glue_fit said FAIL 0.855 mm until the new hem's hidden faces
+  were marked as glue (`mark.py`): false alarm, the real gap is 0.02-0.12 mm.
+- White shorts still catch a little orange/red bounce in the render (studio_white.py has no HERO_BOUNCE switch): light, not paint (read back: 0 wrong triangles).

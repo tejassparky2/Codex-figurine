@@ -1,3 +1,6 @@
+PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
+  layer 250 (40.0 mm, 4 h 56 min): Rust Copper out, Pure White in
+
 Three men, 150 mm, one piece (Pixar). Owner OK on colours 2026-12-17 ("Yes do rest"). Snapmaker U1.
 
 FIGURE  ThreeMen-150mm-U1-tilt45-READY-v2.3mf   (2026-12-17 16:35; the first file without "v2" is WITHDRAWN: weak glasses, bare edges)

@@ -93,4 +93,4 @@
 - [Open print file from website](open-print-file-from-website.md) — send/list/link a print file ONLY when finished AND owner-approved, never one still being fixed (2026-12-17); tracker in website admin; list = docs/print_files.json
 - [Quick Pixar recipe](quick-pixar-recipe.md) — EVERY Pixar colour job: scripts/quick_start.py + docs/QUICK_PIXAR_RECIPE.md (owner 2026-12-17: "quick and good"; first pictures in 22-37 min)
 - ["Make print file" = the whole chain](make-print-file-means.md) — owner 2026-12-17: leak + bare-edge fixes, fragile fixes, strong to ship, our settings, support paint, checks; pictures first, file after his OK
-- [Pause alarm = pause time](pause-alarm-at-pause-time.md) — say the exact pause time, never 10 min early; website page + print bot too (owner 2026-12-17)
+- [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in; never early, NEVER a toolhead number (he maps colours himself); website, alarm, bot, notes (owner 2026-12-17)

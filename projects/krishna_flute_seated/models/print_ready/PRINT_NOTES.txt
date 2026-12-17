@@ -1,3 +1,8 @@
+PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
+  layer 378 (60.48 mm, 10 h 38 min): Yellow out, Black in
+  layer 485 (77.62 mm, 13 h 17 min): Grass Green out, Pure White in
+  layer 622 (99.54 mm, 16 h 03 min): Pure White out, Grass Green in
+
 READY-v4 (2026-12-17 evening) = Krishna-130mm-U1-straight-READY-v4.3mf   OWNER OK 2026-12-17 ~21:15 ("Yes send the file"), file sent
  Full chain ("make print file" rule): leak sheet -> fixes -> strength -> slice.  Same shape, place, supports, blockers and heads as READY-3 (= v3-HOLD, do not print it).
  Colour fixed: upper lashes and brow tops were bare; white ran over the lower lid; belt was half green, now all yellow; green cloth edge at the knee was torn;
