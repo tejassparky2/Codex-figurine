@@ -34,3 +34,8 @@ inward) -> `fig.py soles` -> `d1_light.py s1 d1 2000000` -> `scripts/weld_safe.p
 - Failed: `compact_paint.py` removes nothing on this mesh (no coplanar stars). Collapse alone left 6 doubled edges in the 3MF: `weld_safe.py` fixed them.
 - autocheck: 376 findings, the big ones looked at and false (grey/black trousers overlap, brows, glasses, belts).
 - Necks: smallest cut 173 mm2 (right man), so only the solid band was added.
+
+## Right man's trousers: dark grey in the art, Simply Silver in our file (owner 2026-12-17: "But 3rd one has different pant right")
+No dark grey on the shelf list. Measured on `ready/parts/threemen.npz` at -45 deg: trousers 4.4-68.7 mm, dad's grey hair 84.2-116.1 mm.
+So a dark grey spool still prints as ONE piece: T3 Dark Grey -> Simply Silver with one more pause near 76 mm (any height 69.0-83.9);
+the two belt buckles (17 mm2) then print dark grey. Waiting for the owner: dark grey spool, or keep silver. READY file unchanged.

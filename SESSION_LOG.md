@@ -3728,3 +3728,4 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-17 three men: one piece stays (owner asked "split or minimal possible")
 - One piece, 1 pause at 39.97 mm, 17 h 45, is the minimum: at -45 deg never more than 4 colours at one height. READY file re-verified (PASS, M600 in place), nothing rebuilt.
 - Next: owner prints. U1 order advised: family of 4 and three men (both urgent) after the saint; bases on the A1.
+- Owner then: "But 3rd one has different pant right". True: art trousers are dark grey, our file prints Simply Silver (no dark grey on the shelf list). Dark grey spool = same one piece + 2nd pause near 76 mm (T3 -> Simply Silver). Asked which; nothing rebuilt.
