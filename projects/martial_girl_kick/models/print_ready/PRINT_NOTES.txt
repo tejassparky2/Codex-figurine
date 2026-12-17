@@ -16,3 +16,7 @@ Checks run: verify_3mf PASS (watertight, 1 figure, 4 paint codes); check_ready P
   heights) looked at: clean; fragile gate on the sliced file PASS (9 thin features, 0 failing, no support touches them); solid spots proved in the G-code.
   Smallest sections: neck ~970 mm2, floor wrist 172, raised wrist 155, raised ankle 190, standing ankle 242 mm2.
 NOT checked: not opened by hand in Orca; nothing printed yet. The belt ends at her back (it does not go round), as in the model.
+
+BASE: KickGirl-RoundBase-180mm-A1.3mf (Bambu A1, owner OK 2026-12-17 ~23:00)
+Round, 180 mm across, 15 mm tall. Black + Pure White. 0.20 mm layers, no supports, no pauses, 4 h 52 min, 132 g black + 12 g white.
+Print flat as it opens. Glue the hand and the foot into the shallow pockets on top, text to the front.

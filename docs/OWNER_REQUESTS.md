@@ -743,3 +743,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 ~22:20: "What price to quote of 2 piece of it?" / "Say me price to quote quick" -> AirPods head x2: Rs 2,800 incl. courier (floor 2,200), single Rs 1,600. Slice: 96 g + 6.6 h each (A1, 0.16 mm). Machine Rs 50/h is our assumption.
 - 2026-12-17 ~22:20: "For kick girl the need round base as in reference image" -> round disc base with his text round the front edge.
 - 2026-12-17 ~22:50 (kick girl base): "Leave little space as in photo" -> disc 150 -> 180 mm, picture sent, waiting for OK. A round base copies the space in the reference picture, not the smallest circle.
+- 2026-12-17 ~23:00: "Base ok, send kick girl base print file" -> KickGirl-RoundBase-180mm-A1.3mf sent; website = ready.
