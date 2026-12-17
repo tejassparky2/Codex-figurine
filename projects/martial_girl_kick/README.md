@@ -29,3 +29,4 @@ A1, 0.20 mm: 237 min, black 96.4 g, white 11.0 g. Bambu warning empty, verify PA
 - Failed: letters cut flush to the disc before the union: 77 doubled edges; simplify: 9 bodies. Letters reaching 1 mm into the disc: clean.
 - 2026-12-17 ~22:50, owner on the 150 mm disc: "Leave little space as in photo" -> `--rim 18.5` = 180 mm disc (the photo's disc is 1.29 x the hand-to-foot width). CURRENT file. A1 0.20 mm: 292 min, black 132.4 g, white 12.4 g, warning empty, verify PASS, tips at 24.9 deg. The 150 mm version is in base/old_round150/.
 - 2026-12-17 ~23:00 owner: "Base ok" -> file sent: models/print_ready/KickGirl-RoundBase-180mm-A1.3mf.
+- 2026-12-18 00:39: started on the A1 ("started") with the stock 0.16 preset (our 0.20 / arachne / thin-wall settings were reset in Bambu Studio): 5 h 06, black 143.6 g, white 12.3 g. Both variants sliced and the letters unrolled from the G-code: every letter complete.
