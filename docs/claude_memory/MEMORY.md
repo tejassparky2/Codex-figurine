@@ -103,3 +103,4 @@
 - [Base text = website, never ask](base-text-from-website.md) — website orders tab base texts are always correct; build bases straight away (owner 2026-12-18)
 - [Profile before speed work](profile-before-speedup.md) — time the WHOLE chain + cProfile first; the real slowness was 100 MB mesh text I/O, not maths (2026-12-18, 260 s -> 114 s)
 - [Website = newest file](website-latest-files.md) — every sent file: scripts/publish_file.py set KEY FILE (list + website in one step), then check; old versions to old/ (owner 2026-12-18)
+- [Pauses in his awake hours](pause-in-wake-hours.md) — choose the pause layer inside the colour window so the clock time is when he is awake; tell start time if none fits (owner 2026-12-18)
