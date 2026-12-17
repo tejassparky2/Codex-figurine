@@ -102,3 +102,4 @@
 - [Strong jewel, hidden](strong-jewel-hidden.md) — hanging earrings: strength only behind (a6_keel.py), never a visible block, never lean it back; front exactly like the art (owner 2026-12-18)
 - [Base text = website, never ask](base-text-from-website.md) — website orders tab base texts are always correct; build bases straight away (owner 2026-12-18)
 - [Profile before speed work](profile-before-speedup.md) — time the WHOLE chain + cProfile first; the real slowness was 100 MB mesh text I/O, not maths (2026-12-18, 260 s -> 114 s)
+- [Website = newest file](website-latest-files.md) — every sent file: scripts/publish_file.py set KEY FILE (list + website in one step), then check; old versions to old/ (owner 2026-12-18)

@@ -3922,3 +3922,6 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 
 ### 2026-12-18 ~04:30: three bases (Krishna, couple bust, beach couple)
 - Website texts used as they are (owner rule). basekit now draws emojis as clean shapes: crown -> gold crown, heart -> red heart (a font emoji looked wrong on the kurta plaque). NEW `scripts/base_show.py` (figure standing on its base, quick_render). A1 files Bambu Success, warning empty, verify PASS, selftest_build 49/49. Sent; website + print_files.json = ready. Details: projects/couple_bust_glasses_saree/base/README.md.
+
+### 2026-12-18 ~04:40: website always on the newest file
+- NEW `scripts/publish_file.py` set/check. Check run: every linked file is the newest one in its folder; kylo + elf are linked but not on the website list (older orders). Old couple-bust "groom-and-bride" row (no file) is still on the website: the API cannot delete it; the owner deletes it.

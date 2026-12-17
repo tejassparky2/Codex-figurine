@@ -780,3 +780,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 ~03:00: "Make sure it glues perfectly" -> exact way-in test + bride v2.
 - 2026-12-18 ~03:00: "What's taking so long?" (slow glue cut, 15 min) and "See what all we use and what all we can sepeed amd do better like we replaced blender with our own engine which we had done before" -> docs/SPEED.md, fast3mf.py, ready_checks.py.
 - 2026-12-18 ~03:50: "All base text from website are always correct don't ask the bride use orange" -> bases built from the website text without asking; bust bride blouse = shelf Orange.
+- 2026-12-18 ~04:40: "Always replace with latest new files in website" -> scripts/publish_file.py (set = list + website in one step, check = every link is the newest file).
