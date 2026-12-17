@@ -7,94 +7,146 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 
+import java.util.Collection;
 import java.util.List;
 
-/** The alarm list on the phone: every change is saved and given to Android's alarm clock at once. */
+/** The alarm list on the phone: every change is saved, given to Android's alarm clock and shown on the widget. */
 final class Alarms {
-    static final String TEST_ID = "_test"; // links cannot use this id
+    static final String TEST_ID = AlarmBook.TEST_ID;
     private static final String KEY = "book";
 
     private Alarms() {}
 
-    private static SharedPreferences prefs(Context c) {
+    static SharedPreferences prefs(Context c) {
         // readable before the first unlock after a restart
         return c.createDeviceProtectedStorageContext().getSharedPreferences("alarms", Context.MODE_PRIVATE);
     }
 
-    private static AlarmBook load(Context c) { return AlarmBook.load(prefs(c).getString(KEY, "")); }
+    static synchronized AlarmBook book(Context c) { return AlarmBook.load(prefs(c).getString(KEY, "")); }
 
-    private static void save(Context c, AlarmBook b) { prefs(c).edit().putString(KEY, b.save()).commit(); }
+    private static void save(Context c, AlarmBook b) {
+        prefs(c).edit().putString(KEY, b.save()).commit();
+        NextWidget.refresh(c, b);
+    }
 
-    static synchronized List<AlarmBook.Entry> all(Context c) { return load(c).all(); }
+    static boolean hasRoom(Context c, Collection<AlarmBook.Entry> more) { return book(c).hasRoom(more); }
 
-    static synchronized AlarmBook.Entry get(Context c, String id) { return load(c).get(id); }
-
-    static synchronized boolean isFull(Context c, String id) { return load(c).isFull(id); }
-
-    static AlarmBook.Entry set(Context c, String id, long at, String text) {
+    static AlarmBook.Entry set(Context c, AlarmBook.Entry e) {
         AlarmBook.Entry old;
         synchronized (Alarms.class) {
-            AlarmBook b = load(c);
-            old = b.set(id, at, text);
-            save(c, b);
+            AlarmBook b = book(c);
+            old = b.set(e, System.currentTimeMillis());
             try {
-                book(c, b.get(id));
+                clock(c, e);
             } catch (SecurityException notAllowed) { // do not list an alarm that cannot ring
-                b.remove(id);
+                b.remove(e.id);
                 save(c, b);
                 throw notAllowed;
             }
+            save(c, b);
         }
-        RingService.drop(id); // a moved alarm that is ringing goes quiet
+        RingService.drop(e.id); // a moved alarm that is ringing goes quiet
         return old;
     }
 
-    static AlarmBook.Entry remove(Context c, String id) {
-        AlarmBook.Entry old;
+    static void plan(Context c, String print, List<AlarmBook.Entry> list) {
         synchronized (Alarms.class) {
-            AlarmBook b = load(c);
-            old = b.remove(id);
+            AlarmBook b = book(c);
+            List<AlarmBook.Entry> before = b.coming();
+            b.plan(print, list, System.currentTimeMillis());
+            for (AlarmBook.Entry e : before) if (b.get(e.id) == null) manager(c).cancel(pending(c, e.id));
             save(c, b);
+            for (AlarmBook.Entry e : list) clock(c, e);
+        }
+        for (String id : RingService.ringingIds()) if (AlarmBook.group(id).equals(print)) RingService.drop(id);
+    }
+
+    static List<AlarmBook.Entry> cancel(Context c, String id) {
+        List<AlarmBook.Entry> gone;
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            gone = b.cancel(id);
+            for (AlarmBook.Entry e : gone) manager(c).cancel(pending(c, e.id));
+            save(c, b);
+        }
+        for (AlarmBook.Entry e : gone) RingService.drop(e.id);
+        return gone;
+    }
+
+    static void remove(Context c, String id) {
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            b.remove(id);
             manager(c).cancel(pending(c, id));
+            save(c, b);
         }
         RingService.drop(id);
-        return old;
+    }
+
+    static void stop(Context c, String id) {
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            b.stop(id);
+            manager(c).cancel(pending(c, id));
+            save(c, b);
+        }
+        RingService.drop(id);
+    }
+
+    static synchronized long resumed(Context c, String id) {
+        AlarmBook b = book(c);
+        long waited = b.resumed(id, System.currentTimeMillis());
+        save(c, b);
+        clockAll(c, b);
+        return waited;
+    }
+
+    static synchronized boolean shift(Context c, String id, long by) {
+        AlarmBook b = book(c);
+        if (!b.shift(id, by, System.currentTimeMillis())) return false;
+        save(c, b);
+        clockAll(c, b);
+        return true;
     }
 
     static synchronized AlarmBook.Entry fired(Context c, String id) {
-        AlarmBook b = load(c);
+        AlarmBook b = book(c);
         AlarmBook.Entry e = b.fired(id, System.currentTimeMillis());
         if (e != null) {
+            if (e.next > 0) clock(c, e);
             save(c, b);
-            if (e.next > 0) book(c, e);
         }
         return e;
     }
 
     static synchronized void snooze(Context c, String id) {
-        AlarmBook b = load(c);
+        AlarmBook b = book(c);
         AlarmBook.Entry e = b.snooze(id, System.currentTimeMillis());
-        if (e != null) { save(c, b); book(c, e); }
+        if (e != null) { clock(c, e); save(c, b); }
     }
 
     static synchronized AlarmBook.Entry ringEnded(Context c, String id) {
-        AlarmBook b = load(c);
+        AlarmBook b = book(c);
         AlarmBook.Entry missed = b.ringEnded(id);
         save(c, b);
         return missed;
     }
 
     static synchronized void restore(Context c) {
-        AlarmBook b = load(c);
+        AlarmBook b = book(c);
         List<AlarmBook.Entry> missed = b.restore(System.currentTimeMillis(), RingService.ringingIds());
         save(c, b);
-        for (AlarmBook.Entry e : b.all()) if (e.next > 0) book(c, e);
         for (AlarmBook.Entry e : missed) Notes.missed(c, e);
+        clockAll(c, b);
+    }
+
+    private static void clockAll(Context c, AlarmBook b) {
+        for (AlarmBook.Entry e : b.coming()) if (e.next > 0) clock(c, e);
     }
 
     private static AlarmManager manager(Context c) { return c.getSystemService(AlarmManager.class); }
 
-    private static void book(Context c, AlarmBook.Entry e) {
+    private static void clock(Context c, AlarmBook.Entry e) {
         PendingIntent show = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         manager(c).setAlarmClock(new AlarmManager.AlarmClockInfo(e.next, show), pending(c, e.id));
     }

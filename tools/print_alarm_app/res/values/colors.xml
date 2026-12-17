@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#F4F5F7</color>
+    <color name="bg">#ECEDEF</color>
     <color name="card">#FFFFFF</color>
-    <color name="ink">#14181F</color>
-    <color name="soft">#59616E</color>
-    <color name="accent">#B8420B</color>
-    <color name="on_accent">#FFFFFF</color>
-    <color name="ring_bg">#10141B</color>
-    <color name="ring_ink">#FFFFFF</color>
-    <color name="ring_soft">#B4BCC8</color>
-    <color name="ring_accent">#FF9D4D</color>
-    <color name="ring_on_accent">#1A0E04</color>
+    <color name="raised">#E3E5E9</color>
+    <color name="ink">#15171C</color>
+    <color name="soft">#565C68</color>
+    <color name="line">#CDD1D8</color>
+    <color name="main">#15171C</color>
+    <color name="on_main">#FFFFFF</color>
+    <color name="warn">#8A4B00</color>
+    <color name="warn_bg">#FFE9C7</color>
+    <color name="danger">#B3261E</color>
+    <color name="plate">#DADDE3</color>
+    <color name="plate_edge">#AEB4BF</color>
+    <color name="plate_hole">#F6F7F9</color>
+    <color name="ring_plain">#23272F</color>
+    <color name="controls">#0B0C0F</color>
+    <color name="controls_soft">#262A32</color>
+    <color name="controls_ink">#FFFFFF</color>
+    <color name="controls_ink_soft">#B9BFCA</color>
     <color name="ripple">#33808080</color>
-    <color name="icon_bg">#1B2230</color>
+    <color name="icon_bg">#15171C</color>
 </resources>

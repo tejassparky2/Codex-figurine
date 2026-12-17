@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingTop="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <ImageButton android:id="@+id/back" style="@style/Btn.Icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/back" android:src="@drawable/ic_back" />
+                <TextView style="@style/Title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="4dp" android:text="@string/settings" />
+            </LinearLayout>
+            <TextView android:id="@+id/checks_title" style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:paddingStart="8dp" android:paddingEnd="8dp" />
+            <LinearLayout android:id="@+id/checks" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+            <TextView style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="@string/sound" />
+            <LinearLayout android:id="@+id/sounds" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+                <TextView style="@style/Strong" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:background="@drawable/choice" android:clickable="true" android:focusable="true" android:gravity="center" android:minHeight="56dp" android:textColor="@color/choice_text" />
+                <TextView style="@style/Strong" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:background="@drawable/choice" android:clickable="true" android:focusable="true" android:gravity="center" android:minHeight="56dp" android:textColor="@color/choice_text" />
+                <TextView style="@style/Strong" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="0dp" android:background="@drawable/choice" android:clickable="true" android:focusable="true" android:gravity="center" android:minHeight="56dp" android:textColor="@color/choice_text" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card" android:orientation="vertical" android:padding="18dp">
+                <Switch android:id="@+id/voice" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:minHeight="48dp" android:text="@string/voice" android:textColor="@color/ink" android:textSize="18sp" />
+                <TextView style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/voice_about" />
+            </LinearLayout>
+            <Button android:id="@+id/test" style="@style/Btn.Main" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:minHeight="64dp" android:text="@string/test" />
+            <Button android:id="@+id/widget" style="@style/Btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:minHeight="64dp" android:text="@string/widget_add" />
+        </LinearLayout>
+        <FrameLayout android:id="@+id/end" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="32dp" />
+    </LinearLayout>
+</ScrollView>

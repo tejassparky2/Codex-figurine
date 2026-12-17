@@ -15,15 +15,21 @@ final class When {
     static String day(Context c, long t) {
         if (DateUtils.isToday(t)) return c.getString(R.string.today);
         if (DateUtils.isToday(t - DateUtils.DAY_IN_MILLIS)) return c.getString(R.string.tomorrow);
+        if (DateUtils.isToday(t + DateUtils.DAY_IN_MILLIS)) return c.getString(R.string.yesterday);
         return DateFormat.format("EEE d MMM", t).toString();
     }
 
     /** "in 2 h 41 min" */
-    static String left(long t, long now) {
-        long s = Math.max(0, (t - now + 999) / 1000);
-        if (s < 60) return "in " + s + " s";
+    static String left(long t, long now) { return "in " + span(t - now); }
+
+    /** "2 h 41 min", "41 min", "35 s". Rounded up, so a countdown never says 0 too early. */
+    static String span(long ms) {
+        long s = Math.max(0, (ms + 999) / 1000);
+        if (s < 60) return s + " s";
         long m = (s + 59) / 60;
-        if (m < 60) return "in " + m + " min";
-        return "in " + m / 60 + " h " + m % 60 + " min";
+        return m < 60 ? m + " min" : m / 60 + " h " + m % 60 + " min";
     }
+
+    /** A time that is over, to the nearest minute: "12 min". */
+    static String about(long ms) { return span(ms < 60_000 ? ms : (ms + 30_000) / 60_000 * 60_000); }
 }

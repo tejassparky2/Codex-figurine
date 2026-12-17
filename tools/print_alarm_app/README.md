@@ -7,42 +7,55 @@ rings by itself. Plain Java, no libraries, no trackers, **no internet permission
 ## The link (for the website)
 
 ```
-yours3dalarm://set?id=<id>&at=<time>&text=<text>
-yours3dalarm://cancel?id=<id>
+yours3dalarm://plan?id=<print>&job=<name>&start=<time>&p1=<pause>&p2=<pause>...   all pauses of a print, one tap
+yours3dalarm://set?id=<print>/<n>&at=<time>&from=<spool>&to=<spool>&job=&layer=&start=   one pause
+yours3dalarm://cancel?id=<print or print/n>
 ```
 
 | Field | Rule |
 |---|---|
-| `id` | One per pause and always the same for that pause, e.g. `saint/figure/1`. Letters, digits and `. _ : / -`, up to 80, starts with a letter or digit. **The same id replaces the old alarm**: this is how a moved pause works. |
-| `at` | The pause time itself, never earlier. Epoch **milliseconds** (13 digits), or ISO time with a zone (`2026-12-17T23:25:00+05:30`, `...Z`). Not seconds, not a time without a zone. In the future, at most 7 days ahead. |
-| `text` | Plain text, one line, cut at 120 characters, e.g. `Saint: Red to Black, head 3, layer 397`. |
+| `id` | Always the same for that print / pause, e.g. `saint/figure` and `saint/figure/1`. Letters, digits and `. _ : / -`, up to 80. **The same id replaces the old alarm**; `plan` replaces all alarms of that print and gives them `<id>/1`, `<id>/2`, ... |
+| `p1`...`p20` | `time|out|in|layer`, e.g. `1797529500000|Red#BB1D11|Black|397` (layer may be left out). Pauses that are over are skipped. |
+| `at`, time | The pause time itself, never earlier. Epoch **milliseconds** (13 digits), or ISO time with a zone. In the future, at most 7 days ahead. |
+| spool | The name, up to 30 letters, optionally with its colour: `Red#BB1D11`. The owner's spools are known by name, others are grey without a colour. |
+| `job` | Print name, up to 30 letters. Optional. |
+| `layer` | The pause layer only. Optional. |
+| `start` | When the print started. Optional, only for the picture of the emptying spool. |
+| `text` | Instead of `from` and `to`: one plain line, cut at 120, e.g. `Print finished`. |
+
+**Never a toolhead number, never the total of layers** (owner 2026-12-17: he maps colours to heads in the slicer).
+The app takes `, head 3` and ` of 479` out of any text and ignores `head` and `layers` fields.
 
 ```js
-const link = 'yours3dalarm://set?' + new URLSearchParams({ id: 'saint/figure/1', at: pauseMs, text: 'Saint: Red to Black, head 3, layer 397' });
-// <a href="${link}">Set alarm</a>
+const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure', job: 'Krishna', start: startMs,
+  p1: pauseMs + '|Yellow#FFCC33|Black|378' });        // URLSearchParams does all the escaping
+// <a href="${link}">Set alarms</a>
 ```
 
 - It must be a real tap on a normal `<a href>`: Chrome ignores such links from scripts and timers.
-- The app never reports back: the page cannot know whether an alarm was set. When a pause moves, show
-  "Set alarm again" and reuse the same `id`.
+- The app never reports back: the page cannot know whether an alarm was set. When a pause moves, offer the button
+  again with the same ids.
 - If the app is not installed, Chrome does nothing on a tap.
-- A wrong link sets nothing and the app says why ("Alarm NOT set: that time has already passed"). Unknown extra
-  fields are ignored, so fields can be added later.
+- A wrong link sets nothing and the app says why. Unknown extra fields are ignored.
 
 ## What it does
 
-- Confirms "Alarm set 11:25 PM" with the text, then closes itself after 4 s.
-- Rings at the time: full screen over the lock screen, built-in alarm sound on the alarm volume, vibration, Stop,
-  Snooze 5 min. It raises the alarm volume to at least 80 % while it rings and puts it back after. Soft during a call.
+- Confirms "Alarm set 11:25 PM" (or "3 alarms set" with the list), then closes itself after some seconds.
+- Rings at the time: full screen over the lock screen in the two filament colours ("Take out Red", "Put in Black",
+  "Layer 397"), sound (Beacon, Bells or Siren), vibration, and a voice that says the swap (can be switched off). Stop,
+  Snooze 5 min. Alarm volume at least 80 % while it rings, put back after. Soft during a call.
+- After Stop: "Printer waiting 04:12". **Printing again** moves the later pauses of that print by the waiting time.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).
-- App screen: alarms with Delete, a test alarm (10 s), and only those phone settings that still need a tap.
-- Other apps and pages can only use the two links above (set / cancel); nothing is loaded or executed.
+- App screen: the next swap with a countdown and a spool that empties, the later ones, the last swaps with their waiting
+  time. Tap an alarm: -5 / +5 / +15 min (later pauses move too) or Delete. Add an alarm by hand. Home screen widget.
+  Follows the phone's light or dark mode.
+- Other apps and pages can only use the links above; nothing is loaded or executed.
 
 ## Build
 
-Needs a JDK 21 and Google's command-line tools; nothing else (no Gradle, no Android Studio).
+Needs numpy, a JDK 21 and Google's command-line tools; nothing else (no Gradle, no Android Studio).
 
 ```powershell
 python tools\print_alarm_app\build.py          # tests, lint, APK, checks on the finished APK
@@ -59,23 +72,31 @@ python tools\print_alarm_app\build.py --test   # tests only
   `platform-tools`. `sdkmanager` is now a wrapper round `android.exe`: package names use `/`, not `;`:
   `android.exe --no-metrics --sdk=C:\Android-build\sdk sdk install platforms/android-36`.
 
+- Pretend phone for screenshots (2026-12-17, owner said yes; about 6 GB, can be deleted: `emulator`, `system-images`, `avd`):
+  set `ANDROID_AVD_HOME=C:\Android-build\avd`, then `sdk\emulator\emulator.exe -avd test -no-window -no-audio -gpu swiftshader_indirect`.
+
 ## Code
 
 | File | Job |
 |---|---|
 | `LinkParser.java` | all checks on the link (plain Java, tested) |
+| `Swap.java` | the two colours, the layer, the spoken line, the owner's spool colours (plain Java, tested) |
 | `AlarmBook.java` | the list and every rule about the next ring (plain Java, tested) |
 | `Alarms.java` | saves the list, gives it to `AlarmManager.setAlarmClock` |
 | `AlarmReceiver`, `RingService`, `RingActivity` | the ring: wake, sound, full screen |
-| `LinkActivity`, `MainActivity`, `Checks` | confirmation, app screen, phone settings |
+| `LinkActivity`, `MainActivity`, `AddActivity`, `SettingsActivity`, `Checks` | confirmation, app screen, add by hand, sound and phone settings |
+| `NextWidget`, `Spool`, `SpoolView`, `Voice`, `Ui` | widget, drawn spools, speech, small helpers |
 | `RestoreReceiver` | sets the alarms again after a restart or an update |
 
 ## Tested
 
-- On the PC (2026-12-17, v1.0): 87 checks on link parsing, replace, snooze, missed, restart rules; a link made with
-  `URLSearchParams`; lint without issues; signature, permissions and entry points read back from the finished APK.
-- **Not run on any phone or emulator by us.** Only the owner's phone can show: the tap from Chrome, the sound, the
-  full screen over the lock screen, vibration, a restart, and Samsung's battery rules. Test page: `test/try_link.html`.
+- PC, v2.0: 140 checks on links, plan, shift, waiting, snooze, missed, restart rules, v1.0 alarms kept; lint without issues;
+  signature, permissions and entry points read back from the finished APK.
+- Pretend phone (Android 16, 1080x2340), v2.0: update over v1.0 keeps the alarm; locked and dark screen wakes and rings
+  full screen; Stop (screen and pop-up), Snooze, nobody answers (rings again), Printing again moves later pauses; restart
+  with an alarm waiting; real taps on `test/try_link.html` in a browser for set, move and plan; widget; light, dark, text size 1.6.
+- Owner's phone: v1.0 "It rings". **Open on his phone:** the tap from Chrome, the voice (the pretend phone has no speech
+  engine and no speaker), the loudness of the three sounds, the widget on Samsung's home screen, Samsung's battery rules.
 
 ## Learnt
 
@@ -84,3 +105,7 @@ python tools\print_alarm_app\build.py --test   # tests only
 - Lint given a source folder in `project.xml` reads no Java and still says "0 errors": list every file.
 - Signed for Android 9+ only, so the signature is v3; `apksigner verify` then shows v2 as false. That is right.
 - Samsung's Auto Blocker can stop the install of any app that is not from a store.
+- The ring notification pops up over the app's own ring screen: use a quiet channel while that screen is open, and the loud
+  one again when he leaves it, but not when the screen goes off (it would switch on again at once).
+- `SweepGradient` leaves a dotted line where it starts. Autosizing text needs a fixed height (weight), else it overlaps.
+- An old `adb` (version 32) on this PC fights with ours on port 5037: use `ANDROID_ADB_SERVER_PORT=5038`.

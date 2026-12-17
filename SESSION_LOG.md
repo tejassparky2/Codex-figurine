@@ -3791,3 +3791,10 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Signing key outside the repo: `Documents\print-alarm-key\` (updates need the same key).
 - FOUND: `directBootAware` must be on each part, not only on `<application>`; lint with a source folder reads no Java (checked by breaking a copy).
 - NEXT: owner's phone test -> then the link format goes to the website session for a "Set alarm" button per pause.
+
+## 2026-12-17 ~22:00 Print alarm app v2.0 (owner: "make the app modern with clean layout cretive ui with advanced features")
+- New look (filament spools in his colours, two-colour ring screen), all pauses of a print with one tap (`plan` link), voice, 3 sounds, "Printing again" moves later pauses, add by hand, widget, history, light + dark. Link rules: `tools/print_alarm_app/README.md`.
+- OWNER RULE in the app: no toolhead number, only the pause layer (no "of 479"); also taken out of texts from old links.
+- 140 checks + lint + APK checks pass. Seen on a pretend phone (Google emulator, owner said yes): update from v1.0, locked ring, snooze, restart, real link taps, widget, large text. NOT tested: voice and loudness (no speaker there), Chrome and Samsung rules: only on his phone.
+- FIXED on the way: pop-up over the ring screen, countdown over the spool, long names over each other at large text, text under the phone's clock.
+- NEXT: owner installs v2.0 over v1.0; website session builds the button from the link format.

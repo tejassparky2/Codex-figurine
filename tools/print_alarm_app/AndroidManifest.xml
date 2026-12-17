@@ -15,6 +15,13 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- No INTERNET permission: the app cannot send or load anything. -->
 
+    <!-- the phone's speech engine, for "say the swap aloud" -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <!-- directBootAware (needed on each part): alarms still ring when the phone restarted at night and
          was not unlocked yet. -->
     <application
@@ -35,6 +42,15 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".AddActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
         <!-- The only door from outside: yours3dalarm://set?... and yours3dalarm://cancel?... -->
         <activity
             android:name=".LinkActivity"
@@ -42,7 +58,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:taskAffinity=""
-            android:theme="@style/App.Dialog">
+            android:theme="@style/App.Sheet">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -72,6 +88,18 @@
             android:name=".AlarmReceiver"
             android:directBootAware="true"
             android:exported="false" />
+
+        <receiver
+            android:name=".NextWidget"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/next_widget" />
+        </receiver>
 
         <receiver
             android:name=".RestoreReceiver"

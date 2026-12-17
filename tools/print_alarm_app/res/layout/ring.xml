@@ -1,21 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true" android:fitsSystemWindows="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
-        android:paddingHorizontal="24dp" android:paddingTop="40dp" android:paddingBottom="32dp">
-        <TextView android:id="@+id/clock" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="@color/ring_ink" android:textSize="60sp" android:fontFamily="sans-serif-light" />
-        <TextView android:id="@+id/since" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="@color/ring_soft" android:textSize="18sp" />
-        <TextView android:id="@+id/text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_weight="1"
-            android:gravity="center_vertical" android:paddingVertical="24dp"
-            android:textColor="@color/ring_ink" android:textSize="36sp" android:textStyle="bold" />
-        <Button android:id="@+id/stop" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="88dp"
-            android:background="@drawable/ring_stop" android:stateListAnimator="@null"
-            android:text="@string/stop" android:textAllCaps="false" android:textColor="@color/ring_on_accent" android:textSize="26sp" android:textStyle="bold" />
-        <Button android:id="@+id/snooze" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:layout_marginTop="16dp"
-            android:background="@drawable/ring_snooze" android:stateListAnimator="@null"
-            android:text="@string/snooze" android:textAllCaps="false" android:textColor="@color/ring_ink" android:textSize="20sp" />
-    </LinearLayout>
-</ScrollView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <FrameLayout android:id="@+id/out_panel" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1.15" android:clipChildren="true">
+        <app.yours3d.printalarm.SpoolView android:id="@+id/out_spool" android:layout_width="250dp" android:layout_height="250dp" android:layout_gravity="center_vertical|end" android:layout_marginEnd="-100dp" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="16dp">
+            <TextView android:id="@+id/top_line" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:textSize="18sp" />
+            <TextView android:id="@+id/since" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" />
+            <TextView android:id="@+id/more" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="16sp" />
+            <TextView android:id="@+id/out_name" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:autoSizeTextType="uniform" android:autoSizeMaxTextSize="48dp" android:autoSizeMinTextSize="20dp"
+                android:fontFamily="sans-serif-medium" android:gravity="bottom" android:letterSpacing="-0.02" android:paddingEnd="134dp" android:paddingBottom="36dp" android:textSize="48dp" />
+        </LinearLayout>
+    </FrameLayout>
+    <TextView android:id="@+id/place" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="24dp" android:layout_marginTop="-24dp" android:layout_marginBottom="-24dp" android:background="@drawable/place"
+        android:elevation="4dp" android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:minHeight="48dp" android:paddingHorizontal="20dp"
+        android:textColor="@color/controls_ink" android:textSize="18sp" />
+    <FrameLayout android:id="@+id/in_panel" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipChildren="true">
+        <app.yours3d.printalarm.SpoolView android:id="@+id/in_spool" android:layout_width="250dp" android:layout_height="250dp" android:layout_gravity="center_vertical|end" android:layout_marginEnd="-100dp" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="28dp" android:paddingBottom="12dp">
+            <TextView android:id="@+id/in_name" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:autoSizeTextType="uniform" android:autoSizeMaxTextSize="48dp" android:autoSizeMinTextSize="20dp"
+                android:fontFamily="sans-serif-medium" android:gravity="center_vertical" android:letterSpacing="-0.02" android:paddingEnd="134dp"  android:textSize="48dp" />
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/controls" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/controls" android:padding="20dp">
+        <LinearLayout android:id="@+id/ring_buttons" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <Button android:id="@+id/stop" style="@style/Btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/ring_main" android:fontFamily="sans-serif-medium" android:minHeight="80dp" android:text="@string/stop" android:textColor="@color/controls" android:textSize="26sp" />
+            <Button android:id="@+id/snooze" style="@style/Btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/ring_soft" android:minHeight="64dp" android:text="@string/snooze" android:textColor="@color/controls_ink" android:textSize="19sp" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/wait_buttons" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:paddingHorizontal="6dp" android:paddingBottom="14dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/printer_waits" android:textColor="@color/controls_ink_soft" android:textSize="19sp" />
+                <Chronometer android:id="@+id/waited" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum" android:textColor="@color/controls_ink" android:textSize="32sp" />
+            </LinearLayout>
+            <Button android:id="@+id/again" style="@style/Btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/ring_main" android:minHeight="80dp" android:text="@string/again" android:textColor="@color/controls" android:textSize="24sp" />
+            <Button android:id="@+id/close" style="@style/Btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/ring_soft" android:minHeight="64dp" android:text="@string/close" android:textColor="@color/controls_ink" android:textSize="19sp" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

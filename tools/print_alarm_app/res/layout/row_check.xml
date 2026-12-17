@@ -1,14 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
-    android:background="@drawable/card" android:gravity="center_vertical" android:padding="16dp">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/warn_card" android:gravity="center_vertical" android:padding="16dp">
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="@color/ink" android:textSize="17sp" android:textStyle="bold" />
-        <TextView android:id="@+id/why" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="@color/soft" android:textSize="15sp" />
+        <TextView android:id="@+id/title" style="@style/Strong" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/warn" />
+        <TextView android:id="@+id/why" style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink" />
     </LinearLayout>
-    <Button android:id="@+id/fix" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginStart="12dp" android:minHeight="48dp" android:background="@drawable/btn" android:stateListAnimator="@null"
-        android:text="@string/allow" android:textAllCaps="false" android:textColor="@color/on_accent" android:textSize="16sp" />
+    <Button android:id="@+id/fix" style="@style/Btn.Main" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:minHeight="48dp" android:text="@string/allow" />
 </LinearLayout>

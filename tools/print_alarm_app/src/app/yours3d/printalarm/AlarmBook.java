@@ -10,8 +10,12 @@ import java.util.Map;
 /**
  * The list of alarms and every rule about when one rings next. Plain Java, tested on a PC.
  *
- * An alarm nobody answers rings 5 min, is quiet 5 min, and rings again: 6 times, then it is "missed".
+ * Life of an alarm: set -> rings -> Stop -> "printer is waiting" -> "Printing again" -> history.
+ * Nobody answers: rings 5 min, quiet 5 min, 6 times, then it is missed (and the printer is waiting).
  * The next ring is always booked BEFORE the sound starts, so a crash cannot lose an alarm.
+ *
+ * Pauses of one print share the part of the id before the last "/": saint/figure/1, saint/figure/2.
+ * When the printer waits, every later pause of that print moves by the same time.
  */
 final class AlarmBook {
     static final long RING_MS = 5 * 60_000L;
@@ -20,38 +24,102 @@ final class AlarmBook {
     static final long LATE_LIMIT_MS = 12 * 60 * 60_000L;
     static final long LATE_DELAY_MS = 3_000L;
     static final long EARLY_OK_MS = 5_000L;
+    static final long WAIT_LIMIT_MS = 24 * 60 * 60_000L;
     static final int MAX_ALARMS = 50;
+    static final int MAX_HISTORY = 20;
+    static final String TEST_ID = "_test"; // links cannot use this id
 
     static final class Entry {
         final String id;
-        final long at;      // the pause time from the link
         final String text;
-        long next;          // when it rings next; 0 = this is the last ring
+        final Swap swap;
+        long at;            // the pause time
+        long next;          // when it rings next; 0 = no more rings
+        long since;         // start of the countdown picture
         int rings;
-        Entry(String id, long at, String text, long next, int rings) {
-            this.id = id; this.at = at; this.text = text; this.next = next; this.rings = rings;
+        boolean waiting;    // stopped or missed: the printer stands still until he says it prints again
+
+        Entry(String id, long at, String text, Swap swap, long since) {
+            this.id = id; this.at = at; this.text = Swap.plain(text); this.swap = swap; this.since = since; this.next = at;
         }
+
+        /** When it rings next: the pause time, or later after a snooze or when nobody answered. */
+        long due() { return Math.max(at, next); }
+
+        boolean ringsAgain() { return next > at; }
+
+        String group() { return AlarmBook.group(id); }
+    }
+
+    static final class Done {
+        final long at, resumed;
+        final String text;
+        final Swap swap;
+        Done(long at, long resumed, String text, Swap swap) { this.at = at; this.resumed = resumed; this.text = text; this.swap = swap; }
+        long waited() { return Math.max(0, resumed - at); }
     }
 
     private final Map<String, Entry> entries = new LinkedHashMap<>();
+    private final List<Done> history = new ArrayList<>(); // newest first
+
+    static String group(String id) {
+        int slash = id.lastIndexOf('/');
+        return slash > 0 ? id.substring(0, slash) : id;
+    }
 
     Entry get(String id) { return entries.get(id); }
 
-    /** Soonest pause first. */
-    List<Entry> all() {
-        List<Entry> l = new ArrayList<>(entries.values());
+    List<Done> history() { return history; }
+
+    /** Alarms still to come, soonest first. */
+    List<Entry> coming() {
+        List<Entry> l = new ArrayList<>();
+        for (Entry e : entries.values()) if (!e.waiting) l.add(e);
+        l.sort((a, b) -> Long.compare(a.due(), b.due()));
+        return l;
+    }
+
+    List<Entry> waiting() {
+        List<Entry> l = new ArrayList<>();
+        for (Entry e : entries.values()) if (e.waiting) l.add(e);
         l.sort((a, b) -> Long.compare(a.at, b.at));
         return l;
     }
 
-    boolean isFull(String id) { return entries.size() >= MAX_ALARMS && !entries.containsKey(id); }
+    boolean hasRoom(Collection<Entry> more) {
+        int n = entries.size();
+        for (Entry e : more) if (!entries.containsKey(e.id)) n++;
+        return n <= MAX_ALARMS;
+    }
 
-    /** New alarm; the same id replaces the old one. Returns the old one or null. */
-    Entry set(String id, long at, String text) {
-        return entries.put(id, new Entry(id, at, text, at, 0));
+    /** New alarm; the same id replaces the old one. Returns the old one if it was still to come, else null. */
+    Entry set(Entry e, long now) {
+        // a new time for this print means that it prints again
+        for (Entry w : waiting()) if (w.group().equals(e.group()) && w.at < e.at) close(w, now);
+        Entry old = entries.put(e.id, e);
+        if (old != null && old.waiting) return null;
+        if (old != null) e.since = Math.min(old.since, e.since);
+        return old;
+    }
+
+    /** All pauses of one print at once: its alarms that are not in the new list go away. */
+    void plan(String print, List<Entry> list, long now) {
+        List<String> keep = new ArrayList<>();
+        for (Entry e : list) { set(e, now); keep.add(e.id); }
+        entries.values().removeIf(e -> e.group().equals(print) && !e.waiting && !keep.contains(e.id));
     }
 
     Entry remove(String id) { return entries.remove(id); }
+
+    /** The alarm with this id, and all alarms of the print with this id. */
+    List<Entry> cancel(String id) {
+        List<Entry> gone = new ArrayList<>();
+        for (Iterator<Entry> it = entries.values().iterator(); it.hasNext();) {
+            Entry e = it.next();
+            if (e.id.equals(id) || e.group().equals(id)) { gone.add(e); it.remove(); }
+        }
+        return gone;
+    }
 
     /** The system says this alarm is due. Returns it if it really must ring now, else null. */
     Entry fired(String id, long now) {
@@ -69,48 +137,135 @@ final class AlarmBook {
         return e;
     }
 
+    /** The owner pressed Stop: quiet, but the printer waits for the new spool. */
+    void stop(String id) {
+        Entry e = entries.get(id);
+        if (e == null) return;
+        if (id.equals(TEST_ID)) { entries.remove(id); return; }
+        e.next = 0;
+        e.waiting = true;
+    }
+
     /** 5 minutes of sound are over and nobody answered. Returns the alarm if it is now missed. */
     Entry ringEnded(String id) {
         Entry e = entries.get(id);
-        return e != null && e.next == 0 ? entries.remove(id) : null;
+        if (e == null || e.next != 0) return null;
+        stop(id);
+        return e;
+    }
+
+    /** The printer runs again: later pauses of this print come later by the time it waited. Returns that time. */
+    long resumed(String id, long now) {
+        Entry e = entries.get(id);
+        if (e == null || !e.waiting) return 0;
+        long waited = Math.max(0, now - e.at);
+        for (Entry later : entries.values()) {
+            if (later != e && !later.waiting && later.group().equals(e.group()) && later.at > e.at) move(later, waited);
+        }
+        close(e, now);
+        return waited;
+    }
+
+    /** Is there a later pause that resumed() would move? */
+    boolean hasLater(Entry e) {
+        for (Entry l : entries.values()) if (!l.waiting && l != e && l.group().equals(e.group()) && l.at > e.at) return true;
+        return false;
+    }
+
+    private void close(Entry e, long now) {
+        entries.remove(e.id);
+        history.add(0, new Done(e.at, now, e.text, e.swap));
+        while (history.size() > MAX_HISTORY) history.remove(history.size() - 1);
+    }
+
+    /** Moves this pause and the later ones of the same print. False (nothing moved) if it would be in the past. */
+    boolean shift(String id, long by, long now) {
+        Entry e = entries.get(id);
+        if (e == null || e.waiting || e.at + by <= now) return false;
+        long from = e.at;
+        for (Entry x : entries.values()) if (!x.waiting && x.group().equals(e.group()) && x.at >= from) move(x, by);
+        return true;
+    }
+
+    private static void move(Entry e, long by) {
+        e.at += by;
+        e.next = e.at;
+        e.rings = 0;
     }
 
     /**
      * After a restart, an update, or opening the app. Alarms that were due while the phone was off ring
-     * in 3 s; ones more than 12 h late are removed and returned as missed.
+     * in 3 s; ones more than 12 h late only become "waiting" and are returned as missed.
      */
     List<Entry> restore(long now, Collection<String> ringing) {
         List<Entry> missed = new ArrayList<>();
         for (Iterator<Entry> it = entries.values().iterator(); it.hasNext();) {
             Entry e = it.next();
             if (ringing.contains(e.id)) continue;
-            if (e.next == 0 || now - e.next > LATE_LIMIT_MS) { missed.add(e); it.remove(); }
-            else if (e.next <= now) e.next = now + LATE_DELAY_MS;
+            if (e.waiting) {
+                if (now - e.at > WAIT_LIMIT_MS) it.remove(); // forgotten: do not show it for ever
+            } else if (e.next == 0 || now - e.next > LATE_LIMIT_MS) {
+                missed.add(e);
+                if (e.id.equals(TEST_ID)) it.remove();
+                else { e.next = 0; e.waiting = true; }
+            } else if (e.next <= now) {
+                e.next = now + LATE_DELAY_MS;
+            }
         }
         return missed;
     }
 
-    /** One line per alarm. LinkParser.clean() keeps tabs and line breaks out of the text. */
+    /** One line per alarm. LinkParser.clean() keeps tabs and line breaks out of every text. */
     String save() {
         StringBuilder b = new StringBuilder();
         for (Entry e : entries.values()) {
-            b.append(e.id).append('\t').append(e.at).append('\t').append(e.next).append('\t')
-                    .append(e.rings).append('\t').append(e.text).append('\n');
+            line(b, "A", e.id, e.at, e.next, e.rings, e.waiting ? 1 : 0, e.since, e.text, e.swap);
         }
+        for (Done d : history) line(b, "H", d.at, d.resumed, d.text, d.swap);
         return b.toString();
+    }
+
+    private static void line(StringBuilder b, Object... fields) {
+        for (int i = 0; i < fields.length; i++) {
+            if (i > 0) b.append('\t');
+            if (fields[i] instanceof Swap) {
+                Swap s = (Swap) fields[i];
+                b.append(s.job).append('\t').append(s.from).append('\t').append(s.fromColour).append('\t').append(s.to).append('\t')
+                        .append(s.toColour).append('\t').append(s.layer);
+            } else {
+                b.append(fields[i]);
+            }
+        }
+        b.append('\n');
     }
 
     static AlarmBook load(String saved) {
         AlarmBook book = new AlarmBook();
         for (String line : saved.split("\n")) {
-            String[] f = line.split("\t", 5);
-            if (f.length != 5) continue;
+            String[] f = line.split("\t", -1);
             try {
-                book.entries.put(f[0], new Entry(f[0], Long.parseLong(f[1]), f[4], Long.parseLong(f[2]), Integer.parseInt(f[3])));
+                if (f.length == 14 && f[0].equals("A")) {
+                    Entry e = new Entry(f[1], Long.parseLong(f[2]), f[7], swap(f, 8), Long.parseLong(f[6]));
+                    e.next = Long.parseLong(f[3]);
+                    e.rings = Integer.parseInt(f[4]);
+                    e.waiting = f[5].equals("1");
+                    book.entries.put(e.id, e);
+                } else if (f.length == 10 && f[0].equals("H")) {
+                    book.history.add(new Done(Long.parseLong(f[1]), Long.parseLong(f[2]), f[3], swap(f, 4)));
+                } else if (f.length == 5) { // saved by version 1.0
+                    Entry e = new Entry(f[0], Long.parseLong(f[1]), f[4], Swap.fromText(f[4]), Long.parseLong(f[1]) - 60 * 60_000L);
+                    e.next = Long.parseLong(f[2]);
+                    e.rings = Integer.parseInt(f[3]);
+                    book.entries.put(e.id, e);
+                }
             } catch (NumberFormatException e) {
                 // a damaged line must not lose the other alarms
             }
         }
         return book;
+    }
+
+    private static Swap swap(String[] f, int i) {
+        return new Swap(f[i], f[i + 1], Integer.parseInt(f[i + 2]), f[i + 3], Integer.parseInt(f[i + 4]), Integer.parseInt(f[i + 5]));
     }
 }

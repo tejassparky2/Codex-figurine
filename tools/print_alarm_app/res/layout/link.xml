@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
-    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:accessibilityLiveRegion="polite" android:textColor="@color/ink" android:textSize="26sp" android:textStyle="bold" />
-    <TextView android:id="@+id/body" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:textColor="@color/ink" android:textSize="18sp" />
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:gravity="end">
-        <Button android:id="@+id/fix" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
-            android:layout_marginEnd="12dp" android:background="@drawable/btn" android:stateListAnimator="@null" android:visibility="gone"
-            android:text="@string/fix" android:textAllCaps="false" android:textColor="@color/on_accent" android:textSize="17sp" />
-        <Button android:id="@+id/ok" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp"
-            android:background="@drawable/btn_soft" android:stateListAnimator="@null"
-            android:text="@string/ok" android:textAllCaps="false" android:textColor="@color/accent" android:textSize="17sp" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="22dp" android:paddingTop="26dp" android:paddingBottom="28dp">
+    <app.yours3d.printalarm.SpoolView android:id="@+id/pair" android:layout_width="124dp" android:layout_height="80dp" android:layout_marginBottom="16dp" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" android:fontFamily="sans-serif-medium" android:letterSpacing="-0.01" android:textColor="@color/ink" android:textSize="28sp" />
+    <TextView android:id="@+id/body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:fontFeatureSettings="tnum" android:lineSpacingMultiplier="1.15" android:textColor="@color/soft" android:textSize="18sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp">
+        <Button android:id="@+id/fix" style="@style/Btn.Main" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:text="@string/fix" />
+        <Button android:id="@+id/ok" style="@style/Btn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ok" />
     </LinearLayout>
 </LinearLayout>

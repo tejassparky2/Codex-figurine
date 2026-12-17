@@ -5,7 +5,10 @@ import java.nio.charset.CharacterCodingException;
 import java.nio.charset.StandardCharsets;
 import java.time.DateTimeException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -18,6 +21,8 @@ final class LinkParser {
     static final String PREFIX = "yours3dalarm://";
     static final int MAX_LINK = 2048;
     static final int MAX_TEXT = 120;
+    static final int MAX_NAME = 30;
+    static final int MAX_PAUSES = 20;
     static final long MAX_AHEAD_MS = 7L * 24 * 60 * 60 * 1000;
     private static final Pattern ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}");
 
@@ -25,14 +30,13 @@ final class LinkParser {
         BadLink(String message) { super(message); }
     }
 
+    enum Kind { SET, PLAN, CANCEL }
+
     static final class Link {
-        final boolean cancel;
-        final String id;
-        final long at;
-        final String text;
-        Link(boolean cancel, String id, long at, String text) {
-            this.cancel = cancel; this.id = id; this.at = at; this.text = text;
-        }
+        final Kind kind;
+        final String id;                      // the alarm, or the print for PLAN
+        final List<AlarmBook.Entry> alarms;   // empty for CANCEL
+        Link(Kind kind, String id, List<AlarmBook.Entry> alarms) { this.kind = kind; this.id = id; this.alarms = alarms; }
     }
 
     private LinkParser() {}
@@ -50,17 +54,82 @@ final class LinkParser {
         action = action.toLowerCase(Locale.ROOT);
         Map<String, String> p = params(q < 0 ? "" : rest.substring(q + 1));
 
-        if (!action.equals("set") && !action.equals("cancel")) throw new BadLink("The link does not say set or cancel.");
+        if (!action.equals("set") && !action.equals("plan") && !action.equals("cancel")) {
+            throw new BadLink("The link does not say set, plan or cancel.");
+        }
         String id = p.get("id");
         if (id == null || !ID.matcher(id).matches()) throw new BadLink("The link has no valid alarm id.");
-        if (action.equals("cancel")) return new Link(true, id, 0, "");
+        if (action.equals("cancel")) return new Link(Kind.CANCEL, id, Collections.emptyList());
+
+        long since = now;
+        if (p.containsKey("start")) since = Math.min(now, time(p.get("start"))); // only for the countdown picture
+        if (action.equals("plan")) return plan(id, p, since, now);
 
         long at = time(p.get("at"));
+        checkTime(at, now);
+        Swap swap = Swap.NONE;
+        String text = clean(p.get("text"), MAX_TEXT);
+        if (p.containsKey("from") || p.containsKey("to")) {
+            swap = swap(p.get("job"), p.get("from"), p.get("to"), p.get("layer"));
+            if (text.isEmpty()) text = swap.text();
+        } else if (!text.isEmpty()) {
+            swap = Swap.fromText(text);
+        }
+        if (text.isEmpty()) throw new BadLink("The link has no alarm text.");
+        return new Link(Kind.SET, id, Collections.singletonList(new AlarmBook.Entry(id, at, text, swap, since)));
+    }
+
+    /** plan?id=krishna/figure&job=Krishna&p1=TIME|Red#BB1D11|Black|378&p2=... Past pauses are skipped. */
+    private static Link plan(String print, Map<String, String> p, long since, long now) throws BadLink {
+        List<AlarmBook.Entry> list = new ArrayList<>();
+        boolean any = false;
+        for (int i = 1; i <= MAX_PAUSES; i++) {
+            String value = p.get("p" + i);
+            if (value == null) continue;
+            any = true;
+            String[] f = value.split("\\|", -1);
+            if (f.length < 3 || f.length > 4) throw new BadLink("Pause " + i + " in the link is not valid.");
+            long at = time(f[0]);
+            Swap swap = swap(p.get("job"), f[1], f[2], f.length > 3 ? f[3] : "");
+            if (at <= now) continue;
+            checkTime(at, now);
+            String id = print + "/" + i;
+            if (!ID.matcher(id).matches()) throw new BadLink("The link has no valid alarm id.");
+            list.add(new AlarmBook.Entry(id, at, swap.text(), swap, since));
+        }
+        if (!any) throw new BadLink("The link has no pauses.");
+        if (list.isEmpty()) throw new BadLink("All pauses of this print have already passed.");
+        return new Link(Kind.PLAN, print, list);
+    }
+
+    private static void checkTime(long at, long now) throws BadLink {
         if (at <= now) throw new BadLink("That time has already passed.");
         if (at - now > MAX_AHEAD_MS) throw new BadLink("That time is more than 7 days away.");
-        String text = clean(p.get("text"));
-        if (text.isEmpty()) throw new BadLink("The link has no alarm text.");
-        return new Link(false, id, at, text);
+    }
+
+    /** A spool is a name, or a name with its colour: Red#BB1D11. */
+    private static Swap swap(String job, String from, String to, String layer) throws BadLink {
+        String[] a = spool(from), b = spool(to);
+        return new Swap(clean(job, MAX_NAME), a[0], Integer.parseInt(a[1]), b[0], Integer.parseInt(b[1]), number(layer, 999_999));
+    }
+
+    private static String[] spool(String s) throws BadLink {
+        if (s == null) s = "";
+        int hash = s.lastIndexOf('#');
+        String name = clean(hash < 0 ? s : s.substring(0, hash), MAX_NAME);
+        if (name.isEmpty()) throw new BadLink("The link does not name both colours.");
+        int colour = Swap.colour(name);
+        if (hash >= 0) {
+            if (!s.substring(hash + 1).matches("[0-9A-Fa-f]{6}")) throw new BadLink("A colour in the link is not valid.");
+            colour = Integer.parseInt(s.substring(hash + 1), 16);
+        }
+        return new String[] {name, String.valueOf(colour < 0 ? Swap.UNKNOWN_COLOUR : colour)};
+    }
+
+    private static int number(String s, int max) throws BadLink {
+        if (s == null || s.isEmpty()) return 0;
+        if (!s.matches("[0-9]{1,6}") || Integer.parseInt(s) > max) throw new BadLink("A number in the link is not valid.");
+        return Integer.parseInt(s);
     }
 
     private static Map<String, String> params(String query) throws BadLink {
@@ -70,7 +139,7 @@ final class LinkParser {
             int eq = pair.indexOf('=');
             String key = decode(eq < 0 ? pair : pair.substring(0, eq));
             String value = decode(eq < 0 ? "" : pair.substring(eq + 1));
-            if (out.put(key, value) != null) throw new BadLink("The link says \"" + clean(key) + "\" twice.");
+            if (out.put(key, value) != null) throw new BadLink("The link says \"" + clean(key, MAX_NAME) + "\" twice.");
         }
         return out;
     }
@@ -110,8 +179,8 @@ final class LinkParser {
         }
     }
 
-    /** One line of plain text: no control or hidden direction characters, at most MAX_TEXT. */
-    static String clean(String s) {
+    /** One line of plain text: no control or hidden direction characters, at most max letters. */
+    static String clean(String s, int max) {
         if (s == null) return "";
         StringBuilder b = new StringBuilder();
         s.codePoints().forEach(c -> {
@@ -123,7 +192,7 @@ final class LinkParser {
             b.appendCodePoint(bad || Character.isWhitespace(c) ? ' ' : c);
         });
         String r = b.toString().replaceAll(" +", " ").trim();
-        if (r.codePointCount(0, r.length()) <= MAX_TEXT) return r;
-        return r.substring(0, r.offsetByCodePoints(0, MAX_TEXT - 1)).trim() + "…";
+        if (r.codePointCount(0, r.length()) <= max) return r;
+        return r.substring(0, r.offsetByCodePoints(0, max - 1)).trim() + "…";
     }
 }

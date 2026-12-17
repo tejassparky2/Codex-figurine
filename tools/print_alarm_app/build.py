@@ -1,4 +1,4 @@
-"""Build, sign and check the Print alarm APK. Needs only a JDK and Google's command-line SDK.
+"""Build, sign and check the Print alarm APK. Needs numpy, a JDK and Google's command-line SDK.
 
     python tools/print_alarm_app/build.py            tests + APK + checks
     python tools/print_alarm_app/build.py --test     only the tests
@@ -10,10 +10,10 @@ Folders (change with the environment variables of the same name):
     ALARM_KEYS  ~/Documents/print-alarm-key     the signing key: OUTSIDE the repo, needed for every update
     ALARM_OUT   C:/Android-build/out            the APK lands here, never in the repo
 """
-import argparse, math, os, re, secrets, shutil, struct, subprocess, sys, wave, zipfile
+import argparse, os, re, secrets, shutil, subprocess, sys, wave, zipfile
 from pathlib import Path
 
-VERSION_CODE, VERSION_NAME = 1, "1.0"          # raise BOTH numbers for every APK he installs
+VERSION_CODE, VERSION_NAME = 2, "2.0"          # raise BOTH numbers for every APK he installs
 MIN_SDK, TARGET_SDK, TOOLS = 28, 36, "36.0.0"
 PACKAGE = "app.yours3d.printalarm"
 
@@ -44,24 +44,41 @@ def tests():
     out.mkdir(parents=True)
     src = HERE / "src/app/yours3d/printalarm"
     run(JDK / "bin/javac", "-encoding", "UTF-8", "-Xlint:all,-options,-serial", "-Werror", "--release", "8", "-d", out,
-        src / "LinkParser.java", src / "AlarmBook.java", HERE / "test/app/yours3d/printalarm/Tests.java")
+        src / "LinkParser.java", src / "AlarmBook.java", src / "Swap.java", HERE / "test/app/yours3d/printalarm/Tests.java")
     print("tests:", java(out, f"{PACKAGE}.Tests").strip())
 
 
-def sound(path, rate=44100):
-    """Two-tone alarm, 2 s loop. 1-3 kHz, where a phone speaker is loudest."""
-    frames = bytearray()
-    beeps = [(0.00, 1175), (0.22, 1480), (0.44, 1175), (0.66, 1480), (1.10, 1175), (1.32, 1480)]
-    for i in range(rate * 2):
-        t, v = i / rate, 0.0
-        for start, f in beeps:
+def sounds(folder, rate=32000):
+    """Three alarm sounds, 2 s loops, made here so there is nothing to license. 1-3 kHz: loudest on a phone."""
+    import numpy as np
+    t = np.arange(rate * 2) / rate
+
+    def beacon():
+        v = np.zeros_like(t)
+        for start, f in [(0.00, 1175), (0.22, 1480), (0.44, 1175), (0.66, 1480), (1.10, 1175), (1.32, 1480)]:
             x = t - start
-            if 0 <= x < 0.18:
-                edge = min(1, x / 0.004, (0.18 - x) / 0.012)
-                v = edge * sum(a * math.sin(2 * math.pi * f * k * x) for k, a in ((1, 0.62), (2, 0.34), (3, 0.16)))
-        frames += struct.pack("<h", int(max(-1, min(1, v)) * 31000))
-    with wave.open(str(path), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(bytes(frames))
+            edge = np.clip(np.minimum(x / 0.004, (0.18 - x) / 0.012), 0, 1)
+            v += edge * sum(a * np.sin(2 * np.pi * f * k * x) for k, a in ((1, 0.62), (2, 0.34), (3, 0.16)))
+        return v
+
+    def bells():
+        v = np.zeros_like(t)
+        for start, f in [(0.0, 1319), (0.3, 1568), (0.6, 2093), (1.0, 1319), (1.3, 1568), (1.6, 2093)]:
+            x = (t - start) % 2  # the tail runs into the next loop
+            v += np.minimum(x / 0.003, 1) * sum(a * np.exp(-x * d) * np.sin(2 * np.pi * f * k * x)
+                                                for k, a, d in ((1, 0.6, 4), (2.0, 0.3, 6), (2.76, 0.22, 9), (5.4, 0.08, 16)))
+        return v
+
+    def siren():
+        f = 1500 - 650 * np.cos(2 * np.pi * t)  # 850 to 2150 Hz, once a second
+        ph = 2 * np.pi * np.cumsum(f) / rate
+        return 0.6 * np.sin(ph) + 0.28 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)
+
+    for make in (beacon, bells, siren):
+        v = make()
+        data = (v / np.abs(v).max() * 31000).astype("<i2")
+        with wave.open(str(folder / f"{make.__name__}.wav"), "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(data.tobytes())
 
 
 def new_key():
@@ -82,7 +99,7 @@ def build():
     gen, classes, dex = WORK / "gen", WORK / "classes", WORK / "dex"
     for d in (gen, classes, dex, WORK / "raw/raw"):
         d.mkdir(parents=True)
-    sound(WORK / "raw/raw/alarm.wav")
+    sounds(WORK / "raw/raw")
     run(BT / "aapt2", "compile", "--dir", HERE / "res", "-o", WORK / "res.zip")
     run(BT / "aapt2", "compile", "--dir", WORK / "raw", "-o", WORK / "raw.zip")
     base = WORK / "base.apk"
@@ -144,9 +161,8 @@ def check(apk):
     parts = re.split(r"\n\s+E: (?=activity|service|receiver|provider)", tree)[1:]
     exported = sorted(re.search(r'name\(0x\w+\)="([^"]+)"', p).group(1) for p in parts if re.search(r"exported\(0x\w+\)=true", p))
     with zipfile.ZipFile(apk) as z:
-        names = z.namelist()
-        stored = z.getinfo("res/raw/alarm.wav").compress_type == zipfile.ZIP_STORED if "res/raw/alarm.wav" in names else \
-            any(n.endswith(".wav") and z.getinfo(n).compress_type == zipfile.ZIP_STORED for n in names)
+        wavs = [i for i in z.infolist() if i.filename.endswith(".wav")]
+        stored = len(wavs) == 3 and all(i.compress_type == zipfile.ZIP_STORED for i in wavs)
     results = {
         "signature valid (v3, for Android 9 and later)": "(APK Signature Scheme v3): true" in sig,
         "package and version": f"name='{PACKAGE}' versionCode='{VERSION_CODE}' versionName='{VERSION_NAME}'" in badge,
@@ -155,7 +171,7 @@ def check(apk):
         "link yours3dalarm:// with BROWSABLE and DEFAULT": all(s in tree for s in ('scheme(0x01010027)="yours3dalarm"', "category.BROWSABLE", "category.DEFAULT")),
         "4 parts work before the first unlock": sum("directBootAware(0x01010505)=true" in p for p in parts) == 4,
         "not debuggable": "application-debuggable" not in badge,
-        "alarm sound inside, not compressed": stored,
+        "3 alarm sounds inside, not compressed": stored,
     }
     for what, good in results.items():
         print("PASS" if good else "FAIL", what)

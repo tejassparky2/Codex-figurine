@@ -13,6 +13,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 
@@ -32,13 +33,18 @@ public class RingService extends Service {
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
     private static final double LOUD = 0.8; // of the phone's full alarm volume
 
+    private static final long FIRST_TALK_MS = 4_000, TALK_EVERY_MS = 15_000;
+    private static final Object TALK = new Object(), VOLUME = new Object(); // names for the timers
+
     /** What rings now; empty when quiet. */
     static final List<AlarmBook.Entry> ringing = new ArrayList<>();
     static Runnable onChange; // the ring screen listens here
     private static RingService live;
+    private static boolean screenOpen;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private MediaPlayer player;
+    private Voice voice;
     private PowerManager.WakeLock awake;
     private AudioFocusRequest focus;
     private int volumeBefore = -1;
@@ -52,7 +58,7 @@ public class RingService extends Service {
     }
 
     static void stopAll(Context c) {
-        for (String id : ringingIds()) Alarms.remove(c, id); // remove() also calls drop()
+        for (String id : ringingIds()) Alarms.stop(c, id); // stop() also calls drop()
     }
 
     static void snoozeAll(Context c) {
@@ -66,6 +72,13 @@ public class RingService extends Service {
         else live.show();
     }
 
+    /** The ring screen is in front: no pop-up over it. He left it while it rings: the pop-up comes back. */
+    static void screenOpen(boolean open) {
+        if (screenOpen == open) return;
+        screenOpen = open;
+        if (live != null && !ringing.isEmpty()) live.show();
+    }
+
     @Override
     public void onCreate() { live = this; }
 
@@ -74,8 +87,8 @@ public class RingService extends Service {
         lastStart = startId;
         String action = intent == null ? null : intent.getAction();
         if (RING.equals(action)) {
-            AlarmBook.Entry e = Alarms.get(this, intent.getStringExtra("id"));
-            if (e != null) {
+            AlarmBook.Entry e = Alarms.book(this).get(intent.getStringExtra("id"));
+            if (e != null && !e.waiting) {
                 ringing.removeIf(old -> old.id.equals(e.id));
                 ringing.add(e);
             }
@@ -91,7 +104,7 @@ public class RingService extends Service {
     }
 
     private void show() {
-        Notification n = Notes.ringing(this, ringing);
+        Notification n = Notes.ringing(this, ringing, screenOpen);
         try {
             startForeground(Notes.RING_NOTE, n);
         } catch (RuntimeException refused) {
@@ -114,7 +127,7 @@ public class RingService extends Service {
             raiseVolume(audio);
             focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(ALARM_SOUND).build();
             audio.requestAudioFocus(focus); // pauses music; we ring even if it is refused
-            player = MediaPlayer.create(this, R.raw.alarm, ALARM_SOUND, audio.generateAudioSessionId());
+            player = MediaPlayer.create(this, Ui.SOUNDS[Ui.sound(this)], ALARM_SOUND, audio.generateAudioSessionId());
             if (player == null) {
                 player = MediaPlayer.create(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), null,
                         ALARM_SOUND, audio.generateAudioSessionId());
@@ -128,7 +141,18 @@ public class RingService extends Service {
                 v.vibrate(VibrationEffect.createWaveform(new long[] {0, 700, 500}, 0), ALARM_SOUND);
             }
         }
-        softerInCall();
+        volume();
+        if (voice == null && Ui.voice(this)) voice = new Voice(this, ALARM_SOUND, this::volume);
+        handler.removeCallbacksAndMessages(TALK);
+        handler.postAtTime(this::talk, TALK, SystemClock.uptimeMillis() + FIRST_TALK_MS);
+    }
+
+    /** Says what to do, so he knows it from across the room. The alarm sound goes down meanwhile. */
+    private void talk() {
+        if (voice == null || ringing.isEmpty()) return;
+        Swap s = ringing.get(0).swap;
+        if (!inCall()) voice.say(s.hasColours() ? s.spoken() : ringing.get(0).text);
+        handler.postAtTime(this::talk, TALK, SystemClock.uptimeMillis() + TALK_EVERY_MS);
     }
 
     private void raiseVolume(AudioManager audio) {
@@ -144,13 +168,18 @@ public class RingService extends Service {
         }
     }
 
-    /** Not at full volume into the ear during a phone call. */
-    private void softerInCall() {
+    /** Quiet in a phone call (it is at his ear) and while the voice speaks. */
+    private void volume() {
         if (player == null) return;
-        int mode = getSystemService(AudioManager.class).getMode();
-        float v = mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION ? 0.1f : 1f;
+        float v = inCall() ? 0.1f : voice != null && voice.speaking() ? 0.12f : 1f;
         player.setVolume(v, v);
-        handler.postDelayed(this::softerInCall, 2_000);
+        handler.removeCallbacksAndMessages(VOLUME);
+        handler.postAtTime(this::volume, VOLUME, SystemClock.uptimeMillis() + 1_000);
+    }
+
+    private boolean inCall() {
+        int mode = getSystemService(AudioManager.class).getMode();
+        return mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION;
     }
 
     private void nobodyAnswered() {
@@ -172,6 +201,7 @@ public class RingService extends Service {
 
     private void quiet() {
         handler.removeCallbacksAndMessages(null);
+        if (voice != null) { voice.close(); voice = null; }
         if (player != null) { player.release(); player = null; }
         Vibrator v = getSystemService(Vibrator.class);
         if (v != null) v.cancel();

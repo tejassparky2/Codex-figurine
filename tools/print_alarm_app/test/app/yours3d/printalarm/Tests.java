@@ -39,22 +39,28 @@ public class Tests {
 
     static String set(String id, Object at, String text) { return "yours3dalarm://set?id=" + id + "&at=" + at + "&text=" + text; }
 
+    static AlarmBook.Entry one(String link) { return good(link).alarms.get(0); }
+
+    static AlarmBook.Entry alarm(String id, long at, String text) {
+        return new AlarmBook.Entry(id, at, text, Swap.fromText(text), NOW);
+    }
+
     static void links() {
-        LinkParser.Link l = good(set("saint/figure/1", NOW + HOUR, "Red%20to%20Black%2C%20head%203%2C%20layer%20397"));
+        AlarmBook.Entry l = one(set("saint/figure/1", NOW + HOUR, "Red%20to%20Black%2C%20head%203%2C%20layer%20397"));
         eq("saint/figure/1", l.id, "id");
         eq(NOW + HOUR, l.at, "time");
-        eq("Red to Black, head 3, layer 397", l.text, "text");
-        ok(!l.cancel, "set");
-        eq("saint/figure/1", good(set("saint%2Ffigure%2F1", NOW + 1, "a")).id, "escaped id");
-        eq("Red to Black", good(set("a", NOW + 1, "Red+to+Black")).text, "URLSearchParams writes spaces as +");
-        eq("a+b", good(set("a", NOW + 1, "a%2Bb")).text, "escaped plus");
-        eq("a", good("YOURS3DALARM://SET/?text=a&id=a&at=" + (NOW + 1) + "&later=x#frag").text, "case, slash, order, unknown field, fragment");
+        eq("Red to Black, layer 397", l.text, "text, without the toolhead");
+        ok(good(set("a", NOW + 1, "a")).kind == LinkParser.Kind.SET, "set");
+        eq("saint/figure/1", one(set("saint%2Ffigure%2F1", NOW + 1, "a")).id, "escaped id");
+        eq("Red to Black", one(set("a", NOW + 1, "Red+to+Black")).text, "URLSearchParams writes spaces as +");
+        eq("a+b", one(set("a", NOW + 1, "a%2Bb")).text, "escaped plus");
+        eq("a", one("YOURS3DALARM://SET/?text=a&id=a&at=" + (NOW + 1) + "&later=x#frag").text, "case, slash, order, unknown field, fragment");
 
         long iso = NOW + 11 * HOUR + 25 * MIN; // 2026-12-17T23:25 UTC
-        eq(iso, good(set("a", "2026-12-18T04:55:00%2B05:30", "a")).at, "ISO, escaped +");
-        eq(iso, good(set("a", "2026-12-18T04:55:00+05:30", "a")).at, "ISO, bare +");
-        eq(iso, good(set("a", "2026-12-18T04:55+05:30", "a")).at, "ISO without seconds");
-        eq(iso, good(set("a", "2026-12-17T23:25:00.000Z", "a")).at, "toISOString()");
+        eq(iso, one(set("a", "2026-12-18T04:55:00%2B05:30", "a")).at, "ISO, escaped +");
+        eq(iso, one(set("a", "2026-12-18T04:55:00+05:30", "a")).at, "ISO, bare +");
+        eq(iso, one(set("a", "2026-12-18T04:55+05:30", "a")).at, "ISO without seconds");
+        eq(iso, one(set("a", "2026-12-17T23:25:00.000Z", "a")).at, "toISOString()");
         bad(set("a", "2026-12-17T23:25:00", "a"), "not valid"); // no zone: do not guess
         bad(set("a", (NOW + HOUR) / 1000, "a"), "not valid");   // seconds: do not guess
         bad(set("a", "-1", "a"), "not valid");
@@ -62,7 +68,7 @@ public class Tests {
         bad(set("a", "", "a"), "no time");
         bad(set("a", NOW, "a"), "passed");
         bad(set("a", NOW - 1, "a"), "passed");
-        eq(NOW + 7 * 24 * HOUR, good(set("a", NOW + 7 * 24 * HOUR, "a")).at, "exactly 7 days");
+        eq(NOW + 7 * 24 * HOUR, one(set("a", NOW + 7 * 24 * HOUR, "a")).at, "exactly 7 days");
         bad(set("a", NOW + 7 * 24 * HOUR + 1, "a"), "7 days");
 
         bad(set("", NOW + 1, "a"), "id");
@@ -70,7 +76,7 @@ public class Tests {
         bad(set("a%09b", NOW + 1, "a"), "id");
         bad(set("a%0Ab", NOW + 1, "a"), "id");
         bad(set(repeat("a", 81), NOW + 1, "a"), "id");
-        eq(80, good(set(repeat("a", 80), NOW + 1, "a")).id.length(), "80 letter id");
+        eq(80, one(set(repeat("a", 80), NOW + 1, "a")).id.length(), "80 letter id");
         bad("yours3dalarm://set?at=" + (NOW + 1) + "&text=a", "id");
         bad(set("a", NOW + 1, "a") + "&id=b", "twice");
         bad(set("a", NOW + 1, ""), "no alarm text");
@@ -79,21 +85,21 @@ public class Tests {
         bad(set("a", NOW + 1, "%zz"), "damaged");
         bad(set("a", NOW + 1, "%FF%FE"), "damaged");
 
-        eq("a b c", good(set("a", NOW + 1, "a%0D%0Ab%09%00c")).text, "line breaks and tabs become one space");
-        eq("a b", good(set("a", NOW + 1, "a%E2%80%AEb")).text, "hidden direction character removed");
-        eq("<b>x</b>", good(set("a", NOW + 1, "%3Cb%3Ex%3C/b%3E")).text, "tags stay plain letters");
-        eq("\u0C0E\u0C30\u0C41\u0C2A\u0C41", good(set("a", NOW + 1, "%E0%B0%8E%E0%B0%B0%E0%B1%81%E0%B0%AA%E0%B1%81")).text, "Telugu");
-        String cut = good(set("a", NOW + 1, repeat("x", 500))).text;
+        eq("a b c", one(set("a", NOW + 1, "a%0D%0Ab%09%00c")).text, "line breaks and tabs become one space");
+        eq("a b", one(set("a", NOW + 1, "a%E2%80%AEb")).text, "hidden direction character removed");
+        eq("<b>x</b>", one(set("a", NOW + 1, "%3Cb%3Ex%3C/b%3E")).text, "tags stay plain letters");
+        eq("\u0C0E\u0C30\u0C41\u0C2A\u0C41", one(set("a", NOW + 1, "%E0%B0%8E%E0%B0%B0%E0%B1%81%E0%B0%AA%E0%B1%81")).text, "Telugu");
+        String cut = one(set("a", NOW + 1, repeat("x", 500))).text;
         ok(cut.length() == 120 && cut.endsWith("\u2026"), "long text is cut");
 
         bad(null, "empty"); bad("", "empty");
         bad("https://example.com/set?id=a", "not a print alarm");
         bad("yours3dalarm:set?id=a", "not a print alarm");
-        bad("yours3dalarm://", "set or cancel");
-        bad("yours3dalarm://open?id=a", "set or cancel");
+        bad("yours3dalarm://", "set, plan or cancel");
+        bad("yours3dalarm://open?id=a", "set, plan or cancel");
         bad(set("a", NOW + 1, repeat("x", 3000)), "too long");
         LinkParser.Link c = good("yours3dalarm://cancel?id=saint/figure/1");
-        ok(c.cancel && c.id.equals("saint/figure/1"), "cancel");
+        ok(c.kind == LinkParser.Kind.CANCEL && c.id.equals("saint/figure/1") && c.alarms.isEmpty(), "cancel");
         bad("yours3dalarm://cancel", "id");
     }
 
@@ -101,13 +107,13 @@ public class Tests {
 
     static void book() {
         AlarmBook b = new AlarmBook();
-        ok(b.set("k/1", NOW + HOUR, "one") == null, "first is new");
-        b.set("k/2", NOW + 30 * MIN, "two");
-        eq("k/2", b.all().get(0).id, "soonest first");
+        ok(b.set(alarm("k/1", NOW + HOUR, "one"), NOW) == null, "first is new");
+        b.set(alarm("k/2", NOW + 30 * MIN, "two"), NOW);
+        eq("k/2", b.coming().get(0).id, "soonest first");
 
-        AlarmBook.Entry old = b.set("k/1", NOW + 2 * HOUR, "one moved");
+        AlarmBook.Entry old = b.set(alarm("k/1", NOW + 2 * HOUR, "one moved"), NOW);
         eq(NOW + HOUR, old.at, "replace returns the old time");
-        eq(2, b.all().size(), "same id replaces, no second alarm");
+        eq(2, b.coming().size(), "same id replaces, no second alarm");
         eq("one moved", b.get("k/1").text, "new text");
         ok(b.fired("k/1", NOW + HOUR) == null, "the old time no longer rings");
         ok(b.fired("nobody", NOW) == null, "unknown alarm is quiet");
@@ -124,15 +130,18 @@ public class Tests {
                 ok(missed == null, "not missed yet");
                 t = e.next;
             } else {
-                ok(missed != null && b.get("k/2") == null, "missed after ring 6");
+                ok(missed != null && b.get("k/2").waiting && b.fired("k/2", t + HOUR) == null, "missed after ring 6, printer waiting");
             }
         }
 
         // snooze: 5 min, count starts again; stop removes
-        b.set("s", NOW, "s");
+        b.set(alarm("s", NOW, "s"), NOW);
         b.fired("s", NOW);
         eq(NOW + MIN + 5 * MIN, b.snooze("s", NOW + MIN).next, "snooze 5 min");
         eq(0, b.get("s").rings, "count starts again");
+        b.set(alarm("soon", NOW + 2 * MIN, "x"), NOW);
+        eq("soon", b.coming().get(0).id, "a snoozed alarm is sorted by its next ring");
+        b.remove("soon");
         ok(b.fired("s", NOW + 6 * MIN) != null, "rings after snooze");
         b.remove("s");
         ok(b.fired("s", NOW + 16 * MIN) == null && b.get("s") == null, "stopped stays stopped");
@@ -140,37 +149,134 @@ public class Tests {
 
         // saved and loaded again
         b = new AlarmBook();
-        b.set("a", NOW + HOUR, "Red to Black, head 3, layer 397");
-        b.set("b", NOW + 5, "x");
+        b.set(alarm("a", NOW + HOUR, "Red to Black, head 3, layer 397"), NOW);
+        b.set(alarm("b", NOW + 5, "x"), NOW);
         b.fired("b", NOW + 5);
         AlarmBook c = AlarmBook.load(b.save() + "damaged line\nq\tx\ty\tz\tw\n");
         eq(b.save(), c.save(), "save and load, damaged lines skipped");
-        eq(0, AlarmBook.load("").all().size(), "empty");
+        eq(0, AlarmBook.load("").coming().size(), "empty");
 
         // phone was off
         b = new AlarmBook();
-        b.set("future", NOW + HOUR, "f");
-        b.set("late", NOW - HOUR, "l");
-        b.set("old", NOW - 13 * HOUR, "o");
-        b.set("now", NOW - MIN, "n");
+        b.set(alarm("future", NOW + HOUR, "f"), NOW);
+        b.set(alarm("late", NOW - HOUR, "l"), NOW);
+        b.set(alarm("old", NOW - 13 * HOUR, "o"), NOW);
+        b.set(alarm("now", NOW - MIN, "n"), NOW);
         b.fired("now", NOW);
         long booked = b.get("now").next;
         List<AlarmBook.Entry> missed = b.restore(NOW, Arrays.asList("now"));
         eq(NOW + HOUR, b.get("future").next, "future alarm unchanged");
         eq(NOW + 3000, b.get("late").next, "late alarm rings in 3 s");
         eq(NOW - HOUR, b.get("late").at, "and still says the real pause time");
-        ok(missed.size() == 1 && missed.get(0).id.equals("old") && b.get("old") == null, "13 h late: missed");
+        ok(missed.size() == 1 && missed.get(0).id.equals("old") && b.get("old").waiting, "13 h late: missed, not ringing");
         eq(booked, b.get("now").next, "a ringing alarm is left alone");
         ok(b.fired("late", NOW + 100) != null, "a call already on its way still rings");
 
         b = new AlarmBook();
-        for (int i = 0; i < 50; i++) b.set("n" + i, NOW + i + 1, "x");
-        ok(b.isFull("new") && !b.isFull("n3"), "50 alarms, but replacing still works");
+        for (int i = 0; i < 50; i++) b.set(alarm("n" + i, NOW + i + 1, "x"), NOW);
+        ok(!b.hasRoom(Arrays.asList(alarm("new", NOW + 1, "x"))) && b.hasRoom(Arrays.asList(alarm("n3", NOW + 1, "x"))),
+                "50 alarms, but replacing still works");
+    }
+
+    static void colours() {
+        Swap s = one(set("a", NOW + 1, "Saint%3A+Red+to+Black%2C+head+3%2C+layer+397+of+479")).swap;
+        ok(s.hasColours() && s.job.equals("Saint") && s.from.equals("Red") && s.to.equals("Black"), "colours read from the text");
+        ok(s.layer == 397 && s.fromColour == 0xBB1D11, "layer, colour");
+        eq("Layer 397", s.place(), "place");
+        eq("Saint: Red to Black, layer 397", s.text(), "text again");
+        eq("Take out Red. Put in Black.", s.spoken(), "voice");
+        eq("Red to Black, layer 397", Swap.plain("Toolhead 3: Red to Black, layer 397/479"), "toolhead in front, total with a slash");
+        eq("Headband: White to Black", Swap.plain("Headband: White to Black"), "other words stay");
+        ok(Swap.fromText("Red To Black L : 396").hasColours() && Swap.fromText("Red To Black L : 396").layer == 396, "his own label");
+        ok(Swap.fromText("Rust Copper to Pure White, head 2, layer 250").toColour == 0xFFFFFF, "two-word names");
+        ok(Swap.fromText("Yellow to White").toColour == 0xFFFFFF, "short name");
+        ok(!Swap.fromText("Go to bed").hasColours() && !Swap.fromText("Red").hasColours() && !Swap.fromText("").hasColours(), "no colours invented");
+        eq(-1, Swap.colour("bored"), "'red' inside a word is not red");
+        ok(Swap.isLight(0xFFFFFF) && Swap.isLight(0xFFCC33) && !Swap.isLight(0x0E0E10) && !Swap.isLight(0xBB1D11), "letter colour");
+
+        String at = "yours3dalarm://set?id=a/1&at=" + (NOW + HOUR);
+        AlarmBook.Entry e = one(at + "&from=Teal%23008080&to=Black&head=4&layer=520&layers=990&job=Kick+girl&start=" + (NOW - HOUR));
+        ok(e.swap.fromColour == 0x008080 && e.swap.toColour == 0x0E0E10 && e.since == NOW - HOUR, "from, to, start");
+        eq("Kick girl: Teal to Black, layer 520", e.text, "text made from the fields");
+        eq(Swap.UNKNOWN_COLOUR, one(at + "&from=Teal&to=Black").swap.fromColour, "unknown colour is grey");
+        eq(NOW, one(at + "&text=a&start=" + (NOW + HOUR)).since, "start in the future is ignored");
+        bad(at + "&from=Red", "both colours");
+        bad(at + "&from=Red%23GG0000&to=Black", "colour");
+        bad(at + "&from=Red&to=Black&layer=-1", "number");
+    }
+
+    static void plans() {
+        String link = "yours3dalarm://plan?id=krishna/figure&job=Krishna&layers=812&p1=" + (NOW - 1) + "%7CRed%7CBlack%7C378&p2="
+                + (NOW + HOUR) + "%7CYellow%23FFCC33%7CGreen%7C485&p3=" + (NOW + 3 * HOUR) + "%7CRed%7CBlack";
+        LinkParser.Link l = good(link);
+        ok(l.kind == LinkParser.Kind.PLAN && l.alarms.size() == 2, "the past pause is skipped");
+        eq("krishna/figure/2", l.alarms.get(0).id, "ids keep their number");
+        eq("Krishna: Yellow to Green, layer 485", l.alarms.get(0).text, "plan text");
+        String p = "yours3dalarm://plan?id=k&p1=";
+        bad("yours3dalarm://plan?id=k", "no pauses");
+        bad(p + (NOW - 1) + "%7CRed%7CBlack", "already passed");
+        bad(p + (NOW + 1) + "%7CRed", "Pause 1");
+        bad(p + (NOW + 1) + "%7CRed%7C", "both colours");
+        bad(p + (NOW + 8 * 24 * HOUR) + "%7CRed%7CBlack", "7 days");
+
+        AlarmBook b = new AlarmBook();
+        b.set(alarm("krishna/figure/5", NOW + 9 * HOUR, "x"), NOW);
+        b.set(alarm("saint/figure/1", NOW + 9 * HOUR, "x"), NOW);
+        b.plan(l.id, l.alarms, NOW);
+        ok(b.get("krishna/figure/5") == null && b.get("saint/figure/1") != null && b.coming().size() == 3, "plan replaces only its own print");
+        eq(2, b.cancel("krishna/figure").size(), "cancel a whole print");
+        eq(1, b.coming().size(), "the other print stays");
+        eq(1, b.cancel("saint/figure/1").size(), "cancel one");
+    }
+
+    static void printerWaits() {
+        AlarmBook b = new AlarmBook();
+        b.set(alarm("k/f/1", NOW, "Red to Black"), NOW - 1);
+        b.set(alarm("k/f/2", NOW + 2 * HOUR, "b"), NOW - 1);
+        b.set(alarm("k/f/3", NOW + 5 * HOUR, "c"), NOW - 1);
+        b.set(alarm("other/1", NOW + 2 * HOUR, "d"), NOW - 1);
+        b.fired("k/f/1", NOW);
+        b.stop("k/f/1");
+        ok(b.get("k/f/1").waiting && b.waiting().size() == 1 && b.coming().size() == 3, "after Stop the printer waits");
+        ok(b.fired("k/f/1", NOW + 10 * MIN) == null, "and it is quiet");
+        ok(b.hasLater(b.get("k/f/1")), "later pauses exist");
+        eq(12 * MIN, b.resumed("k/f/1", NOW + 12 * MIN), "waited 12 min");
+        eq(NOW + 2 * HOUR + 12 * MIN, b.get("k/f/2").next, "pause 2 moved by the wait");
+        eq(NOW + 5 * HOUR + 12 * MIN, b.get("k/f/3").at, "pause 3 too");
+        eq(NOW + 2 * HOUR, b.get("other/1").at, "the other print did not move");
+        ok(b.history().size() == 1 && b.history().get(0).waited() == 12 * MIN, "history");
+        eq(0L, b.resumed("k/f/1", NOW + 13 * MIN), "a second tap does nothing");
+
+        ok(b.shift("k/f/2", 5 * MIN, NOW), "5 min later");
+        eq(NOW + 2 * HOUR + 17 * MIN, b.get("k/f/2").at, "this one");
+        eq(NOW + 5 * HOUR + 17 * MIN, b.get("k/f/3").at, "and the later one");
+        ok(b.shift("k/f/3", -5 * MIN, NOW) && b.get("k/f/2").at == NOW + 2 * HOUR + 17 * MIN, "earlier ones stay");
+        ok(!b.shift("k/f/2", -10 * HOUR, NOW) && b.get("k/f/2").at == NOW + 2 * HOUR + 17 * MIN, "never into the past");
+
+        b.stop("k/f/2");
+        b.set(alarm("k/f/3", NOW + 6 * HOUR, "c"), NOW + 3 * HOUR);
+        ok(b.waiting().isEmpty() && b.get("k/f/3").at == NOW + 6 * HOUR && b.history().size() == 2, "a new time from the page ends the wait");
+        String saved = b.save();
+        eq(saved, AlarmBook.load(saved).save(), "waiting and history are saved");
+
+        b.set(alarm("_test", NOW, "t"), NOW);
+        b.stop("_test");
+        ok(b.get("_test") == null, "a test leaves nothing behind");
+        b.stop("k/f/3");
+        b.restore(NOW + 31 * HOUR, Collections.emptyList());
+        ok(b.get("k/f/3") == null, "a forgotten wait goes away after a day");
+        AlarmBook v1 = AlarmBook.load("saint/1\t" + (NOW + HOUR) + "\t" + (NOW + HOUR) + "\t0\tRed to Black, head 3\n");
+        ok(v1.coming().size() == 1 && v1.get("saint/1").text.equals("Red to Black"), "alarms of version 1.0 are kept");
+        for (int i = 0; i < 30; i++) { b.set(alarm("h" + i, NOW, "x"), NOW); b.stop("h" + i); b.resumed("h" + i, NOW); }
+        eq(20, b.history().size(), "history stays short");
     }
 
     public static void main(String[] args) {
         links();
+        colours();
+        plans();
         book();
+        printerWaits();
         System.out.println(passed + " checks passed");
     }
 }

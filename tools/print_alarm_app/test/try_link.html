@@ -16,22 +16,29 @@
 <h1>Try the print alarm</h1>
 <p>Open this page in Chrome, after the Print alarm app is installed.</p>
 <ol>
-  <li><a class="b" data-id="try/1" data-min="2" data-text="Red to Black, head 3, layer 397" href="#">Set alarm: 2 minutes from now</a>
-      <p>You should see "Alarm set" and come back here.</p></li>
-  <li><a class="b" data-id="try/1" data-min="4" data-text="Red to Black, head 3, layer 397" href="#">Move it: 4 minutes from now</a>
+  <li><a class="b" data-min="2" href="#">Set alarm: 2 minutes from now</a>
+      <p>Should say "Alarm set". Press Back to return here.</p></li>
+  <li><a class="b" data-min="4" href="#">Move it: 4 minutes from now</a>
       <p>Should say "Alarm moved". The app then shows one alarm, not two.</p></li>
-  <li><a class="b quiet" data-cancel="try/1" href="yours3dalarm://cancel?id=try/1">Remove the alarm</a>
-      <p>Should say "Alarm removed".</p></li>
-  <li><a class="b quiet" data-id="try/2" data-min="-5" data-text="This must not be set" href="#">Wrong time (5 minutes ago)</a>
+  <li><a class="b" data-plan href="#">Set all 3 pauses of a print</a>
+      <p>Should say "3 alarms set". They ring 1, 3 and 5 minutes from now.</p></li>
+  <li><a class="b quiet" href="yours3dalarm://cancel?id=try">Remove all test alarms</a>
+      <p>Should say how many were removed.</p></li>
+  <li><a class="b quiet" data-min="-5" href="#">Wrong time (5 minutes ago)</a>
       <p>Should say "Alarm NOT set".</p></li>
 </ol>
 <script>
   // The same code the print page can use: a plain link, made when it is tapped.
-  for (const a of document.querySelectorAll('a[data-id]')) {
+  const min = 60000, link = (what, fields) => 'yours3dalarm://' + what + '?' + new URLSearchParams(fields);
+  for (const a of document.querySelectorAll('a[data-min]')) {
     a.addEventListener('click', () => {
-      a.href = 'yours3dalarm://set?' + new URLSearchParams({
-        id: a.dataset.id, at: Date.now() + a.dataset.min * 60000, text: a.dataset.text });
+      a.href = link('set', { id: 'try/one/1', at: Date.now() + a.dataset.min * min, job: 'Test', from: 'Red#BB1D11', to: 'Black', layer: 397 });
     });
   }
+  document.querySelector('a[data-plan]').addEventListener('click', e => {
+    const at = m => Date.now() + m * min;
+    e.currentTarget.href = link('plan', { id: 'try/all', job: 'Test', start: at(-60),
+      p1: at(1) + '|Red|Black|378', p2: at(3) + '|Yellow|Pure White|485', p3: at(5) + '|Rust Copper|Black|622' });
+  });
 </script>
 </html>

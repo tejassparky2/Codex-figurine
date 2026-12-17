@@ -13,6 +13,7 @@ import java.util.List;
 final class Notes {
     static final int RING_NOTE = 1;
     static final String RING = "ring";
+    private static final String RING_QUIET = "ring_open"; // no pop-up over the ring screen itself
     private static final String MISSED = "missed";
 
     private Notes() {}
@@ -24,15 +25,16 @@ final class Notes {
         ring.enableVibration(false);
         ring.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         m.createNotificationChannel(ring);
+        m.createNotificationChannel(new NotificationChannel(RING_QUIET, c.getString(R.string.channel_ring_open), NotificationManager.IMPORTANCE_LOW));
         m.createNotificationChannel(new NotificationChannel(MISSED, c.getString(R.string.channel_missed), NotificationManager.IMPORTANCE_DEFAULT));
         return m;
     }
 
-    static Notification ringing(Context c, List<AlarmBook.Entry> ringing) {
+    static Notification ringing(Context c, List<AlarmBook.Entry> ringing, boolean screenOpen) {
         manager(c);
         PendingIntent full = PendingIntent.getActivity(c, 1,
                 new Intent(c, RingActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE);
-        return new Notification.Builder(c, RING)
+        Notification.Builder b = new Notification.Builder(c, screenOpen ? RING_QUIET : RING)
                 .setSmallIcon(R.drawable.ic_note)
                 .setContentTitle(c.getString(R.string.printer_pause))
                 .setContentText(texts(ringing))
@@ -41,10 +43,10 @@ final class Notes {
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(true)
                 .setContentIntent(full)
-                .setFullScreenIntent(full, true)
                 .addAction(action(c, R.string.snooze, RingService.SNOOZE))
-                .addAction(action(c, R.string.stop, RingService.STOP))
-                .build();
+                .addAction(action(c, R.string.stop, RingService.STOP));
+        if (!screenOpen) b.setFullScreenIntent(full, true);
+        return b.build();
     }
 
     private static Notification.Action action(Context c, int label, String what) {

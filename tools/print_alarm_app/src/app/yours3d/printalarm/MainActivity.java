@@ -1,40 +1,38 @@
 package app.yours3d.printalarm;
 
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
+import android.app.Dialog;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.provider.Settings;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.List;
 
-/** The app screen: alarms that are set, a test button, and what the phone still has to allow. */
+/** Home: the next swap as an emptying spool, the pauses after it, and the swaps that are done. */
 public class MainActivity extends Activity {
-    private static final long TEST_MS = 10_000;
+    private static final long MIN = 60_000;
+    private static final int HISTORY_SHOWN = 5;
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private boolean asked; // the permission question was shown once; after that open the settings page
-    private String shown = "";
+    private String shown;
+    private Dialog sheet;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         setContentView(R.layout.main);
-        findViewById(R.id.test).setOnClickListener(v -> test());
-        asked = saved != null && saved.getBoolean("asked");
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle out) {
-        super.onSaveInstanceState(out);
-        out.putBoolean("asked", asked);
+        Ui.edges(this, (View) findViewById(R.id.content).getParent(), findViewById(R.id.bottom));
+        findViewById(R.id.settings).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+        findViewById(R.id.problems).setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+        findViewById(R.id.add).setOnClickListener(v -> startActivity(new Intent(this, AddActivity.class)));
+        ((SpoolView) findViewById(R.id.empty_spool)).one(Swap.UNKNOWN_COLOUR, 0);
     }
 
     @Override
@@ -46,7 +44,10 @@ public class MainActivity extends Activity {
         try {
             Alarms.restore(this); // in case the phone had put the app to sleep
         } catch (SecurityException notAllowed) { /* the check below says what to switch on */ }
-        showChecks();
+        int n = Checks.problems(this).size();
+        Ui.show(findViewById(R.id.problems), n > 0);
+        ((TextView) findViewById(R.id.problems_text)).setText(getResources().getQuantityString(R.plurals.problems, n, n));
+        shown = null;
         tick();
     }
 
@@ -54,82 +55,140 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         handler.removeCallbacksAndMessages(null);
+        if (sheet != null) sheet.dismiss();
     }
 
     private void tick() {
-        showAlarms();
+        show();
+        handler.removeCallbacksAndMessages(null);
         handler.postDelayed(this::tick, 1_000);
     }
 
-    private void test() {
-        try {
-            Alarms.set(this, Alarms.TEST_ID, System.currentTimeMillis() + TEST_MS, getString(R.string.test_text));
-            Toast.makeText(this, R.string.test_hint, Toast.LENGTH_LONG).show();
-        } catch (SecurityException notAllowed) {
-            Toast.makeText(this, R.string.p_exact_why, Toast.LENGTH_LONG).show();
-        }
-        showAlarms();
-    }
-
-    private void showAlarms() {
-        List<AlarmBook.Entry> l = Alarms.all(this);
-        ViewGroup box = findViewById(R.id.alarms);
-        StringBuilder rows = new StringBuilder();
-        for (AlarmBook.Entry e : l) rows.append(e.id).append(' ').append(e.at).append(' ').append(e.text).append('\n');
-        if (!rows.toString().equals(shown)) { // rebuild only on a real change, never under his finger
-            shown = rows.toString();
-            box.removeAllViews();
-            for (AlarmBook.Entry e : l) box.addView(row(e, box));
-        }
-        findViewById(R.id.empty).setVisibility(l.isEmpty() ? View.VISIBLE : View.GONE);
+    private void show() {
+        AlarmBook b = Alarms.book(this);
+        List<AlarmBook.Entry> coming = b.coming(), waiting = b.waiting();
         long now = System.currentTimeMillis();
-        for (int i = 0; i < l.size(); i++) {
-            ((TextView) box.getChildAt(i).findViewById(R.id.when)).setText(line(l.get(i), now));
+        String key = b.save();
+        if (!key.equals(shown)) { // rebuild only on a real change, never under his finger
+            shown = key;
+            build(b, coming, waiting);
         }
+        ViewGroup waitBox = findViewById(R.id.waiting), later = findViewById(R.id.later);
+        for (int i = 0; i < waiting.size(); i++) {
+            Ui.text(waitBox.getChildAt(i), R.id.when, getString(R.string.waiting_for, When.about(now - waiting.get(i).at)));
+        }
+        for (int i = 1; i < coming.size(); i++) {
+            AlarmBook.Entry e = coming.get(i);
+            Ui.text(later.getChildAt(i - 1), R.id.when, e.ringsAgain()
+                    ? getString(R.string.rings_again) + " " + When.span(e.due() - now)
+                    : getString(R.string.two_parts, e.swap.layer > 0 ? e.swap.place() : When.day(this, e.at), When.left(e.at, now)));
+        }
+        if (!coming.isEmpty()) hero(coming.get(0), now);
     }
 
-    private View row(AlarmBook.Entry e, ViewGroup box) {
-        View row = getLayoutInflater().inflate(R.layout.row_alarm, box, false);
-        ((TextView) row.findViewById(R.id.time)).setText(When.clock(this, e.at));
-        ((TextView) row.findViewById(R.id.text)).setText(e.text);
-        View delete = row.findViewById(R.id.delete);
-        delete.setContentDescription(getString(R.string.delete_this, When.clock(this, e.at)));
-        delete.setOnClickListener(v -> { Alarms.remove(this, e.id); showAlarms(); });
-        return row;
+    private void hero(AlarmBook.Entry e, long now) {
+        View hero = findViewById(R.id.hero);
+        boolean rings = RingService.ringingIds().contains(e.id);
+        boolean again = !rings && e.ringsAgain(); // snoozed, or nobody answered
+        long target = e.due();
+        Ui.text(hero, R.id.hero_label, getString(rings ? R.string.ringing_now : again ? R.string.rings_again : R.string.next_swap));
+        Ui.text(hero, R.id.hero_left, rings ? When.clock(this, e.at) : When.span(target - now));
+        Ui.text(hero, R.id.hero_at, getString(R.string.two_parts, When.day(this, target), When.clock(this, target)));
+        float left = (target - now) / (float) Math.max(1, target - e.since);
+        ((SpoolView) findViewById(R.id.hero_spool)).one(e.swap.hasColours() ? e.swap.fromColour : Swap.UNKNOWN_COLOUR,
+                Math.max(0.06f, Math.min(1, left)));
     }
 
-    private String line(AlarmBook.Entry e, long now) {
-        if (RingService.ringingIds().contains(e.id)) return getString(R.string.ringing_now);
-        if (e.next != e.at && e.next > 0) return getString(R.string.rings_again, When.clock(this, e.next));
-        return When.day(this, e.at) + ", " + When.left(e.at, now);
-    }
+    private void build(AlarmBook b, List<AlarmBook.Entry> coming, List<AlarmBook.Entry> waiting) {
+        Ui.show(findViewById(R.id.empty), coming.isEmpty() && waiting.isEmpty());
 
-    private void showChecks() {
-        List<Checks.Problem> problems = Checks.problems(this);
-        ViewGroup box = findViewById(R.id.checks);
+        ViewGroup box = findViewById(R.id.waiting);
         box.removeAllViews();
-        ((TextView) findViewById(R.id.checks_title)).setText(problems.isEmpty() ? R.string.checks_ok : R.string.checks_bad);
-        for (Checks.Problem p : problems) {
-            View row = getLayoutInflater().inflate(R.layout.row_check, box, false);
-            ((TextView) row.findViewById(R.id.title)).setText(p.title);
-            ((TextView) row.findViewById(R.id.why)).setText(p.why);
-            Button fix = row.findViewById(R.id.fix);
-            fix.setContentDescription(getString(R.string.allow) + ": " + getString(p.title));
-            fix.setOnClickListener(v -> fix(p));
+        for (AlarmBook.Entry e : waiting) {
+            View row = getLayoutInflater().inflate(R.layout.row_waiting, box, false);
+            ((SpoolView) row.findViewById(R.id.pair)).pair(e.swap);
+            Ui.text(row, R.id.text, what(e.swap, e.text));
+            row.setOnClickListener(v -> startActivity(new Intent(this, RingActivity.class)
+                    .putExtra(RingActivity.WAITING_ID, e.id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+            row.findViewById(R.id.again).setOnClickListener(v -> { RingActivity.again(this, e.id); show(); });
+            box.addView(row);
+        }
+
+        View hero = findViewById(R.id.hero);
+        Ui.show(hero, !coming.isEmpty());
+        if (!coming.isEmpty()) {
+            AlarmBook.Entry next = coming.get(0);
+            Ui.text(hero, R.id.hero_job, next.swap.hasColours() ? next.swap.job : "");
+            Ui.text(hero, R.id.hero_what, next.swap.hasColours() ? getString(R.string.from_to, next.swap.from, next.swap.to) : next.text);
+            Ui.text(hero, R.id.hero_place, next.swap.hasColours() ? next.swap.place() : "");
+            hero.setOnClickListener(v -> sheet(next.id));
+        }
+
+        box = findViewById(R.id.later);
+        box.removeAllViews();
+        Ui.show(findViewById(R.id.later_title), coming.size() > 1);
+        for (int i = 1; i < coming.size(); i++) {
+            AlarmBook.Entry e = coming.get(i);
+            View row = getLayoutInflater().inflate(R.layout.row_alarm, box, false);
+            ((SpoolView) row.findViewById(R.id.pair)).pair(e.swap);
+            Ui.text(row, R.id.time, When.clock(this, e.at));
+            Ui.text(row, R.id.text, what(e.swap, e.text));
+            row.setOnClickListener(v -> sheet(e.id));
+            box.addView(row);
+        }
+
+        box = findViewById(R.id.history);
+        box.removeAllViews();
+        List<AlarmBook.Done> done = b.history();
+        Ui.show(findViewById(R.id.history_title), !done.isEmpty());
+        for (AlarmBook.Done d : done.subList(0, Math.min(HISTORY_SHOWN, done.size()))) {
+            View row = getLayoutInflater().inflate(R.layout.row_done, box, false);
+            ((SpoolView) row.findViewById(R.id.pair)).pair(d.swap);
+            Ui.text(row, R.id.text, what(d.swap, d.text));
+            Ui.text(row, R.id.when, getString(R.string.done_line, When.day(this, d.at), When.clock(this, d.at), When.about(d.waited())));
             box.addView(row);
         }
     }
 
-    private void fix(Checks.Problem p) {
-        if (p.permission != null && !asked) {
-            asked = true;
-            requestPermissions(new String[] {p.permission}, 1); // onResume() runs after the answer
-            return;
+    private String what(Swap s, String text) {
+        if (!s.hasColours()) return text;
+        return (s.job.isEmpty() ? "" : s.job + ": ") + getString(R.string.from_to, s.from, s.to);
+    }
+
+    /** Details of one alarm: move it (and the later pauses of that print), or delete it. */
+    private void sheet(String id) {
+        AlarmBook.Entry e = Alarms.book(this).get(id);
+        if (e == null || RingService.ringingIds().contains(id)) return;
+        if (sheet != null) sheet.dismiss();
+        sheet = new Dialog(this, R.style.App_Sheet);
+        sheet.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        sheet.setContentView(R.layout.sheet);
+        Window w = sheet.getWindow();
+        w.setGravity(Gravity.BOTTOM);
+        w.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        ((SpoolView) sheet.findViewById(R.id.pair)).pair(e.swap);
+        fillSheet(e);
+        int[] buttons = {R.id.minus5, R.id.plus5, R.id.plus15};
+        long[] by = {-5 * MIN, 5 * MIN, 15 * MIN};
+        for (int i = 0; i < buttons.length; i++) {
+            long step = by[i];
+            sheet.findViewById(buttons[i]).setOnClickListener(v -> {
+                if (!Alarms.shift(this, id, step)) Toast.makeText(this, R.string.not_past, Toast.LENGTH_SHORT).show();
+                AlarmBook.Entry moved = Alarms.book(this).get(id);
+                if (moved != null) fillSheet(moved);
+                show();
+            });
         }
-        try {
-            startActivity(p.fix);
-        } catch (ActivityNotFoundException | SecurityException e) {
-            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)));
-        }
+        sheet.findViewById(R.id.delete).setOnClickListener(v -> { Alarms.remove(this, id); sheet.dismiss(); show(); });
+        sheet.findViewById(R.id.close).setOnClickListener(v -> sheet.dismiss());
+        sheet.show();
+    }
+
+    private void fillSheet(AlarmBook.Entry e) {
+        ((TextView) sheet.findViewById(R.id.time)).setText(When.clock(this, e.at));
+        ((TextView) sheet.findViewById(R.id.when)).setText(
+                getString(R.string.two_parts, When.day(this, e.at), When.left(e.at, System.currentTimeMillis())));
+        ((TextView) sheet.findViewById(R.id.text)).setText(e.text);
+        Ui.show(sheet.findViewById(R.id.move_note), Alarms.book(this).hasLater(e));
     }
 }
