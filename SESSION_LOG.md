@@ -3890,3 +3890,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Open before a print file: hairline notches at her parting, hanging earring must be fused or glued separately, blouse spool (Terracotta not on the shelf), B4 sweep, autocheck, fragile gate, glue fit. Not approved by the owner yet.
 - Hours by `up_or_tilt.py` (real h): bust groom 8.0 upright / 10.2 tilted; bust bride 11.8 (stops layer 470, 549) / 15.2; beach couple 10.0 / 9.6, 0 stops.
 - **Plan** (U1, all stops in waking hours): three men -> dad Fri 18:15 -> bust bride -> mom -> Krishna -> boy -> bust groom -> girl, done Mon 21 Dec ~15:50 -> beach couple -> kick girl (done Wed 02:40) -> clock. A1: the five ready bases/pot on Friday (6.5 h), then Krishna, bust and beach bases. Almost no slack before Monday.
+
+### 2026-12-18 ~01:30: clay rule, own render engine
+- Bust r3q: old clay brow ran ~3 mm past both painted tails (`q3_tails.py`, max 0.156 mm) and sculpted sideburn strands on her right cheek were painted skin (`q4_cheek.py`, max 0.26 mm, faces the groom) -> smoothed; eyes and teeth 0 mm, labels and faces unchanged. First try on the right tail made a 0.39 mm dent near the hair: the line was too long on a curved temple -> shorter line, r 0.8.
+- `scripts/quick_render.py`: one geometry pass at 2x, 320 soft lights each with its own 3072 px shadow map. 5.5 M faces: load 3 s, 1.6 s a picture at 1600x2000 (Blender: 1:45 to 6:26). `scripts/selftest_quick_render.py` PASS on couple bust, three men, beach couple, kick girl, family mom: 99.998 % or more pixels equal to Embree, 0 wrong away from colour edges, same picture twice = identical.
+- Known differences from Blender: no bounced light, simpler gold reflections.
+- Forma 0.4.6: its CLI and MCP refuse files from disk by path (sandbox), JS `insertAsset` works but max 200 000 faces per file; 1.16 M faces in 7+ pieces took 21 s and drew dark lines at the joins -> not used for pictures.

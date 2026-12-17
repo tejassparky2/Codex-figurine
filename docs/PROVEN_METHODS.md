@@ -50,6 +50,7 @@ Detail and sources:
 | C8 | Bindi, tilak, mole | Flat paint, never a bump. Size and place from the customer photo. | memory bindi-always-flat-paint |
 | C9 | Protect masks | One for every designed feature. Speck cleanup only with them, per person. | LESSONS #10 |
 | C10 | Cuts and export | `weld_safe` / fixed `r6/cut.py`. Export with MICRO 0.0003 + `split_pinch` + `drop_micro_bodies`. Check weld degenerates before the gate. | LESSONS #11 |
+| CLAY | Clay follows paint (owner rule 2026-12-18) | Where the paint is designed to match the art and leaves the sculpted line, smooth the leftover clay: `scripts/auto/clay_smooth.py` (brow ridges, brow tails ~3 mm past the paint, sideburn strands). Look at `quick_render.py --clay` past both ends. Couple bust r3q: max 0.26 mm moved, eyes 0 |  |
 
 ## Strength (thin parts)
 | id | what | default method | proven by |
@@ -89,6 +90,7 @@ Detail and sources:
 | T3 | Coordinator sweep before the worker's final | The coordinator runs `color_r1d/coord_sweep.py`-style close-ups (50 px/mm faces, wrists, body sheets) on the worker's mid-round npz, so faults come back inside the round, not as a new round. |
 | T4 | Heavy steps in the background, in parallel when one team runs | export, gate --slice, fragile, sweep: background. One team (owner 2026-12-08, big swap): run independent heavy steps at the same time on all CPU/GPU/RAM. Several teams: `waitfor --ram 3`, one at a time. Never re-run a finished chain (read its log first). |
 | T5 | Renders until approved, ONE slice after | ASK the owner before building any READY file (owner 2026-12-08: "Always ask me before going for print ready file"). Owner 2026-12-08: "do slice only at last when i approve", "don't do full only after I approve slice". Fix rounds end with close-up renders of the npz (grey clay vs colour, next to the art): no export, no gate, no slice. After the owner's OK: export -> gate without `--slice` + verify -> READY -> ONE slice (`check_ready.py`). Each Orca slice of a 1.2 M-face model costs ~2-6 min. |
+| PIC | Pictures in 1-2 s | `scripts/quick_render.py` (own GPU studio renderer) instead of Blender (2-6 min a picture). 5.5 M faces 1.6 s; 5 models PASS `selftest_quick_render.py` (0 wrong pixels away from colour edges against Embree). Forma tried: 21 s for 1.2 M faces, 200 000-face limit, lines at the joins |
 
 ## Before sending
 | id | what | default method |

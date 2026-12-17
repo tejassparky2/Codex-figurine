@@ -34,6 +34,10 @@ Do all of it unasked: leak sheet + fixes -> fragile check + strength (hidden fro
 -> support enforcers / blockers painted -> verify_3mf, ONE check_ready, leak sheet on the file's own paint -> pictures to the owner -> the file after his OK.
 Read the job's log first: some gaps are his wishes (Krishna: the moustache must not join the beard).
 
+## PICTURES AND CLAY (owner 2026-12-18)
+- All pictures: `scripts/quick_render.py OUT mesh.npz --pal JOB.yaml` (1-2 s each; `--shot name:yaw:box`, `--clay`), never wait for Blender. Forma was measured: slower, 200 000-face limit.
+- **Clay follows paint**: paint drawn to match the art but off the sculpted line = smooth the leftover clay (`scripts/auto/clay_smooth.py`).
+
 ## PROVEN METHODS ARE THE DEFAULT (owner 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries")
 **`docs/PROVEN_METHODS.md`** lists what worked, per feature: glasses strength, eyes, jewellery, borders, pause plan,
 print files. Every brief links it. Every worker applies every row without being asked. **`docs/SCRIPT_REGISTRY.md`** names the exact script per step (reuse what passed on >= 3 models; new code only for GAP rows; ~45 min time box). Every report ends with a row
