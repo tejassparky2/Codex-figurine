@@ -56,3 +56,7 @@ Real bare edges: left man's brow top edge 7 mm x 0.33 from above; dad's brow end
 Repairs, paint only: e1 (left), e2 (dad), e3 (right), e4 (pockets), e5 (white -> black jacket, 26.9 mm2). `edge/e5.npz`: 0 open, 0 non-manifold, volume unchanged. Pictures: `edge/before_now.py`.
 Left alone: lid/lash hits (designed) and the skin join between the left man's brow and glasses rim.
 WAITING for the owner's OK -> then `ready/r1_ready.sh edge/e5.npz` as READY-v3 + fragile gate + readback. Do not print v2.
+
+### 2026-12-17 23:56: approved ("Yes make three men print file"), READY-v3 sent
+`ready/r3_chain.sh` (e5 -> weld w6 -> r1_ready), then `ready/move_pause.py` moved the pause from layer 250 to 334 (brown ends at 25.7 mm, white starts at 54.2), so a midnight start needs no hand until about 7 AM.
+verify_3mf, check_ready, fragile gate (5 + 21 thin features, 0 failing), readback (0 wrong), leak sheet looked at: all PASS.

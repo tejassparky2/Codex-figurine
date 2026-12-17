@@ -3857,3 +3857,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Owner rule: parts with few or no colour changes go to the A1. `scripts/a1_base_project.py` now takes key=value process settings; with > 3 colours it moves the prime tower inside the plate (slice error -104).
 - Kurta boy base final (no emoji) sent, website = ready. Saint is printed (website, 23:39); only the pot is left, then glue.
 - Not yet printed or dry-fitted: all files above.
+
+## 2026-12-17 ~23:58: three men READY-v3 sent (approved), planned for tonight on the U1
+- Start 00:30 -> pause layer 334 at about 06:58 (Rust Copper -> Pure White) -> done about 17:45. Next idea: kick girl on the evening of the 18th (pause 14.7 h after start), then family of 4 (ship by 21 Dec).
+- `projects/birthday_dad_three_men/ready/move_pause.py` moves the single pause of a READY file inside its free window: use it to keep pauses out of the night.
+- (The entry above dated 12-18 ~00:30 was really about 23:35 on 12-17.)

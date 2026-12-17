@@ -23,8 +23,7 @@
   },
   "three-men/figure": {
    "printer": "U1",
-   "file": null,
-   "hold": "Bare edges repainted (edge/e5.npz); waiting for the owner's OK on the picture, then a new file (v3). Do not print v2."
+   "file": "projects/birthday_dad_three_men/models/print_ready/ThreeMen-150mm-U1-tilt45-READY-v3.3mf"
   },
   "three-men/base": {
    "printer": "A1",

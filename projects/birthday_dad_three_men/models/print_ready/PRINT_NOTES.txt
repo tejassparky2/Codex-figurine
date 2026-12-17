@@ -1,13 +1,13 @@
 PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
-  layer 250 (40.0 mm, 4 h 48 min = REAL time, slicer said 4 h 56): Rust Copper out, Pure White in
+  layer 334 (53.4 mm, 6 h 28 min = REAL time): Rust Copper out, Pure White in
 
 Three men, 150 mm, one piece (Pixar). Owner OK on colours 2026-12-17 ("Yes do rest"). Snapmaker U1.
 
-FIGURE  ThreeMen-150mm-U1-tilt45-READY-v2.3mf   (2026-12-17 16:35; the first file without "v2" is WITHDRAWN: weak glasses, bare edges)
+FIGURE  ThreeMen-150mm-U1-tilt45-READY-v3.3mf   (2026-12-17 23:56; v2 and the first file are WITHDRAWN: bare edges)
   Tilt -45 deg about X (faces up). 109.0 x 48.0 x 149.2 mm (on plate 109 x 122 x 125 high).
   Heads: T1 Black #0E0E10, T2 Rust Copper #8D4931 (the left man's shoes), T3 Simply Silver #8C979D, T4 Apricot skin #E6BAA8.
-  1 PAUSE at 39.97 mm (M600 on layer 40.00, 4 h 56 min in): T2 Rust Copper -> PURE WHITE. Any height 26.0-53.9 would do.
-  17 h 47, filament g (with purge): T1 80.8, T2 50.2 (brown then white), T3 42.4, T4 40.6. 781 layers, all 0.16 mm, gyroid 10 %.
+  1 PAUSE at 53.40 mm (M600 on layer 53.44, put late on purpose so it comes in the morning): T2 Rust Copper -> PURE WHITE. Any height 26.0-53.9 would do.
+  17 h 46 by the slicer, about 17 h 15 real; filament g (with purge): T1 81.2, T2 49.2 (brown then white), T3 38.4, T4 45.0. 781 layers, all 0.16 mm, gyroid 10 %.
   Tree supports (easy to remove), support enforcer on the soles, supports blocked in the lenses, solid band through the necks
   (plate z 78.9-93.5 mm). Hand painting: 0 mm2. Soles cut flat 0.8 mm (87 % contact) for gluing.
 
@@ -15,7 +15,7 @@ BASE  base/ThreeMen-Base-HappyBirthdayDad-A1.3mf  (Bambu A1)
   117 x 66 x 15 mm + plaque 96.7 x 13.9 mm, "Happy Birthday Dad!", no heart. Black 40.5 g, White 0.6 g, 85 min, 0.20 mm.
   Glue the plaque in the front pocket, the shoes in the 1.0 mm pocket on top.
 
-Checks run on v2: verify_3mf PASS (watertight, 1 body, 4 paint codes); check_ready PASS (Orca slice: 1 pause in place, all layers 0.16);
+Checks run on v3 (+ paint read back with the pause: 0 wrong triangles): verify_3mf PASS (watertight, 1 body, 4 paint codes); check_ready PASS (Orca slice: 1 pause in place, all layers 0.16);
   fragile gate on the sliced file PASS (glasses head 5 thin features, whole model 21, 0 failing, no support touches or is trapped in them);
   leak check (RULES 6.6b): clay beside paint, all 3 heads x 12 views, looked at on the final print mesh; the body sheets were looked at one paint
   fix earlier (only the glasses arm changed since); base: Bambu slice Success, no warning.
