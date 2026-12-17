@@ -690,3 +690,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 
 - 2026-12-17 (family of 4, colour round 1): "There are uncolored hair edges and colors leaks"
 - 2026-12-17 owner: "serpant printed give next": serpent seat printed (12.53 h logged). Sent the saint (11 h 12, 1 pause at 63.5 mm Red -> Black) and the pot (14 min). After them: Krishna (3 pauses).
+- 2026-12-17 ~07:30 owner: "saint print started make full body couple base still falling for you (heart)", then "I think we already made it's base check onse": saint logged as printing. The 2026-12-11 base was for the older couple model and does not fit the printed one; new base `couple_green_saree/base_v8` (107 x 70 x 15 mm, A1, 88 min) sent.

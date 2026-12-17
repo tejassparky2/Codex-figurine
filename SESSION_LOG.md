@@ -3720,3 +3720,6 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 
 ## 2026-12-17 Serpent seat printed; saint + pot files sent as the next prints
 - Files unchanged from 2026-12-16 ~20:30 (customer approved). Then Krishna READY (3 pauses).
+
+## 2026-12-17 Saint printing; couple base re-cut for the printed v8 model
+- Details: projects/couple_green_saree/base_v8/README.md. The old base (base_txt1) does not fit the v8 feet (485 of 927 mm2 of the soles outside its pockets).

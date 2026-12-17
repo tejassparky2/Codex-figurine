@@ -1,0 +1,64 @@
+# JOB.yaml - one spec per job (docs/WORKFLOW_V2.md S0).  No customer names here: job ids only.
+job: couple_green_saree
+product: figure_group          # couple, Tripo made one fused mesh; owner OK'd a him | her split (2026-12-07)
+style: semi_real
+height_mm: 200.0           # owner 2026-12-07: 20 cm, semi-realistic full body (face detail)
+approved: approved/couple_green_saree_v2.png
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45.0, allow_upright: true}
+palette:                    # colour name -> spool on the shelf (pipeline/rules.py SHELF); label index = this order
+  skin: Apricot               # customer 2026-12-09: "apricot not beige"
+  black: Black
+  white: Pure White         # his kurta, eye whites
+  gold: Silk Gold           # owner 2026-12-10 "turn yellow to gold" (was Yellow #FFCC33): borders, jewellery, cuff, shoes, nath
+  green: Grass Green        # dhoti, stole, saree, her green bangles
+  red: Red                  # owner 2026-12-07 "Not orange it's red": blouse, saree border, bindi (flat)
+people:
+  - id: groom
+    objects:
+      skin: skin
+      hair: black
+      brows: black
+      glasses: black
+      eyes: {style: semi_real}
+      mouth: {teeth: false}
+      garments:
+        - {name: kurta, colour: white}
+        - {name: stole, colour: green}
+        - {name: stole_border, colour: gold}
+        - {name: dhoti, colour: green}
+        - {name: dhoti_border, colour: gold}
+        - {name: chains, colour: gold}
+        - {name: cuff, colour: gold}
+        - {name: shoes, colour: gold}
+  - id: bride
+    objects:
+      skin: skin
+      hair: black
+      brows: black
+      eyes: {style: semi_real}
+      mouth: {teeth: false}
+      garments:
+        - {name: blouse, colour: red}
+        - {name: saree, colour: green}
+        - {name: saree_border, colour: red}
+        - {name: jewellery, colour: gold}
+        - {name: bangles_gold, colour: gold}
+        - {name: bangles_green, colour: green}
+        - {name: shoes, colour: gold}
+        - {name: nath, colour: gold}
+        - {name: bindi, colour: red}
+base: {text: ["Still Falling For You"], heart: true, flat_top: false}
+soles: {max_cut_mm: 1.5}
+parts: {island_share: 0.05}
+measured: {}
+files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
+decisions:
+  - "2026-12-17 owner: couple base with text Still Falling For You and a red heart (customer asked)"
+  - "2026-12-08 owner: option A - bride prints at tilt -25 (turn -30, 2 stops), groom at -45 (turn -75, 1 stop); bindi, nath, eye whites kept"
+  - "2026-12-07 owner: height 200 mm (semi-realistic full body)"
+  - "2026-12-07 owner: blouse + saree border RED, not orange"
+  - "2026-12-07 owner: nose ring as in the photo, strong: designed beaded nath on her left nostril, fused (after Tripo)"
+  - "2026-12-07 owner: bun kept as in the art"
+  - "2026-12-07 owner: Tripo spend OK; free retry = model 2 (models/couple_green_saree_9777c17f_retry1_textured.glb) chosen"
+  - "2026-12-07 owner: split him | her OK (no one-piece plan at any turn x tilt: 5 broad colours share 100-160 mm)"
+  - "2026-12-07 owner: 'use all we learnt researched used other agents' -> codex/gemini pipeline branches merged"
