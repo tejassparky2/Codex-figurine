@@ -78,25 +78,16 @@
     {
      "where": "table",
      "gramsEstimated": 700
-    }
-   ],
-   "sealedGrams": [
-    1000
-   ],
-   "note": ""
-  },
-  {
-   "name": "Skin, small spool (Apricot or Matte Beige?)",
-   "hex": "#E6BAA8",
-   "maker": "?",
-   "open": [
+    },
     {
      "where": "table",
      "gramsEstimated": 300
     }
    ],
-   "sealedGrams": [],
-   "note": "ASK OWNER: small spool beside the pink one"
+   "sealedGrams": [
+    1000
+   ],
+   "note": "2 open spools (owner 2026-12-17: the small one beside the pink is Apricot)"
   },
   {
    "name": "Matte Beige",
@@ -226,7 +217,7 @@
   {
    "name": "Red",
    "hex": "#BB1D11",
-   "maker": "cardboard spool",
+   "maker": "Snapmaker SnapSpeed PLA",
    "open": [
     {
      "where": "U1",
@@ -234,7 +225,7 @@
     }
    ],
    "sealedGrams": [],
-   "note": ""
+   "note": "500 g spool (owner 2026-12-17: the red on the U1 is the Snapmaker one)"
   },
   {
    "name": "Traffic Red",
@@ -244,7 +235,7 @@
    "sealedGrams": [
     1000
    ],
-   "note": "sealed; may be the same red as the open spool: ASK OWNER"
+   "note": "sealed; a different red from the open Snapmaker spool"
   },
   {
    "name": "Imperial Red (maroon)",
@@ -286,9 +277,9 @@
    "note": "spool looks deeper violet than our swatch"
   },
   {
-   "name": "Blue, bright",
+   "name": "Bright Blue",
    "hex": null,
-   "maker": "?",
+   "maker": "WOL3D",
    "open": [
     {
      "where": "table",
@@ -296,12 +287,12 @@
     }
    ],
    "sealedGrams": [],
-   "note": "ASK OWNER: name of this blue"
+   "note": "the brighter of the two WOL3D blues; owner does not remember the maker's name; swatch not measured"
   },
   {
-   "name": "Blue, dark",
-   "hex": null,
-   "maker": "?",
+   "name": "Royal Blue",
+   "hex": "#01387B",
+   "maker": "WOL3D",
    "open": [
     {
      "where": "table",
@@ -309,7 +300,7 @@
     }
    ],
    "sealedGrams": [],
-   "note": "ASK OWNER: name of this blue (Royal Blue?)"
+   "note": "the darker of the two WOL3D blues; owner does not remember the maker's name; swatch not measured"
   },
   {
    "name": "Light Blue",

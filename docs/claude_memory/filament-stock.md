@@ -145,5 +145,5 @@ update rules.py SHELF/PREVIEW_HEX "Silk Gold" if renders no longer match the spo
 
 **FULL STOCK, owner photos 2026-12-17 (replaces every older shelf list above; data: docs/filament_seed.json, website stock page).**
 Sealed 1 kg: Pure White x2, Pitch Black, Apricot, Simply Silver, Matte Beige, Light Beige (new), Beige Brown (new), Silk Molten Gold, Dream Polymers Traffic Red. Sealed 500 g Snapmaker SnapSpeed: black, white.
-Open: Apricot, Matte Beige, a small skin spool (which of the two: unconfirmed), dark brown (~1/3, no spare), black x2, Haiteng silk gold (~200 g), yellow, orange, red, maroon, pink, purple, bright blue, dark blue, light blue, grass green (looks more lime than #00B51B), WOL3D dark bottle green, silver, rust copper, white on the U1 (low), Cool White on the A1.
+Open: Apricot x2, Matte Beige, dark brown (~1/3, no spare), black x2, Haiteng silk gold (~200 g), yellow, orange, red (Snapmaker SnapSpeed), maroon, pink, purple, WOL3D bright blue, WOL3D dark blue (= our "Royal Blue"; owner does not remember the maker's names), light blue, grass green (looks more lime than #00B51B), WOL3D dark bottle green, silver, rust copper, white on the U1 (low), Cool White on the A1.
 Grams of open spools are eye estimates (+-150 g). Grams per print: scripts/grams_by_spool.py.

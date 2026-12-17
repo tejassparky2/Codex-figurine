@@ -722,3 +722,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 evening owner: "I will resend you all filament i have once more" -> his new list replaces the old spool list (memory filament-stock, pipeline/rules.py SHELF, website stock).
 - 2026-12-17 ~20:25 owner sent 8 photos of all filament (table, sealed boxes, A1, U1): read into `docs/filament_seed.json` (photos stay local). Open questions to him: the small skin spool, the two blues, is the open red the same as the sealed Traffic Red.
 - 2026-12-17 ~20:35 owner: "Don't say me ahead of pause time just at pause time" -> alarm and bot message AT the pause time only; the 10 minutes early part is dropped everywhere.
+- 2026-12-17 ~20:50 owner: "Next to pink is Apricot the blue ones for wol3d i don't remember names the red on u1 is snapmaker one" -> filament_seed.json corrected.
