@@ -3882,3 +3882,11 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Owner 2026-12-18 ~00:18: "Send family of 3 print ready and all checks completed on it? The frame specs is strong enough to survive shipping and support removal?" -> v3-earlypause resent; glasses 2.1 mm2 or more at the thinnest spot, 100 % joined, 0 support touches; measured, not printed.
 
 - 2026-12-18 ~00:40: orders matched to jobs by their reference renders (website session; owner idea): krishna #40, saint #41, couple bust #42, kurta boy #43, family of 4 #45, three men #46, clock #47, kick girl #48, beach couple #49, saree couple #34. The elf has no open order. Three men started 00:34 on the U1, pause 04:09; skin spool is Apricot (owner).
+
+### 2026-12-18 ~01:10: couple bust r3q + shipping plan
+- **Bride brows** (`projects/couple_bust_glasses_saree/color_r3q/tools/q1_brows.py`): the sculpted hair ridges were wider than the painted brow. Fix = height field in each brow's own frame, biharmonic smoothing with a weak data term (ripples under ~3 mm go, the brow bone stays, faded out before the lid), then ONE fitted outline (round inner end, tapered tail) cut with `conforming_cut.split`. Clay moved at most 0.24 mm, only in the brow zone; 0 open edges. Bindi 1.1 -> 2.2 mm (PROVEN F1d).
+- Back of her arm (`q2_back.py`): saw-tooth sleeve hem -> fitted curve (3.0 mm2 changed), ragged saree edge at the elbow -> one smooth curve (~14 mm2), purple crumbs -> skin.
+- Failed on the way: tail taper started abruptly (angular brow), smoothing stopped short at the inner end (small clay step).
+- Open before a print file: hairline notches at her parting, hanging earring must be fused or glued separately, blouse spool (Terracotta not on the shelf), B4 sweep, autocheck, fragile gate, glue fit. Not approved by the owner yet.
+- Hours by `up_or_tilt.py` (real h): bust groom 8.0 upright / 10.2 tilted; bust bride 11.8 (stops layer 470, 549) / 15.2; beach couple 10.0 / 9.6, 0 stops.
+- **Plan** (U1, all stops in waking hours): three men -> dad Fri 18:15 -> bust bride -> mom -> Krishna -> boy -> bust groom -> girl, done Mon 21 Dec ~15:50 -> beach couple -> kick girl (done Wed 02:40) -> clock. A1: the five ready bases/pot on Friday (6.5 h), then Krishna, bust and beach bases. Almost no slack before Monday.

@@ -134,32 +134,42 @@ cam.rotation_euler = (math.pi/2 - math.atan2(CAM_Z - aim.z, dist), 0, YAW)
 # the perspective stay exactly as set.
 import bpy_extras
 pts = [Vector((float(x), float(y), float(z))) for x, y, z in v[::499]]
+# HERO_SHOTS="name:yaw:x0,x1,y0,y1,z0,z1;..." = close-ups (one face per shot) instead of the 4 sides; the model turns by yaw, the box is in model mm
+SHOTS = [q.split(':') for q in os.environ.get('HERO_SHOTS', '').split(';') if q]
+def shot_pts(y, b):
+    b = [float(q) for q in b.split(',')]; m = (v[:, 0] > b[0]) & (v[:, 0] < b[1]) & (v[:, 1] > b[2]) & (v[:, 1] < b[3]) & (v[:, 2] > b[4]) & (v[:, 2] < b[5]); c, n = math.cos(math.radians(float(y))), math.sin(math.radians(float(y)))
+    return [Vector((float(c*q[0] - n*q[1]), float(n*q[0] + c*q[1]), float(q[2]))) for q in v[m][::97]]
 def extent():
     bpy.context.view_layer.update()
     us = [bpy_extras.object_utils.world_to_camera_view(sc, cam, p) for p in pts]
     return (min(u.x for u in us), max(u.x for u in us),
             min(u.y for u in us), max(u.y for u in us))
 MARGIN = 0.075
-for _ in range(5):
-    lo, hi = 40.0, 320.0
-    for _ in range(30):
-        mid = (lo + hi)/2; cd.lens = mid
-        x0, x1, y0, y1 = extent()
-        w, h = x1 - x0, y1 - y0
-        if w <= 1 - 2*MARGIN and h <= 1 - 2*MARGIN: lo = mid
-        else: hi = mid
-    cd.lens = lo
-    for _ in range(12):
-        x0, x1, y0, y1 = extent()
-        dx, dy = 0.5 - (x0+x1)/2, 0.5 - (y0+y1)/2
-        if abs(dx) < 0.0015 and abs(dy) < 0.0015: break
-        asp = sc.render.resolution_y / sc.render.resolution_x
-        cd.shift_x -= dx/asp if asp > 1 else dx
-        cd.shift_y -= dy if asp > 1 else dy*asp
+def fit():
+  global pts
+  for _ in range(5):
+      lo, hi = 40.0, 1500.0 if SHOTS else 320.0
+      for _ in range(30):
+          mid = (lo + hi)/2; cd.lens = mid
+          x0, x1, y0, y1 = extent()
+          w, h = x1 - x0, y1 - y0
+          if w <= 1 - 2*MARGIN and h <= 1 - 2*MARGIN: lo = mid
+          else: hi = mid
+      cd.lens = lo
+      for _ in range(12):
+          x0, x1, y0, y1 = extent()
+          dx, dy = 0.5 - (x0+x1)/2, 0.5 - (y0+y1)/2
+          if abs(dx) < 0.0015 and abs(dy) < 0.0015: break
+          asp = sc.render.resolution_y / sc.render.resolution_x
+          cd.shift_x -= dx/asp if asp > 1 else dx
+          cd.shift_y -= dy if asp > 1 else dy*asp
+fit()
 x0, x1, y0, y1 = extent()
 print('frame: lens %.1f mm  shift %.3f %.3f  x %.3f..%.3f  y %.3f..%.3f'
       % (cd.lens, cd.shift_x, cd.shift_y, x0, x1, y0, y1), flush=True)
 sc.render.image_settings.file_format = 'PNG'
 if 'HERO_BOUNCE' in os.environ: sc.cycles.diffuse_bounces = int(os.environ['HERO_BOUNCE'])      # 0 = no coloured light from one garment onto the next (looks like a colour leak)
-for nm, y in (('front', 0), ('right', 90), ('back', 180), ('left', -90)):      # the model turns, camera + lens + lights stay locked
+for nm, y, b in SHOTS:
+    pts = shot_pts(y, b); cd.shift_x = cd.shift_y = 0; fit(); ob.rotation_euler = (0, 0, math.radians(float(y))); sc.render.filepath = str(OUT.resolve()) + f'_{nm}.png'; bpy.ops.render.render(write_still=True); print('wrote', nm, 'lens', round(cd.lens), flush=True)
+for nm, y in () if SHOTS else (('front', 0), ('right', 90), ('back', 180), ('left', -90)):      # the model turns, camera + lens + lights stay locked
     ob.rotation_euler = (0, 0, math.radians(y)); sc.render.filepath = str(OUT.resolve()) + f'_{nm}.png'; bpy.ops.render.render(write_still=True); print('wrote', nm, flush=True)
