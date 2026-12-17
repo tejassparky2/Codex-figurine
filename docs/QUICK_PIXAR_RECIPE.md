@@ -30,7 +30,7 @@ python scripts/quick_start.py NEW_JOB --from couple      # or solo / group: copi
    - brows, beard and hairline: from the crisp texture, smoothed 0.1 mm;
    - all cut into the mesh (conforming cut), so edges are not jagged.
 6. **Clean up** (`c_fix.py`, `d_lash.py`): small gaps at brow tails, white under the lip, temples, hem, specks under 0.6 mm2. 0 bad edges at the end.
-7. **Leak sheet BEFORE the first pictures go out** (`leak.sh` -> `scripts/qa/leak_sheet.py`, clay beside paint): every head at 0 / +-35 / +-60 from above and below, hands, hems. Look at every picture. Every job today had spots the front picture hid.
+7. **`scripts/qa/bare_edge.py` on every head after EVERY round** (not only the first), then the **leak sheet BEFORE the first pictures go out** (`leak.sh` -> `scripts/qa/leak_sheet.py`, clay beside paint): every head at 0 / +-35 / +-60 from above and below, hands, hems. Look at every picture. Every job today had spots the front picture hid.
 8. **Pictures** (`hero.sh r1`, about 5 min): front, 4 sides, faces, on white. `HERO_BOUNCE=0`, or white cloth looks coloured.
 9. Owner's OK -> soles, fragile check, print file -> leak sheet AGAIN on the mesh inside the print file -> only then send it and add it to `docs/print_files.json`.
 

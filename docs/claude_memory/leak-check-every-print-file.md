@@ -13,6 +13,9 @@ giving print file". The colours were "approved" in round 1, so the file went out
 rims, and a skin patch on the glasses. Approval of renders does not mean no leaks are left.
 
 **How to apply:**
+- After EVERY round (eye rounds too) run `scripts/qa/bare_edge.py` on ALL heads, not only the circled spot; owner 2026-12-17:
+  "Not checking uncolored edges correctly you and tool also?" (bare strip under a brow; clay_check is blind to wide shapes
+  and steep walls). Look from above at brow tops, and for small colour islands by eye.
 - Run it on the final mesh, after every geometry fix too (a glasses fix makes new faces with new colour edges).
 - The usual places: hair tips (top AND underside), brow ends / tails / undersides, rims beside the nose, hairline at the
   temples, between fingers, collars. After fixing one, look again from above: my own trim once left a bare patch.

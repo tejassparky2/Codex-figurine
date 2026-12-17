@@ -750,3 +750,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 early (family of 4): "Boy iris not looks round and mother eyebrows should be uniform and same on both eyes" -> true-circle irises; both brows rebuilt from one mirrored smooth shape; picture sent, waiting for OK.
 - 2026-12-18 (family of 4): circled the boy's right eye white and the lump inside that lens, and both of mom's eye whites (picture only, no words) -> clean pointed whites, round irises, lump removed; picture sent, waiting for OK.
 - 2026-12-17 ~23:00 owner, on the alarm app: "Where edit alarm button a similar feature?" -> v3.1: Edit on every alarm.
+- 2026-12-17 ~23:00 (family of 4), red circle under the boy's eyebrow: "Not checking uncolored edges correctly you and tool also?" -> right, both missed it. New check `scripts/qa/bare_edge.py`, all four faces repaired, picture sent, waiting for OK.
+- 2026-12-17 ~23:10: "Give bases to print 200mm couple one and krutha boy" -> couple base v8 sent (A1); kurta boy base sent in two versions (text of order 43 / plain), he picks.
+- 2026-12-17 23:16: "The sainth pause came for 11:15 not 11:25 calculated wrong?" -> my time was 10 min late over 5 h (slicer time; the printer's own screen would have said 22:48). Layer and colours were right.

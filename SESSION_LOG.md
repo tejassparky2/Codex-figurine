@@ -3839,3 +3839,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-17 ~23:10 Print alarm app v3.1 (owner: "Where edit alarm button a similar feature?")
 - Tap an alarm > Edit: time, both spools, name, layer; later pauses of that print move with it. The strand no longer has a lump where it leaves a full spool.
 - The website button works on his Samsung (his screenshot). OPEN: that alarm says 9:43 am, the website said 11:25 PM at 22:38; asked the website session whether the start time was reset, told the owner.
+
+## 2026-12-17 ~23:50: family of 4 round 5 (bare edges), bases, saint pause time
+- NEW `scripts/qa/bare_edge.py` (bare / spilled strips between a paint edge and the clay fold, any width, steep walls too; `--fix` repairs). Run it after EVERY round, on every head, before pictures go out. Details + what failed: projects/family_four_heart/README.md round 5.
+- Family of 4: four new meshes in `ready/parts5`, picture sent, WAITING for his OK -> then print files v3 for ALL FOUR (dad changed too) with the full chain + fragile check on the boy's glasses.
+- Bases for the A1 sent: couple 200 mm (`base_v8`, unchanged, feet re-checked) and kurta boy (two versions: text of order 43 / plain). OPEN: which one he uses -> then `docs/print_files.json` + website kurta-boy/base.
+- Saint pause: came 23:15, predicted 23:25. At 18:17 the screen said 4 h 59 left, layer 177: slicer minutes gave 23:26, the screen's own number 22:48. So slicer minutes are the better source; expect about 3 % early.

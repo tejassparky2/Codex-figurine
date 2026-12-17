@@ -90,3 +90,11 @@ Order: `leak/f_{boy,dad,mom,girl}.py` -> `leak/back.py` (boy rims, mom strap) ->
   - Failed: cutting 0.25 mm behind the rim and deep (join fell to 2.18 mm2); painting the join's underside blue (wobbly arm edge from the side); reading the curve points off a scaled picture (one eye drawn 0.7 mm too narrow: read the grid numbers).
   - LESSON: after every hidden join / rib, look THROUGH lenses and openings from the front, not only at the outline.
   - Checked: 0 open / non-manifold, everything 7 mm or more away unchanged, yaw +25 / -40. NOT done: slice, gate, fragile, print files.
+- Round 5 (owner circled the bare strip under the boy's picture-right brow: "Not checking uncolored edges correctly you and tool also?"): round 4 kept in `ready/parts5_r4`, new set in `ready/parts5`; picture `eyes/before_now_faces5.jpg` (`eyes/ba5.py`).
+  - WHY missed: I looked only at the circled spots; `clay_check.py` knows raised shapes only if narrower than 1.4 mm (a brow is 2.1 mm) and skips walls steeper than 60 deg: 0.0 mm2 at his circle. NEW `scripts/qa/bare_edge.py` walks over the clay from every paint edge to the next fold: 1.09 mm2 at his circle before, 0 now.
+  - Chain: `bash eyes/be.sh NAME ZONE SUFFIX --bare --fix OUT --fix-pairs 0:1` (girl: `--fix-only 8,9,11,13`) -> boy `eyes/boy_brow.py`, dad `eyes/dad_brow.py` -> `eyes/retouch.py IN OUT rt_{dad,mom,mom2,girl}.json` (small areas traced in one view).
+  - Found besides his circle: bare back / tail of both of dad's brows (9.9 mm2), a black blob on mom's temple (0.82 mm2), her brow tail tip, the boy's other brow tail, hair edges on the girl (1.9 mm2).
+  - Failed: one fitted curve past the ends of a strip (spikes); repainting the girl's back (it is the hidden glue side: left as it was).
+  - The tool still says HOLD on all four (boy 9, dad 8, mom 3, girl 12 findings). Looked at on the sheets: joins of glasses and skin, folds inside hair, lash / lid edges drawn on purpose, strips under about 0.3 mm. Its "black on skin clay" class is often false.
+  - The tool did NOT report the blob on mom's temple (an island, not an edge): also list small colour islands. I found it by eye.
+  - Checked: 0 open / non-manifold, volume unchanged (boy +0.02 mm3), 8.2 / 9.9 / 4.6 / 1.9 mm2 recoloured. NOT done: slice, gate, fragile, print files. Dad's v2 print file is now old too.
