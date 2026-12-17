@@ -3755,3 +3755,10 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Clock on a black wire stand rendered on white (4 sides + angle), sent: `sides.py ... stand`, `sheet4.py SIZE views s`.
 - Saint print: pause (layer 396, head 3 Red -> Black) expected ~23:25, alarm 23:15.
 - Kick girl 180 mm print file runs in its own session.
+
+## 2026-12-17 kick girl: READY file at 180 mm (leaks fixed, 1 pause, 25 h, 340 g)
+- Owner: "Looks for any leaks any uncolored edges size 180mm". Face edges fixed (ears, temples, teeth), sheets clean on the mesh read back from the print file. Details: projects/martial_girl_kick/README.md + models/print_ready/PRINT_NOTES.txt.
+- BUG FIXED `scripts/kit.py`: `fig.py export` wrote the planned pause into the file only for groups; a single figure lost it silently (check_ready then passed, because the expected list came from the same file). Selftests build 49/49, consolidate 26/26. Compare plan.json with the file.
+- NEW: `projects/martial_girl_kick/ready/solid_boxes.py` (solid only at neck / wrists / ankles by modifier boxes; a height band fills a big head too: +141 g, +2 h 33), `set_tower.py` (large figures: tower to a free corner), `neck3.py` (proved neck cut).
+- Clock on the black wire stand ("For clock stand like this"): `match/sides.py ... stand` + `sheet4.py SIZE views s`, sent on white.
+- U1 queue: saint (printing) -> KICK GIRL (urgent) -> three men v2 -> family of 4 (after the fix) -> pot -> Krishna. NEXT: her base (text to ask).

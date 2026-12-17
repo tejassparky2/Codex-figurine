@@ -707,3 +707,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 owner: "The pause comes on layer 396 can you say me time" (saint) -> ~23:25, alarm 23:15.
 - 2026-12-17 owner (beach couple): "skin color is matte beige i think I should also buy normal beige too", "Is pla + biege brown is same as biege matte?" -> no: Beige Brown #986E52 is much darker than Matte Beige #B79A77. Then "Beige skin so Apricot short" -> shorts Apricot, final.
 - 2026-12-17 owner: "Will matte pla make nozzle go break faster then normal pla +?" -> slightly faster wear, not breakage; U1 stock nozzles are stainless steel, hardened steel only needed for glow / carbon / glass filament.
+- 2026-12-17 owner (kick girl): "Looks for any leaks any uncolored edges size 180mm" -> edges fixed, READY file at 180 mm sent (25 h, 1 pause).
+- 2026-12-17 owner (clock): "For clock stand like this" (black wire easel with ball tips) -> clock rendered on that stand, white background, sent.

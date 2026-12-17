@@ -398,8 +398,8 @@ def cmd_export(a):
             cmd += ["--swap", s]
         if whole_group:
             cmd += ["--intact"]
-            for p in pauses:
-                cmd += ["--pause", f"{p['pause_at_mm']}:{p['head'] + 1}"]
+        for p in pauses:      # every export, not only groups: a single figure lost its planned pause silently (2026-12-17)
+            cmd += ["--pause", f"{p['pause_at_mm']}:{p['head'] + 1}"]
         decl = a.declared or (Path(a.job).with_name((job.get("files") or {}).get("declared", "declared.json")))
         gate_args = (a.gate_args + (" --slice" if a.slice else "")
                      + (f" --declared {decl}" if decl and Path(decl).is_file() else "")).strip()
