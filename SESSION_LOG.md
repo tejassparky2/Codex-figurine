@@ -3806,3 +3806,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Krishna's approved v4 first pause is layer 378 (older notes said 330).
 - Head-shaped AirPods holder (customer's own file): given to the clock session: recolour to our Light Blue PLA only, white pictures. No PETG (owner).
 - NEXT: owner's OK -> `docs/print_files.json` + website state ready; base texts from the website (asked the website session for `baseText`).
+
+## 2026-12-17 AirPods head case: customer's own STL, colour only (pictures sent, waiting for the OK)
+- Owner: "don't make from scratch just change color in this only so it matches our spool", then "Yes, only change color in customer STL". Solid PLA, no PETG. Two closed parts (1.65 M + 2.94 M triangles, 0 open edges), 73.7 x 87.0 x 99.7 mm closed, mesh untouched. File is for the AirPods Pro 2 case with the LIGHTNING port.
+- Colour: the shelf "Light Blue" measured in the owner's spool photo = about #4697BE (bright strands #408AAA, white balance from the wall, level from the Apricot spool), NOT #7FB2E5 as in docs/filament_seed.json: check the spool in daylight and correct the list.
+- First pictures came out lighter than the spool (#5AABD6): the studio light adds about 25 %. `projects/airpods_head_case/white_sheet.py` scales the cut-out renders in linear light to the measured spool colour and fades the floor shadow to pure white: reuse it when a customer must judge one colour.
+- NEXT after the OK: print file (designer's notes: 0.12 mm layers, 2-3 walls, 5-10 % infill, face light, supports off the face and the sockets).
