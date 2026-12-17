@@ -2,7 +2,10 @@
 purge included grams, and how many mm2 of each head's FRONT the supports touch.  Owner 2026-12-18: "Always check upstairs
 or tilted and report me".  Run it on EVERY model before its READY file; give him the table + the picture.
   up_or_tilt.py JOB.yaml MODEL.npz OUTDIR [--tilt -45] [--tilted plate_1.gcode] [--face NAME=x0,x1,y0,y1,z0,z1 ...] [--set key=value ...]
---tilted: reuse the slice of an existing tilted READY file.  Default face box = upper 36 % of the height, front half."""
+--tilted: reuse the slice of an existing tilted READY file.  Default face box = upper 36 % of the height, front half.
+That box also catches hair, hands and sleeves and can MISS a leaning head (kick girl: 11 vs 31 mm2, but the picture showed supports
+on her chin, nose and lip only when upright): always look at the pictures, or pass --face.  A 190 mm wide figure can fail to slice
+until the wipe tower is moved (projects/martial_girl_kick/ready/set_tower.py), then rerun: an existing plate_1.gcode is reused."""
 import argparse, json, re, subprocess, sys, zipfile
 from pathlib import Path
 import numpy as np

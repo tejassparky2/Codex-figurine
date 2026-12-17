@@ -3868,3 +3868,15 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - NEW `scripts/qa/up_or_tilt.py`, `support_touch.py` (mm2 of support contact per area, picture), `support_gap.py` (real air gap from the G-code).
 - Real print faults (owner photos): stuck support bits under the kurta boy's chin; bride's bindi smeared (1.4 x 1.1 mm); bride's hanging earring broke off.
 - OPEN: earring repair (glue the piece, or print spare drops for the A1): asked the owner. Softer support setting: needs one test print.
+
+## 2026-12-18 ~00:30: upright or tilted for the next prints (real hours; pictures looked at)
+| Model | Upright | Tilted -45 (READY files) | Supports on the face when upright |
+|---|---|---|---|
+| Family girl | 4.3 h, 1 stop | 5.0 h, 1 stop | eyebrow, chin |
+| Family boy | 5.7 h, 2 stops | 7.0 h, 2 stops | glasses, lip, nose, chin |
+| Family dad | 6.3 h, 1 stop | 7.7 h, 1 stop | both brows, nose, chin, fringe |
+| Family mom | 8.2 h, 2 stops | 8.0 h, 2 stops | nose, chin, hair |
+| Kick girl | 22.8 h, 1 stop (13.95 h) | 24.3 h, 1 stop (14.68 h) | nose, lip, chin, ear |
+- Tilted faces: nothing on the face fronts in any of them -> keep the tilted READY files. Upright variants were only sliced for the comparison (no fragile check).
+- The kick girl's mm2 number is misleading (default box misses her leaning head): the picture decides.
+- Owner 2026-12-18 ~00:18: "Send family of 3 print ready and all checks completed on it? The frame specs is strong enough to survive shipping and support removal?" -> v3-earlypause resent; glasses 2.1 mm2 or more at the thinnest spot, 100 % joined, 0 support touches; measured, not printed.
