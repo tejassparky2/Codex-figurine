@@ -14,7 +14,13 @@
                 <TextView style="@style/Strong" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="8dp" android:background="@drawable/choice" android:clickable="true" android:focusable="true" android:gravity="center" android:minHeight="56dp" android:textColor="@color/choice_text" />
                 <TextView style="@style/Strong" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginEnd="0dp" android:background="@drawable/choice" android:clickable="true" android:focusable="true" android:gravity="center" android:minHeight="56dp" android:textColor="@color/choice_text" />
             </LinearLayout>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/card" android:orientation="vertical" android:padding="18dp">
+            <TextView android:id="@+id/own" style="@style/Strong" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:background="@drawable/choice" android:clickable="true" android:ellipsize="end" android:focusable="true" android:gravity="center" android:maxLines="2" android:minHeight="56dp" android:paddingHorizontal="16dp" android:textColor="@color/choice_text" />
+            <TextView style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:paddingHorizontal="8dp" android:text="@string/own_title" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+                <Button android:id="@+id/own_file" style="@style/Btn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="8dp" android:paddingHorizontal="8dp" android:text="@string/own_file" />
+                <Button android:id="@+id/own_ringtone" style="@style/Btn" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:paddingHorizontal="8dp" android:text="@string/own_ringtone" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:background="@drawable/card" android:orientation="vertical" android:padding="18dp">
                 <Switch android:id="@+id/voice" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:minHeight="48dp" android:text="@string/voice" android:textColor="@color/ink" android:textSize="18sp" />
                 <TextView style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/voice_about" />
             </LinearLayout>

@@ -127,12 +127,13 @@ public class RingService extends Service {
             raiseVolume(audio);
             focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(ALARM_SOUND).build();
             audio.requestAudioFocus(focus); // pauses music; we ring even if it is refused
-            player = MediaPlayer.create(this, Ui.SOUNDS[Ui.sound(this)], ALARM_SOUND, audio.generateAudioSessionId());
+            player = Ui.player(this, Ui.sound(this), ALARM_SOUND, audio.generateAudioSessionId());
             if (player == null) {
                 player = MediaPlayer.create(this, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), null,
                         ALARM_SOUND, audio.generateAudioSessionId());
             }
             if (player != null) {
+                player.setOnErrorListener((p, what, extra) -> { beacon(); return true; });
                 player.setLooping(true);
                 player.start();
             }
@@ -145,6 +146,17 @@ public class RingService extends Service {
         if (voice == null && Ui.voice(this)) voice = new Voice(this, ALARM_SOUND, this::volume);
         handler.removeCallbacksAndMessages(TALK);
         handler.postAtTime(this::talk, TALK, SystemClock.uptimeMillis() + FIRST_TALK_MS);
+    }
+
+    /** His own sound broke off while it rang. */
+    private void beacon() {
+        if (player == null || ringing.isEmpty()) return;
+        player.release();
+        player = Ui.player(this, 0, ALARM_SOUND, 0);
+        if (player == null) return;
+        player.setLooping(true);
+        player.start();
+        volume();
     }
 
     /** Says what to do, so he knows it from across the room. The alarm sound goes down meanwhile. */

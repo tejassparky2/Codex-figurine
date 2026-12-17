@@ -7,10 +7,12 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
+import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.DocumentsContract;
 import android.provider.Settings;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,7 +25,8 @@ import java.util.List;
 
 /** Sound, voice, test, widget, and what the phone still has to allow. */
 public class SettingsActivity extends Activity {
-    private static final long TEST_MS = 10_000, LISTEN_MS = 3_000;
+    private static final long TEST_MS = 10_000, LISTEN_MS = 3_000, LISTEN_OWN_MS = 10_000;
+    private static final int PICK_FILE = 1, PICK_RINGTONE = 2;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean asked; // the permission question was shown once; after that open the settings page
     private MediaPlayer player;
@@ -48,8 +51,17 @@ public class SettingsActivity extends Activity {
             int n = i;
             TextView t = (TextView) sounds.getChildAt(i);
             t.setText(Ui.SOUND_NAMES[i]);
-            t.setOnClickListener(v -> { Ui.save(this, n, Ui.voice(this)); showSounds(n); listen(n); });
+            t.setOnClickListener(v -> choose(n));
         }
+        findViewById(R.id.own).setOnClickListener(v -> choose(Ui.OWN));
+        findViewById(R.id.own_file).setOnClickListener(v -> pick(PICK_FILE, new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*")
+                .putExtra(DocumentsContract.EXTRA_INITIAL_URI, // opens at "Audio", not at an empty "Recent"
+                        DocumentsContract.buildRootUri("com.android.providers.media.documents", "audio_root"))));
+        findViewById(R.id.own_ringtone).setOnClickListener(v -> pick(PICK_RINGTONE, new Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM | RingtoneManager.TYPE_RINGTONE)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, false)
+                .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)));
         showSounds(Ui.sound(this));
     }
 
@@ -68,16 +80,50 @@ public class SettingsActivity extends Activity {
     private void showSounds(int chosen) {
         ViewGroup sounds = findViewById(R.id.sounds);
         for (int i = 0; i < sounds.getChildCount(); i++) sounds.getChildAt(i).setSelected(i == chosen);
+        TextView own = findViewById(R.id.own);
+        Ui.show(own, OwnSound.exists(this));
+        own.setText(OwnSound.name(this));
+        own.setSelected(chosen == Ui.OWN);
+    }
+
+    private void choose(int n) {
+        Ui.save(this, n, Ui.voice(this));
+        showSounds(n);
+        listen(n);
+    }
+
+    private void pick(int what, Intent picker) {
+        try {
+            startActivityForResult(picker, what);
+        } catch (ActivityNotFoundException | SecurityException none) {
+            Toast.makeText(this, R.string.own_bad, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int what, int result, Intent data) {
+        if (result != RESULT_OK || data == null) return;
+        Uri from = what == PICK_FILE ? data.getData() : data.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+        if (from == null) return;
+        new Thread(() -> {
+            boolean good = OwnSound.take(getApplicationContext(), from);
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                showSounds(Ui.sound(this));
+                if (good && hasWindowFocus()) listen(Ui.OWN);
+                if (!good) Toast.makeText(this, R.string.own_bad, Toast.LENGTH_LONG).show();
+            });
+        }).start();
     }
 
     private void listen(int n) {
         quiet();
         AudioAttributes a = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build();
-        player = MediaPlayer.create(this, Ui.SOUNDS[n], a, 0);
+        player = Ui.player(this, n, a, 0);
         if (player == null) return;
         player.setLooping(true);
         player.start();
-        handler.postDelayed(this::quiet, LISTEN_MS);
+        handler.postDelayed(this::quiet, n == Ui.OWN ? LISTEN_OWN_MS : LISTEN_MS);
     }
 
     private void quiet() {

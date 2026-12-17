@@ -738,3 +738,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-17 ~21:27 owner, on the alarm app: "no 554/789 only pause layer no need full layer" (with the no-toolhead message) -> app shows "Layer 397" only, never the total and never a head; the same for the website.
 - 2026-12-17 ~21:50: "Well printing petg for single order seems not worth" -> no PETG; solid Light Blue PLA from the shelf (customer picked that spool).
 - 2026-12-17 ~21:50: "Make the 3d model on the same clock session" + "They shared the 3d model don't make from scratch just change color in this only so it matches our spool" (head-shaped AirPods holder, customer's own file) -> handed to the clock session: recolour only, white 4-side pictures, no print file before his OK.
+- 2026-12-17 ~21:50 owner, on the alarm app: "Add option to set my own ring" -> v2.1: any song, file or phone ringtone.

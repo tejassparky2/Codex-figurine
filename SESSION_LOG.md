@@ -3812,3 +3812,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Colour: the shelf "Light Blue" measured in the owner's spool photo = about #4697BE (bright strands #408AAA, white balance from the wall, level from the Apricot spool), NOT #7FB2E5 as in docs/filament_seed.json: check the spool in daylight and correct the list.
 - First pictures came out lighter than the spool (#5AABD6): the studio light adds about 25 %. `projects/airpods_head_case/white_sheet.py` scales the cut-out renders in linear light to the measured spool colour and fades the floor shadow to pure white: reuse it when a customer must judge one colour.
 - NEXT after the OK: print file (designer's notes: 0.12 mm layers, 2-3 walls, 5-10 % infill, face light, supports off the face and the sockets).
+
+## 2026-12-17 ~22:15 Print alarm app v2.1 (owner: "Add option to set my own ring")
+- Settings > "Song or file" / "Phone ringtones". The app keeps its own copy; a broken file is refused; the Beacon is the fallback. Seen on the pretend phone incl. song deleted + restart. Samsung's pickers: only on his phone.
+- The file picker opened at an empty "Recent": now opens at "Audio" (`EXTRA_INITIAL_URI`).

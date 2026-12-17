@@ -42,13 +42,15 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
 
 - Confirms "Alarm set 11:25 PM" (or "3 alarms set" with the list), then closes itself after some seconds.
 - Rings at the time: full screen over the lock screen in the two filament colours ("Take out Red", "Put in Black",
-  "Layer 397"), sound (Beacon, Bells or Siren), vibration, and a voice that says the swap (can be switched off). Stop,
+  "Layer 397"), sound (Beacon, Bells, Siren, or his own song, file or phone ringtone), vibration, and a voice that says the swap (can be switched off). Stop,
   Snooze 5 min. Alarm volume at least 80 % while it rings, put back after. Soft during a call.
 - After Stop: "Printer waiting 04:12". **Printing again** moves the later pauses of that print by the waiting time.
   Forgotten: the card closes when the next pause of that print rings, or after 12 h; nothing moves.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).
+- His own sound: Settings > "Song or file" or "Phone ringtones". The app keeps a copy (up to 50 MB), so it rings when the
+  song is deleted and before the first unlock. A file that cannot be played is refused; if the copy breaks, the Beacon rings.
 - App screen: the next swap with a countdown and a spool that empties, the later ones, the last swaps with their waiting
   time. Tap an alarm: -5 / +5 / +15 min (later pauses move too) or Delete. Add an alarm by hand. Home screen widget.
   Follows the phone's light or dark mode.
@@ -86,6 +88,7 @@ python tools\print_alarm_app\build.py --test   # tests only
 | `Alarms.java` | saves the list, gives it to `AlarmManager.setAlarmClock` |
 | `AlarmReceiver`, `RingService`, `RingActivity` | the ring: wake, sound, full screen |
 | `LinkActivity`, `MainActivity`, `AddActivity`, `SettingsActivity`, `Checks` | confirmation, app screen, add by hand, sound and phone settings |
+| `OwnSound` | copies and checks the sound he picks |
 | `NextWidget`, `Spool`, `SpoolView`, `Voice`, `Ui` | widget, drawn spools, speech, small helpers |
 | `RestoreReceiver` | sets the alarms again after a restart or an update |
 
@@ -99,6 +102,9 @@ python tools\print_alarm_app\build.py --test   # tests only
 - Owner's phone: v1.0 "It rings". **Open on his phone:** the tap from Chrome, the voice (the pretend phone has no speech
   engine and no speaker), the loudness of the three sounds, the widget on Samsung's home screen, Samsung's battery rules.
 
+- v2.1 own sound, pretend phone: song picked and played, broken file refused, phone ringtone picked, song deleted + restart:
+  the alarm rang with the copy. Open on his phone: Samsung's own file and ringtone pickers.
+
 ## Learnt
 
 - `directBootAware` on `<application>` does not reach the parts: each activity, service and receiver needs its own,
@@ -109,4 +115,5 @@ python tools\print_alarm_app\build.py --test   # tests only
 - The ring notification pops up over the app's own ring screen: use a quiet channel while that screen is open, and the loud
   one again when he leaves it, but not when the screen goes off (it would switch on again at once).
 - `SweepGradient` leaves a dotted line where it starts. Autosizing text needs a fixed height (weight), else it overlaps.
-- An old `adb` (version 32) on this PC fights with ours on port 5037: use `ANDROID_ADB_SERVER_PORT=5038`.
+- An old `adb` (version 32) on this PC fights with ours on port 5037: use another `ANDROID_ADB_SERVER_PORT` (5041). It can
+  still cut in for a moment: repeat the step. Never kill it, it is not ours.

@@ -61,6 +61,11 @@
     <string name="sound_beacon">Beacon</string>
     <string name="sound_bells">Bells</string>
     <string name="sound_siren">Siren</string>
+    <string name="sound_own">My sound</string>
+    <string name="own_title">Use your own sound</string>
+    <string name="own_file">Song or file</string>
+    <string name="own_ringtone">Phone ringtones</string>
+    <string name="own_bad">That sound cannot be used. Pick another one.</string>
     <string name="voice">Say the swap aloud</string>
     <string name="voice_about">“Take out Red. Put in Black.”</string>
     <string name="test">Test alarm in 10 s</string>
