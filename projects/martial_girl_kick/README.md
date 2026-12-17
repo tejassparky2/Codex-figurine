@@ -27,3 +27,4 @@ Disc 150 x 15 mm (smallest circle round hand + foot + 3.5 mm rim), black, white 
 A1, 0.20 mm: 237 min, black 96.4 g, white 11.0 g. Bambu warning empty, verify PASS (watertight, 1 body). Tips at 18.8 deg at worst. Waiting for his OK; not printed.
 - Failed: rectangle base 198 mm (sized to the kicking leg), then 146 x 79.5 mm (`fig.py base --low 10`, kept in base/old_rectangle): he wants it round.
 - Failed: letters cut flush to the disc before the union: 77 doubled edges; simplify: 9 bodies. Letters reaching 1 mm into the disc: clean.
+- 2026-12-17 ~22:50, owner on the 150 mm disc: "Leave little space as in photo" -> `--rim 18.5` = 180 mm disc (the photo's disc is 1.29 x the hand-to-foot width). CURRENT file. A1 0.20 mm: 292 min, black 132.4 g, white 12.4 g, warning empty, verify PASS, tips at 24.9 deg. The 150 mm version is in base/old_round150/.

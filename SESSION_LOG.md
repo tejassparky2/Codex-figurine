@@ -3823,3 +3823,4 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - AirPods head (customer's STL, unchanged, Light Blue): pictures sent; quote Rs 2,800 for 2.
 - Website: layers shown, no heads; base texts live in GET (`baseTexts`, `ordersWithoutJob`); family of 4 pauses + grams posted. Filament API: GET/POST /api/admin/filament, piece `grams` by exact stock name.
 - NEXT: owner's OK on family of 4 and the round base; which couple order (42 or 49) is the beach couple, for its base text.
+- Kick girl round base: owner wants space round hand + foot as in his picture -> 180 mm (`round_base.py --rim 18.5`), A1 PASS, 4.9 h, 145 g; waiting for OK.
