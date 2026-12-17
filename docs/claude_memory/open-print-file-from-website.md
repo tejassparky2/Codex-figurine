@@ -9,4 +9,9 @@ Owner 2026-12-17: "I don't want to save 3d model in website ... I click open 3d 
 
 **Why:** no files on the website server, one place for orders, he does not want to ask us what is next.
 
-**How to apply:** for every new or replaced READY / base file, update `docs/print_files.json` (key `job/piece`, file, printer, optional `hold` reason) and run `python scripts/open_print_file.py check`. Put `hold` on a file as soon as a fault is found; remove it when the fixed file is in place. Links: `y3dprint://open/<key>` (slicer) and `y3dprint://show/<key>` (folder). See [[leak-check-every-print-file]], [[paint-fix-patch-ready]].
+**How to apply:**
+- Owner 2026-12-17: "I only need you to send print ready file after my approval not still fixing files". Send, list or link a print file ONLY when it is finished, every check has passed AND he approved the colours. Files still being fixed or checked are never sent, listed or linked: show pictures and say what is being fixed.
+- `docs/print_files.json` (key `job/piece`, file, printer) holds only such files. Not approved, or a fault found later: set `file` to null with a `hold` reason at once. Then run `python scripts/open_print_file.py check`.
+- Links: `y3dprint://open/<key>` (slicer), `y3dprint://show/<key>` (folder). Switched on in Windows 2026-12-17 and tested; after moving the repo or the venv run `register` again from a normal terminal (the app's own HKCU is a private copy). `unregister` switches them off.
+
+See [[slice-only-after-approval]], [[leak-check-every-print-file]], [[no-open-rows-before-sending]].

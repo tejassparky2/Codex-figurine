@@ -3,7 +3,7 @@
 The website stores only a key such as  kick-girl/figure .  The link is
     y3dprint://open/kick-girl/figure    open in the slicer (U1 -> Snapmaker Orca, A1 -> Bambu Studio)
     y3dprint://show/kick-girl/figure    open the folder with the file selected
-Keys and files: docs/print_files.json.  Only keys listed there work, only .3mf files inside this repo,
+Keys and files: docs/print_files.json (finished AND owner-approved files only).  Only keys listed there work, only .3mf files inside this repo,
 and nothing from the link is ever run or used as a path.
 
     python scripts/open_print_file.py open kick-girl/figure [--dry-run]
@@ -27,15 +27,15 @@ class Refused(Exception):
     pass
 
 
-def lookup(key, action="open"):
+def lookup(key):
     """(path, printer) for a key, or Refused with a message for the owner."""
     if not KEY.fullmatch(key):
         raise Refused("This link is not valid.")
     row = json.loads(LIST.read_text(encoding="utf-8"))["files"].get(key)
     if row is None:
         raise Refused(f"No print file is listed for {key} yet.")
-    if row.get("hold") and action == "open":
-        raise Refused(f"DO NOT PRINT {key} yet.\n\n{row['hold']}")
+    if row.get("hold"):                                            # still being fixed: never offered at all
+        raise Refused(f"{key} is not ready to print yet.\n\n{row['hold']}")
     if not row.get("file"):
         raise Refused(f"The print file for {key} is not made yet.")
     path = (REPO / row["file"]).resolve()
@@ -49,7 +49,7 @@ def lookup(key, action="open"):
 
 
 def command(action, key):
-    path, printer = lookup(key, action)
+    path, printer = lookup(key)
     if action == "show":
         return f'explorer.exe /select,"{path}"'
     return [SLICER[printer], str(path)]
