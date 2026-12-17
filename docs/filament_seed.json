@@ -1,0 +1,226 @@
+{
+ "asOf": "2026-12-17",
+ "note": "start data for the filament stock on the website. gramsLeft is UNKNOWN for every spool: only the owner can weigh or estimate. gramsUsed comes from the slicer (supports, purge and tower included), per spool; tool scripts/grams_by_spool.py. Family of 4 and Krishna files may still change a little.",
+ "spools": [
+  {
+   "name": "Pure White",
+   "hex": "#FFFFFF",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Apricot",
+   "hex": "#E6BAA8",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Black",
+   "hex": "#0E0E10",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Matte Beige",
+   "hex": "#B79A77",
+   "maker": "PLA matte",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Dark Brown",
+   "hex": "#4C2C21",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Simply Silver",
+   "hex": "#8C979D",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Royal Blue",
+   "hex": "#01387B",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Light Blue",
+   "hex": "#7FB2E5",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Orange",
+   "hex": "#F9A800",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Yellow",
+   "hex": "#FFCC33",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Red",
+   "hex": "#BB1D11",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Imperial Red",
+   "hex": "#6E0B05",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Pink",
+   "hex": "#F1B3C0",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Purple",
+   "hex": "#854C83",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Grass Green",
+   "hex": "#00B51B",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Rust Copper",
+   "hex": "#8D4931",
+   "maker": "Numakers PLA+",
+   "gramsLeft": null,
+   "note": ""
+  },
+  {
+   "name": "Dark Green",
+   "hex": "#4B5320",
+   "maker": "WOL3D",
+   "gramsLeft": null,
+   "note": "Swatch colour is a guess, real one looks bottle green."
+  },
+  {
+   "name": "Silk Gold",
+   "hex": "#EFC13A",
+   "maker": "Haiteng silk PLA",
+   "gramsLeft": null,
+   "note": "Almost empty on 2026-12-13. Next spool decided: Numakers Silk Molten Gold."
+  }
+ ],
+ "gramsUsed": {
+  "family-4/boy": {
+   "Apricot": 25.4,
+   "Pure White": 15.8,
+   "Orange": 14.4,
+   "Black": 12.0,
+   "Simply Silver": 6.3,
+   "Royal Blue": 3.8
+  },
+  "family-4/dad": {
+   "Apricot": 30.9,
+   "Black": 25.6,
+   "Pure White": 21.9,
+   "Dark Brown": 21.5,
+   "Simply Silver": 6.2
+  },
+  "family-4/girl": {
+   "Apricot": 20.6,
+   "Black": 12.3,
+   "Pure White": 9.8,
+   "Pink": 6.8,
+   "Light Blue": 5.9
+  },
+  "family-4/mom": {
+   "Black": 39.8,
+   "Apricot": 32.0,
+   "Red": 13.5,
+   "Pure White": 11.3,
+   "Matte Beige": 4.4
+  },
+  "kick-girl/figure": {
+   "Matte Beige": 117.3,
+   "Dark Brown": 109.8,
+   "Pure White": 92.2,
+   "Yellow": 10.8,
+   "Black": 10.4
+  },
+  "krishna/figure": {
+   "Apricot": 51.1,
+   "Yellow": 51.0,
+   "Black": 39.3,
+   "Grass Green": 35.7,
+   "Silk Gold": 34.8,
+   "Pure White": 1.1
+  },
+  "saint/pot": {
+   "Silk Gold": 1.6
+  },
+  "saint/saint": {
+   "Orange": 52.2,
+   "Rust Copper": 40.7,
+   "Red": 23.7,
+   "Pure White": 10.7,
+   "Black": 0.2
+  },
+  "saint/serpent-seat": {
+   "Black": 104.8,
+   "Dark Brown": 42.5,
+   "Pure White": 24.0,
+   "Orange": 15.2
+  },
+  "three-men/figure": {
+   "Black": 80.8,
+   "Simply Silver": 42.4,
+   "Apricot": 40.6,
+   "Pure White": 38.4,
+   "Rust Copper": 11.8
+  },
+  "three-men/base": {
+   "Black": 40.5,
+   "Pure White": 0.6
+  },
+  "family-4/base": {
+   "Black": 46.4,
+   "Red": 0.4
+  }
+ },
+ "neededForQueue": {
+  "Black": 307.1,
+  "Apricot": 200.6,
+  "Pure White": 191.1,
+  "Dark Brown": 131.3,
+  "Matte Beige": 121.7,
+  "Yellow": 61.8,
+  "Simply Silver": 54.9,
+  "Silk Gold": 36.4,
+  "Grass Green": 35.7,
+  "Orange": 14.4,
+  "Red": 13.9,
+  "Rust Copper": 11.8,
+  "Pink": 6.8,
+  "Light Blue": 5.9,
+  "Royal Blue": 3.8
+ }
+}
