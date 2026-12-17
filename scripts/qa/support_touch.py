@@ -5,18 +5,9 @@ import argparse,re,numpy as np
 from scipy.spatial import cKDTree
 p=argparse.ArgumentParser(description=__doc__); p.add_argument("model"); p.add_argument("gcode"); p.add_argument("tilt",type=float); p.add_argument("--names"); p.add_argument("--box",action="append",default=[]); p.add_argument("--png"); a=p.parse_args()
 z=np.load(a.model); V=z["v"].astype(float); F=z["f"].astype(int); l=z["l" if "l" in z else "labels"].astype(int); t=np.radians(a.tilt); c,s=np.cos(t),np.sin(t); R=np.array([[1,0,0],[0,c,-s],[0,s,c]]); W=V@R.T; W[:,2]-=W[:,2].min()
-num=re.compile(r"([XYZE])(-?[\d.]+)"); x=y=h=0.; kind=""; P=[]; O=[]; layer=0
-for q in open(a.gcode,errors="ignore"):
-    if q.startswith(";TYPE:"): kind=q[6:].strip().lower(); continue
-    if q.startswith("; FEATURE:"): kind=q[10:].strip().lower(); continue
-    if q.startswith(";Z:"): h=float(q[3:]); continue
-    if q[:3] in("G1 ","G0 "):
-        d=dict(num.findall(q)); X=float(d.get("X",x)); Y=float(d.get("Y",y))
-        if float(d.get("E",0))>0 and (X!=x or Y!=y):
-            if kind.startswith("support interface"): n=max(1,int(np.hypot(X-x,Y-y)/.2)); k=np.linspace(0,1,n+1)[:,None]; P.append(np.c_[np.array([x,y])+k*np.array([X-x,Y-y]),np.full(n+1,h)])
-            elif "outer wall" in kind or kind=="external perimeter" or "overhang" in kind: O.append((X,Y,h))
-        x,y=X,Y
-P=np.vstack(P) if P else np.zeros((0,3)); O=np.array(O)
+import sys; from pathlib import Path; sys.path.insert(0,str(Path(__file__).resolve().parents[1])); import fast3mf
+g=fast3mf.gcode(a.gcode); A0,A1,h=fast3mf.segments(g,lambda k:k.lower().startswith("support interface")); n=np.maximum(1,(np.hypot(*(A1-A0).T)/.2).astype(int)); i=np.repeat(np.arange(len(n)),n+1); k=(np.arange(len(i))-np.repeat(np.cumsum(n+1)-n-1,n+1))/n[i]
+P=np.c_[A0[i]+k[:,None]*(A1-A0)[i],h[i]]; O=fast3mf.segments(g,lambda k:"outer wall" in k.lower() or k.lower()=="external perimeter" or "overhang" in k.lower())[1]
 off=np.median([O[:,:2].min(0)-W[:,:2].min(0),O[:,:2].max(0)-W[:,:2].max(0)],axis=0); W[:,:2]+=off
 A,B,C=W[F[:,0]],W[F[:,1]],W[F[:,2]]; N=np.cross(B-A,C-A); ar=np.linalg.norm(N,axis=1)/2; N/=np.maximum(2*ar,1e-12)[:,None]; M=(A+B+C)/3; cand=np.flatnonzero(N[:,2]<.35)
 d,i=cKDTree(P).query(M[cand],distance_upper_bound=.75); ok=np.isfinite(d); cand=cand[ok]; v=P[i[ok]]-M[cand]; up=(v*N[cand]).sum(1); hit=cand[(up>-.05)&(np.linalg.norm(v[:,:2],axis=1)<.45)]

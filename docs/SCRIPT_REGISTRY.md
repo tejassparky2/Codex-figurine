@@ -127,3 +127,6 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Hanging earring made strong, hidden from the front | `projects/couple_bust_glasses_saree/ready/a6_keel.py` (extrude backwards, inset plate, spine, link bar) | bust bride 2026-12-18 | never a visible block, never lean the jewel back |
 | Repaint one small area along an outline traced on the clay | `scripts/auto/retouch.py look / apply` | beach couple brows + tooth | |
 | Fewer triangles without touching colour edges | `scripts/light_mesh.py IN OUT TARGET` | bust pair, beach couple | |
+| Exact glue-joint test (boolean; with side play) | `scripts/qa/joint_exact.py A B --dir el,az --play .1` | bust pair 2026-12-18 (found a ridge the grid test missed) | MUST after joint_relief |
+| Fast reading of print files and G-code | `scripts/fast3mf.py` (used by mesh3mf.read_3mf, fragile_gate, support_touch, readback, block_lens_supports) | `selftest_fast3mf.py`: identical on 5 files + 3 G-codes | automatic |
+| All READY checks side by side | `scripts/ready_checks.py READY --npz M --out DIR --expect ... --heads ...` | bust bride 2026-12-18: 149 -> 87 s | use instead of calling the checks one by one |

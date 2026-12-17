@@ -15,22 +15,14 @@ x0, x1, y0, y1, z0, z1 = a.box
 zi = zipfile.ZipFile(a.src)
 name = [n for n in zi.namelist() if n.startswith("3D/Objects/") and n.endswith(".model")][0]
 xml = zi.read(name)
-V = np.array(re.findall(rb'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', xml), float)
-tri_re = re.compile(rb'<triangle v1="(\d+)" v2="(\d+)" v3="(\d+)"([^/]*)/>')
-tris = tri_re.findall(xml)
-F = np.array([[int(t[0]), int(t[1]), int(t[2])] for t in tris])
+import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "scripts")); import fast3mf
+V, F = fast3mf.parse_mesh(xml)[:2]
 C = V[F].mean(1)
 sel = (C[:, 0] >= x0) & (C[:, 0] <= x1) & (C[:, 1] >= y0) & (C[:, 1] <= y1) & (C[:, 2] >= z0) & (C[:, 2] <= z1)
 print(f"{len(F):,} faces, {int(sel.sum()):,} in the box")
-it = iter(sel)
-def sub(m):
-    s = next(it); rest = m.group(4)
-    if s:
-        rest = re.sub(rb'\s*paint_supports="[^"]*"', b"", rest) + b' paint_supports="8"'
-    return b'<triangle v1="' + m.group(1) + b'" v2="' + m.group(2) + b'" v3="' + m.group(3) + b'"' + rest + b"/>"
-new = tri_re.sub(sub, xml)
-zo = zipfile.ZipFile(a.dst, "w", zipfile.ZIP_DEFLATED)
+new = fast3mf.set_support_paint(xml, sel, "8")
+zo = zipfile.ZipFile(a.dst, "w", zipfile.ZIP_DEFLATED, compresslevel=2)
 for info in zi.infolist():
-    zo.writestr(info, new if info.filename == name else zi.read(info.filename))
+    zo.writestr(info, new if info.filename == name else zi.read(info.filename), compresslevel=2)
 zo.close()
 print("wrote", a.dst, "blockers now", new.count(b'paint_supports="8"'))

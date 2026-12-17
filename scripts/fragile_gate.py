@@ -385,8 +385,19 @@ def judge(feats, frame_labels=()):
 
 
 # ---------------------------------------------------------------- slicer
-def parse_gcode(path):
-    """[(type, z, [(x, y), ...]), ...] for every extruding path."""
+def parse_gcode(path, only=""):
+    """[(type, z, [(x, y), ...]), ...] for every extruding path (only = paths whose type starts with this, lower case)."""
+    import fast3mf                                            # machine-code reader, same answer (selftest_fast3mf.py)
+    g = fast3mf.gcode(path)
+    if g is not None:
+        x, y, br = g["x"].copy(), g["y"].copy(), g["kind"] == -2
+        i = np.arange(len(x)); i[br] = 0; i = np.maximum.accumulate(i); x, y = x[i], y[i]
+        px, py = np.r_[np.nan, x[:-1]], np.r_[np.nan, y[:-1]]
+        ext = g["moved"] & (g["e"] > 0) & np.isfinite(px)
+        st = np.flatnonzero(ext & ~np.r_[False, ext[:-1]]); en = np.flatnonzero(ext & ~np.r_[ext[1:], False]) + 1
+        nm = g["kinds"] + [""]; keep = np.array([n.lower().startswith(only) for n in nm])
+        return [[nm[g["kind"][u]], float(g["z"][u]), [(float(px[u]), float(py[u]))] + list(zip(x[u:v].tolist(), y[u:v].tolist()))]
+                for u, v in zip(st, en) if keep[g["kind"][u]]]
     paths, cur, zc, typ, x, y = [], None, 0.0, "", None, None
     for line in open(path, encoding="utf-8", errors="ignore"):
         if line.startswith(";Z:"):
@@ -415,7 +426,10 @@ def gcode_to_model(slice_dir, V):
     R, T = t[:3], t[3]
     lo, hi = None, None
     for n in sorted(n for n in z.namelist() if n.startswith("3D/Objects/")) or ["3D/3dmodel.model"]:
-        vs = np.array(re.findall(rb'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', z.read(n)), float)
+        xml = z.read(n)
+        import fast3mf
+        fast = fast3mf.parse_mesh(xml) if xml.count(b"<object") == 1 else None
+        vs = fast[0] if fast is not None else np.array(re.findall(rb'<vertex x="([^"]+)" y="([^"]+)" z="([^"]+)"', xml), float)
         if len(vs):
             lo = vs.min(0) if lo is None else np.minimum(lo, vs.min(0))
             hi = vs.max(0) if hi is None else np.maximum(hi, vs.max(0))
@@ -445,7 +459,7 @@ def slice_check(model3mf, V, feats, ctx, out, tilt=0.0, log=print, slice_set=())
 def contacts_check(gcode, slice_dir, V, feats, ctx, log=print):
     solid, org, vx, lab, shp = ctx["solid"], ctx["org"], ctx["vx"], ctx["lab"], ctx["shape"]
     conv = gcode_to_model(slice_dir, V)
-    paths = parse_gcode(gcode)
+    paths = parse_gcode(gcode, "support interface") + parse_gcode(gcode, "bridge")   # the two kinds used below
     sup = [conv(np.c_[np.array(p[1:]), np.full(len(p) - 1, zc)]) for typ, zc, p in paths
            if typ.lower().startswith("support interface")]
     P = np.vstack(sup) if sup else np.zeros((0, 3))

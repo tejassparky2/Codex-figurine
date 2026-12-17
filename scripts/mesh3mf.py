@@ -125,9 +125,34 @@ def _attrs(blob: bytes) -> dict:
     return {k.decode(): v.decode() for k, v in _RE_ATTR.findall(blob)}
 
 
+def _objects(xml: bytes):
+    """(attributes, body) of every <object>; plain find instead of a lazy regex over 100+ MB"""
+    i = 0
+    while (i := xml.find(b"<object", i)) >= 0:
+        if xml[i + 7:i + 8] not in (b" ", b">", b"\n", b"\t", b"\r"):
+            i += 7
+            continue
+        a = xml.find(b">", i)
+        e = xml.find(b"</object>", a)
+        if a < 0 or e < 0:
+            return
+        yield xml[i + 7:a], xml[a + 1:e]
+        i = e
+
+
 def _parse_mesh_block(obj_attrs: dict, body: bytes) -> Mesh3MF | None:
     if b"<vertex" not in body:
         return None
+
+    if len(body) > 200_000:         # big mesh: our machine-code reader (fast3mf.py, same answers, ~20x faster)
+        try:
+            from fast3mf import parse_mesh
+            fast = parse_mesh(body)
+        except ImportError:
+            fast = None
+        if fast is not None:
+            return Mesh3MF(object_id=int(obj_attrs.get("id", "1")), vertices=fast[0], triangles=fast[1],
+                           face_color_index=fast[2], paint_codes=fast[3], name=obj_attrs.get("name", ""))
 
     n_vert = body.count(b"<vertex")
     vm = _RE_VERT_FAST.findall(body)
@@ -214,8 +239,8 @@ def read_3mf(path: str | Path) -> ThreeMF:
                     )
 
         # geometry: root first, then referenced object files ---------------
-        for m in _RE_OBJECT.finditer(root_xml):
-            mesh = _parse_mesh_block(_attrs(m.group(1)), m.group(2))
+        for at, body in _objects(root_xml):
+            mesh = _parse_mesh_block(_attrs(at), body)
             if mesh is not None:
                 tm.meshes.append(mesh)
 
@@ -238,12 +263,12 @@ def read_3mf(path: str | Path) -> ThreeMF:
                     continue
                 sub = z.read(hit)
                 tm.obj_entry = hit
-                if not tm.colorgroup:
+                if not tm.colorgroup and b"colorgroup" in sub:
                     cg = _RE_COLORGROUP.search(sub)
                     if cg:
                         tm.colorgroup = [c.decode() for c in _RE_COLOR.findall(cg.group(2))]
-                for m in _RE_OBJECT.finditer(sub):
-                    mesh = _parse_mesh_block(_attrs(m.group(1)), m.group(2))
+                for at, body in _objects(sub):
+                    mesh = _parse_mesh_block(_attrs(at), body)
                     if mesh is not None:
                         tm.meshes.append(mesh)
 
