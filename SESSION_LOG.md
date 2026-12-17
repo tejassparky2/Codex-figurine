@@ -3834,3 +3834,4 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Battery, measured: 10 ms CPU in 6 min 23 s with the screen off, no wake-ups. Fixed: the widget woke the phone every 30 min. Open: mAh on his Samsung.
 - Website button "Set alarms": his request is with the website session.
 - Family of 4 eyes round 3: boy round irises, mom matching smooth brows (`eyes/boy_iris.py`, `eyes/mom_brow.py`); picture sent, waiting for his OK, then print files.
+- Family of 4 eyes round 4: `eyes/wedge.py` (clean white crescents), `eyes/lump.py` (our own glasses join showed through the lens: cut back, 3.05 mm2 left); waiting for his OK, then print files + fragile check on the glasses.
