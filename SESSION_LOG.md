@@ -3991,3 +3991,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Dark look with a 24 h day ring (gold work hours, ice flakes, live countdown), app grid with iced frozen tiles, bottom sheet per app, filters.
 - Extras: work days, tap a frozen app to wake and open it, freeze again in idle time, pin a work app to the home screen, long-press menu (Freeze all / Wake all / Lock work), Lock work, organisation name.
 - Finding: admin rights are fixed when the work side is made; a v1.2 side cannot use the new lock (tested), a 1.3 side can. Not yet on the owner's phone.
+
+## 2026-12-18 ~17:45 Yours3D Work vs Shelter / Island / Insular / Hail (owner: "Check shelter island and smilar app opensouce codes features things and compare what we missing")
+- tools/workspace_app/COMPARISON.md: table + sources. Shelter's code confirms freeze = setApplicationHidden (as our 1.2). Only ours has work hours/days, lock, measured battery.
+- Missing, most useful first: auto-freeze soon after screen off (delay), freeze all + lock, install APK button, groups, real uninstall, small privacy switches. Waiting for the owner's pick.
