@@ -24,6 +24,20 @@ remove an Island/Shelter one first (their remove button, or Settings > Accounts 
 Then on the work side: add apps from the list (Add / Hide), install new ones from the briefcase Play Store. Pause all
 work apps with Android's "Work apps" quick-settings switch.
 
+## v1.5 fun and personal (owner 2026-12-18: "I want ui to be more good fun personlized and creative")
+- **Top card** (Hero.java): "Good morning / afternoon / evening / Up late" + his name, the date and the number of work
+  apps, a fun shop line, and a turning Yours3D cube on the theme's gradient. Tap it: confetti, a fast spin, a new line.
+  Installing an app also throws confetti. It moves only ~2.6 s after opening or a tap, then stands still (battery).
+- **Make it yours** card: name for the greeting (24 characters, kept only on the phone), six colour themes (Marigold,
+  Ocean, Coral, Mint, Violet, Lime: the whole app follows, gradient buttons and section bars), Small or Big icons
+  (4 or 3 per row).
+- **Most used**: up to four big cards of the apps he opens most from here, in each app's own colour, with the count
+  (counted on the phone only, prefs "use").
+- App tiles sit on a soft pad in the icon's own colour, pop in one after another and squash/bounce when pressed.
+- Fix: the Sharing card no longer crashes the screen when Android has not loaded the work side's admin yet.
+  (Found on the pretend phone after a hard shutdown: Android dropped the admin at boot; a clean restart brought it back.)
+- Tested on the pretend phone: name, Ocean/Violet/Marigold, big icons, Most used, confetti, no crashes; lint clean, 53 KB.
+
 ## v1.4 apps first, install and uninstall (owner 2026-12-18: "Yes apps first and add install apk and uninstall")
 - The work side opens on the app grid (tap opens, hold for: Open, Pin to home screen, Uninstall work copy, Take off).
   Below it: **+ Add apps** and **Install APK file**, then Lock (Lock work now, Set work lock), Sharing, and one closed

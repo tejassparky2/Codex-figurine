@@ -42,7 +42,9 @@ import java.util.Locale;
 public final class Main extends Activity {
     private static final String[] DAY = {"S", "M", "T", "W", "T", "F", "S"};
 
-    private LinearLayout box, grid, addList;
+    private LinearLayout box, grid, addList, top;
+    private Hero hero;
+    private boolean fresh;
     private TextView addHead;
     private DayRing ring;
     private List<Apps.App> apps = Collections.emptyList();
@@ -82,15 +84,28 @@ public final class Main extends Activity {
         if (m != null) m.runOnUiThread(m::show);
     }
 
+    /** A new app arrived: confetti. */
+    static void party() {
+        Main m = live.get();
+        if (m != null) m.runOnUiThread(() -> {
+            m.show();
+            if (m.hero != null) m.hero.post(m.hero::party);
+        });
+    }
+
     private void show() {
+        Look.apply(this);
         box.removeAllViews();
+        fresh = true;
         if (Policy.isWorkSide(this)) workSide(); else personalSide();
     }
 
     // ================================================================ personal side
 
     private void personalSide() {
-        header("Yours3D Work", "Shop and personal, apart on one phone");
+        hero = new Hero(this);
+        hero.set("", "Shop and personal, apart on one phone");
+        box.addView(hero);
         CrossProfileApps cpa = getSystemService(CrossProfileApps.class);
         List<UserHandle> work = cpa == null ? Collections.<UserHandle>emptyList() : cpa.getTargetUserProfiles();
         LinearLayout k = card(box);
@@ -100,7 +115,7 @@ public final class Main extends Activity {
             tick(k, "Copy, paste and share files both ways");
             tick(k, "Pause every work app with the \"Work apps\" switch in quick settings");
             final UserHandle u = work.get(0);
-            TextView go = Look.pill(this, "Open the work side", Look.GOLD, Look.BG);
+            TextView go = Look.hero(this, "Open the work side");
             go.setOnClickListener(v -> cpa.startMainActivity(new ComponentName(this, Main.class), u));
             add(k, go, 16);
             return;
@@ -112,7 +127,7 @@ public final class Main extends Activity {
         tick(k, "Nothing locked: copy, paste and share files both ways");
         tick(k, "Freeze work apps at night so they use no battery");
         if (allowed) {
-            TextView go = Look.pill(this, "Create the work side", Look.GOLD, Look.BG);
+            TextView go = Look.hero(this, "Create the work side");
             go.setOnClickListener(v -> create());
             add(k, go, 16);
             return;
@@ -157,9 +172,14 @@ public final class Main extends Activity {
     // ================================================================ work side
 
     private void workSide() {
-        header("Yours3D Work", "Work side");
+        hero = new Hero(this);
+        hero.set(Look.prefs(this).getString("name", ""), today(-1));
+        box.addView(hero);
 
-        // 1. the work apps
+        // 1. most used, then the work apps
+        top = new LinearLayout(this);
+        top.setOrientation(LinearLayout.VERTICAL);
+        box.addView(top);
         section("Work apps", "Tap to open. Hold for more: pin, uninstall, take off.");
         if (apps.size() > 12 || !query.isEmpty()) {
             EditText search = new EditText(this);
@@ -187,7 +207,7 @@ public final class Main extends Activity {
 
         // 2. add or install
         LinearLayout two = row(box, 12);
-        TextView addB = Look.pill(this, addOpen ? "Close the list" : "+ Add apps", Look.GOLD, Look.BG);
+        TextView addB = Look.hero(this, addOpen ? "Close the list" : "+ Add apps");
         addB.setOnClickListener(v -> { addOpen = !addOpen; show(); });
         weight(two, addB, 10);
         TextView apk = Look.pill(this, "Install APK file", Look.CARD2, Look.INK);
@@ -221,7 +241,10 @@ public final class Main extends Activity {
         // 4. sharing
         sharing();
 
-        // 5. freezing, folded away
+        // 5. his own look
+        personal();
+
+        // 6. freezing, folded away
         freezing();
 
         add(box, Look.text(this, "Tip: hold a work app and pick Pin to home screen for a one-tap shortcut.", 13, Look.DIM, false), 18);
@@ -236,6 +259,76 @@ public final class Main extends Activity {
                 if (searchNeeded) show(); else fill();
             });
         }).start();
+    }
+
+    private static String today(int n) {
+        Calendar c = Calendar.getInstance();
+        String d = c.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.LONG, Locale.ENGLISH) + ", " + c.get(Calendar.DAY_OF_MONTH) + " "
+            + c.getDisplayName(Calendar.MONTH, Calendar.SHORT, Locale.ENGLISH);
+        return n < 0 ? d : d + "  \u00B7  " + n + (n == 1 ? " work app" : " work apps");
+    }
+
+    /** "Make it yours": his name for the greeting, a colour theme, small or big icons. */
+    private void personal() {
+        LinearLayout k = card(box);
+        k.addView(Look.text(this, "Make it yours", 16, Look.INK, true));
+        k.addView(Look.text(this, "Your name for the greeting, your colours, your icon size.", 13, Look.DIM, false));
+        EditText n = new EditText(this);
+        n.setHint("Your name");
+        n.setHintTextColor(Look.DIM);
+        n.setTextColor(Look.INK);
+        n.setSingleLine(true);
+        n.setFilters(new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(24)});
+        n.setText(Look.prefs(this).getString("name", ""));
+        n.setBackground(Look.round(Look.CARD2, px(22)));
+        n.setPadding(px(16), px(11), px(16), px(11));
+        n.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable s) {
+                String v = s.toString().replaceAll("[\\p{Cntrl}]", "").trim();
+                Look.prefs(Main.this).edit().putString("name", v).apply();
+                if (hero != null) hero.set(v, today(workCount()));
+            }
+        });
+        add(k, n, 12);
+
+        LinearLayout sw = row(k, 14);
+        int cur = Look.theme(this);
+        for (int i = 0; i < Look.PAIR.length; i++) {
+            final int th = i;
+            TextView d = Look.text(this, i == cur ? "\u2713" : "", 18, 0xFF14161A, true);
+            d.setGravity(Gravity.CENTER);
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR, Look.PAIR[i]);
+            g.setShape(GradientDrawable.OVAL);
+            if (i == cur) g.setStroke(px(3), Look.INK);
+            d.setBackground(g);
+            d.setContentDescription(Look.THEME[i] + " colours" + (i == cur ? ", chosen" : ""));
+            d.setOnClickListener(v -> {
+                Look.prefs(this).edit().putInt("theme", th).apply();
+                show();
+                if (hero != null) hero.post(hero::party);
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, px(44), 1);
+            lp.rightMargin = i < Look.PAIR.length - 1 ? px(8) : 0;
+            sw.addView(d, lp);
+        }
+        add(k, Look.text(this, Look.THEME[cur], 12, Look.GOLD, true), 6);
+
+        boolean big = Look.prefs(this).getBoolean("big", false);
+        LinearLayout sz = row(k, 12);
+        TextView sm = Look.pill(this, "Small icons", big ? Look.CARD2 : Look.GOLD, big ? Look.INK : Look.BG);
+        TextView bg = Look.pill(this, "Big icons", big ? Look.GOLD : Look.CARD2, big ? Look.BG : Look.INK);
+        sm.setOnClickListener(v -> { Look.prefs(this).edit().putBoolean("big", false).apply(); show(); });
+        bg.setOnClickListener(v -> { Look.prefs(this).edit().putBoolean("big", true).apply(); show(); });
+        weight(sz, sm, 8);
+        weight(sz, bg, 0);
+    }
+
+    private int workCount() {
+        int n = 0;
+        for (Apps.App a : apps) if (a.onWork) n++;
+        return n;
     }
 
     /** Freeze all / wake all, the day ring, work hours and days, freeze again: one closed section at the bottom. */
@@ -347,7 +440,14 @@ public final class Main extends Activity {
 
     private void sharing() {
         LinearLayout k = card(box);
-        List<String> st = Policy.status(this);
+        List<String> st;
+        try {
+            st = Policy.status(this);
+        } catch (RuntimeException e) {     // right after a restart Android can be slow to load the work side
+            k.addView(Look.text(this, "Sharing between the two sides", 16, Look.INK, true));
+            k.addView(Look.text(this, "Android is still starting the work side. Open this again in a minute.", 14, Look.DIM, false));
+            return;
+        }
         int locked = 0;
         for (String s : st) if (s.startsWith("LOCKED")) locked++;
         TextView h = Look.text(this, "Sharing between the two sides", 16, Look.INK, true);
@@ -395,21 +495,33 @@ public final class Main extends Activity {
             if (a.onWork) show.add(a); else others.add(a);
         }
         grid.removeAllViews();
+        if (hero != null && query.isEmpty()) hero.set(Look.prefs(this).getString("name", ""), today(show.size()));
+        mostUsed(show);
         if (show.isEmpty()) grid.addView(Look.text(this, query.isEmpty() ? "No work apps yet: tap + Add apps" : "No app called that", 14, Look.DIM, false));
+        boolean big = Look.prefs(this).getBoolean("big", false);
+        int cols = big ? 3 : 4;
         LinearLayout r = null;
         for (int i = 0; i < show.size(); i++) {
-            if (i % 4 == 0) {
+            if (i % cols == 0) {
                 r = new LinearLayout(this);
                 grid.addView(r);
             }
             final Apps.App a = show.get(i);
             AppTile t = new AppTile(this);
-            t.set(a);
+            t.set(a, big);
             t.setOnClickListener(v -> open(a));
             t.setOnLongClickListener(v -> { sheet(a); return true; });
-            r.addView(t, new LinearLayout.LayoutParams(0, px(98), 1));
+            r.addView(t, new LinearLayout.LayoutParams(0, px(big ? 124 : 104), 1));
+            if (fresh) {     // tiles pop in one after another
+                t.setAlpha(0f);
+                t.setScaleX(0.6f);
+                t.setScaleY(0.6f);
+                t.animate().alpha(1f).scaleX(1f).scaleY(1f).setStartDelay(30L * i).setDuration(320)
+                    .setInterpolator(new android.view.animation.OvershootInterpolator(2f)).start();
+            }
         }
-        if (r != null) for (int i = show.size() % 4; i > 0 && i < 4; i++) r.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        if (r != null) for (int i = show.size() % cols; i > 0 && i < cols; i++) r.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        fresh = false;
 
         addHead.setText("Your personal apps (" + others.size() + ")");
         addList.removeAllViews();
@@ -428,6 +540,54 @@ public final class Main extends Activity {
             b.setPadding(px(16), px(6), px(16), px(6));
             b.setOnClickListener(v -> { toast(Apps.add(this, a)); show(); });
             row.addView(b);
+        }
+    }
+
+    /** Up to four big cards for the apps he opens most. */
+    private void mostUsed(List<Apps.App> work) {
+        if (top == null) return;
+        top.removeAllViews();
+        if (!query.isEmpty()) return;
+        final android.content.SharedPreferences u = getSharedPreferences("use", MODE_PRIVATE);
+        List<Apps.App> m = new ArrayList<>();
+        for (Apps.App a : work) if (u.getInt(a.pkg, 0) > 0) m.add(a);
+        if (m.isEmpty()) return;
+        Collections.sort(m, (a, b) -> Integer.compare(u.getInt(b.pkg, 0), u.getInt(a.pkg, 0)));
+        if (m.size() > 4) m = m.subList(0, 4);
+        section("Most used", "Your favourites, one tap away");
+        LinearLayout r = row(top, 12);
+        for (int i = 0; i < 4; i++) {
+            if (i >= m.size()) { r.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1)); continue; }
+            final Apps.App a = m.get(i);
+            int z = px(44);
+            Bitmap b = Bitmap.createBitmap(z, z, Bitmap.Config.ARGB_8888);
+            if (a.icon != null) { a.icon.setBounds(0, 0, z, z); a.icon.draw(new Canvas(b)); }
+            int tint = Look.tintOf(b);
+            LinearLayout k = new LinearLayout(this);
+            k.setOrientation(LinearLayout.VERTICAL);
+            k.setGravity(Gravity.CENTER_HORIZONTAL);
+            GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] {Look.alpha(tint, 0.42f), Look.alpha(tint, 0.10f)});
+            g.setCornerRadius(px(22));
+            k.setBackground(Look.press(g));
+            k.setPadding(px(6), px(14), px(6), px(12));
+            ImageView iv = new ImageView(this);
+            iv.setImageBitmap(b);
+            k.addView(iv, new LinearLayout.LayoutParams(z, z));
+            TextView l = Look.text(this, a.label, 12.5f, Look.INK, true);
+            l.setSingleLine(true);
+            l.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            l.setGravity(Gravity.CENTER);
+            l.setPadding(0, px(8), 0, 0);
+            k.addView(l);
+            int n = u.getInt(a.pkg, 0);
+            TextView c = Look.text(this, n + (n == 1 ? " open" : " opens"), 11, Look.DIM, false);
+            c.setGravity(Gravity.CENTER);
+            k.addView(c);
+            k.setOnClickListener(v -> open(a));
+            k.setOnLongClickListener(v -> { sheet(a); return true; });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+            lp.rightMargin = i < 3 ? px(8) : 0;
+            r.addView(k, lp);
         }
     }
 
@@ -537,14 +697,19 @@ public final class Main extends Activity {
         return Look.px(this, v);
     }
 
-    private void header(String title, String sub) {
-        box.addView(Look.text(this, title, 28, Look.INK, true));
-        box.addView(Look.text(this, sub, 14, Look.DIM, false));
-    }
-
     private void section(String title, String sub) {
-        add(box, Look.text(this, title, 20, Look.INK, true), 22);
-        box.addView(Look.text(this, sub, 13, Look.DIM, false));
+        LinearLayout in = (top != null && title.equals("Most used")) ? top : box;
+        LinearLayout r = row(in, 22);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        View bar = new View(this);
+        bar.setBackground(Look.glow(px(3)));
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(px(6), px(22));
+        bl.rightMargin = px(10);
+        r.addView(bar, bl);
+        r.addView(Look.text(this, title, 20, Look.INK, true));
+        TextView s = Look.text(this, sub, 13, Look.DIM, false);
+        s.setPadding(px(16), 0, 0, 0);
+        in.addView(s);
     }
 
     private LinearLayout card(LinearLayout in) {

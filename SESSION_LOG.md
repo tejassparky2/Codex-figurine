@@ -4002,3 +4002,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Install = PackageInstaller session (Installer.java), Android confirms; first use needs "Install unknown apps" allowed, then tap again (Android drops that first try). Clears the work side's no_install_unknown_sources first (a fresh work side has it on).
 - Uninstall = PackageInstaller.uninstall from the work side: work copy + data gone, personal copy stays (tested). Older APK than the one on the phone -> INSTALL_FAILED_VERSION_DOWNGRADE, shown as a plain message.
 - Pretend-phone test passed, lint clean, 45 KB, C:\Android-build\out\Yours3DWork-1.4.apk. Screenshots show black when the work side is locked (Android blanks them): clear the test PIN first.
+
+## 2026-12-18 ~18:05 Yours3D Work 1.5: fun, personal (owner: "I want ui to be more good fun personlized and creative")
+- Hero.java top card (greeting + his name, date, fun line, turning cube, confetti on tap/install, animates only ~2.6 s), "Make it yours" (name, 6 themes, small/big icons), "Most used" row from open counts, tinted bouncing tiles. Look.GOLD is now the theme accent (not final).
+- Bug found + fixed while testing: a Paint reused for see-through bubbles dimmed the gradient (set full alpha before the shader).
+- Emulator note: after `emu kill` the work side's admin was dropped at boot ("Failed loading admin ... Unknown admin") and Policy.status threw SecurityException; `adb reboot` restored it. Sharing card now catches that instead of crashing. Stop the emulator with `adb reboot -p`-style clean shutdown next time.

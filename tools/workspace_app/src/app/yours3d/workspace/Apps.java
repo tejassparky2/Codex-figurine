@@ -4,6 +4,7 @@ import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -103,6 +104,8 @@ final class Apps {
         }
         Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);
         if (i == null) return "It has no screen to open";
+        SharedPreferences u = c.getSharedPreferences("use", Context.MODE_PRIVATE);
+        u.edit().putInt(pkg, u.getInt(pkg, 0) + 1).apply();     // for "Most used"
         try {
             c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             return null;

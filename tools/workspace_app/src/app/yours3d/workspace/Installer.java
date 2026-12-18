@@ -84,7 +84,7 @@ public final class Installer extends BroadcastReceiver {
         if (st == PackageInstaller.STATUS_SUCCESS) {
             if (install) Apps.allowWidgets(c);
             say(c, install ? "Installed on the work side" : "Uninstalled from the work side");
-            Main.refresh();
+            if (install) Main.party(); else Main.refresh();
         } else if (install && msg != null && msg.contains("DOWNGRADE")) {
             say(c, "A newer version is already on this phone: use + Add apps");
         } else if (st != PackageInstaller.STATUS_FAILURE_ABORTED) {
