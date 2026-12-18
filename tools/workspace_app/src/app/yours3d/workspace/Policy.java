@@ -52,6 +52,7 @@ final class Policy {
             return failed;
         }
         ComponentName a = admin(c);
+        try { dpm.setOrganizationName(a, "Yours3D"); } catch (RuntimeException e) { failed.add("organisation: " + e.getMessage()); }
         try { dpm.setProfileName(a, NAME); } catch (RuntimeException e) { failed.add("name: " + e.getMessage()); }
         try { dpm.setProfileEnabled(a); } catch (RuntimeException e) { failed.add("enable: " + e.getMessage()); }
         for (String[] r : OPEN) {

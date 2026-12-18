@@ -3986,3 +3986,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Measured with a real work profile on the pretend phone: v1.1's freeze (suspend) saved no battery: the frozen app still woke at its alarm and ran.
 - v1.2 freezes by hiding (as Island/Shelter): alarms deleted, no wake-up; v1.1-frozen apps move over by themselves on update. The app itself: 2 wake-ups a day with work hours, 10 ms CPU / 5 min screen off.
 - Also re-checks the clock after a clock/time-zone change and an update. NOT yet run on the owner's Samsung (he must remove the Island/Shelter work profile first).
+
+## 2026-12-18 ~17:25 Yours3D Work v1.3 (owner: "Make the ui cool and creative and add any needed and also advanced options which makes easy and upgrade quality of life")
+- Dark look with a 24 h day ring (gold work hours, ice flakes, live countdown), app grid with iced frozen tiles, bottom sheet per app, filters.
+- Extras: work days, tap a frozen app to wake and open it, freeze again in idle time, pin a work app to the home screen, long-press menu (Freeze all / Wake all / Lock work), Lock work, organisation name.
+- Finding: admin rights are fixed when the work side is made; a v1.2 side cannot use the new lock (tested), a 1.3 side can. Not yet on the owner's phone.

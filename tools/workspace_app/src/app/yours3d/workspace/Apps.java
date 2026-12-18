@@ -90,6 +90,26 @@ final class Apps {
         }
     }
 
+    /** Open a work app; a frozen one is woken first (and frozen again later if "Freeze again after use" is on).
+     *  Returns a message when it could not, else null. */
+    static String open(Context c, String pkg) {
+        if (Freeze.isFrozen(c, pkg)) {
+            if (!Freeze.set(c, Collections.singleton(pkg), false).isEmpty()) return "Android would not wake it";
+            if (Freeze.refreezeOn(c) && !Freeze.always(c).contains(pkg)) {
+                Freeze.woke(c, pkg);
+                Refreeze.plan(c);
+            }
+        }
+        Intent i = c.getPackageManager().getLaunchIntentForPackage(pkg);
+        if (i == null) return "It has no screen to open";
+        try {
+            c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return null;
+        } catch (RuntimeException e) {
+            return "Could not open it: " + e.getMessage();
+        }
+    }
+
     /** Take off the work side (its data stays, Add brings it back). */
     static String hide(Context c, App a) {
         DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);

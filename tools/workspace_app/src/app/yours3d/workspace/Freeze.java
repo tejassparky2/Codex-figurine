@@ -8,8 +8,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 /** Freeze = the app is hidden on the work side (Island/Shelter "freeze"): it cannot run at all, so no alarms, jobs,
@@ -48,6 +51,10 @@ public final class Freeze extends BroadcastReceiver {
             else all.remove(p);
         }
         prefs(c).edit().putStringSet("frozen", all).apply();
+        if (frozen) {
+            Set<String> w = woken(c);
+            if (w.removeAll(pkgs)) prefs(c).edit().putStringSet("woken", w).apply();
+        }
         return refused;
     }
 
@@ -90,9 +97,76 @@ public final class Freeze extends BroadcastReceiver {
     static int start(Context c) { return prefs(c).getInt("start", 9 * 60); }     // minutes after midnight
     static int end(Context c) { return prefs(c).getInt("end", 23 * 60); }
 
-    static boolean insideHours(Context c, Calendar now) {
-        int m = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE), s = start(c), e = end(c);
-        return s <= e ? (m >= s && m < e) : (m >= s || m < e);    // e.g. 21:00 to 04:00 crosses midnight
+    /** Work days: bit (Calendar day of week - 1), Sunday = bit 0. All seven by default. */
+    static int days(Context c) { return prefs(c).getInt("days", 0x7F); }
+    static boolean workDay(Context c, int dayOfWeek) { return (days(c) >> (dayOfWeek - 1) & 1) != 0; }
+
+    /** Open for work now? Always yes without work hours. Hours crossing midnight belong to the day they start. */
+    static boolean inside(Context c, Calendar t) {
+        if (!hoursOn(c)) return true;
+        int m = t.get(Calendar.HOUR_OF_DAY) * 60 + t.get(Calendar.MINUTE), s = start(c), e = end(c);
+        int day = t.get(Calendar.DAY_OF_WEEK);
+        boolean in;
+        if (s == e) in = true;                                   // the whole day
+        else if (s < e) in = m >= s && m < e;
+        else if (m >= s) in = true;                              // e.g. 21:00 to 04:00 crosses midnight
+        else if (m < e) { in = true; day = day == Calendar.SUNDAY ? Calendar.SATURDAY : day - 1; }
+        else in = false;
+        return in && workDay(c, day);
+    }
+
+    /** When open turns to frozen or back, within the next 8 days; -1 if it never does. */
+    static long nextChange(Context c, long now) {
+        if (!hoursOn(c)) return -1;
+        Calendar t = Calendar.getInstance();
+        t.setTimeInMillis(now);
+        boolean in = inside(c, t);
+        List<Long> at = new ArrayList<>();
+        for (int d = 0; d <= 8; d++) {
+            for (int m : new int[] {start(c), end(c)}) {
+                Calendar k = Calendar.getInstance();
+                k.setTimeInMillis(now);
+                k.add(Calendar.DAY_OF_MONTH, d);
+                k.set(Calendar.HOUR_OF_DAY, m / 60);
+                k.set(Calendar.MINUTE, m % 60);
+                k.set(Calendar.SECOND, 0);
+                k.set(Calendar.MILLISECOND, 0);
+                if (k.getTimeInMillis() > now) at.add(k.getTimeInMillis());
+            }
+        }
+        Collections.sort(at);
+        for (long a : at) {
+            Calendar k = Calendar.getInstance();
+            k.setTimeInMillis(a + 1000);
+            if (inside(c, k) != in) return a;
+        }
+        return -1;
+    }
+
+    // ------------------------------------------------------------ woken with one tap, frozen again later
+
+    static boolean refreezeOn(Context c) { return prefs(c).getBoolean("refreeze", true); }
+    static Set<String> woken(Context c) { return new HashSet<>(prefs(c).getStringSet("woken", new HashSet<String>())); }
+    static void clearWoken(Context c) { prefs(c).edit().remove("woken").apply(); }
+    static void woke(Context c, String pkg) {
+        Set<String> w = woken(c);
+        w.add(pkg);
+        prefs(c).edit().putStringSet("woken", w).apply();
+    }
+    static void stayAwake(Context c, String pkg) {
+        Set<String> w = woken(c);
+        if (w.remove(pkg)) prefs(c).edit().putStringSet("woken", w).apply();
+    }
+
+    /** Freeze all (except ALWAYS ON) or wake all. Returns the message for him. */
+    static String all(Context c, boolean frozen) {
+        Set<String> s = Apps.onWork(c);
+        if (frozen) s.removeAll(always(c));
+        else s.retainAll(frozen(c));
+        Set<String> refused = set(c, s, frozen);
+        if (!frozen) clearWoken(c);
+        return (frozen ? "Froze " : "Woke ") + (s.size() - refused.size()) + " apps"
+            + (refused.isEmpty() ? "" : "; Android keeps " + refused.size() + " running");
     }
 
     /** Bring the apps in line with the clock, then wake again at the next start or end. */
@@ -101,7 +175,7 @@ public final class Freeze extends BroadcastReceiver {
         migrate(c, workApps);
         SharedPreferences p = prefs(c);
         Set<String> byClock = new HashSet<>(p.getStringSet("byClock", new HashSet<String>()));
-        if (hoursOn(c) && !insideHours(c, Calendar.getInstance())) {
+        if (!inside(c, Calendar.getInstance())) {
             if (workApps != null) {
                 Set<String> todo = new HashSet<>();
                 for (String a : workApps) if (!always(c).contains(a) && !isFrozen(c, a)) todo.add(a);
@@ -144,6 +218,10 @@ public final class Freeze extends BroadcastReceiver {
         String act = i.getAction();
         if (act != null && !Intent.ACTION_BOOT_COMPLETED.equals(act) && !Intent.ACTION_TIME_CHANGED.equals(act)
                 && !Intent.ACTION_TIMEZONE_CHANGED.equals(act) && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(act)) return;
+        if (Intent.ACTION_MY_PACKAGE_REPLACED.equals(act) && Policy.isWorkSide(c)) {
+            Policy.apply(c);       // after an update: everything opened again, new settings (name) applied
+            Go.menu(c);
+        }
         tick(c, Apps.onWork(c));
     }
 }

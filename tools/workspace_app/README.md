@@ -24,6 +24,27 @@ remove an Island/Shelter one first (their remove button, or Settings > Accounts 
 Then on the work side: add apps from the list (Add / Hide), install new ones from the briefcase Play Store. Pause all
 work apps with Android's "Work apps" quick-settings switch.
 
+## v1.3 look and extras (owner 2026-12-18: "Make the ui cool and creative and add any needed and also advanced options which makes easy and upgrade quality of life")
+
+- Dark look. The day ring: 24 h, midnight at the top, today's work hours in gold, frozen hours with ice flakes, a dot
+  for now, OPEN / FROZEN in the middle with "freezes at 23:00, in 5 h 41 min". Winds in once, then redraws once a minute
+  only while on screen.
+- Work apps in a grid: frozen = grey under ice with a snowflake, ALWAYS ON = gold bolt. Tap = open (a frozen app wakes
+  first). Hold = a bottom sheet: open, freeze / wake and keep awake, always on, pin to home screen, take off.
+- Filters All / Frozen / Always on with counts, search, "Add apps from your personal side" folds open.
+- Work days (S M T W T F S): a day off keeps every work app frozen all day (hours past midnight belong to the day they start).
+- Freeze again after use (default on): apps woken with one tap freeze again in Android's idle time (JobScheduler, idle
+  + persisted; no extra wake-up).
+- Pin a work app to the home screen: one tap wakes and opens it (`Go`, not exported: only the home screen starts it).
+- Long-press the app icon: Freeze all, Wake all, Lock work (dynamic shortcuts).
+- Lock work (DevicePolicyManager.lockNow, `force-lock` in device_admin.xml). Without a separate work lock it opens the
+  set-lock screen instead of locking the whole phone. A work side made by v1.2 or older cannot lock: Android keeps the
+  admin rights it was made with (tested: "No active admin ... for policy force-lock"); one made with 1.3 can (tested:
+  deviceLocked=1).
+- Organisation name "Yours3D" (Settings shows "managed by Yours3D"). After every update everything is opened again.
+- Tested on the pretend phone with a real work profile: freeze -> iced tile; tap -> woken and opened; idle job -> frozen
+  again; day off -> all frozen but the print alarm, back on -> woken; pin dialog; shortcuts listed; lock; personal side.
+
 ## Battery (owner 2026-12-18: "Also check for battery usage and optimization"; measured on the pretend phone, Android 16, with a real work profile)
 
 | What | Measured |
@@ -40,5 +61,5 @@ The biggest saver is Android's own "Work apps" switch in quick settings: it stop
 the home-screen app may flip it, so this app cannot do it on a clock.
 
 Build: `python tools/workspace_app/build.py` (key once with `--new-key`; key in ~/Documents/workspace-app-key, OUTSIDE
-the repo; APK in C:/Android-build/out, never in the repo). No phone permissions. Status 2026-12-18: v1.2 (freeze by hiding: no battery while frozen) tested on the pretend phone with a work profile. v1.1 (freeze, work hours, separate work lock, widgets, calendar, search) built, lint clean,
+the repo; APK in C:/Android-build/out, never in the repo). No phone permissions. Status 2026-12-18: v1.3 (new look, work days, tap to wake, freeze again, pins, lock), tested on the pretend phone. v1.2 (freeze by hiding: no battery while frozen) tested on the pretend phone with a work profile. v1.1 (freeze, work hours, separate work lock, widgets, calendar, search) built, lint clean,
 checks PASS; NOT yet run on a phone.

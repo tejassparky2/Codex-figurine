@@ -52,6 +52,12 @@
                 <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
             </intent-filter>
         </receiver>
+        <!-- home-screen shortcuts (a pinned work app; Freeze all, Wake all, Lock work). Not exported: only the home
+             screen starts it, on this app's behalf. -->
+        <activity android:name=".Go" android:exported="false" android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
+        <!-- "freeze again after use": Android's idle-time job, only Android may start it -->
+        <service android:name=".Refreeze" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- work hours: its own clock alarm (explicit), and the work side starting. Anyone sending it only makes it
              re-check the clock. -->
         <receiver android:name=".Freeze" android:exported="true">

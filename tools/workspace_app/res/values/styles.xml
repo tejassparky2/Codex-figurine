@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="icon_bg">#14161A</color>
-    <color name="ink">#14161A</color>
-    <color name="bg">#F6F4EF</color>
-    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+    <color name="bg">#0E1013</color>
+    <color name="ink">#F3F0E9</color>
+    <color name="gold">#E8B33A</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/bg</item>
-        <item name="android:colorAccent">@color/ink</item>
+        <item name="android:colorAccent">@color/gold</item>
+        <item name="android:colorPrimary">@color/bg</item>
         <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
     </style>
 </resources>
