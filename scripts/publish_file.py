@@ -6,7 +6,7 @@
         every link: the file exists, no newer print file sits next to it (a v2 that never got linked), every website 'ready' piece
         has a file, every linked key is on the website.  Exit 1 on any problem.
 The key and address of the website list stay in the user folder (.config/yours3d/print-queue.env), never in the repo."""
-import argparse, json, os, re, sys, urllib.request as U
+import argparse, json, os, re, sys, zipfile, urllib.request as U
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; LIST = ROOT / "docs" / "print_files.json"
 
@@ -52,6 +52,21 @@ def check():
     print("OK: every link is the newest file" if not bad else f"{len(bad)} problem(s)"); return 1 if bad else 0
 
 
+# printName = the 3MF object name the U1 starts its file name with ("f4-boy_PLA_7h16m.gcode" -> "f4-boy"); the website
+# matches the printer's own start/pause/finish events to the piece by it (website session, 2026-12-18).
+PRINTNAME_LIVE = False      # True once the website session says the field is deployed
+
+
+def print_name(path):
+    try:
+        t = zipfile.ZipFile(path).read("Metadata/model_settings.config").decode(errors="ignore")
+        m = re.search(r'<object[^>]*>\s*<metadata key="name" value="([^"]+)"', t)
+        n = m and m.group(1)
+        return n if n and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", n) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = a.add_subparsers(dest="cmd", required=True)
     p = s.add_parser("set"); p.add_argument("key"); p.add_argument("file"); p.add_argument("--printer", required=True); p.add_argument("--hours", type=float); p.add_argument("--grams"); p.add_argument("--pauses"); p.add_argument("--name")
@@ -65,6 +80,7 @@ def main():
     if a.hours is not None: pc["hours"] = a.hours
     if a.grams: pc["grams"] = json.loads(a.grams)
     pc["pauses"] = json.loads(a.pauses) if a.pauses else []
+    if PRINTNAME_LIVE and a.printer == "U1": pc["printName"] = print_name(ROOT / rel)
     print("website:", web({"jobs": [{"key": job, "pieces": [pc]}]})); return check()
 
 
