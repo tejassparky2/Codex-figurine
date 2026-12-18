@@ -44,6 +44,7 @@ final class Notes {
                 .setOngoing(true)
                 .setContentIntent(full)
                 .addAction(action(c, R.string.snooze, RingService.SNOOZE))
+                .addAction(action(c, R.string.later, RingService.LATER))
                 .addAction(action(c, R.string.stop, RingService.STOP));
         if (!screenOpen) b.setFullScreenIntent(full, true);
         return b.build();

@@ -11,6 +11,7 @@ import java.util.Map;
  * The list of alarms and every rule about when one rings next. Plain Java, tested on a PC.
  *
  * Life of an alarm: set -> rings -> Stop -> "printer is waiting" -> "Printing again" -> history.
+ * Later (v3.3): like Stop, but he is out and swaps when he is back; a finish then waits for Done.
  * Nobody answers: rings 5 min, quiet 5 min, 6 times, then it is missed (and the printer is waiting).
  * The next ring is always booked BEFORE the sound starts, so a crash cannot lose an alarm.
  *
@@ -39,6 +40,7 @@ final class AlarmBook {
         long since;         // start of the countdown picture
         int rings;
         boolean waiting;    // stopped or missed: the printer stands still until he says it prints again
+        boolean later;      // he pressed Later: out, swaps (or takes the print off) when he is back
 
         Entry(String id, long at, String text, Swap swap, long since) {
             this.id = id; this.at = at; this.text = Swap.plain(text); this.swap = swap; this.since = since; this.next = at;
@@ -154,6 +156,16 @@ final class AlarmBook {
         else e.waiting = true;
     }
 
+    /** The owner pressed Later: quiet, he is out. The printer waits; a finish waits too, for Done. */
+    void later(String id) {
+        Entry e = entries.get(id);
+        if (e == null) return;
+        if (id.equals(TEST_ID)) { entries.remove(id); return; }
+        e.next = 0;
+        e.waiting = true;
+        e.later = true;
+    }
+
     /** 5 minutes of sound are over and nobody answered. Returns the alarm if it is now missed. */
     Entry ringEnded(String id) {
         Entry e = entries.get(id);
@@ -248,7 +260,7 @@ final class AlarmBook {
     String save() {
         StringBuilder b = new StringBuilder();
         for (Entry e : entries.values()) {
-            line(b, "A", e.id, e.at, e.next, e.rings, e.waiting ? 1 : 0, e.since, e.text, e.swap);
+            line(b, "A", e.id, e.at, e.next, e.rings, e.waiting ? 1 : 0, e.since, e.text, e.swap, e.later ? 1 : 0);
         }
         for (Done d : history) line(b, "H", d.at, d.resumed, d.text, d.swap);
         return b.toString();
@@ -273,11 +285,12 @@ final class AlarmBook {
         for (String line : saved.split("\n")) {
             String[] f = line.split("\t", -1);
             try {
-                if (f.length == 14 && f[0].equals("A")) {
+                if ((f.length == 14 || f.length == 15) && f[0].equals("A")) { // 15: v3.3 and later, with "later"
                     Entry e = new Entry(f[1], Long.parseLong(f[2]), f[7], swap(f, 8), Long.parseLong(f[6]));
                     e.next = Long.parseLong(f[3]);
                     e.rings = Integer.parseInt(f[4]);
                     e.waiting = f[5].equals("1");
+                    e.later = f.length == 15 && f[14].equals("1");
                     book.entries.put(e.id, e);
                 } else if (f.length == 10 && f[0].equals("H")) {
                     book.history.add(new Done(Long.parseLong(f[1]), Long.parseLong(f[2]), f[3], swap(f, 4)));

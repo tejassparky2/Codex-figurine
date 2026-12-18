@@ -28,6 +28,7 @@ public class RingService extends Service {
     static final String RING = "ring";
     static final String STOP = "stop";
     static final String SNOOZE = "snooze";
+    static final String LATER = "later";
     private static final AudioAttributes ALARM_SOUND = new AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_ALARM)
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
@@ -59,6 +60,10 @@ public class RingService extends Service {
 
     static void stopAll(Context c) {
         for (String id : ringingIds()) Alarms.stop(c, id); // stop() also calls drop()
+    }
+
+    static void laterAll(Context c) {
+        for (String id : ringingIds()) Alarms.later(c, id); // later() also calls drop()
     }
 
     static void snoozeAll(Context c) {
@@ -96,6 +101,8 @@ public class RingService extends Service {
             if (!ringing.isEmpty()) startNoise();
         } else if (STOP.equals(action)) {
             stopAll(this);
+        } else if (LATER.equals(action)) {
+            laterAll(this);
         } else if (SNOOZE.equals(action)) {
             snoozeAll(this);
         }

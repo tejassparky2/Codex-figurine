@@ -3968,3 +3968,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - ChatGPT vs Gemini multi-view on Krishna: Gemini holds the pose, ChatGPT obeys flat colours -> next order: Gemini views, then ChatGPT flat colour map, owner approves before Tripo.
 - Website (print-queue API, read): every order has READY files except clock #47 (waiting for the customer). Stale: couple bust #42 "Groom and bride" row (owner asked which; not changed), saree bride times 5 s apart.
 - Open: saint part-map breakdown; remove/mark the old #42 row after the owner says.
+
+## 2026-12-18 ~15:10 Print alarm app v3.3: Later button, taps go to the website (owner, via the website session)
+- Owner: "i only do in print alarm not in website so take input from it"; Stop = "about to pause and doing"; new Later = "out or unable to swap, do later", then Printing again / Done in the app.
+- Ring screen and pop-up: Stop, Later, Snooze. After Later: "Swap later" (finish: "Take it off later") with Printing again (finish: Done), also on the home card.
+- The app now has the INTERNET permission, only to POST his taps to https://yours3dindia.com/api/print-alarm (or sparky3dcraft.tech) with the key that comes in the website's alarm link (one key per print). No network: the tap waits and is sent when there is one (JobScheduler). Report.java / Reports.java; README updated.
+- 196 checks, lint, APK checks pass; pretend phone: link set, ring screen + pop-up show Later, Later -> "Swap later" + home card, Printing again, no crash, no retry left. APK: C:\Android-build\out\PrintAlarm-3.3.apk (same key, installs over 3.2). Website side in the website repo (/api/print-alarm, migration 0036).

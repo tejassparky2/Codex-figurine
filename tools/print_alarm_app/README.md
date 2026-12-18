@@ -2,7 +2,8 @@
 
 Small Android app for the owner's Samsung phone. A link on the website's print page opens it, it sets its own
 exact alarm and goes back to the browser. A web page cannot set an alarm in the phone's clock app, so this app
-rings by itself. Plain Java, no libraries, no trackers, **no internet permission**.
+rings by itself. Plain Java, no libraries, no trackers. Since v3.3 it has the internet permission for one thing only:
+telling the website what he tapped on a ringing alarm (below); it never loads or runs anything.
 
 ## The link (for the website)
 
@@ -23,6 +24,7 @@ yours3dalarm://cancel?id=<print or print/n>      also everything below it: `sain
 | `layer` | The pause layer only. Optional. |
 | `start` | When the print started. Optional, for the app, at present not shown. |
 | `text` | Instead of `from` and `to`: one plain line, cut at 120, e.g. `Print finished`. |
+| `site`, `key` | v3.3 and later, in `plan` and `set`: where his taps on these alarms go. `site` only `yours3dindia.com` or `sparky3dcraft.tech`; `key` 16 to 80 letters and digits (the website's `printAlarmKey("<job>/<piece>")`, valid for that print only). Wrong or missing: the alarms are still set, nothing is sent. |
 
 **Never a toolhead number, never the total of layers** (owner 2026-12-17: he maps colours to heads in the slicer).
 The app takes `, head 3` and ` of 479` out of any text and ignores `head` and `layers` fields.
@@ -34,8 +36,13 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
 ```
 
 - It must be a real tap on a normal `<a href>`: Chrome ignores such links from scripts and timers.
-- The app never reports back: the page cannot know whether an alarm was set. When a pause moves, offer the button
-  again with the same ids.
+- The page cannot know whether an alarm was set. When a pause moves, offer the button again with the same ids.
+- v3.3 reports his taps (owner 2026-12-18: "i only do in print alarm not in website so take input from it"):
+  `POST https://<site>/api/print-alarm {"id":"saint/figure/1","event":"stop","at":<ms>,"key":"..."}`. Events: `stop`
+  (he swaps now; on a finish: takes it off, the website marks it printed), `later` (he is out, does it when back),
+  `again` (Printing again = Continued on the website), `done` (Done after Later on a finish = Printed). Snooze and a
+  missed alarm send nothing. No network or 5xx/429: the tap waits (3 days at most, oldest first) and Android's job
+  scheduler sends it when there is a network, also after a restart. 2xx and other 4xx: done.
 - If the app is not installed, Chrome does nothing on a tap.
 - Finish alarm alone: `set?id=<print>/done&at=<time>&job=<name>&text=<text>`. An id ending in `/done` is never read as a swap.
 - A wrong link sets nothing and the app says why. Unknown extra fields are ignored.
@@ -45,9 +52,10 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
 - Confirms "Alarm set 11:25 PM" (or "3 alarms set" with the list), then closes itself after some seconds.
 - Rings at the time: full screen over the lock screen in the two filament colours ("Take out Red", "Put in Black",
   "Layer 397"), sound (Beacon, Bells, Siren, or his own song, file or phone ringtone), vibration, and a voice that says the swap (can be switched off). Stop,
-  Snooze 5 min. Alarm volume at least 80 % while it rings, put back after. Soft during a call.
+  Later (v3.3: out, will swap later), Snooze 5 min. Alarm volume at least 80 % while it rings, put back after. Soft during a call.
 - After Stop: "Printer waiting 04:12". **Printing again** moves the later pauses of that print by the waiting time.
   Forgotten: the card closes when the next pause of that print rings, or after 12 h; nothing moves.
+- After Later (v3.3): "Swap later 01:12" and Printing again, also on the home screen. On a finish: "Take it off later" and Done.
 - Print finished (`/done`): green screen with its text. After Stop it goes to Done, no "Printer waiting". "Printing again" moves it too.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
@@ -96,6 +104,8 @@ python tools\print_alarm_app\build.py --test   # tests only
 | `CoilView`, `ThreadView`, `DialView` | the spool with the countdown, the strand in the list, the time dial |
 | `NextWidget`, `Spool`, `SpoolView`, `Voice`, `Ui` | widget, drawn spools, speech, small helpers |
 | `RestoreReceiver` | sets the alarms again after a restart or an update |
+| `Report.java` | v3.3: which tap goes where, saved waiting taps (plain Java, tested) |
+| `Reports.java` | v3.3: sends them on its own thread, `Reports$Job` tries again when there is a network |
 
 ## Tested
 
@@ -115,6 +125,8 @@ python tools\print_alarm_app\build.py --test   # tests only
 - v3.1 Edit, pretend phone: time, spool and layer of a website alarm changed, the later pause moved, plain-text alarm: time only.
 - Owner's Samsung 2026-12-17 23:00: v3.0 runs, the website button set its alarm (seen in his screenshot).
 - v3.2 finish alarm, pretend phone: plan with `end`, ring over a locked dark screen, Stop -> Done. 167 checks on the PC.
+- v3.3 Later + reports: 196 checks on the PC, lint without issues, APK checks; the website side by its own tests
+  (unit + e2e `tests/e2e/40-print-alarm.spec.ts` in the website repo).
 
 ## Battery (measured on the pretend phone, 2026-12-17, v3.0)
 

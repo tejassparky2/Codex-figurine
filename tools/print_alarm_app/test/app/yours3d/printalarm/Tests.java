@@ -339,6 +339,69 @@ public class Tests {
         ok(b.waiting().size() == 1 && b.get("saint/saint/done") == null, "only the pause waits");
     }
 
+    /** v3.3: Later, and his taps going back to the website. */
+    static void reports() {
+        String key = "abcdefghij0123456789abcdefghij0123456789";
+        String p = "yours3dalarm://plan?id=saint/saint&job=Saint&p1=" + (NOW + HOUR) + "%7CRed%7CBlack%7C397";
+        LinkParser.Link l = good(p + "&site=yours3dindia.com&key=" + key);
+        ok(l.report != null && l.report.site.equals("yours3dindia.com") && l.report.key.equals(key), "plan link with site and key");
+        eq("saint/saint", l.print(), "its print");
+        eq("https://yours3dindia.com/api/print-alarm", Report.url(l.report), "where it goes");
+        ok(good(p).report == null, "old links: nothing is sent");
+        ok(good(p + "&site=evil.example&key=" + key).report == null, "only the shop's own sites");
+        ok(good(p + "&site=yours3dindia.com&key=short").report == null, "a key that is too short");
+        ok(good(p + "&site=yours3dindia.com.evil.example&key=" + key).report == null, "no look-alike site");
+        ok(good(p + "&site=yours3dindia.com%2Fx%3F&key=" + key).report == null, "no path in the site");
+        LinkParser.Link f = good("yours3dalarm://set?id=saint/saint/done&at=" + (NOW + HOUR) + "&text=Saint+finished&site=sparky3dcraft.tech&key=" + key);
+        ok(f.report != null && f.print().equals("saint/saint"), "a finish link reports for its print");
+
+        eq("stop", Report.event(false, false, false), "Stop on a pause");
+        eq("later", Report.event(true, false, false), "Later on a pause");
+        eq("again", Report.event(false, true, false), "Printing again");
+        eq("stop", Report.event(false, false, true), "Stop on a finish: he takes it off");
+        eq("later", Report.event(true, false, true), "Later on a finish");
+        eq("done", Report.event(false, true, true), "Done on a finish");
+        ok(Report.finished(200) && Report.finished(403) && Report.finished(404) && Report.finished(409), "sent, or refused for good");
+        ok(!Report.finished(-1) && !Report.finished(429) && !Report.finished(500) && !Report.finished(502) && !Report.finished(408), "tried again");
+
+        Report.Item i = new Report.Item("saint/saint/1", "stop", NOW);
+        eq("{\"id\":\"saint/saint/1\",\"event\":\"stop\",\"at\":" + NOW + ",\"key\":\"" + key + "\"}", i.json(key), "the body");
+        List<Report.Item> items = Arrays.asList(i, new Report.Item("saint/saint/1", "again", NOW + MIN), new Report.Item("x/y/2", "later", NOW - 4 * 24 * HOUR));
+        List<Report.Item> back = Report.loadItems(Report.saveItems(items) + "bad\tline\n", NOW + MIN);
+        ok(back.size() == 2 && back.get(0).equals(i) && back.get(1).event.equals("again"), "saved in order; a 4-day-old tap and damaged lines are dropped");
+        java.util.Map<String, Report.Target> t = new java.util.LinkedHashMap<>();
+        for (int n = 0; n < 35; n++) Report.remember(t, "print" + n, l.report);
+        Report.remember(t, "print5", f.report);
+        java.util.Map<String, Report.Target> tb = Report.loadTargets(Report.saveTargets(t));
+        ok(tb.size() == 30 && tb.get("print4") == null && tb.get("print5").site.equals("sparky3dcraft.tech"), "30 prints kept, the newest link wins");
+
+        AlarmBook b = new AlarmBook();
+        b.plan(l.id, good(p + "&end=" + (NOW + 5 * HOUR)).alarms, NOW);
+        b.fired("saint/saint/1", NOW + HOUR);
+        b.later("saint/saint/1");
+        AlarmBook.Entry e = b.get("saint/saint/1");
+        ok(e.waiting && e.later && b.fired("saint/saint/1", NOW + HOUR + 10 * MIN) == null, "Later: quiet, the printer waits");
+        b = AlarmBook.load(b.save());
+        ok(b.get("saint/saint/1").later, "Later is saved");
+        eq(2 * HOUR, b.resumed("saint/saint/1", NOW + 3 * HOUR), "Printing again when he is back");
+        eq(NOW + 7 * HOUR, b.get("saint/saint/done").at, "the finish moves by the wait");
+        b.fired("saint/saint/done", NOW + 7 * HOUR);
+        b.later("saint/saint/done");
+        ok(b.waiting().size() == 1 && b.get("saint/saint/done").later, "Later on a finish: it waits for Done");
+        b.resumed("saint/saint/done", NOW + 9 * HOUR);
+        ok(b.waiting().isEmpty() && b.coming().isEmpty(), "Done closes it");
+        b.set(alarm("_test", NOW, "t"), NOW);
+        b.later("_test");
+        ok(b.get("_test") == null, "a test leaves nothing behind");
+        AlarmBook w = new AlarmBook();
+        w.set(alarm("k/f/1", NOW, "Red to Black"), NOW);
+        w.stop("k/f/1");
+        String line = w.save();
+        ok(line.endsWith("\t0\n"), "a Stop is saved as not Later");
+        AlarmBook old = AlarmBook.load(line.substring(0, line.length() - 3) + "\n"); // as saved by v3.2
+        ok(old.get("k/f/1") != null && old.get("k/f/1").waiting && !old.get("k/f/1").later, "alarms saved by v3.2 still load");
+    }
+
     public static void main(String[] args) {
         links();
         colours();
@@ -347,6 +410,7 @@ public class Tests {
         printerWaits();
         edits();
         finish();
+        reports();
         System.out.println(passed + " checks passed");
     }
 }

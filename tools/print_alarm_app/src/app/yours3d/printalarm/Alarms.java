@@ -87,21 +87,47 @@ final class Alarms {
         RingService.drop(id);
     }
 
+    /** He pressed Stop: he is at the printer now. The website hears it too (v3.3). */
     static void stop(Context c, String id) {
+        boolean known;
         synchronized (Alarms.class) {
             AlarmBook b = book(c);
+            known = b.get(id) != null;
             b.stop(id);
             manager(c).cancel(pending(c, id));
             save(c, b);
         }
         RingService.drop(id);
+        if (known) Reports.tell(c, id, Report.event(false, false, id.endsWith(AlarmBook.END)));
     }
 
-    static synchronized long resumed(Context c, String id) {
-        AlarmBook b = book(c);
-        long waited = b.resumed(id, System.currentTimeMillis());
-        save(c, b);
-        clockAll(c, b);
+    /** He pressed Later: he is out and does it when he is back. The website hears it too. */
+    static void later(Context c, String id) {
+        boolean known;
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            known = b.get(id) != null;
+            b.later(id);
+            manager(c).cancel(pending(c, id));
+            save(c, b);
+        }
+        RingService.drop(id);
+        if (known) Reports.tell(c, id, Report.event(true, false, id.endsWith(AlarmBook.END)));
+    }
+
+    /** "Printing again", or Done for a finish he left for later. The website hears it too. */
+    static long resumed(Context c, String id) {
+        long waited;
+        boolean known;
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            AlarmBook.Entry e = b.get(id);
+            known = e != null && e.waiting;
+            waited = b.resumed(id, System.currentTimeMillis());
+            save(c, b);
+            clockAll(c, b);
+        }
+        if (known) Reports.tell(c, id, Report.event(false, true, id.endsWith(AlarmBook.END)));
         return waited;
     }
 

@@ -36,7 +36,10 @@ final class LinkParser {
         final Kind kind;
         final String id;                      // the alarm, or the print for PLAN
         final List<AlarmBook.Entry> alarms;   // empty for CANCEL
+        Report.Target report;                 // v3.3: where his taps on these alarms go; null = nowhere
         Link(Kind kind, String id, List<AlarmBook.Entry> alarms) { this.kind = kind; this.id = id; this.alarms = alarms; }
+        /** The print these alarms belong to, for the report. */
+        String print() { return kind == Kind.PLAN ? id : AlarmBook.group(id); }
     }
 
     private LinkParser() {}
@@ -63,7 +66,12 @@ final class LinkParser {
 
         long since = now;
         if (p.containsKey("start")) since = Math.min(now, time(p.get("start"))); // only for the countdown picture
-        if (action.equals("plan")) return plan(id, p, since, now);
+        Link link = action.equals("plan") ? plan(id, p, since, now) : one(id, p, since, now);
+        link.report = Report.target(p.get("site"), p.get("key"));
+        return link;
+    }
+
+    private static Link one(String id, Map<String, String> p, long since, long now) throws BadLink {
 
         long at = time(p.get("at"));
         checkTime(at, now);

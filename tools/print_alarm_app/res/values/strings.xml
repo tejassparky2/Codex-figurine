@@ -27,6 +27,12 @@
     <string name="more_alarms">and %1$d more alarm</string>
     <string name="printer_waits">Printer waiting</string>
     <string name="again">Printing again</string>
+    <string name="later">Later</string>
+    <string name="swap_later">Swap later</string>
+    <string name="off_later">Take it off later</string>
+    <string name="done_end">Done</string>
+    <string name="later_for">Swap later, waiting %1$s</string>
+    <string name="off_later_for">Take it off later, %1$s</string>
     <string name="later_moved">Later pauses moved by %1$s</string>
 
     <string name="settings">Settings</string>

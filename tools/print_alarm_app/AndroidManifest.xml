@@ -13,7 +13,10 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
-    <!-- No INTERNET permission: the app cannot send or load anything. -->
+    <!-- v3.3: only to tell the shop's website what he tapped (Stop, Later, Printing again, Done): Report.java.
+         It sends to yours3dindia.com or sparky3dcraft.tech over HTTPS and never loads or runs anything. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- the phone's speech engine, for "say the swap aloud" -->
     <queries>
@@ -100,6 +103,12 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/next_widget" />
         </receiver>
+
+        <!-- tries a tap again once there is a network (Reports.java) -->
+        <service
+            android:name=".Reports$Job"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver
             android:name=".RestoreReceiver"

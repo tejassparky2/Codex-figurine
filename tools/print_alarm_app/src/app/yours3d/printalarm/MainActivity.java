@@ -75,7 +75,9 @@ public class MainActivity extends Activity {
         }
         ViewGroup waitBox = findViewById(R.id.waiting), later = findViewById(R.id.later);
         for (int i = 0; i < waiting.size(); i++) {
-            Ui.text(waitBox.getChildAt(i), R.id.when, getString(R.string.waiting_for, When.about(now - waiting.get(i).at)));
+            AlarmBook.Entry w = waiting.get(i);
+            int line = !w.later ? R.string.waiting_for : w.isEnd() ? R.string.off_later_for : R.string.later_for;
+            Ui.text(waitBox.getChildAt(i), R.id.when, getString(line, When.about(now - w.at)));
         }
         for (int i = 0; i < coming.size(); i++) {
             AlarmBook.Entry e = coming.get(i);
@@ -109,6 +111,7 @@ public class MainActivity extends Activity {
             Ui.text(row, R.id.text, what(e.swap, e.text));
             row.setOnClickListener(v -> startActivity(new Intent(this, RingActivity.class)
                     .putExtra(RingActivity.WAITING_ID, e.id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+            Ui.text(row, R.id.again, getString(e.isEnd() ? R.string.done_end : R.string.again));
             row.findViewById(R.id.again).setOnClickListener(v -> { RingActivity.again(this, e.id); show(); });
             box.addView(row);
         }

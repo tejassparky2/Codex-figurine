@@ -18,7 +18,8 @@ import android.widget.Toast;
 
 /**
  * The full screen over the lock screen, in the two filament colours: take out this, put in that.
- * First it rings (Stop, Snooze). After Stop it counts how long the printer waits (Printing again).
+ * First it rings (Stop, Later, Snooze). After Stop or Later it counts how long the printer waits (Printing again,
+ * or Done for a finish left for later). Stop, Later, Printing again and Done go to the website too (v3.3).
  */
 public class RingActivity extends Activity {
     static final String WAITING_ID = "waiting";
@@ -35,7 +36,8 @@ public class RingActivity extends Activity {
         setContentView(R.layout.ring);
         Ui.edges(this, findViewById(R.id.out_panel), findViewById(R.id.controls));
         waitingId = saved != null ? saved.getString(WAITING_ID) : getIntent().getStringExtra(WAITING_ID);
-        findViewById(R.id.stop).setOnClickListener(v -> stop());
+        findViewById(R.id.stop).setOnClickListener(v -> stop(false));
+        findViewById(R.id.ring_later).setOnClickListener(v -> stop(true));
         findViewById(R.id.snooze).setOnClickListener(v -> { waitingId = null; RingService.snoozeAll(this); finishAndRemoveTask(); });
         findViewById(R.id.again).setOnClickListener(v -> { again(this, waitingId); finishAndRemoveTask(); });
         findViewById(R.id.close).setOnClickListener(v -> finishAndRemoveTask());
@@ -78,9 +80,11 @@ public class RingActivity extends Activity {
         RingService.screenOpen(false);
     }
 
-    private void stop() {
+    /** Stop: he swaps now. Later: he is out and does it when he is back. */
+    private void stop(boolean later) {
         waitingId = RingService.ringing.isEmpty() ? null : RingService.ringing.get(0).id;
-        RingService.stopAll(this);
+        if (later) RingService.laterAll(this);
+        else RingService.stopAll(this);
         show();
     }
 
@@ -111,6 +115,8 @@ public class RingActivity extends Activity {
         Ui.show(findViewById(R.id.ring_buttons), rings);
         Ui.show(findViewById(R.id.wait_buttons), !rings);
         if (!rings) {
+            Ui.text(root, R.id.wait_label, getString(!e.later ? R.string.printer_waits : e.isEnd() ? R.string.off_later : R.string.swap_later));
+            Ui.text(root, R.id.again, getString(e.isEnd() ? R.string.done_end : R.string.again));
             Chronometer c = findViewById(R.id.waited);
             c.setBase(SystemClock.elapsedRealtime() - Math.max(0, now - e.at));
             c.start();
