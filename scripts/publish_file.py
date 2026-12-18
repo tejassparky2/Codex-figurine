@@ -54,7 +54,7 @@ def check():
 
 # printName = the 3MF object name the U1 starts its file name with ("f4-boy_PLA_7h16m.gcode" -> "f4-boy"); the website
 # matches the printer's own start/pause/finish events to the piece by it (website session, 2026-12-18).
-PRINTNAME_LIVE = False      # True once the website session says the field is deployed
+PRINTNAME_LIVE = True       # website field live 2026-12-18 22:20 (website commit 74ec40d)
 
 
 def print_name(path):
