@@ -203,7 +203,8 @@
   },
   {
    "name": "Orange",
-   "hex": "#F9A800",
+   "hex": "#F07A1E",
+   "hex_note": "owner 2026-12-19: \"Normal orange not yellow\" (was #F9A800); print alarm draws #F07A1E; not measured",
    "maker": "?",
    "open": [
     {
