@@ -45,3 +45,9 @@ Replaces the failed curved covers (../cover/README.md).
   0 figure vertices inside. `SareeCouple-GroomCuffRim-v5-U1-READY.3mf`: 3 copies, Silk Gold, 7 layers, 59 s, 0 supports, verify PASS;
   check_ready FAIL only on its under-10-layers guard (part is 1.1 mm tall). v4 in old/. Not fit-tested.
 - LESSON: a cover ring must follow the neighbour's own outline all the way round; never clip it with a box.
+
+## Skin shims (owner 2026-12-19: "glue and put small fix size skin colored plastic inside by printing it", after I suggested trying the rim first)
+- `build_shim.py 0.25 0.1`: flat C = cuff outer outline (eroded 0.25 so no skin shows past the gold) minus the hand outline at the cuff end
+  (+0.1), open at the back (y > -13.1). 6.4 x 9.8 mm, thicknesses 0.5 / 1.0 / 1.5 along the arm (the real gap is uneven; he picks the one that fits).
+- `SareeCouple-GroomWristSkinShims-U1-READY.3mf`: skin #E6BAA8, 2 of each, 0.23 g, 1 m 52 s, 0 supports, verify PASS; check_ready FAIL only on
+  its under-10-layers guard (tallest piece 1.5 mm). Picture `shim_where.jpg`. Not fit-tested. Rim v5 stays the first choice.
