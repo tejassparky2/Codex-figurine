@@ -21,3 +21,9 @@ two pieces did not hold with instant glue (advised 2-part epoxy: it fills the ga
 - `A1/SareeCouple-WhiteSleeveCover-A1.3mf` white #F4F4F2: Success, warning empty, 45 layers, 11 min, 0.3 g, supports on. verify PASS.
 - Not fit-tested on the print; the real gap was not measured (photos only).
 - One plate (owner: "give both in one a1 plate"): `a1_plate.py` -> `A1/SareeCouple-Covers-1plate-A1.3mf`, gold slot 1 + white slot 2, print_sequence by object (1 colour change, 232 mm purge), Bambu Success, warning empty, 13 min, 0.3 + 0.8 g, supports on, verify PASS.
+
+## Result on the print (owner photos 2026-12-19): FAILED
+- Gold cuff cover: rough, lumpy, support stub at the top end, not tight to the cuff; reads as twisted wire ("What is this").
+- White sleeve cover: ragged frilly edge, and a chalky white that does not match the kurta ("what is this and different white"): the A1 white spool is not the U1 Pure White the kurta used.
+- No-support try: Bambu warns floating regions on the gold piece (curved 0.9 mm strip has no flat side). `orient_nosup.py`.
+- LESSON: a 0.9 mm curved strip is ~2 extrusion lines at 0.4 mm nozzle: every bump and support mark shows. Covers this small are not a good fix; print on the SAME printer/spool as the part they continue, thicker (>= 1.2 mm), smoothed, or use paint.
