@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- made by icon/make_icon.py from the Yours3D brand mark -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z" android:fillColor="#111214" />
+    <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="54" android:centerY="52" android:gradientRadius="46">
+                <item android:offset="0" android:color="#66C9A96E" />
+                <item android:offset="0.55" android:color="#1FC9A96E" />
+                <item android:offset="1" android:color="#00C9A96E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M34.000,32.020 L34.630,33.370 L35.980,34.000 L34.630,34.630 L34.000,35.980 L33.370,34.630 L32.020,34.000 L33.370,33.370 Z" android:fillColor="#E6CD98" android:fillAlpha="0.55" />
+    <path android:pathData="M37.000,73.460 L37.490,74.510 L38.540,75.000 L37.490,75.490 L37.000,76.540 L36.510,75.490 L35.460,75.000 L36.510,74.510 Z" android:fillColor="#E6CD98" android:fillAlpha="0.55" />
+    <path android:pathData="M72.000,74.240 L72.560,75.440 L73.760,76.000 L72.560,76.560 L72.000,77.760 L71.440,76.560 L70.240,76.000 L71.440,75.440 Z" android:fillColor="#E6CD98" android:fillAlpha="0.55" />
+</vector>

@@ -24,6 +24,16 @@ remove an Island/Shelter one first (their remove button, or Settings > Accounts 
 Then on the work side: add apps from the list (Add / Hide), install new ones from the briefcase Play Store. Pause all
 work apps with Android's "Work apps" quick-settings switch.
 
+## v1.6 the Yours3D logo (owner 2026-12-18: "Please change the logo use yours3d logo with some creative added")
+- App icon = the website's brand mark (the "3D Layer Y", `icon/yours3d_mark.svg`, copied from the website's
+  public/brand/mark.svg) unchanged in the middle, plus: a warm gold glow on the dark tile, a gold orbit ring that goes
+  behind the Y's arms and in front of its stem with a little planet on it, a big and a small twinkle star, three faint
+  stars. Also a monochrome layer for Android's themed icons. All made by `python icon/make_icon.py icon/yours3d_mark.svg
+  preview.png` (writes res/drawable/ic_bg.xml, ic_front.xml, ic_mono.xml, y_mark.xml).
+- Greeting card: the plain cube is now the Y on its dark tile, turning like a coin with a breathing twinkle; a tap
+  spins it and throws the confetti.
+- Checked on the pretend phone: icon in the app list (rounded tile), card turns and flips, no crashes.
+
 ## v1.5 fun and personal (owner 2026-12-18: "I want ui to be more good fun personlized and creative")
 - **Top card** (Hero.java): "Good morning / afternoon / evening / Up late" + his name, the date and the number of work
   apps, a fun shop line, and a turning Yours3D cube on the theme's gradient. Tap it: confetti, a fast spin, a new line.

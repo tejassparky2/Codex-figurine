@@ -20,8 +20,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
-/** The top card: a greeting with his name, the date, a fun line and a little Yours3D cube that turns. Tap it: the cube
- *  spins, confetti flies and a new line comes. It moves only for a few seconds after opening or a tap (battery). */
+/** The top card: a greeting with his name, the date, a fun line and the Yours3D Y on its tile, turning like a coin. Tap it:
+ *  the Y spins, confetti flies and a new line comes. It moves only for a few seconds after opening or a tap (battery). */
 final class Hero extends View {
     static final String[] LINES = {
         "Let's make something lovely today", "Small figures, big smiles", "Orders first, chai second",
@@ -42,10 +42,6 @@ final class Hero extends View {
     private float angle = 0.6f, speed = 0.7f;
     private LinearGradient bg;
     private int bgKey;
-    private final float[][] v = new float[8][2];
-    private final float[] depth = new float[8], fd = new float[6];
-    private final Integer[] order = {0, 1, 2, 3, 4, 5};
-    private final java.util.Comparator<Integer> back = (a, b) -> Float.compare(fd[a], fd[b]);
 
     Hero(Context c) {
         super(c);
@@ -69,7 +65,7 @@ final class Hero extends View {
         invalidate();
     }
 
-    /** Confetti from the cube, a faster spin and a new line. */
+    /** Confetti from the Y, a faster spin and a new line. */
     void party() {
         float cx = getWidth() - Look.px(getContext(), 62), cy = getHeight() * 0.42f;
         int[] cols = {Look.GOLD, Look.GOLD2, 0xFFFFFFFF, Look.ICE, 0xFFFF6FB5, 0xFF5BE3B0};
@@ -147,7 +143,7 @@ final class Hero extends View {
         fill.setColor(0x14000000);
         c.drawCircle(w * 0.62f + 12 * (float) Math.cos(t * 0.5), h * 1.1f, h * 0.35f, fill);
 
-        cube(c, w - Look.px(x, 62), h * 0.44f, Look.px(x, 34));
+        mark(c, w - Look.px(x, 66), h * 0.44f, Look.px(x, 44));
 
         float left = Look.px(x, 22), maxw = w - left - Look.px(x, 120);
         big.setColor(0xFF14161A);
@@ -182,35 +178,46 @@ final class Hero extends View {
         if (now < until || !bits.isEmpty()) postInvalidateOnAnimation();
     }
 
-    private static final int[][] faces = {{0, 1, 3, 2}, {4, 6, 7, 5}, {0, 4, 5, 1}, {2, 3, 7, 6}, {0, 2, 6, 4}, {1, 5, 7, 3}};
-    private static final int[] shade = {0xFFF3EDE2, 0xFFF3EDE2, 0xFFFFFFFF, 0xFFD8CFBF, 0xFFE4DCCD, 0xFFE4DCCD};
-
-    /** A turning cube seen from a little above: three faces in white, light and the theme colour. */
-    private void cube(Canvas c, float cx, float cy, float s) {
-        double ca = Math.cos(angle), sa = Math.sin(angle), tilt = 0.52, ct = Math.cos(tilt), st = Math.sin(tilt);
-        for (int i = 0; i < 8; i++) {
-            double px = (i & 1) == 0 ? -1 : 1, py = (i & 2) == 0 ? -1 : 1, pz = (i & 4) == 0 ? -1 : 1;
-            double rx = px * ca + pz * sa, rz = -px * sa + pz * ca;
-            double ry = py * ct - rz * st, rz2 = py * st + rz * ct;
-            v[i][0] = cx + (float) rx * s;
-            v[i][1] = cy + (float) ry * s;
-            depth[i] = (float) rz2;
-        }
-        // draw back to front
-        for (int k = 0; k < 6; k++) { fd[k] = 0; for (int j : faces[k]) fd[k] += depth[j]; }
-        java.util.Arrays.sort(order, back);
-        for (int k : order) {
-            int[] q = faces[k];
-            float cross = (v[q[1]][0] - v[q[0]][0]) * (v[q[2]][1] - v[q[0]][1]) - (v[q[1]][1] - v[q[0]][1]) * (v[q[2]][0] - v[q[0]][0]);
-            if (cross >= 0) continue;
-            quad.reset();
-            quad.moveTo(v[q[0]][0], v[q[0]][1]);
-            for (int j = 1; j < 4; j++) quad.lineTo(v[q[j]][0], v[q[j]][1]);
-            quad.close();
-            face.setColor(shade[k]);
-            c.drawPath(quad, face);
-            edge.setColor(0x6614161A);
-            c.drawPath(quad, edge);
-        }
+    /** The Yours3D Y on its dark tile, turning like a coin about the upright axis, with a twinkle. */
+    private void mark(Canvas c, float cx, float cy, float half) {
+        if (y == null) y = getContext().getDrawable(R.drawable.y_mark);
+        float turn = (float) Math.cos(angle * 1.3f);
+        float sx = Math.max(0.08f, Math.abs(turn));
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(-8f);
+        c.scale(sx, 1f);
+        tile.set(-half, -half, half, half);
+        face.setColor(0x33000000);                       // a soft shadow under the tile
+        c.drawRoundRect(tile.left + 3, tile.top + 6, tile.right + 3, tile.bottom + 6, half * 0.42f, half * 0.42f, face);
+        face.setColor(0xFF111214);
+        c.drawRoundRect(tile, half * 0.42f, half * 0.42f, face);
+        edge.setColor(turn >= 0 ? 0x66E6CD98 : 0x33E6CD98);
+        c.drawRoundRect(tile, half * 0.42f, half * 0.42f, edge);
+        if (turn < 0) c.scale(-1f, 1f);                  // the back shows the Y mirrored, like a real coin
+        int m = Math.round(half * 0.82f);
+        y.setBounds(-m, -m, m, m);
+        y.draw(c);
+        c.restore();
+        // twinkle at the top right, it breathes while the card moves
+        float tw = 0.6f + 0.4f * (float) Math.abs(Math.sin(angle * 2.1f));
+        twinkle(c, cx + half * 0.95f, cy - half * 0.95f, half * 0.34f * tw);
+        twinkle(c, cx + half * 1.25f, cy - half * 0.35f, half * 0.16f * (1.6f - tw));
     }
+
+    private void twinkle(Canvas c, float x, float y0, float r) {
+        quad.reset();
+        for (int i = 0; i < 8; i++) {
+            double a = Math.PI / 4 * i - Math.PI / 2;
+            float rr = i % 2 == 0 ? r : r * 0.28f;
+            float px = x + rr * (float) Math.cos(a), py = y0 + rr * (float) Math.sin(a);
+            if (i == 0) quad.moveTo(px, py); else quad.lineTo(px, py);
+        }
+        quad.close();
+        face.setColor(0xFFFFF3DC);
+        c.drawPath(quad, face);
+    }
+
+    private android.graphics.drawable.Drawable y;
+    private final RectF tile = new RectF();
 }
