@@ -28,3 +28,12 @@ Replaces the failed curved covers (../cover/README.md).
 - `make_file_snap.py` -> `SareeCouple-GroomBangle-Snap-U1-READY.3mf`: 3 copies, Silk Gold, 12 layers 0.16, 1 m 51 s, 0.17 g, 0 supports,
   verify PASS, check_ready PASS. v2 file in old/. Pictures `bangle_v3_before_after.jpg`, `bangle_v3_alone.jpg`. Not fit-tested.
 - Put on like the watch: from the front, push straight back over the wrist next to the cuff until it clicks; a dot of gel glue inside.
+
+## v4 cuff rim (owner circled v3: "It looks off": flat bar taller than the cuff, apart from it; `owner_circle_bangle_v3_2026-12-19.jpg`)
+- `build_rim.py 0.7 1.0 0.8 0.15`: x -10.9..-9.2 (overlaps the cuff end 0.7, covers 1.0 of the hand); inside = cuff end + hand drawn in ONE
+  section image (the groom cuff alone is open where the hand fills it: `dbg_rim.png`), 2 mm closing; band clipped to the cuff's own height
+  z 124.3..134.4; half-round edges (gaussian 9/5/5 voxels). 1.7 x 3.5 x 10.1 mm, 0 figure vertices inside. Glued against the cuff end.
+- Reads as a third ridge of the cuff (`rim_v4_before_after.jpg`). `SareeCouple-GroomCuffRim-U1-READY.3mf`: 3 copies, Silk Gold, 11 layers 0.16,
+  1 m 5 s, 0 supports, verify PASS, check_ready PASS. v3 file in old/. Not fit-tested.
+- LESSON (owner circle): a cover jewel must match the HEIGHT and ROUNDNESS of the printed part it sits against; seen from the front it must
+  never stick out above or below it. Check the front close-up against the neighbour's outline before sending.
