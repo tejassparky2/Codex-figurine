@@ -30,6 +30,7 @@ Detail and sources:
 |---|---|---|---|
 | P1 | Pause plan | Count EVERY designed feature before colouring: eye whites, bindi, sindoor, nath, earrings, irises. Run a turn x tilt scan with `assign_heads_min_pauses` + `count_stops`. Tilt only with 0-2 stops. If no plan exists, offer the options to the owner. | couple_green_saree r1: the nath + bindi + eye whites made 3 stops at -45 (caught in 35 min, not after hours of colouring) |
 | P2 | One piece / split | One piece as Tripo made it. Split only with the owner's OK. Glue joints at the back or under a hand; identical flat joint faces; `cap_fill --mode all`. | RULES 5.14; couple_green_saree seam sheet |
+| P2b | Split model glue fit, no sanding | `scripts/qa/glue_ready.py` on all parts (cuts hooks off the unprinted part, + glue room ~0.2-0.3 mm), then ready_checks `--glue-with`. Target like the family of 6 that glued smoothly: free ways in on every joint, exact PASS, gap 0.25-0.8 mm. | family of 6 measured + family of 4 v4 (2026-12-18) |
 | P3 | Mesh density | About 0.95 M faces at 150 mm (b0) or the same edge length. Never coarser. `compact_paint` after the cuts; each part < 1 M faces. | F1 |
 
 ## Colouring

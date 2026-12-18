@@ -20,3 +20,5 @@ Before giving any READY file of a split (glued) model, run `scripts/qa/glue_fit.
 Related: [[glue-joints-behind]], [[slice-only-after-approval]], [[ready-files-fast]].
 
 Owner 2026-12-18: "please include both glue test on print ready module for figuring which we split and glue". Both now run inside `scripts/ready_checks.py --glue-with PARTNER.npz ...` (partners in the same pre-tilt frame as --npz); a part with glue caps above the floor FAILS without it. **How to apply:** every split-model READY check passes --glue-with for each part it touches.
+
+Owner 2026-12-18 ("make sure it glues perfectly without sanding or anything only for split models"; "I don't want to do sanding"): before READY files of a split model run `scripts/qa/glue_ready.py` (cuts hooks off the unprinted part, exact test), never suggest sanding. Family of 6 (glued smoothly) = the target: 31-102 free ways in per joint, 0.27-0.81 mm gap.

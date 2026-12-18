@@ -18,6 +18,25 @@ def back(M, i, z, n):      # labels back by face id
     out = {k: z[k][np.maximum(src, 0)] for k in z if k not in "vf" and len(z[k]) == n}; return dict(v=v, f=f, **out), src
 
 
+def unpinch(v, f, step=.001, rounds=6):
+    """The boolean leaves points where two sheets touch exactly; the slicer welds them (0.1 um) -> non-manifold edges and
+    weld_safe.py withholds the part (family of 4, 2026-12-18: dad 3403, girl 352).  Push every extra point of such a group
+    1-3 um into its own solid until the weld is clean (both frames weld_safe audits).  Returns v, report."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import weld_safe as W, export_paint as E
+    v = v.astype(np.float64).copy(); f = f.astype(np.int64); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); vn = np.zeros_like(v)
+    for i in range(3): np.add.at(vn, f[:, i], fn)
+    vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12); a = W._audit(v, f, E.DEFAULT_BED); r = [a]
+    for it in range(rounds):
+        if all(a[k]["nonmanifold"] == 0 for k in ("model", "plate")): break
+        for P in W._frames(v, E.DEFAULT_BED):
+            _, ids, cnt = np.unique(np.round(P, 4), axis=0, return_inverse=True, return_counts=True); ids = ids.ravel(); seen = set()
+            for j in np.flatnonzero(cnt[ids] > 1):
+                if ids[j] in seen: v[j] -= vn[j] * step * (1 + it)
+                else: seen.add(ids[j])
+        a = W._audit(v, f, E.DEFAULT_BED); r.append(a)
+    return v, r
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("out"); ap.add_argument("--dir", required=True); ap.add_argument("--clear", type=float, default=.2); ap.add_argument("--up", type=float, default=.35, help="extra gap under glue faces that look down: they print on supports and keep rough bits"); ap.add_argument("--steps", default=".1,.2,.3,.45,.6,.8,1,1.25,1.6,2,2.5,3.2,4,5,6.5"); ap.add_argument("--play", type=float, default=.12, help="room to every side while sliding in (printed parts are never exact); check with joint_exact.py"); a = ap.parse_args(); t = time.time(); A = np.load(a.a); Z = {k: np.load(a.b)[k] for k in np.load(a.b).files}; d = vec(*[float(q) for q in a.dir.split(",")]); u = np.cross(d, [0, 0, 1.]); u /= np.linalg.norm(u); w = np.cross(d, u); i = m3.Manifold.reserve_ids(2)
     G, B = mk(A["v"], A["f"], i), mk(Z["v"], Z["f"], i + 1); v0 = B.volume(); print(G.status(), B.status()); lo, hi = Z["v"].min(0) - 12, Z["v"].max(0) + 12; lo[2] -= 5; G = G ^ m3.Manifold.cube((hi - lo).tolist()).translate(lo.tolist())
@@ -42,7 +61,7 @@ def main():
         if k in "vf": continue
         z[k][new] = Z[k][j]
     z["cap"] = z["cap"].astype(bool); z["cap"][new] = True; dd = cKDTree(z["v"]).query(Z["v"])[0]; vis = np.zeros(len(Z["v"]), bool); vis[np.unique(Z["f"][~cap0])] = 1; vis &= dd > a.clear + .15
-    print("new glue faces", int(new.sum()), "| visible side moved by more than %.2f mm at %d corners, up to %.2f mm" % (a.clear + .15, vis.sum(), dd[vis].max() if vis.any() else 0)); P = Z["v"][vis]; [print("   ", P[q].round(1), round(float(dd[vis][q]), 2)) for q in np.argsort(-dd[vis])[::max(1, len(P) // 10)][:10]]; np.savez(a.out, **z)
+    print("new glue faces", int(new.sum()), "| visible side moved by more than %.2f mm at %d corners, up to %.2f mm" % (a.clear + .15, vis.sum(), dd[vis].max() if vis.any() else 0)); P = Z["v"][vis]; [print("   ", P[q].round(1), round(float(dd[vis][q]), 2)) for q in np.argsort(-dd[vis])[::max(1, len(P) // 10)][:10]]; v2, ur = unpinch(z["v"], z["f"]); z["v"] = v2; print("touching points pulled apart: non-manifold after weld %d -> %d" % (ur[0]["model"]["nonmanifold"], ur[-1]["model"]["nonmanifold"])); np.savez(a.out, **z)
 
 
 if __name__ == "__main__": main()

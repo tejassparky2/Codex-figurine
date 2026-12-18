@@ -35,7 +35,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("ready"); p.add_argument("--npz", required=True); p.add_argument("--out", required=True); p.add_argument("--expect", nargs="*", default=[]); p.add_argument("--tilt", type=float, default=0)
     p.add_argument("--heads"); p.add_argument("--as", dest="al", default=""); p.add_argument("--fragile-box", nargs="*", default=[]); p.add_argument("--touch-box", action="append", default=[])
-    p.add_argument("--glue-with", nargs="*", default=[], help="partner part npz files (same frame as --npz)"); p.add_argument("--clearance", type=float, default=0.15, help="designed glue gap p95 limit, mm")
+    p.add_argument("--glue-with", nargs="*", default=[], help="partner part npz files (same frame as --npz)"); p.add_argument("--clearance", type=float, default=0.45, help="designed glue gap p95 limit, mm (family of 6 glued smoothly with 0.27-0.81)")
     p.add_argument("--not-split", action="store_true"); a = p.parse_args()
     out = Path(a.out); sl = out / "slice"; sl.mkdir(parents=True, exist_ok=True); t0 = time.time(); res = []
     first = [("verify_3mf", [PY, S / "verify_3mf.py", a.ready]),
