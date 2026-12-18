@@ -95,8 +95,20 @@ final class Policy {
             }
         } catch (RuntimeException e) { failed.add("sharing: " + e.getMessage()); }
 
-        // the work side asks the personal side for its app list (Android hides Play Store apps of the other side);
-        // the request goes over the SEND bridge above, so here only: the work side's own Lister is off
+        // the work side asks the personal side for its app list (Android hides Play Store apps of the other side)
+        // over its own private bridge (the share bridge reaches every "share anything" app: a picker on a real phone)
+        try {
+            IntentFilter l = new IntentFilter(Lister.ACTION);
+            l.addCategory(Intent.CATEGORY_DEFAULT);
+            l.addDataType(Lister.TYPE);
+            // BOTH directions: Android 16 silently dropped this filter with FLAG_MANAGED_CAN_ACCESS_PARENT alone
+            // (tested 2026-12-18 on the pretend phone; a two-way one is kept). Asked from the personal side it finds
+            // nothing on the work side (Lister is off there), so the extra direction opens nothing.
+            dpm.addCrossProfileIntentFilter(a, l, both);
+        } catch (RuntimeException | IntentFilter.MalformedMimeTypeException e) {
+            android.util.Log.w("Yours3DWork", "app list bridge", e);
+            failed.add("app list: " + e.getMessage());
+        }
         try {
             c.getPackageManager().setComponentEnabledSetting(new ComponentName(c, Lister.class),
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);   // work side: always cross over

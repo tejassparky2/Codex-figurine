@@ -4023,3 +4023,12 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
   filter was not forwarded on Android 16); Add copies base + split APKs into a work-side install session.
   Search matches package names. Verified on the emulator; details tools/workspace_app/README.md v1.7.
 - Next: owner installs 1.7 on the phone (both sides update together) and adds WA Business.
+
+## 2026-12-18 ~19:45 Yours3D Work 1.8: personal app list over a private two-way link (owner: "Still no whatsapp", "Island and shelter lists all correctly")
+- 1.7 on his Samsung still listed only built-in apps: the share-bridge question can hit a "share anything" picker.
+- Read Island's code: private action through Android's forwarder; clones from the personal APK files (as we do).
+- Found: Android 16 silently drops a cross-profile intent filter added with FLAG_MANAGED_CAN_ACCESS_PARENT alone
+  (checked in /data/system/users/10/package-restrictions.xml as root on the emulator); both flags = kept.
+- 1.8: private action + type, both flags, link re-made when missing, helper accepts caller "android", answer
+  under 400 KB, status line in the add card. Emulator: 13 personal apps listed, Print alarm re-added. Not yet
+  confirmed on his Samsung.

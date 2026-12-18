@@ -52,6 +52,9 @@ public final class Main extends Activity {
     private boolean addOpen, shareOpen, freezeOpen;
     /** Apps of the personal side, as the personal side itself listed them (null = not asked yet). */
     private static List<Apps.App> personal;
+    /** What the personal side answered, shown in the add card (so a phone that refuses says why). */
+    private static String personalNote = "Asking your personal side for its apps…";
+    private TextView addNote;
     private static java.lang.ref.WeakReference<Main> live = new java.lang.ref.WeakReference<>(null);
 
     @Override
@@ -163,7 +166,11 @@ public final class Main extends Activity {
         if (req == 1) toast(res == RESULT_OK ? "Work side made" : "Work side not made");
         if (req == Lister.REQ) {
             if (res == RESULT_OK && data != null) takePersonal(data);
-            else toast("The personal side did not answer: showing the apps the work side can see");
+            else {
+                String why = data == null ? null : data.getStringExtra(Lister.WHY);
+                personalNote = "Your personal side did not answer" + (why == null ? "" : " (" + why + ")")
+                    + ". Showing only built-in apps. Play Store apps: open the work Play Store (briefcase) and install there.";
+            }
             fill();
         }
         if (req == Installer.PICK && res == RESULT_OK && data != null && data.getData() != null) {
@@ -228,6 +235,8 @@ public final class Main extends Activity {
         ak.setVisibility(addOpen ? View.VISIBLE : View.GONE);
         addHead = Look.text(this, "Your personal apps", 16, Look.INK, true);
         ak.addView(addHead);
+        addNote = Look.text(this, personalNote, 12.5f, Look.GOLD, false);
+        ak.addView(addNote);
         ak.addView(Look.text(this, "Add makes a separate work copy with its own login. Or install new ones from the "
             + "Play Store with the briefcase badge.", 13, Look.DIM, false));
         addList = new LinearLayout(this);
@@ -550,6 +559,7 @@ public final class Main extends Activity {
         fresh = false;
 
         addHead.setText("Your personal apps (" + others.size() + ")");
+        if (addNote != null) addNote.setText(personalNote);
         addList.removeAllViews();
         if (!addOpen) return;
         for (final Apps.App a : others) {
@@ -635,6 +645,8 @@ public final class Main extends Activity {
         try {     // our own Lister is off on the work side, so the request can only cross over
             getPackageManager().setComponentEnabledSetting(new ComponentName(this, Lister.class),
                 android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+            if (getPackageManager().queryIntentActivities(Lister.ask(), android.content.pm.PackageManager.MATCH_DEFAULT_ONLY).isEmpty())
+                Policy.apply(this);     // the link to the personal side is missing: set it up first
             startActivityForResult(Lister.ask(), Lister.REQ);
         } catch (RuntimeException e) {
             // the share bridge is missing (sharing locked again): open it and try once more
@@ -663,6 +675,7 @@ public final class Main extends Activity {
             out.add(a);
         }
         personal = out;
+        personalNote = out.size() + " apps from your personal side, Play Store ones too";
     }
 
     private static boolean matches(Apps.App a, String q) {

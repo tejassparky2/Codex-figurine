@@ -24,6 +24,21 @@ remove an Island/Shelter one first (their remove button, or Settings > Accounts 
 Then on the work side: add apps from the list (Add / Hide), install new ones from the briefcase Play Store. Pause all
 work apps with Android's "Work apps" quick-settings switch.
 
+## v1.8 the personal list really arrives on a Samsung (owner 2026-12-18, screenshot: "Still no whatsapp", "Island and shelter lists all correctly")
+- 1.7 asked over the "share" bridge. On a real phone many apps accept "share anything" (Quick Share, Drive,
+  WhatsApp), so the question could open a picker instead of reaching our helper: the list stayed built-in only.
+- Island's code (oasisfeng/island, read 2026-12-18): it lists from the personal side (LauncherApps) and crosses
+  sides with a private action + category through Android's forwarder (ShuttleCarrierActivity, CrossProfile.kt);
+  it clones a Play Store app from the personal copy's files (EXTRA_APP_INFO), the same as our 1.7 Add.
+- Now: a private action + private type that only Yours3D Work answers. FOUND on Android 16: a cross-profile
+  filter added with FLAG_MANAGED_CAN_ACCESS_PARENT alone is silently dropped (not stored in
+  package-restrictions.xml); with both flags it is kept. The app sets the link up itself when it is missing.
+- The helper also accepts the request when Android's forwarder shows as the caller ("android", some phones),
+  keeps its answer under ~400 KB (WEBP icons, names only if too big), and reports errors.
+- The add card now says what happened: "N apps from your personal side" or why the personal side did not answer.
+- Tested on the pretend phone: 13 personal apps listed; an app removed from the work side showed again, search
+  "printalarm" found it, Add -> Install -> on the work side. 0 crashes, lint clean, 65 KB.
+
 ## v1.7 every personal app can be added (owner 2026-12-18: "There many apps mission when i click add app list whatsapp also")
 - Why apps were missing: from the work side Android shows only the personal side's BUILT-IN apps. Apps from the
   Play Store (WhatsApp, WA Business, Instagram...) never appeared in "+ Add apps". And even if they had, Android

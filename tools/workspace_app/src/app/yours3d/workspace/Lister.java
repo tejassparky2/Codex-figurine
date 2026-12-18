@@ -8,6 +8,7 @@ import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.os.Bundle;
 
 import java.io.ByteArrayOutputStream;
@@ -25,18 +26,25 @@ public final class Lister extends Activity {
     /** Asked with ACTION_SEND of this private type: the work side already forwards SEND to the personal side. */
     static final String TYPE = "application/x-yours3d-applist";
 
+    static final String ACTION = "app.yours3d.workspace.LIST_PERSONAL_APPS";
+
+    /** Private action + private type: only Yours3D Work on the personal side answers it (no picker). */
     static Intent ask() {
-        return new Intent(Intent.ACTION_SEND).setType(TYPE).addCategory(Intent.CATEGORY_DEFAULT);
+        return new Intent(ACTION).setType(TYPE).addCategory(Intent.CATEGORY_DEFAULT);
     }
     static final int REQ = 3;
-    static final String PKGS = "pkgs", LABELS = "labels", SYSTEM = "system", ICONS = "icons", FILES = "files";
-    private static final int ICON_PX = 72, ICON_BUDGET = 600_000;   // stay well under Android's 1 MB hand-over limit
+    static final String PKGS = "pkgs", LABELS = "labels", SYSTEM = "system", ICONS = "icons", FILES = "files", WHY = "why";
+    // a real phone has ~150 apps: icons small (WEBP) and the whole answer under ~400 KB (Android's limit is 1 MB)
+    private static final int ICON_PX = 64, ICON_BUDGET = 280_000, ANSWER_MAX = 400_000;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
-        if (!getPackageName().equals(getCallingPackage())) {      // only Yours3D Work may ask
-            setResult(RESULT_CANCELED);
+        // only Yours3D Work may ask: directly, or through Android's work -> personal bridge, which on some phones
+        // (Samsung) shows up as Android itself; another personal app shows its own name and is refused
+        String who = getCallingPackage();
+        if (!getPackageName().equals(who) && !"android".equals(who)) {
+            setResult(RESULT_CANCELED, new Intent().putExtra(WHY, "it was asked by " + who));
             finish();
             return;
         }
@@ -45,6 +53,28 @@ public final class Lister extends Activity {
 
     @SuppressWarnings("deprecation")    // overridePendingTransition: the newer call is Android 14+ only
     private void collect() {
+        Intent r;
+        try { r = answer(); }
+        catch (RuntimeException e) { r = null; fail(e.toString()); }
+        if (r == null) return;
+        final Intent ok = r;
+        runOnUiThread(() -> {
+            setResult(RESULT_OK, ok);
+            finish();
+            overridePendingTransition(0, 0);
+        });
+    }
+
+    @SuppressWarnings("deprecation")
+    private void fail(String why) {
+        runOnUiThread(() -> {
+            setResult(RESULT_CANCELED, new Intent().putExtra(WHY, why));
+            finish();
+            overridePendingTransition(0, 0);
+        });
+    }
+
+    private Intent answer() {
         PackageManager pm = getPackageManager();
         List<ResolveInfo> ris = pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0);
         ArrayList<String> pkgs = new ArrayList<>(), labels = new ArrayList<>();
@@ -74,13 +104,16 @@ public final class Lister extends Activity {
         }
         boolean[] s = new boolean[pkgs.size()];
         System.arraycopy(sys, 0, s, 0, s.length);
-        final Intent r = new Intent().putStringArrayListExtra(PKGS, pkgs).putStringArrayListExtra(LABELS, labels)
-            .putExtra(SYSTEM, s).putExtra(ICONS, icons).putExtra(FILES, files);
-        runOnUiThread(() -> {
-            setResult(RESULT_OK, r);
-            finish();
-            overridePendingTransition(0, 0);
-        });
+        Intent r = new Intent().putStringArrayListExtra(PKGS, pkgs).putStringArrayListExtra(LABELS, labels)
+            .putExtra(SYSTEM, s).putExtra(FILES, files);
+        if (size(r) + used < ANSWER_MAX) r.putExtra(ICONS, icons);      // too big: names only, plain icons
+        return r;
+    }
+
+    private static int size(Intent i) {
+        android.os.Parcel p = android.os.Parcel.obtain();
+        try { i.writeToParcel(p, 0); return p.dataSize(); }
+        finally { p.recycle(); }
     }
 
     private static byte[] png(Drawable d) {
@@ -90,7 +123,8 @@ public final class Lister extends Activity {
             d.setBounds(0, 0, ICON_PX, ICON_PX);
             d.draw(new Canvas(bm));
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            bm.compress(Bitmap.CompressFormat.PNG, 100, out);
+            if (Build.VERSION.SDK_INT >= 30) bm.compress(Bitmap.CompressFormat.WEBP_LOSSY, 80, out);
+            else bm.compress(Bitmap.CompressFormat.PNG, 100, out);
             bm.recycle();
             return out.toByteArray();
         } catch (RuntimeException e) {

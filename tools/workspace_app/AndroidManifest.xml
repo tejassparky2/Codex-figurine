@@ -66,7 +66,7 @@
         <activity android:name=".Lister" android:exported="true" android:excludeFromRecents="true" android:noHistory="true"
             android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>
-                <action android:name="android.intent.action.SEND" />
+                <action android:name="app.yours3d.workspace.LIST_PERSONAL_APPS" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/x-yours3d-applist" />
             </intent-filter>
