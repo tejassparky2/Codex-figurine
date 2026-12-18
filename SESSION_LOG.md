@@ -3995,3 +3995,4 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-18 ~17:45 Yours3D Work vs Shelter / Island / Insular / Hail (owner: "Check shelter island and smilar app opensouce codes features things and compare what we missing")
 - tools/workspace_app/COMPARISON.md: table + sources. Shelter's code confirms freeze = setApplicationHidden (as our 1.2). Only ours has work hours/days, lock, measured battery.
 - Missing, most useful first: auto-freeze soon after screen off (delay), freeze all + lock, install APK button, groups, real uninstall, small privacy switches. Waiting for the owner's pick.
+- Owner, same evening: "I won't be using freezer much because i will only add handful of app whatsapp chrome and Instagram few so don't add freeze thing everywhere" -> freeze additions dropped (COMPARISON.md); no more freeze controls.

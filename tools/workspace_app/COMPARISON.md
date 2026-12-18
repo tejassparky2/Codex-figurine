@@ -33,7 +33,13 @@ Read from their own pages and code (sources at the end). "?" = their pages did n
 | Battery checked and written down | no | no | no | says suspend does NOT stop background | **yes (measured)** |
 | Still maintained | "maintenance mode" (last 1.9.1, Dec 2023) | yes | yes (Aug 2025) | yes | yes |
 
-## What we are missing, most useful first
+## Owner's use (2026-12-18): "I won't be using freezer much because i will only add handful of app whatsapp chrome and Instagram few so don't add freeze thing everywhere"
+
+So the freeze items below (1, 2, 4) are NOT to be built, and no more freeze controls are added to the screen. What
+matters for a few apps: adding them, sharing photos and files both ways, notifications, the lock. Only 3 and 5 (and
+maybe the contacts switch) are left as useful.
+
+## What we are missing (list as found, before the owner's note above)
 
 1. **Auto-freeze shortly after the screen goes off** (Shelter's main feature): pick 5 / 15 / 30 min; the app on screen
    is skipped. Ours waits for Android's idle time (about an hour). Can be done without a running service: one alarm
