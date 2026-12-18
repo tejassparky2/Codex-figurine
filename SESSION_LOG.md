@@ -3947,3 +3947,13 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ### 2026-12-18 ~05:50: part map on SEMI-REAL orders (held-out, owner: "test it on semi realstic")
 - One default run each, prompts from the art: green saree 2.28 %, football 4.35 % (2.56 % without job decisions), Krishna 7.67 % (4.64 % without the green back panel + tilak). Saint run started (not scored when logged).
 - Pixar 1-3 % numbers are biased (those finals started from the part map); these are the first real held-out orders. Details + fast/slow fixes: docs/PARTMAP_SEMIREAL.md. Local: projects/_partmap/semireal/<job>/ (diff, analysis.json, r_*.png).
+
+## 2026-12-18: automatic reviewer (owner: "How can we automate my manual review work"), Fable worker, ~3 h
+- NEW `scripts/qa/auto_review.py` (two steps: mesh checks -> ranked spots -> numbered close-ups; a Claude judge answers; findings + exit code), `scripts/qa/review_crops.py`,
+  `scripts/qa/circle_recall/judge_sheets.py` (blind before/after test), `diff_circles.py` (circles from what a fix changed). Details + all numbers: `docs/AUTO_REVIEW.md`.
+- Measured: checkers find 128/144 but flood (130-670 spots a figure, same on fixed meshes). Blind Opus judge on close-ups: 87/140 circled spots called fault, 22/106 after the fix.
+  Newest jobs (bust r3p, beach r1, three men r1): 20/39 against 2/40 on approved. Judge model: Opus (Fable 26/49, Sonnet 24/49, Haiku 18/49 where Opus has 31/49).
+- End to end on the beach couple: round 1 = 18 confirmed spots, APPROVED mesh = 13. Not a gate yet; use as a shortlist before sending.
+- Dropped after measuring: Florence-2 (18/30 against 14/30, no separation), Qwen3-VL-2B (does not fit 4 GB).
+- Not done: SAM 3 art-vs-render regions, family of 4 / r3f-r3n / saint circles in the harness, more than one end-to-end job. `circle_recall/meshes.py` OUT now points at the durable run folder.
+- NEXT: several views per spot (teeth, glasses), fixed head + hand close-ups for wrong parts and face shape, bring the approved-mesh count down, then decide on gating.

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path("C:/Users/tejas/Documents/figurines")
-OUT = Path("C:/Users/tejas/AppData/Local/Temp/claude/s/388240270332/scratchpad/pc/circle_recall")
+OUT = ROOT / "projects/_perfect_colour_review/work/circle_recall"   # durable copy (the 2026-12-15 Temp scratchpad is gone)
 WCD = "C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc"
 USABLE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16]
 
