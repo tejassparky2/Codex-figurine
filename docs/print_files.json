@@ -114,8 +114,8 @@
    "file": "projects/anime_elf_staff/base_txt4/Elf-base-oneline-18mm-A1.3mf"
   },
   "couple-bust/groom": {
-   "printer": "U1",
-   "file": "projects/couple_bust_glasses_saree/models/print_ready/CoupleBust-Groom-130mm-U1-upright-READY.3mf"
+   "printer": "A1",
+   "file": "projects/couple_bust_glasses_saree/models/print_ready/CoupleBust-Groom-130mm-A1-upright-READY.3mf"
   },
   "couple-bust/bride": {
    "printer": "U1",
