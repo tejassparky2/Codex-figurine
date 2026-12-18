@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.yours3d.workspace">
-    <!-- versionCode, versionName, minSdk and targetSdk are set by build.py.  NO permissions: everything it does is a
-         work-profile owner right (DevicePolicyManager), not a phone permission. -->
+    <!-- versionCode, versionName, minSdk and targetSdk are set by build.py.  Everything it does is a work-profile owner
+         right (DevicePolicyManager), not a phone permission. The one permission: restart the work-hours clock after a
+         phone restart. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- to list the phone's apps that can be added to the work side -->
     <queries>
@@ -48,6 +50,13 @@
             <intent-filter>
                 <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
                 <action android:name="android.app.action.PROFILE_PROVISIONING_COMPLETE" />
+            </intent-filter>
+        </receiver>
+        <!-- work hours: its own clock alarm (explicit), and the work side starting. Anyone sending it only makes it
+             re-check the clock. -->
+        <receiver android:name=".Freeze" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
     </application>

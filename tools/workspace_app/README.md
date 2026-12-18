@@ -25,5 +25,5 @@ Then on the work side: add apps from the list (Add / Hide), install new ones fro
 work apps with Android's "Work apps" quick-settings switch.
 
 Build: `python tools/workspace_app/build.py` (key once with `--new-key`; key in ~/Documents/workspace-app-key, OUTSIDE
-the repo; APK in C:/Android-build/out, never in the repo). No phone permissions. Status 2026-12-18: v1.0 built, lint clean,
+the repo; APK in C:/Android-build/out, never in the repo). No phone permissions. Status 2026-12-18: v1.1 (freeze, work hours, separate work lock, widgets, calendar, search) built, lint clean,
 checks PASS; NOT yet run on a phone.

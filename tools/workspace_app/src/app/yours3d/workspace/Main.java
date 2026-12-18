@@ -1,36 +1,40 @@
 package app.yours3d.workspace;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.TimePickerDialog;
 import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
 import android.content.Intent;
-import android.content.pm.ApplicationInfo;
 import android.content.pm.CrossProfileApps;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
 import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.os.UserManager;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Locale;
+import java.util.Set;
 
-/** One screen. Personal side: make the work side, or open it. Work side: what is open, and which apps it has. */
+/** One screen. Personal side: make the work side, or open it. Work side: what is open, lock, freeze, work hours, apps. */
 public final class Main extends Activity {
-    private LinearLayout box;
+    private LinearLayout box, list;
+    private List<Apps.App> apps = Collections.emptyList();
+    private String query = "";
     private float dp;
 
     @Override
@@ -68,7 +72,7 @@ public final class Main extends Activity {
             text("The work side is ready. Work apps have a briefcase badge, in the Work tab of the app list.\n\n"
                 + "Pause all work apps (no notifications) with the \"Work apps\" switch in quick settings.");
             final UserHandle u = work.get(0);
-            button("Open the work side", v -> cpa.startMainActivity(new ComponentName(this, Main.class), u));
+            button(box, "Open the work side", v -> cpa.startMainActivity(new ComponentName(this, Main.class), u));
             return;
         }
         DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
@@ -76,7 +80,7 @@ public final class Main extends Activity {
         text("Makes a separate work side on this phone for the shop: its own apps, accounts, files and notifications, "
             + "with nothing locked: copy and paste, share files and open files work both ways between work and personal.");
         if (allowed) {
-            button("Create the work side", v -> create());
+            button(box, "Create the work side", v -> create());
             return;
         }
         UserManager um = getSystemService(UserManager.class);
@@ -110,58 +114,99 @@ public final class Main extends Activity {
 
     private void workSide() {
         title("Yours3D Work: work side");
+
+        // 1. what is open
         List<String> st = Policy.status(this);
         boolean anyLocked = false;
         for (String s : st) anyLocked |= s.startsWith("LOCKED");
-        text(anyLocked ? "Something is still locked:" : "Everything is open:");
+        heading(anyLocked ? "Something is still locked" : "Everything is open");
         for (String s : st) small(s);
-        button("Open everything again", v -> {
+        button(box, "Open everything again", v -> {
             List<String> f = Policy.apply(this);
+            Apps.allowWidgets(this);
             toast(f.isEmpty() ? "Done" : "Not allowed by the phone: " + f);
             show();
         });
-        text("\nInstall new apps from the Play Store with the briefcase badge, or add an app this phone already has:");
-        final LinearLayout list = new LinearLayout(this);
+
+        // 2. lock and freeze
+        heading("Lock and freeze");
+        small("A separate PIN or fingerprint for the work side, apart from the phone's own lock.");
+        button(box, "Set a separate work lock", v -> {
+            try { startActivity(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD)); }
+            catch (RuntimeException e) { toast("Not on this phone: " + e.getMessage()); }
+        });
+        small("Frozen apps: greyed icon, cannot run, no notifications; data and accounts are kept.");
+        LinearLayout two = new LinearLayout(this);
+        box.addView(two);
+        button(two, "Freeze all", v -> freezeAll(true));
+        button(two, "Unfreeze all", v -> freezeAll(false));
+
+        // 3. work hours
+        heading("Work hours");
+        small("Outside these hours every work app is frozen, except the ones marked ALWAYS ON (the print alarm is "
+            + "always on, so pause alarms still ring at night).");
+        Switch sw = new Switch(this);
+        sw.setText("Freeze work apps outside work hours");
+        sw.setTextSize(15);
+        sw.setChecked(Freeze.hoursOn(this));
+        sw.setOnCheckedChangeListener((x, on) -> {
+            Freeze.prefs(this).edit().putBoolean("hours", on).apply();
+            Freeze.tick(this, Apps.onWork(this));
+            show();
+        });
+        box.addView(sw);
+        LinearLayout hrs = new LinearLayout(this);
+        box.addView(hrs);
+        button(hrs, "Start " + hhmm(Freeze.start(this)), v -> pick("start", Freeze.start(this)));
+        button(hrs, "End " + hhmm(Freeze.end(this)), v -> pick("end", Freeze.end(this)));
+
+        // 4. apps
+        heading("Apps");
+        small("Tap an app on the work side to freeze it, keep it always on, or take it off. "
+            + "New apps: the Play Store with the briefcase badge.");
+        EditText search = new EditText(this);
+        search.setHint("Search apps");
+        search.setSingleLine(true);
+        search.setText(query);
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable s) {
+                query = s.toString().trim().toLowerCase(Locale.ROOT);
+                fill();
+            }
+        });
+        box.addView(search);
+        list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         box.addView(list);
-        small("Loading apps...");
+        small(list, "Loading apps...");
         new Thread(() -> {
-            final List<App> apps = apps();
-            runOnUiThread(() -> fill(list, apps));
+            final List<Apps.App> a = Apps.all(this);
+            runOnUiThread(() -> { apps = a; fill(); });
         }).start();
+        Freeze.tick(this, null);     // only reschedules / unfreezes; freezing happens at the clock or the switch
     }
 
-    private static final class App {
-        String pkg, label;
-        Drawable icon;
-        boolean onWork, system;
+    private void freezeAll(boolean frozen) {
+        Set<String> s = Apps.onWork(this);
+        if (frozen) s.removeAll(Freeze.always(this));
+        Set<String> refused = Freeze.set(this, s, frozen);
+        toast((frozen ? "Frozen " : "Unfrozen ") + (s.size() - refused.size()) + " apps"
+            + (refused.isEmpty() ? "" : "; Android keeps " + refused.size() + " running"));
+        show();
     }
 
-    private List<App> apps() {
-        PackageManager pm = getPackageManager();
-        DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
-        Intent main = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
-        Map<String, App> by = new LinkedHashMap<>();
-        for (ResolveInfo ri : pm.queryIntentActivities(main, PackageManager.MATCH_UNINSTALLED_PACKAGES | PackageManager.MATCH_DISABLED_COMPONENTS)) {
-            ApplicationInfo ai = ri.activityInfo.applicationInfo;
-            if (ai.packageName.equals(getPackageName()) || by.containsKey(ai.packageName)) continue;
-            App a = new App();
-            a.pkg = ai.packageName;
-            a.label = String.valueOf(ai.loadLabel(pm));
-            a.icon = ai.loadIcon(pm);
-            a.system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
-            boolean hidden = false;
-            try { hidden = dpm.isApplicationHidden(Policy.admin(this), a.pkg); } catch (RuntimeException ignored) { /* unknown */ }
-            a.onWork = (ai.flags & ApplicationInfo.FLAG_INSTALLED) != 0 && ai.enabled && !hidden;
-            by.put(a.pkg, a);
-        }
-        List<App> out = new ArrayList<>(by.values());
-        Collections.sort(out, (x, y) -> x.label.compareToIgnoreCase(y.label));
-        return out;
+    private void pick(final String key, int now) {
+        new TimePickerDialog(this, (tp, h, m) -> {
+            Freeze.prefs(this).edit().putInt(key, h * 60 + m).apply();
+            Freeze.tick(this, Apps.onWork(this));
+            show();
+        }, now / 60, now % 60, true).show();
     }
 
-    private void fill(LinearLayout list, List<App> apps) {
-        box.removeViewAt(box.getChildCount() - 1);      // "Loading apps..."
+    private void fill() {
+        if (list == null) return;
         list.removeAllViews();
         for (int pass = 0; pass < 2; pass++) {
             boolean onWork = pass == 0;
@@ -170,49 +215,61 @@ public final class Main extends Activity {
             h.setTypeface(Typeface.DEFAULT_BOLD);
             h.setTextSize(16);
             list.addView(h);
-            for (final App a : apps) {
+            for (final Apps.App a : apps) {
                 if (a.onWork != onWork) continue;
+                if (!query.isEmpty() && !a.label.toLowerCase(Locale.ROOT).contains(query)) continue;
                 LinearLayout row = new LinearLayout(this);
                 row.setGravity(Gravity.CENTER_VERTICAL);
                 row.setPadding(0, px(6), 0, px(6));
                 ImageView iv = new ImageView(this);
                 iv.setImageDrawable(a.icon);
+                if (a.frozen) iv.setAlpha(0.35f);
                 row.addView(iv, new LinearLayout.LayoutParams(px(36), px(36)));
                 TextView t = new TextView(this);
-                t.setText(a.label);
+                String tag = a.frozen ? "   FROZEN" : a.always ? "   ALWAYS ON" : "";
+                t.setText(a.label + tag);
                 t.setTextSize(15);
                 t.setPadding(px(12), 0, px(8), 0);
                 row.addView(t, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-                Button bt = new Button(this);
-                bt.setText(onWork ? "Hide" : "Add");
-                bt.setOnClickListener(v -> {
-                    toast(change(a, !onWork));
-                    show();
-                });
-                row.addView(bt);
+                if (onWork) {
+                    row.setOnClickListener(v -> menu(a));
+                } else {
+                    Button bt = new Button(this);
+                    bt.setText("Add");
+                    bt.setOnClickListener(v -> { toast(Apps.add(this, a)); show(); });
+                    row.addView(bt);
+                }
                 list.addView(row);
             }
         }
     }
 
-    private String change(App a, boolean add) {
-        DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
-        ComponentName ad = Policy.admin(this);
-        try {
-            if (!add) {
-                dpm.setApplicationHidden(ad, a.pkg, true);
-                return a.label + " hidden on the work side";
+    private void menu(final Apps.App a) {
+        String[] items = {
+            a.frozen ? "Unfreeze" : "Freeze",
+            a.always ? "Not always on" : "Always on (never frozen by work hours)",
+            "Take off the work side",
+        };
+        new AlertDialog.Builder(this).setTitle(a.label).setItems(items, (d, which) -> {
+            Set<String> one = new HashSet<>(Collections.singleton(a.pkg));
+            if (which == 0) {
+                toast(Freeze.set(this, one, !a.frozen).isEmpty() ? a.label + (a.frozen ? " unfrozen" : " frozen")
+                    : "Android keeps " + a.label + " running");
+            } else if (which == 1) {
+                Freeze.setAlways(this, a.pkg, !a.always);
+                if (!a.always && a.frozen) Freeze.set(this, one, false);
+            } else {
+                toast(Apps.hide(this, a));
             }
-            dpm.setApplicationHidden(ad, a.pkg, false);
-            if (a.system) dpm.enableSystemApp(ad, a.pkg);
-            else if (!dpm.installExistingPackage(ad, a.pkg)) return a.label + ": Android refused";
-            return a.label + " added to the work side";
-        } catch (RuntimeException e) {
-            return a.label + ": " + e.getMessage();
-        }
+            show();
+        }).show();
     }
 
     // ---------------------------------------------------------------- small helpers
+
+    private static String hhmm(int m) {
+        return String.format(Locale.ROOT, "%02d:%02d", m / 60, m % 60);
+    }
 
     private int px(int v) {
         return Math.round(v * dp);
@@ -227,6 +284,15 @@ public final class Main extends Activity {
         box.addView(t);
     }
 
+    private void heading(String s) {
+        TextView t = new TextView(this);
+        t.setText(s);
+        t.setTextSize(18);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setPadding(0, px(18), 0, px(4));
+        box.addView(t);
+    }
+
     private void text(String s) {
         TextView t = new TextView(this);
         t.setText(s);
@@ -236,19 +302,24 @@ public final class Main extends Activity {
     }
 
     private void small(String s) {
+        small(box, s);
+    }
+
+    private void small(LinearLayout in, String s) {
         TextView t = new TextView(this);
         t.setText(s);
         t.setTextSize(14);
-        box.addView(t);
+        in.addView(t);
     }
 
-    private void button(String s, View.OnClickListener l) {
+    private void button(LinearLayout in, String s, View.OnClickListener l) {
         Button bt = new Button(this);
         bt.setText(s);
         bt.setOnClickListener(l);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, px(56));
-        lp.topMargin = px(12);
-        box.addView(bt, lp);
+        boolean row = in != box;
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(row ? 0 : LinearLayout.LayoutParams.MATCH_PARENT, px(56), row ? 1 : 0);
+        lp.topMargin = px(8);
+        in.addView(bt, lp);
     }
 
     private void toast(String s) {

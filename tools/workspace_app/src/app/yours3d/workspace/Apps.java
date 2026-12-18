@@ -1,0 +1,109 @@
+package app.yours3d.workspace;
+
+import android.app.admin.DevicePolicyManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.drawable.Drawable;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/** The phone's apps as the work side sees them: on the work side, or only on the personal side (can be added). */
+final class Apps {
+    private Apps() { }
+
+    static final class App {
+        String pkg, label;
+        Drawable icon;
+        boolean onWork, system, frozen, always;
+    }
+
+    private static List<ResolveInfo> launchers(Context c) {
+        Intent main = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER);
+        return c.getPackageManager().queryIntentActivities(main,
+            PackageManager.MATCH_UNINSTALLED_PACKAGES | PackageManager.MATCH_DISABLED_COMPONENTS);
+    }
+
+    private static boolean onWork(Context c, DevicePolicyManager dpm, ApplicationInfo ai) {
+        boolean hidden = false;
+        try { hidden = dpm.isApplicationHidden(Policy.admin(c), ai.packageName); } catch (RuntimeException ignored) { /* unknown */ }
+        return (ai.flags & ApplicationInfo.FLAG_INSTALLED) != 0 && ai.enabled && !hidden;
+    }
+
+    /** Package names of the apps on the work side (frozen ones included). */
+    static Set<String> onWork(Context c) {
+        DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
+        Set<String> out = new HashSet<>();
+        for (ResolveInfo ri : launchers(c)) {
+            ApplicationInfo ai = ri.activityInfo.applicationInfo;
+            if (!ai.packageName.equals(c.getPackageName()) && onWork(c, dpm, ai)) out.add(ai.packageName);
+        }
+        return out;
+    }
+
+    static List<App> all(Context c) {
+        PackageManager pm = c.getPackageManager();
+        DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
+        Set<String> always = Freeze.always(c);
+        Map<String, App> by = new LinkedHashMap<>();
+        for (ResolveInfo ri : launchers(c)) {
+            ApplicationInfo ai = ri.activityInfo.applicationInfo;
+            if (ai.packageName.equals(c.getPackageName()) || by.containsKey(ai.packageName)) continue;
+            App a = new App();
+            a.pkg = ai.packageName;
+            a.label = String.valueOf(ai.loadLabel(pm));
+            a.icon = ai.loadIcon(pm);
+            a.system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
+            a.onWork = onWork(c, dpm, ai);
+            a.frozen = a.onWork && Freeze.isFrozen(c, a.pkg);
+            a.always = always.contains(a.pkg);
+            by.put(a.pkg, a);
+        }
+        List<App> out = new ArrayList<>(by.values());
+        Collections.sort(out, (x, y) -> x.label.compareToIgnoreCase(y.label));
+        return out;
+    }
+
+    /** Add to the work side (Island/Shelter "clone"): the same installed app, its own data and accounts. */
+    static String add(Context c, App a) {
+        DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
+        ComponentName ad = Policy.admin(c);
+        try {
+            dpm.setApplicationHidden(ad, a.pkg, false);
+            if (a.system) dpm.enableSystemApp(ad, a.pkg);
+            else if (!dpm.installExistingPackage(ad, a.pkg)) return a.label + ": Android refused";
+            try { dpm.addCrossProfileWidgetProvider(ad, a.pkg); } catch (RuntimeException ignored) { /* no widgets */ }
+            return a.label + " added to the work side";
+        } catch (RuntimeException e) {
+            return a.label + ": " + e.getMessage();
+        }
+    }
+
+    /** Take off the work side (its data stays, Add brings it back). */
+    static String hide(Context c, App a) {
+        DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
+        try {
+            dpm.setApplicationHidden(Policy.admin(c), a.pkg, true);
+            return a.label + " taken off the work side";
+        } catch (RuntimeException e) {
+            return a.label + ": " + e.getMessage();
+        }
+    }
+
+    /** Widgets of every work app may sit on the personal home screen. */
+    static void allowWidgets(Context c) {
+        DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
+        for (String p : onWork(c)) {
+            try { dpm.addCrossProfileWidgetProvider(Policy.admin(c), p); } catch (RuntimeException ignored) { /* no widgets */ }
+        }
+    }
+}

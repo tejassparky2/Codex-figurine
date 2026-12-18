@@ -30,6 +30,8 @@ final class Policy {
         {"no_modify_accounts", "Add and remove accounts"},
         {"no_bluetooth_sharing", "Bluetooth file sharing"},
         {"no_config_credentials", "Saved passwords and certificates"},
+        {"no_share_location", "Location for work apps"},
+        {"no_config_location", "Location settings"},
     };
 
     static ComponentName admin(Context c) {
@@ -61,6 +63,14 @@ final class Policy {
             dpm.setBluetoothContactSharingDisabled(a, false);
             dpm.setPermittedCrossProfileNotificationListeners(a, null);
         } catch (RuntimeException e) { failed.add("contacts: " + e.getMessage()); }
+        try {
+            dpm.setCameraDisabled(a, false);
+            dpm.setScreenCaptureDisabled(a, false);
+        } catch (RuntimeException e) { failed.add("camera / screenshots: " + e.getMessage()); }
+        if (Build.VERSION.SDK_INT >= 29) {
+            try { dpm.setCrossProfileCalendarPackages(a, null); }      // null = every app: work events in the personal calendar
+            catch (RuntimeException e) { failed.add("calendar: " + e.getMessage()); }
+        }
 
         // which intents cross between the two sides, BOTH ways
         int both = DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED | DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT;
