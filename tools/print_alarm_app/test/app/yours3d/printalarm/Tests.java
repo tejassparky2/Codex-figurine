@@ -566,7 +566,7 @@ public class Tests {
         FeedPlan.Print k0 = kept.get(0);
         ok(k0.name.equals("Couple bust: Bride") && k0.printer.equals("U1") && k0.layer == 12 && k0.layers == 734 && FeedPlan.percent(k0) == 1, "plan kept: name, printer, layer");
         ok(k0.pauses.size() == 2 && !k0.pauses.get(1).sure && k0.pauses.get(1).out.equals("Purple") && k0.pauses.get(1).layer == 539 && k0.finishAt == NOW + 4 * HOUR && !k0.finishSure, "plan kept: every pause and the finish");
-        eq(0xD67842, Swap.colour("Orange"), "Orange is Terracotta Orange");
+        eq(0xF07A1E, Swap.colour("Orange"), "Orange is a normal orange, not yellow");
 
         // v3.10: ask only near a pause or finish
         long M15 = 15 * MIN;

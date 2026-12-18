@@ -26,7 +26,7 @@ final class Swap {
         SPOOLS.put("Rust Copper", 0x8D4931);
         SPOOLS.put("Simply Silver", 0x8C979D);
         SPOOLS.put("Silk Gold", 0xEFC13A);
-        SPOOLS.put("Orange", 0xD67842); // Terracotta Orange (owner 2026-12-19: was drawn yellow; #F9A800 is Lemon Yellow)
+        SPOOLS.put("Orange", 0xF07A1E); // owner 2026-12-19: "Normal orange not yellow" (was #F9A800 yellow, then #D67842 terracotta)
         SPOOLS.put("Imperial Red", 0x6E0B05);
         SPOOLS.put("Pink", 0xF1B3C0);
         SPOOLS.put("Purple", 0x854C83);

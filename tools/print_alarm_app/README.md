@@ -128,7 +128,7 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
 - Main screen (v3.13, owner via the figurines session 2026-12-19 while it followed the bust bride): above the spool
   "Couple bust: Bride · U1 · layer 460 / 734 · 62%" (piece from the id, job cut at its first comma; printer and
   layer from the feed); under the alarm rows a "Then" list with the rest of that print's plan, "~" where the time
-  is a guess; texts read "Couple bust: Bride · Orange to Pure White"; Orange drawn #D67842 (Terracotta; #F9A800
+  is a guess; texts read "Couple bust: Bride · Orange to Pure White"; Orange drawn #F07A1E (3.14, owner: "Normal orange not yellow"; #F9A800
   is Lemon Yellow); the end of the Done list clears the Add button (nav-bar inset + 140 dp). Kept: countdown,
   spool, status line, Done with "Waited", 15 min / last-10-min pace, ring only at the pause.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
