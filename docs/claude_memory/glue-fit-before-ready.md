@@ -18,3 +18,5 @@ Before giving any READY file of a split (glued) model, run `scripts/qa/glue_fit.
 - He paints READY files in Orca right away: anything found after sending costs him a repaint.
 
 Related: [[glue-joints-behind]], [[slice-only-after-approval]], [[ready-files-fast]].
+
+Owner 2026-12-18: "please include both glue test on print ready module for figuring which we split and glue". Both now run inside `scripts/ready_checks.py --glue-with PARTNER.npz ...` (partners in the same pre-tilt frame as --npz); a part with glue caps above the floor FAILS without it. **How to apply:** every split-model READY check passes --glue-with for each part it touches.

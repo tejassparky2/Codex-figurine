@@ -129,5 +129,5 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Fewer triangles without touching colour edges | `scripts/light_mesh.py IN OUT TARGET` | bust pair, beach couple | |
 | Exact glue-joint test (boolean; with side play) | `scripts/qa/joint_exact.py A B --dir el,az --play .1` | bust pair 2026-12-18 (found a ridge the grid test missed) | MUST after joint_relief |
 | Fast reading of print files and G-code | `scripts/fast3mf.py` (used by mesh3mf.read_3mf, fragile_gate, support_touch, readback, block_lens_supports) | `selftest_fast3mf.py`: identical on 5 files + 3 G-codes | automatic |
-| All READY checks side by side | `scripts/ready_checks.py READY --npz M --out DIR --expect ... --heads ...` | bust bride 2026-12-18: 149 -> 87 s | use instead of calling the checks one by one |
+| All READY checks side by side | `scripts/ready_checks.py READY --npz M --out DIR --expect ... --heads ... [--glue-with PARTNER.npz ...]` | bust bride 2026-12-18: 149 -> 87 s | use instead of calling the checks one by one. SPLIT parts: `--glue-with` runs glue_fit + joint_path per partner; a part with glue caps FAILS without it (owner 2026-12-18) |
 | Send a file = update the website + print_files.json | `scripts/publish_file.py set KEY FILE --printer ...`; `publish_file.py check` | 2026-12-18 | MUST for every sent file |
