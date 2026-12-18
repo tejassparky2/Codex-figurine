@@ -20,3 +20,11 @@ Replaces the failed curved covers (../cover/README.md).
   0 supports, verify PASS, check_ready layers/M600 OK. v1 file in old/. Not fit-tested.
 - LESSON: take the jewel's axis from the printed ring next to the line (the cuff), not from the glue-seam plane; check close-ups at
   front/+-35 BEFORE sending (the v1 overview picture hid the faults).
+
+## v3 = MOM WATCH METHOD (owner: "Please see how we made mom watch make same way")
+- `build_bangle_snap.py -10.9 -9.0 0.8 0.2` (from build_watch2.py): hugs the wrist ALL round at constant 0.8 mm, CLR 0.2, outline smoothed
+  (2 mm closing fills the step under the wrist), tips as far back as his kurta allows (y -13.1); widest inner chord 10.91 mm, opening 9.68
+  -> clicks on (snap 1.24 mm, bending strain ~0.6 %, PLA ~3 %). 1.9 x 7.5 x 14.0 mm. 4 figure vertices within the clearance (negligible).
+- `make_file_snap.py` -> `SareeCouple-GroomBangle-Snap-U1-READY.3mf`: 3 copies, Silk Gold, 12 layers 0.16, 1 m 51 s, 0.17 g, 0 supports,
+  verify PASS, check_ready PASS. v2 file in old/. Pictures `bangle_v3_before_after.jpg`, `bangle_v3_alone.jpg`. Not fit-tested.
+- Put on like the watch: from the front, push straight back over the wrist next to the cuff until it clicks; a dot of gel glue inside.
