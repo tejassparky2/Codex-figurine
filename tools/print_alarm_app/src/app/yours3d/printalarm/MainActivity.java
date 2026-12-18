@@ -2,6 +2,7 @@ package app.yours3d.printalarm;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -43,6 +44,17 @@ public class MainActivity extends Activity {
         try {
             Alarms.restore(this); // in case the phone had put the app to sleep
         } catch (SecurityException notAllowed) { /* the check below says what to switch on */ }
+        String feed = Feed.status(this);                   // v3.6: following the website's prints
+        Ui.show(findViewById(R.id.feed), feed != null);
+        if (feed != null) ((TextView) findViewById(R.id.feed)).setText(feed);
+        if (Feed.known(this) && Feed.on(this)) {
+            Context app = getApplicationContext();
+            new Thread(() -> {
+                Feed.check(app);
+                Feed.schedule(app, 0);
+                runOnUiThread(() -> { if (!isFinishing()) { shown = null; show(); String s = Feed.status(app); if (s != null) ((TextView) findViewById(R.id.feed)).setText(s); } });
+            }, "feed").start();
+        }
         int n = Checks.problems(this).size();
         Ui.show(findViewById(R.id.problems), n > 0);
         ((TextView) findViewById(R.id.problems_text)).setText(getResources().getQuantityString(R.plurals.problems, n, n));
@@ -178,6 +190,7 @@ public class MainActivity extends Activity {
             long step = by[i];
             sheet.findViewById(buttons[i]).setOnClickListener(v -> {
                 if (!Alarms.shift(this, id, step)) Toast.makeText(this, R.string.not_past, Toast.LENGTH_SHORT).show();
+                else Feed.byHand(this, AlarmBook.group(id), true); // v3.6: the website's feed keeps his move
                 AlarmBook.Entry moved = Alarms.book(this).get(id);
                 if (moved != null) fillSheet(moved);
                 show();

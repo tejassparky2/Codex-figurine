@@ -2,10 +2,12 @@ package app.yours3d.printalarm;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * The list of alarms and every rule about when one rings next. Plain Java, tested on a PC.
@@ -118,6 +120,61 @@ final class AlarmBook {
     }
 
     Entry remove(String id) { return entries.remove(id); }
+
+    /** What the feed changed: alarms to give to Android's clock, and ids to take off it. */
+    static final class Change {
+        final List<Entry> set = new ArrayList<>();
+        final List<String> gone = new ArrayList<>();
+        boolean any() { return !set.isEmpty() || !gone.isEmpty(); }
+    }
+
+    private static boolean busy(Entry e, Set<String> rang) { return e.waiting || e.later || e.rings > 0 || rang.contains(e.id); }
+
+    /**
+     * v3.6 live feed: this print's alarms as the website says now. Never touches an alarm that rang (rang: also
+     * the ones he snoozed or stopped), waits or is Later. moveExisting false = he moved this print by hand: his
+     * times stay, only new alarms and a "ring now" are set, nothing is removed.
+     */
+    Change follow(String print, List<Entry> want, Set<String> rang, boolean moveExisting, long now) {
+        Change ch = new Change();
+        Set<String> keep = new HashSet<>();
+        for (Entry e : want) {
+            keep.add(e.id);
+            if (rang.contains(e.id)) continue;
+            Entry old = entries.get(e.id);
+            if (old != null && busy(old, rang)) continue;
+            boolean ringNow = e.at <= now + FeedPlan.RING_NOW_MS + 1_000;
+            if (old != null && !moveExisting && !ringNow) continue;
+            if (old != null && old.at == e.at && old.text.equals(e.text)) continue;
+            set(e, now);
+            ch.set.add(e);
+        }
+        if (moveExisting) {
+            for (Iterator<Entry> it = entries.values().iterator(); it.hasNext();) {
+                Entry e = it.next();
+                if (e.group().equals(print) && !keep.contains(e.id) && !busy(e, rang)) { it.remove(); ch.gone.add(e.id); }
+            }
+        }
+        return ch;
+    }
+
+    /** v3.6: the print left the feed (finished or taken off). Its quiet alarms go; the finish rings now if finishNow. */
+    Change left(String print, Set<String> rang, boolean finishNow, long now) {
+        Change ch = new Change();
+        for (Iterator<Entry> it = entries.values().iterator(); it.hasNext();) {
+            Entry e = it.next();
+            if (!e.group().equals(print) || busy(e, rang)) continue;
+            if (finishNow && e.isEnd()) {
+                e.at = now + FeedPlan.RING_NOW_MS;
+                e.next = e.at;
+                ch.set.add(e);
+            } else {
+                it.remove();
+                ch.gone.add(e.id);
+            }
+        }
+        return ch;
+    }
 
     /** The alarm with this id, and everything below it: "saint" also takes "saint/figure/1", not "saint2/figure/1". */
     List<Entry> cancel(String id) {

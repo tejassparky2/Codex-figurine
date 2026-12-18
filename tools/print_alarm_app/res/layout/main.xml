@@ -13,6 +13,7 @@
                 <TextView android:id="@+id/problems_text" style="@style/Strong" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/warn" android:textSize="16sp" />
                 <TextView style="@style/Strong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/fix" android:textColor="@color/warn" android:textSize="16sp" />
             </LinearLayout>
+            <TextView android:id="@+id/feed" style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:paddingHorizontal="8dp" android:visibility="gone" />
             <LinearLayout android:id="@+id/waiting" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
             <FrameLayout android:id="@+id/hero" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="-16dp" android:layout_marginEnd="-16dp" android:layout_marginTop="12dp">
                 <app.yours3d.printalarm.CoilView android:id="@+id/coil" android:layout_width="match_parent" android:layout_height="350dp" android:importantForAccessibility="no" />

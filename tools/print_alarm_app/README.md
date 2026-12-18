@@ -65,6 +65,22 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   a pause", can be muted on its own). Only before the first ring of a pause: not for snoozes, Later, a waiting
   printer or a finished print. Gone when the pause rings (or after 6 min). A moved or deleted pause gives none.
   The alarm at the pause time is unchanged. Tested on the pretend phone: notice at 8:33, ring at 8:38, notice gone.
+- Follows the printer by itself (v3.6, owner 2026-12-18: "whenever print starts pause and finish alarm goes straight
+  to app ... without much manual input"). Every alarm link from /admin/print carries `live=<key>`; the app keeps it
+  and then reads `GET https://<site>/api/print-live?key=...` every minute while something prints, every 10 min
+  otherwise (also on opening the app and after a restart). Per print it sets, moves or removes the pause and
+  finish alarms (`<job>/<piece>/<n>`, `/done`). Rules (`FeedPlan.java`, `AlarmBook.follow/left`, PC-tested):
+  only pauses the website is sure of (`sure`, not `continued`) get an alarm, so it never rings before the real
+  pause; `live.status` "paused" at the next pause = rings at once (once); an alarm that rang, waits or is Later is
+  never touched; a print he moved or edited by hand keeps his times (the next website link gives it back to the
+  feed); a print leaving the feed: its finish rings at once only if the printer was printing its last part, else
+  its quiet alarms go. Stop / Later / Done still post to /api/print-alarm with the print's `report` key.
+  Strict input: shop sites only, no redirects, answer <= 300 KB, strict JSON, every time and text through the same
+  checks as a link. Settings: "Follow prints from the website" switch. Home screen: "Following 1 print from the
+  website. Checked 1 s ago". Tested on the pretend phone with a fake feed (a scratch build that allowed
+  10.0.2.2): link -> feed moved pause 1 from +20 to +8 min; printer "paused" early -> rang 5 s after the check;
+  Stop posted; printer went on -> next pause set, waiting card closed; print left while printing its last part ->
+  finish rang; 0 crashes. The live site answers a wrong key with 403 (checked). Not yet seen with a real print.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).

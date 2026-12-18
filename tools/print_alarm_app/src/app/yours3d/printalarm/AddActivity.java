@@ -163,6 +163,7 @@ public class AddActivity extends Activity {
     private void change(long at, Swap s) {
         boolean text = !old.swap.hasColours();
         boolean done = Alarms.edit(this, old.id, at, text ? old.text : s.text(), text ? old.swap : s);
+        if (done) Feed.byHand(this, AlarmBook.group(old.id), true); // v3.6: the website's feed keeps his edit
         Toast.makeText(this, done ? getString(R.string.alarm_set, When.clock(this, at)) : getString(R.string.not_changed), Toast.LENGTH_LONG).show();
         finish();
     }

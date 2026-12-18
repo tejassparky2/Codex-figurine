@@ -50,6 +50,10 @@
     <string name="plus5">+5 min</string>
     <string name="plus15">+15 min</string>
     <string name="not_past">That would be in the past.</string>
+    <plurals name="feed_following">
+        <item quantity="one">Following %1$d print from the website. Checked %2$s ago</item>
+        <item quantity="other">Following %1$d prints from the website. Checked %2$s ago</item>
+    </plurals>
     <plurals name="problems">
         <item quantity="one">Your phone has to allow %d more thing</item>
         <item quantity="other">Your phone has to allow %d more things</item>
@@ -110,6 +114,15 @@
     <string name="channel_ring">Ringing alarm</string>
     <string name="channel_ring_open">Ringing alarm, screen open</string>
     <string name="channel_missed">Missed alarms</string>
+    <string name="follow">Follow prints from the website</string>
+    <string name="follow_about">While something prints, the app asks the website every minute what the printer does, and sets, moves or removes the pause and finish alarms by itself. Your own alarms, and alarms you moved, stay as you set them.</string>
+    <string name="follow_unknown">Tap one alarm button on the website once; after that the alarms follow the printer by themselves.</string>
+    <string name="feed_off">Following the website is off (Settings)</string>
+    <string name="feed_starting">Asking the website what is printing…</string>
+    <string name="feed_none">Website: nothing printing. Checked %1$s ago</string>
+    <string name="feed_no_net">Website not reached (no internet?). Last try %1$s ago; the alarms keep their times</string>
+    <string name="feed_broken">The website gave an answer the app does not understand (%1$s ago); the alarms keep their times</string>
+    <string name="feed_refused">The website refused the key: tap an alarm button on the website once more</string>
     <string name="channel_soon">5 minutes before a pause</string>
     <string name="pause_soon">Pause in %1$s, at %2$s</string>
 

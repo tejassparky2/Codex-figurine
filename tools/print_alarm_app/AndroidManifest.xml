@@ -87,6 +87,12 @@
             android:exported="false"
             android:foregroundServiceType="systemExempted" />
 
+        <!-- v3.6: asks the website's live print feed every minute while something prints -->
+        <receiver
+            android:name=".Feed$Tick"
+            android:directBootAware="true"
+            android:exported="false" />
+
         <receiver
             android:name=".AlarmReceiver"
             android:directBootAware="true"

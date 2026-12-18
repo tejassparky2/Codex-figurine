@@ -37,6 +37,7 @@ final class LinkParser {
         final String id;                      // the alarm, or the print for PLAN
         final List<AlarmBook.Entry> alarms;   // empty for CANCEL
         Report.Target report;                 // v3.3: where his taps on these alarms go; null = nowhere
+        String live;                          // v3.6: key for the website's live print feed, or null
         Link(Kind kind, String id, List<AlarmBook.Entry> alarms) { this.kind = kind; this.id = id; this.alarms = alarms; }
         /** The print these alarms belong to, for the report. */
         String print() { return kind == Kind.PLAN ? id : AlarmBook.group(id); }
@@ -68,6 +69,8 @@ final class LinkParser {
         if (p.containsKey("start")) since = Math.min(now, time(p.get("start"))); // only for the countdown picture
         Link link = action.equals("plan") ? plan(id, p, since, now) : one(id, p, since, now);
         link.report = Report.target(p.get("site"), p.get("key"));
+        String live = p.get("live");
+        link.live = link.report != null && live != null && live.matches("[A-Za-z0-9]{16,80}") ? live : null;
         return link;
     }
 

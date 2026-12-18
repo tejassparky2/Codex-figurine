@@ -65,6 +65,31 @@ final class Alarms {
         for (String id : RingService.ringingIds()) if (AlarmBook.group(id).equals(print)) RingService.drop(id);
     }
 
+    /** v3.6 live feed: this print's alarms as the website says (AlarmBook.follow keeps what rang or waits). */
+    static void follow(Context c, String print, List<AlarmBook.Entry> want, java.util.Set<String> rang, boolean moveExisting) {
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            if (!b.hasRoom(want)) return;
+            AlarmBook.Change ch = b.follow(print, want, rang, moveExisting, System.currentTimeMillis());
+            if (!ch.any()) return;
+            for (String id : ch.gone) unclock(c, id);
+            save(c, b);
+            for (AlarmBook.Entry e : ch.set) clock(c, e);
+        }
+    }
+
+    /** v3.6: the print left the feed. */
+    static void left(Context c, String print, java.util.Set<String> rang, boolean finishNow) {
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            AlarmBook.Change ch = b.left(print, rang, finishNow, System.currentTimeMillis());
+            if (!ch.any()) return;
+            for (String id : ch.gone) unclock(c, id);
+            save(c, b);
+            for (AlarmBook.Entry e : ch.set) clock(c, e);
+        }
+    }
+
     static List<AlarmBook.Entry> cancel(Context c, String id) {
         List<AlarmBook.Entry> gone;
         synchronized (Alarms.class) {

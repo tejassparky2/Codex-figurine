@@ -11,6 +11,7 @@ public class RestoreReceiver extends BroadcastReceiver {
         String a = intent.getAction();
         if (!Intent.ACTION_LOCKED_BOOT_COMPLETED.equals(a) && !Intent.ACTION_BOOT_COMPLETED.equals(a)
                 && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) return;
+        Feed.schedule(c, 30_000); // v3.6: follow the website's prints again
         try {
             Alarms.restore(c);
         } catch (SecurityException notAllowed) {

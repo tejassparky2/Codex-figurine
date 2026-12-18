@@ -43,6 +43,11 @@ public class SettingsActivity extends Activity {
         View add = findViewById(R.id.widget);
         Ui.show(add, w != null && w.isRequestPinAppWidgetSupported());
         add.setOnClickListener(v -> w.requestPinAppWidget(new ComponentName(this, NextWidget.class), null, null));
+        Switch follow = findViewById(R.id.follow);   // v3.6: alarms follow the website's live print feed
+        follow.setChecked(Feed.on(this));
+        follow.setEnabled(Feed.known(this));
+        follow.setOnCheckedChangeListener((v, on) -> Feed.setOn(this, on));
+        ((TextView) findViewById(R.id.follow_about)).setText(Feed.known(this) ? R.string.follow_about : R.string.follow_unknown);
         Switch voice = findViewById(R.id.voice);
         voice.setChecked(Ui.voice(this));
         voice.setOnCheckedChangeListener((v, on) -> Ui.save(this, Ui.sound(this), on));

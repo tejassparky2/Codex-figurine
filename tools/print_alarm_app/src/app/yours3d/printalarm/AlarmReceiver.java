@@ -22,6 +22,7 @@ public class AlarmReceiver extends BroadcastReceiver {
                 .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "printalarm:start").acquire(15_000);
         AlarmBook.Entry e = Alarms.fired(c, intent.getData().getSchemeSpecificPart());
         if (e == null) return;
+        Feed.rang(c, e.id); // the live feed leaves it alone from now on
         try {
             c.startForegroundService(new Intent(c, RingService.class).setAction(RingService.RING).putExtra("id", e.id));
         } catch (RuntimeException refused) {

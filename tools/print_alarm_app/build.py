@@ -13,7 +13,7 @@ Folders (change with the environment variables of the same name):
 import argparse, os, re, secrets, shutil, subprocess, sys, wave, zipfile
 from pathlib import Path
 
-VERSION_CODE, VERSION_NAME = 9, "3.5"          # raise BOTH numbers for every APK he installs
+VERSION_CODE, VERSION_NAME = 10, "3.6"          # raise BOTH numbers for every APK he installs
 MIN_SDK, TARGET_SDK, TOOLS = 28, 36, "36.0.0"
 PACKAGE = "app.yours3d.printalarm"
 
@@ -44,7 +44,7 @@ def tests():
     out.mkdir(parents=True)
     src = HERE / "src/app/yours3d/printalarm"
     run(JDK / "bin/javac", "-encoding", "UTF-8", "-Xlint:all,-options,-serial", "-Werror", "--release", "8", "-d", out,
-        src / "LinkParser.java", src / "AlarmBook.java", src / "Swap.java", src / "Report.java", HERE / "test/app/yours3d/printalarm/Tests.java")
+        src / "LinkParser.java", src / "AlarmBook.java", src / "Swap.java", src / "Report.java", src / "Json.java", src / "FeedPlan.java", HERE / "test/app/yours3d/printalarm/Tests.java")
     print("tests:", java(out, f"{PACKAGE}.Tests").strip())
 
 
@@ -166,10 +166,10 @@ def check(apk):
     results = {
         "signature valid (v3, for Android 9 and later)": "(APK Signature Scheme v3): true" in sig,
         "package and version": f"name='{PACKAGE}' versionCode='{VERSION_CODE}' versionName='{VERSION_NAME}'" in badge,
-        "only the listed permissions (INTERNET only for the reports, v3.3)": perms == allowed,
+        "only the listed permissions (INTERNET only for the reports and the live feed)": perms == allowed,
         "only 2 doors from outside": exported == [".LinkActivity", ".MainActivity"] or exported == [f"{PACKAGE}.LinkActivity", f"{PACKAGE}.MainActivity"],
         "link yours3dalarm:// with BROWSABLE and DEFAULT": all(s in tree for s in ('scheme(0x01010027)="yours3dalarm"', "category.BROWSABLE", "category.DEFAULT")),
-        "4 parts work before the first unlock": sum("directBootAware(0x01010505)=true" in p for p in parts) == 4,
+        "5 parts work before the first unlock (v3.6: + the feed timer)": sum("directBootAware(0x01010505)=true" in p for p in parts) == 5,
         "not debuggable": "application-debuggable" not in badge,
         "3 alarm sounds inside, not compressed": stored,
     }

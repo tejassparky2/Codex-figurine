@@ -1,0 +1,234 @@
+package app.yours3d.printalarm;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * v3.6: follows the website's live print feed (GET https://<site>/api/print-live?key=...), so pause and finish
+ * alarms are set, moved and removed by themselves (owner 2026-12-18: "whenever print starts pause and finish
+ * alarm goes straight to app ... without much manual input"). Every minute while something prints, every 10
+ * minutes otherwise. The key arrives inside an alarm link from the website (live=...). Only the shop's own
+ * sites; the answer is checked by FeedPlan + LinkParser like a link; nothing is loaded or run.
+ */
+final class Feed {
+    static final long BUSY_MS = 60_000, IDLE_MS = 10 * 60_000;
+    private static final int TIMEOUT_MS = 10_000, MAX_RANG = 300;
+    private static final String SITE = "site", KEY = "key", ON = "on", FOLLOWED = "followed", RANG = "rang", HAND = "hand",
+            CHECKED = "checked", RESULT = "result", COUNT = "count";
+
+    /** The last result, for the status line. */
+    static final int OK = 0, NO_NET = 1, REFUSED = 2, BROKEN = 3;
+
+    private Feed() {}
+
+    private static SharedPreferences prefs(Context c) {
+        return c.createDeviceProtectedStorageContext().getSharedPreferences("feed", Context.MODE_PRIVATE);
+    }
+
+    static boolean known(Context c) { return prefs(c).getString(KEY, null) != null; }
+
+    static boolean on(Context c) { return prefs(c).getBoolean(ON, true); }
+
+    static void setOn(Context c, boolean on) {
+        prefs(c).edit().putBoolean(ON, on).commit();
+        schedule(c, on ? 1_000 : -1);
+    }
+
+    /** From a website link: where the feed is and its key. Starts following at once. */
+    static void remember(Context c, String site, String key) {
+        SharedPreferences p = prefs(c);
+        if (site.equals(p.getString(SITE, null)) && key.equals(p.getString(KEY, null))) return;
+        p.edit().putString(SITE, site).putString(KEY, key).remove(RESULT).commit();
+        schedule(c, 1_000);
+    }
+
+    /** An alarm rang (or rings now): the feed never sets, moves or removes it again. */
+    static synchronized void rang(Context c, String id) {
+        List<String> l = new ArrayList<>(Arrays.asList(prefs(c).getString(RANG, "").split("\n")));
+        l.remove("");
+        if (l.contains(id)) return;
+        l.add(id);
+        while (l.size() > MAX_RANG) l.remove(0);
+        prefs(c).edit().putString(RANG, String.join("\n", l)).commit();
+    }
+
+    private static Set<String> set(Context c, String key) {
+        Set<String> s = new LinkedHashSet<>(Arrays.asList(prefs(c).getString(key, "").split("\n")));
+        s.remove("");
+        return s;
+    }
+
+    /** He moved or edited an alarm of this print by hand: the feed keeps his times (a website link undoes it). */
+    static synchronized void byHand(Context c, String print, boolean yes) {
+        Set<String> s = set(c, HAND);
+        if (yes ? !s.add(print) : !s.remove(print)) return;
+        prefs(c).edit().putString(HAND, String.join("\n", s)).commit();
+    }
+
+    /** Ask the website now and set the alarms. Not on the main thread. */
+    static synchronized void check(Context c) {
+        SharedPreferences p = prefs(c);
+        String site = p.getString(SITE, null), key = p.getString(KEY, null);
+        if (site == null || key == null || !on(c) || !Report.SITES.contains(site)) return;
+        long now = System.currentTimeMillis();
+        int[] code = {-1};
+        String body = get("https://" + site + "/api/print-live?key=" + key, code);
+        if (body == null || code[0] != 200) {
+            p.edit().putInt(RESULT, code[0] == 403 || code[0] == 429 ? REFUSED : NO_NET).putLong(CHECKED, now).commit();
+            return;
+        }
+        List<FeedPlan.Print> prints;
+        try {
+            prints = FeedPlan.read(body);
+        } catch (Json.Bad e) {
+            p.edit().putInt(RESULT, BROKEN).putLong(CHECKED, now).commit();
+            return;
+        }
+        Set<String> rang = set(c, RANG), hand = set(c, HAND);
+        Map<String, FeedPlan.Print> last = loadFollowed(p.getString(FOLLOWED, ""));
+        Map<String, FeedPlan.Print> seen = new HashMap<>();
+        for (FeedPlan.Print print : prints) {
+            seen.put(print.id, print);
+            String link = FeedPlan.link(print, site, rang, now);
+            List<AlarmBook.Entry> want = Collections.emptyList();
+            if (link != null) {
+                try {
+                    LinkParser.Link l = LinkParser.parse(link, now);
+                    want = l.alarms;
+                    if (l.report != null) Reports.remember(c, l.print(), l.report);
+                } catch (LinkParser.BadLink bad) {
+                    continue; // this print's times do not pass the link checks: leave its alarms as they are
+                }
+            }
+            try {
+                Alarms.follow(c, print.id, want, rang, !hand.contains(print.id));
+            } catch (SecurityException notAllowed) { /* "Alarms & reminders" off: the app's checks say so */ }
+        }
+        for (Map.Entry<String, FeedPlan.Print> gone : last.entrySet()) {
+            if (seen.containsKey(gone.getKey())) continue;
+            try {
+                Alarms.left(c, gone.getKey(), rang, FeedPlan.finishedForReal(gone.getValue()));
+            } catch (SecurityException notAllowed) { /* as above */ }
+            byHand(c, gone.getKey(), false);
+        }
+        p.edit().putString(FOLLOWED, saveFollowed(seen.values())).putInt(RESULT, OK).putInt(COUNT, seen.size()).putLong(CHECKED, now).commit();
+    }
+
+    /** The answer (at most what Json takes), or null; code[0] = HTTP code or -1. */
+    private static String get(String url, int[] code) {
+        HttpURLConnection http = null;
+        try {
+            http = (HttpURLConnection) new URL(url).openConnection();
+            http.setConnectTimeout(TIMEOUT_MS);
+            http.setReadTimeout(TIMEOUT_MS);
+            http.setInstanceFollowRedirects(false);
+            http.setUseCaches(false);
+            http.setRequestProperty("User-Agent", "PrintAlarm");
+            http.setRequestProperty("Accept", "application/json");
+            code[0] = http.getResponseCode();
+            if (code[0] != 200) return null;
+            StringBuilder b = new StringBuilder();
+            try (InputStream in = http.getInputStream(); Reader r = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+                char[] buf = new char[8192];
+                for (int n; (n = r.read(buf)) > 0; ) {
+                    b.append(buf, 0, n);
+                    if (b.length() > Json.MAX_CHARS) return null;
+                }
+            }
+            return b.toString();
+        } catch (IOException | RuntimeException e) {
+            return null;
+        } finally {
+            if (http != null) http.disconnect();
+        }
+    }
+
+    /** What each followed print last looked like (for "finished for real"): id, printer status, a pause still open. */
+    private static String saveFollowed(Iterable<FeedPlan.Print> prints) {
+        StringBuilder b = new StringBuilder();
+        for (FeedPlan.Print p : prints) {
+            b.append(p.id).append('\t').append(p.status == null ? "" : p.status).append('\t').append(p.open() == null ? 0 : 1).append('\n');
+        }
+        return b.toString();
+    }
+
+    private static Map<String, FeedPlan.Print> loadFollowed(String s) {
+        Map<String, FeedPlan.Print> m = new HashMap<>();
+        for (String line : s.split("\n")) {
+            String[] f = line.split("\t", -1);
+            if (f.length != 3 || f[0].isEmpty()) continue;
+            FeedPlan.Print p = new FeedPlan.Print();
+            p.id = f[0];
+            p.name = "";
+            p.status = f[1].isEmpty() ? null : f[1];
+            if ("1".equals(f[2])) p.pauses.add(new FeedPlan.Pause());
+            m.put(p.id, p);
+        }
+        return m;
+    }
+
+    /** One line for the app screen, or null when the website never gave a key. */
+    static String status(Context c) {
+        SharedPreferences p = prefs(c);
+        if (p.getString(KEY, null) == null) return null;
+        if (!on(c)) return c.getString(R.string.feed_off);
+        long checked = p.getLong(CHECKED, 0);
+        if (checked == 0) return c.getString(R.string.feed_starting);
+        String ago = When.about(Math.max(0, System.currentTimeMillis() - checked));
+        switch (p.getInt(RESULT, OK)) {
+            case REFUSED: return c.getString(R.string.feed_refused);
+            case NO_NET: return c.getString(R.string.feed_no_net, ago);
+            case BROKEN: return c.getString(R.string.feed_broken, ago);
+            default:
+                int n = p.getInt(COUNT, 0);
+                return n == 0 ? c.getString(R.string.feed_none, ago) : c.getResources().getQuantityString(R.plurals.feed_following, n, n, ago);
+        }
+    }
+
+    /** Next check: in `in` ms, or the usual pace when in is 0; -1 = stop. */
+    static void schedule(Context c, long in) {
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        PendingIntent pi = PendingIntent.getBroadcast(c, 0, new Intent(c, Tick.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        if (in < 0 || !known(c) || !on(c)) { am.cancel(pi); return; }
+        if (in == 0) in = prefs(c).getString(FOLLOWED, "").isEmpty() ? IDLE_MS : BUSY_MS;
+        long at = System.currentTimeMillis() + in;
+        try {
+            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+        } catch (SecurityException notAllowed) {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
+        }
+    }
+
+    /** Android calls this at each check time. */
+    public static class Tick extends BroadcastReceiver {
+        @Override
+        public void onReceive(Context c, Intent intent) {
+            PendingResult done = goAsync();
+            Context app = c.getApplicationContext();
+            new Thread(() -> {
+                try { check(app); }
+                finally { schedule(app, 0); done.finish(); }
+            }, "feed").start();
+        }
+    }
+}

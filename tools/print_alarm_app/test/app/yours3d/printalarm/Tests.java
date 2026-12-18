@@ -414,7 +414,104 @@ public class Tests {
         ok(old.get("k/f/1") != null && old.get("k/f/1").waiting && !old.get("k/f/1").later, "alarms saved by v3.2 still load");
     }
 
-    public static void main(String[] args) {
+    static String feedJson(String status, String pauses, String finish) {
+        return "{\"now\":" + NOW + ",\"prints\":[{\"id\":\"saint/figure\",\"name\":\"Saint\",\"printer\":\"U1\",\"startedAt\":" + (NOW - 2 * HOUR)
+                + ",\"live\":" + (status == null ? "null" : "{\"status\":\"" + status + "\",\"layer\":300}")
+                + ",\"pauses\":[" + pauses + "],\"finish\":" + finish + ",\"report\":\"abcdefghijklmnop1234\"}]}";
+    }
+
+    static String pause(int n, long at, boolean sure, Long continued) {
+        return "{\"n\":" + n + ",\"at\":" + at + ",\"sure\":" + sure + ",\"continued\":" + continued + ",\"layer\":" + (100 * n)
+                + ",\"out\":\"Yellow\",\"in\":\"White\",\"text\":\"Take out Yellow, put in White. Layer " + (100 * n) + "\"}";
+    }
+
+    static List<AlarmBook.Entry> feedAlarms(String json, java.util.Set<String> rang) throws Json.Bad {
+        List<FeedPlan.Print> l = FeedPlan.read(json);
+        eq(1, l.size(), "one print in the feed");
+        String link = FeedPlan.link(l.get(0), "yours3dindia.com", rang, NOW);
+        if (link == null) return Collections.emptyList();
+        LinkParser.Link k = good(link);
+        ok(k.report != null && k.report.key.equals("abcdefghijklmnop1234"), "the feed's report key goes with the alarms");
+        return k.alarms;
+    }
+
+    static void feed() throws Json.Bad {
+        java.util.Set<String> none = Collections.emptySet();
+        // JSON reader
+        eq(Arrays.asList(1L, "a\u00e9\n", true, null, 2.5), Json.parse("[1,\"a\\u00e9\\n\",true,null,2.5]"), "JSON values");
+        for (String bad : new String[] {"", "{", "[1,]", "{\"a\":1,\"a\":2}", "\"x", "01", "[1] 2", "{\"a\" 1}"}) {
+            try { Json.parse(bad); throw new AssertionError("FAILED: JSON accepted " + bad); }
+            catch (Json.Bad e) { passed++; }
+        }
+        try { FeedPlan.read("{\"prints\":5}"); throw new AssertionError("FAILED: no print list accepted"); }
+        catch (Json.Bad e) { passed++; }
+
+        // pause 1 continued, pause 2 sure, pause 3 only a guess, finish not sure: only pause 2
+        List<AlarmBook.Entry> a = feedAlarms(feedJson("printing", pause(1, NOW - HOUR, true, NOW - 50 * MIN) + "," + pause(2, NOW + HOUR, true, null)
+                + "," + pause(3, NOW + 3 * HOUR, false, null), "{\"at\":" + (NOW + 5 * HOUR) + ",\"sure\":false}"), none);
+        eq(1, a.size(), "only the sure pause gets an alarm");
+        eq("saint/figure/2", a.get(0).id, "pause keeps its number");
+        eq(NOW + HOUR, a.get(0).at, "at the feed's time");
+        ok(a.get(0).text.contains("Yellow") && a.get(0).text.contains("White") && a.get(0).text.contains("200"), "colours and layer: " + a.get(0).text);
+        ok(!a.get(0).text.toLowerCase(java.util.Locale.ROOT).contains("head"), "never a toolhead");
+
+        // finish sure: an alarm for it too
+        a = feedAlarms(feedJson("printing", pause(1, NOW - HOUR, true, NOW - 50 * MIN), "{\"at\":" + (NOW + 2 * HOUR) + ",\"sure\":true}"), none);
+        eq(1, a.size(), "finish only");
+        eq("saint/figure/done", a.get(0).id, "the finish id");
+        eq(NOW + 2 * HOUR, a.get(0).at, "finish time");
+
+        // the printer stopped at pause 2 earlier than planned: ring now, once
+        String early = feedJson("paused", pause(2, NOW - 30_000, true, null), "null");
+        a = feedAlarms(early, none);
+        eq(1, a.size(), "paused: one alarm");
+        eq(NOW + FeedPlan.RING_NOW_MS, a.get(0).at, "paused: rings now");
+        eq(0, feedAlarms(early, Collections.singleton("saint/figure/2")).size(), "paused, already rang: not again");
+        eq(0, feedAlarms(feedJson("printing", pause(2, NOW - 30_000, true, null), "null"), none).size(), "a pause in the past without a stop: nothing");
+        eq(0, feedAlarms(feedJson(null, pause(1, NOW + HOUR, false, null), "null"), none).size(), "only guesses: nothing");
+
+        // odd prints are left out, the rest kept
+        eq(1, FeedPlan.read("{\"prints\":[{\"id\":\"../x\"},5," + feedJson("printing", "", "null").substring(feedJson("printing", "", "null").indexOf("[{") + 1)).size(), "bad ids skipped");
+
+        // the book follows the feed without touching what rang
+        AlarmBook b = new AlarmBook();
+        AlarmBook.Entry p2 = alarm("saint/figure/2", NOW + HOUR, "Yellow to White");
+        AlarmBook.Change ch = b.follow("saint/figure", Collections.singletonList(p2), none, true, NOW);
+        ok(ch.set.size() == 1 && b.get("saint/figure/2") != null, "feed sets a new alarm");
+        ok(!b.follow("saint/figure", Collections.singletonList(alarm("saint/figure/2", NOW + HOUR, "Yellow to White")), none, true, NOW).any(), "same time: no change");
+        ch = b.follow("saint/figure", Collections.singletonList(alarm("saint/figure/2", NOW + HOUR + 2 * MIN, "Yellow to White")), none, true, NOW);
+        ok(ch.set.size() == 1 && b.get("saint/figure/2").at == NOW + HOUR + 2 * MIN, "feed moves it");
+        ch = b.follow("saint/figure", Collections.singletonList(alarm("saint/figure/2", NOW + 2 * HOUR, "Yellow to White")), none, false, NOW);
+        ok(!ch.any() && b.get("saint/figure/2").at == NOW + HOUR + 2 * MIN, "moved by hand: his time stays");
+        ch = b.follow("saint/figure", Collections.singletonList(alarm("saint/figure/2", NOW + FeedPlan.RING_NOW_MS, "Yellow to White")), none, false, NOW);
+        ok(ch.set.size() == 1, "moved by hand, but the printer stopped: rings now");
+        b.set(alarm("saint/figure/3", NOW + 3 * HOUR, "White to Red"), NOW);
+        ch = b.follow("saint/figure", Collections.emptyList(), Collections.singleton("saint/figure/2"), true, NOW);
+        ok(ch.gone.contains("saint/figure/3") && !ch.gone.contains("saint/figure/2") && b.get("saint/figure/2") != null, "a guess loses its alarm, one that rang stays");
+        b.set(alarm("other/x/1", NOW + HOUR, "Red to Blue"), NOW);
+        ok(!b.follow("saint/figure", Collections.emptyList(), none, true, NOW).gone.contains("other/x/1"), "other prints and his own alarms stay");
+
+        // the print leaves the feed
+        AlarmBook f = new AlarmBook();
+        f.set(alarm("k/f/done", NOW + 20 * MIN, "K finished"), NOW);
+        ch = f.left("k/f", none, true, NOW);
+        ok(ch.set.size() == 1 && f.get("k/f/done").next == NOW + FeedPlan.RING_NOW_MS, "printer finished: the finish rings now");
+        f.set(alarm("k/f/done", NOW + 20 * MIN, "K finished"), NOW);
+        ch = f.left("k/f", none, false, NOW);
+        ok(ch.gone.contains("k/f/done") && f.get("k/f/done") == null, "taken off: quiet");
+        FeedPlan.Print last = FeedPlan.read(feedJson("printing", pause(1, NOW - HOUR, true, NOW - 50 * MIN), "null")).get(0);
+        ok(FeedPlan.finishedForReal(last), "last part printing: finished for real");
+        ok(!FeedPlan.finishedForReal(FeedPlan.read(feedJson(null, "", "null")).get(0)), "no word from the printer: not sure it finished");
+        ok(!FeedPlan.finishedForReal(FeedPlan.read(feedJson("printing", pause(1, NOW + HOUR, true, null), "null")).get(0)), "a pause still to come: not finished");
+
+        // the live key from a link
+        LinkParser.Link k = good("yours3dalarm://plan?id=saint/figure&p1=" + (NOW + HOUR) + "|Red|Black|10&site=yours3dindia.com&key=abcdefghijklmnop1234&live=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd");
+        eq("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd", k.live, "live key kept");
+        ok(good("yours3dalarm://plan?id=saint/figure&p1=" + (NOW + HOUR) + "|Red|Black|10&live=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd").live == null, "a live key without the shop's site is ignored");
+        ok(good("yours3dalarm://plan?id=saint/figure&p1=" + (NOW + HOUR) + "|Red|Black|10&site=yours3dindia.com&key=abcdefghijklmnop1234&live=bad!key").live == null, "a bad live key is ignored");
+    }
+
+    public static void main(String[] args) throws Json.Bad {
         links();
         colours();
         plans();
@@ -423,6 +520,7 @@ public class Tests {
         edits();
         finish();
         reports();
+        feed();
         System.out.println(passed + " checks passed");
     }
 }

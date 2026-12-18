@@ -49,6 +49,8 @@ public class LinkActivity extends Activity {
             }
             if (!Alarms.hasRoom(this, link.alarms)) throw new LinkParser.BadLink(getString(R.string.too_many));
             if (link.report != null) Reports.remember(this, link.print(), link.report); // v3.3: his taps go back to the website
+            if (link.live != null) Feed.remember(this, link.report.site, link.live);    // v3.6: alarms follow the printer by themselves
+            Feed.byHand(this, link.print(), false);                                     // the website's values are back
             AlarmBook.Entry first = link.alarms.get(0);
             String title, body;
             if (link.kind == LinkParser.Kind.PLAN) {
