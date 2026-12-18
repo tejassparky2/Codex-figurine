@@ -3980,3 +3980,4 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 
 ## 2026-12-18 ~15:45 Print alarm app v3.4: Stop = swapped and printing again
 - Owner: "when I press stop it means 2 things it's swapped and print resumed". Stop now closes the ring and moves later pauses by the time since the pause (AlarmBook.swapped); the website marks the pause Continued. Later is unchanged. 202 checks, lint, APK checks pass. APK PrintAlarm-3.4.apk.
+- 2026-12-18 Yours3D Work app (tools/workspace_app): our own work-profile admin (DPC) so nothing he needs is locked (copy/paste, share + open files both ways, APK installs, accounts). Same build chain as the print alarm app, own key ~/Documents/workspace-app-key. v1.0: lint no issues, signature v3, no permissions, Admin+Setup only callable with BIND_DEVICE_ADMIN. NOT run on a phone yet: he must remove the Island/Shelter profile first (one work profile per phone). OPEN: his first-run result.
