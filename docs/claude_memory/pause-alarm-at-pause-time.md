@@ -18,3 +18,5 @@ before the pause), or `--start HH:MM`; website `h` = its corrected hours (check_
 (27 min wrong). Measured on 1 print so far: after every pause he reports, add a row to `docs/pause_times_real.json`.
 
 2026-12-18: alarm rang 9 min early (boy at layer 205 instead of 219). Times from the START now use `pause_time.from_start` = slicer minutes + 5 min start-up, never shortened (the saint gain only applies from a mid-print layer + clock, `--at`).
+
+2026-12-19 UPDATE (owner): "the alarm will set automatically right after I start print and I said it to come 15 minutes before pause checking for any changes". The alarm app sets itself from the website when he starts a print and rings 15 min before each pause, then re-checks for changes. So the website pause data (layer, colours, h from check_ready) must be right when the file is sent; our chat/notes still give the pause time itself.

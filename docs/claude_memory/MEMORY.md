@@ -39,7 +39,7 @@
 - [Base: no heart unless asked](base-no-heart-unless-asked.md) — quote/name plaques text only; heart or ornaments only on request
 - [Learn from Gemini (neon)](learn-from-gemini-neon.md) — owner rates Gemini's colouring higher; study neon works/g_* scripts+3MFs and docs/GEMINI_METHOD.md before colouring
 - [Renders: no props](renders-no-props.md) — product renders on a plain light studio sweep, never a wooden desk (owner thinks props are product)
-- [Flat soles for gluing](flat-soles-for-gluing.md) — plane-cut feet flat before export; curved soles print on supports and won't glue to the base
+- [Flat soles for gluing](flat-soles-for-gluing.md) — plane-cut feet flat AND one flat sole per shoe, arch filled, no heel step (owner 2026-12-19); curved soles print on supports and won't glue
 - [Fix hands by adding a finger](fix-hands-add-finger.md) — add the missing finger to the original Tripo hand; SDF hands and procedural arm re-poses (cut or bend) looked twisted/jagged
 - [Shared session log](shared-session-log.md) — read SESSION_LOG.md first; update + commit it after every step (parallel sessions)
 - [No hand-painting (minimum)](minimize-hand-painting.md) — design for 0 mm² hand-paint: split parts, pause swaps, re-plan tilt; paint only leftovers, with area
@@ -57,7 +57,7 @@
 - [Quality first, then speed](quality-first-then-speed.md) — owner 2026-12-05: never trade a fixture/leak/edge for seconds; quality items first in every prompt
 - [Never split; one piece](pause-before-split.md) — owner 2026-12-05: NEVER split without asking; couples/families print as ONE PIECE as Tripo made it (no separate objects, no moving people); find the plan by turn+tilt scan (orient_scan.py)
 - [Glue joints behind](glue-joints-behind.md) — split/glued models: every glue seam at the BACK, never visible from the front (owner 2026-12-06); family 70th stays as printed
-- [Bases + few-colour parts on A1, figurines on U1](bases-on-a1.md) — every base/plaque AND any part with little or no colour change (owner 2026-12-17, saint pot) = Bambu A1 project 3MF (Bambu CLI check, warning empty); figurines = Snapmaker U1 (owner 2026-12-06)
+- [Bases + few-colour parts on A1, figurines on U1](bases-on-a1.md) — every base/plaque AND any part with little or no colour change = Bambu A1 project 3MF; figurines = U1; figurines on the A1 ONLY in a rush (many orders, shipping close), fewest colour changes first (A1 = U1 + 1.3 min per change; owner 2026-12-18)
 - [Bases: smallest](bases-smallest.md) — always the smallest, shortest base (15 mm tall, ~2.8 mm rim), easy to pack and ship (owner 2026-12-11)
 - [Apply proven methods by default](apply-proven-methods-by-default.md) — docs/PROVEN_METHODS.md in every brief; workers apply every row unasked + report a row table; never downgrade a known fix to "just report" (owner 2026-12-08)
 - [Slice only after approval](slice-only-after-approval.md) — fix rounds = renders only; ALWAYS ASK before building a READY file; export + gate + ONE slice (check_ready) only after the owner's OK (2026-12-08)
@@ -93,7 +93,7 @@
 - [Open print file from website](open-print-file-from-website.md) — send/list/link a print file ONLY when finished AND owner-approved, never one still being fixed (2026-12-17); tracker in website admin; list = docs/print_files.json
 - [Quick Pixar recipe](quick-pixar-recipe.md) — EVERY Pixar colour job: scripts/quick_start.py + docs/QUICK_PIXAR_RECIPE.md (owner 2026-12-17: "quick and good"; first pictures in 22-37 min)
 - ["Make print file" = the whole chain](make-print-file-means.md) — owner 2026-12-17: leak + bare-edge fixes, fragile fixes, strong to ship, our settings, support paint, checks; pictures first, file after his OK
-- [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in; never early, NEVER a toolhead number (he maps colours himself); website, alarm, bot, notes (owner 2026-12-17)
+- [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in, never a toolhead number; his alarm app sets itself from the website at print start and rings 15 min before (owner 2026-12-19), so website pause data must be right at send
 - [Upright or tilted: always report](upright-or-tilted-report.md) — owner 2026-12-18: slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; pause while he is awake (up till ~4 AM); default: full figures TILTED, busts UPRIGHT
 - [Printed lessons 2026-12-18](printed-lessons-2026-12-18.md) — bindi min 2.2 mm, hanging earrings must be fused or glued separately, support top gap 0.2 = one layer in places (0.28 + spacing 0.5 to test)
 - [Clay follows paint](clay-follows-paint.md) — owner rule 2026-12-18: paint drawn to match the art but off the clay line = smooth the leftover clay (scripts/auto/clay_smooth.py), check past both ends and the side facing the partner
@@ -104,3 +104,7 @@
 - [Profile before speed work](profile-before-speedup.md) — time the WHOLE chain + cProfile first; the real slowness was 100 MB mesh text I/O, not maths (2026-12-18, 260 s -> 114 s)
 - [Website = newest file](website-latest-files.md) — every sent file: scripts/publish_file.py set KEY FILE (list + website in one step), then check; old versions to old/ (owner 2026-12-18)
 - [Pauses in his awake hours](pause-in-wake-hours.md) — choose the pause layer inside the colour window so the clock time is when he is awake; tell start time if none fits (owner 2026-12-18)
+- [Log every circle](log-every-circle.md) — owner 2026-12-18: every circle picture + his words + the fix -> owner_circles_*.jpg + docs/CIRCLE_LOG.md + circle-recall harness, same turn
+- [Gemini pose, ChatGPT flat](multiview-gemini-pose-chatgpt-flat.md) — next order trial (owner 2026-12-18): Gemini side/back views (pose holds), ChatGPT flattens colours; owner approves set before Tripo
+- [Split = family-of-6 way](split-family6-way.md) — seams behind + shown first, glue_ready/ready_checks PASS, slide-in side told; never tiny curved covers or another printer's spool (saree 2026-12-19)
+- [Printer firmware: stay put](printer-firmware-wait.md) — owner 2026-12-19: stay on the installed version; suggest an update only for a big change he needs, after 2-3 weeks of clean forum reports, between orders, config backed up
