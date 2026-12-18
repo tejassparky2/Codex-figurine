@@ -51,3 +51,11 @@ Replaces the failed curved covers (../cover/README.md).
   (+0.1), open at the back (y > -13.1). 6.4 x 9.8 mm, thicknesses 0.5 / 1.0 / 1.5 along the arm (the real gap is uneven; he picks the one that fits).
 - `SareeCouple-GroomWristSkinShims-U1-READY.3mf`: skin #E6BAA8, 2 of each, 0.23 g, 1 m 52 s, 0 supports, verify PASS; check_ready FAIL only on
   its under-10-layers guard (tallest piece 1.5 mm). Picture `shim_where.jpg`. Not fit-tested. Rim v5 stays the first choice.
+
+## Skin filler v2 (owner: "Make it go perfectly inside that gap and fill")
+- From the owner photo (cuff ~11 mm tall as scale) the real gap is ~0.5-0.7 mm wide, fairly even (v1 steps 0.5/1.0/1.5 too coarse). The model
+  has no gap (the hand sits inside the cuff), so the exact width can only come from the print: a range of sizes + a wedge.
+- `build_shim2.py 0.1 0.1 0.45,0.6,0.75,0.9 0.2`: outline = the cuff's full outer outline (EDGE 0.1) minus the hand at the cuff end, open at the
+  back; thickness falls by 0.2 mm over the first 1.5 mm in from the cuff outline (thin inner edge leads, it wedges tight), flat bottom for printing.
+- `SareeCouple-GroomWristSkinFill-v2-U1-READY.3mf`: skin #E6BAA8, 2 of each, 0.19 g, 1 m 32 s, 0 supports, verify PASS; check_ready FAIL only on its
+  under-10-layers guard (at 0.16 mm layers the sizes print as ~3-6 layers). v1 file in old/. Not fit-tested.
