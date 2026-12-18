@@ -43,7 +43,7 @@ def main():
     if a.glue_with:
         first.append(("glue_fit", [PY, S / "qa/glue_fit.py", a.npz, *a.glue_with, "--pairs", "--clearance", a.clearance, "--json", out / "glue_fit.json"]))
         for q in a.glue_with:     # the partner stays, this part is moved out of its seat in every direction
-            first.append((f"joint_path {Path(q).stem}", [PY, S / "qa/joint_path.py", q, a.npz, "--out", out / f"joint_{Path(q).stem}"]))
+            first.append((f"joint_path {Path(q).stem}", [PY, S / "qa/joint_path.py", q, a.npz, "--max-gb", 2, "--out", out / f"joint_{Path(q).stem}"]))
     elif not a.not_split and split_part(a.npz):
         res.append(("glue", False, 0.0, "FAIL glue: not tested. This part has glue faces (a split model): give --glue-with PARTNER.npz ... "
                                          "(RULES 5.14 / 5.14c), or --not-split with the reason in the print notes."))
