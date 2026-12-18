@@ -22,3 +22,19 @@ SAM 2.1 (no names; 89 % vs 94.5 % in 2D). Research: `research_notes/Own mesh col
 
 ## First real order (three men, 2026-12-17)
 Used as the body pass, owner approved round 1. Spill: brown 219 mm2 and grey 34 mm2 in the sons' hair, removed by colour zones per person (`projects/birthday_dad_three_men/color_r1/tools/b1_body.py`). Body edges were good; faces were ours.
+
+## Four orders scored against the approved colours (2026-12-18, owner: "see how we can tune and improve it more")
+Part map output (`color_r1/work/pm.npz`) vs the colours each job was approved with (`final_r1`/`final_r2`), `scripts/qa/partmap_score.py`:
+three men 1.10 %, family of 4 3.18 %, kick girl 0.81 % (its hair was named "black" in the prompts, merged), beach couple 1.22 %; mean 1.58 %.
+Where: heads (hairline, fringe, beard, brows: redone by the face step anyway); family white clog/sneaker soles -> pink / grey ~360 mm2
+(Tripo's texture painted the sneaker sole pink where it touches the girl's pink clog, (247,134,132); SAM 3 votes said white 0.74 vs pink 0.57, the
+texture won); thin sole stripes on the boy's clogs; slivers < 3 mm2 along edges (80-660 mm2 a job: triangle-size limit, the edge tools finish them).
+**Tried, no gain (kept defaults):** vote weight `--wa 2` mean 1.58 %, `--wa 3` 1.10 % on 3 jobs (family run died; three men worse 1.02 vs 0.93),
+texture weight `--wb 0.5` 1.57 %: two jobs better, two worse by the same amount. Runner `projects/_partmap/tools/p6_orders_run.sh TAG [args]`
+(cached views + masks, ~1.5 min a job) + `p6_orders_sum.py TAG`.
+
+## Colour round 1 vs the approved file (2026-12-18)
+After colour round 1 only 0.31 % (three men), 0.01 % (kick girl), 0.21 % (beach couple) of the surface changed before the owner approved:
+nearly all head-zone edges, hairline and brow bare strips of 3-12 mm2 each. `scripts/qa/bare_edge.py` flags 12/12 and 7/7 of those spots on round 1,
+but still 12/12 and 6/7 on the APPROVED files (223 -> 153 mm2, 61 -> 40 mm2): full recall, no separation, not a gate yet (handed to the
+auto-reviewer work, docs/AUTO_REVIEW.md).

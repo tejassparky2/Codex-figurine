@@ -3938,3 +3938,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ### 2026-12-18 ~06:55: part map scored on 4 orders + auto reviewer handed to Fable
 - Part map vs approved finals: kick 0.8 % (hair/black naming merged), three men 1.1 %, beach 1.2 %, family of 4 3.2 %. Biggest: head edges (hairline, fringe, beard), family white shoes -> pink/grey ~400 mm2 (soles near the plate), edge slivers < 3 mm2 (80-660 mm2 a job). Scores: projects/_partmap/orders/*.txt (local).
 - Owner asked to automate his review, given to a Fable 5.2 worker (circle-recall harness, SAM 3 art-vs-render, own vision pass; no outside AI with customer images). It must not touch scripts/auto/partmap*.py.
+
+### 2026-12-18 ~09:30: part map weights + round-1 measurement (owner asleep: "improve part map, coloring, checks")
+- Part map vs approved on 4 orders mean 1.58 %. Vote/texture weight variants (--wa 2/3, --wb 0.5): no mean gain, defaults kept (docs/PARTMAP.md).
+- Round 1 -> approved changed only 0.01-0.31 % (head-zone edge strips). bare_edge.py: recall 19/19 on round 1, but flags the same spots on the approved files: not a gate.
+- Running: Opus worker = part map on semi-real jobs (docs/PARTMAP_SEMIREAL.md); Fable worker = auto reviewer + model comparison (docs/AUTO_REVIEW.md).
