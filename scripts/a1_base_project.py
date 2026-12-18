@@ -22,6 +22,30 @@ if len(cols) > 3:      # 4 colours: the prime tower grows past the plate edge at
 p = json.load(open(PROF / "process.json")); p.update(SET); json.dump(p, open(work / "process.json", "w"), indent=2)
 shutil.copy(src, work / "in.3mf")
 fil = ";".join(["filament.json"] * len(cols))
+
+
+def flush_mm3(a, b):
+    """Purge volume a -> b, Bambu FlushVolCalculator rule (luminance rise ^0.7 x 560, fall x 80, hue/sat x 230, third side at
+    120 deg).  Owner 2026-12-18: kurta plaque letters printed pink/grey: every slot was sliced as BLACK, so Bambu wrote a
+    black->black matrix (152 mm3 = 45.8 mm, all 8 changes) and the top white layer came straight after red.
+    Floors: 150 any change, 600 into a light colour (white letters are the visible face)."""
+    import colorsys, math
+    rgb = lambda h: [int(h.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    A, B = rgb(a), rgb(b)
+    if A == B: return 0
+    lum = lambda c: 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]
+    la, lb = lum(A), lum(B)
+    lf = (lb - la) ** 0.7 * 560 if lb >= la else (la - lb) * 80
+    ha, sa, _ = colorsys.rgb_to_hsv(*A); hb, sb, _ = colorsys.rgb_to_hsv(*B)
+    pa = (sa * math.cos(2 * math.pi * ha), sa * math.sin(2 * math.pi * ha)); pb = (sb * math.cos(2 * math.pi * hb), sb * math.sin(2 * math.pi * hb))
+    hf = 230 * min(1.0, math.dist(pa, pb))
+    v = math.sqrt(lf * lf + hf * hf + lf * hf)          # c^2 = a^2 + b^2 - 2ab cos 120
+    v = max(v, 150)
+    if lb > 0.8: v = max(v, 600)
+    return int(min(v, 900))
+
+
+FLUSH = [str(flush_mm3(a, b)) for a in cols for b in cols]
 def run(args, out):
     (work / out).mkdir(exist_ok=True)
     r = subprocess.run([BAMBU, "--slice", "0", "--outputdir", out] + args, cwd=work, capture_output=True, text=True, timeout=1500)
@@ -35,7 +59,7 @@ with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zo:
             continue
         b = zi.read(it.filename)
         if it.filename == "Metadata/project_settings.config":
-            c = json.loads(b); c["filament_colour"] = cols; c.update(SET)
+            c = json.loads(b); c["filament_colour"] = cols; c.update(SET); c["flush_volumes_matrix"] = FLUSH; c["flush_multiplier"] = ["1"]
             d = c["different_settings_to_system"]; k = set(filter(None, d[0].split(";"))) | set(SET) | {"layer_height"}
             d[0] = ";".join(sorted(k)); b = json.dumps(c, indent=4).encode()
         zo.writestr(it, b)
@@ -43,3 +67,8 @@ shutil.copy(dst, work / "deliver.3mf")
 res, pl = run(["deliver.3mf"], "re")
 print(f"{dst.name}: {res['error_string']} warning {pl.get('warning_message')!r} layer {res['layer_height']:.2f} "
       f"{pl['total_predication'] / 60:.0f} min, filaments {[(f['id'], round(f['total_used_g'], 1)) for f in pl['filaments']]}")
+import re
+fl = sorted({float(x) for x in re.findall(r"^M620\.10 A1 \S+ L([\d.]+)", (work / "re" / "plate_1.gcode").read_text(errors="ignore"), re.M)})
+print(f"flush matrix mm3 {FLUSH}; purge lengths in the G-code (mm): {fl}")
+if len(cols) > 1 and fl and max(fl) < 100:
+    sys.exit("FAIL: the G-code still purges < 100 mm at every change: flush matrix not applied")
