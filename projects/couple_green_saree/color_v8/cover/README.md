@@ -27,3 +27,8 @@ two pieces did not hold with instant glue (advised 2-part epoxy: it fills the ga
 - White sleeve cover: ragged frilly edge, and a chalky white that does not match the kurta ("what is this and different white"): the A1 white spool is not the U1 Pure White the kurta used.
 - No-support try: Bambu warns floating regions on the gold piece (curved 0.9 mm strip has no flat side). `orient_nosup.py`.
 - LESSON: a 0.9 mm curved strip is ~2 extrusion lines at 0.4 mm nozzle: every bump and support mark shows. Covers this small are not a good fix; print on the SAME printer/spool as the part they continue, thicker (>= 1.2 mm), smoothed, or use paint.
+
+## Flat strips (owner: "Make flats only let me bend curve after print but no support")
+- `flat_strips.py`: stadium strips 3.6 x 0.8 mm, 2 gold 22 mm + 2 white 36 mm (lengths from the curved covers + spare to trim), one object, gold slot 1 #EFC13A Silk Gold, white slot 2 Pure White = the groom spools (A1 white did not match).
+- `tilt_project.py ... --tilt-x 0 --support-base 0` on the Grandpa template -> `A1/SareeCouple-FlatCovers-U1-READY.3mf` (name has A1/ folder only by location). verify PASS. check_ready: 5 layers all 0.16, 0 M600, 3 m 34 s, 0.42 + 0.43 g, NO support in the G-code; RESULT FAIL only from the fail-closed rule "< 10 layers = broken slice" (expected for a 0.8 mm flat part; rule left as is).
+- Bend: warm with the heat gun / hot water ~70 C a few seconds, wrap on the wrist, trim, glue.
