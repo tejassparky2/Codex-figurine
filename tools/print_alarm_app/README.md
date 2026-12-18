@@ -99,6 +99,13 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   Pretend phone with a fake feed, the boy's case: link at layer 450 -> held at +2 min; estimate passed at 450 ->
   quiet 150 s; layer 454 -> rang; Stop -> quiet, 0 posts, held again; paused at 456 -> rang; Stop -> 1 post;
   left at layer 600 of 900 -> quiet, finish alarm gone; 0 crashes. 264 PC checks.
+- No tap needed (v3.9, owner 2026-12-19: "I don't want to tap ... The website should automatically update set
+  alarms everything"): build.py builds the live feed site + key into the APK from `print-live.txt` in the private
+  key folder (ALARM_KEYS, next to the signing key; line 1 site, line 2 key; written there by the website session,
+  never in the repo or a message). A key from a website link still wins (it updates the app if the admin password
+  changes). An update starts following by itself (MY_PACKAGE_REPLACED -> first check after 30 s). Pretend phone:
+  3.8 updated to 3.9 without opening it -> 45 s later it had read the live site and set the family-4 boy's finish
+  for 1:39 AM; home screen "Following 1 print from the website"; 0 crashes.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).

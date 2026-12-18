@@ -8,12 +8,15 @@ Folders (change with the environment variables of the same name):
     ALARM_JDK   C:/Android-build/jdk/<only folder inside>
     ALARM_SDK   C:/Android-build/sdk
     ALARM_KEYS  ~/Documents/print-alarm-key     the signing key: OUTSIDE the repo, needed for every update
+                                                v3.9: optional print-live.txt there (line 1 site, line 2 live
+                                                key) is built into the APK, so the app follows the website's
+                                                prints with no tap (owner 2026-12-19). Never in the repo.
     ALARM_OUT   C:/Android-build/out            the APK lands here, never in the repo
 """
 import argparse, os, re, secrets, shutil, subprocess, sys, wave, zipfile
 from pathlib import Path
 
-VERSION_CODE, VERSION_NAME = 12, "3.8"          # raise BOTH numbers for every APK he installs
+VERSION_CODE, VERSION_NAME = 13, "3.9"          # raise BOTH numbers for every APK he installs
 MIN_SDK, TARGET_SDK, TOOLS = 28, 36, "36.0.0"
 PACKAGE = "app.yours3d.printalarm"
 
@@ -26,6 +29,8 @@ WORK = OUT / "work"
 BT = SDK / "build-tools" / TOOLS
 ANDROID = SDK / "platforms" / f"android-{TARGET_SDK}" / "android.jar"
 KEYSTORE, PASSFILE = KEYS / "print-alarm.p12", KEYS / "print-alarm-password.txt"
+LIVEFILE = KEYS / "print-live.txt"
+SITES = ("yours3dindia.com", "sparky3dcraft.tech")
 
 
 def run(*cmd):
@@ -95,11 +100,27 @@ def new_key():
     print("key made in", KEYS)
 
 
+def feed_values(out):
+    """v3.9: the website's live feed site + key from the private folder, built in (empty = he taps a link once)."""
+    site = key = ""
+    if LIVEFILE.exists():
+        lines = [l.strip() for l in LIVEFILE.read_text(encoding="utf-8").splitlines() if l.strip()]
+        if len(lines) == 2 and lines[0] in SITES and re.fullmatch(r"[A-Za-z0-9]{16,80}", lines[1]):
+            site, key = lines
+        else:
+            sys.exit(f"FAILED: {LIVEFILE} must hold 2 lines: the site ({' or '.join(SITES)}) and the live key")
+    out.write_text('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                   f'    <string name="feed_site" translatable="false">{site}</string>\n'
+                   f'    <string name="feed_key" translatable="false">{key}</string>\n</resources>\n', encoding="utf-8")
+    print("live feed:", f"built in for {site}" if key else "not built in (a website alarm link gives it)")
+
+
 def build():
     gen, classes, dex = WORK / "gen", WORK / "classes", WORK / "dex"
-    for d in (gen, classes, dex, WORK / "raw/raw"):
+    for d in (gen, classes, dex, WORK / "raw/raw", WORK / "raw/values"):
         d.mkdir(parents=True)
     sounds(WORK / "raw/raw")
+    feed_values(WORK / "raw/values/feed.xml")
     run(BT / "aapt2", "compile", "--dir", HERE / "res", "-o", WORK / "res.zip")
     run(BT / "aapt2", "compile", "--dir", WORK / "raw", "-o", WORK / "raw.zip")
     base = WORK / "base.apk"

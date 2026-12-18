@@ -49,7 +49,23 @@ final class Feed {
         return c.createDeviceProtectedStorageContext().getSharedPreferences("feed", Context.MODE_PRIVATE);
     }
 
-    static boolean known(Context c) { return prefs(c).getString(KEY, null) != null; }
+    /** v3.9: a key from a website link wins; else the one built into the app (no tap needed). */
+    private static String site(Context c) {
+        String s = prefs(c).getString(SITE, null);
+        return s != null ? s : builtIn(c, R.string.feed_site);
+    }
+
+    private static String key(Context c) {
+        String k = prefs(c).getString(KEY, null);
+        return k != null ? k : builtIn(c, R.string.feed_key);
+    }
+
+    private static String builtIn(Context c, int id) {
+        String s = c.getString(id);
+        return s.isEmpty() ? null : s;
+    }
+
+    static boolean known(Context c) { return key(c) != null && site(c) != null; }
 
     static boolean on(Context c) { return prefs(c).getBoolean(ON, true); }
 
@@ -133,7 +149,7 @@ final class Feed {
 
     private static synchronized void check(Context c, int timeout) {
         SharedPreferences p = prefs(c);
-        String site = p.getString(SITE, null), key = p.getString(KEY, null);
+        String site = site(c), key = key(c);
         if (site == null || key == null || !on(c) || !Report.SITES.contains(site)) return;
         long now = System.currentTimeMillis();
         int[] code = {-1};
@@ -240,7 +256,7 @@ final class Feed {
     /** One line for the app screen, or null when the website never gave a key. */
     static String status(Context c) {
         SharedPreferences p = prefs(c);
-        if (p.getString(KEY, null) == null) return null;
+        if (!known(c)) return null;
         if (!on(c)) return c.getString(R.string.feed_off);
         long checked = p.getLong(CHECKED, 0);
         if (checked == 0) return c.getString(R.string.feed_starting);
