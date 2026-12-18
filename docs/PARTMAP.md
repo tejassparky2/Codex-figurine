@@ -38,3 +38,12 @@ After colour round 1 only 0.31 % (three men), 0.01 % (kick girl), 0.21 % (beach 
 nearly all head-zone edges, hairline and brow bare strips of 3-12 mm2 each. `scripts/qa/bare_edge.py` flags 12/12 and 7/7 of those spots on round 1,
 but still 12/12 and 6/7 on the APPROVED files (223 -> 153 mm2, 61 -> 40 mm2): full recall, no separation, not a gate yet (handed to the
 auto-reviewer work, docs/AUTO_REVIEW.md).
+
+## Piece vote and automatic bare-edge repair (2026-12-18, both NOT kept)
+- **Piece vote** (`projects/_partmap/tools/p7_piecevote.py`, sweep `p7_pv_sweep.py`): split at sculpted grooves (edge curvature < g), each piece of
+  0.5..amax mm2 takes its majority colour when it holds >= share. 12 settings on 7 jobs (3 semi-real + 4 Pixar), % of surface differing from approved:
+  base saree 2.29, football 4.56, krishna 7.38, three men 1.10, family 3.18, kick 0.81, beach 1.22 (mean 2.93). Best mean 2.87 (g -0.5, amax 60,
+  share 0.65): krishna 7.38 -> 6.96, family 3.18 -> 2.98, but saree 2.29 -> 2.54. Every setting makes at least one job worse (+0.16..+0.78):
+  a whole piece is NOT always one colour (borders and prints run across pieces). Not kept.
+- **bare_edge.py --fix on all findings of colour round 1** (`--bare`, eyes declared): three men 144 -> 166 mm2 from the approved paint, beach 51 -> 55:
+  the check finds the real strips but also repaints strips the owner accepted. Repairs need a choice (person or judge): auto-reviewer work.

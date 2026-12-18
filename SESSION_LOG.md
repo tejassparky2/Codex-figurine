@@ -3957,3 +3957,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Dropped after measuring: Florence-2 (18/30 against 14/30, no separation), Qwen3-VL-2B (does not fit 4 GB).
 - Not done: SAM 3 art-vs-render regions, family of 4 / r3f-r3n / saint circles in the harness, more than one end-to-end job. `circle_recall/meshes.py` OUT now points at the durable run folder.
 - NEXT: several views per spot (teeth, glasses), fixed head + hand close-ups for wrong parts and face shape, bring the approved-mesh count down, then decide on gating.
+
+### 2026-12-18 ~10:30: semi-real part map test + piece vote + auto bare-edge repair
+- Semi-real (Opus worker, docs/PARTMAP_SEMIREAL.md): saree 2.28 %, football 4.35 %, krishna 7.67 % (2.6 / 4.6 % without colours the art does not show). Bodies yes, faces no.
+- Piece vote: best mean 2.93 -> 2.87 % but every setting worsens a job (saree +0.25): not kept. bare_edge --fix on all round-1 findings: further from approved (144 -> 166, 51 -> 55 mm2): not kept.
+- Owner: front + back (4 sides when the pose holds) ChatGPT views before Tripo -> multiview Tripo + colour answers for hidden parts; test on the next order.
