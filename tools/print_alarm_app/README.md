@@ -241,6 +241,8 @@ python tools\print_alarm_app\build.py --test   # tests only
 - The network call holds no lock; the look just before a ring waits at most 5 s, then it rings.
 - Status line amber after 35 min with no good answer (30 + the battery-saving pace), red after an hour: "Lost the
   website 40 min: using the last times". The missed-alarm channel is now HIGH ("missed_loud").
+- v3.16: the old-news rule counts only while "printing" (the website session: the bridge sends no progress while
+  paused, so live.at ages during a long wait at a pause by design).
 - Settings warns when Print alarm is installed on both the personal and the work side (both would ring).
 Tested on the pretend phone with a fake feed: U1 (old news) and A1 ringing together, one Stop each, 2 POSTs;
 one empty answer kept the alarm, the second a minute later removed it; Delete stayed deleted; 0 crashes.

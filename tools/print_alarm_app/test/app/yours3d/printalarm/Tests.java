@@ -541,6 +541,9 @@ public class Tests {
         eq(NOW + FeedPlan.RING_NOW_MS, good(FeedPlan.link(lost, "yours3dindia.com", none, NOW)).alarms.get(0).at, "held an hour, then the bridge stopped: rings now, not dropped");
         ok(FeedPlan.link(lost, "yours3dindia.com", Collections.singleton("fam/boy/2"), NOW) == null, "and only once");
         ok(!FeedPlan.stale(FeedPlan.read(String.format(boy, "paused", 456, NOW)).get(0), NOW + HOUR), "paused at one layer is not old news");
+        FeedPlan.Print waits = FeedPlan.read(String.format(boy, "paused", 476, NOW + HOUR)).get(0);
+        waits.liveAt = NOW - 40 * MIN;
+        ok(!FeedPlan.stale(waits, NOW), "paused 40 min with no news: a long wait, not a stopped bridge");
 
         // ring now must not push an alarm that is already due
         AlarmBook due = new AlarmBook();

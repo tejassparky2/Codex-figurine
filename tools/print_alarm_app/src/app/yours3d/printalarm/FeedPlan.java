@@ -115,8 +115,11 @@ final class FeedPlan {
 
     /** v3.15: the printer's news is too old to hold a pause back (the bridge or the website stopped). */
     static boolean stale(Print p, long now) {
+        // v3.16 (website session): the bridge sends progress only while printing, so a paused print's news ages
+        // by design during a long wait: only "printing" news can be too old.
+        if (!"printing".equals(p.status)) return false;
         if (p.liveAt > 0 && now - p.liveAt > STALE_MS) return true;
-        return "printing".equals(p.status) && p.layer > 0 && p.movedAt > 0 && now - p.movedAt > STUCK_MS;
+        return p.layer > 0 && p.movedAt > 0 && now - p.movedAt > STUCK_MS;
     }
 
     /** v3.13: the piece's name from its id ("couple-bust/bride" -> "Bride"); "" for a one-piece word like "figure". */
