@@ -284,7 +284,9 @@ def _slots_and_swaps(plan, n_labels, margin):
             if k1 != k2:
                 pauses.append({"head": h, "from": k1, "to": k2, "gap_mm": round(l2 - h1, 2),
                                "window_mm": [round(h1 + margin, 2), round(l2 - margin, 2)],
-                               "pause_at_mm": round((h1 + l2) / 2, 2)})
+                               # EARLIEST: 0.8 mm (5 layers) after the old colour ends, never past the middle (owner 2026-12-18,
+                               # boy: silver ended at layer 136 but the swap came at 219; "sooner", moved later only to fit a night start)
+                               "pause_at_mm": round(min(h1 + 0.8, (h1 + l2) / 2), 2)})
     return to_slot, swaps, sorted(pauses, key=lambda p: p["pause_at_mm"])
 
 
