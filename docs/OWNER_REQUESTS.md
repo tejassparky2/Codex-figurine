@@ -817,3 +817,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 (relayed by the website session) "Update alarm accordingly for printer" -> Print alarm 3.8: rings only when the printer is at the pause (live layer), Stop before that is not sent to the website.
 - 2026-12-19 "I don't want to tap won't the website send pause and finish times correctly itself without my tap?" / "The website should automatically update set alarms everything" -> Print alarm 3.9: key built in, no tap.
 - 2026-12-19 "Once the print starts the website sents start pause and finish time so only ask or send request few minutes before pause or finish to check if anything change constant asking is no need" -> Print alarm 3.10.
+- 2026-12-19 (relayed by the website session) do not ring when the U1 stops by itself to load filament after a swap (paused away from a planned pause) -> Print alarm 3.12.

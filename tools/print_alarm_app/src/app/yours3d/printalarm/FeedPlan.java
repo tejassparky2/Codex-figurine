@@ -127,7 +127,7 @@ final class FeedPlan {
             boolean rang = rung.contains(p.id + "/" + a.n);
             if (notThereYet(p.status, p.layer, a.layer) || (early.contains(p.id + "/" + a.n) && !stopCounts(p.status, p.layer, a.layer))) {
                 if (at <= now + HOLD_MS) at = now + HOLD_MS;          // never before the printer gets there
-            } else if (a == open && at <= now + RING_NOW_MS && !rang && (at > now - LATE_MS || "paused".equals(p.status))) {
+            } else if (a == open && !rang && (atPause(p.status, p.layer, a.layer) || (at <= now + RING_NOW_MS && at > now - LATE_MS))) {
                 at = now + RING_NOW_MS;                               // it is there (or paused): ring now
             }
             if (at <= now || (rang && at <= now + RING_NOW_MS)) continue; // over: it rang already, or he swapped
@@ -169,15 +169,24 @@ final class FeedPlan {
 
     static boolean ended(Print p) { return finished(p) || cancelled(p); }
 
+    /**
+     * v3.12 (owner 2026-12-19, via the website session): the printer stopped AT this pause: "paused" within
+     * LAYERS_BEHIND layers of it (or a layer not known). A "paused" anywhere else is the U1 loading the new filament
+     * by itself after a swap (tonight layer 476, the pause was 456): no ring, the alarms stay.
+     */
+    static boolean atPause(String status, int liveLayer, int pauseLayer) {
+        return "paused".equals(status) && (liveLayer <= 0 || pauseLayer <= 0 || Math.abs(liveLayer - pauseLayer) <= LAYERS_BEHIND);
+    }
+
     /** The printer is clearly not at this pause yet: printing (not paused) and more than LAYERS_BEHIND below its layer. */
     static boolean notThereYet(String status, int liveLayer, int pauseLayer) {
-        return !"paused".equals(status) && liveLayer > 0 && pauseLayer > 0 && liveLayer < pauseLayer - LAYERS_BEHIND;
+        return !atPause(status, liveLayer, pauseLayer) && liveLayer > 0 && pauseLayer > 0 && liveLayer < pauseLayer - LAYERS_BEHIND;
     }
 
     /** v3.8: Stop counts (and goes to the website) only once the printer really paused: "paused", or at or past the
      *  pause's layer. Before that Stop only quiets it; it rings again at the real pause. Unknown layers: it counts. */
     static boolean stopCounts(String status, int liveLayer, int pauseLayer) {
-        return "paused".equals(status) || liveLayer <= 0 || pauseLayer <= 0 || liveLayer >= pauseLayer;
+        return atPause(status, liveLayer, pauseLayer) || liveLayer <= 0 || pauseLayer <= 0 || liveLayer >= pauseLayer;
     }
 
     /** A print that left the feed: its finish rings now only if the printer was on its last layers (finished);

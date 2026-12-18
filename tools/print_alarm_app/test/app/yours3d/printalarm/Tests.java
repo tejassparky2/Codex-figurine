@@ -524,8 +524,8 @@ public class Tests {
         eq(NOW + FeedPlan.HOLD_MS, bl.alarms.get(0).at, "stopped early at layer 454: held until the printer is there");
         bl = good(FeedPlan.link(FeedPlan.read(String.format(boy, "paused", 456, NOW - MIN)).get(0), "yours3dindia.com", none, stopped, NOW));
         eq(NOW + FeedPlan.RING_NOW_MS, bl.alarms.get(0).at, "stopped early, now paused: rings");
-        ok(FeedPlan.notThereYet("printing", 450, 456) && !FeedPlan.notThereYet("printing", 453, 456) && !FeedPlan.notThereYet("paused", 450, 456) && !FeedPlan.notThereYet(null, 0, 456), "not there yet: only more than 3 layers below and not paused");
-        ok(!FeedPlan.stopCounts("printing", 450, 456) && FeedPlan.stopCounts("printing", 456, 456) && FeedPlan.stopCounts("paused", 450, 456) && FeedPlan.stopCounts(null, 0, 456), "Stop counts only once the printer is at the pause");
+        ok(FeedPlan.notThereYet("printing", 450, 456) && !FeedPlan.notThereYet("printing", 453, 456) && FeedPlan.notThereYet("paused", 450, 456) && !FeedPlan.notThereYet("paused", 454, 456) && !FeedPlan.notThereYet(null, 0, 456), "not there yet: only more than 3 layers below and not paused");
+        ok(!FeedPlan.stopCounts("printing", 450, 456) && FeedPlan.stopCounts("printing", 456, 456) && FeedPlan.stopCounts("paused", 454, 456) && !FeedPlan.stopCounts("paused", 450, 456) && FeedPlan.stopCounts(null, 0, 456), "Stop counts only once the printer is at the pause");
         // ring now must not push an alarm that is already due
         AlarmBook due = new AlarmBook();
         due.set(alarm("fam/boy/2", NOW - 2_000, "Yellow to White"), NOW);
@@ -535,6 +535,18 @@ public class Tests {
         ok(FeedPlan.finishedForReal(end), "left at layer 895 of 900: finished");
         end.layer = 600;
         ok(!FeedPlan.finishedForReal(end), "left at layer 600 of 900: cancelled, quiet");
+
+        // v3.12: the U1 stops by itself to load the new filament after a swap (tonight layer 476, the pause was 456)
+        String two = "{\"now\":" + NOW + ",\"prints\":[{\"id\":\"fam/boy\",\"name\":\"Boy\",\"live\":{\"status\":\"%s\",\"layer\":%d,\"layers\":900},\"pauses\":["
+                + "{\"n\":2,\"at\":" + (NOW - HOUR) + ",\"sure\":true,\"continued\":" + (NOW - 50 * MIN) + ",\"layer\":456,\"out\":\"Yellow\",\"in\":\"White\"},"
+                + "{\"n\":3,\"at\":%d,\"sure\":true,\"continued\":null,\"layer\":600,\"out\":\"White\",\"in\":\"Red\"}],\"finish\":null,\"report\":\"abcdefghijklmnop1234\"}]}";
+        bl = good(FeedPlan.link(FeedPlan.read(String.format(two, "paused", 476, NOW + 2 * HOUR)).get(0), "yours3dindia.com", none, NOW));
+        eq(NOW + 2 * HOUR, bl.alarms.get(0).at, "paused at layer 476, next pause at 600: the printer loading filament, no ring, alarm kept");
+        bl = good(FeedPlan.link(FeedPlan.read(String.format(two, "paused", 476, NOW + MIN)).get(0), "yours3dindia.com", none, NOW));
+        eq(NOW + FeedPlan.HOLD_MS, bl.alarms.get(0).at, "paused at 476, the 600 pause time is near: held, no ring");
+        bl = good(FeedPlan.link(FeedPlan.read(String.format(two, "paused", 599, NOW + 20 * MIN)).get(0), "yours3dindia.com", none, NOW));
+        eq(NOW + FeedPlan.RING_NOW_MS, bl.alarms.get(0).at, "paused at 599 for the 600 pause: rings now, even before its time");
+        ok(!FeedPlan.stopCounts("paused", 476, 600) && FeedPlan.stopCounts("paused", 598, 600), "Stop counts at the pause, not at a filament-load stop");
 
         // v3.11: the website says finished or cancelled itself
         ok(FeedPlan.link(FeedPlan.read(String.format(boy, "cancelled", 300, NOW + HOUR)).get(0), "yours3dindia.com", none, NOW) == null, "cancelled: no alarms, even with pauses listed");

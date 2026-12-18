@@ -119,6 +119,12 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   feed read, so Stop on any of its alarms reaches the website. Pretend phone with a fake feed: Boy (finish alarm in
   40 min) and Mom (no finish alarm) finished -> both rang at once; Dad cancelled -> his pause alarm gone; Stop
   posted; the next read while still "finished" did not ring again; 0 crashes.
+- Filament-load stops (v3.12, owner via the website session 2026-12-19): after a swap the U1 stops by itself the
+  first time the new head is used, loads the filament and goes on (tonight layer 476; the pause was 456). The feed
+  shows that as "paused". `FeedPlan.atPause`: "paused" counts only within 3 layers of an unfinished pause (then it
+  rings at once, even before its time); anywhere else it is ignored and the alarms stay; Stop counts there too.
+  Pretend phone with a fake feed: printing 470 -> paused 476 -> printing 480: quiet, alarm kept at 1:05; paused
+  at 599 for the 600 pause: rang at once; 0 crashes. 278 PC checks.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).
