@@ -38,6 +38,17 @@ def real(minutes, changes):
     return (a + b) / 2, min(a, b), max(a, b)
 
 
+STARTUP_MIN = 5     # heating + checks before layer 1, not in the slicer time
+
+
+def from_start(minutes, changes):
+    """real minutes after the START button, for alarms.  NEVER earlier than the slicer (owner 2026-12-18: "the pause alarm came
+    before it was on 205 the pause alarm should come on 219"): family-4 boy rang 9 min early when it used real() (the saint's
+    mid-print gain, 298/308) from the start: the boy ran at slicer speed + ~4 min start-up (layer 205 at real 142, slicer 138)."""
+    v = real(minutes, changes)
+    return tuple(max(x, minutes) + STARTUP_MIN for x in v)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("gcode"); p.add_argument("--start"); p.add_argument("--at", nargs=2, metavar=("LAYER", "HH:MM"))
@@ -47,7 +58,7 @@ def main():
     for s in stops:
         if s <= l0:
             continue
-        v = real(at[s][0] - m0, at[s][1] - c0)
+        v = real(at[s][0] - m0, at[s][1] - c0) if l0 else from_start(at[s][0], at[s][1])
         t = ""
         if clock:
             h, m = map(int, clock.split(":"))

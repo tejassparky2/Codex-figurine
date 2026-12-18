@@ -101,7 +101,7 @@ def main(argv=None):
         import pause_time as PT    # real minutes: the slicer is about 3 % slow (docs/pause_times_real.json)
         lay, stops, _ = PT.read(g)
         for s in stops:
-            v = PT.real(*lay[s])
+            v = PT.from_start(*lay[s])    # never earlier than the slicer + start-up (alarm rang early, 2026-12-18)
             print(f"  pause at layer {s}: REAL TIME {int(v[0] // 60)} h {int(v[0] % 60):02d} min after the start = h {v[0] / 60:.2f} (tell the owner and the website this one)")
     lost = log.count("Potentially lost branch")
     if lost:

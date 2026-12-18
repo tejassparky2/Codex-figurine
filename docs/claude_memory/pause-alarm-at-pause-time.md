@@ -16,3 +16,5 @@ NEVER name a toolhead in a pause (owner 2026-12-17: "I don't want tool head to b
 never give the slicer's minutes. `scripts/pause_time.py plate_1.gcode --at LAYER HH:MM` (layer on the printer screen + clock; best 1-3 h
 before the pause), or `--start HH:MM`; website `h` = its corrected hours (check_ready prints it). Never use the screen's "Remaining"
 (27 min wrong). Measured on 1 print so far: after every pause he reports, add a row to `docs/pause_times_real.json`.
+
+2026-12-18: alarm rang 9 min early (boy at layer 205 instead of 219). Times from the START now use `pause_time.from_start` = slicer minutes + 5 min start-up, never shortened (the saint gain only applies from a mid-print layer + clock, `--at`).
