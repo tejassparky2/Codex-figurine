@@ -24,6 +24,23 @@ remove an Island/Shelter one first (their remove button, or Settings > Accounts 
 Then on the work side: add apps from the list (Add / Hide), install new ones from the briefcase Play Store. Pause all
 work apps with Android's "Work apps" quick-settings switch.
 
+## v1.4 apps first, install and uninstall (owner 2026-12-18: "Yes apps first and add install apk and uninstall")
+- The work side opens on the app grid (tap opens, hold for: Open, Pin to home screen, Uninstall work copy, Take off).
+  Below it: **+ Add apps** and **Install APK file**, then Lock (Lock work now, Set work lock), Sharing, and one closed
+  **Freeze and work hours** section at the bottom (day ring, Freeze all / Wake all, hours, days, freeze again).
+  Owner: "I won't be using freezer much ... don't add freeze thing everywhere": the icon long-press menu now only has
+  Lock work, and the "always on" marks show only while work hours are on.
+- **Install APK file**: pick the file (Personal tab in the picker for downloads), Android asks "install this app?".
+  First time only: Android asks to allow "Install unknown apps" for Yours3D Work; after allowing, tap Install APK file
+  again (Android drops that first try). The app clears the work side's own "no unknown sources" lock first.
+  An APK older than the copy already on the phone is refused ("A newer version is already on this phone: use + Add apps").
+- **Uninstall work copy**: removes the app and its work data from the work side only; the personal copy stays.
+  Android asks once. Apps that are part of the phone can only be taken off (hidden).
+- New permissions: REQUEST_INSTALL_PACKAGES and REQUEST_DELETE_PACKAGES (they only let the app ask Android; Android
+  shows its own confirm each time). Still no internet permission.
+- Tested on the pretend phone (Android 16, real work profile): installed Print alarm 3.4 into the work side (tile
+  appeared at once), uninstalled it (work gone, personal 3.3 stayed), older 3.2 file gave the message, no crashes.
+
 ## v1.3 look and extras (owner 2026-12-18: "Make the ui cool and creative and add any needed and also advanced options which makes easy and upgrade quality of life")
 
 - Dark look. The day ring: 24 h, midnight at the top, today's work hours in gold, frozen hours with ice flakes, a dot

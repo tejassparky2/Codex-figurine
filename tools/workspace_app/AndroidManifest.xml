@@ -5,6 +5,9 @@
          right (DevicePolicyManager), not a phone permission. The one permission: restart the work-hours clock after a
          phone restart. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Install APK file and Uninstall on the work side (Android asks him to confirm each one) -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <!-- to list the phone's apps that can be added to the work side -->
     <queries>
@@ -56,6 +59,8 @@
              screen starts it, on this app's behalf. -->
         <activity android:name=".Go" android:exported="false" android:excludeFromRecents="true" android:noHistory="true"
             android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
+        <!-- the result of an install or uninstall, from Android only -->
+        <receiver android:name=".Installer" android:exported="false" />
         <!-- "freeze again after use": Android's idle-time job, only Android may start it -->
         <service android:name=".Refreeze" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- work hours: its own clock alarm (explicit), and the work side starting. Anyone sending it only makes it

@@ -10,8 +10,8 @@ Read from their own pages and code (sources at the end). "?" = their pages did n
 | Make a work side (work profile) | yes | yes | yes | no (freezer only) | **yes** |
 | Nothing locked: copy/paste, share, open files both ways | file shuttle | ? | file dialog tabs | - | **yes, every item open + status list** |
 | Add (clone) personal apps to the work side | yes | yes | yes | - | **yes** |
-| Install an APK file straight into the work side | yes (button) | ? | ? | - | install allowed; **no button** |
-| Really uninstall a work app | yes | ? | ? | root only | **no** (Take off hides it, data kept) |
+| Install an APK file straight into the work side | yes (button) | ? | ? | - | **yes, 1.4** (button) |
+| Really uninstall a work app | yes | ? | ? | root only | **yes, 1.4** (Take off still hides, data kept) |
 | Freeze = hide (stops background work) | yes (setApplicationHidden, in its code) | yes | yes | hide / suspend / disable | **yes (measured: no wake-ups)** |
 | Unfreeze-and-open shortcut on the home screen | yes | yes | yes | yes (intent) | **yes (pin + tap a frozen tile)** |
 | Freeze all in one tap | yes | ? | re-freeze marked apps | yes | **yes (button + icon menu)** |
@@ -45,9 +45,9 @@ maybe the contacts switch) are left as useful.
    is skipped. Ours waits for Android's idle time (about an hour). Can be done without a running service: one alarm
    only while woken apps exist.
 2. **Freeze all + lock in one tap** (Hail): one button and one home-screen shortcut.
-3. **Install an APK file into the work side** (Shelter): a button that opens the file picker.
+3. **Install an APK file into the work side** (Shelter): a button that opens the file picker. DONE in 1.4.
 4. **Groups** (Hail tags): e.g. "Shop", "Social"; freeze or wake a group in one tap.
-5. **Really uninstall a work app** (Shelter), to free space; Take off stays for "hide, keep data".
+5. **Really uninstall a work app** (Shelter), to free space; Take off stays for "hide, keep data". DONE in 1.4.
 6. Small switches: block work contacts in personal search (privacy); block USB debugging on the work side (Insular).
 
 Left out on purpose: freezing personal apps (needs adb or a factory reset and removing every account; Island warns it

@@ -803,3 +803,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-18 owner, on the work-profile app: "Make the ui cool and creative and add any needed and also advanced options which makes easy and upgrade quality of life" -> Yours3D Work v1.3.
 - 2026-12-18 owner, on the work-profile app: "Check shelter island and smilar app opensouce codes features things and compare what we missing" -> tools/workspace_app/COMPARISON.md.
 - 2026-12-18 owner: "I won't be using freezer much because i will only add handful of app whatsapp chrome and Instagram few so don't add freeze thing everywhere".
+- 2026-12-18 owner, on Yours3D Work: "Yes apps first and add install apk and uninstall" -> 1.4 (apps first, freeze folded at the bottom, Install APK file, Uninstall work copy).

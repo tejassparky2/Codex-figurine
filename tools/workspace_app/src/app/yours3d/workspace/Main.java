@@ -40,17 +40,15 @@ import java.util.Locale;
 /** One screen. Personal side: make the work side, or open it. Work side: the day ring, quick actions, the work apps
  *  (tap = open, a frozen one wakes first; hold = its menu), add apps, work hours and days, sharing, lock. */
 public final class Main extends Activity {
-    private static final int ALL = 0, FROZEN = 1, ALWAYS = 2;
     private static final String[] DAY = {"S", "M", "T", "W", "T", "F", "S"};
 
     private LinearLayout box, grid, addList;
-    private TextView[] chips = new TextView[3];
     private TextView addHead;
     private DayRing ring;
     private List<Apps.App> apps = Collections.emptyList();
     private String query = "";
-    private int filter = ALL;
-    private boolean addOpen, shareOpen;
+    private boolean addOpen, shareOpen, freezeOpen;
+    private static java.lang.ref.WeakReference<Main> live = new java.lang.ref.WeakReference<>(null);
 
     @Override
     protected void onCreate(Bundle b) {
@@ -68,7 +66,20 @@ public final class Main extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        live = new java.lang.ref.WeakReference<>(this);
         show();
+    }
+
+    @Override
+    protected void onPause() {
+        live.clear();
+        super.onPause();
+    }
+
+    /** An install or uninstall finished: show the new list if the screen is open. */
+    static void refresh() {
+        Main m = live.get();
+        if (m != null) m.runOnUiThread(m::show);
     }
 
     private void show() {
@@ -133,6 +144,14 @@ public final class Main extends Activity {
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req == 1) toast(res == RESULT_OK ? "Work side made" : "Work side not made");
+        if (req == Installer.PICK && res == RESULT_OK && data != null && data.getData() != null) {
+            final android.net.Uri apk = data.getData();
+            toast("Installing...");
+            new Thread(() -> {
+                String err = Installer.install(this, apk);
+                if (err != null) runOnUiThread(() -> toast(err));
+            }).start();
+        }
     }
 
     // ================================================================ work side
@@ -140,93 +159,119 @@ public final class Main extends Activity {
     private void workSide() {
         header("Yours3D Work", "Work side");
 
-        // the day
-        LinearLayout hero = card(box);
-        ring = new DayRing(this);
-        hero.addView(ring);
-
-        // quick actions
-        LinearLayout acts = row(box, 12);
-        action(acts, R.drawable.ic_ice, "Freeze all", Look.ICE, v -> { toast(Freeze.all(this, true)); show(); });
-        action(acts, R.drawable.ic_sun, "Wake all", Look.GOLD, v -> { toast(Freeze.all(this, false)); show(); });
-        action(acts, R.drawable.ic_lock, "Lock work", Look.INK, v -> toast(Go.lock(this)));
-
-        // apps
-        section("Work apps", "Tap to open, a frozen app wakes first. Hold for more.");
-        LinearLayout ch = row(box, 8);
-        String[] names = {"All", "Frozen", "Always on"};
-        for (int i = 0; i < 3; i++) {
-            final int f = i;
-            chips[i] = Look.pill(this, names[i], Look.CARD2, Look.INK);
-            chips[i].setTextSize(13);
-            chips[i].setMinHeight(px(38));
-            chips[i].setPadding(px(14), px(8), px(14), px(8));
-            chips[i].setOnClickListener(v -> { filter = f; fill(); });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = px(8);
-            ch.addView(chips[i], lp);
+        // 1. the work apps
+        section("Work apps", "Tap to open. Hold for more: pin, uninstall, take off.");
+        if (apps.size() > 12 || !query.isEmpty()) {
+            EditText search = new EditText(this);
+            search.setHint("Search apps");
+            search.setHintTextColor(Look.DIM);
+            search.setTextColor(Look.INK);
+            search.setSingleLine(true);
+            search.setText(query);
+            search.setBackground(Look.round(Look.CARD, px(24)));
+            search.setPadding(px(18), px(12), px(18), px(12));
+            search.addTextChangedListener(new TextWatcher() {
+                @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+                @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+                @Override public void afterTextChanged(Editable s) {
+                    query = s.toString().trim().toLowerCase(Locale.ROOT);
+                    fill();
+                }
+            });
+            add(box, search, 10);
         }
-        EditText search = new EditText(this);
-        search.setHint("Search apps");
-        search.setHintTextColor(Look.DIM);
-        search.setTextColor(Look.INK);
-        search.setSingleLine(true);
-        search.setText(query);
-        search.setBackground(Look.round(Look.CARD, px(24)));
-        search.setPadding(px(18), px(12), px(18), px(12));
-        search.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
-            @Override public void afterTextChanged(Editable s) {
-                query = s.toString().trim().toLowerCase(Locale.ROOT);
-                fill();
-            }
-        });
-        add(box, search, 10);
         grid = new LinearLayout(this);
         grid.setOrientation(LinearLayout.VERTICAL);
         add(box, grid, 6);
         grid.addView(Look.text(this, "Loading apps...", 14, Look.DIM, false));
 
-        // add apps
+        // 2. add or install
+        LinearLayout two = row(box, 12);
+        TextView addB = Look.pill(this, addOpen ? "Close the list" : "+ Add apps", Look.GOLD, Look.BG);
+        addB.setOnClickListener(v -> { addOpen = !addOpen; show(); });
+        weight(two, addB, 10);
+        TextView apk = Look.pill(this, "Install APK file", Look.CARD2, Look.INK);
+        apk.setOnClickListener(v -> Installer.pick(this));
+        weight(two, apk, 0);
         LinearLayout ak = card(box);
-        addHead = Look.text(this, "Add apps from your personal side", 16, Look.INK, true);
-        addHead.setBackground(Look.press(null));
-        addHead.setMinHeight(px(40));
-        addHead.setGravity(Gravity.CENTER_VERTICAL);
-        addHead.setOnClickListener(v -> { addOpen = !addOpen; fill(); });
+        ak.setVisibility(addOpen ? View.VISIBLE : View.GONE);
+        addHead = Look.text(this, "Your personal apps", 16, Look.INK, true);
         ak.addView(addHead);
+        ak.addView(Look.text(this, "Add makes a separate work copy with its own login. Or install new ones from the "
+            + "Play Store with the briefcase badge.", 13, Look.DIM, false));
         addList = new LinearLayout(this);
         addList.setOrientation(LinearLayout.VERTICAL);
         ak.addView(addList);
-        ak.addView(Look.text(this, "Or install new ones from the Play Store with the briefcase badge.", 13, Look.DIM, false));
 
-        hours();
-        sharing();
-
+        // 3. lock
         LinearLayout lk = card(box);
-        lk.addView(Look.text(this, "Separate work lock", 16, Look.INK, true));
-        lk.addView(Look.text(this, "Its own PIN or fingerprint for the work side, so Lock work locks only the work side.", 14, Look.DIM, false));
-        TextView set = Look.pill(this, "Set the work lock", Look.CARD2, Look.INK);
+        lk.addView(Look.text(this, "Lock", 16, Look.INK, true));
+        lk.addView(Look.text(this, "A separate PIN or fingerprint for the work side; Lock work locks only the work side.", 14, Look.DIM, false));
+        LinearLayout lr = row(lk, 12);
+        TextView now = Look.pill(this, "Lock work now", Look.INK, Look.BG);
+        now.setOnClickListener(v -> toast(Go.lock(this)));
+        weight(lr, now, 10);
+        TextView set = Look.pill(this, "Set work lock", Look.CARD2, Look.INK);
         set.setOnClickListener(v -> {
             try { startActivity(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD)); }
             catch (RuntimeException e) { toast("Not on this phone: " + e.getMessage()); }
         });
-        add(lk, set, 12);
+        weight(lr, set, 0);
 
-        add(box, Look.text(this, "Tip: hold this app's icon for Freeze all, Wake all and Lock work. "
-            + "Hold a work app here and pick Pin to home screen: one tap wakes and opens it.", 13, Look.DIM, false), 18);
+        // 4. sharing
+        sharing();
+
+        // 5. freezing, folded away
+        freezing();
+
+        add(box, Look.text(this, "Tip: hold a work app and pick Pin to home screen for a one-tap shortcut.", 13, Look.DIM, false), 18);
 
         new Thread(() -> {
             Go.menu(this);
             Freeze.tick(this, null);    // reschedules and wakes what the clock froze; freezing happens at the clock
             final List<Apps.App> a = Apps.all(this);
-            runOnUiThread(() -> { apps = a; fill(); });
+            runOnUiThread(() -> {
+                boolean searchNeeded = (apps.isEmpty() && a.size() > 12);
+                apps = a;
+                if (searchNeeded) show(); else fill();
+            });
         }).start();
     }
 
-    private void hours() {
+    /** Freeze all / wake all, the day ring, work hours and days, freeze again: one closed section at the bottom. */
+    private void freezing() {
         LinearLayout k = card(box);
+        boolean on = Freeze.hoursOn(this);
+        TextView h = Look.text(this, (freezeOpen ? "\u25BE  " : "\u25B8  ") + "Freeze and work hours", 16, Look.INK, true);
+        h.setBackground(Look.press(null));
+        h.setMinHeight(px(40));
+        h.setGravity(Gravity.CENTER_VERTICAL);
+        h.setOnClickListener(v -> { freezeOpen = !freezeOpen; show(); });
+        k.addView(h);
+        int frozen = Freeze.frozen(this).size();
+        k.addView(Look.text(this, (on ? "Work hours on: " + hhmm(Freeze.start(this)) + " to " + hhmm(Freeze.end(this)) : "Work hours off")
+            + (frozen > 0 ? " \u00B7 " + frozen + " frozen" : ""), 13, Look.DIM, false));
+        if (!freezeOpen) return;
+        k.addView(Look.text(this, "A frozen app cannot run, so it uses no battery; its icon goes away until you open it here.", 14, Look.DIM, false));
+        ring = new DayRing(this);
+        add(k, ring, 8);
+        LinearLayout acts = row(k, 8);
+        TextView fa = Look.pill(this, "Freeze all", Look.ICE, Look.BG);
+        fa.setOnClickListener(v -> { toast(Freeze.all(this, true)); show(); });
+        weight(acts, fa, 10);
+        TextView wa = Look.pill(this, "Wake all", Look.CARD2, Look.INK);
+        wa.setOnClickListener(v -> { toast(Freeze.all(this, false)); show(); });
+        weight(acts, wa, 0);
+        hours(k);
+    }
+
+    private void hours(LinearLayout k) {
+        View sep = new View(this);
+        sep.setBackgroundColor(Look.LINE);
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, px(1));
+        sl.topMargin = px(16);
+        sl.bottomMargin = px(10);
+        k.addView(sep, sl);
         LinearLayout top = row(k, 0);
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView t = Look.text(this, "Work hours", 16, Look.INK, true);
@@ -343,25 +388,14 @@ public final class Main extends Activity {
 
     private void fill() {
         if (grid == null) return;
-        int all = 0, frozen = 0, always = 0;
         List<Apps.App> show = new ArrayList<>(), others = new ArrayList<>();
         for (Apps.App a : apps) {
             boolean match = query.isEmpty() || a.label.toLowerCase(Locale.ROOT).contains(query);
-            if (!a.onWork) { if (match) others.add(a); continue; }
-            all++;
-            if (a.frozen) frozen++;
-            if (a.always) always++;
-            if (match && (filter == ALL || (filter == FROZEN && a.frozen) || (filter == ALWAYS && a.always))) show.add(a);
-        }
-        String[] names = {"All " + all, "Frozen " + frozen, "Always on " + always};
-        for (int i = 0; i < 3; i++) {
-            chips[i].setText(names[i]);
-            boolean on = i == filter;
-            chips[i].setTextColor(on ? Look.BG : Look.INK);
-            chips[i].setBackground(Look.press(Look.round(on ? (i == FROZEN ? Look.ICE : Look.GOLD) : Look.CARD2, px(20))));
+            if (!match) continue;
+            if (a.onWork) show.add(a); else others.add(a);
         }
         grid.removeAllViews();
-        if (show.isEmpty()) grid.addView(Look.text(this, filter == FROZEN ? "No frozen apps" : "No apps here", 14, Look.DIM, false));
+        if (show.isEmpty()) grid.addView(Look.text(this, query.isEmpty() ? "No work apps yet: tap + Add apps" : "No app called that", 14, Look.DIM, false));
         LinearLayout r = null;
         for (int i = 0; i < show.size(); i++) {
             if (i % 4 == 0) {
@@ -377,7 +411,7 @@ public final class Main extends Activity {
         }
         if (r != null) for (int i = show.size() % 4; i > 0 && i < 4; i++) r.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
 
-        addHead.setText((addOpen ? "\u25BE  " : "\u25B8  ") + "Add apps from your personal side (" + others.size() + ")");
+        addHead.setText("Your personal apps (" + others.size() + ")");
         addList.removeAllViews();
         if (!addOpen) return;
         for (final Apps.App a : others) {
@@ -429,21 +463,28 @@ public final class Main extends Activity {
         top.addView(names);
 
         item(s, d, a.frozen ? "Wake and open" : "Open", Look.INK, () -> open(a));
+        item(s, d, "Pin to home screen", Look.INK, () -> pin(a));
+        item(s, d, a.system ? "Uninstall (not possible: part of the phone)" : "Uninstall work copy (personal one stays)", a.system ? Look.DIM : Look.RED, () -> {
+            if (a.system) return;
+            String err = Installer.uninstall(this, a.pkg);    // Android asks once to confirm
+            if (err != null) toast(err);
+        });
+        item(s, d, "Take off the work side (keeps its data)", Look.INK, () -> toast(Apps.hide(this, a)));
         if (a.frozen) {
-            item(s, d, "Wake and keep awake", Look.GOLD, () -> {
+            item(s, d, "Wake and keep awake", Look.DIM, () -> {
                 toast(Freeze.set(this, Collections.singleton(a.pkg), false).isEmpty() ? a.label + " is awake" : "Android would not wake it");
                 Freeze.stayAwake(this, a.pkg);
             });
         } else {
-            item(s, d, Freeze.PRINT_ALARM.equals(a.pkg) ? "Freeze (its pause alarms are deleted)" : "Freeze", Look.ICE, () ->
+            item(s, d, Freeze.PRINT_ALARM.equals(a.pkg) ? "Freeze (its pause alarms are deleted)" : "Freeze", Look.DIM, () ->
                 toast(Freeze.set(this, Collections.singleton(a.pkg), true).isEmpty() ? a.label + " frozen" : "Android keeps " + a.label + " running"));
         }
-        item(s, d, a.always ? "Not always on" : "Always on (never frozen by work hours)", Look.INK, () -> {
-            Freeze.setAlways(this, a.pkg, !a.always);
-            if (!a.always && a.frozen) Freeze.set(this, Collections.singleton(a.pkg), false);
-        });
-        item(s, d, "Pin to home screen (one tap wakes and opens it)", Look.INK, () -> pin(a));
-        item(s, d, "Take off the work side", Look.RED, () -> toast(Apps.hide(this, a)));
+        if (Freeze.hoursOn(this)) {
+            item(s, d, a.always ? "Not always on" : "Always on (never frozen by work hours)", Look.DIM, () -> {
+                Freeze.setAlways(this, a.pkg, !a.always);
+                if (!a.always && a.frozen) Freeze.set(this, Collections.singleton(a.pkg), false);
+            });
+        }
 
         d.setContentView(s);
         Window w = d.getWindow();
@@ -536,33 +577,6 @@ public final class Main extends Activity {
 
     private void tick(LinearLayout in, String s) {
         add(in, Look.text(this, "\u2713  " + s, 15, Look.INK, false), 8);
-    }
-
-    /** A round quick-action button with its name under it. */
-    private void action(LinearLayout in, int icon, String label, int colour, View.OnClickListener l) {
-        LinearLayout a = new LinearLayout(this);
-        a.setOrientation(LinearLayout.VERTICAL);
-        a.setGravity(Gravity.CENTER_HORIZONTAL);
-        a.setBackground(Look.press(Look.round(Look.CARD, px(22))));
-        a.setPadding(0, px(14), 0, px(12));
-        a.setOnClickListener(l);
-        a.setContentDescription(label);
-        ImageView iv = new ImageView(this);
-        iv.setImageResource(icon);
-        iv.setColorFilter(Look.BG);
-        GradientDrawable g = new GradientDrawable();
-        g.setShape(GradientDrawable.OVAL);
-        g.setColor(colour);
-        iv.setBackground(g);
-        iv.setPadding(px(11), px(11), px(11), px(11));
-        a.addView(iv, new LinearLayout.LayoutParams(px(48), px(48)));
-        TextView t = Look.text(this, label, 13, Look.INK, true);
-        t.setPadding(0, px(8), 0, 0);
-        t.setGravity(Gravity.CENTER);
-        a.addView(t);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        lp.rightMargin = in.getChildCount() < 2 ? px(10) : 0;
-        in.addView(a, lp);
     }
 
     private void toast(String s) {

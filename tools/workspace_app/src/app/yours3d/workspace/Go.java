@@ -14,7 +14,7 @@ import android.widget.Toast;
 import java.util.Arrays;
 
 /** Home-screen shortcuts: a pinned work app (wake it if frozen, then open it), and the long-press menu of this app's
- *  icon (Freeze all, Wake all, Lock work). No screen of its own. Not open to other apps: only the home screen starts
+ *  icon (Lock work). No screen of its own. Not open to other apps: only the home screen starts
  *  it, on this app's behalf. */
 public final class Go extends Activity {
     static final String OPEN = "app.yours3d.workspace.OPEN", FREEZE = "app.yours3d.workspace.FREEZE",
@@ -72,10 +72,8 @@ public final class Go extends Activity {
         ShortcutManager sm = c.getSystemService(ShortcutManager.class);
         if (sm == null) return;
         try {
-            sm.setDynamicShortcuts(Arrays.asList(
-                item(c, "freeze", "Freeze all", R.drawable.ic_ice, FREEZE),
-                item(c, "wake", "Wake all", R.drawable.ic_sun, WAKE),
-                item(c, "lock", "Lock work", R.drawable.ic_lock, LOCK)));
+            // owner 2026-12-18: few apps, freezing is rare, so the icon menu only locks
+            sm.setDynamicShortcuts(Arrays.asList(item(c, "lock", "Lock work", R.drawable.ic_lock, LOCK)));
         } catch (RuntimeException ignored) { /* the home screen may not take shortcuts */ }
     }
 

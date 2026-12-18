@@ -13,7 +13,7 @@ Folders (environment variables of the same name):
 import argparse, os, re, secrets, shutil, subprocess, sys, zipfile
 from pathlib import Path
 
-VERSION_CODE, VERSION_NAME = 4, "1.3"          # raise BOTH for every APK he installs
+VERSION_CODE, VERSION_NAME = 5, "1.4"          # raise BOTH for every APK he installs
 MIN_SDK, TARGET_SDK, TOOLS = 28, 36, "36.0.0"
 PACKAGE = "app.yours3d.workspace"
 
@@ -114,7 +114,7 @@ def check(apk):
     results = {
         "signature valid (v3)": "(APK Signature Scheme v3): true" in sig,
         "package and version": f"name='{PACKAGE}' versionCode='{VERSION_CODE}' versionName='{VERSION_NAME}'" in badge,
-        "only RECEIVE_BOOT_COMPLETED (+ Android's own DYNAMIC_RECEIVER one)": [p for p in perms if not p.endswith("DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")] == ["android.permission.RECEIVE_BOOT_COMPLETED"],
+        "only boot, install-request and delete-request permissions (+ Android's own DYNAMIC_RECEIVER one)": [p for p in perms if not p.endswith("DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")] == ["android.permission.RECEIVE_BOOT_COMPLETED", "android.permission.REQUEST_DELETE_PACKAGES", "android.permission.REQUEST_INSTALL_PACKAGES"],
         "4 doors: Main, Freeze (re-checks the clock), Admin + Setup only Android may call": exported == {"Main": False, "Freeze": False, "Admin": True, "Setup": True},
         "not debuggable": "application-debuggable" not in badge,
     }

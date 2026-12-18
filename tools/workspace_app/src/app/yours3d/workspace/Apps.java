@@ -56,6 +56,7 @@ final class Apps {
         PackageManager pm = c.getPackageManager();
         DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
         Set<String> always = Freeze.always(c), frozen = Freeze.frozen(c);
+        boolean hours = Freeze.hoursOn(c);
         Map<String, App> by = new LinkedHashMap<>();
         for (ResolveInfo ri : launchers(c)) {
             ApplicationInfo ai = ri.activityInfo.applicationInfo;
@@ -67,7 +68,7 @@ final class Apps {
             a.system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
             a.onWork = onWork(c, dpm, ai, frozen);
             a.frozen = a.onWork && frozen.contains(a.pkg);
-            a.always = always.contains(a.pkg);
+            a.always = hours && always.contains(a.pkg);   // the mark only matters while work hours are on
             by.put(a.pkg, a);
         }
         List<App> out = new ArrayList<>(by.values());

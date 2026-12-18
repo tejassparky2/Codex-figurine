@@ -3996,3 +3996,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - tools/workspace_app/COMPARISON.md: table + sources. Shelter's code confirms freeze = setApplicationHidden (as our 1.2). Only ours has work hours/days, lock, measured battery.
 - Missing, most useful first: auto-freeze soon after screen off (delay), freeze all + lock, install APK button, groups, real uninstall, small privacy switches. Waiting for the owner's pick.
 - Owner, same evening: "I won't be using freezer much because i will only add handful of app whatsapp chrome and Instagram few so don't add freeze thing everywhere" -> freeze additions dropped (COMPARISON.md); no more freeze controls.
+
+## 2026-12-18 ~17:55 Yours3D Work 1.4: apps first, Install APK file, Uninstall (owner: "Yes apps first and add install apk and uninstall")
+- Work side opens on the app grid; + Add apps / Install APK file under it; Lock; Sharing; freeze parts folded into one closed "Freeze and work hours" card at the bottom. Icon menu only "Lock work"; always-on marks only while work hours are on.
+- Install = PackageInstaller session (Installer.java), Android confirms; first use needs "Install unknown apps" allowed, then tap again (Android drops that first try). Clears the work side's no_install_unknown_sources first (a fresh work side has it on).
+- Uninstall = PackageInstaller.uninstall from the work side: work copy + data gone, personal copy stays (tested). Older APK than the one on the phone -> INSTALL_FAILED_VERSION_DOWNGRADE, shown as a plain message.
+- Pretend-phone test passed, lint clean, 45 KB, C:\Android-build\out\Yours3DWork-1.4.apk. Screenshots show black when the work side is locked (Android blanks them): clear the test PIN first.
