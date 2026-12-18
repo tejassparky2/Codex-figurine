@@ -20,3 +20,5 @@ Measured from `base/fit.json`: only 306 mm² of the soles is within 0.6 mm of th
 - A base pocket of 2.5–3 mm cut from the 4 mm foot outline (feet4) gives side grip.
 
 See [[verify-before-declaring-done]] and [[print-tilt-face-up]].
+
+**Update 2026-12-19 (owner photo of printed black shoes with heel blocks):** "Fron now on don't make shoes like this let shoe be flat which helps to glue well not up down like this". The plane cut alone leaves Tripo's heel block + arch gap. From now on every shoe = ONE flat sole: fill the arch down to the floor inside the shoe outline, then cut (RULES 5.7b). Not yet in `pipeline/solecut.py` (open). Never tell him to sand ([[split-family6-way]]).
