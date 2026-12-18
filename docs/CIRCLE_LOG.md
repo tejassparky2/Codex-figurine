@@ -37,3 +37,4 @@ Earlier circles (144, up to 2026-12-15): `scripts/qa/circle_recall/` (zones.json
 
 Pictures marked "not saved" were not in the saved chat history; from now on every picture is saved the turn it arrives.
 | 2026-12-19 | saree couple groom wrist | bangle v3 = flat bar taller than the cuff, standing apart | "It looks off" | v4 rim: cuff height, half-round, against the cuff end | kada/owner_circle_bangle_v3_2026-12-19.jpg |
+| 2026-12-19 | saree couple groom wrist | cuff rim v4 clipped flat at top/side | "Looks half cut just follow his cloths gold round" | v5 rim = cuff ring outline + clearance, all round | kada/owner_circle_rim_v4_*.jpg |

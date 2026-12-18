@@ -37,3 +37,11 @@ Replaces the failed curved covers (../cover/README.md).
   1 m 5 s, 0 supports, verify PASS, check_ready PASS. v3 file in old/. Not fit-tested.
 - LESSON (owner circle): a cover jewel must match the HEIGHT and ROUNDNESS of the printed part it sits against; seen from the front it must
   never stick out above or below it. Check the front close-up against the neighbour's outline before sending.
+
+## v5 rim round the cuff (owner circled v4 top + side: "Looks half cut just follow his cloths gold round"; `owner_circle_rim_v4_*`)
+- v4 was clipped to a height box, so its top looked cut off. `build_rim2.py 0.65 0.45 0.7 0.15`: the printed gold cuff ring (largest gold
+  component near the wrist) projected along the arm, its C closed against the kurta and filled = inside; rim = that outline + 0.15 clearance,
+  0.7 thick, x -10.85..-9.75 (over the cuff end + 0.45 of the hand), open at the back; bottom-back tip trimmed (hook in l35). 1.1 x 6.3 x 12.6 mm,
+  0 figure vertices inside. `SareeCouple-GroomCuffRim-v5-U1-READY.3mf`: 3 copies, Silk Gold, 7 layers, 59 s, 0 supports, verify PASS;
+  check_ready FAIL only on its under-10-layers guard (part is 1.1 mm tall). v4 in old/. Not fit-tested.
+- LESSON: a cover ring must follow the neighbour's own outline all the way round; never clip it with a box.
