@@ -3943,3 +3943,7 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Part map vs approved on 4 orders mean 1.58 %. Vote/texture weight variants (--wa 2/3, --wb 0.5): no mean gain, defaults kept (docs/PARTMAP.md).
 - Round 1 -> approved changed only 0.01-0.31 % (head-zone edge strips). bare_edge.py: recall 19/19 on round 1, but flags the same spots on the approved files: not a gate.
 - Running: Opus worker = part map on semi-real jobs (docs/PARTMAP_SEMIREAL.md); Fable worker = auto reviewer + model comparison (docs/AUTO_REVIEW.md).
+
+### 2026-12-18 ~05:50: part map on SEMI-REAL orders (held-out, owner: "test it on semi realstic")
+- One default run each, prompts from the art: green saree 2.28 %, football 4.35 % (2.56 % without job decisions), Krishna 7.67 % (4.64 % without the green back panel + tilak). Saint run started (not scored when logged).
+- Pixar 1-3 % numbers are biased (those finals started from the part map); these are the first real held-out orders. Details + fast/slow fixes: docs/PARTMAP_SEMIREAL.md. Local: projects/_partmap/semireal/<job>/ (diff, analysis.json, r_*.png).

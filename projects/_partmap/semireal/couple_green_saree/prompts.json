@@ -1,0 +1,8 @@
+{"names": ["skin","black","white","gold","green","red"],
+ "labels": {
+  "skin": {"prompts": ["skin","face","hand","arm","neck","ear"]},
+  "black": {"prompts": ["black hair","eyebrow","black glasses"]},
+  "white": {"prompts": ["white kurta"]},
+  "gold": {"prompts": ["gold border","gold necklace","gold earring","gold bangle","gold shoe","gold ring"]},
+  "green": {"prompts": ["green saree","green dhoti","green stole","green bangle"]},
+  "red": {"prompts": ["orange blouse","orange saree border"]}}}

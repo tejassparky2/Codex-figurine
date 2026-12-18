@@ -1,0 +1,8 @@
+{"names": ["skin","black","white","gold","yellow","green"],
+ "labels": {
+  "skin": {"prompts": ["skin","face","hand","arm","foot","chest","neck","ear"]},
+  "black": {"prompts": ["black hair","beard","mustache","eyebrow"]},
+  "white": {"prompts": ["eye"]},
+  "gold": {"prompts": ["gold crown","gold flute","gold necklace","gold bangle","gold armband","gold anklet","gold earring","gold ring"]},
+  "yellow": {"prompts": ["yellow dhoti","yellow cloth"]},
+  "green": {"prompts": ["green stole","peacock feather","green bead necklace"]}}}

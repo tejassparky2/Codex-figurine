@@ -1,0 +1,7 @@
+{"names": ["skin","black","white","blue","orange"],
+ "labels": {
+  "skin": {"prompts": ["skin","face","hand","arm","leg","neck","ear"]},
+  "black": {"prompts": ["black hair","beard","eyebrow","black sunglasses"]},
+  "white": {"prompts": ["white shoe","yellow shoe","white soccer ball","teeth"]},
+  "blue": {"prompts": ["blue jersey","blue shorts","blue sock"]},
+  "orange": {"prompts": ["orange collar","orange stripe","red watch","black wristwatch"]}}}

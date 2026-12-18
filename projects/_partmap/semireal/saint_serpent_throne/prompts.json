@@ -1,0 +1,9 @@
+{"names": ["skin","orange","red","white","black","gold","brown"],
+ "labels": {
+  "skin": {"prompts": ["skin","face","hand","arm","chest","neck","ear"]},
+  "orange": {"prompts": ["orange robe","orange cloth","orange flower","orange stripe"]},
+  "red": {"prompts": ["red border","red cloth"]},
+  "white": {"prompts": ["white garland","white mark","white stripe"]},
+  "black": {"prompts": ["black snake","black cobra hood"]},
+  "gold": {"prompts": ["gold pot"]},
+  "brown": {"prompts": ["brown wooden seat","brown base"]}}}
