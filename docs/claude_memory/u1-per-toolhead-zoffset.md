@@ -34,3 +34,5 @@ If prints gap after this date, check the z_offset values first. New in it: Nozzl
 Motor Vibration Compensation (off until calibrated in Settings > Device Calibration).
 
 **2026-12-19 head-pick retries (heads 3+4) after 2.2.0:** log line "Failed to switch extruder, retrying" = the firmware's pogo-pin contact check on pick-up (retries up to 2 more times, so it succeeds on the 3rd). Started 12-18 ~04:00, ~32 h after the 12-16 update; clean before. Fixes users report: clean the 3 pogo pins on top of the head + the carriage contacts, grease the 3 magnetic points (Snapmaker grease), recalibrate pick/park position from the screen, belt tension. Count it with scripts/printer_status.py --toolchange.
+
+**2026-12-19 config check (read-only backup in ~/.config/yours3d/printer_cfg_backup/):** after 2.2.0 the four z_offsets read -0.05 / 0 / 0 / 0 again (the September -0.25 fix is gone; printer.cfg was replaced). Prints since 12-16 had no gap report, so left alone; if gaps appear, this is the first check. Do NOT run auto Z-offset calibration.

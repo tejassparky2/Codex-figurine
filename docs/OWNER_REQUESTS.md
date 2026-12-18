@@ -818,3 +818,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-19 "I don't want to tap won't the website send pause and finish times correctly itself without my tap?" / "The website should automatically update set alarms everything" -> Print alarm 3.9: key built in, no tap.
 - 2026-12-19 "Once the print starts the website sents start pause and finish time so only ask or send request few minutes before pause or finish to check if anything change constant asking is no need" -> Print alarm 3.10.
 - 2026-12-19 (relayed by the website session) do not ring when the U1 stops by itself to load filament after a swap (paused away from a planned pause) -> Print alarm 3.12.
+- 2026-12-19 (U1 head-pick retries after firmware 2.2.0): "Man that's why I should not update and wait atlest 2-3 week before doing"

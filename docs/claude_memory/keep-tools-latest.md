@@ -24,3 +24,5 @@ npm 12 moved the global prefix into the nvm folder and blocks install scripts: k
 configs point there) and pass `--allow-scripts=<pkg>`. OrcaSlicer 2.5.x packs presets into binary .opc, which
 breaks slice_cli/gate slicing; a portable 2.4.2 copy sits in C:\Users\tejas\tools\OrcaSlicer-2.4.2-cli. Changing the
 gate's slicer needs the owner's OK first. e3d stays on Python 3.13 until cupy + pymeshlab ship 3.15 wheels.
+
+**Exception (owner 2026-12-19):** printer firmware waits 2-3 weeks after release: [[printer-firmware-wait]].
