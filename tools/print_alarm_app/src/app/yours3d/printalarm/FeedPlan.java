@@ -114,6 +114,7 @@ final class FeedPlan {
 
     /** early: pauses he stopped before the printer got there; they ring again only once it really paused. */
     static String link(Print p, String site, Set<String> rung, Set<String> early, long now) {
+        if (ended(p)) return null; // v3.11: finished or cancelled: Feed.check rings or clears it
         StringBuilder b = new StringBuilder(LinkParser.PREFIX).append("plan?id=").append(enc(p.id));
         if (!p.name.isEmpty()) b.append("&job=").append(enc(p.name.replace('|', ' ').replace('#', ' ')));
         if (p.startedAt > 0 && p.startedAt <= now) b.append("&start=").append(p.startedAt);
@@ -160,6 +161,13 @@ final class FeedPlan {
     }
 
     static final long WINDOW_MS = 10 * 60_000L;
+
+    /** v3.11: the website keeps a finished print 15 min with live.status "finished", a cancelled one with "cancelled". */
+    static boolean finished(Print p) { return "finished".equals(p.status); }
+
+    static boolean cancelled(Print p) { return "cancelled".equals(p.status); }
+
+    static boolean ended(Print p) { return finished(p) || cancelled(p); }
 
     /** The printer is clearly not at this pause yet: printing (not paused) and more than LAYERS_BEHIND below its layer. */
     static boolean notThereYet(String status, int liveLayer, int pauseLayer) {

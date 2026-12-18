@@ -169,6 +169,15 @@ final class Feed {
         Map<String, FeedPlan.Print> seen = new HashMap<>();
         for (FeedPlan.Print print : prints) {
             seen.put(print.id, print);
+            Report.Target target = print.report == null ? null : Report.target(site, print.report);
+            if (target != null) Reports.remember(c, print.id, target); // his taps go back, also for a print with no alarm yet
+            if (FeedPlan.ended(print)) { // v3.11: the printer's own word: finished = the finish rings now, cancelled = quiet
+                try {
+                    if (FeedPlan.finished(print)) Alarms.finished(c, print.id, print.name, rang);
+                    else Alarms.left(c, print.id, rang, false);
+                } catch (SecurityException notAllowed) { /* the app's checks say what to switch on */ }
+                continue;
+            }
             String link = FeedPlan.link(print, site, rang, set(c, EARLY), now);
             List<AlarmBook.Entry> want = Collections.emptyList();
             if (link != null) {

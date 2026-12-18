@@ -536,6 +536,10 @@ public class Tests {
         end.layer = 600;
         ok(!FeedPlan.finishedForReal(end), "left at layer 600 of 900: cancelled, quiet");
 
+        // v3.11: the website says finished or cancelled itself
+        ok(FeedPlan.link(FeedPlan.read(String.format(boy, "cancelled", 300, NOW + HOUR)).get(0), "yours3dindia.com", none, NOW) == null, "cancelled: no alarms, even with pauses listed");
+        FeedPlan.Print fin = FeedPlan.read(String.format(boy, "finished", 900, NOW + HOUR)).get(0);
+        ok(FeedPlan.finished(fin) && FeedPlan.ended(fin) && FeedPlan.link(fin, "yours3dindia.com", none, NOW) == null, "finished: no new pause alarms");
         // v3.10: ask only near a pause or finish
         long M15 = 15 * MIN;
         eq(M15, FeedPlan.pace(false, false, false, 0, NOW), "nothing printing: every 15 min");

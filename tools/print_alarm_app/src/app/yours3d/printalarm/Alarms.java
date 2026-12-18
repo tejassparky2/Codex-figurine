@@ -78,6 +78,26 @@ final class Alarms {
         }
     }
 
+    /** v3.11: the printer says this print finished: its pauses go, its finish rings now (made if it had none). */
+    static void finished(Context c, String print, String name, java.util.Set<String> rang) {
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            long now = System.currentTimeMillis();
+            String id = print + AlarmBook.END;
+            AlarmBook.Change ch = b.left(print, rang, true, now);
+            if (b.get(id) == null && !rang.contains(id)) {
+                String job = name == null ? "" : name;
+                AlarmBook.Entry e = new AlarmBook.Entry(id, now + FeedPlan.RING_NOW_MS, (job.isEmpty() ? "Print" : job) + " finished.", Swap.end(job, 0), now);
+                b.set(e, now);
+                ch.set.add(e);
+            }
+            if (!ch.any()) return;
+            for (String gone : ch.gone) unclock(c, gone);
+            save(c, b);
+            for (AlarmBook.Entry e : ch.set) clock(c, e);
+        }
+    }
+
     /** v3.6: the print left the feed. */
     static void left(Context c, String print, java.util.Set<String> rang, boolean finishNow) {
         synchronized (Alarms.class) {

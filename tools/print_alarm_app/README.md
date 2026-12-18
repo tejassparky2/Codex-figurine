@@ -112,6 +112,13 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   every 5 min while a pause waits for him, plus the look just before it rings. Saving battery: 30 min / 3 min /
   10 min. ~70 looks for a 10 h print with 2 pauses instead of ~600. Live site on the pretend phone: finish 1:40 AM,
   next look 15 min later; 0 crashes.
+- Finished / cancelled from the printer (v3.11): the website's new bridge (live printer events, deployed 2026-12-19
+  00:34 IST) keeps a finished print 15 min with live.status "finished" (pauses [], finish null) and a cancelled
+  one with "cancelled". Finished: its pauses go and its finish rings at once (made if it had no finish alarm, text
+  "<name> finished."), never twice. Cancelled: its alarms go, quietly. The print's report key is kept from every
+  feed read, so Stop on any of its alarms reaches the website. Pretend phone with a fake feed: Boy (finish alarm in
+  40 min) and Mom (no finish alarm) finished -> both rang at once; Dad cancelled -> his pause alarm gone; Stop
+  posted; the next read while still "finished" did not ring again; 0 crashes.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).
