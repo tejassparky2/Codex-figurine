@@ -3962,3 +3962,9 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - Semi-real (Opus worker, docs/PARTMAP_SEMIREAL.md): saree 2.28 %, football 4.35 %, krishna 7.67 % (2.6 / 4.6 % without colours the art does not show). Bodies yes, faces no.
 - Piece vote: best mean 2.93 -> 2.87 % but every setting worsens a job (saree +0.25): not kept. bare_edge --fix on all round-1 findings: further from approved (144 -> 166, 51 -> 55 mm2): not kept.
 - Owner: front + back (4 sides when the pose holds) ChatGPT views before Tripo -> multiview Tripo + colour answers for hidden parts; test on the next order.
+
+### 2026-12-18 ~06:10: night wrap-up, PC shut down on the owner's request
+- Done tonight: part map 1.9x faster (ec07f48); tuning, piece vote and auto bare-edge repair gave no gain (docs/PARTMAP.md); semi-real part map 2.3 / 4.4 / 7.7 %, saint 14.6 % (not broken down yet; analyse.py + render.py in projects/_partmap/semireal/, row still missing in docs/PARTMAP_SEMIREAL.md); auto reviewer = shortlist, not gate (docs/AUTO_REVIEW.md, Opus judge best).
+- ChatGPT vs Gemini multi-view on Krishna: Gemini holds the pose, ChatGPT obeys flat colours -> next order: Gemini views, then ChatGPT flat colour map, owner approves before Tripo.
+- Website (print-queue API, read): every order has READY files except clock #47 (waiting for the customer). Stale: couple bust #42 "Groom and bride" row (owner asked which; not changed), saree bride times 5 s apart.
+- Open: saint part-map breakdown; remove/mark the old #42 row after the owner says.
