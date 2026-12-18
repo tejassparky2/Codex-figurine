@@ -19,6 +19,7 @@ def run(name, cmd, out):
     t = time.time(); r = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, encoding="utf-8", errors="replace")
     txt = r.stdout + r.stderr; (out / f"{name}.log").write_text(txt, encoding="utf-8")
     ok = r.returncode == 0 and "FAIL" not in txt.split("RESULT")[-1].upper().replace("FAILING", "").replace("0 FAIL", "") if not name.startswith(("support_touch", "glue_fit", "joint_path")) else r.returncode == 0
+    if "STOPPED: free memory" in txt: txt += "\nRESULT: NOT TESTED (memory guard stopped it; close other programs and run again)"
     return name, ok, time.time() - t, txt
 
 
@@ -40,10 +41,11 @@ def main():
     out = Path(a.out); sl = out / "slice"; sl.mkdir(parents=True, exist_ok=True); t0 = time.time(); res = []
     first = [("verify_3mf", [PY, S / "verify_3mf.py", a.ready]),
              ("check_ready", [PY, S / "check_ready.py", a.ready, *(["--expect", *a.expect] if a.expect else []), "--out", sl])]
+    # the partner stays, this part is moved out of its seat in every direction; run ONE AT A TIME after the slice (2026-12-18: two of them
+    # beside the Orca slice took the PC under 1.5 GB free and the memory guard stopped both)
+    last = [(f"joint_path {Path(q).stem}", [PY, S / "qa/joint_path.py", q, a.npz, "--max-gb", 3, "--out", out / f"joint_{Path(q).stem}"]) for q in a.glue_with]
     if a.glue_with:
         first.append(("glue_fit", [PY, S / "qa/glue_fit.py", a.npz, *a.glue_with, "--pairs", "--clearance", a.clearance, "--json", out / "glue_fit.json"]))
-        for q in a.glue_with:     # the partner stays, this part is moved out of its seat in every direction
-            first.append((f"joint_path {Path(q).stem}", [PY, S / "qa/joint_path.py", q, a.npz, "--max-gb", 3, "--out", out / f"joint_{Path(q).stem}"]))
     elif not a.not_split and split_part(a.npz):
         res.append(("glue", False, 0.0, "FAIL glue: not tested. This part has glue faces (a split model): give --glue-with PARTNER.npz ... "
                                          "(RULES 5.14 / 5.14c), or --not-split with the reason in the print notes."))
@@ -55,7 +57,8 @@ def main():
             jobs.append(("support_touch", [PY, S / "qa/support_touch.py", a.npz, g, a.tilt, *sum((["--box", b] for b in a.touch_box), [])]))
             if a.heads: jobs.append(("readback", [PY, S / "qa/readback.py", a.ready, a.npz, "--tilt", a.tilt, "--heads", a.heads, "--as", a.al]))
         res += list(ex.map(lambda c: run(*c, out), jobs))
-    keep = ("RESULT", "PASS", "FAIL", "pause", "PAUSE", "printing time", "filament used", "face mm2", "touched", "wrong colour", "supports:", "layers ", "way out", "free directions", "overlap", "p95", "result")
+    for c in last: res.append(run(*c, out))
+    keep = ("RESULT", "PASS", "FAIL", "pause", "PAUSE", "printing time", "filament used", "face mm2", "touched", "wrong colour", "supports:", "layers ", "way out", "free directions", "NOT TESTED", "overlap", "p95", "result")
     for n, ok, dt, txt in res:
         print(f"== {n:14s} {'PASS' if ok else 'FAIL'}  {dt:5.0f} s")
         for ln in txt.splitlines():

@@ -1,3 +1,11 @@
+*** v4 (2026-12-18 evening): DAD and GIRL remade so every joint slides together with NO sanding (owner: "I don't want to do sanding").
+    Use Family4-Dad-...-READY-v4.3mf and Family4-Girl-...-READY-v4.3mf.  Boy (printing) and Mom stay v3.
+    Hooks of 0.2-0.3 mm cut off the hidden glue faces of dad (at boy + mom) and girl (at mom); glue room now 0.26-0.33 mm (family of 6 glued smoothly with 0.27-0.81).
+    Way-in test: boy->dad 4 free ways, dad->mom 11, girl->mom 1; exact test with 0.1 mm print error PASS on all 3; nothing changed from the front.
+    DAD v4  7 h 47 (slicer), layer 305 (about 3 h 08): Silver out, Black in.   GIRL v4  5 h 12, layer 163 (about 1 h 20): Pink out, Black in.
+    All checks PASS on both: verify, check_ready (0.16, pause in place), fragile gate, supports on faces, glue_fit, joint_path, joint_exact.
+    Push-in sides: boy onto dad from dad's right, slightly up; dad into mom from behind-right; girl into mom from her front-right.
+
 *** v3 files, 2026-12-18 00:xx: faces approved by the owner ("Colors ok make print file of family of 4").  The v1-HOLD and v2-HOLD files are old: do not print them. ***
 Times below are REAL times (slicer corrected with scripts/pause_time.py, from one measured print).
 
