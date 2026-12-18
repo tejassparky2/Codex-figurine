@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BAMBU = r"C:\Program Files\Bambu Studio\bambu-studio.exe"
 PROF = ROOT / "projects" / "pet_kylo_poodle" / "base" / "A1"
-SET = {"wall_generator": "arachne", "detect_thin_wall": "1"}
+SET = {"wall_generator": "arachne", "detect_thin_wall": "1", "wall_loops": "3"}   # 3 walls: owner 2026-12-18
 src, dst, work, cols = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), [a for a in sys.argv[4:] if "=" not in a]
 SET.update(a.split("=", 1) for a in sys.argv[4:] if "=" in a)
 work.mkdir(parents=True, exist_ok=True)
@@ -46,6 +46,20 @@ def flush_mm3(a, b):
 
 
 FLUSH = [str(flush_mm3(a, b)) for a in cols for b in cols]
+
+
+def system_diff(proc):
+    """Keys of our process that differ from Bambu's system preset it inherits.  Bambu Studio RESETS every key that is not
+    listed in different_settings_to_system when it opens the project (owner 2026-12-18 saw 2 walls in a 3-wall file;
+    infill 10 % crosshatch fell back to 15 % grid too)."""
+    pdir = Path(BAMBU).parent / "resources" / "profiles" / "BBL" / "process"
+    def load(n):
+        d = json.load(open(pdir / f"{n}.json", encoding="utf8")); b = load(d["inherits"]) if d.get("inherits") else {}
+        b.update(d); return b
+    try: s = load(proc["inherits"])
+    except Exception as e: print("WARN no system preset to compare:", e); return set()
+    skip = {"name", "inherits", "from", "setting_id", "instantiation", "print_settings_id", "version", "type", "compatible_printers", "is_custom_defined"}
+    return {k for k, v in proc.items() if k not in skip and k in s and s[k] != v}
 def run(args, out):
     (work / out).mkdir(exist_ok=True)
     r = subprocess.run([BAMBU, "--slice", "0", "--outputdir", out] + args, cwd=work, capture_output=True, text=True, timeout=1500)
@@ -60,7 +74,7 @@ with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zo:
         b = zi.read(it.filename)
         if it.filename == "Metadata/project_settings.config":
             c = json.loads(b); c["filament_colour"] = cols; c.update(SET); c["flush_volumes_matrix"] = FLUSH; c["flush_multiplier"] = ["1"]
-            d = c["different_settings_to_system"]; k = set(filter(None, d[0].split(";"))) | set(SET) | {"layer_height"}
+            d = c["different_settings_to_system"]; k = set(filter(None, d[0].split(";"))) | set(SET) | {"layer_height"} | system_diff(p)
             d[0] = ";".join(sorted(k)); b = json.dumps(c, indent=4).encode()
         zo.writestr(it, b)
 shutil.copy(dst, work / "deliver.3mf")
