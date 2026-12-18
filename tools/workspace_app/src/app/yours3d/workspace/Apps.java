@@ -33,7 +33,9 @@ final class Apps {
             PackageManager.MATCH_UNINSTALLED_PACKAGES | PackageManager.MATCH_DISABLED_COMPONENTS);
     }
 
-    private static boolean onWork(Context c, DevicePolicyManager dpm, ApplicationInfo ai) {
+    /** Frozen apps are hidden but still on the work side. */
+    private static boolean onWork(Context c, DevicePolicyManager dpm, ApplicationInfo ai, Set<String> frozen) {
+        if ((ai.flags & ApplicationInfo.FLAG_INSTALLED) != 0 && ai.enabled && frozen.contains(ai.packageName)) return true;
         boolean hidden = false;
         try { hidden = dpm.isApplicationHidden(Policy.admin(c), ai.packageName); } catch (RuntimeException ignored) { /* unknown */ }
         return (ai.flags & ApplicationInfo.FLAG_INSTALLED) != 0 && ai.enabled && !hidden;
@@ -42,10 +44,10 @@ final class Apps {
     /** Package names of the apps on the work side (frozen ones included). */
     static Set<String> onWork(Context c) {
         DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
-        Set<String> out = new HashSet<>();
+        Set<String> out = new HashSet<>(), frozen = Freeze.frozen(c);
         for (ResolveInfo ri : launchers(c)) {
             ApplicationInfo ai = ri.activityInfo.applicationInfo;
-            if (!ai.packageName.equals(c.getPackageName()) && onWork(c, dpm, ai)) out.add(ai.packageName);
+            if (!ai.packageName.equals(c.getPackageName()) && onWork(c, dpm, ai, frozen)) out.add(ai.packageName);
         }
         return out;
     }
@@ -53,7 +55,7 @@ final class Apps {
     static List<App> all(Context c) {
         PackageManager pm = c.getPackageManager();
         DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
-        Set<String> always = Freeze.always(c);
+        Set<String> always = Freeze.always(c), frozen = Freeze.frozen(c);
         Map<String, App> by = new LinkedHashMap<>();
         for (ResolveInfo ri : launchers(c)) {
             ApplicationInfo ai = ri.activityInfo.applicationInfo;
@@ -63,8 +65,8 @@ final class Apps {
             a.label = String.valueOf(ai.loadLabel(pm));
             a.icon = ai.loadIcon(pm);
             a.system = (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0;
-            a.onWork = onWork(c, dpm, ai);
-            a.frozen = a.onWork && Freeze.isFrozen(c, a.pkg);
+            a.onWork = onWork(c, dpm, ai, frozen);
+            a.frozen = a.onWork && frozen.contains(a.pkg);
             a.always = always.contains(a.pkg);
             by.put(a.pkg, a);
         }
@@ -93,6 +95,7 @@ final class Apps {
         DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
         try {
             dpm.setApplicationHidden(Policy.admin(c), a.pkg, true);
+            Freeze.forget(c, a.pkg);
             return a.label + " taken off the work side";
         } catch (RuntimeException e) {
             return a.label + ": " + e.getMessage();

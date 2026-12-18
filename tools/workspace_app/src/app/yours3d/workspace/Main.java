@@ -135,7 +135,8 @@ public final class Main extends Activity {
             try { startActivity(new Intent(DevicePolicyManager.ACTION_SET_NEW_PASSWORD)); }
             catch (RuntimeException e) { toast("Not on this phone: " + e.getMessage()); }
         });
-        small("Frozen apps: greyed icon, cannot run, no notifications; data and accounts are kept.");
+        small("Frozen apps cannot run at all, so they use no battery: no alarms, syncs or messages wake them. Their icon goes "
+            + "away until you unfreeze them here; data and accounts are kept.");
         LinearLayout two = new LinearLayout(this);
         box.addView(two);
         button(two, "Freeze all", v -> freezeAll(true));
@@ -185,12 +186,14 @@ public final class Main extends Activity {
             final List<Apps.App> a = Apps.all(this);
             runOnUiThread(() -> { apps = a; fill(); });
         }).start();
-        Freeze.tick(this, null);     // only reschedules / unfreezes; freezing happens at the clock or the switch
+        // only reschedules / unfreezes; freezing happens at the clock or the switch. Off the main thread with the list.
+        new Thread(() -> Freeze.tick(this, null)).start();
     }
 
     private void freezeAll(boolean frozen) {
         Set<String> s = Apps.onWork(this);
         if (frozen) s.removeAll(Freeze.always(this));
+        else s.retainAll(Freeze.frozen(this));
         Set<String> refused = Freeze.set(this, s, frozen);
         toast((frozen ? "Frozen " : "Unfrozen ") + (s.size() - refused.size()) + " apps"
             + (refused.isEmpty() ? "" : "; Android keeps " + refused.size() + " running"));
@@ -246,7 +249,7 @@ public final class Main extends Activity {
 
     private void menu(final Apps.App a) {
         String[] items = {
-            a.frozen ? "Unfreeze" : "Freeze",
+            a.frozen ? "Unfreeze" : Freeze.PRINT_ALARM.equals(a.pkg) ? "Freeze (its pause alarms are deleted)" : "Freeze",
             a.always ? "Not always on" : "Always on (never frozen by work hours)",
             "Take off the work side",
         };

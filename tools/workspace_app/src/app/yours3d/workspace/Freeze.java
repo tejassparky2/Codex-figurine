@@ -12,7 +12,11 @@ import java.util.Calendar;
 import java.util.HashSet;
 import java.util.Set;
 
-/** Freeze = Android "suspends" the app: greyed icon, cannot run, no notifications, data kept (Island/Shelter "freeze").
+/** Freeze = the app is hidden on the work side (Island/Shelter "freeze"): it cannot run at all, so no alarms, jobs,
+ *  syncs or pushes wake it; its icon goes away until it is unfrozen here; data and accounts are kept.
+ *  v1.1 froze by "suspending" (grey icon). Measured on the pretend phone 2026-12-18: a suspended work app still woke at its
+ *  alarm and ran (only its screen and notification were blocked), so it saved no battery. Apps v1.1 suspended are
+ *  moved to the hidden freeze by migrate().
  *  Work hours = every work app frozen outside the hours, except the "always on" ones (the print alarm, so pause
  *  alarms still ring at night); Shelter's auto-freeze, but on a clock. Only the apps the clock froze are unfrozen
  *  in the morning: an app he froze by hand stays frozen. */
@@ -23,22 +27,49 @@ public final class Freeze extends BroadcastReceiver {
         return c.getSharedPreferences("work", Context.MODE_PRIVATE);
     }
 
-    static boolean isFrozen(Context c, String pkg) {
-        DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
-        try { return dpm.isPackageSuspended(Policy.admin(c), pkg); } catch (Exception e) { return false; }
+    static Set<String> frozen(Context c) {
+        return new HashSet<>(prefs(c).getStringSet("frozen", new HashSet<String>()));
     }
 
-    /** Returns the apps Android refused to freeze (system apps it protects). */
+    static boolean isFrozen(Context c, String pkg) {
+        return frozen(c).contains(pkg);
+    }
+
+    /** Returns the apps Android refused to freeze (apps it protects). */
     static Set<String> set(Context c, Set<String> pkgs, boolean frozen) {
         DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
-        Set<String> refused = new HashSet<>();
-        if (pkgs.isEmpty()) return refused;
-        try {
-            for (String p : dpm.setPackagesSuspended(Policy.admin(c), pkgs.toArray(new String[0]), frozen)) refused.add(p);
-        } catch (RuntimeException e) {
-            refused.addAll(pkgs);
+        Set<String> refused = new HashSet<>(), all = frozen(c);
+        for (String p : pkgs) {
+            boolean ok;
+            try { ok = dpm.setApplicationHidden(Policy.admin(c), p, frozen) || dpm.isApplicationHidden(Policy.admin(c), p) == frozen; }
+            catch (RuntimeException e) { ok = false; }
+            if (!ok) refused.add(p);
+            else if (frozen) all.add(p);
+            else all.remove(p);
         }
+        prefs(c).edit().putStringSet("frozen", all).apply();
         return refused;
+    }
+
+    /** Taken off the work side: no longer counted as frozen. */
+    static void forget(Context c, String pkg) {
+        Set<String> all = frozen(c);
+        if (all.remove(pkg)) prefs(c).edit().putStringSet("frozen", all).apply();
+    }
+
+    /** Once, after the update from v1.1: its grey (suspended) apps become hidden-frozen. */
+    static void migrate(Context c, Set<String> workApps) {
+        if (prefs(c).getBoolean("migrated12", false) || workApps == null || !Policy.isWorkSide(c)) return;
+        DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
+        Set<String> was = new HashSet<>();
+        for (String p : workApps) {
+            try { if (dpm.isPackageSuspended(Policy.admin(c), p)) was.add(p); } catch (Exception ignored) { /* not ours */ }
+        }
+        if (!was.isEmpty()) {
+            try { dpm.setPackagesSuspended(Policy.admin(c), was.toArray(new String[0]), false); } catch (RuntimeException ignored) { /* stays grey */ }
+            set(c, was, true);
+        }
+        prefs(c).edit().putBoolean("migrated12", true).apply();
     }
 
     static Set<String> always(Context c) {
@@ -67,6 +98,7 @@ public final class Freeze extends BroadcastReceiver {
     /** Bring the apps in line with the clock, then wake again at the next start or end. */
     static void tick(Context c, Set<String> workApps) {
         if (!Policy.isWorkSide(c)) return;
+        migrate(c, workApps);
         SharedPreferences p = prefs(c);
         Set<String> byClock = new HashSet<>(p.getStringSet("byClock", new HashSet<String>()));
         if (hoursOn(c) && !insideHours(c, Calendar.getInstance())) {
@@ -77,6 +109,7 @@ public final class Freeze extends BroadcastReceiver {
                 byClock.addAll(todo);
             }
         } else {
+            byClock.retainAll(frozen(c));   // ones he unfroze or took off by hand in the night
             set(c, byClock, false);
             byClock.clear();
         }
@@ -100,15 +133,17 @@ public final class Freeze extends BroadcastReceiver {
             if (t.getTimeInMillis() <= System.currentTimeMillis()) t.add(Calendar.DAY_OF_MONTH, 1);
             next = Math.min(next, t.getTimeInMillis());
         }
-        // a window, not an exact alarm: needs no permission; a minute or two late is fine for this
+        // a window, not an exact alarm: needs no permission; a minute or two late is fine for this. Two wake-ups a day.
         am.setWindow(AlarmManager.RTC_WAKEUP, next, 2 * 60 * 1000L, pi);
     }
 
-    /** The clock alarm, and the work side starting (phone restart, or the work side switched back on). */
+    /** The clock alarm; the work side starting (phone restart, or the work side switched back on); the clock or time
+     *  zone changed; this app updated. Each runs once and ends: nothing stays running. */
     @Override
     public void onReceive(Context c, Intent i) {
         String act = i.getAction();
-        if (act != null && !Intent.ACTION_BOOT_COMPLETED.equals(act)) return;
+        if (act != null && !Intent.ACTION_BOOT_COMPLETED.equals(act) && !Intent.ACTION_TIME_CHANGED.equals(act)
+                && !Intent.ACTION_TIMEZONE_CHANGED.equals(act) && !Intent.ACTION_MY_PACKAGE_REPLACED.equals(act)) return;
         tick(c, Apps.onWork(c));
     }
 }

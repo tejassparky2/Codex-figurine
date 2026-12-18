@@ -3981,3 +3981,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 ## 2026-12-18 ~15:45 Print alarm app v3.4: Stop = swapped and printing again
 - Owner: "when I press stop it means 2 things it's swapped and print resumed". Stop now closes the ring and moves later pauses by the time since the pause (AlarmBook.swapped); the website marks the pause Continued. Later is unchanged. 202 checks, lint, APK checks pass. APK PrintAlarm-3.4.apk.
 - 2026-12-18 Yours3D Work app (tools/workspace_app): our own work-profile admin (DPC) so nothing he needs is locked (copy/paste, share + open files both ways, APK installs, accounts). Same build chain as the print alarm app, own key ~/Documents/workspace-app-key. v1.0: lint no issues, signature v3, no permissions, Admin+Setup only callable with BIND_DEVICE_ADMIN. NOT run on a phone yet: he must remove the Island/Shelter profile first (one work profile per phone). OPEN: his first-run result.
+
+## 2026-12-18 ~17:10 Yours3D Work v1.2: battery (owner: "Also check for battery usage and optimization"; handed over from the figurines session)
+- Measured with a real work profile on the pretend phone: v1.1's freeze (suspend) saved no battery: the frozen app still woke at its alarm and ran.
+- v1.2 freezes by hiding (as Island/Shelter): alarms deleted, no wake-up; v1.1-frozen apps move over by themselves on update. The app itself: 2 wake-ups a day with work hours, 10 ms CPU / 5 min screen off.
+- Also re-checks the clock after a clock/time-zone change and an update. NOT yet run on the owner's Samsung (he must remove the Island/Shelter work profile first).
