@@ -1,0 +1,14 @@
+"""Beach couple base + its plaque + a reprint of the kurta boy plaque on ONE A1 plate (owner 2026-12-19: "Let's reprint
+krutha boy base plaque it's mix red black white Let's print with next base together"). Slots: 1 black, 2 white, 3 red."""
+import sys, numpy as np
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[4]; sys.path.insert(0, str(ROOT / "scripts")); import mesh3mf
+b = mesh3mf.read_3mf(ROOT / "projects/beach_couple_wave/base/BeachCouple-base-flat-top-U1.3mf").meshes
+k = mesh3mf.read_3mf(ROOT / "projects/kurta_boy_pixar/base_36/KurtaBoy-base-U1.3mf").meshes
+objs, off = [], []
+for m, (x, y) in ((b[0], (128, 166)), (b[1], (128, 106)), (k[1], (128, 82))):
+    v = np.asarray(m.vertices, float); f = np.asarray(m.triangles); pc = list(m.paint_codes) if m.paint_codes is not None and len(m.paint_codes) else [""] * len(f)
+    v = v - [(v[:, 0].max() + v[:, 0].min()) / 2, (v[:, 1].max() + v[:, 1].min()) / 2, v[:, 2].min()]
+    objs.append((v, f, pc)); off.append((x, y))
+    print(m.name, len(f), np.ptp(v, 0).round(1), "at", (x, y))
+mesh3mf.write_bambu_project(sys.argv[1], objs, ["#0E0E10", "#FFFFFF", "#BB1D11"], offsets=off, name="BeachBase-KurtaPlaque")
