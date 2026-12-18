@@ -393,6 +393,18 @@ public class Tests {
         b.set(alarm("_test", NOW, "t"), NOW);
         b.later("_test");
         ok(b.get("_test") == null, "a test leaves nothing behind");
+        // Stop = swapped and printing again (owner 2026-12-18): nothing waits, later pauses move.
+        AlarmBook g = new AlarmBook();
+        g.plan(l.id, good(p + "&p2=" + (NOW + 3 * HOUR) + "%7CBlack%7CWhite&end=" + (NOW + 5 * HOUR)).alarms, NOW);
+        g.fired("saint/saint/1", NOW + HOUR);
+        eq(4 * MIN, g.swapped("saint/saint/1", NOW + HOUR + 4 * MIN), "Stop after 4 min");
+        ok(g.waiting().isEmpty() && g.get("saint/saint/1") == null, "Stop: nothing waits");
+        ok(g.get("saint/saint/2").at == NOW + 3 * HOUR + 4 * MIN && g.get("saint/saint/done").at == NOW + 5 * HOUR + 4 * MIN, "Stop: the next pause and the finish move by 4 min");
+        g.fired("saint/saint/done", NOW + 5 * HOUR + 4 * MIN);
+        eq(0L, g.swapped("saint/saint/done", NOW + 6 * HOUR), "Stop on a finish");
+        ok(g.get("saint/saint/done") == null && g.waiting().isEmpty(), "a finish goes to Done");
+        eq(0L, g.swapped("gone", NOW), "an unknown alarm");
+
         AlarmBook w = new AlarmBook();
         w.set(alarm("k/f/1", NOW, "Red to Black"), NOW);
         w.stop("k/f/1");

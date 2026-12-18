@@ -156,6 +156,18 @@ final class AlarmBook {
         else e.waiting = true;
     }
 
+    /**
+     * The owner pressed Stop on the ring: he has swapped and the print runs again (owner 2026-12-18: "when I
+     * press stop it means 2 things it's swapped and print resumed"). Later pauses move by the time since the
+     * pause. A finish just goes to Done. Returns the time it waited.
+     */
+    long swapped(String id, long now) {
+        Entry e = entries.get(id);
+        if (e == null) return 0;
+        stop(id);
+        return e.isEnd() || id.equals(TEST_ID) ? 0 : resumed(id, now);
+    }
+
     /** The owner pressed Later: quiet, he is out. The printer waits; a finish waits too, for Done. */
     void later(String id) {
         Entry e = entries.get(id);

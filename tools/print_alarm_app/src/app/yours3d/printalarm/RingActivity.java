@@ -18,8 +18,8 @@ import android.widget.Toast;
 
 /**
  * The full screen over the lock screen, in the two filament colours: take out this, put in that.
- * First it rings (Stop, Later, Snooze). After Stop or Later it counts how long the printer waits (Printing again,
- * or Done for a finish left for later). Stop, Later, Printing again and Done go to the website too (v3.3).
+ * First it rings (Stop, Later, Snooze). Stop = swapped and printing again (owner 2026-12-18), so the screen closes.
+ * After Later (or when nobody answered) it counts how long the printer waits (Printing again, or Done for a finish). Stop, Later, Printing again and Done go to the website too (v3.3).
  */
 public class RingActivity extends Activity {
     static final String WAITING_ID = "waiting";
@@ -80,11 +80,15 @@ public class RingActivity extends Activity {
         RingService.screenOpen(false);
     }
 
-    /** Stop: he swaps now. Later: he is out and does it when he is back. */
+    /** Stop: swapped, the print runs again. Later: he is out and does it when he is back. */
     private void stop(boolean later) {
         waitingId = RingService.ringing.isEmpty() ? null : RingService.ringing.get(0).id;
-        if (later) RingService.laterAll(this);
-        else RingService.stopAll(this);
+        if (later) {
+            RingService.laterAll(this);
+        } else {
+            long waited = RingService.stopAll(this);
+            if (waited >= 60_000) Toast.makeText(this, getString(R.string.later_moved, When.about(waited)), Toast.LENGTH_LONG).show();
+        }
         show();
     }
 

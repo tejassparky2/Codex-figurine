@@ -87,18 +87,21 @@ final class Alarms {
         RingService.drop(id);
     }
 
-    /** He pressed Stop: he is at the printer now. The website hears it too (v3.3). */
-    static void stop(Context c, String id) {
+    /** He pressed Stop: swapped and printing again, so later pauses move. The website hears it too (v3.3). Returns the wait. */
+    static long stop(Context c, String id) {
         boolean known;
+        long waited;
         synchronized (Alarms.class) {
             AlarmBook b = book(c);
             known = b.get(id) != null;
-            b.stop(id);
+            waited = b.swapped(id, System.currentTimeMillis());
             manager(c).cancel(pending(c, id));
             save(c, b);
+            clockAll(c, b);
         }
         RingService.drop(id);
         if (known) Reports.tell(c, id, Report.event(false, false, id.endsWith(AlarmBook.END)));
+        return waited;
     }
 
     /** He pressed Later: he is out and does it when he is back. The website hears it too. */

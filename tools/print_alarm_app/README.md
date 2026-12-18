@@ -39,7 +39,8 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
 - The page cannot know whether an alarm was set. When a pause moves, offer the button again with the same ids.
 - v3.3 reports his taps (owner 2026-12-18: "i only do in print alarm not in website so take input from it"):
   `POST https://<site>/api/print-alarm {"id":"saint/figure/1","event":"stop","at":<ms>,"key":"..."}`. Events: `stop`
-  (he swaps now; on a finish: takes it off, the website marks it printed), `later` (he is out, does it when back),
+  (swapped and printing again, owner 2026-12-18: "it means 2 things it's swapped and print resumed"; the website marks
+  the pause Continued; on a finish: taken off, the website marks it printed), `later` (he is out, does it when back),
   `again` (Printing again = Continued on the website), `done` (Done after Later on a finish = Printed). Snooze and a
   missed alarm send nothing. No network or 5xx/429: the tap waits (3 days at most, oldest first) and Android's job
   scheduler sends it when there is a network, also after a restart. 2xx and other 4xx: done.
@@ -53,7 +54,9 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
 - Rings at the time: full screen over the lock screen in the two filament colours ("Take out Red", "Put in Black",
   "Layer 397"), sound (Beacon, Bells, Siren, or his own song, file or phone ringtone), vibration, and a voice that says the swap (can be switched off). Stop,
   Later (v3.3: out, will swap later), Snooze 5 min. Alarm volume at least 80 % while it rings, put back after. Soft during a call.
-- After Stop: "Printer waiting 04:12". **Printing again** moves the later pauses of that print by the waiting time.
+- Stop (since v3.3) = swapped and printing again: the screen closes and the later pauses of that print move by the time
+  since the pause ("Later pauses moved by 4 min").
+- Not answered (missed): "Printer waiting 04:12". **Printing again** moves the later pauses of that print by the waiting time.
   Forgotten: the card closes when the next pause of that print rings, or after 12 h; nothing moves.
 - After Later (v3.3): "Swap later 01:12" and Printing again, also on the home screen. On a finish: "Take it off later" and Done.
 - Print finished (`/done`): green screen with its text. After Stop it goes to Done, no "Printer waiting". "Printing again" moves it too.
