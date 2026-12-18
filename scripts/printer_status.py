@@ -20,8 +20,23 @@ def status():
     return json.load(urllib.request.urlopen(q, timeout=8))["result"]["status"]
 
 
+def toolchange_health(n=1000):
+    """Tool-change retries in the printer's last n console lines (owner 2026-12-19: heads 3 and 4 picked, parked and picked again
+    3 times). Klipper names: extruder = head 1, extruder1 = head 2, extruder2 = head 3, extruder3 = head 4."""
+    import re
+    r = json.load(urllib.request.urlopen(url() + f"/server/gcode_store?count={n}", timeout=10))["result"]["gcode_store"]
+    msgs = [(e["time"], e["message"]) for e in r]; t0 = msgs[0][0] if msgs else time.time()
+    head = lambda e: {"extruder": 1, "extruder1": 2, "extruder2": 3, "extruder3": 4}.get(e, e)
+    picks, fails, cur = {}, {}, None
+    for _, m in msgs:
+        g = re.search(r"pick (extruder\d?) !!!", m)
+        if g: cur = head(g.group(1)); picks[cur] = picks.get(cur, 0) + 1
+        if "Failed to switch extruder" in m and cur: fails[cur] = fails.get(cur, 0) + 1
+    return {"minutes_covered": round((time.time() - t0) / 60, 1), "picks_per_head": picks, "failed_picks_per_head": fails}
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--gcode"); ap.add_argument("--json", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--gcode"); ap.add_argument("--json", action="store_true"); ap.add_argument("--toolchange", action="store_true", help="count tool-change retries per head"); a = ap.parse_args()
     s = status(); p = s["print_stats"]; info = p.get("info") or {}; L = info.get("current_layer"); now = datetime.now()
     out = {"file": p.get("filename"), "state": p.get("state"), "paused": s["pause_resume"]["is_paused"], "layer": L, "layers": info.get("total_layer"),
            "progress": round(s["virtual_sdcard"]["progress"], 3), "printing_min": round(p.get("print_duration", 0) / 60, 1), "since_start_min": round(p.get("total_duration", 0) / 60, 1)}
@@ -29,6 +44,7 @@ def main():
         lay, stops, tot = PT.read(a.gcode); m0 = lay[L][0]
         out["next_pauses"] = [{"layer": z, "in_min": round(lay[z][0] - m0), "clock": (now + timedelta(minutes=lay[z][0] - m0)).strftime("%H:%M")} for z in stops if z > L]
         out["end"] = {"in_min": round(tot - m0), "clock": (now + timedelta(minutes=tot - m0)).strftime("%H:%M"), "note": "plus the time you wait at a pause"}
+    if a.toolchange: out["toolchange"] = toolchange_health()
     print(json.dumps(out, indent=1) if a.json else "\n".join(f"{k}: {v}" for k, v in out.items()))
 
 
