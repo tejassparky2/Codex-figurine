@@ -110,6 +110,8 @@
     <string name="channel_ring">Ringing alarm</string>
     <string name="channel_ring_open">Ringing alarm, screen open</string>
     <string name="channel_missed">Missed alarms</string>
+    <string name="channel_soon">5 minutes before a pause</string>
+    <string name="pause_soon">Pause in %1$s, at %2$s</string>
 
     <string name="checks_ok">Phone settings are OK</string>
     <string name="checks_bad">Your phone still has to allow this</string>

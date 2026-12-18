@@ -4032,3 +4032,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - 1.8: private action + type, both flags, link re-made when missing, helper accepts caller "android", answer
   under 400 KB, status line in the add card. Emulator: 13 personal apps listed, Print alarm re-added. Not yet
   confirmed on his Samsung.
+
+## 2026-12-18 ~20:40 Print alarm 3.5: notification 5 minutes before each pause (owner: "For pause alarm make it send notification 5 minutes before")
+- Quiet exact alarm (setExactAndAllowWhileIdle) at pause - 5 min -> "Pause in 5 min, at HH:MM" + pause text on its
+  own channel; skipped for snoozes, Later, waiting, finish; removed when the pause rings. Pause alarm unchanged.
+- Emulator: notice 8:33, ring 8:38, notice gone; 202 built-in checks, lint clean. Website unchanged (phone only).

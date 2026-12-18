@@ -60,6 +60,11 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   Forgotten: the card closes when the next pause of that print rings, or after 12 h; nothing moves.
 - After Later (v3.3): "Swap later 01:12" and Printing again, also on the home screen. On a finish: "Take it off later" and Done.
 - Print finished (`/done`): green screen with its text. After Stop it goes to Done, no "Printer waiting". "Printing again" moves it too.
+- 5 minutes before each pause (v3.5, owner 2026-12-18: "make it send notification 5 minutes before"): a
+  notification "Pause in 5 min, at 8:38 PM" with the pause text, normal notification sound (channel "5 minutes before
+  a pause", can be muted on its own). Only before the first ring of a pause: not for snoozes, Later, a waiting
+  printer or a finished print. Gone when the pause rings (or after 6 min). A moved or deleted pause gives none.
+  The alarm at the pause time is unchanged. Tested on the pretend phone: notice at 8:33, ring at 8:38, notice gone.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).

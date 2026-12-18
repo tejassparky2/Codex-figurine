@@ -58,7 +58,7 @@ final class Alarms {
             AlarmBook b = book(c);
             List<AlarmBook.Entry> before = b.coming();
             b.plan(print, list, System.currentTimeMillis());
-            for (AlarmBook.Entry e : before) if (b.get(e.id) == null) manager(c).cancel(pending(c, e.id));
+            for (AlarmBook.Entry e : before) if (b.get(e.id) == null) unclock(c, e.id);
             save(c, b);
             for (AlarmBook.Entry e : list) clock(c, e);
         }
@@ -70,7 +70,7 @@ final class Alarms {
         synchronized (Alarms.class) {
             AlarmBook b = book(c);
             gone = b.cancel(id);
-            for (AlarmBook.Entry e : gone) manager(c).cancel(pending(c, e.id));
+            for (AlarmBook.Entry e : gone) unclock(c, e.id);
             save(c, b);
         }
         for (AlarmBook.Entry e : gone) RingService.drop(e.id);
@@ -81,7 +81,7 @@ final class Alarms {
         synchronized (Alarms.class) {
             AlarmBook b = book(c);
             b.remove(id);
-            manager(c).cancel(pending(c, id));
+            unclock(c, id);
             save(c, b);
         }
         RingService.drop(id);
@@ -95,7 +95,7 @@ final class Alarms {
             AlarmBook b = book(c);
             known = b.get(id) != null;
             waited = b.swapped(id, System.currentTimeMillis());
-            manager(c).cancel(pending(c, id));
+            unclock(c, id);
             save(c, b);
             clockAll(c, b);
         }
@@ -111,7 +111,7 @@ final class Alarms {
             AlarmBook b = book(c);
             known = b.get(id) != null;
             b.later(id);
-            manager(c).cancel(pending(c, id));
+            unclock(c, id);
             save(c, b);
         }
         RingService.drop(id);
@@ -190,6 +190,39 @@ final class Alarms {
     private static void clock(Context c, AlarmBook.Entry e) {
         PendingIntent show = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         manager(c).setAlarmClock(new AlarmManager.AlarmClockInfo(e.next, show), pending(c, e.id));
+        soon(c, e);
+    }
+
+    /** Heads-up 5 minutes before a pause (owner 2026-12-18: "make it send notification 5 minutes before"): only
+     *  before its first ring, not for snoozes or a finished print. A quiet exact alarm, not an alarm clock. */
+    static final long SOON = 5 * 60_000L;
+
+    private static void soon(Context c, AlarmBook.Entry e) {
+        long t = e.next - SOON;
+        if (e.isEnd() || e.ringsAgain() || e.waiting || e.later || t <= System.currentTimeMillis()) {
+            manager(c).cancel(soonPending(c, e.id));
+            return;
+        }
+        manager(c).setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t, soonPending(c, e.id));
+    }
+
+    private static void unclock(Context c, String id) {
+        manager(c).cancel(pending(c, id));
+        manager(c).cancel(soonPending(c, id));
+        Notes.soonGone(c, id);
+    }
+
+    /** At the heads-up time: the pause still comes in about 5 minutes? (moved, stopped or removed: nothing) */
+    static synchronized AlarmBook.Entry soonDue(Context c, String id) {
+        AlarmBook.Entry e = book(c).get(id);
+        if (e == null || e.isEnd() || e.ringsAgain() || e.waiting || e.later) return null;
+        long left = e.next - System.currentTimeMillis();
+        return left > 0 && left <= SOON + 60_000 ? e : null;
+    }
+
+    private static PendingIntent soonPending(Context c, String id) {
+        Intent i = new Intent(c, AlarmReceiver.class).setData(Uri.fromParts(AlarmReceiver.SOON_SCHEME, id, null));
+        return PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
     /** One per id: the same id gives the same PendingIntent, so Android replaces the old alarm. */

@@ -7,9 +7,16 @@ import android.os.PowerManager;
 
 /** Android calls this at the alarm time. */
 public class AlarmReceiver extends BroadcastReceiver {
+    static final String SOON_SCHEME = "printalarmsoon";
+
     @Override
     public void onReceive(Context c, Intent intent) {
         if (intent.getData() == null) return;
+        if (SOON_SCHEME.equals(intent.getData().getScheme())) {     // 5 minutes before: a notification, no sound loop
+            AlarmBook.Entry s = Alarms.soonDue(c, intent.getData().getSchemeSpecificPart());
+            if (s != null) Notes.soon(c, s);
+            return;
+        }
         // keeps the phone awake until the sound has started
         c.getSystemService(PowerManager.class)
                 .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "printalarm:start").acquire(15_000);

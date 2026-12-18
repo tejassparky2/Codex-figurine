@@ -15,6 +15,8 @@ final class Notes {
     static final String RING = "ring";
     private static final String RING_QUIET = "ring_open"; // no pop-up over the ring screen itself
     private static final String MISSED = "missed";
+    private static final String SOON = "soon";      // heads-up 5 minutes before a pause
+    private static final int SOON_NOTE = 3;
 
     private Notes() {}
 
@@ -27,6 +29,9 @@ final class Notes {
         m.createNotificationChannel(ring);
         m.createNotificationChannel(new NotificationChannel(RING_QUIET, c.getString(R.string.channel_ring_open), NotificationManager.IMPORTANCE_LOW));
         m.createNotificationChannel(new NotificationChannel(MISSED, c.getString(R.string.channel_missed), NotificationManager.IMPORTANCE_DEFAULT));
+        NotificationChannel soon = new NotificationChannel(SOON, c.getString(R.string.channel_soon), NotificationManager.IMPORTANCE_HIGH);
+        soon.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        m.createNotificationChannel(soon);
         return m;
     }
 
@@ -59,6 +64,27 @@ final class Notes {
         StringBuilder b = new StringBuilder();
         for (AlarmBook.Entry e : l) b.append(b.length() == 0 ? "" : "\n").append(e.text);
         return b.toString();
+    }
+
+    /** "Pause in 5 min, 8:42 pm" with the pause's own text; gone when it rings (or after 6 minutes). */
+    static void soon(Context c, AlarmBook.Entry e) {
+        PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        long left = Math.max(60_000, e.next - System.currentTimeMillis());
+        manager(c).notify(e.id, SOON_NOTE, new Notification.Builder(c, SOON)
+                .setSmallIcon(R.drawable.ic_note)
+                .setContentTitle(c.getString(R.string.pause_soon, When.span(left), When.clock(c, e.next)))
+                .setContentText(e.text)
+                .setStyle(new Notification.BigTextStyle().bigText(e.text))
+                .setCategory(Notification.CATEGORY_REMINDER)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .setTimeoutAfter(left + 60_000)
+                .build());
+    }
+
+    static void soonGone(Context c, String id) {
+        c.getSystemService(NotificationManager.class).cancel(id, SOON_NOTE);
     }
 
     static void missed(Context c, AlarmBook.Entry e) {

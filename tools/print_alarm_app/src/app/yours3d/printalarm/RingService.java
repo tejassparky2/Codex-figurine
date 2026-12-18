@@ -95,6 +95,8 @@ public class RingService extends Service {
         lastStart = startId;
         String action = intent == null ? null : intent.getAction();
         if (RING.equals(action)) {
+            String rid = intent.getStringExtra("id");
+            if (rid != null) Notes.soonGone(this, rid);      // the heads-up is done once it rings
             AlarmBook.Entry e = Alarms.book(this).get(intent.getStringExtra("id"));
             if (e != null && !e.waiting) {
                 ringing.removeIf(old -> old.id.equals(e.id));
