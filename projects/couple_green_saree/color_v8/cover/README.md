@@ -20,3 +20,4 @@ two pieces did not hold with instant glue (advised 2-part epoxy: it fills the ga
 - `A1/SareeCouple-GoldCuffCover-A1.3mf` gold #D9A520: Bambu Success, warning empty, 31 layers, 9 min, 0.2 g, supports on. verify PASS.
 - `A1/SareeCouple-WhiteSleeveCover-A1.3mf` white #F4F4F2: Success, warning empty, 45 layers, 11 min, 0.3 g, supports on. verify PASS.
 - Not fit-tested on the print; the real gap was not measured (photos only).
+- One plate (owner: "give both in one a1 plate"): `a1_plate.py` -> `A1/SareeCouple-Covers-1plate-A1.3mf`, gold slot 1 + white slot 2, print_sequence by object (1 colour change, 232 mm purge), Bambu Success, warning empty, 13 min, 0.3 + 0.8 g, supports on, verify PASS.
