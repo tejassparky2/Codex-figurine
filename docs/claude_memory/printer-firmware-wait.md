@@ -14,3 +14,5 @@ run customer orders back to back.
 **How to apply:** when a printer firmware update shows up, say how old the release is and check the Snapmaker/Bambu forum for problems;
 recommend installing only after 2-3 weeks with no bad reports, and only between orders. Back up the printer config first
 (~/.config/yours3d/printer_cfg_backup/, read-only GET). This overrides [[keep-tools-latest]] for printer firmware. See [[u1-per-toolhead-zoffset]].
+
+**Owner 2026-12-19, later:** "I will stay in single version until any big thing changed in firmware update". Stay on the installed firmware (U1 2.2.0.262); do NOT suggest routine updates. Mention a new release only when it brings a big change he needs (a fix for a fault he has, or a major feature), still after 2-3 weeks of clean forum reports, between orders, config backed up first.
