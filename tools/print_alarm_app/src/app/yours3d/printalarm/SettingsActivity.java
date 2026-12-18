@@ -46,7 +46,11 @@ public class SettingsActivity extends Activity {
         Switch follow = findViewById(R.id.follow);   // v3.6: alarms follow the website's live print feed
         follow.setChecked(Feed.on(this));
         follow.setEnabled(Feed.known(this));
-        follow.setOnCheckedChangeListener((v, on) -> Feed.setOn(this, on));
+        follow.setOnCheckedChangeListener((v, on) -> { Feed.setOn(this, on); findViewById(R.id.slow).setEnabled(on && Feed.known(this)); });
+        Switch slow = findViewById(R.id.slow);
+        slow.setChecked(Feed.slow(this));
+        slow.setEnabled(Feed.known(this) && Feed.on(this));
+        slow.setOnCheckedChangeListener((v, on) -> Feed.setSlow(this, on));
         ((TextView) findViewById(R.id.follow_about)).setText(Feed.known(this) ? R.string.follow_about : R.string.follow_unknown);
         Switch voice = findViewById(R.id.voice);
         voice.setChecked(Ui.voice(this));

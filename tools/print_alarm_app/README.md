@@ -81,6 +81,12 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   10.0.2.2): link -> feed moved pause 1 from +20 to +8 min; printer "paused" early -> rang 5 s after the check;
   Stop posted; printer went on -> next pause set, waiting card closed; print left while printing its last part ->
   finish rang; 0 crashes. The live site answers a wrong key with 403 (checked). Not yet seen with a real print.
+- Battery (v3.7, owner 2026-12-18: "every 10 minute ... if battery is draining alot if battery is ok then 1 minute
+  works"): the feed is read every 10 min instead of every minute when the battery is at 30 % or less and not
+  charging, when the phone's power saving is on, or when he turns on Settings > "Save battery: every 10 minutes".
+  Battery from the sticky ACTION_BATTERY_CHANGED broadcast (BatteryManager's capacity ignored the emulator's set
+  level). Home screen adds ", every 10 min to save battery". Pretend phone: next check +55 s normal, +9 m 55 s at
+  20 % unplugged, +55 s at 20 % charging, +9 m 55 s with power saving at 80 %, switch on +9 m 55 s / off +55 s; 0 crashes.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).

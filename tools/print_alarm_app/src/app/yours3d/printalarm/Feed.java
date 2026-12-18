@@ -5,7 +5,10 @@ import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.os.BatteryManager;
+import android.os.PowerManager;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -32,9 +35,10 @@ import java.util.Set;
  */
 final class Feed {
     static final long BUSY_MS = 60_000, IDLE_MS = 10 * 60_000;
+    static final int LOW_BATTERY = 30; // owner 2026-12-18: "every 10 minute ... if battery is draining alot if battery is ok then 1 minute works"
     private static final int TIMEOUT_MS = 10_000, MAX_RANG = 300;
     private static final String SITE = "site", KEY = "key", ON = "on", FOLLOWED = "followed", RANG = "rang", HAND = "hand",
-            CHECKED = "checked", RESULT = "result", COUNT = "count";
+            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow";
 
     /** The last result, for the status line. */
     static final int OK = 0, NO_NET = 1, REFUSED = 2, BROKEN = 3;
@@ -48,6 +52,25 @@ final class Feed {
     static boolean known(Context c) { return prefs(c).getString(KEY, null) != null; }
 
     static boolean on(Context c) { return prefs(c).getBoolean(ON, true); }
+
+    /** His Settings switch: every 10 minutes even while printing. */
+    static boolean slow(Context c) { return prefs(c).getBoolean(SLOW, false); }
+
+    static void setSlow(Context c, boolean slow) {
+        prefs(c).edit().putBoolean(SLOW, slow).commit();
+        schedule(c, 0);
+    }
+
+    /** Every 10 min instead of every minute: his switch, the phone's power saving, or battery at 30 % or less and not charging. */
+    static boolean saving(Context c) {
+        if (slow(c)) return true;
+        PowerManager pm = c.getSystemService(PowerManager.class);
+        if (pm != null && pm.isPowerSaveMode()) return true;
+        Intent b = c.getApplicationContext().registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)); // the last battery news, no receiver kept
+        if (b == null || b.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0) return false;
+        int level = b.getIntExtra(BatteryManager.EXTRA_LEVEL, -1), scale = b.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+        return level >= 0 && scale > 0 && level * 100 <= LOW_BATTERY * scale;
+    }
 
     static void setOn(Context c, boolean on) {
         prefs(c).edit().putBoolean(ON, on).commit();
@@ -201,7 +224,9 @@ final class Feed {
             case BROKEN: return c.getString(R.string.feed_broken, ago);
             default:
                 int n = p.getInt(COUNT, 0);
-                return n == 0 ? c.getString(R.string.feed_none, ago) : c.getResources().getQuantityString(R.plurals.feed_following, n, n, ago);
+                if (n == 0) return c.getString(R.string.feed_none, ago);
+                String s = c.getResources().getQuantityString(R.plurals.feed_following, n, n, ago);
+                return saving(c) ? s + c.getString(R.string.feed_saving) : s;
         }
     }
 
@@ -210,7 +235,7 @@ final class Feed {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         PendingIntent pi = PendingIntent.getBroadcast(c, 0, new Intent(c, Tick.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         if (in < 0 || !known(c) || !on(c)) { am.cancel(pi); return; }
-        if (in == 0) in = prefs(c).getString(FOLLOWED, "").isEmpty() ? IDLE_MS : BUSY_MS;
+        if (in == 0) in = prefs(c).getString(FOLLOWED, "").isEmpty() || saving(c) ? IDLE_MS : BUSY_MS;
         long at = System.currentTimeMillis() + in;
         try {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
