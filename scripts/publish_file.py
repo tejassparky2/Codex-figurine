@@ -2,6 +2,8 @@
 
   publish_file.py set KEY FILE --printer U1|A1 [--hours H] [--grams '{"Black": 12.3}'] [--pauses '[{"h":9.21,"out":"Orange","in":"Pure White","layer":470}]'] [--name Bride]
         one step: print_files.json -> FILE, website piece -> ready + fileKey + hours/grams/pauses.  Run it every time a file is SENT.
+  publish_file.py mark KEY printing|printed
+        only when the OWNER said so in chat (owner 2026-12-19); same path as his admin tap (grams + printer hours booked).
   publish_file.py check
         every link: the file exists, no newer print file sits next to it (a v2 that never got linked), every website 'ready' piece
         has a file, every linked key is on the website.  Exit 1 on any problem.
@@ -70,8 +72,12 @@ def print_name(path):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = a.add_subparsers(dest="cmd", required=True)
     p = s.add_parser("set"); p.add_argument("key"); p.add_argument("file"); p.add_argument("--printer", required=True); p.add_argument("--hours", type=float); p.add_argument("--grams"); p.add_argument("--pauses"); p.add_argument("--name")
+    m = s.add_parser("mark", help="set a piece printing/printed ON THE OWNER'S OWN WORD (ownerSaid; website commit 76ea4b6)"); m.add_argument("key"); m.add_argument("state", choices=["printing", "printed"])
     s.add_parser("check"); a = a.parse_args()
     if a.cmd == "check": return check()
+    if a.cmd == "mark":
+        job, piece = a.key.split("/", 1); r = web({"jobs": [{"key": job, "pieces": [{"key": piece, "state": a.state, "ownerSaid": True}]}]}); print("website:", r)
+        return 1 if r.get("kept") else 0
     f = Path(a.file).resolve(); rel = f.relative_to(ROOT).as_posix(); assert f.is_file() and f.suffix == ".3mf", f
     D = json.load(open(LIST, encoding="utf8")); old = (D["files"].get(a.key) or {}).get("file"); D["files"][a.key] = {"printer": a.printer, "file": rel}
     json.dump(D, open(LIST, "w", encoding="utf8", newline="\n"), indent=1, ensure_ascii=False); print(f"{a.key}: {old} -> {rel}")
