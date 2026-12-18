@@ -26,6 +26,8 @@ final class Apps {
         String pkg, label;
         Drawable icon;
         boolean onWork, system, frozen, always;
+        /** Install files on the personal side (from Lister), for a Play Store app the work side does not have. */
+        String[] apks;
     }
 
     private static List<ResolveInfo> launchers(Context c) {
@@ -81,13 +83,26 @@ final class Apps {
     static String add(Context c, App a) {
         DevicePolicyManager dpm = c.getSystemService(DevicePolicyManager.class);
         ComponentName ad = Policy.admin(c);
-        try {
+        try {     // only for an app already here but taken off / frozen; Android errors for one not here at all
             dpm.setApplicationHidden(ad, a.pkg, false);
+        } catch (RuntimeException e) { android.util.Log.i("Yours3DWork", "unhide " + a.pkg + ": " + e.getMessage()); }
+        try {
             if (a.system) dpm.enableSystemApp(ad, a.pkg);
-            else if (!dpm.installExistingPackage(ad, a.pkg)) return a.label + ": Android refused";
+            else {
+                // a Play Store app: only a phone-wide owner may clone it in one step, so install it from the
+                // personal copy's own files (as Shelter does); Android may ask him to confirm
+                boolean done = false;
+                try { done = dpm.installExistingPackage(ad, a.pkg); } catch (SecurityException e) { /* not for a work side */ }
+                if (!done) {
+                    if (a.apks == null || a.apks.length == 0) return a.label + ": open + Add apps again, then Add";
+                    String err = Installer.installFiles(c, a.apks);
+                    return err == null ? "Adding " + a.label + "…" : a.label + ": " + err;
+                }
+            }
             try { dpm.addCrossProfileWidgetProvider(ad, a.pkg); } catch (RuntimeException ignored) { /* no widgets */ }
             return a.label + " added to the work side";
         } catch (RuntimeException e) {
+            android.util.Log.w("Yours3DWork", "add " + a.pkg, e);
             return a.label + ": " + e.getMessage();
         }
     }

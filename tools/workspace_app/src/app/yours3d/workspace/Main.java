@@ -50,6 +50,8 @@ public final class Main extends Activity {
     private List<Apps.App> apps = Collections.emptyList();
     private String query = "";
     private boolean addOpen, shareOpen, freezeOpen;
+    /** Apps of the personal side, as the personal side itself listed them (null = not asked yet). */
+    private static List<Apps.App> personal;
     private static java.lang.ref.WeakReference<Main> live = new java.lang.ref.WeakReference<>(null);
 
     @Override
@@ -159,6 +161,11 @@ public final class Main extends Activity {
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req == 1) toast(res == RESULT_OK ? "Work side made" : "Work side not made");
+        if (req == Lister.REQ) {
+            if (res == RESULT_OK && data != null) takePersonal(data);
+            else toast("The personal side did not answer: showing the apps the work side can see");
+            fill();
+        }
         if (req == Installer.PICK && res == RESULT_OK && data != null && data.getData() != null) {
             final android.net.Uri apk = data.getData();
             toast("Installing...");
@@ -208,7 +215,11 @@ public final class Main extends Activity {
         // 2. add or install
         LinearLayout two = row(box, 12);
         TextView addB = Look.hero(this, addOpen ? "Close the list" : "+ Add apps");
-        addB.setOnClickListener(v -> { addOpen = !addOpen; show(); });
+        addB.setOnClickListener(v -> {
+            addOpen = !addOpen;
+            if (addOpen) askPersonal();
+            show();
+        });
         weight(two, addB, 10);
         TextView apk = Look.pill(this, "Install APK file", Look.CARD2, Look.INK);
         apk.setOnClickListener(v -> Installer.pick(this));
@@ -489,10 +500,25 @@ public final class Main extends Activity {
     private void fill() {
         if (grid == null) return;
         List<Apps.App> show = new ArrayList<>(), others = new ArrayList<>();
+        java.util.Set<String> known = new java.util.HashSet<>();
         for (Apps.App a : apps) {
-            boolean match = query.isEmpty() || a.label.toLowerCase(Locale.ROOT).contains(query);
-            if (!match) continue;
+            known.add(a.pkg);
+            if (!matches(a, query)) continue;
             if (a.onWork) show.add(a); else others.add(a);
+        }
+        if (personal != null) {     // the personal side's own list: its Play Store apps too
+            for (Apps.App a : personal) {
+                if (known.contains(a.pkg) && !notOnWork(a.pkg)) continue;
+                if (!matches(a, query)) continue;
+                boolean dup = false;
+                for (Apps.App o : others) if (o.pkg.equals(a.pkg)) {
+                    dup = true;
+                    if (o.apks == null) o.apks = a.apks;
+                    break;
+                }
+                if (!dup) others.add(a);
+            }
+            Collections.sort(others, (x, y) -> x.label.compareToIgnoreCase(y.label));
         }
         grid.removeAllViews();
         if (hero != null && query.isEmpty()) hero.set(Look.prefs(this).getString("name", ""), today(show.size()));
@@ -538,9 +564,22 @@ public final class Main extends Activity {
             TextView b = Look.pill(this, "+ Add", Look.GOLD, Look.BG);
             b.setMinHeight(px(38));
             b.setPadding(px(16), px(6), px(16), px(6));
-            b.setOnClickListener(v -> { toast(Apps.add(this, a)); show(); });
+            b.setOnClickListener(v -> {
+                if (a.system || a.apks == null) { toast(Apps.add(this, a)); show(); return; }
+                b.setEnabled(false);
+                b.setText("Adding…");
+                new Thread(() -> {      // copying a big app takes a few seconds
+                    String m = Apps.add(getApplicationContext(), a);
+                    runOnUiThread(() -> { toast(m); show(); });
+                }).start();
+            });
             row.addView(b);
         }
+    }
+
+    private boolean notOnWork(String pkg) {
+        for (Apps.App a : apps) if (a.pkg.equals(pkg)) return !a.onWork;
+        return true;
     }
 
     /** Up to four big cards for the apps he opens most. */
@@ -589,6 +628,45 @@ public final class Main extends Activity {
             lp.rightMargin = i < 3 ? px(8) : 0;
             r.addView(k, lp);
         }
+    }
+
+    /** Ask the personal side for its apps (it answers at once, nothing shows on screen). */
+    private void askPersonal() {
+        try {     // our own Lister is off on the work side, so the request can only cross over
+            getPackageManager().setComponentEnabledSetting(new ComponentName(this, Lister.class),
+                android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+            startActivityForResult(Lister.ask(), Lister.REQ);
+        } catch (RuntimeException e) {
+            // the share bridge is missing (sharing locked again): open it and try once more
+            Policy.apply(this);
+            try { startActivityForResult(Lister.ask(), Lister.REQ); }
+            catch (RuntimeException e2) { toast("Could not reach the personal side: " + e2.getMessage()); }
+        }
+    }
+
+    private void takePersonal(Intent d) {
+        ArrayList<String> p = d.getStringArrayListExtra(Lister.PKGS), l = d.getStringArrayListExtra(Lister.LABELS);
+        boolean[] s = d.getBooleanArrayExtra(Lister.SYSTEM);
+        Bundle ic = d.getBundleExtra(Lister.ICONS), fl = d.getBundleExtra(Lister.FILES);
+        if (p == null || l == null || s == null || p.size() != l.size() || s.length < p.size()) return;
+        List<Apps.App> out = new ArrayList<>();
+        for (int i = 0; i < p.size(); i++) {
+            Apps.App a = new Apps.App();
+            a.pkg = p.get(i);
+            a.label = l.get(i);
+            a.system = s[i];
+            a.apks = fl == null ? null : fl.getStringArray(a.pkg);
+            byte[] png = ic == null ? null : ic.getByteArray(a.pkg);
+            Bitmap bm = png == null ? null : android.graphics.BitmapFactory.decodeByteArray(png, 0, png.length);
+            a.icon = bm != null ? new android.graphics.drawable.BitmapDrawable(getResources(), bm)
+                : getPackageManager().getDefaultActivityIcon();
+            out.add(a);
+        }
+        personal = out;
+    }
+
+    private static boolean matches(Apps.App a, String q) {
+        return q.isEmpty() || a.label.toLowerCase(Locale.ROOT).contains(q) || a.pkg.toLowerCase(Locale.ROOT).contains(q);
     }
 
     private void open(Apps.App a) {

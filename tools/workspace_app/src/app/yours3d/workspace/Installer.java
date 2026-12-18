@@ -50,6 +50,33 @@ public final class Installer extends BroadcastReceiver {
         }
     }
 
+    /** Install an app from its files on the personal side (base + split APKs), one session. Off the main thread. */
+    static String installFiles(Context c, String[] paths) {
+        PackageInstaller pi = c.getPackageManager().getPackageInstaller();
+        PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+        int id = -1;
+        try {
+            id = pi.createSession(p);
+            try (PackageInstaller.Session s = pi.openSession(id)) {
+                for (int k = 0; k < paths.length; k++) {
+                    java.io.File f = new java.io.File(paths[k]);
+                    if (!f.getName().endsWith(".apk")) throw new java.io.IOException("not an app file");
+                    try (InputStream in = new java.io.FileInputStream(f);
+                         OutputStream out = s.openWrite(k == 0 ? "base.apk" : "split" + k + ".apk", 0, f.length())) {
+                        byte[] buf = new byte[1 << 16];
+                        for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                        s.fsync(out);
+                    }
+                }
+                s.commit(sender(c, "install", id));
+            }
+            return null;
+        } catch (Exception e) {
+            if (id >= 0) try { pi.abandonSession(id); } catch (RuntimeException ignored) { /* already gone */ }
+            return "could not copy it: " + e.getMessage();
+        }
+    }
+
     /** Remove a work app for good (its work data too). Only from the work side. */
     static String uninstall(Context c, String pkg) {
         try {

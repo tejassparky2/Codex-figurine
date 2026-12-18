@@ -59,6 +59,18 @@
              screen starts it, on this app's behalf. -->
         <activity android:name=".Go" android:exported="false" android:excludeFromRecents="true" android:noHistory="true"
             android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
+        <!-- personal side only: hands the work side the list of personal apps (Play Store ones included), answers
+             only Yours3D Work itself (checked in code), shows nothing; switched off on the work side. It is reached
+             through the work side's existing "share" bridge with a private type (Android 16 did not forward a
+             custom action set up with addCrossProfileIntentFilter; tested 2026-12-18). -->
+        <activity android:name=".Lister" android:exported="true" android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/x-yours3d-applist" />
+            </intent-filter>
+        </activity>
         <!-- the result of an install or uninstall, from Android only -->
         <receiver android:name=".Installer" android:exported="false" />
         <!-- "freeze again after use": Android's idle-time job, only Android may start it -->

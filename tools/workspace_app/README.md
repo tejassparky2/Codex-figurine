@@ -24,6 +24,21 @@ remove an Island/Shelter one first (their remove button, or Settings > Accounts 
 Then on the work side: add apps from the list (Add / Hide), install new ones from the briefcase Play Store. Pause all
 work apps with Android's "Work apps" quick-settings switch.
 
+## v1.7 every personal app can be added (owner 2026-12-18: "There many apps mission when i click add app list whatsapp also")
+- Why apps were missing: from the work side Android shows only the personal side's BUILT-IN apps. Apps from the
+  Play Store (WhatsApp, WA Business, Instagram...) never appeared in "+ Add apps". And even if they had, Android
+  lets only a phone-wide owner clone them in one step (`installExistingPackage`: "neither the device owner or
+  affiliated user's profile owner"), so 1.4-1.6 could add built-in apps only.
+- Fix: `Lister` (personal side, see-through, answers only Yours3D Work itself, switched off on the work side)
+  sends the work side its app list: names, icons and where each app's install files are. The work side asks
+  through the existing "share" bridge with a private type (`application/x-yours3d-applist`); a custom action
+  set up with `addCrossProfileIntentFilter` was NOT forwarded on Android 16 (tested). "+ Add" on a Play Store
+  app copies its files (base + split APKs) into an install session, like Shelter; Android asks Install once.
+- Search also matches the package name: "whatsapp" finds "WA Business" (com.whatsapp.w4b).
+- Tested on the pretend phone (Android 16): an app installed only on the personal side appeared in the list,
+  search by package found it, Add -> Android's Install -> on the work side (user 10 installed=true). 0 crashes,
+  lint clean, 65 KB.
+
 ## v1.6 the Yours3D logo (owner 2026-12-18: "Please change the logo use yours3d logo with some creative added")
 - App icon = the website's brand mark (the "3D Layer Y", `icon/yours3d_mark.svg`, copied from the website's
   public/brand/mark.svg) unchanged in the middle, plus: a warm gold glow on the dark tile, a gold orbit ring that goes

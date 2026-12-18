@@ -5,6 +5,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.UserManager;
@@ -93,6 +94,13 @@ final class Policy {
                 dpm.addCrossProfileIntentFilter(a, g, both);
             }
         } catch (RuntimeException e) { failed.add("sharing: " + e.getMessage()); }
+
+        // the work side asks the personal side for its app list (Android hides Play Store apps of the other side);
+        // the request goes over the SEND bridge above, so here only: the work side's own Lister is off
+        try {
+            c.getPackageManager().setComponentEnabledSetting(new ComponentName(c, Lister.class),
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);   // work side: always cross over
+        } catch (RuntimeException e) { failed.add("app list: " + e.getMessage()); }
 
         // the Play Store and the phone's own Files app on the work side
         for (String p : new String[] {"com.android.vending", "com.sec.android.app.myfiles", "com.google.android.documentsui"}) {
