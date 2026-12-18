@@ -9,3 +9,14 @@ Replaces the failed curved covers (../cover/README.md).
 - Pictures `kada_before_after.jpg` (front, +-35). `make_file.py` (quadric 60 k faces) -> `tilt_project.py --tilt-x 0 --support-base 0`.
 - `SareeCouple-GroomGoldKada-U1-READY.3mf`: Silk Gold #EFC13A head 1, ring axis vertical, 28 layers all 0.16, 2 m 36 s, 0.19 g,
   0 supports in the G-code, verify PASS, check_ready PASS. Not fit-tested on the print.
+
+## v2 bangle (owner: "Make bangle correctly so it hides", photos: the line is at the cuff's hand-side edge, red shows through)
+- v1 kada was WRONG (close-up `close_row.jpg`): axis = seam-plane normal (tilted), sized on the sleeve, big C with hooked ends, sat on the sleeve.
+- v2 `build_bangle.py -10.9 -9.0 0.9 0.2`: axis = the printed gold cuff's ring normal (+x, forearm), sections x -10.9..-9.0 (straddles the cuff
+  end at x -10.0..-10.5 and ~1 mm of the hand), back closed at y -12.6, spikes opened away, band trimmed to the cuff's own height z 123.4..135.4
+  (else it climbs onto the thumb), no hook under the wrist. 1.9 x 5.1 x 12.0 mm, THK 0.9, CLR 0.2, 0 figure vertices inside.
+  Picture `bangle_v2_before_after.jpg`.
+- File `SareeCouple-GroomBangle-U1-READY.3mf`: 3 copies (spares), Silk Gold #EFC13A, axis vertical, 12 layers all 0.16, 1 m 46 s, 0.14 g,
+  0 supports, verify PASS, check_ready layers/M600 OK. v1 file in old/. Not fit-tested.
+- LESSON: take the jewel's axis from the printed ring next to the line (the cuff), not from the glue-seam plane; check close-ups at
+  front/+-35 BEFORE sending (the v1 overview picture hid the faults).
