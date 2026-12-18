@@ -80,7 +80,7 @@ public class MainActivity extends Activity {
         AlarmBook b = Alarms.book(this);
         List<AlarmBook.Entry> coming = b.coming(), waiting = b.waiting();
         long now = System.currentTimeMillis();
-        String key = b.save();
+        String key = b.save() + Feed.planKey(this);
         if (!key.equals(shown)) { // rebuild only on a real change, never under his finger
             shown = key;
             build(b, coming, waiting);
@@ -140,6 +140,8 @@ public class MainActivity extends Activity {
             hero.setOnClickListener(v -> sheet(next));
         }
 
+        plan(coming.isEmpty() ? null : coming.get(0));
+
         box = findViewById(R.id.later);
         box.removeAllViews();
         for (AlarmBook.Entry e : coming) {
@@ -166,9 +168,49 @@ public class MainActivity extends Activity {
         }
     }
 
+    /**
+     * v3.13 (owner 2026-12-19): under the big countdown, which piece on which printer and how far it is
+     * ("Couple bust: Bride · U1 · layer 12 / 734 · 2%"), then the rest of its plan from the website, "~" where
+     * the time is still a guess ("~1:37 PM  Purple to Red · layer 539", "~3:10 PM  finished").
+     */
+    private void plan(AlarmBook.Entry next) {
+        TextView info = findViewById(R.id.hero_info);
+        ViewGroup then = findViewById(R.id.then);
+        then.removeAllViews();
+        FeedPlan.Print p = next == null ? null : Feed.plan(this, next.group());
+        Ui.show(info, p != null);
+        Ui.show(then, false);
+        if (p == null) return;
+        String where = p.printer;
+        if (p.layer > 0) {
+            int pct = FeedPlan.percent(p);
+            String layer = pct >= 0 ? getString(R.string.info_layers, p.layer, p.layers, pct) : getString(R.string.info_layer, p.layer);
+            where = where.isEmpty() ? layer : getString(R.string.info_join, where, layer);
+        }
+        info.setText(where.isEmpty() ? p.name : getString(R.string.info_join, p.name, where));
+        List<String> lines = new java.util.ArrayList<>();
+        for (FeedPlan.Pause a : p.pauses) {
+            if (a.continued || (p.id + "/" + a.n).equals(next.id) || a.at < next.at - 60_000) continue;
+            String t = (a.sure ? "" : "~") + When.clock(this, a.at);
+            lines.add(a.layer > 0 ? getString(R.string.then_pause_layer, t, a.out, a.in, a.layer) : getString(R.string.then_pause, t, a.out, a.in));
+        }
+        if (p.finishAt > 0 && !next.isEnd()) lines.add(getString(R.string.then_end, (p.finishSure ? "" : "~") + When.clock(this, p.finishAt)));
+        if (lines.isEmpty()) return;
+        Ui.show(then, true);
+        TextView title = new TextView(this, null, 0, R.style.Strong);
+        title.setText(R.string.then_title);
+        then.addView(title);
+        for (String l : lines) {
+            TextView row = new TextView(this, null, 0, R.style.Soft);
+            row.setText(l);
+            row.setPadding(0, (int) (4 * getResources().getDisplayMetrics().density), 0, 0);
+            then.addView(row);
+        }
+    }
+
     private String what(Swap s, String text) {
         if (!s.hasColours()) return text;
-        return (s.job.isEmpty() ? "" : s.job + ": ") + getString(R.string.from_to, s.from, s.to);
+        return (s.job.isEmpty() ? "" : s.job + (s.job.contains(":") ? " · " : ": ")) + getString(R.string.from_to, s.from, s.to);
     }
 
     /** Details of one alarm: move it (and the later pauses of that print), or delete it. */

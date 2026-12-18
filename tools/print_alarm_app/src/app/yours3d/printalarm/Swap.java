@@ -26,7 +26,7 @@ final class Swap {
         SPOOLS.put("Rust Copper", 0x8D4931);
         SPOOLS.put("Simply Silver", 0x8C979D);
         SPOOLS.put("Silk Gold", 0xEFC13A);
-        SPOOLS.put("Orange", 0xF9A800);
+        SPOOLS.put("Orange", 0xD67842); // Terracotta Orange (owner 2026-12-19: was drawn yellow; #F9A800 is Lemon Yellow)
         SPOOLS.put("Imperial Red", 0x6E0B05);
         SPOOLS.put("Pink", 0xF1B3C0);
         SPOOLS.put("Purple", 0x854C83);
@@ -100,7 +100,7 @@ final class Swap {
     /** "Saint: Red to Black, layer 397" */
     String text() {
         StringBuilder b = new StringBuilder();
-        if (!job.isEmpty()) b.append(job).append(": ");
+        if (!job.isEmpty()) b.append(job).append(job.contains(":") ? " · " : ": "); // "Couple bust: Bride · Orange to Pure White"
         b.append(from).append(" to ").append(to);
         if (layer > 0) b.append(", layer ").append(layer);
         return b.toString();

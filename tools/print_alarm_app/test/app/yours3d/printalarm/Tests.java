@@ -552,6 +552,22 @@ public class Tests {
         ok(FeedPlan.link(FeedPlan.read(String.format(boy, "cancelled", 300, NOW + HOUR)).get(0), "yours3dindia.com", none, NOW) == null, "cancelled: no alarms, even with pauses listed");
         FeedPlan.Print fin = FeedPlan.read(String.format(boy, "finished", 900, NOW + HOUR)).get(0);
         ok(FeedPlan.finished(fin) && FeedPlan.ended(fin) && FeedPlan.link(fin, "yours3dindia.com", none, NOW) == null, "finished: no new pause alarms");
+        // v3.13: piece names, printer, the whole plan kept
+        eq("Couple bust: Bride", FeedPlan.label("Couple bust, glasses and saree", FeedPlan.piece("couple-bust/bride")), "the piece, not only the job");
+        eq("Saint", FeedPlan.label("Saint", FeedPlan.piece("saint/figure")), "a one-piece job keeps its name");
+        eq("Family of 4: Boy", FeedPlan.label("Family of 4: Boy", FeedPlan.piece("fam/boy")), "a name that has the piece stays");
+        eq("Family of 4: Grand Ma", FeedPlan.label("Family of 4", FeedPlan.piece("fam/grand-ma")), "two-word piece");
+        ok(FeedPlan.label("A very long family order name that goes on", "Grandmother").length() <= LinkParser.MAX_NAME, "long names fit");
+        String bride = "{\"now\":" + NOW + ",\"prints\":[{\"id\":\"couple-bust/bride\",\"name\":\"Couple bust, glasses and saree\",\"printer\":\"U1\",\"live\":{\"status\":\"printing\",\"layer\":12,\"layers\":734},"
+                + "\"pauses\":[{\"n\":1,\"at\":" + (NOW + HOUR) + ",\"sure\":true,\"continued\":null,\"layer\":454,\"out\":\"Orange\",\"in\":\"Pure White\"},"
+                + "{\"n\":2,\"at\":" + (NOW + 2 * HOUR) + ",\"sure\":false,\"continued\":null,\"layer\":539,\"out\":\"Purple\",\"in\":\"Red\"}],"
+                + "\"finish\":{\"at\":" + (NOW + 4 * HOUR) + ",\"sure\":false},\"report\":\"abcdefghijklmnop1234\"}]}";
+        List<FeedPlan.Print> kept = FeedPlan.load(FeedPlan.save(FeedPlan.read(bride)));
+        FeedPlan.Print k0 = kept.get(0);
+        ok(k0.name.equals("Couple bust: Bride") && k0.printer.equals("U1") && k0.layer == 12 && k0.layers == 734 && FeedPlan.percent(k0) == 1, "plan kept: name, printer, layer");
+        ok(k0.pauses.size() == 2 && !k0.pauses.get(1).sure && k0.pauses.get(1).out.equals("Purple") && k0.pauses.get(1).layer == 539 && k0.finishAt == NOW + 4 * HOUR && !k0.finishSure, "plan kept: every pause and the finish");
+        eq(0xD67842, Swap.colour("Orange"), "Orange is Terracotta Orange");
+
         // v3.10: ask only near a pause or finish
         long M15 = 15 * MIN;
         eq(M15, FeedPlan.pace(false, false, false, 0, NOW), "nothing printing: every 15 min");

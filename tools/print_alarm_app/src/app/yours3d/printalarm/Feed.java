@@ -37,7 +37,7 @@ final class Feed {
     static final int LOW_BATTERY = 30; // owner 2026-12-18: "every 10 minute ... if battery is draining alot if battery is ok then 1 minute works"
     private static final int TIMEOUT_MS = 10_000, RING_TIMEOUT_MS = 4_000, MAX_RANG = 300;
     private static final String SITE = "site", KEY = "key", ON = "on", FOLLOWED = "followed", RANG = "rang", HAND = "hand",
-            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow", EARLY = "early";
+            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow", EARLY = "early", PLAN = "plan";
 
     /** The last result, for the status line. */
     static final int OK = 0, NO_NET = 1, REFUSED = 2, BROKEN = 3;
@@ -115,6 +115,16 @@ final class Feed {
         s.remove("");
         return s;
     }
+
+    /** v3.13: the whole plan of this print as the website last gave it, or null. */
+    static FeedPlan.Print plan(Context c, String print) {
+        if (!known(c) || !on(c)) return null;
+        for (FeedPlan.Print p : FeedPlan.load(prefs(c).getString(PLAN, ""))) if (p.id.equals(print)) return p;
+        return null;
+    }
+
+    /** Changes when the website's plan changes, so the main screen rebuilds. */
+    static String planKey(Context c) { return prefs(c).getString(PLAN, ""); }
 
     /** The printer as the feed last showed it for this print, or null when the app does not follow it. */
     static FeedPlan.Print last(Context c, String print) {
@@ -200,7 +210,7 @@ final class Feed {
             } catch (SecurityException notAllowed) { /* as above */ }
             byHand(c, gone.getKey(), false);
         }
-        p.edit().putString(FOLLOWED, saveFollowed(seen.values())).putInt(RESULT, OK).putInt(COUNT, seen.size()).putLong(CHECKED, now).commit();
+        p.edit().putString(PLAN, FeedPlan.save(prints)).putString(FOLLOWED, saveFollowed(seen.values())).putInt(RESULT, OK).putInt(COUNT, seen.size()).putLong(CHECKED, now).commit();
     }
 
     /** The answer (at most what Json takes), or null; code[0] = HTTP code or -1. */

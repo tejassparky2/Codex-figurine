@@ -59,9 +59,10 @@ final class Ui {
         View root = a.getWindow().getDecorView();
         root.setSystemUiVisibility(root.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                 | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
-        int t = top.getPaddingTop(), b = bottom.getPaddingBottom();
+        int t = top.getPaddingTop(), tb = top.getPaddingBottom(), b = bottom.getPaddingBottom();
         ((ViewGroup) a.findViewById(android.R.id.content)).getChildAt(0).setOnApplyWindowInsetsListener((v, in) -> {
-            top.setPadding(top.getPaddingLeft(), t + in.getSystemWindowInsetTop(), top.getPaddingRight(), top.getPaddingBottom());
+            // v3.13: the bottom too, so the end of a list is not under the navigation bar and the Add button
+            top.setPadding(top.getPaddingLeft(), t + in.getSystemWindowInsetTop(), top.getPaddingRight(), tb + in.getSystemWindowInsetBottom());
             bottom.setPadding(bottom.getPaddingLeft(), bottom.getPaddingTop(), bottom.getPaddingRight(), b + in.getSystemWindowInsetBottom());
             return in.consumeSystemWindowInsets();
         });

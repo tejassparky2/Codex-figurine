@@ -125,6 +125,12 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   rings at once, even before its time); anywhere else it is ignored and the alarms stay; Stop counts there too.
   Pretend phone with a fake feed: printing 470 -> paused 476 -> printing 480: quiet, alarm kept at 1:05; paused
   at 599 for the 600 pause: rang at once; 0 crashes. 278 PC checks.
+- Main screen (v3.13, owner via the figurines session 2026-12-19 while it followed the bust bride): above the spool
+  "Couple bust: Bride · U1 · layer 460 / 734 · 62%" (piece from the id, job cut at its first comma; printer and
+  layer from the feed); under the alarm rows a "Then" list with the rest of that print's plan, "~" where the time
+  is a guess; texts read "Couple bust: Bride · Orange to Pure White"; Orange drawn #D67842 (Terracotta; #F9A800
+  is Lemon Yellow); the end of the Done list clears the Add button (nav-bar inset + 140 dp). Kept: countdown,
+  spool, status line, Done with "Waited", 15 min / last-10-min pace, ring only at the pause.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).

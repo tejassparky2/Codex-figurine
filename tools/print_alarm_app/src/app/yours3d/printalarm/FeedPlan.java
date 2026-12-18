@@ -45,6 +45,7 @@ final class FeedPlan {
 
     static final class Print {
         String id, name, report, status; // status: what the printer last said, or null
+        String printer = "";              // v3.13: "U1", "A1"; "" = not given
         int layer, layers;                // what the printer last said, 0 = not known
         long startedAt, finishAt;
         boolean finishSure;
@@ -71,7 +72,8 @@ final class FeedPlan {
             if (m == null || id == null || !PRINT_ID.matcher(id).matches() || out.size() >= MAX_PRINTS) continue;
             Print p = new Print();
             p.id = id;
-            p.name = LinkParser.clean(Json.str(m, "name"), LinkParser.MAX_NAME);
+            p.name = label(LinkParser.clean(Json.str(m, "name"), 80), piece(id)); // v3.13: "Couple bust: Bride"
+            p.printer = LinkParser.clean(Json.str(m, "printer"), 12);
             String report = Json.str(m, "report");
             p.report = report != null && KEY.matcher(report).matches() ? report : null;
             p.startedAt = Json.num(m, "startedAt", 0);
@@ -102,6 +104,73 @@ final class FeedPlan {
             out.add(p);
         }
         return out;
+    }
+
+    /** v3.13: the piece's name from its id ("couple-bust/bride" -> "Bride"); "" for a one-piece word like "figure". */
+    static String piece(String id) {
+        String key = id.substring(id.indexOf('/') + 1);
+        if (!key.matches("[a-z][a-z0-9-]{1,30}") || key.matches("(figure|piece|model|print|main|part)(-?[0-9]+)?|p[0-9]+")) return "";
+        StringBuilder b = new StringBuilder();
+        for (String w : key.split("-+")) if (!w.isEmpty()) b.append(b.length() == 0 ? "" : " ").append(Character.toUpperCase(w.charAt(0))).append(w.substring(1));
+        return b.toString();
+    }
+
+    /**
+     * v3.13 (owner 2026-12-19: "Couple bust: Bride", not "Couple bust, glasses and saree": the groom may print on
+     * the other printer): the job's short name and the piece, at most MAX_NAME letters.
+     */
+    static String label(String name, String piece) {
+        if (piece.isEmpty() || name.toLowerCase(java.util.Locale.ROOT).contains(piece.toLowerCase(java.util.Locale.ROOT)))
+            return LinkParser.clean(name, LinkParser.MAX_NAME);
+        String job = name.split(",|\\(| - ", 2)[0].trim();
+        int room = LinkParser.MAX_NAME - piece.length() - 2;
+        if (job.isEmpty() || room < 4) return LinkParser.clean(piece, LinkParser.MAX_NAME);
+        if (job.length() > room) job = job.substring(0, room - 1).trim() + "…";
+        return job + ": " + piece;
+    }
+
+    // ---- v3.13: the last feed, kept for the main screen (whole plan, printer, progress)
+
+    static String save(List<Print> prints) {
+        StringBuilder b = new StringBuilder();
+        for (Print p : prints) {
+            b.append("P\t").append(p.id).append('\t').append(p.name).append('\t').append(p.printer).append('\t')
+                    .append(p.status == null ? "" : p.status).append('\t').append(p.layer).append('\t').append(p.layers).append('\t')
+                    .append(p.finishAt).append('\t').append(p.finishSure ? 1 : 0).append('\n');
+            for (Pause a : p.pauses) {
+                b.append("S\t").append(a.n).append('\t').append(a.at).append('\t').append(a.sure ? 1 : 0).append('\t')
+                        .append(a.continued ? 1 : 0).append('\t').append(a.layer).append('\t').append(a.out).append('\t').append(a.in).append('\n');
+            }
+        }
+        return b.toString();
+    }
+
+    static List<Print> load(String s) {
+        List<Print> out = new ArrayList<>();
+        Print p = null;
+        for (String line : s.split("\n")) {
+            String[] f = line.split("\t", -1);
+            try {
+                if (f.length == 9 && f[0].equals("P")) {
+                    p = new Print();
+                    p.id = f[1]; p.name = f[2]; p.printer = f[3]; p.status = f[4].isEmpty() ? null : f[4];
+                    p.layer = Integer.parseInt(f[5]); p.layers = Integer.parseInt(f[6]);
+                    p.finishAt = Long.parseLong(f[7]); p.finishSure = f[8].equals("1");
+                    out.add(p);
+                } else if (f.length == 8 && f[0].equals("S") && p != null) {
+                    Pause a = new Pause();
+                    a.n = Integer.parseInt(f[1]); a.at = Long.parseLong(f[2]); a.sure = f[3].equals("1"); a.continued = f[4].equals("1");
+                    a.layer = Integer.parseInt(f[5]); a.out = f[6]; a.in = f[7];
+                    p.pauses.add(a);
+                }
+            } catch (NumberFormatException bad) { /* skip a damaged line */ }
+        }
+        return out;
+    }
+
+    /** Progress in whole percent, or -1 when the printer did not say. */
+    static int percent(Print p) {
+        return p.layers > 0 && p.layer > 0 ? Math.min(100, p.layer * 100 / p.layers) : -1;
     }
 
     private static String spool(String s) {
