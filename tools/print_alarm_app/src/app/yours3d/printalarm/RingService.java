@@ -58,24 +58,29 @@ public class RingService extends Service {
         return ids;
     }
 
-    /** Stop: swapped and printing again. Returns the longest wait, by which later pauses moved. */
-    static long stopAll(Context c) {
-        long waited = 0;
-        boolean early = false;
-        for (String id : ringingIds()) {
-            long w = Alarms.stop(c, id); // stop() also calls drop()
-            if (w == Alarms.EARLY) early = true;
-            else waited = Math.max(waited, w);
-        }
-        return early && waited == 0 ? Alarms.EARLY : waited;
+    /**
+     * v3.15 (review 2026-12-19): Stop, Later and Snooze answer ONE alarm, the one on the screen (the first that
+     * rang), so a Stop for the U1 never marks the A1's swap done. The next one then shows. id null = the first.
+     */
+    static String first(String id) {
+        if (id != null && ringingIds().contains(id)) return id;
+        return ringing.isEmpty() ? null : ringing.get(0).id;
     }
 
-    static void laterAll(Context c) {
-        for (String id : ringingIds()) Alarms.later(c, id); // later() also calls drop()
+    /** Stop: swapped and printing again. Returns the wait by which later pauses moved, or Alarms.EARLY. */
+    static long stop(Context c, String id) {
+        id = first(id);
+        return id == null ? 0 : Alarms.stop(c, id); // stop() also calls drop()
     }
 
-    static void snoozeAll(Context c) {
-        for (String id : ringingIds()) { Alarms.snooze(c, id); drop(id); }
+    static void later(Context c, String id) {
+        id = first(id);
+        if (id != null) Alarms.later(c, id); // later() also calls drop()
+    }
+
+    static void snooze(Context c, String id) {
+        id = first(id);
+        if (id != null) { Alarms.snooze(c, id); drop(id); }
     }
 
     /** This alarm was stopped, snoozed, moved or removed. */
@@ -110,11 +115,11 @@ public class RingService extends Service {
             show(); // Android needs startForeground() even when there is nothing left to ring
             if (!ringing.isEmpty()) startNoise();
         } else if (STOP.equals(action)) {
-            stopAll(this);
+            stop(this, intent.getStringExtra("id"));
         } else if (LATER.equals(action)) {
-            laterAll(this);
+            later(this, intent.getStringExtra("id"));
         } else if (SNOOZE.equals(action)) {
-            snoozeAll(this);
+            snooze(this, intent.getStringExtra("id"));
         }
         if (ringing.isEmpty()) finish();
         return START_NOT_STICKY; // if Android kills us, the next ring is already booked

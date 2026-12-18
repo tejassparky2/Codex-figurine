@@ -165,7 +165,8 @@ final class Alarms {
         synchronized (Alarms.class) {
             AlarmBook b = book(c);
             AlarmBook.Entry e = b.get(id);
-            if (e == null || last == null || FeedPlan.stopCounts(last.status, last.layer, e.swap.layer)) return false;
+            if (e == null || last == null || FeedPlan.stale(last, System.currentTimeMillis()) // v3.15: old news: his Stop counts
+                    || FeedPlan.stopCounts(last.status, last.layer, e.swap.layer)) return false;
             b.remove(id);
             unclock(c, id);
             again = new AlarmBook.Entry(id, System.currentTimeMillis() + 3 * 60_000, e.text, e.swap, e.since);

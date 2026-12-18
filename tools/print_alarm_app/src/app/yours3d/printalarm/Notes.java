@@ -14,7 +14,7 @@ final class Notes {
     static final int RING_NOTE = 1;
     static final String RING = "ring";
     private static final String RING_QUIET = "ring_open"; // no pop-up over the ring screen itself
-    private static final String MISSED = "missed";
+    private static final String MISSED = "missed_loud"; // v3.15: HIGH (the old "missed" was DEFAULT and could not be raised)
     private static final String SOON = "soon";      // heads-up 5 minutes before a pause
     private static final int SOON_NOTE = 3;
 
@@ -28,7 +28,10 @@ final class Notes {
         ring.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         m.createNotificationChannel(ring);
         m.createNotificationChannel(new NotificationChannel(RING_QUIET, c.getString(R.string.channel_ring_open), NotificationManager.IMPORTANCE_LOW));
-        m.createNotificationChannel(new NotificationChannel(MISSED, c.getString(R.string.channel_missed), NotificationManager.IMPORTANCE_DEFAULT));
+        m.deleteNotificationChannel("missed");
+        NotificationChannel missed = new NotificationChannel(MISSED, c.getString(R.string.channel_missed), NotificationManager.IMPORTANCE_HIGH);
+        missed.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        m.createNotificationChannel(missed);
         NotificationChannel soon = new NotificationChannel(SOON, c.getString(R.string.channel_soon), NotificationManager.IMPORTANCE_HIGH);
         soon.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         m.createNotificationChannel(soon);
@@ -39,6 +42,7 @@ final class Notes {
         manager(c);
         PendingIntent full = PendingIntent.getActivity(c, 1,
                 new Intent(c, RingActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE);
+        String first = ringing.isEmpty() ? null : ringing.get(0).id; // v3.15: the buttons answer this one only
         Notification.Builder b = new Notification.Builder(c, screenOpen ? RING_QUIET : RING)
                 .setSmallIcon(R.drawable.ic_note)
                 .setContentTitle(c.getString(!ringing.isEmpty() && ringing.get(0).isEnd() ? R.string.print_finished : R.string.printer_pause))
@@ -48,15 +52,16 @@ final class Notes {
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(true)
                 .setContentIntent(full)
-                .addAction(action(c, R.string.snooze, RingService.SNOOZE))
-                .addAction(action(c, R.string.later, RingService.LATER))
-                .addAction(action(c, R.string.stop, RingService.STOP));
+                .addAction(action(c, R.string.snooze, RingService.SNOOZE, first))
+                .addAction(action(c, R.string.later, RingService.LATER, first))
+                .addAction(action(c, R.string.stop, RingService.STOP, first));
         if (!screenOpen) b.setFullScreenIntent(full, true);
         return b.build();
     }
 
-    private static Notification.Action action(Context c, int label, String what) {
-        PendingIntent p = PendingIntent.getService(c, 0, new Intent(c, RingService.class).setAction(what), PendingIntent.FLAG_IMMUTABLE);
+    private static Notification.Action action(Context c, int label, String what, String id) {
+        PendingIntent p = PendingIntent.getService(c, 0, new Intent(c, RingService.class).setAction(what).putExtra("id", id),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         return new Notification.Action.Builder(null, c.getString(label), p).build();
     }
 

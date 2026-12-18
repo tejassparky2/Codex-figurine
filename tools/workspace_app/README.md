@@ -141,3 +141,9 @@ checks PASS; NOT yet run on a phone.
   Google: `Main.NOT_WORK`) are left out of the grid; "Show N hidden apps" under the grid and search still find
   them; hold any app for "Hide from Work apps" / "Show in Work apps".
 - No "N opens" under Most used, no "N work apps" in the header. Header and quote unchanged (his point 1 was "no").
+
+## v1.10 (review fix 5)
+- Freeze, Take off and Uninstall of Print alarm ask first ("Pause alarms will stop"); "Freeze all" never freezes
+  it; its "Not always on" item is gone. The quick-settings tip says pausing work apps stops Print alarm too.
+- A second installed copy is warned about inside Print alarm itself (Settings, "Print alarm is on both sides").
+

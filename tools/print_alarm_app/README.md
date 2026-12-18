@@ -228,3 +228,21 @@ python tools\print_alarm_app\build.py --test   # tests only
 - An old `adb` (version 32) on this PC fights with ours on port 5037: use another `ANDROID_ADB_SERVER_PORT` (5041).
   Never kill it, it is not ours. The emulator starts the `adb` it finds in PATH on OUR port: put `sdk\platform-tools` first in PATH.
 - The emulator crashed once with `-gpu swiftshader_indirect`; `-gpu host` ran without trouble.
+
+## v3.15 (owner "Yes send all to alaram", review docs/app_reviews/REVIEW_2026-12-19_print_alarm_and_work.md, fixes 1-7)
+- Old printer news never holds a pause: when the website's `live.at` is over 10 min old, or "printing" shows the
+  same layer for 15 min (the app notes when the layer last changed), the pause rings by its time, even if that
+  time passed long ago (FeedPlan.stale); a Stop then counts at once.
+- A print missing from one good answer is kept; the app looks again in a minute and removes it only on the second
+  miss ("cancelled" still clears at once).
+- Delete sticks: a deleted alarm of a followed print is not set again by the next look.
+- Stop / Later / Snooze answer only the alarm on screen (the notification buttons carry its id); the next one then
+  shows. The ring screen's top line starts with the printer ("U1 · 3:38 AM · Couple bust: Bride").
+- The network call holds no lock; the look just before a ring waits at most 5 s, then it rings.
+- Status line amber after 35 min with no good answer (30 + the battery-saving pace), red after an hour: "Lost the
+  website 40 min: using the last times". The missed-alarm channel is now HIGH ("missed_loud").
+- Settings warns when Print alarm is installed on both the personal and the work side (both would ring).
+Tested on the pretend phone with a fake feed: U1 (old news) and A1 ringing together, one Stop each, 2 POSTs;
+one empty answer kept the alarm, the second a minute later removed it; Delete stayed deleted; 0 crashes.
+Not tested on a phone: the amber/red line (needs 35 min without the website).
+

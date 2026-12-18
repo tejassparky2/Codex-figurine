@@ -28,6 +28,7 @@ public class RingActivity extends Activity {
     private final Runnable change = this::show;
     private String waitingId;
     private ValueAnimator demo;
+    private String shownId; // v3.15: the alarm on the screen; Stop / Later / Snooze answer only this one
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -38,7 +39,7 @@ public class RingActivity extends Activity {
         waitingId = saved != null ? saved.getString(WAITING_ID) : getIntent().getStringExtra(WAITING_ID);
         findViewById(R.id.stop).setOnClickListener(v -> stop(false));
         findViewById(R.id.ring_later).setOnClickListener(v -> stop(true));
-        findViewById(R.id.snooze).setOnClickListener(v -> { waitingId = null; RingService.snoozeAll(this); finishAndRemoveTask(); });
+        findViewById(R.id.snooze).setOnClickListener(v -> { waitingId = null; RingService.snooze(this, shownId); if (RingService.ringing.isEmpty()) finishAndRemoveTask(); else show(); });
         findViewById(R.id.again).setOnClickListener(v -> { again(this, waitingId); finishAndRemoveTask(); });
         findViewById(R.id.close).setOnClickListener(v -> finishAndRemoveTask());
     }
@@ -82,11 +83,11 @@ public class RingActivity extends Activity {
 
     /** Stop: swapped, the print runs again. Later: he is out and does it when he is back. */
     private void stop(boolean later) {
-        waitingId = RingService.ringing.isEmpty() ? null : RingService.ringing.get(0).id;
+        waitingId = RingService.first(shownId);
         if (later) {
-            RingService.laterAll(this);
+            RingService.later(this, waitingId);
         } else {
-            long waited = RingService.stopAll(this);
+            long waited = RingService.stop(this, waitingId);
             if (waited == Alarms.EARLY) Toast.makeText(this, R.string.stop_early, Toast.LENGTH_LONG).show();
             else if (waited >= 60_000) Toast.makeText(this, getString(R.string.later_moved, When.about(waited)), Toast.LENGTH_LONG).show();
         }
@@ -108,11 +109,14 @@ public class RingActivity extends Activity {
         boolean rings = !RingService.ringing.isEmpty();
         AlarmBook.Entry e = rings ? RingService.ringing.get(0) : waitingId == null ? null : Alarms.book(this).get(waitingId);
         if (e == null || (!rings && !e.waiting)) { finishAndRemoveTask(); return; }
+        shownId = rings ? e.id : null;
         paint(e);
 
         View root = findViewById(R.id.root);
         long now = System.currentTimeMillis(), late = (now - e.at) / 60_000;
-        Ui.text(root, R.id.top_line, When.clock(this, now) + (e.swap.job.isEmpty() ? "" : "  ·  " + e.swap.job));
+        FeedPlan.Print plan = Feed.plan(this, e.group()); // v3.15: which printer, so two at once are never mixed up
+        String printer = plan == null || plan.printer.isEmpty() ? "" : plan.printer + "  ·  ";
+        Ui.text(root, R.id.top_line, printer + When.clock(this, now) + (e.swap.job.isEmpty() ? "" : "  ·  " + e.swap.job));
         Ui.text(root, R.id.since, late < 1 ? getString(e.isEnd() ? R.string.end_now : R.string.pause_now) : getString(e.isEnd() ? R.string.end_was : R.string.pause_was, When.clock(this, e.at), late));
         int more = RingService.ringing.size() - 1;
         Ui.text(root, R.id.more, more > 0 ? getString(R.string.more_alarms, more) : "");

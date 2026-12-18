@@ -526,6 +526,22 @@ public class Tests {
         eq(NOW + FeedPlan.RING_NOW_MS, bl.alarms.get(0).at, "stopped early, now paused: rings");
         ok(FeedPlan.notThereYet("printing", 450, 456) && !FeedPlan.notThereYet("printing", 453, 456) && FeedPlan.notThereYet("paused", 450, 456) && !FeedPlan.notThereYet("paused", 454, 456) && !FeedPlan.notThereYet(null, 0, 456), "not there yet: only more than 3 layers below and not paused");
         ok(!FeedPlan.stopCounts("printing", 450, 456) && FeedPlan.stopCounts("printing", 456, 456) && FeedPlan.stopCounts("paused", 454, 456) && !FeedPlan.stopCounts("paused", 450, 456) && FeedPlan.stopCounts(null, 0, 456), "Stop counts only once the printer is at the pause");
+        // v3.15: old printer news never holds a pause back
+        FeedPlan.Print old = FeedPlan.read(String.format(boy, "printing", 450, NOW)).get(0);
+        old.movedAt = NOW - 16 * MIN;
+        eq(NOW + FeedPlan.RING_NOW_MS, good(FeedPlan.link(old, "yours3dindia.com", none, NOW)).alarms.get(0).at, "same layer for 16 min: news too old, rings by time");
+        old.movedAt = NOW - 5 * MIN;
+        eq(NOW + FeedPlan.HOLD_MS, good(FeedPlan.link(old, "yours3dindia.com", none, NOW)).alarms.get(0).at, "layer changed 5 min ago: still held");
+        old.liveAt = NOW - 11 * MIN;
+        eq(NOW + FeedPlan.RING_NOW_MS, good(FeedPlan.link(old, "yours3dindia.com", none, NOW)).alarms.get(0).at, "website says the printer last spoke 11 min ago: rings by time");
+        old.liveAt = NOW - MIN;
+        eq(NOW + FeedPlan.HOLD_MS, good(FeedPlan.link(old, "yours3dindia.com", none, NOW)).alarms.get(0).at, "printer spoke a minute ago: held");
+        FeedPlan.Print lost = FeedPlan.read(String.format(boy, "printing", 450, NOW - HOUR)).get(0);
+        lost.movedAt = NOW - 70 * MIN;
+        eq(NOW + FeedPlan.RING_NOW_MS, good(FeedPlan.link(lost, "yours3dindia.com", none, NOW)).alarms.get(0).at, "held an hour, then the bridge stopped: rings now, not dropped");
+        ok(FeedPlan.link(lost, "yours3dindia.com", Collections.singleton("fam/boy/2"), NOW) == null, "and only once");
+        ok(!FeedPlan.stale(FeedPlan.read(String.format(boy, "paused", 456, NOW)).get(0), NOW + HOUR), "paused at one layer is not old news");
+
         // ring now must not push an alarm that is already due
         AlarmBook due = new AlarmBook();
         due.set(alarm("fam/boy/2", NOW - 2_000, "Yellow to White"), NOW);

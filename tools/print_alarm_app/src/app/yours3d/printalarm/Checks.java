@@ -55,6 +55,24 @@ final class Checks {
         if (notes.getCurrentInterruptionFilter() == NotificationManager.INTERRUPTION_FILTER_NONE) {
             l.add(new Problem(R.string.p_silent, R.string.p_silent_why, new Intent(Settings.ACTION_SOUND_SETTINGS), null));
         }
+        if (otherCopy(c)) {
+            l.add(new Problem(R.string.p_two, R.string.p_two_why, new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, me), null));
+        }
         return l;
+    }
+
+    /**
+     * v3.15 (review 2026-12-19): Print alarm is installed on the other side too (personal and work). Both copies
+     * follow the website, so both would ring and both would send Stop.
+     */
+    static boolean otherCopy(Context c) {
+        try {
+            android.os.UserHandle mine = android.os.Process.myUserHandle();
+            android.content.pm.LauncherApps apps = c.getSystemService(android.content.pm.LauncherApps.class);
+            for (android.os.UserHandle u : c.getSystemService(android.os.UserManager.class).getUserProfiles()) {
+                if (!u.equals(mine) && apps.isPackageEnabled(c.getPackageName(), u)) return true;
+            }
+        } catch (RuntimeException notAllowed) { /* this phone does not say */ }
+        return false;
     }
 }

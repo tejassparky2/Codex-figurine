@@ -161,7 +161,7 @@ public final class Freeze extends BroadcastReceiver {
     /** Freeze all (except ALWAYS ON) or wake all. Returns the message for him. */
     static String all(Context c, boolean frozen) {
         Set<String> s = Apps.onWork(c);
-        if (frozen) s.removeAll(always(c));
+        if (frozen) { s.removeAll(always(c)); s.remove(PRINT_ALARM); } // v1.10: Freeze all never silences the pause alarms
         else s.retainAll(frozen(c));
         Set<String> refused = set(c, s, frozen);
         if (!frozen) clearWoken(c);

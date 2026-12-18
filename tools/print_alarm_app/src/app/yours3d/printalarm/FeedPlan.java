@@ -33,6 +33,11 @@ final class FeedPlan {
     static final int END_LAYERS = 10;
     /** A pause whose time passed this long ago, with no word that the printer stopped, is not rung any more. */
     static final long LATE_MS = 30 * 60_000;
+    /**
+     * v3.15 (review 2026-12-19): printer news older than this is not trusted, the pause rings by its time. STALE_MS
+     * when the website says when the printer last spoke (live.at); STUCK_MS when "printing" shows the same layer.
+     */
+    static final long STALE_MS = 10 * 60_000, STUCK_MS = 15 * 60_000;
     private static final Pattern PRINT_ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._:-]{0,30}/[A-Za-z0-9][A-Za-z0-9._:-]{0,30}");
     private static final Pattern KEY = Pattern.compile("[A-Za-z0-9]{16,80}");
 
@@ -48,6 +53,7 @@ final class FeedPlan {
         String printer = "";              // v3.13: "U1", "A1"; "" = not given
         int layer, layers;                // what the printer last said, 0 = not known
         long startedAt, finishAt;
+        long liveAt, movedAt;             // v3.15: when the printer last spoke (website), when its layer last changed (app)
         boolean finishSure;
         final List<Pause> pauses = new ArrayList<>();
 
@@ -79,6 +85,7 @@ final class FeedPlan {
             p.startedAt = Json.num(m, "startedAt", 0);
             Map<?, ?> live = Json.obj(m.get("live"));
             p.status = live == null ? null : Json.str(live, "status");
+            p.liveAt = Json.num(live, "at", 0);
             long liveLayer = Json.num(live, "layer", 0), layers = Json.num(live, "layers", 0);
             p.layer = liveLayer > 0 && liveLayer <= 999_999 ? (int) liveLayer : 0;
             p.layers = layers > 0 && layers <= 999_999 ? (int) layers : 0;
@@ -104,6 +111,12 @@ final class FeedPlan {
             out.add(p);
         }
         return out;
+    }
+
+    /** v3.15: the printer's news is too old to hold a pause back (the bridge or the website stopped). */
+    static boolean stale(Print p, long now) {
+        if (p.liveAt > 0 && now - p.liveAt > STALE_MS) return true;
+        return "printing".equals(p.status) && p.layer > 0 && p.movedAt > 0 && now - p.movedAt > STUCK_MS;
     }
 
     /** v3.13: the piece's name from its id ("couple-bust/bride" -> "Bride"); "" for a one-piece word like "figure". */
@@ -189,15 +202,17 @@ final class FeedPlan {
         if (p.startedAt > 0 && p.startedAt <= now) b.append("&start=").append(p.startedAt);
         if (site != null && p.report != null) b.append("&site=").append(enc(site)).append("&key=").append(p.report);
         Pause open = p.open();
-        boolean any = false;
+        boolean any = false, fresh = !stale(p, now);
+        String status = fresh ? p.status : null;   // v3.15: old printer news: ring by time
+        int layer = fresh ? p.layer : 0;
         for (Pause a : p.pauses) {
             if (a.continued || !a.sure) continue;
             long at = a.at;
             boolean rang = rung.contains(p.id + "/" + a.n);
-            if (notThereYet(p.status, p.layer, a.layer) || (early.contains(p.id + "/" + a.n) && !stopCounts(p.status, p.layer, a.layer))) {
+            if (notThereYet(status, layer, a.layer) || (early.contains(p.id + "/" + a.n) && !stopCounts(status, layer, a.layer))) {
                 if (at <= now + HOLD_MS) at = now + HOLD_MS;          // never before the printer gets there
-            } else if (a == open && !rang && (atPause(p.status, p.layer, a.layer) || (at <= now + RING_NOW_MS && at > now - LATE_MS))) {
-                at = now + RING_NOW_MS;                               // it is there (or paused): ring now
+            } else if (a == open && !rang && (atPause(status, layer, a.layer) || (at <= now + RING_NOW_MS && (at > now - LATE_MS || !fresh)))) {
+                at = now + RING_NOW_MS;                               // it is there (or paused, or no fresh news): ring now
             }
             if (at <= now || (rang && at <= now + RING_NOW_MS)) continue; // over: it rang already, or he swapped
             b.append("&p").append(a.n).append('=').append(enc(at + "|" + a.out + "|" + a.in + "|" + (a.layer > 0 ? a.layer : "")));

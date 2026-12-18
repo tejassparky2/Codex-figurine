@@ -162,7 +162,8 @@ public class SettingsActivity extends Activity {
             Ui.text(row, R.id.title, getString(p.title));
             Ui.text(row, R.id.why, getString(p.why));
             Button fix = row.findViewById(R.id.fix);
-            fix.setContentDescription(getString(R.string.allow) + ": " + getString(p.title));
+            if (p.title == R.string.p_two) fix.setText(R.string.open_app_info); // v3.15: not a permission
+            fix.setContentDescription(fix.getText() + ": " + getString(p.title));
             fix.setOnClickListener(v -> fix(p));
             box.addView(row);
         }

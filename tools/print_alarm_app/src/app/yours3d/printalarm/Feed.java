@@ -37,7 +37,9 @@ final class Feed {
     static final int LOW_BATTERY = 30; // owner 2026-12-18: "every 10 minute ... if battery is draining alot if battery is ok then 1 minute works"
     private static final int TIMEOUT_MS = 10_000, RING_TIMEOUT_MS = 4_000, MAX_RANG = 300;
     private static final String SITE = "site", KEY = "key", ON = "on", FOLLOWED = "followed", RANG = "rang", HAND = "hand",
-            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow", EARLY = "early", PLAN = "plan";
+            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow", EARLY = "early", PLAN = "plan", MISS = "miss", LAST_OK = "last_ok";
+    /** v3.15: the status line turns amber, then red, this long after the last good answer. */
+    static final long AMBER_MS = 35 * 60_000L, RED_MS = 60 * 60_000L;
 
     /** The last result, for the status line. */
     static final int OK = 0, NO_NET = 1, REFUSED = 2, BROKEN = 3;
@@ -153,16 +155,38 @@ final class Feed {
     /** Ask the website now and set the alarms. Not on the main thread. */
     static void check(Context c) { check(c, TIMEOUT_MS); }
 
-    /** v3.8: just before a pause rings: a short look, so the sound is never held up long. */
-    static void checkBeforeRing(Context c) { check(c, RING_TIMEOUT_MS); }
+    /**
+     * v3.8: just before a pause rings: a short look, so the sound is never held up long. v3.15: it waits at most
+     * RING_WAIT_MS for the answer, then rings as set; an answer that comes later still updates the other alarms.
+     */
+    static void checkBeforeRing(Context c) {
+        Thread t = new Thread(() -> check(c, RING_TIMEOUT_MS), "look");
+        t.start();
+        try { t.join(RING_WAIT_MS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+    }
 
-    private static synchronized void check(Context c, int timeout) {
-        SharedPreferences p = prefs(c);
-        String site = site(c), key = key(c);
-        if (site == null || key == null || !on(c) || !Report.SITES.contains(site)) return;
-        long now = System.currentTimeMillis();
+    static final long RING_WAIT_MS = 5_000;
+
+    /** v3.15: the network call holds no lock, so a ring never waits behind another look. */
+    private static void check(Context c, int timeout) {
+        String site, key;
+        long started;
+        synchronized (Feed.class) {
+            site = site(c);
+            key = key(c);
+            if (site == null || key == null || !on(c) || !Report.SITES.contains(site)) return;
+            started = System.currentTimeMillis();
+        }
         int[] code = {-1};
         String body = get("https://" + site + "/api/print-live?key=" + key, code, timeout);
+        apply(c, site, started, body, code[0]);
+    }
+
+    private static synchronized void apply(Context c, String site, long started, String body, int http) {
+        SharedPreferences p = prefs(c);
+        if (p.getLong(CHECKED, 0) > started) return; // a newer look already answered
+        long now = System.currentTimeMillis();
+        int[] code = {http};
         if (body == null || code[0] != 200) {
             p.edit().putInt(RESULT, code[0] == 403 || code[0] == 429 ? REFUSED : NO_NET).putLong(CHECKED, now).commit();
             return;
@@ -174,11 +198,14 @@ final class Feed {
             p.edit().putInt(RESULT, BROKEN).putLong(CHECKED, now).commit();
             return;
         }
-        Set<String> rang = set(c, RANG), hand = set(c, HAND);
+        Set<String> rang = set(c, RANG), hand = set(c, HAND), miss = set(c, MISS);
         Map<String, FeedPlan.Print> last = loadFollowed(p.getString(FOLLOWED, ""));
         Map<String, FeedPlan.Print> seen = new HashMap<>();
         for (FeedPlan.Print print : prints) {
             seen.put(print.id, print);
+            miss.remove(print.id);
+            FeedPlan.Print before = last.get(print.id); // v3.15: when the layer last changed
+            print.movedAt = before != null && before.layer == print.layer && before.movedAt > 0 ? before.movedAt : now;
             Report.Target target = print.report == null ? null : Report.target(site, print.report);
             if (target != null) Reports.remember(c, print.id, target); // his taps go back, also for a print with no alarm yet
             if (FeedPlan.ended(print)) { // v3.11: the printer's own word: finished = the finish rings now, cancelled = quiet
@@ -205,12 +232,18 @@ final class Feed {
         }
         for (Map.Entry<String, FeedPlan.Print> gone : last.entrySet()) {
             if (seen.containsKey(gone.getKey())) continue;
+            if (miss.add(gone.getKey())) {   // v3.15: one missing answer is not enough: keep it, look again in a minute
+                seen.put(gone.getKey(), gone.getValue());
+                continue;
+            }
+            miss.remove(gone.getKey());
             try {
                 Alarms.left(c, gone.getKey(), rang, FeedPlan.finishedForReal(gone.getValue()));
             } catch (SecurityException notAllowed) { /* as above */ }
             byHand(c, gone.getKey(), false);
         }
-        p.edit().putString(PLAN, FeedPlan.save(prints)).putString(FOLLOWED, saveFollowed(seen.values())).putInt(RESULT, OK).putInt(COUNT, seen.size()).putLong(CHECKED, now).commit();
+        p.edit().putString(PLAN, FeedPlan.save(prints)).putString(FOLLOWED, saveFollowed(seen.values())).putString(MISS, String.join("\n", miss))
+                .putInt(RESULT, OK).putInt(COUNT, seen.size()).putLong(CHECKED, now).putLong(LAST_OK, now).commit();
     }
 
     /** The answer (at most what Json takes), or null; code[0] = HTTP code or -1. */
@@ -247,7 +280,7 @@ final class Feed {
         StringBuilder b = new StringBuilder();
         for (FeedPlan.Print p : prints) {
             b.append(p.id).append('\t').append(p.status == null ? "" : p.status).append('\t').append(p.open() == null ? 0 : 1)
-                    .append('\t').append(p.layer).append('\t').append(p.layers).append('\n');
+                    .append('\t').append(p.layer).append('\t').append(p.layers).append('\t').append(p.movedAt).append('\t').append(p.liveAt).append('\n');
         }
         return b.toString();
     }
@@ -256,13 +289,15 @@ final class Feed {
         Map<String, FeedPlan.Print> m = new HashMap<>();
         for (String line : s.split("\n")) {
             String[] f = line.split("\t", -1);
-            if ((f.length != 3 && f.length != 5) || f[0].isEmpty()) continue;
+            if ((f.length != 3 && f.length != 5 && f.length != 7) || f[0].isEmpty()) continue;
             FeedPlan.Print p = new FeedPlan.Print();
             p.id = f[0];
             p.name = "";
             p.status = f[1].isEmpty() ? null : f[1];
             if ("1".equals(f[2])) p.pauses.add(new FeedPlan.Pause());
-            if (f.length == 5) {
+            if (f.length == 7 && f[5].matches("[0-9]{1,15}")) p.movedAt = Long.parseLong(f[5]);
+            if (f.length == 7 && f[6].matches("[0-9]{1,15}")) p.liveAt = Long.parseLong(f[6]);
+            if (f.length >= 5) {
                 p.layer = f[3].matches("[0-9]{1,6}") ? Integer.parseInt(f[3]) : 0;
                 p.layers = f[4].matches("[0-9]{1,6}") ? Integer.parseInt(f[4]) : 0;
             }
@@ -279,6 +314,8 @@ final class Feed {
         long checked = p.getLong(CHECKED, 0);
         if (checked == 0) return c.getString(R.string.feed_starting);
         String ago = When.about(Math.max(0, System.currentTimeMillis() - checked));
+        long ok = p.getLong(LAST_OK, 0);
+        if (level(c) > 0) return c.getString(R.string.feed_lost, When.about(System.currentTimeMillis() - ok));
         switch (p.getInt(RESULT, OK)) {
             case REFUSED: return c.getString(R.string.feed_refused);
             case NO_NET: return c.getString(R.string.feed_no_net, ago);
@@ -290,6 +327,18 @@ final class Feed {
                 return saving(c) ? s + c.getString(R.string.feed_saving) : s;
         }
     }
+
+    /** v3.15: 0 = fine, 1 = no good answer for 30 min (amber), 2 = for an hour (red). Only while it follows prints. */
+    static int level(Context c) {
+        SharedPreferences p = prefs(c);
+        long ok = p.getLong(LAST_OK, 0);
+        if (!known(c) || !on(c) || ok == 0 || p.getInt(COUNT, 0) == 0) return 0;
+        long gone = System.currentTimeMillis() - ok;
+        return gone > RED_MS ? 2 : gone > AMBER_MS ? 1 : 0;
+    }
+
+    /** v3.15: he deleted this alarm: the feed does not set it again. */
+    static void deleted(Context c, String id) { rang(c, id); }
 
     /** Next check: in `in` ms, or the usual pace when in is 0; -1 = stop. */
     static void schedule(Context c, long in) {
@@ -316,6 +365,7 @@ final class Feed {
             if (!prints.contains(e.group())) continue;
             next = next == 0 ? e.due() : Math.min(next, e.due());
         }
+        if (!set(c, MISS).isEmpty()) return 60_000L; // v3.15: a print went missing: make sure, in a minute
         return FeedPlan.pace(!prints.isEmpty(), saving(c), waiting, next, System.currentTimeMillis());
     }
 

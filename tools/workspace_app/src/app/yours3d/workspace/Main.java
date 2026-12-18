@@ -146,7 +146,7 @@ public final class Main extends Activity {
             k.addView(Look.text(this, "Your work side is ready", 20, Look.GOLD, true));
             tick(k, "Work apps have a briefcase badge, in the Work tab of the app list");
             tick(k, "Copy, paste and share files both ways");
-            tick(k, "Pause every work app with the \"Work apps\" switch in quick settings");
+            tick(k, "Pause every work app with the \"Work apps\" switch in quick settings (Print alarm stops ringing too)");
             final UserHandle u = work.get(0);
             TextView go = Look.hero(this, "Open the work side");
             go.setOnClickListener(v -> cpa.startMainActivity(new ComponentName(this, Main.class), u));
@@ -779,22 +779,26 @@ public final class Main extends Activity {
             final boolean h = hidden(a.pkg);
             item(s, d, h ? "Show in Work apps" : "Hide from Work apps (search still finds it)", Look.INK, () -> setHidden(a.pkg, !h));
         }
+        // v1.10 (review 2026-12-19): anything that silences Print alarm asks first
+        final boolean alarm = Freeze.PRINT_ALARM.equals(a.pkg);
         item(s, d, a.system ? "Uninstall (not possible: part of the phone)" : "Uninstall work copy (personal one stays)", a.system ? Look.DIM : Look.RED, () -> {
             if (a.system) return;
-            String err = Installer.uninstall(this, a.pkg);    // Android asks once to confirm
-            if (err != null) toast(err);
+            sure(alarm, "uninstall it", () -> {
+                String err = Installer.uninstall(this, a.pkg);    // Android asks once to confirm
+                if (err != null) toast(err);
+            });
         });
-        item(s, d, "Take off the work side (keeps its data)", Look.INK, () -> toast(Apps.hide(this, a)));
+        item(s, d, "Take off the work side (keeps its data)", Look.INK, () -> sure(alarm, "take it off the work side", () -> toast(Apps.hide(this, a))));
         if (a.frozen) {
             item(s, d, "Wake and keep awake", Look.DIM, () -> {
                 toast(Freeze.set(this, Collections.singleton(a.pkg), false).isEmpty() ? a.label + " is awake" : "Android would not wake it");
                 Freeze.stayAwake(this, a.pkg);
             });
         } else {
-            item(s, d, Freeze.PRINT_ALARM.equals(a.pkg) ? "Freeze (its pause alarms are deleted)" : "Freeze", Look.DIM, () ->
-                toast(Freeze.set(this, Collections.singleton(a.pkg), true).isEmpty() ? a.label + " frozen" : "Android keeps " + a.label + " running"));
+            item(s, d, alarm ? "Freeze (its pause alarms are deleted)" : "Freeze", Look.DIM, () -> sure(alarm, "freeze it", () ->
+                toast(Freeze.set(this, Collections.singleton(a.pkg), true).isEmpty() ? a.label + " frozen" : "Android keeps " + a.label + " running")));
         }
-        if (Freeze.hoursOn(this)) {
+        if (Freeze.hoursOn(this) && !(alarm && a.always)) { // Print alarm stays always on
             item(s, d, a.always ? "Not always on" : "Always on (never frozen by work hours)", Look.DIM, () -> {
                 Freeze.setAlways(this, a.pkg, !a.always);
                 if (!a.always && a.frozen) Freeze.set(this, Collections.singleton(a.pkg), false);
@@ -809,6 +813,17 @@ public final class Main extends Activity {
             w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
         d.show();
+    }
+
+    /** v1.10: for Print alarm, ask first: frozen, taken off or uninstalled, its pause alarms stop. */
+    private void sure(boolean alarm, String what, final Runnable r) {
+        if (!alarm) { r.run(); return; }
+        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Pause alarms will stop")
+            .setMessage("If you " + what + ", Print alarm cannot ring for pauses or finished prints. Do it anyway?")
+            .setPositiveButton("Yes, " + what, (x, y) -> r.run())
+            .setNegativeButton("Keep it ringing", null)
+            .show();
     }
 
     private void item(LinearLayout in, final Dialog d, String s, int colour, final Runnable r) {

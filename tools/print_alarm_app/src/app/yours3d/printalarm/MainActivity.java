@@ -46,13 +46,13 @@ public class MainActivity extends Activity {
         } catch (SecurityException notAllowed) { /* the check below says what to switch on */ }
         String feed = Feed.status(this);                   // v3.6: following the website's prints
         Ui.show(findViewById(R.id.feed), feed != null);
-        if (feed != null) ((TextView) findViewById(R.id.feed)).setText(feed);
+        if (feed != null) feedLine(feed);
         if (Feed.known(this) && Feed.on(this)) {
             Context app = getApplicationContext();
             new Thread(() -> {
                 Feed.check(app);
                 Feed.schedule(app, 0);
-                runOnUiThread(() -> { if (!isFinishing()) { shown = null; show(); String s = Feed.status(app); if (s != null) ((TextView) findViewById(R.id.feed)).setText(s); } });
+                runOnUiThread(() -> { if (!isFinishing()) { shown = null; show(); String s = Feed.status(app); if (s != null) feedLine(s); } });
             }, "feed").start();
         }
         int n = Checks.problems(this).size();
@@ -70,8 +70,18 @@ public class MainActivity extends Activity {
         if (sheet != null) sheet.dismiss();
     }
 
+    /** v3.15: the website line, amber after 35 min without a good answer, red after an hour. */
+    private void feedLine(String s) {
+        TextView t = findViewById(R.id.feed);
+        t.setText(s);
+        int level = Feed.level(this);
+        t.setTextColor(getColor(level == 2 ? R.color.danger : level == 1 ? R.color.warn : R.color.soft));
+        t.setTypeface(null, level > 0 ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+    }
+
     private void tick() {
         show();
+        if (System.currentTimeMillis() / 1000 % 30 == 0) { String s = Feed.status(this); if (s != null) feedLine(s); }
         handler.removeCallbacksAndMessages(null);
         handler.postDelayed(this::tick, 1_000);
     }
@@ -238,7 +248,7 @@ public class MainActivity extends Activity {
                 show();
             });
         }
-        sheet.findViewById(R.id.delete).setOnClickListener(v -> { Alarms.remove(this, id); sheet.dismiss(); show(); });
+        sheet.findViewById(R.id.delete).setOnClickListener(v -> { Feed.deleted(this, id); Alarms.remove(this, id); sheet.dismiss(); show(); });
         sheet.findViewById(R.id.edit).setOnClickListener(v -> {
             startActivity(new Intent(this, AddActivity.class).putExtra(AddActivity.EDIT, id));
             sheet.dismiss();
