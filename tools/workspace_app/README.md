@@ -134,3 +134,10 @@ the home-screen app may flip it, so this app cannot do it on a clock.
 Build: `python tools/workspace_app/build.py` (key once with `--new-key`; key in ~/Documents/workspace-app-key, OUTSIDE
 the repo; APK in C:/Android-build/out, never in the repo). No phone permissions. Status 2026-12-18: v1.3 (new look, work days, tap to wake, freeze again, pins, lock), tested on the pretend phone. v1.2 (freeze by hiding: no battery while frozen) tested on the pretend phone with a work profile. v1.1 (freeze, work hours, separate work lock, widgets, calendar, search) built, lint clean,
 checks PASS; NOT yet run on a phone.
+
+## v1.9 (owner 2026-12-19, via the figurines session)
+- Print alarm pinned as one wide card above Most used (it is what he checks most at night).
+- The phone's own apps Android copies into the work profile (Android Auto, Digital Wellbeing, Galaxy Store,
+  Google: `Main.NOT_WORK`) are left out of the grid; "Show N hidden apps" under the grid and search still find
+  them; hold any app for "Hide from Work apps" / "Show in Work apps".
+- No "N opens" under Most used, no "N work apps" in the header. Header and quote unchanged (his point 1 was "no").

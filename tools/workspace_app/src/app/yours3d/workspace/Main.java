@@ -49,6 +49,34 @@ public final class Main extends Activity {
     private DayRing ring;
     private List<Apps.App> apps = Collections.emptyList();
     private String query = "";
+    private boolean showHidden;     // v1.9: the phone's own apps Android copies in, folded away
+
+    /**
+     * v1.9 (owner 2026-12-19): Android copies these phone apps into every work profile; they are not work tools,
+     * so the grid leaves them out. Search finds them, "Show hidden" lists them, and hold an app to hide or show it.
+     */
+    static final java.util.Set<String> NOT_WORK = new java.util.HashSet<>(java.util.Arrays.asList(
+        "com.google.android.projection.gearhead",       // Android Auto
+        "com.samsung.android.forest",                   // Digital Wellbeing (Samsung)
+        "com.google.android.apps.wellbeing",            // Digital Wellbeing (Google)
+        "com.sec.android.app.samsungapps",              // Galaxy Store
+        "com.google.android.googlequicksearchbox"));    // Google
+
+    private boolean hidden(String pkg) {
+        android.content.SharedPreferences p = Look.prefs(this);
+        if (p.getStringSet("hide", Collections.<String>emptySet()).contains(pkg)) return true;
+        return NOT_WORK.contains(pkg) && !p.getStringSet("unhide", Collections.<String>emptySet()).contains(pkg);
+    }
+
+    private void setHidden(String pkg, boolean hide) {
+        android.content.SharedPreferences p = Look.prefs(this);
+        java.util.Set<String> h = new java.util.HashSet<>(p.getStringSet("hide", Collections.<String>emptySet()));
+        java.util.Set<String> u = new java.util.HashSet<>(p.getStringSet("unhide", Collections.<String>emptySet()));
+        if (hide) { u.remove(pkg); if (!NOT_WORK.contains(pkg)) h.add(pkg); }
+        else { h.remove(pkg); if (NOT_WORK.contains(pkg)) u.add(pkg); }
+        p.edit().putStringSet("hide", h).putStringSet("unhide", u).apply();
+        fill();
+    }
     private boolean addOpen, shareOpen, freezeOpen;
     /** Apps of the personal side, as the personal side itself listed them (null = not asked yet). */
     private static List<Apps.App> personal;
@@ -285,7 +313,7 @@ public final class Main extends Activity {
         Calendar c = Calendar.getInstance();
         String d = c.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.LONG, Locale.ENGLISH) + ", " + c.get(Calendar.DAY_OF_MONTH) + " "
             + c.getDisplayName(Calendar.MONTH, Calendar.SHORT, Locale.ENGLISH);
-        return n < 0 ? d : d + "  \u00B7  " + n + (n == 1 ? " work app" : " work apps");
+        return d;   // v1.9: no "14 work apps" (owner 2026-12-19)
     }
 
     /** "Make it yours": his name for the greeting, a colour theme, small or big icons. */
@@ -530,8 +558,15 @@ public final class Main extends Activity {
             Collections.sort(others, (x, y) -> x.label.compareToIgnoreCase(y.label));
         }
         grid.removeAllViews();
-        if (hero != null && query.isEmpty()) hero.set(Look.prefs(this).getString("name", ""), today(show.size()));
-        mostUsed(show);
+        // v1.9: Print alarm pinned on top (what he checks most at night), the phone's own apps folded away
+        Apps.App alarm = null;
+        int hid = 0;
+        for (java.util.Iterator<Apps.App> it = show.iterator(); it.hasNext(); ) {
+            Apps.App a = it.next();
+            if (query.isEmpty() && Freeze.PRINT_ALARM.equals(a.pkg)) { alarm = a; it.remove(); }
+            else if (query.isEmpty() && hidden(a.pkg)) { hid++; if (!showHidden) it.remove(); }
+        }
+        mostUsed(show, alarm);
         if (show.isEmpty()) grid.addView(Look.text(this, query.isEmpty() ? "No work apps yet: tap + Add apps" : "No app called that", 14, Look.DIM, false));
         boolean big = Look.prefs(this).getBoolean("big", false);
         int cols = big ? 3 : 4;
@@ -556,6 +591,13 @@ public final class Main extends Activity {
             }
         }
         if (r != null) for (int i = show.size() % cols; i > 0 && i < cols; i++) r.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        if (hid > 0) {
+            TextView more = Look.text(this, showHidden ? "Fold away the hidden apps" : "Show " + hid + " hidden app" + (hid == 1 ? "" : "s"), 13, Look.DIM, false);
+            more.setGravity(Gravity.CENTER);
+            more.setPadding(0, px(10), 0, px(6));
+            more.setOnClickListener(v -> { showHidden = !showHidden; fill(); });
+            grid.addView(more);
+        }
         fresh = false;
 
         addHead.setText("Your personal apps (" + others.size() + ")");
@@ -592,14 +634,15 @@ public final class Main extends Activity {
         return true;
     }
 
-    /** Up to four big cards for the apps he opens most. */
-    private void mostUsed(List<Apps.App> work) {
+    /** Print alarm pinned on top, then up to four big cards for the apps he opens most. */
+    private void mostUsed(List<Apps.App> work, Apps.App alarm) {
         if (top == null) return;
         top.removeAllViews();
         if (!query.isEmpty()) return;
+        if (alarm != null) pinned(alarm);
         final android.content.SharedPreferences u = getSharedPreferences("use", MODE_PRIVATE);
         List<Apps.App> m = new ArrayList<>();
-        for (Apps.App a : work) if (u.getInt(a.pkg, 0) > 0) m.add(a);
+        for (Apps.App a : work) if (u.getInt(a.pkg, 0) > 0 && !hidden(a.pkg)) m.add(a);
         if (m.isEmpty()) return;
         Collections.sort(m, (a, b) -> Integer.compare(u.getInt(b.pkg, 0), u.getInt(a.pkg, 0)));
         if (m.size() > 4) m = m.subList(0, 4);
@@ -628,10 +671,6 @@ public final class Main extends Activity {
             l.setGravity(Gravity.CENTER);
             l.setPadding(0, px(8), 0, 0);
             k.addView(l);
-            int n = u.getInt(a.pkg, 0);
-            TextView c = Look.text(this, n + (n == 1 ? " open" : " opens"), 11, Look.DIM, false);
-            c.setGravity(Gravity.CENTER);
-            k.addView(c);
             k.setOnClickListener(v -> open(a));
             k.setOnLongClickListener(v -> { sheet(a); return true; });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
@@ -682,6 +721,27 @@ public final class Main extends Activity {
         return q.isEmpty() || a.label.toLowerCase(Locale.ROOT).contains(q) || a.pkg.toLowerCase(Locale.ROOT).contains(q);
     }
 
+    /** v1.9: Print alarm as one wide card above Most used. */
+    private void pinned(final Apps.App a) {
+        LinearLayout k = new LinearLayout(this);
+        k.setGravity(Gravity.CENTER_VERTICAL);
+        k.setBackground(Look.press(Look.round(Look.CARD, px(22))));
+        k.setPadding(px(16), px(12), px(16), px(12));
+        ImageView iv = new ImageView(this);
+        iv.setImageDrawable(a.icon);
+        k.addView(iv, new LinearLayout.LayoutParams(px(44), px(44)));
+        LinearLayout names = new LinearLayout(this);
+        names.setOrientation(LinearLayout.VERTICAL);
+        names.setPadding(px(14), 0, px(8), 0);
+        names.addView(Look.text(this, a.label, 17, Look.INK, true));
+        names.addView(Look.text(this, a.frozen ? "Frozen: tap to wake it" : "Next swap and finish", 13, a.frozen ? Look.ICE : Look.DIM, false));
+        k.addView(names, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        k.addView(Look.text(this, "Open", 14, Look.GOLD, true));
+        k.setOnClickListener(v -> open(a));
+        k.setOnLongClickListener(v -> { sheet(a); return true; });
+        add(top, k, 14);
+    }
+
     private void open(Apps.App a) {
         String msg = Apps.open(this, a.pkg);
         if (msg != null) toast(a.label + ": " + msg);
@@ -715,6 +775,10 @@ public final class Main extends Activity {
 
         item(s, d, a.frozen ? "Wake and open" : "Open", Look.INK, () -> open(a));
         item(s, d, "Pin to home screen", Look.INK, () -> pin(a));
+        if (!Freeze.PRINT_ALARM.equals(a.pkg)) {
+            final boolean h = hidden(a.pkg);
+            item(s, d, h ? "Show in Work apps" : "Hide from Work apps (search still finds it)", Look.INK, () -> setHidden(a.pkg, !h));
+        }
         item(s, d, a.system ? "Uninstall (not possible: part of the phone)" : "Uninstall work copy (personal one stays)", a.system ? Look.DIM : Look.RED, () -> {
             if (a.system) return;
             String err = Installer.uninstall(this, a.pkg);    // Android asks once to confirm

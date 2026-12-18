@@ -821,3 +821,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-19 (U1 head-pick retries after firmware 2.2.0): "Man that's why I should not update and wait atlest 2-3 week before doing"
 - 2026-12-19 (firmware) "I will stay in single version until any big thing changed in firmware update"
 - 2026-12-19 (via the figurines session) "Push those improvements to alarm session": whole plan, piece name, real spool colours, printer + progress, Add button covering Done -> Print alarm 3.13. "For filament colors hax you can ask from figurine session it has all filament hash code."
+- 2026-12-19 (via the figurines session) work launcher: "Say all it to alarm session expect 1": hide system apps from Work apps, pin Print alarm, remove open counts, remove "14 work apps"; keep header and quote -> Yours3D Work 1.9.

@@ -13,7 +13,7 @@ Folders (environment variables of the same name):
 import argparse, os, re, secrets, shutil, subprocess, sys, zipfile
 from pathlib import Path
 
-VERSION_CODE, VERSION_NAME = 9, "1.8"          # raise BOTH for every APK he installs
+VERSION_CODE, VERSION_NAME = 10, "1.9"          # raise BOTH for every APK he installs
 MIN_SDK, TARGET_SDK, TOOLS = 28, 36, "36.0.0"
 PACKAGE = "app.yours3d.workspace"
 
