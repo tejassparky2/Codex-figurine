@@ -13,3 +13,10 @@ two pieces did not hold with instant glue (advised 2-part epoxy: it fills the ga
 - Picture: cover_pieces.jpg (sent). Print files only after the owner's OK (single colour each: A1 or U1).
 - First tries that failed: seam from all skin seam edges (tail ran up the back of the hand); gold-labelled seam edges only
   (picked the chain, not the cuff: the cuff edge on the groom part borders a thin skin rim, label 0).
+
+## v2 (owner, photos after gluing: "The gap is more big then before so match it with right dress extension and send next a1 print file")
+- Wider and looser: `--width 3.6 --thk 0.9 --clr 0.25` (same centres/keeps; front `pick.py front 136.5`). Picture `cover_pieces_v2.jpg`.
+- `a1_make.py` (pymeshlab quadric to 40 k faces, watertight, max move 0.03 mm) -> `scripts/a1_base_project.py ... enable_support=1 layer_height=0.16`.
+- `A1/SareeCouple-GoldCuffCover-A1.3mf` gold #D9A520: Bambu Success, warning empty, 31 layers, 9 min, 0.2 g, supports on. verify PASS.
+- `A1/SareeCouple-WhiteSleeveCover-A1.3mf` white #F4F4F2: Success, warning empty, 45 layers, 11 min, 0.3 g, supports on. verify PASS.
+- Not fit-tested on the print; the real gap was not measured (photos only).
