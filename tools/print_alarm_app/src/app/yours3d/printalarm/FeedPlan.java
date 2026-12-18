@@ -141,6 +141,26 @@ final class FeedPlan {
         return any ? b.toString() : null;
     }
 
+    /**
+     * v3.10 (owner 2026-12-19: "only ask or send request few minutes before pause or finish to check if anything
+     * change constant asking is no need"): when to read the feed next.
+     *   nothing printing: every 15 min (to see a new print start), 30 min when saving battery;
+     *   printing: every 15 min while the next pause or finish is far, every minute in its last 10 minutes
+     *   (every 3 min when saving battery); a pause waiting for him: every 5 min, until the printer runs again.
+     * nextDue: the soonest alarm of a followed print, 0 = none.
+     */
+    static long pace(boolean printing, boolean saving, boolean waiting, long nextDue, long now) {
+        long far = saving ? 30 * 60_000L : 15 * 60_000L;
+        if (!printing) return far;
+        if (waiting) return saving ? 10 * 60_000L : 5 * 60_000L;
+        if (nextDue <= 0) return far;
+        long left = nextDue - now;
+        if (left <= WINDOW_MS) return saving ? 3 * 60_000L : 60_000L;
+        return Math.max(60_000L, Math.min(far, left - WINDOW_MS));
+    }
+
+    static final long WINDOW_MS = 10 * 60_000L;
+
     /** The printer is clearly not at this pause yet: printing (not paused) and more than LAYERS_BEHIND below its layer. */
     static boolean notThereYet(String status, int liveLayer, int pauseLayer) {
         return !"paused".equals(status) && liveLayer > 0 && pauseLayer > 0 && liveLayer < pauseLayer - LAYERS_BEHIND;

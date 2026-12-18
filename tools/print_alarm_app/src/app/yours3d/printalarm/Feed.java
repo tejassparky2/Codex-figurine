@@ -34,7 +34,6 @@ import java.util.Set;
  * sites; the answer is checked by FeedPlan + LinkParser like a link; nothing is loaded or run.
  */
 final class Feed {
-    static final long BUSY_MS = 60_000, IDLE_MS = 10 * 60_000;
     static final int LOW_BATTERY = 30; // owner 2026-12-18: "every 10 minute ... if battery is draining alot if battery is ok then 1 minute works"
     private static final int TIMEOUT_MS = 10_000, RING_TIMEOUT_MS = 4_000, MAX_RANG = 300;
     private static final String SITE = "site", KEY = "key", ON = "on", FOLLOWED = "followed", RANG = "rang", HAND = "hand",
@@ -278,13 +277,27 @@ final class Feed {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         PendingIntent pi = PendingIntent.getBroadcast(c, 0, new Intent(c, Tick.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         if (in < 0 || !known(c) || !on(c)) { am.cancel(pi); return; }
-        if (in == 0) in = prefs(c).getString(FOLLOWED, "").isEmpty() || saving(c) ? IDLE_MS : BUSY_MS;
+        if (in == 0) in = nextLook(c);
         long at = System.currentTimeMillis() + in;
         try {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
         } catch (SecurityException notAllowed) {
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
         }
+    }
+
+    /** v3.10: ask often only just before a pause or finish of a print it follows. */
+    private static long nextLook(Context c) {
+        Set<String> prints = loadFollowed(prefs(c).getString(FOLLOWED, "")).keySet();
+        AlarmBook b = Alarms.book(c);
+        boolean waiting = false;
+        for (AlarmBook.Entry e : b.waiting()) waiting |= prints.contains(e.group());
+        long next = 0;
+        for (AlarmBook.Entry e : b.coming()) {
+            if (!prints.contains(e.group())) continue;
+            next = next == 0 ? e.due() : Math.min(next, e.due());
+        }
+        return FeedPlan.pace(!prints.isEmpty(), saving(c), waiting, next, System.currentTimeMillis());
     }
 
     /** Android calls this at each check time. */

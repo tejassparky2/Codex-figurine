@@ -115,11 +115,11 @@
     <string name="channel_ring_open">Ringing alarm, screen open</string>
     <string name="channel_missed">Missed alarms</string>
     <string name="follow">Follow prints from the website</string>
-    <string name="follow_about">While something prints, the app asks the website every minute what the printer does, and sets, moves or removes the pause and finish alarms by itself. Battery at 30 % or less (not charging) or power saving on: every 10 minutes. Your own alarms, and alarms you moved, stay as you set them.</string>
-    <string name="slow">Save battery: every 10 minutes</string>
-    <string name="slow_about">Asks the website only every 10 minutes, also while printing. Alarms at their times still ring on time; a printer that stops early may be noticed up to 10 minutes later.</string>
+    <string name="follow_about">The app asks the website what the printer does and sets, moves or removes the pause and finish alarms by itself. It asks every 15 minutes, and every minute only in the 10 minutes before a pause or the finish. Battery at 30 % or less (not charging) or power saving on: half as often. Your own alarms, and alarms you moved, stay as you set them.</string>
+    <string name="slow">Save battery: ask less often</string>
+    <string name="slow_about">Every 30 minutes, and every 3 minutes just before a pause or the finish. Alarms at their times still ring on time; a printer that stops early may be noticed a few minutes later.</string>
     <string name="stop_early">The printer is not at this pause yet. Nothing is marked done; it rings again when the printer gets there.</string>
-    <string name="feed_saving">, every 10 min to save battery</string>
+    <string name="feed_saving">, saving battery</string>
     <string name="follow_unknown">Tap one alarm button on the website once; after that the alarms follow the printer by themselves.</string>
     <string name="feed_off">Following the website is off (Settings)</string>
     <string name="feed_starting">Asking the website what is printing…</string>

@@ -536,6 +536,17 @@ public class Tests {
         end.layer = 600;
         ok(!FeedPlan.finishedForReal(end), "left at layer 600 of 900: cancelled, quiet");
 
+        // v3.10: ask only near a pause or finish
+        long M15 = 15 * MIN;
+        eq(M15, FeedPlan.pace(false, false, false, 0, NOW), "nothing printing: every 15 min");
+        eq(M15, FeedPlan.pace(true, false, false, NOW + 3 * HOUR, NOW), "pause in 3 h: every 15 min");
+        eq(8 * MIN, FeedPlan.pace(true, false, false, NOW + 18 * MIN, NOW), "pause in 18 min: next look when its last 10 min start");
+        eq(MIN, FeedPlan.pace(true, false, false, NOW + 9 * MIN, NOW), "pause in 9 min: every minute");
+        eq(MIN, FeedPlan.pace(true, false, false, NOW + 10 * MIN + 20_000, NOW), "just before the window: at least a minute");
+        eq(5 * MIN, FeedPlan.pace(true, false, true, NOW + 3 * HOUR, NOW), "printer waits at a pause: every 5 min");
+        eq(3 * MIN, FeedPlan.pace(true, true, false, NOW + 5 * MIN, NOW), "saving battery near a pause: every 3 min");
+        eq(30 * MIN, FeedPlan.pace(true, true, false, NOW + 3 * HOUR, NOW), "saving battery, far: every 30 min");
+
         // the live key from a link
         LinkParser.Link k = good("yours3dalarm://plan?id=saint/figure&p1=" + (NOW + HOUR) + "|Red|Black|10&site=yours3dindia.com&key=abcdefghijklmnop1234&live=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd");
         eq("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd", k.live, "live key kept");

@@ -106,6 +106,12 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   changes). An update starts following by itself (MY_PACKAGE_REPLACED -> first check after 30 s). Pretend phone:
   3.8 updated to 3.9 without opening it -> 45 s later it had read the live site and set the family-4 boy's finish
   for 1:39 AM; home screen "Following 1 print from the website"; 0 crashes.
+- Asks only near a pause or finish (v3.10, owner 2026-12-19: "only ask or send request few minutes before pause or
+  finish to check if anything change constant asking is no need"): `FeedPlan.pace`: every 15 min (nothing printing,
+  or the next pause/finish far away; the look lands when its last 10 min start), every minute in the last 10 min,
+  every 5 min while a pause waits for him, plus the look just before it rings. Saving battery: 30 min / 3 min /
+  10 min. ~70 looks for a 10 h print with 2 pauses instead of ~600. Live site on the pretend phone: finish 1:40 AM,
+  next look 15 min later; 0 crashes.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).
