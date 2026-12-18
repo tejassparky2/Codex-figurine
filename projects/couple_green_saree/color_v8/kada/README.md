@@ -59,3 +59,15 @@ Replaces the failed curved covers (../cover/README.md).
   back; thickness falls by 0.2 mm over the first 1.5 mm in from the cuff outline (thin inner edge leads, it wedges tight), flat bottom for printing.
 - `SareeCouple-GroomWristSkinFill-v2-U1-READY.3mf`: skin #E6BAA8, 2 of each, 0.19 g, 1 m 32 s, 0 supports, verify PASS; check_ready FAIL only on its
   under-10-layers guard (at 0.16 mm layers the sizes print as ~3-6 layers). v1 file in old/. Not fit-tested.
+
+## Skin filler v3 (owner: "See all photo ... compare all calculate correctly ... perfect fit which slides and goes in correctly with no look change from front")
+- All photos reviewed (joint/owner: cut3_wrist, after_cut, gap, bigger_gap, glued, fit, bangle_gap, bangle_ref; kada owner_circle_rim_v4_*).
+  The gap came from the owner's hand cuts so the bride piece could slide in (joint_path FAIL); it is not in the model.
+- Measured on the sharpest close-ups against the gold cuff band (2.7 mm along the arm in the model, `gapzoom.png`): 0.4-0.8 mm, widest
+  mid-height, red of her body visible through it (a through slot between the cuff end face and the hand).
+- `build_shim3.py 0.05 0.12 <T> 0.16`: outer edge = cuff outline AND the hand's own outline just past the cuff end (flush, nothing proud:
+  front render unchanged, `shim3_check.jpg`), band 1.2 mm deep (the hand stub inside the cuff is not a closed shape in the model), open at the
+  back from y -13.98 so it slides over the wrist from the front; 0.16 mm thinner at the inner edge (leads in, wedges tight). 3.25 x 7.8 mm.
+- 0.16 mm layers give only 0.16 steps, so this tiny part prints at 0.08 mm layers: sizes 0.44..0.84 (print ~0.40/0.48/0.56/0.64/0.72/0.80).
+  `SareeCouple-GroomWristSkinFill-v3-U1-READY.3mf`: skin #E6BAA8, 2 of each, 0.14 g, 1 m 47 s, 10 layers of 0.08, 0 supports,
+  verify PASS, check_ready --layer 0.08 PASS. v2 in old/. Not fit-tested.
