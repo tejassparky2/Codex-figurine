@@ -27,12 +27,14 @@ def toolchange_health(n=1000):
     r = json.load(urllib.request.urlopen(url() + f"/server/gcode_store?count={n}", timeout=10))["result"]["gcode_store"]
     msgs = [(e["time"], e["message"]) for e in r]; t0 = msgs[0][0] if msgs else time.time()
     head = lambda e: {"extruder": 1, "extruder1": 2, "extruder2": 3, "extruder3": 4}.get(e, e)
-    picks, fails, cur = {}, {}, None
+    picks, fails, waits, cur = {}, {}, {}, None
     for _, m in msgs:
         g = re.search(r"pick (extruder\d?) !!!", m)
         if g: cur = head(g.group(1)); picks[cur] = picks.get(cur, 0) + 1
         if "Failed to switch extruder" in m and cur: fails[cur] = fails.get(cur, 0) + 1
-    return {"minutes_covered": round((time.time() - t0) / 60, 1), "picks_per_head": picks, "failed_picks_per_head": fails}
+        g = re.search(r"normal extruder activation.*?retry_extruder_id:\s*(\d)", m)      # the wait on the prime tower before parking
+        if g: k = int(g.group(1)) + 1; waits[k] = waits.get(k, 0) + 1
+    return {"minutes_covered": round((time.time() - t0) / 60, 1), "picks_per_head": picks, "failed_picks_per_head": fails, "activation_retries_per_head": waits}
 
 
 def main():
