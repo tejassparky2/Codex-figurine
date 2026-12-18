@@ -19,8 +19,29 @@ public class AlarmReceiver extends BroadcastReceiver {
         }
         // keeps the phone awake until the sound has started
         c.getSystemService(PowerManager.class)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "printalarm:start").acquire(15_000);
-        AlarmBook.Entry e = Alarms.fired(c, intent.getData().getSchemeSpecificPart());
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "printalarm:start").acquire(25_000);
+        String id = intent.getData().getSchemeSpecificPart();
+        AlarmBook.Entry due = Alarms.book(c).get(id);
+        if (due != null && due.rings == 0 && !id.endsWith(AlarmBook.END) && Feed.last(c, AlarmBook.group(id)) != null) {
+            // v3.8: a pause of a followed print: ask the printer first (at most ~10 s); if it is not there yet the
+            // feed moves this alarm later and fired() below says "not yet". No answer: it rings as set.
+            PendingResult result = goAsync();
+            Context app = c.getApplicationContext();
+            new Thread(() -> {
+                try {
+                    Feed.checkBeforeRing(app);
+                    ring(app, id);
+                } finally {
+                    result.finish();
+                }
+            }, "ring").start();
+            return;
+        }
+        ring(c, id);
+    }
+
+    private static void ring(Context c, String id) {
+        AlarmBook.Entry e = Alarms.fired(c, id);
         if (e == null) return;
         Feed.rang(c, e.id); // the live feed leaves it alone from now on
         try {

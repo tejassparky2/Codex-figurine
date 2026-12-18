@@ -467,7 +467,7 @@ public class Tests {
         eq(1, a.size(), "paused: one alarm");
         eq(NOW + FeedPlan.RING_NOW_MS, a.get(0).at, "paused: rings now");
         eq(0, feedAlarms(early, Collections.singleton("saint/figure/2")).size(), "paused, already rang: not again");
-        eq(0, feedAlarms(feedJson("printing", pause(2, NOW - 30_000, true, null), "null"), none).size(), "a pause in the past without a stop: nothing");
+        eq(NOW + FeedPlan.RING_NOW_MS, feedAlarms(feedJson("printing", pause(2, NOW - 30_000, true, null), "null"), none).get(0).at, "v3.8: its time just came and the printer is not behind: rings now");
         eq(0, feedAlarms(feedJson(null, pause(1, NOW + HOUR, false, null), "null"), none).size(), "only guesses: nothing");
 
         // odd prints are left out, the rest kept
@@ -503,6 +503,38 @@ public class Tests {
         ok(FeedPlan.finishedForReal(last), "last part printing: finished for real");
         ok(!FeedPlan.finishedForReal(FeedPlan.read(feedJson(null, "", "null")).get(0)), "no word from the printer: not sure it finished");
         ok(!FeedPlan.finishedForReal(FeedPlan.read(feedJson("printing", pause(1, NOW + HOUR, true, null), "null")).get(0)), "a pause still to come: not finished");
+
+        // v3.8: the boy's pause (owner 2026-12-18): printer at layer 450, pause at 456, the old time already here
+        String boy = "{\"now\":" + NOW + ",\"prints\":[{\"id\":\"fam/boy\",\"name\":\"Boy\",\"startedAt\":" + (NOW - 5 * HOUR)
+                + ",\"live\":{\"status\":\"%s\",\"layer\":%d,\"layers\":900},\"pauses\":[" + "{\"n\":2,\"at\":%d,\"sure\":true,\"continued\":null,\"layer\":456,\"out\":\"Yellow\",\"in\":\"White\"}"
+                + "],\"finish\":null,\"report\":\"abcdefghijklmnop1234\"}]}";
+        FeedPlan.Print bp = FeedPlan.read(String.format(boy, "printing", 450, NOW)).get(0);
+        LinkParser.Link bl = good(FeedPlan.link(bp, "yours3dindia.com", none, NOW));
+        eq(NOW + FeedPlan.HOLD_MS, bl.alarms.get(0).at, "layer 450 of 456 at the old time: held, looked at again in 2 min");
+        bl = good(FeedPlan.link(FeedPlan.read(String.format(boy, "printing", 450, NOW + 5 * MIN)).get(0), "yours3dindia.com", none, NOW));
+        eq(NOW + 5 * MIN, bl.alarms.get(0).at, "layer 450, printer says 5 min: at the printer's time");
+        bl = good(FeedPlan.link(FeedPlan.read(String.format(boy, "printing", 453, NOW - MIN)).get(0), "yours3dindia.com", none, NOW));
+        eq(NOW + FeedPlan.RING_NOW_MS, bl.alarms.get(0).at, "within 3 layers and its time passed: rings now");
+        bl = good(FeedPlan.link(FeedPlan.read(String.format(boy, "paused", 456, NOW - 2 * MIN)).get(0), "yours3dindia.com", none, NOW));
+        eq(NOW + FeedPlan.RING_NOW_MS, bl.alarms.get(0).at, "paused: rings now");
+        ok(FeedPlan.link(FeedPlan.read(String.format(boy, "paused", 456, NOW - 2 * MIN)).get(0), "yours3dindia.com", Collections.singleton("fam/boy/2"), NOW) == null, "paused, rang already: not again");
+        ok(FeedPlan.link(FeedPlan.read(String.format(boy, "printing", 455, NOW - HOUR)).get(0), "yours3dindia.com", none, NOW) == null, "an hour late with no stop: not rung");
+        java.util.Set<String> stopped = Collections.singleton("fam/boy/2");
+        bl = good(FeedPlan.link(FeedPlan.read(String.format(boy, "printing", 454, NOW - MIN)).get(0), "yours3dindia.com", none, stopped, NOW));
+        eq(NOW + FeedPlan.HOLD_MS, bl.alarms.get(0).at, "stopped early at layer 454: held until the printer is there");
+        bl = good(FeedPlan.link(FeedPlan.read(String.format(boy, "paused", 456, NOW - MIN)).get(0), "yours3dindia.com", none, stopped, NOW));
+        eq(NOW + FeedPlan.RING_NOW_MS, bl.alarms.get(0).at, "stopped early, now paused: rings");
+        ok(FeedPlan.notThereYet("printing", 450, 456) && !FeedPlan.notThereYet("printing", 453, 456) && !FeedPlan.notThereYet("paused", 450, 456) && !FeedPlan.notThereYet(null, 0, 456), "not there yet: only more than 3 layers below and not paused");
+        ok(!FeedPlan.stopCounts("printing", 450, 456) && FeedPlan.stopCounts("printing", 456, 456) && FeedPlan.stopCounts("paused", 450, 456) && FeedPlan.stopCounts(null, 0, 456), "Stop counts only once the printer is at the pause");
+        // ring now must not push an alarm that is already due
+        AlarmBook due = new AlarmBook();
+        due.set(alarm("fam/boy/2", NOW - 2_000, "Yellow to White"), NOW);
+        ok(!due.follow("fam/boy", Collections.singletonList(alarm("fam/boy/2", NOW + FeedPlan.RING_NOW_MS, "Yellow to White")), none, true, NOW).any(), "already due: stays due");
+        // leaving: finished near the last layer, cancelled further away
+        FeedPlan.Print end = FeedPlan.read(String.format(boy, "printing", 895, NOW - HOUR).replace("\"continued\":null", "\"continued\":" + (NOW - 50 * MIN))).get(0);
+        ok(FeedPlan.finishedForReal(end), "left at layer 895 of 900: finished");
+        end.layer = 600;
+        ok(!FeedPlan.finishedForReal(end), "left at layer 600 of 900: cancelled, quiet");
 
         // the live key from a link
         LinkParser.Link k = good("yours3dalarm://plan?id=saint/figure&p1=" + (NOW + HOUR) + "|Red|Black|10&site=yours3dindia.com&key=abcdefghijklmnop1234&live=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd");

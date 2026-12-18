@@ -87,7 +87,8 @@ public class RingActivity extends Activity {
             RingService.laterAll(this);
         } else {
             long waited = RingService.stopAll(this);
-            if (waited >= 60_000) Toast.makeText(this, getString(R.string.later_moved, When.about(waited)), Toast.LENGTH_LONG).show();
+            if (waited == Alarms.EARLY) Toast.makeText(this, R.string.stop_early, Toast.LENGTH_LONG).show();
+            else if (waited >= 60_000) Toast.makeText(this, getString(R.string.later_moved, When.about(waited)), Toast.LENGTH_LONG).show();
         }
         show();
     }

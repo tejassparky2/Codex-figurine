@@ -144,6 +144,7 @@ final class AlarmBook {
             Entry old = entries.get(e.id);
             if (old != null && busy(old, rang)) continue;
             boolean ringNow = e.at <= now + FeedPlan.RING_NOW_MS + 1_000;
+            if (old != null && ringNow && old.at <= e.at) continue; // already due: "ring now" must not push it on
             if (old != null && !moveExisting && !ringNow) continue;
             if (old != null && old.at == e.at && old.text.equals(e.text)) continue;
             set(e, now);

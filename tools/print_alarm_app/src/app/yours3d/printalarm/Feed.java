@@ -36,9 +36,9 @@ import java.util.Set;
 final class Feed {
     static final long BUSY_MS = 60_000, IDLE_MS = 10 * 60_000;
     static final int LOW_BATTERY = 30; // owner 2026-12-18: "every 10 minute ... if battery is draining alot if battery is ok then 1 minute works"
-    private static final int TIMEOUT_MS = 10_000, MAX_RANG = 300;
+    private static final int TIMEOUT_MS = 10_000, RING_TIMEOUT_MS = 4_000, MAX_RANG = 300;
     private static final String SITE = "site", KEY = "key", ON = "on", FOLLOWED = "followed", RANG = "rang", HAND = "hand",
-            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow";
+            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow", EARLY = "early";
 
     /** The last result, for the status line. */
     static final int OK = 0, NO_NET = 1, REFUSED = 2, BROKEN = 3;
@@ -101,6 +101,23 @@ final class Feed {
         return s;
     }
 
+    /** The printer as the feed last showed it for this print, or null when the app does not follow it. */
+    static FeedPlan.Print last(Context c, String print) {
+        if (!known(c) || !on(c)) return null;
+        return loadFollowed(prefs(c).getString(FOLLOWED, "")).get(print);
+    }
+
+    /** Stop came before the real pause: the feed sets this pause again, to ring once the printer really paused. */
+    static synchronized void stoppedEarly(Context c, String id) {
+        List<String> l = new ArrayList<>(Arrays.asList(prefs(c).getString(RANG, "").split("\n")));
+        l.remove(id);
+        l.remove("");
+        List<String> e = new ArrayList<>(set(c, EARLY));
+        if (!e.contains(id)) e.add(id);
+        while (e.size() > MAX_RANG) e.remove(0);
+        prefs(c).edit().putString(RANG, String.join("\n", l)).putString(EARLY, String.join("\n", e)).commit();
+    }
+
     /** He moved or edited an alarm of this print by hand: the feed keeps his times (a website link undoes it). */
     static synchronized void byHand(Context c, String print, boolean yes) {
         Set<String> s = set(c, HAND);
@@ -109,13 +126,18 @@ final class Feed {
     }
 
     /** Ask the website now and set the alarms. Not on the main thread. */
-    static synchronized void check(Context c) {
+    static void check(Context c) { check(c, TIMEOUT_MS); }
+
+    /** v3.8: just before a pause rings: a short look, so the sound is never held up long. */
+    static void checkBeforeRing(Context c) { check(c, RING_TIMEOUT_MS); }
+
+    private static synchronized void check(Context c, int timeout) {
         SharedPreferences p = prefs(c);
         String site = p.getString(SITE, null), key = p.getString(KEY, null);
         if (site == null || key == null || !on(c) || !Report.SITES.contains(site)) return;
         long now = System.currentTimeMillis();
         int[] code = {-1};
-        String body = get("https://" + site + "/api/print-live?key=" + key, code);
+        String body = get("https://" + site + "/api/print-live?key=" + key, code, timeout);
         if (body == null || code[0] != 200) {
             p.edit().putInt(RESULT, code[0] == 403 || code[0] == 429 ? REFUSED : NO_NET).putLong(CHECKED, now).commit();
             return;
@@ -132,7 +154,7 @@ final class Feed {
         Map<String, FeedPlan.Print> seen = new HashMap<>();
         for (FeedPlan.Print print : prints) {
             seen.put(print.id, print);
-            String link = FeedPlan.link(print, site, rang, now);
+            String link = FeedPlan.link(print, site, rang, set(c, EARLY), now);
             List<AlarmBook.Entry> want = Collections.emptyList();
             if (link != null) {
                 try {
@@ -158,12 +180,12 @@ final class Feed {
     }
 
     /** The answer (at most what Json takes), or null; code[0] = HTTP code or -1. */
-    private static String get(String url, int[] code) {
+    private static String get(String url, int[] code, int timeout) {
         HttpURLConnection http = null;
         try {
             http = (HttpURLConnection) new URL(url).openConnection();
-            http.setConnectTimeout(TIMEOUT_MS);
-            http.setReadTimeout(TIMEOUT_MS);
+            http.setConnectTimeout(timeout);
+            http.setReadTimeout(timeout);
             http.setInstanceFollowRedirects(false);
             http.setUseCaches(false);
             http.setRequestProperty("User-Agent", "PrintAlarm");
@@ -190,7 +212,8 @@ final class Feed {
     private static String saveFollowed(Iterable<FeedPlan.Print> prints) {
         StringBuilder b = new StringBuilder();
         for (FeedPlan.Print p : prints) {
-            b.append(p.id).append('\t').append(p.status == null ? "" : p.status).append('\t').append(p.open() == null ? 0 : 1).append('\n');
+            b.append(p.id).append('\t').append(p.status == null ? "" : p.status).append('\t').append(p.open() == null ? 0 : 1)
+                    .append('\t').append(p.layer).append('\t').append(p.layers).append('\n');
         }
         return b.toString();
     }
@@ -199,12 +222,16 @@ final class Feed {
         Map<String, FeedPlan.Print> m = new HashMap<>();
         for (String line : s.split("\n")) {
             String[] f = line.split("\t", -1);
-            if (f.length != 3 || f[0].isEmpty()) continue;
+            if ((f.length != 3 && f.length != 5) || f[0].isEmpty()) continue;
             FeedPlan.Print p = new FeedPlan.Print();
             p.id = f[0];
             p.name = "";
             p.status = f[1].isEmpty() ? null : f[1];
             if ("1".equals(f[2])) p.pauses.add(new FeedPlan.Pause());
+            if (f.length == 5) {
+                p.layer = f[3].matches("[0-9]{1,6}") ? Integer.parseInt(f[3]) : 0;
+                p.layers = f[4].matches("[0-9]{1,6}") ? Integer.parseInt(f[4]) : 0;
+            }
             m.put(p.id, p);
         }
         return m;

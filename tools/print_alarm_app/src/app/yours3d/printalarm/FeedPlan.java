@@ -24,6 +24,15 @@ import java.util.regex.Pattern;
 final class FeedPlan {
     static final int MAX_PRINTS = 30;
     static final long RING_NOW_MS = 5_000;
+    /** v3.8: the printer's layer is up to 5 min old (the PC bridge reads the U1 every 5 min), so a pause more than
+     *  this many layers ahead of it has not come yet (owner 2026-12-18: the boy's pause rang at layer 450 of 456). */
+    static final int LAYERS_BEHIND = 3;
+    /** A pause the printer has not reached although its time has come: look again this much later. */
+    static final long HOLD_MS = 2 * 60_000;
+    /** A print that leaves the feed this close to its last layer finished; further away it was cancelled. */
+    static final int END_LAYERS = 10;
+    /** A pause whose time passed this long ago, with no word that the printer stopped, is not rung any more. */
+    static final long LATE_MS = 30 * 60_000;
     private static final Pattern PRINT_ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._:-]{0,30}/[A-Za-z0-9][A-Za-z0-9._:-]{0,30}");
     private static final Pattern KEY = Pattern.compile("[A-Za-z0-9]{16,80}");
 
@@ -36,6 +45,7 @@ final class FeedPlan {
 
     static final class Print {
         String id, name, report, status; // status: what the printer last said, or null
+        int layer, layers;                // what the printer last said, 0 = not known
         long startedAt, finishAt;
         boolean finishSure;
         final List<Pause> pauses = new ArrayList<>();
@@ -67,6 +77,9 @@ final class FeedPlan {
             p.startedAt = Json.num(m, "startedAt", 0);
             Map<?, ?> live = Json.obj(m.get("live"));
             p.status = live == null ? null : Json.str(live, "status");
+            long liveLayer = Json.num(live, "layer", 0), layers = Json.num(live, "layers", 0);
+            p.layer = liveLayer > 0 && liveLayer <= 999_999 ? (int) liveLayer : 0;
+            p.layers = layers > 0 && layers <= 999_999 ? (int) layers : 0;
             List<?> pauses = Json.list(m.get("pauses"));
             if (pauses != null) for (Object x : pauses) {
                 Map<?, ?> q = Json.obj(x);
@@ -97,7 +110,10 @@ final class FeedPlan {
     }
 
     /** The plan link for one print, or null when it has no alarm to set now. `rung`: pauses that already rang. */
-    static String link(Print p, String site, Set<String> rung, long now) {
+    static String link(Print p, String site, Set<String> rung, long now) { return link(p, site, rung, Collections.<String>emptySet(), now); }
+
+    /** early: pauses he stopped before the printer got there; they ring again only once it really paused. */
+    static String link(Print p, String site, Set<String> rung, Set<String> early, long now) {
         StringBuilder b = new StringBuilder(LinkParser.PREFIX).append("plan?id=").append(enc(p.id));
         if (!p.name.isEmpty()) b.append("&job=").append(enc(p.name.replace('|', ' ').replace('#', ' ')));
         if (p.startedAt > 0 && p.startedAt <= now) b.append("&start=").append(p.startedAt);
@@ -107,8 +123,13 @@ final class FeedPlan {
         for (Pause a : p.pauses) {
             if (a.continued || !a.sure) continue;
             long at = a.at;
-            if (a == open && "paused".equals(p.status) && at <= now + RING_NOW_MS && !rung.contains(p.id + "/" + a.n)) at = now + RING_NOW_MS;
-            if (at <= now) continue; // over: it rang already, or he swapped
+            boolean rang = rung.contains(p.id + "/" + a.n);
+            if (notThereYet(p.status, p.layer, a.layer) || (early.contains(p.id + "/" + a.n) && !stopCounts(p.status, p.layer, a.layer))) {
+                if (at <= now + HOLD_MS) at = now + HOLD_MS;          // never before the printer gets there
+            } else if (a == open && at <= now + RING_NOW_MS && !rang && (at > now - LATE_MS || "paused".equals(p.status))) {
+                at = now + RING_NOW_MS;                               // it is there (or paused): ring now
+            }
+            if (at <= now || (rang && at <= now + RING_NOW_MS)) continue; // over: it rang already, or he swapped
             b.append("&p").append(a.n).append('=').append(enc(at + "|" + a.out + "|" + a.in + "|" + (a.layer > 0 ? a.layer : "")));
             any = true;
         }
@@ -120,9 +141,22 @@ final class FeedPlan {
         return any ? b.toString() : null;
     }
 
-    /** The finish of a print that left the feed rings now only if the printer itself was printing its last part. */
+    /** The printer is clearly not at this pause yet: printing (not paused) and more than LAYERS_BEHIND below its layer. */
+    static boolean notThereYet(String status, int liveLayer, int pauseLayer) {
+        return !"paused".equals(status) && liveLayer > 0 && pauseLayer > 0 && liveLayer < pauseLayer - LAYERS_BEHIND;
+    }
+
+    /** v3.8: Stop counts (and goes to the website) only once the printer really paused: "paused", or at or past the
+     *  pause's layer. Before that Stop only quiets it; it rings again at the real pause. Unknown layers: it counts. */
+    static boolean stopCounts(String status, int liveLayer, int pauseLayer) {
+        return "paused".equals(status) || liveLayer <= 0 || pauseLayer <= 0 || liveLayer >= pauseLayer;
+    }
+
+    /** A print that left the feed: its finish rings now only if the printer was on its last layers (finished);
+     *  further away it was cancelled, and its alarms just go. */
     static boolean finishedForReal(Print last) {
-        return last != null && "printing".equals(last.status) && last.open() == null;
+        if (last == null || last.open() != null || !"printing".equals(last.status)) return false;
+        return last.layers <= 0 || last.layer >= last.layers - END_LAYERS;
     }
 
     private static String enc(String s) {

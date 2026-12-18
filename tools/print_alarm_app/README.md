@@ -87,6 +87,18 @@ const link = 'yours3dalarm://plan?' + new URLSearchParams({ id: 'krishna/figure'
   Battery from the sticky ACTION_BATTERY_CHANGED broadcast (BatteryManager's capacity ignored the emulator's set
   level). Home screen adds ", every 10 min to save battery". Pretend phone: next check +55 s normal, +9 m 55 s at
   20 % unplugged, +55 s at 20 % charging, +9 m 55 s with power saving at 80 %, switch on +9 m 55 s / off +55 s; 0 crashes.
+- Never before the printer (v3.8, owner 2026-12-18 "Update alarm accordingly for printer": the family-4 boy's
+  pause rang at ~23:46 at layer 450 while the pause is at 456 (~23:51), and his Stop marked it Continued on the
+  website before the printer paused). The feed now carries the printer's own layer (PC bridge, every 5 min):
+  a pause more than 3 layers ahead of the printer (not paused) is held and looked at again every 2 min; just before
+  a followed pause rings the app reads the feed once more (4 s at most; no answer = it rings as set); its time
+  passed and the printer within 3 layers, or "paused" = rings now. Stop counts (and goes to the website) only when
+  the printer is paused or at/after the pause's layer; before that Stop only quiets it ("The printer is not at this
+  pause yet ..."), nothing is posted, and it rings again once the printer really paused. A print leaving the feed
+  within 10 layers of its last = finished (finish rings now); further away = cancelled (its alarms just go).
+  Pretend phone with a fake feed, the boy's case: link at layer 450 -> held at +2 min; estimate passed at 450 ->
+  quiet 150 s; layer 454 -> rang; Stop -> quiet, 0 posts, held again; paused at 456 -> rang; Stop -> 1 post;
+  left at layer 600 of 900 -> quiet, finish alarm gone; 0 crashes. 264 PC checks.
 - Nobody answers: rings 5 min, quiet 5 min, 6 times, then a "Missed alarm" notification.
 - Survives a restart, also before the first unlock. Due while the phone was off: rings right after the restart
   (more than 12 h late: only a "Missed alarm" notification).

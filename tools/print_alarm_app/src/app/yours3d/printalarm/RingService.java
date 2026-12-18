@@ -61,8 +61,13 @@ public class RingService extends Service {
     /** Stop: swapped and printing again. Returns the longest wait, by which later pauses moved. */
     static long stopAll(Context c) {
         long waited = 0;
-        for (String id : ringingIds()) waited = Math.max(waited, Alarms.stop(c, id)); // stop() also calls drop()
-        return waited;
+        boolean early = false;
+        for (String id : ringingIds()) {
+            long w = Alarms.stop(c, id); // stop() also calls drop()
+            if (w == Alarms.EARLY) early = true;
+            else waited = Math.max(waited, w);
+        }
+        return early && waited == 0 ? Alarms.EARLY : waited;
     }
 
     static void laterAll(Context c) {

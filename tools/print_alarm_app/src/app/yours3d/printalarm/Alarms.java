@@ -112,8 +112,12 @@ final class Alarms {
         RingService.drop(id);
     }
 
+    /** v3.8: Stop before the printer got to the pause. -1 from stop(). */
+    static final long EARLY = -1;
+
     /** He pressed Stop: swapped and printing again, so later pauses move. The website hears it too (v3.3). Returns the wait. */
     static long stop(Context c, String id) {
+        if (early(c, id)) return EARLY;
         boolean known;
         long waited;
         synchronized (Alarms.class) {
@@ -127,6 +131,33 @@ final class Alarms {
         RingService.drop(id);
         if (known) Reports.tell(c, id, Report.event(false, false, id.endsWith(AlarmBook.END)));
         return waited;
+    }
+
+    /**
+     * v3.8 (owner 2026-12-18: the boy's pause rang at layer 450 of 456, Stop marked it done on the website before
+     * the printer paused): Stop before the printer is at the pause only quiets it. Nothing goes to the website; the
+     * alarm comes back at the real pause (the feed sets it; without network: in 3 minutes, checked again then).
+     */
+    private static boolean early(Context c, String id) {
+        if (id.endsWith(AlarmBook.END)) return false;
+        FeedPlan.Print last = Feed.last(c, AlarmBook.group(id));
+        AlarmBook.Entry again;
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            AlarmBook.Entry e = b.get(id);
+            if (e == null || last == null || FeedPlan.stopCounts(last.status, last.layer, e.swap.layer)) return false;
+            b.remove(id);
+            unclock(c, id);
+            again = new AlarmBook.Entry(id, System.currentTimeMillis() + 3 * 60_000, e.text, e.swap, e.since);
+            b.set(again, System.currentTimeMillis());
+            save(c, b);
+            clock(c, again);
+        }
+        RingService.drop(id);
+        Feed.stoppedEarly(c, id);
+        Context app = c.getApplicationContext();
+        new Thread(() -> Feed.check(app), "feed").start(); // the real time from the printer
+        return true;
     }
 
     /** He pressed Later: he is out and does it when he is back. The website hears it too. */

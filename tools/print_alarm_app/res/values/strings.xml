@@ -118,6 +118,7 @@
     <string name="follow_about">While something prints, the app asks the website every minute what the printer does, and sets, moves or removes the pause and finish alarms by itself. Battery at 30 % or less (not charging) or power saving on: every 10 minutes. Your own alarms, and alarms you moved, stay as you set them.</string>
     <string name="slow">Save battery: every 10 minutes</string>
     <string name="slow_about">Asks the website only every 10 minutes, also while printing. Alarms at their times still ring on time; a printer that stops early may be noticed up to 10 minutes later.</string>
+    <string name="stop_early">The printer is not at this pause yet. Nothing is marked done; it rings again when the printer gets there.</string>
     <string name="feed_saving">, every 10 min to save battery</string>
     <string name="follow_unknown">Tap one alarm button on the website once; after that the alarms follow the printer by themselves.</string>
     <string name="feed_off">Following the website is off (Settings)</string>
