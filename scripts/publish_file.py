@@ -80,7 +80,7 @@ def main():
     if a.hours is not None: pc["hours"] = a.hours
     if a.grams: pc["grams"] = json.loads(a.grams)
     pc["pauses"] = json.loads(a.pauses) if a.pauses else []
-    if PRINTNAME_LIVE and a.printer == "U1": pc["printName"] = print_name(ROOT / rel)
+    if PRINTNAME_LIVE: pc["printName"] = print_name(ROOT / rel) if a.printer == "U1" else None   # off the U1 -> null (website 2026-12-18)
     print("website:", web({"jobs": [{"key": job, "pieces": [pc]}]})); return check()
 
 
