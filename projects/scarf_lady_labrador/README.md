@@ -7,6 +7,7 @@ Art made in ChatGPT (owner's account, Chrome), one chat:
 - v2: "start from my ORIGINAL ... keep the semi-realistic style, her real face": likeness back. Hand still palm down.
 - v3 (renders/chatgpt_v3.png): only the hand changed, palm up, biscuit across the fingers, thumb on top. Sent to the owner.
 - v4 (renders/gemini_v4.png, Gemini on the tejasnnnp account): owner "No pam should be other side use gemini": her LEFT hand with the palm to the camera, thumb on top. Sent.
+- v6 (renders/composite_v6.png): owner "Her head seems compressed?": Gemini v5 restored the face width from the original (and wrongly the old scarf); v6 = v5 head composited on v4. Sent.
 
 Spools (measured CIEDE2000 from the owner's art to docs/filament_seed.json):
 | Part | Art | Spool | dE |
