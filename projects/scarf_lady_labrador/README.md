@@ -51,3 +51,28 @@ Chain from h4 (round-1 chain with the new f_semi eye block):
 - bare_edge.py her zone: 61 findings / 47.7 mm2 -> applying its `to` labels (not protect) -> 34 / 19.4 mm2; remaining are eye
   corners inside the protect mask (designed eyes, by intent) and sub-mm slivers.
 - Leak sheets her + dog clean. Pictures renders/r2/. Still OPEN: colour count vs 4 heads, base (Tripo oval or A1 base).
+
+## Round 3 (2026-12-19 ~23:20, IN PROGRESS; account limit 95 %: next account continues HERE)
+Owner after round 2: "Please use our latest tools and everything is am ok with spilt dog and Please make her eyes eyebrows everything
+follow sculpt".  So: (1) every face feature = a piece of the CLAY relief, not a drawn shape; (2) the dog may be SPLIT off (his OK);
+(3) latest shared tools (SCRIPT_REGISTRY rows 37/44/46/118/120/125/130/131/133).
+Base question still unanswered (keep Tripo oval base or cut it + A1 base): ASK with the round-3 pictures.
+Done so far (color_r1/tools):
+- `relief.py OUT x,z,half,sigma,range`: local relief map (depth minus gaussian), blue proud / red recessed, 0.5 mm grid. sigma .5 shows
+  lash bead ridge + eye recess; sigma .3 shows the brow pads (left pad x -3.0..3.0, z 5.05..6.0; right = smooth band above the crease).
+- `s_masks.py OUT.npz OUT.jpg`: sculpt masks in her frame (PPM 120, window x -4..12, z -1..9): lash = proud (rel .5 < 0) inside loose
+  zone, white = recessed (rel .5 > 0) between lash and lower lid, iris = circle .225 x eye width clipped by white, brow = proud (rel .3 < 0)
+  inside zone.  Run 1: L eye W 5.03 (lash 2.82, white 3.77, iris 2.09, brow 7.46 mm2), R eye W 3.01 (lash 1.70, white 1.84, iris 1.01,
+  brow 1.82).  Look at work/look/s_masks.jpg (relief grey + outlines: red lash, green white, magenta iris, blue brow, yellow zones).
+NEXT:
+1. Check s_masks.jpg: no edge may follow a yellow zone line (that is drawn, not sculpt); widen the zone where it does.
+2. Paint: in f_semi.py replace the r2 eye block + brow strokes with these masks (sample s_masks.npz with the same samp()/split() code;
+   depth gate 2.5 mm for eye regions, reset ring first), chain h1.. as in round 2 (README above) -> h9.  Keep hairline / ear lock /
+   pearl specs (r2_*.json) and tools/islands.py.
+3. clay_snap.py --reach .9 --skeleton .7 + edge_cut on the face zone; bare_edge.py her zone; leak_sheet her + dog.
+4. Lips / teeth: check they sit on the sculpted lip line (relief.py at the mouth, ~(4,-5)); fix the same way.
+5. SPLIT DOG: family-of-6 way (memory split-family6-way): seam behind, shown to owner first; glue_ready.py + joint_path + joint_exact
+   PASS; ready_checks --glue-with.  Dog then has its own colours (cream, black, white, pink, yellow MUFFIN, grey harness?) and she keeps
+   hers -> recount heads per part with pause_plan at the tilt.
+6. quick_render lit pictures renders/r3/ (4 sides, face 3 views, eyes, dog, split seams) -> send, ask base question. No print file
+   before his OK.

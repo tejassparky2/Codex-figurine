@@ -4105,3 +4105,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 Owner: "fix full where is eyes so many leaks and uncolored edges". Eyes redesigned (white, iris, lash to clay corner), hairline
 traced, ear lock (cut:true), pearl white, bare_edge fixes 47.7 -> 19.4 mm2, islands merged (new tools/islands.py). Leak sheets clean.
 Pictures sent. Waiting: his OK + colour plan (8 colours vs 4 heads) + base question. Detail: projects/scarf_lady_labrador/README.md.
+
+### 2026-12-19 23:20: scarf lady round 3 started (HANDOFF, limit 95 %)
+Owner: use latest tools, dog split OK, "make her eyes eyebrows everything follow sculpt". New relief.py + s_masks.py (sculpt masks
+from the clay relief). Next steps 1-6 in projects/scarf_lady_labrador/README.md "Round 3". U1: Mom 98 % at 23:14 (no pause left,
+ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 pause layer 520: Yellow out, Black in, 14 h 41 in).

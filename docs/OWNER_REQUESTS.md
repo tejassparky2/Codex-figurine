@@ -824,3 +824,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-19 (via the figurines session) work launcher: "Say all it to alarm session expect 1": hide system apps from Work apps, pin Print alarm, remove open counts, remove "14 work apps"; keep header and quote -> Yours3D Work 1.9.
 - 2026-12-19 Orange spool colour: "Normal orange not yellow" -> Print alarm 3.14 draws #F07A1E.
 - 2026-12-19 "Yes send all to alaram" (all top-10 steps of docs/app_reviews/REVIEW_2026-12-19_print_alarm_and_work.md, except keep his poll pace, ring only at the pause, no toolheads, the Work quote header).
+
+- 2026-12-19 23:10 (scarf lady r2 review): "Please use our latest tools and everything is am ok with spilt dog and Please make her eyes
+  eyebrows everything floor sulpt" (= follow sculpt). Dog split approved for this job.
