@@ -1,0 +1,22 @@
+# Scarf lady + Labrador (semi-realistic, art stage)
+
+Owner 2026-12-19: "Make this in printable colors and make it printable simplified scarf", "Use chatgpt also fix that palm position", "The palm should be other side as arm proportion".
+
+Art made in ChatGPT (owner's account, Chrome), one chat:
+- v1 (renders/chatgpt_v1.png): flat colours + 5-band scarf + hand, but turned cartoon (face and dog changed): rejected by me.
+- v2: "start from my ORIGINAL ... keep the semi-realistic style, her real face": likeness back. Hand still palm down.
+- v3 (renders/chatgpt_v3.png): only the hand changed, palm up, biscuit across the fingers, thumb on top. Sent to the owner.
+
+Spools (measured CIEDE2000 from the owner's art to docs/filament_seed.json):
+| Part | Art | Spool | dE |
+|---|---|---|---|
+| skin | warm | Apricot #E6BAA8 | (lit sample; standard skin) |
+| hair, trousers, harness, dog nose | #2F2A27 / #3D3938 / #242128 | Black #0E0E10 | 9 / 14 / 7 |
+| sweater + scarf blue | teal #215D76 | Royal Blue #01387B | 16 (no teal spool on the shelf) |
+| scarf yellow, biscuit | #FDC02F / #FECA61 | Yellow #FFCC33 | 4 / 5 |
+| scarf grey | #8B9193 | Simply Silver #8C979D | 3 |
+| dog, cup, shoes | #F4CFA1 / #F2D5B3 / #FDE0C2 | Light Beige #D7CAAB | 8 / 7 / 9 |
+| eye whites, teeth | | Pure White | |
+| dog tongue | #B3665A | Pink #F1B3C0 | |
+Base in the art = black disc; our base is made separately (A1), smallest.
+Next: owner approves the art (and the Tripo spend) -> Gemini side/back views (pose holds) -> ChatGPT flat -> Tripo.
