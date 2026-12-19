@@ -81,3 +81,7 @@ eye the same. BROWS NOT YET: left brow top edge follows the relief, but its bott
 lower the zone bottom to ~4.7 and push the ends out to -3.9 / 3.9 so the relief decides; right brow: top edge follows relief, the
 LOWER edge follows the zone: move the zone's lower side down to the crease (~0.3 mm) and recheck. Lash edge scallops ~0.1 mm (below
 print resolution; smoothing .07 already on).
+Round 3 face DONE (2026-12-20 ~00:15): `bash tools/run_r3.sh` (s_masks -> SCULPT=1 f_semi -> back -> c_job -> clay_snap -> edge_all ->
+r2 hairline/earlock/pearl -> islands = k9) -> bare_edge --faces -> `tools/bare_apply.py` (skips protect) -> islands = **work/k11.npz**.
+Brows: opening .35 mm + smooth .14 (first run had a notched outer end + jagged top). bare_edge 48.2 -> 21.9 mm2 (rest = eye corners in
+protect + slivers). Pictures renders/r3/r3_face.jpg, r3_4sides.jpg sent. NEXT = dog split (step 5), base question.

@@ -60,6 +60,17 @@ if NM=="her":   # r2 EYES (owner 2026-12-19 "where is eyes"): PROVEN C3 semi-rea
     for m in OP: ez|=m
     ez=ndi.binary_dilation(ez,iterations=int(1.6*PPM)); S["R"]=(sm(ez,.02),2.5,0)        # reset old eye black/white to skin first (brows untouched: outside)
     S["E"]=(sm(WH,.02),2.5,2); S["I"]=(sm(IR&WH,.02),2.5,1); S["L"]=(sm(LA,.02),2.5,1)
+if NM=="her" and __import__("os").environ.get("SCULPT"):   # r3 (owner 2026-12-19 "make her eyes eyebrows everything follow sculpt"): lash / white /
+    # iris / brows = pieces of the clay relief from s_masks.py (work/s_masks.npz); order: reset ring, teeth, brows, white, iris, lash
+    q=np.load(W+"s_masks.npz"); xs_,zs_=q["xs"],q["zs"]; P2=float(q["PPM"])
+    ix=np.round((X-xs_[0])*P2).astype(int); iz=np.round((zs_[0]-Z)*P2).astype(int); ins=(ix>=0)&(ix<len(xs_))&(iz>=0)&(iz<len(zs_))
+    g=lambda k:ins&q[k][np.clip(iz,0,len(zs_)-1),np.clip(ix,0,len(xs_)-1)]
+    WH=g("whiteL")|g("whiteR"); IR=g("irisL")|g("irisR"); LA=g("lashL")|g("lashR"); BR=g("browL")|g("browR")
+    ez=ndi.binary_dilation(WH|LA,iterations=int(1.6*PPM))|ndi.binary_dilation(BR,iterations=int(.6*PPM))
+    S2={"R":(sm(ez,.02),2.5,0)}
+    if "W" in S: S2["W"]=S["W"]
+    S2.update(B=(sm(BR,.03),1.2,1),E=(sm(WH,.02),2.5,2),I=(sm(IR&WH,.02),2.5,1),L=(sm(LA,.02),2.5,1)); S=S2
+    print("sculpt masks mm2",{k:round(v.sum()/PPM**2,2) for k,v in dict(WH=WH,IR=IR,LA=LA,BR=BR).items()})
 def samp(s,P,dep):
     c=[(CZ+HALF-P[:,2])*PPM-.5,(P[:,0]-CX+HALF)*PPM-.5]; v=ndi.map_coordinates(s,c,order=1,cval=np.nan); v[P[:,1]>ndi.map_coordinates(yn,c,order=0,cval=-99)+dep]=np.nan; return v
 box=lambda P:(np.abs(P[:,0]-CX)<HALF-.2)&(np.abs(P[:,2]-CZ)<HALF-.2)&(P[:,1]<9)
