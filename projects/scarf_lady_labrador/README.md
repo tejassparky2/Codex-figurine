@@ -30,3 +30,11 @@ Next: owner approves the art (and the Tripo spend) -> Gemini side/back views (po
 Studio HD Model, single image approved/scarf_lady_muffin_v7.png (the 3/4 side views were not fed to Tripo: Studio multi-view wants orthographic sides), Ultra, 4K, Remove Lighting, PBR, 2 M polycount. 70 credits (2190 -> 2120). Task 7ad6fa04-2e84-4fba-b089-7a307fe4590d (models/tasks.json), ~4 min.
 Intake: 1,962,302 faces, 162.7 x 122.4 x 150.0 mm (150 includes Tripo's thin oval base), open edges 0, non-manifold 0, 1 body, soles 100 % on the floor. MUFFIN letters and scarf bands are sculpted (raised / grooved). Intake found 1 head (dog not counted) and no eyes for person1: overrides needed before the face step.
 Open: keep Tripo's base as the plinth or cut it and make our smallest A1 base (owner).
+
+## Colour round 1 (2026-12-19 evening, owner "start coloring")
+`scripts/quick_start.py scarf_lady_labrador --from couple`, then in color_r1: partmap (8 labels, 329 s GPU) -> `tools/b1_body.py` (grey scarf bands from the texture, pink only in the dog mouth, biscuit top yellow) ->
+`heads.py to her` + `tools/f_semi.py her` (NEW, semi-real face in its own frame: eyes = black almond over the opening + lash rows, teeth traced on the 1 mm grid, brows = designed tapered arcs; the texture brows were blobs) ->
+`tools/c_job.py` (dog eyes = dark texture round each eyeball + holes filled; whole nose leather black by depth y < -51.8; white only on MUFFIN / teeth; pink only with pink texture; skin on the dog -> cream; islands < 1.2 mm2) ->
+`clay_snap.py --reach .8 --skeleton .6` -> `tools/edge_all.py` -> work/h4.npz (2.12 M faces). Leak sheets (her, dog, body) looked at: no leaks found. Pictures renders/r1.
+Failed on the way: dog eye by sphere fit (fitted the pupil only, r 0.8); nose dome by sphere shell (painted a ring on the muzzle); right-eye trace read off the wrong grid origin (0.5 mm high: slivers on the lid).
+OPEN (owner): 8 colours at one height (60-110 mm: skin, black, white, blue, yellow, grey, cream, pink); 4 heads cannot print it. Merge plan needed before the print file.
