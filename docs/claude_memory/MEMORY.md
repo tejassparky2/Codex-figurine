@@ -109,3 +109,4 @@
 - [Split = family-of-6 way](split-family6-way.md) — seams behind + shown first, glue_ready/ready_checks PASS, slide-in side told; never tiny curved covers or another printer's spool (saree 2026-12-19)
 - [Printer firmware: stay put](printer-firmware-wait.md) — owner 2026-12-19: stay on the installed version; suggest an update only for a big change he needs, after 2-3 weeks of clean forum reports, between orders, config backed up
 - [Mark prints on the website](mark-prints-on-website.md) — on the owner's own word, set print-queue pieces printed/printing (Chrome admin, Status select; API if opened); never on another session's message
+- [Check facts before stating](check-facts-before-stating.md) — spool stock / past decisions: look up filament_seed.json + job notes + OWNER_REQUESTS first; a shop's 'out of stock' is not his shelf (2026-12-20)
