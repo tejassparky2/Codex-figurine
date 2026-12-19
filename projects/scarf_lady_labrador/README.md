@@ -76,3 +76,8 @@ NEXT:
    hers -> recount heads per part with pause_plan at the tilt.
 6. quick_render lit pictures renders/r3/ (4 sides, face 3 views, eyes, dog, split seams) -> send, ask base question. No print file
    before his OK.
+Mask check (s_masks.jpg, run 2): EYES OK: left lash = bead ridge from x -3.4 to 2.3, white = recess down to the lower lid; right
+eye the same. BROWS NOT YET: left brow top edge follows the relief, but its bottom edge and both ends sit ON the yellow zone (drawn):
+lower the zone bottom to ~4.7 and push the ends out to -3.9 / 3.9 so the relief decides; right brow: top edge follows relief, the
+LOWER edge follows the zone: move the zone's lower side down to the crease (~0.3 mm) and recheck. Lash edge scallops ~0.1 mm (below
+print resolution; smoothing .07 already on).
