@@ -4110,3 +4110,6 @@ Pictures sent. Waiting: his OK + colour plan (8 colours vs 4 heads) + base quest
 Owner: use latest tools, dog split OK, "make her eyes eyebrows everything follow sculpt". New relief.py + s_masks.py (sculpt masks
 from the clay relief). Next steps 1-6 in projects/scarf_lady_labrador/README.md "Round 3". U1: Mom 98 % at 23:14 (no pause left,
 ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 pause layer 520: Yellow out, Black in, 14 h 41 in).
+- 2026-12-20 ~01:00 scarf lady: oval base cut off (A1 base by rule), scaled to 150 mm, dog split off at the biscuit/tongue (only contact).
+  glue_fit / joint_path PASS, exact 0.09 mm sliver -> relieved dog_t. Open list in projects/scarf_lady_labrador/README.md "Split".
+  Kick girl printing since 23:37 (pause layer 520 Yellow -> Black ~14:20 Sun, end ~00:05 Mon; hair = Rust Copper). Logged in print_hours.

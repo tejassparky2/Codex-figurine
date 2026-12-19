@@ -85,3 +85,20 @@ Round 3 face DONE (2026-12-20 ~00:15): `bash tools/run_r3.sh` (s_masks -> SCULPT
 r2 hairline/earlock/pearl -> islands = k9) -> bare_edge --faces -> `tools/bare_apply.py` (skips protect) -> islands = **work/k11.npz**.
 Brows: opening .35 mm + smooth .14 (first run had a notched outer end + jagged top). bare_edge 48.2 -> 21.9 mm2 (rest = eye corners in
 protect + slivers). Pictures renders/r3/r3_face.jpg, r3_4sides.jpg sent. NEXT = dog split (step 5), base question.
+
+## Split (2026-12-20 ~01:00): dog split approved by the owner; base = A1 by our rules (bases on A1, smallest, text from the website)
+- `fig.py soles JOB.yaml color_r1/work/k11.npz split/s1.npz --cut 10.3 --max-cut 11` removes Tripo's oval base (base top z 9.72):
+  8 flat glue loops, 3619.5 mm2, contact 92 %, watertight.  Then x1.0737 so the figure is 150.0 mm tall (163.4 x 116.2 footprint) = split/s2.npz.
+- Lady and dog touch ONLY at the biscuit / tongue (x 19-31, z 82-87 before scaling). person map split/person.npy (box faces: cream/pink -> dog,
+  skin/yellow -> lady), `fig.py parts JOB.yaml split/s2.npz split/parts --person split/person.npy --names lady,dog`:
+  lady 1.24 M faces / dog 0.64 M, both 1 body 0 open edges, joint 93 mm2 (biscuit stays in her hand), soles 83.8 % / 95.7 %.
+- Checks: glue_fit (at rest) PASS on the plain split; joint_path PASS (needs `--max-gb 0.5` while Orca is open: free RAM ~3 GB; glue_ready.py has
+  no --max-gb and stops) 14 free ways, best out (-12, 72); joint_exact --play .1 FAIL: 0.09 mm sliver bite.  joint_relief --clear .1 --up .1
+  -> split/parts/dog_t.npz: exact still prints FAIL on the +w side (0.031 vs 0.03 mm, 0.013 mm3), path PASS, glue_fit FAILS "caps do not meet"
+  (p95 0.86 mm: the lip over the biscuit is trimmed along the slide).  Looks: split/mouth_options.jpg (top plain, bottom relieved): almost the
+  same, hairline gap under the upper lip from the side.  CHOSEN: dog_t, the mouth is a resting contact, NOT a glue joint; both glue to the base.
+- OPEN: (1) assembly order with the base: dog's way out goes 12 deg DOWN, so: dog on the base first, then the lady slides in from her left-back
+  (check a horizontal way with joint_path before promising); (2) A1 base (scripts/round_base.py style, smallest, text from the website order;
+  pocket only for the dog, flat glue area for the lady); (3) colours per part + pause plan at the tilt (lady: skin, black, white, blue, yellow,
+  grey, cream mug/shoes...; dog: cream, black, white, pink, yellow MUFFIN?) -> ask owner only if > 4 heads + pauses fail; (4) fragile check after
+  his OK; (5) pictures of the split (seams) to the owner BEFORE any print file.

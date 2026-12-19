@@ -48,6 +48,20 @@
    "file": "ThreeMen-150mm-U1-tilt45-READY-v3-earlypause.3mf",
    "date": "2026-12-18",
    "status": "printing"
+  },
+  {
+   "job": "family-4 mom",
+   "hours": 8.3,
+   "file": "Family4-Mom-150mm-U1-tilt45-READY-v3.3mf",
+   "date": "2026-12-19",
+   "status": "printed"
+  },
+  {
+   "job": "kick girl",
+   "hours": 25.0,
+   "file": "KickGirl-180mm-U1-tilt45-READY.3mf",
+   "date": "2026-12-19",
+   "status": "printing"
   }
  ],
  "maintenance": [
