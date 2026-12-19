@@ -31,3 +31,9 @@ A1, 0.20 mm: 237 min, black 96.4 g, white 11.0 g. Bambu warning empty, verify PA
 - 2026-12-17 ~23:00 owner: "Base ok" -> file sent: models/print_ready/KickGirl-RoundBase-180mm-A1.3mf.
 - 2026-12-18 00:39: started on the A1 ("started") with the stock 0.16 preset (our 0.20 / arachne / thin-wall settings were reset in Bambu Studio): 5 h 06, black 143.6 g, white 12.3 g. Both variants sliced and the letters unrolled from the G-code: every letter complete.
 - 2026-12-18 ~00:42: owner stopped it and restarted with our own file settings (0.20 mm, 4 h 52, black 132.4 g, white 12.4 g).
+
+## 2026-12-19 late: bare_edge.py on the READY mesh (ready/w1.npz), before sending the file again
+HOLD 68 strips / 80.1 mm2. Applying its `to` labels (ready/w2.npz) took it to 9.2 mm2 BUT made the face worse (ragged lashes, chipped
+irises, frayed brow ends: ready/look/w1_w2.jpg). On a Pixar face with DESIGNED lash/brow bands the strips are the designed edges, not
+faults. Discarded; the original READY file (leak sheets clean 2026-12-17) was sent. Lesson: never apply bare_edge `to` labels blindly on
+designed Pixar features; look at the sheet and fix only real strips (teeth underside 2-4 mm2 was the one real kind).
