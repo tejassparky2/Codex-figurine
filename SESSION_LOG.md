@@ -4100,3 +4100,8 @@ Run from `color_r1/tools`: `run_tail.sh` (f2 -> f3 -> h1 -> clay_snap -> g1_stra
 - 2026-12-19 ~03:45 PRINT ALARM 3.15 + YOURS3D WORK 1.10: review fixes 1-7 (old printer news rings by time, 2 misses before removing, Delete sticks, Stop per alarm, no lock during the network call, amber/red lost-website line, HIGH missed channel, two-copies warning, Print alarm protected in Work). Pretend phone tested. Next: night ring, timeline, live notification.
 - 2026-12-19 PRINT ALARM 3.16: old-news rule only while printing (website: live.at ages while paused by design).
 - 2026-12-19 ~04:10 Beach couple base has a flat top (JOB.yaml flat_top: true from the 30 Nov rule; other bases got a foot pocket). Owner: "It's ok it figurine fits": no reprint. Website session opened ownerSaid on the print-queue API (commit 76ea4b6): scripts/publish_file.py mark JOB/PIECE printing|printed, only on the owner's word; tested on couple-bust/groom (already printing, start 02:18 kept).
+
+### 2026-12-19 late: scarf lady colour round 2 sent
+Owner: "fix full where is eyes so many leaks and uncolored edges". Eyes redesigned (white, iris, lash to clay corner), hairline
+traced, ear lock (cut:true), pearl white, bare_edge fixes 47.7 -> 19.4 mm2, islands merged (new tools/islands.py). Leak sheets clean.
+Pictures sent. Waiting: his OK + colour plan (8 colours vs 4 heads) + base question. Detail: projects/scarf_lady_labrador/README.md.

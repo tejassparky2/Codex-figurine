@@ -38,3 +38,16 @@ Open: keep Tripo's base as the plinth or cut it and make our smallest A1 base (o
 `clay_snap.py --reach .8 --skeleton .6` -> `tools/edge_all.py` -> work/h4.npz (2.12 M faces). Leak sheets (her, dog, body) looked at: no leaks found. Pictures renders/r1.
 Failed on the way: dog eye by sphere fit (fitted the pupil only, r 0.8); nose dome by sphere shell (painted a ring on the muzzle); right-eye trace read off the wrong grid origin (0.5 mm high: slivers on the lid).
 OPEN (owner): 8 colours at one height (60-110 mm: skin, black, white, blue, yellow, grey, cream, pink); 4 heads cannot print it. Merge plan needed before the print file.
+
+## Colour round 2 (2026-12-19, owner: "fix full where is eyes so many leaks and uncolored edges")
+Chain from h4 (round-1 chain with the new f_semi eye block):
+`beard_outline.py h4 tools/r2_hairline.json h5` -> `r2_earlock.json h6` -> `r2_pearl.json h7` -> `tools/islands.py h7 h9` (islands < 1.2 mm2 take the neighbours' colour).
+- Eyes (f_semi.py, round-1 copy in f_semi_r1.py): opening = loose polygon & depth (y - gauss .6 mm > .03), lids = quadratic fits,
+  iris .225 x width clipped by the lids, lash band from the lid fit to the CLAY outer corner (weighted corner point), reset ring 1.6 mm.
+  Eye regions need a 2.5 mm depth gate (eyeball sits ~1.5 mm behind the lash beads); box depth y < 9 (turned head).
+- Hairline: left line 2 mm offset (wisps -> hair, cut along the line); right temple line kept ON the old hair edge (a line 1.5 mm
+  inside painted a black blob on the forehead) and ended at z 11.6 (below it there is no hair clay).
+- Ear lock: needs `cut: true` (without it the coarse triangles gave a saw edge). Pearl stud white (r .58 at (-12.31,-3.58)).
+- bare_edge.py her zone: 61 findings / 47.7 mm2 -> applying its `to` labels (not protect) -> 34 / 19.4 mm2; remaining are eye
+  corners inside the protect mask (designed eyes, by intent) and sub-mm slivers.
+- Leak sheets her + dog clean. Pictures renders/r2/. Still OPEN: colour count vs 4 heads, base (Tripo oval or A1 base).
