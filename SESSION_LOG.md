@@ -4113,3 +4113,6 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-20 ~01:00 scarf lady: oval base cut off (A1 base by rule), scaled to 150 mm, dog split off at the biscuit/tongue (only contact).
   glue_fit / joint_path PASS, exact 0.09 mm sliver -> relieved dog_t. Open list in projects/scarf_lady_labrador/README.md "Split".
   Kick girl printing since 23:37 (pause layer 520 Yellow -> Black ~14:20 Sun, end ~00:05 Mon; hair = Rust Copper). Logged in print_hours.
+- 2026-12-20 ~01:30 scarf lady BASE: website order 50 text "Happy Birthday Mama, missing the rusk" + heart; A1 project 215 min, Bambu clean, verify PASS.
+  Pictures (on base / apart / mouth) sent; waiting for the owner's OK before colours-per-part, pause plan, fragile, READY.
+  Kick girl size question: 180 mm (shows 158.4 high in the slicer because tilted 45 deg).

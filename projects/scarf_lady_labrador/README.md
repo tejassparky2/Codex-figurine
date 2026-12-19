@@ -102,3 +102,10 @@ protect + slivers). Pictures renders/r3/r3_face.jpg, r3_4sides.jpg sent. NEXT = 
   pocket only for the dog, flat glue area for the lady); (3) colours per part + pause plan at the tilt (lady: skin, black, white, blue, yellow,
   grey, cream mug/shoes...; dog: cream, black, white, pink, yellow MUFFIN?) -> ask owner only if > 4 heads + pauses fail; (4) fragile check after
   his OK; (5) pictures of the split (seams) to the owner BEFORE any print file.
+- BASE (2026-12-20 ~01:30): website order 50 ("Couple figurine, 15 cm", the only order with no job) text "Happy Birthday Mama, missing the rusk ❤️"
+  (rusk = the biscuit) -> JOB.yaml base text + heart true. `fig.py base JOB.yaml base --figure split/parts/lady.npz split/parts/dog_t.npz --render
+  --name ScarfLady-base`: 185 x 134.2 x 15 mm, pocket 1.0 mm, plaque 164.7 x 13.9, text 143.7 x 7.5 mm, stroke 0.8.
+  `a1_base_project.py base/ScarfLady-base-U1.3mf base/ScarfLady-Base-HappyBirthdayMama-A1.3mf base/a1work "#0E0E10" "#FFFFFF" "#BB1D11"`:
+  Bambu Success, warning empty, 0.20, 215 min, 117 g black + 1.8 white + 1.3 red; verify_3mf PASS.  NOT linked on the website yet (owner OK first).
+- Pictures sent: renders/split/onbase_4sides.jpg, apart_4sides.jpg, split/mouth_options.jpg.  Waiting for the owner's OK on split + base.
+  After OK: colours per part + pause plan at the tilt, fragile check, leak sheet, READY files (U1 lady, U1 dog), upright-vs-tilt report.
