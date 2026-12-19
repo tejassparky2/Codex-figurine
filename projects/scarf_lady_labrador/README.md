@@ -8,6 +8,9 @@ Art made in ChatGPT (owner's account, Chrome), one chat:
 - v3 (renders/chatgpt_v3.png): only the hand changed, palm up, biscuit across the fingers, thumb on top. Sent to the owner.
 - v4 (renders/gemini_v4.png, Gemini on the tejasnnnp account): owner "No pam should be other side use gemini": her LEFT hand with the palm to the camera, thumb on top. Sent.
 - v6 (renders/composite_v6.png): owner "Her head seems compressed?": Gemini v5 restored the face width from the original (and wrongly the old scarf); v6 = v5 head composited on v4. Sent.
+- v7 (renders/composite_v7.png): owner sent a reference with MUFFIN on the harness + "Make 3d model use all our latest things". Gemini added the plate but also brought back knit + striped scarf, so only the harness area (1480-1960 x 750-1230 px) was pasted onto v6.
+- Views (multiview recipe): Gemini 2x2 sheet (gemini_4views_v1.png) broke the side views (dog turned away, left view not turned); second ask with the camera spelled out per side (gemini_sides_v2.png) held the pose: from the dog's back + from her back. ChatGPT flatten skipped: Gemini output already flat.
+- Open before Tripo: owner OK on the set, size (130/150/180/200), spend (~55 cr multiview / ~40 single).
 
 Spools (measured CIEDE2000 from the owner's art to docs/filament_seed.json):
 | Part | Art | Spool | dE |
