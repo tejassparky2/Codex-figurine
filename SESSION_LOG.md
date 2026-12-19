@@ -4116,3 +4116,6 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-20 ~01:30 scarf lady BASE: website order 50 text "Happy Birthday Mama, missing the rusk" + heart; A1 project 215 min, Bambu clean, verify PASS.
   Pictures (on base / apart / mouth) sent; waiting for the owner's OK before colours-per-part, pause plan, fragile, READY.
   Kick girl size question: 180 mm (shows 158.4 high in the slicer because tilted 45 deg).
+- 2026-12-20 ~02:00 scarf lady round 4 face: brows redrawn (brow_shape.py), hairline on the clay + parting filled (hairline_fix.py, seen-only
+  faces incl. from above) + edge_cut; split rerun (split/run_split.sh -> split/partsB). Cause of the miss: protected drawn hairline never re-checked,
+  no check from above. U1: kick girl layer 65/990 at 00:49, pause L520 Yellow->Black ~14:20-14:40, end ~00:40 Mon. Waiting owner OK.

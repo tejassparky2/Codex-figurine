@@ -109,3 +109,10 @@ protect + slivers). Pictures renders/r3/r3_face.jpg, r3_4sides.jpg sent. NEXT = 
   Bambu Success, warning empty, 0.20, 215 min, 117 g black + 1.8 white + 1.3 red; verify_3mf PASS.  NOT linked on the website yet (owner OK first).
 - Pictures sent: renders/split/onbase_4sides.jpg, apart_4sides.jpg, split/mouth_options.jpg.  Waiting for the owner's OK on split + base.
   After OK: colours per part + pause plan at the tilt, fragile check, leak sheet, READY files (U1 lady, U1 dog), upright-vs-tilt report.
+- ROUND 4 FACE (2026-12-20 ~02:00, owner: "fix girl eyebrows and heard edges color leaks why this not getting auto fix?"):
+  `tools/brow_shape.py work/s_masks_r3.npz work/s_masks.npz` (brows L 6.31 -> 4.62 mm2, R 2.25 -> 1.97; head 0.84 / 0.77 mm -> tail 0.45) ->
+  `bash tools/run_r3.sh` -> bare_edge --faces be9 -> bare_apply (34.4 mm2, 2362 protect skipped) -> islands = k11 (old round kept as k11_r3.npz)
+  -> `tools/hairline_fix.py k11 k12` (skin->hair 5.9 mm2, hair->skin 7.1 mm2) -> islands k13 -> `edge_cut.py k13 k14 --zone=-60,-14,-66,-5,128.2,150
+  --pairs skin:black --no-protect` (226 triangles cut) = **work/k14.npz**.  Then `bash split/run_split.sh color_r1/work/k14.npz split/partsB`
+  (same split numbers as before; dog unchanged; joint path PASS, exact 0.031 mm side touch as before).  Base unchanged (same footprint).
+  Why auto-fix missed it: see docs/CIRCLE_LOG.md 2026-12-20.  Lashes not touched (not asked).
