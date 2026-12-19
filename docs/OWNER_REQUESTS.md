@@ -828,5 +828,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-19 23:10 (scarf lady r2 review): "Please use our latest tools and everything is am ok with spilt dog and Please make her eyes
   eyebrows everything floor sulpt" (= follow sculpt). Dog split approved for this job.
 - 2026-12-20 ~00:30 kick girl hair (owner re-sent the customer chat, annoyed it had to be said twice): customer said "Use the same color as
-  the rendering"; Rust Copper is out of stock -> hair = Dark Brown (closest measured to the render, dE 9.6). Always give the REASON with a
-  colour answer, from the job README, instead of making him repeat it.
+  the rendering"; owner DECIDED: hair + brows print in RUST COPPER (load it in the Dark Brown slot, T3; file unchanged). He had said this
+  before: check the owner's chat screenshots before answering a colour question.

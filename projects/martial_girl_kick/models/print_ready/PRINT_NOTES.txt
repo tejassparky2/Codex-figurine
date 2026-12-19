@@ -4,7 +4,7 @@ PAUSES (layer, colours; map the colours to the heads in the slicer yourself):
 Kick girl, 180 mm, one piece (Pixar). Snapmaker U1. Owner 2026-12-17: "Looks for any leaks any uncolored edges size 180mm".
 FIGURE  KickGirl-180mm-U1-tilt45-READY.3mf
   Tilt -45 deg about X (face up). 190.6 x 91.8 x 178 mm (on the plate 190.6 x 157.5 x 158.4 high).
-  Heads: T1 Matte Beige (skin), T2 Pure White, T3 Dark Brown (hair), T4 Yellow (belt) -> Black.
+  Heads: T1 Matte Beige (skin), T2 Pure White, T3 RUST COPPER (hair + brows; owner 2026-12-20, file slot shows Dark Brown), T4 Yellow (belt) -> Black.
   1 PAUSE at 83.23 mm (M600 on layer 83.20, 15 h 04 min in): T4 Yellow -> BLACK. Any height 71.5-95.0 would do.
   25 h 01, filament g with purge: T1 117.3, T2 92.2, T3 109.8, T4 21.2 = 340 g. 990 layers, all 0.16 mm, gyroid 10 %, 1778 head changes.
   Easy tree supports, support enforcer on hand + foot. Wipe tower moved to the front right corner (222, 40).

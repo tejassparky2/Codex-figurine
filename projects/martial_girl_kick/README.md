@@ -37,3 +37,4 @@ HOLD 68 strips / 80.1 mm2. Applying its `to` labels (ready/w2.npz) took it to 9.
 irises, frayed brow ends: ready/look/w1_w2.jpg). On a Pixar face with DESIGNED lash/brow bands the strips are the designed edges, not
 faults. Discarded; the original READY file (leak sheets clean 2026-12-17) was sent. Lesson: never apply bare_edge `to` labels blindly on
 designed Pixar features; look at the sheet and fix only real strips (teeth underside 2-4 mm2 was the one real kind).
+- 2026-12-20 owner: hair + brows = RUST COPPER (load in the Dark Brown slot T3; no file change). Customer asked for the rendering's hair colour.
