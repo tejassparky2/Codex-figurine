@@ -4206,3 +4206,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   tower_block.py -> kick_girl_tower_114.2mm.stl (top 31.1 x 29.4 = tower footprint at layer 714, X 224.3-255.4 Y 42.1-71.5;
   114.2 mm tall vs top 114.44 / next layer 114.6; 45 x 43 base over the bottom 40 mm) for the A1, glued in the old spot.
   Clearance: figure parts above z 10 are 9.9 mm from the tower spot -> a NEW tower cannot be printed in place mid-print.
+- 2026-12-20 ~21:45 Beach couple READY-v2-towerback: same file, only the tower: x 213 y 205 (BACK right; slice: tower Y 197-246 vs model Y 73.8-196.6, X 205-257 vs model X <= 173), brim 5 -> 8, cone 15 -> 20. check_ready PASS (10 h 26, 0 pauses, all 0.16), verify PASS, published (old file -> print_ready/old/). Owner rule saved (memory prime-tower-back-wide). Open: publish_file check flags kurta-boy/base v2 not linked (old, already printed).
