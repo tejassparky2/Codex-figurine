@@ -4190,3 +4190,9 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   over the plate. Advised: stand the tower back on its stub/footprint, fix the base with CA or hot glue, check its top is at the
   model's height, resume and watch the next 2-3 changes. LESSON for tall prints (> ~100 mm with many changes): wider tower base
   (prime_tower_brim_width 8-10, wipe_tower_cone_angle 25-30) and check this in check_ready (open: not yet a rule, ask the owner).
+- 2026-12-20 ~23:20 Scarf lady r7b (Opus): left-eye temple streak gone (paint only, no ridge), right outer flecks -> black, stubs
+  painted black (membrane on stubs failed: tips tied to the eyeball), left temple spline + 3.53 mm2 chip, 19 parting islands
+  (islands.py), right temple chips, left lid shelf clay_smooth (max 0.165 mm). bare_edge her 18.01 -> 15.21 mm2, uncoloured
+  2.13 -> 0.69 (0.65 of it old scarf-edge spots). Left: 0.1-0.15 mm frills at both outer corners (under nozzle size), scalloped
+  lower band edge at L35/L60, right-lid 2.10 mm2 skin-on-black-clay (clay_smooth pulled a flap: discarded), right-cheek curtain
+  streak. Final = color_r7/work/final_r7b.npz; pictures renders/r7b sent to the owner.
