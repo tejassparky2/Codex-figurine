@@ -4167,3 +4167,9 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   0.22 mm2; the 0.48 mm2 island at the eye centre was kept: iris). Tried and DROPPED: r5g lash closing (KD 0.3 mm, >62 % black) put a
   spike on the brow tops and did not reach the specks. Final = color_r5b/work/final_r5h.npz. Close-ups renders/r5f/ sent to the owner.
   Left: skin specks < 0.3 mm2 between the lash teeth at her right eye's inner end.
+- 2026-12-20 ~20:20 Scarf lady r6 (Fable, bust r3m port): lash comb membrane (her teeth are solid beads <=0.9 mm, not the
+  bride's <0.4 mm blades) + band between the rt6 bead line and the smoothed lower envelope (r3m's geodesic band broke: it seeds on
+  the eyeball/lid edge = the saw-tooth itself; kept as e2_band_geodesic_NOT_USED.py). bare_edge her 23.85 -> 19.76 mm2, clay_check
+  uncoloured 2.86 -> 2.29. NOT sent: lower lash edge still saw-tooth with white specks, hook at her right inner corner, dashes past
+  her left outer corner; hairline not started. face_gate rejects this head ("eyes not level") then prints PASS: no verdict = bug.
+  -> r6b (same worker): smooth lower curve painted + stubs below it white + clay_smooth.py on the stubs; then hairline j5 per side.
