@@ -4133,3 +4133,7 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-20 ~16:55 Owner: "Kick girl pause done, Yellow out Black in" (before this session). Not confirmable here: U1 not reachable from
   the PC since ~12:18 (ping 1/2, port 7125 times out); u1_bridge last read the job 00008F as "cancelled" at 12:08 IST and sent that to the
   website (piece still state=printing, no pause/resume recorded). Asked the owner whether it is still printing past layer 520.
+- 2026-12-20 ~17:30 Review of the previous account's chat (4-20 Dec, 2.4 GB log): digest + 4 notes LOCAL in archive/chat_digest/
+  (customer names), public summary docs/PREV_SESSION_REVIEW_2026-12-20.md (unrecorded rules, open items, unanswered questions, misses);
+  unrecorded owner words added to OWNER_REQUESTS. URGENT found: repo is PUBLIC and branch figurines-data has 275 images incl. customer
+  photos; asked the owner to make the repo private, then delete that branch.
