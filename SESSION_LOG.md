@@ -4127,3 +4127,6 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   identical to docs/claude_memory (113 files). printer_status.py timed out twice (U1 not answering on the LAN), so the kick girl
   layer is unknown; the planned pause (layer 520, Yellow out -> Black in) was due ~14:20-14:40, before this session. Scarf lady:
   round 4 face (renders/face4/her_fixed.jpg) re-sent; waiting for the owner's OK before any print file.
+- 2026-12-20 ~16:45 scarf lady ROUND 5 started (owner: leaks, bare edges, brows not on the clay). Fable worker in color_r5/ from color_r1/work/k14.npz
+  -> color_r5/work/final_r5.npz + REPORT.md. Brows = whole sculpted pad (round 4 brow_shape.py was a drawn taper: refused). CIRCLE_LOG row added.
+  Next: coordinator checks the npz (all sides + from above), re-split (split/run_split.sh -> split/partsC), pictures, no print file before OK.
