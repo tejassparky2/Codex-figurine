@@ -23,3 +23,5 @@ all previous models?" Face-only rounds (r1k/r1l) never looked at the dress, so k
   people at 40 px/mm; the hero render alone hides faults until the owner zooms.
 - Turn each owner circle into a fixture and prove the checks flag it (T9). Related: [[apply-proven-methods-by-default]],
   [[auto-check-before-sending]], [[measure-colour-rounds]].
+
+Owner 2026-12-21 (scarf lady r8e: "Clearly visible uncolored edges jagged lines why are you not catching it"): bare_edge on the face was HOLD 13.5 mm2 and the pictures still went out; brows were skipped as "accepted". RULE: face pictures go out only when bare_edge on the face box is PASS (or each listed row < 0.05 mm2 and invisible in the zooms); an "accepted" feature is NOT exempt from bare_edge.
