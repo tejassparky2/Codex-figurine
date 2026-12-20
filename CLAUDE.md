@@ -1,5 +1,9 @@
 # figurines — project context
 
+> **LATEST HANDOFF (2026-12-20 ~02:15): read `docs/HANDOFF_2026-12-20.md` FIRST.** It has the printer state (kick girl
+> printing, pause layer 520 Yellow -> Black), every order, the scarf lady job waiting for the owner's OK, and the rules
+> broken most often lately. Start prompt to paste in a new account: `docs/START_PROMPT.md` (top block).
+
 > **Several Claude sessions share this folder.** Read `SESSION_LOG.md` first.
 > After every meaningful step, update it with what you did, what you learnt and
 > what comes next, then commit it. Stage only specific paths.

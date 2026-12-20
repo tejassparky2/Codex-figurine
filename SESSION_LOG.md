@@ -4119,3 +4119,6 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-20 ~02:00 scarf lady round 4 face: brows redrawn (brow_shape.py), hairline on the clay + parting filled (hairline_fix.py, seen-only
   faces incl. from above) + edge_cut; split rerun (split/run_split.sh -> split/partsB). Cause of the miss: protected drawn hairline never re-checked,
   no check from above. U1: kick girl layer 65/990 at 00:49, pause L520 Yellow->Black ~14:20-14:40, end ~00:40 Mon. Waiting owner OK.
+- 2026-12-20 ~02:15 HANDOFF (owner: "this account weekly limit almost done ... make sure i can continue from that account"):
+  docs/HANDOFF_2026-12-20.md (printers, every order, scarf lady state + next chain, lessons), CLAUDE.md top pointer,
+  docs/START_PROMPT.md new top block. Memory already in sync with docs/claude_memory (0 files differ).
