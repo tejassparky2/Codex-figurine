@@ -62,6 +62,13 @@
    "file": "KickGirl-180mm-U1-tilt45-READY.3mf",
    "date": "2026-12-19",
    "status": "printing"
+  },
+  {
+   "job": "martial_girl_kick",
+   "hours": 25.05,
+   "file": "KickGirl-180mm-U1-tilt45-READY.3mf",
+   "date": "2026-12-21",
+   "status": "printed"
   }
  ],
  "maintenance": [
@@ -74,6 +81,23 @@
    "kind": "quarter",
    "date": "2026-12-13",
    "after_print": 2
+  }
+ ],
+ "printer_readings": [
+  {
+   "date": "2026-12-21",
+   "time": "~01:15",
+   "source": "U1 screen Usage Statistics (owner photo)",
+   "total_print_time_h": 821.78,
+   "total_print_time": "821h47m",
+   "toolhead_changes": {
+    "1": 13714,
+    "2": 15444,
+    "3": 17993,
+    "4": 17640
+   },
+   "toolhead_changes_total": 64791,
+   "note": "kick girl (25 h) just finished"
   }
  ]
 }
