@@ -4155,3 +4155,8 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   "interrupted" + same file in progress = resumed, not cancelled. Bridge restarted 18:07 (owner yes): "sent started kick-girl layer 620:
   printing", end ~00:56. Permanent fix needs the owner: reserve the U1's address in the router (DHCP reservation).
   Scarf lady r5b: dog nose, dog eyes, biscuit fixed; her parting, lower lashes, grey scarf patch not -> r5c running (same worker, 25 min).
+- 2026-12-20 ~19:00 Scarf lady r5c (worker) turned the parting fan into a bald skin V (art has none) -> NOT used. Coordinator built
+  final_r5d = final_r5b + rt3_lowlash (lower lash beads black) + rt5_parting_black.json (parting stays hair, one smooth hairline
+  where the sculpted strands end; notch/spike gone). 0 open edges. Pictures renders/r5d/ (her_face clay|paint 0/+-35/+-60/back,
+  dog_head, body_4sides) sent to the owner. Grey scarf patch = art stripes (designed). Next: owner OK -> re-split (split/run_split.sh
+  color_r5b/work/final_r5d.npz split/partsC) + the print-file chain.
