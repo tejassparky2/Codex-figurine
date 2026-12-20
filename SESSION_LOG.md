@@ -4184,3 +4184,9 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   radius 0.769 mm both (0.8 x opening 1.046 / 0.876), lash band 0.42 mm. Open: black frill past her left eye's outer corner onto the
   temple, right lash outer stubs, left hairline, parting flecks, bare_edge rows. eye_rules.py runs now but its outline trace is wrong
   on this sculpt (W 1.83 / 3.59 mm vs ~4.85 / 3.75 on the clay) -> width rows meaningless here (tool bug, open). -> r7b same worker.
+- 2026-12-20 ~23:10 KICK GIRL: owner photo "The tower fall :(" - the prime tower broke off at its base and lies on the plate.
+  Printer PAUSED at layer 714/990 (81.9 %, Z 114.3, 20.0 h printed). The G-code still has 346 tool changes after layer 714, all
+  through the tower (wipe_tower_x 222 y 40, width 30, brim 5, cone 15 deg, rib walls) -> resuming without a tower = purges in the air
+  over the plate. Advised: stand the tower back on its stub/footprint, fix the base with CA or hot glue, check its top is at the
+  model's height, resume and watch the next 2-3 changes. LESSON for tall prints (> ~100 mm with many changes): wider tower base
+  (prime_tower_brim_width 8-10, wipe_tower_cone_angle 25-30) and check this in check_ready (open: not yet a rule, ask the owner).
