@@ -4149,3 +4149,9 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-20 18:05 U1 found: its address changed 192.168.1.2 -> .3 (that was the "unreachable" since 12:18). Kick girl PRINTING, 72.6 %,
   layer 617/990, 17.4 h printed, no more pauses; end ~01:30-02:00 on 21 Dec. printer.env now .3 (backup printer.env.bak_20261220);
   the u1-bridge reads the address only at start, so it still looks at .2 and the website still shows "cancelled" until it restarts (asked owner).
+- 2026-12-20 18:10 U1 power cut ~12:00 (history: job 8F kick-girl "interrupted", job 90 same file resumed 12:34 via power-loss recovery);
+  router gave the U1 a new address (.2 -> .3). Fix for the future (owner asked): u1_bridge.py (website repo, committed locally, not pushed)
+  now scans this PC's /24 for Moonraker hostname "lava" when the printer is unreachable (4 s), rewrites printer.env and carries on;
+  "interrupted" + same file in progress = resumed, not cancelled. Bridge restarted 18:07 (owner yes): "sent started kick-girl layer 620:
+  printing", end ~00:56. Permanent fix needs the owner: reserve the U1's address in the router (DHCP reservation).
+  Scarf lady r5b: dog nose, dog eyes, biscuit fixed; her parting, lower lashes, grey scarf patch not -> r5c running (same worker, 25 min).
