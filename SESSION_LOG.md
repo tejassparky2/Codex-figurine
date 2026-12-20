@@ -4201,3 +4201,8 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   layer, tilt) is hit and dragged. The tower is NOT an EXCLUDE_OBJECT (only the figure is), so it cannot be skipped live. Swapping
   to an edited file while paused (M23/M26/RESUME) was looked at and NOT advised: the U1 inner_resume / power-loss macros are
   custom. Advised: tower top ~1 mm lower (cut/sand) + glue fillet all round; or resume without it and watch for strings.
+- 2026-12-20 ~23:55 KICK GIRL: owner was holding the glued tower by hand while printing (layer 718). Told him to pause and strap it
+  with tape guy-lines (>= 10 mm under the top, not on the figure side) + hot-glue fillet. Backup made: projects/_print_fixes/
+  tower_block.py -> kick_girl_tower_114.2mm.stl (top 31.1 x 29.4 = tower footprint at layer 714, X 224.3-255.4 Y 42.1-71.5;
+  114.2 mm tall vs top 114.44 / next layer 114.6; 45 x 43 base over the bottom 40 mm) for the A1, glued in the old spot.
+  Clearance: figure parts above z 10 are 9.9 mm from the tower spot -> a NEW tower cannot be printed in place mid-print.
