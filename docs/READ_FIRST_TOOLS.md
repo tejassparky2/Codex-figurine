@@ -22,6 +22,8 @@ step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured spee
 | hairline / temples ragged or pale rim | `color_v8/port_r1j/k7_crease_fix.py` (semi-real); `face_features.py --parts wall` (hair wall); check `scripts/qa/face_gate.py` |
 | eyes (semi-real) | `color_v8/port_r1g/pg1_design.py` (+pg2, pg3, q4_corners); gate `scripts/qa/eye_rules.py` |
 | eyes (Pixar) | `beach_couple_wave/color_r1/tools/heads.py` + `fgrid.py` + `f_face.py` (RULES 4.9) |
+| SEMI-REAL sculpted lash comb (teeth) -> specks, skin between teeth | bust r3m (owner OK 2026-12-16): `projects/couple_bust_glasses_saree/color_r3m/tools/m1_membrane.py` (smooth the comb into a bevel, positions only) then `m2_band.py IN OUT 0.6 12` (one geodesic 0.6 mm black band, cut). NEVER paint the teeth one by one (scarf lady r5: specks every round) |
+| SEMI-REAL hairline / temple wall painted skin, ragged | bust r3j: `projects/couple_bust_glasses_saree/color_r3j/tools/j4_wall.py` + `j5_hair.py` (gate wall findings 0) |
 | skin on lashes / ragged lashes | `beach_couple_wave/color_r1/tools/d_lash.py`; gate `scripts/qa/lash_shelf.py` |
 | paint off the sculpted line | `scripts/auto/clay_smooth.py` (clay follows paint) |
 | one small area to redo | `scripts/auto/retouch.py look / apply` |
