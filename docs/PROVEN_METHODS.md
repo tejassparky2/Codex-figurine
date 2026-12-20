@@ -1,5 +1,7 @@
 # Proven methods: apply these BY DEFAULT on every job
 
+> **Every lesson in one checklist: `docs/LESSONS_ALL.md`** (non-face, by stage, with the BEFORE ANY ROUND / PRINT FILE pre-flight) and **`docs/FACE_LESSONS.md`** (faces). Read both before using this table.
+
 Owner, 2026-12-08: "Please don't keep forgetting things what we got from so many hard works and tries".
 
 **DEFAULT WORKFLOW (owner 2026-12-14 "Yes"): `docs/SIMPLE_DEFAULT.md`**: body in one pass, face in one pass with the fixed scripts below, one render round, then READY. Target ~3-4 h + one owner round.

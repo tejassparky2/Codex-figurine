@@ -1,5 +1,7 @@
 # READ FIRST: which tool fixes which fault, and how fast (one page)
 
+> **ALL OTHER LESSONS: `docs/LESSONS_ALL.md`** = every non-face lesson by stage (art, Tripo, colour, edges, strength, glue, tilt, pauses, settings, print-file chain, pictures, printers, website, git, agents, speed) + the 15-line "BEFORE ANY ROUND / BEFORE ANY PRINT FILE" pre-flight that every brief copies.
+
 > **FACES: `docs/FACE_LESSONS.md`** = every face lesson (eyes, iris size/gaze, lashes, corners, brows, teeth, hairline, checks) + the 10-line "BEFORE ANY FACE ROUND" pre-flight that every face brief copies.
 
 Owner 2026-12-20: "please go through all I made in another account all md tools we made build everything" and "We already

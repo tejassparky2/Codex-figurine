@@ -1,5 +1,10 @@
 # figurines — project context
 
+> **"Read all" (owner command): read `docs/READ_ALL.md` fully, then every file in its must-read list, before doing anything else.**
+
+> **ALL LESSONS (owner 2026-12-20 "don't keep forgetting"): `docs/LESSONS_ALL.md`** (every non-face lesson by stage + the
+> BEFORE ANY ROUND / PRINT FILE pre-flight every brief copies) and **`docs/FACE_LESSONS.md`** (faces).
+
 > **TOOLS + SPEED (owner 2026-12-20): `docs/READ_FIRST_TOOLS.md`** = which tool fixes which fault, the gates before
 > pictures, the speed rules. Copy its sections 2-4 into EVERY worker brief. Never re-invent a method it lists.
 
