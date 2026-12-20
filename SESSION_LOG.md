@@ -4123,3 +4123,7 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   docs/HANDOFF_2026-12-20.md (printers, every order, scarf lady state + next chain, lessons), CLAUDE.md top pointer,
   docs/START_PROMPT.md new top block. Memory already in sync with docs/claude_memory (0 files differ).
 - 2026-12-20 YOURS3D WORK 1.11: photo picker crosses both sides (owner hit "Access blocked by your IT admin"); pretend phone: blocked before, opens both ways after.
+- 2026-12-20 16:30 NEW ACCOUNT SESSION START: merged origin/figurines (already at cdf227c4), read HANDOFF_2026-12-20, memory folder
+  identical to docs/claude_memory (113 files). printer_status.py timed out twice (U1 not answering on the LAN), so the kick girl
+  layer is unknown; the planned pause (layer 520, Yellow out -> Black in) was due ~14:20-14:40, before this session. Scarf lady:
+  round 4 face (renders/face4/her_fixed.jpg) re-sent; waiting for the owner's OK before any print file.
