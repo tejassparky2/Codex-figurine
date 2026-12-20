@@ -33,3 +33,5 @@ Owner (2026-12-02): "I want fable to improve pipeline not work on it, working is
 - Workers already running keep their model; the rule applies to new spawns.
 
 **Update (owner, 2026-12-04 late):** "Not only fable sessio opus or agent opus anyon can make model related code if it helps". Model-specific code for a live job is allowed for ANY session or agent (main Opus session, Opus agent, Fable) whenever it helps the output; keep it in the job folder and log it.
+
+**Update (owner, 2026-12-20 ~22:00, scarf lady after Fable r6-r6c): "don't use fable agent use opus 5.5".** The "fix failed 2+ rounds -> Fable" exception was tried on the scarf lady face (r6, r6b, r6c: 2 h, lash bevel worked, teeth/eyes/leaks not) and the owner called the result "Worst". Live-model colour rounds now go to **Opus 5.5 xhigh** workers, also after failed rounds. Fable only if the owner asks for it.

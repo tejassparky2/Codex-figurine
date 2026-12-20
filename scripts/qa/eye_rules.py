@@ -109,6 +109,7 @@ def measure(k):
          "crease_W_mm": round(crease_W, 3)}
     if a_.opening == "almond" and t is None:
         r["almond_error"] = "no sculpted opening traced: measured on the crease interior"
+    ck = None
     if t is not None:
         ck = EO.check_paint(t, L, SK, WH, (BK, WH), max_skin=a_.max_skin_inside, max_white=a_.max_white_outside)
         r["almond"] = {q: v for q, v in ck.items() if not q.startswith("_")}
@@ -180,7 +181,7 @@ def measure(k):
     r["lash_w_min_p05_mm"] = round(float(np.percentile(wd[mid], 5)), 3) if mid.any() else 0.0
     r["lash_w_mean_mm"] = round(float(wm.mean()), 3)
     vis = np.full(lab.shape + (3,), 200, np.uint8); vis[lab == SK] = (230, 186, 168); vis[blk] = (25, 25, 25); vis[wht] = (250, 250, 250)
-    if t is not None:
+    if ck is not None:                                  # `t` is reused for the lash parameter below (was UnboundLocalError on scarf lady 2026-12-20)
         vis[ck["_bad_in"]] = (255, 40, 40); vis[ck["_white_out"]] = (255, 0, 255)
     vis[inter ^ ndi.binary_erosion(inter, iterations=2)] = (0, 160, 255)
     for j, ti, c_ in zip(jj, top_i, cov):
