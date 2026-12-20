@@ -4137,3 +4137,7 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   (customer names), public summary docs/PREV_SESSION_REVIEW_2026-12-20.md (unrecorded rules, open items, unanswered questions, misses);
   unrecorded owner words added to OWNER_REQUESTS. URGENT found: repo is PUBLIC and branch figurines-data has 275 images incl. customer
   photos; asked the owner to make the repo private, then delete that branch.
+- 2026-12-20 ~18:20 Owner: "go through all I made in another account all md tools ... build everything" + "we already made it speed".
+  Read SIMPLE_DEFAULT, QUICK_PIXAR_RECIPE, SPEED, PARTMAP_SEMIREAL, PROVEN_METHODS, SCRIPT_REGISTRY; wrote docs/READ_FIRST_TOOLS.md
+  (fault -> tool, gates, speed rules, print chain) and linked it from CLAUDE.md + START_PROMPT. Scarf lady r5 worker (Fable, started
+  16:35) told: 15 min box, semi-real fixed scripts (port_r1j j1-j3, k7, pg1), gates eye_rules + clay_check + bare_edge in REPORT.

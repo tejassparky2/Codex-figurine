@@ -6,7 +6,8 @@
 You are continuing the figurines work from my other account (its weekly limit ran out). Before anything else:
 1. git fetch origin; git merge origin/figurines
 2. Read docs/HANDOFF_2026-12-20.md, then CLAUDE.md, the last 40 lines of SESSION_LOG.md, docs/OWNER_REQUESTS.md,
-   docs/PROVEN_METHODS.md and docs/SCRIPT_REGISTRY.md.
+   docs/READ_FIRST_TOOLS.md (fault -> tool -> speed, one page), docs/PROVEN_METHODS.md and docs/SCRIPT_REGISTRY.md.
+   Every worker brief copies READ_FIRST_TOOLS sections 2-4 (tools, gates, speed rules, 45 min time box).
 3. Copy docs/claude_memory/* into your memory folder (it is this project's memory, in sync on 2026-12-20).
 4. Tell me in a few lines: what the U1 is printing and the next pause (layer + colour out -> in), and where the scarf lady
    job stands. Then wait for my answer on the scarf lady face before making print files.

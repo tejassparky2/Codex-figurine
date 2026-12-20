@@ -1,5 +1,8 @@
 # figurines — project context
 
+> **TOOLS + SPEED (owner 2026-12-20): `docs/READ_FIRST_TOOLS.md`** = which tool fixes which fault, the gates before
+> pictures, the speed rules. Copy its sections 2-4 into EVERY worker brief. Never re-invent a method it lists.
+
 > **LATEST HANDOFF (2026-12-20 ~02:15): read `docs/HANDOFF_2026-12-20.md` FIRST.** It has the printer state (kick girl
 > printing, pause layer 520 Yellow -> Black), every order, the scarf lady job waiting for the owner's OK, and the rules
 > broken most often lately. Start prompt to paste in a new account: `docs/START_PROMPT.md` (top block).

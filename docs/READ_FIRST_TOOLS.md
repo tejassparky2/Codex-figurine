@@ -1,0 +1,48 @@
+# READ FIRST: which tool fixes which fault, and how fast (one page)
+
+Owner 2026-12-20: "please go through all I made in another account all md tools we made build everything" and "We already
+made it speed". Every session and EVERY worker brief starts from this page. Details: `SCRIPT_REGISTRY.md` (exact file per
+step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured speed-ups). Never invent a method a row below covers.
+
+## 1. Pick the recipe by style (caps the effort)
+| Job | Recipe | Target |
+|---|---|---|
+| Pixar (chibi) | `scripts/quick_start.py NEW --from couple|solo|group` + `QUICK_PIXAR_RECIPE.md` | first pictures 22-37 min |
+| Semi-realistic | `SIMPLE_DEFAULT.md` (body one pass, face one pass with the FIXED semi-real scripts, one render round) | ~3-4 h + one owner round |
+| Anime | `ANIME_METHOD.md` | |
+| Body first pass, any style | `scripts/auto/partmap.py` (6-8 min GPU, free; semi-real 2-8 % off: `PARTMAP_SEMIREAL.md`) | |
+
+## 2. Fault -> tool (the owner's usual complaints)
+| Owner says / fault | Tool (run as-is, change only numbers) |
+|---|---|
+| "uncoloured edges" / bare strip at a fold | `scripts/qa/bare_edge.py --bare --sheet` on EVERY head EVERY round, `--fix` or `color_r1/tools/bare_apply.py`; hair tips, brow ends: `projects/birthday_dad_three_men/ready/c1_trace.py` |
+| "leaks" | `scripts/qa/leak_sheet.py` (clay beside paint, every head, above + below) before pictures AND before print files; `scripts/colour_cleanup.py` for specks |
+| jagged / saw-tooth edge | `scripts/auto/clay_snap.py --reach .9 --skeleton .7` then `scripts/auto/edge_cut.py` (`crease_deg=181, valley_k0=0`) |
+| "eyebrows not following clay" | whole sculpted pad: semi-real `couple_green_saree/color_v8/port_r1j` j1 -> j2 -> j3; `couple_gown_sherwani/color_r8/s_brows2.py`; ends traced with c1_trace |
+| hairline / temples ragged or pale rim | `color_v8/port_r1j/k7_crease_fix.py` (semi-real); `face_features.py --parts wall` (hair wall); check `scripts/qa/face_gate.py` |
+| eyes (semi-real) | `color_v8/port_r1g/pg1_design.py` (+pg2, pg3, q4_corners); gate `scripts/qa/eye_rules.py` |
+| eyes (Pixar) | `beach_couple_wave/color_r1/tools/heads.py` + `fgrid.py` + `f_face.py` (RULES 4.9) |
+| skin on lashes / ragged lashes | `beach_couple_wave/color_r1/tools/d_lash.py`; gate `scripts/qa/lash_shelf.py` |
+| paint off the sculpted line | `scripts/auto/clay_smooth.py` (clay follows paint) |
+| one small area to redo | `scripts/auto/retouch.py look / apply` |
+| beads, studs, strands one colour | `scripts/qa/bump_gate.py`, `scripts/qa/strand_gate.py` (`--fix`) |
+| colour fix in a READY file | `scripts/patch3mf.py` (never re-export) |
+| glasses, thin parts | `fragile_gate.py`; rims `three_men/ready/s2_rims.py`; earrings `couple_bust_glasses_saree/ready/a6_keel.py` |
+| split model fit | `scripts/qa/glue_ready.py` (joint_path -> joint_relief -> joint_exact) |
+
+## 3. Gates before ANY picture goes to the owner
+`bare_edge.py` (every head) + `leak_sheet.py` + `scripts/clay_check.py` (exit 2 = HOLD) + `eye_rules.py` (semi-real) + open edges 0.
+Pictures: `scripts/quick_render.py` (lit for the owner; `--fast` for own checks). Front, +-35, +-60, above, every head + 4 sides, on white.
+
+## 4. Speed rules (put them in every worker brief)
+- Copy the last good job's tools (`quick_start.py`); no new scripts unless a row above failed on this model (say how, with numbers).
+- Time box ~45 min per round, checkpoint picture at ~20 min; at the box deliver what exists WITH the gate results.
+- Sub-0.5 mm2 leftovers and anything a 0.4 mm nozzle will not print: list, don't chase (owner brushes them in Orca).
+- `quick_render.py --fast` (0.1 s) for own looks, never Blender. Heavy steps in the background, in parallel.
+- `scripts/speed.py` (GPU, all cores, crop/splice) for whole-mesh maths; `scripts/ready_checks.py` for all READY checks at once.
+- Readers / routine rounds on Opus; Fable only for hard faces failed 2+ rounds and shared tools.
+
+## 5. Print file (after the owner's OK only) = the whole chain
+leak_sheet + fixes -> fragile + strength hidden from the front -> `scripts/qa/up_or_tilt.py` -> tilt_project (0.16 mm, support
+base, pauses in his awake hours via `pause_time.py`) -> support paint -> `ready_checks.py` (verify, check_ready, readback) ->
+pictures -> his OK -> `publish_file.py set`.
