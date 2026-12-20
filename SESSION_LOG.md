@@ -4160,3 +4160,10 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   where the sculpted strands end; notch/spike gone). 0 open edges. Pictures renders/r5d/ (her_face clay|paint 0/+-35/+-60/back,
   dog_head, body_4sides) sent to the owner. Grey scarf patch = art stripes (designed). Next: owner OK -> re-split (split/run_split.sh
   color_r5b/work/final_r5d.npz split/partsC) + the print-file chain.
+- 2026-12-20 ~19:40 Scarf lady r5e (worker, retouch.py; pg1_design cannot run outside couple_green_saree: imports that job's frame/
+  opening code) -> eyes redone (white almond = sculpted opening, iris clipped, lash bead only, no catchlight, lower lash dropped),
+  her left temple, forehead line left of the parting, mouth-corner tooth sliver. Coordinator: r5f = eye-box speck clean
+  (color_r5b/tools/r5f_eyespecks.py, 0.97 mm2), r5h = black dash past her left eye's outer corner removed (r5h_cornerstreak.py,
+  0.22 mm2; the 0.48 mm2 island at the eye centre was kept: iris). Tried and DROPPED: r5g lash closing (KD 0.3 mm, >62 % black) put a
+  spike on the brow tops and did not reach the specks. Final = color_r5b/work/final_r5h.npz. Close-ups renders/r5f/ sent to the owner.
+  Left: skin specks < 0.3 mm2 between the lash teeth at her right eye's inner end.
