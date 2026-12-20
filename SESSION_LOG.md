@@ -4146,3 +4146,6 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   Coordinator check found owner-visible faults left: dog nose black onto the lip, dog eye black past the eyeball (jagged flare), biscuit
   end skin-coloured, grey patch on the blue scarf, ragged parting wedge, lower lash beads skin. Started r5b (Opus xhigh, 30 min box,
   brief = READ_FIRST_TOOLS + exact list) -> color_r5b/. eye_rules.py crashes on this job (UnboundLocalError 'ck' line 184): to fix.
+- 2026-12-20 18:05 U1 found: its address changed 192.168.1.2 -> .3 (that was the "unreachable" since 12:18). Kick girl PRINTING, 72.6 %,
+  layer 617/990, 17.4 h printed, no more pauses; end ~01:30-02:00 on 21 Dec. printer.env now .3 (backup printer.env.bak_20261220);
+  the u1-bridge reads the address only at start, so it still looks at .2 and the website still shows "cancelled" until it restarts (asked owner).
