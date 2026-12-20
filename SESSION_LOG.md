@@ -4141,3 +4141,8 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   Read SIMPLE_DEFAULT, QUICK_PIXAR_RECIPE, SPEED, PARTMAP_SEMIREAL, PROVEN_METHODS, SCRIPT_REGISTRY; wrote docs/READ_FIRST_TOOLS.md
   (fault -> tool, gates, speed rules, print chain) and linked it from CLAUDE.md + START_PROMPT. Scarf lady r5 worker (Fable, started
   16:35) told: 15 min box, semi-real fixed scripts (port_r1j j1-j3, k7, pg1), gates eye_rules + clay_check + bare_edge in REPORT.
+- 2026-12-20 ~18:35 Scarf lady r5 (Fable worker, 16:35-17:55) delivered color_r5/work/final_r5.npz: bare edges her head 28.1 -> 4.4 mm2,
+  dog 9.6 -> 1.4, whole 122 -> 7.9 mm2; brows on the whole pad with tapered tails, lashes black, top hairline smoothed; gates still HOLD.
+  Coordinator check found owner-visible faults left: dog nose black onto the lip, dog eye black past the eyeball (jagged flare), biscuit
+  end skin-coloured, grey patch on the blue scarf, ragged parting wedge, lower lash beads skin. Started r5b (Opus xhigh, 30 min box,
+  brief = READ_FIRST_TOOLS + exact list) -> color_r5b/. eye_rules.py crashes on this job (UnboundLocalError 'ck' line 184): to fix.
