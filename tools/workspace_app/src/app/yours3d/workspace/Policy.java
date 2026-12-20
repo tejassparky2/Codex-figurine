@@ -93,6 +93,19 @@ final class Policy {
                 g.addCategory(Intent.CATEGORY_DEFAULT);
                 dpm.addCrossProfileIntentFilter(a, g, both);
             }
+            // v1.11 (owner 2026-12-20, "Access blocked by your IT admin" picking work photos from a personal app,
+            // "i don't want any kind of restrictions"): Android's photo picker (PICK_IMAGES, and GET_CONTENT for
+            // images on Android 14+) switches sides only when its own intent may cross, with any type and OPENABLE
+            for (String act : new String[] {MediaStore.ACTION_PICK_IMAGES, Intent.ACTION_GET_CONTENT, Intent.ACTION_OPEN_DOCUMENT,
+                    Intent.ACTION_PICK}) {
+                IntentFilter o = typed(act);
+                o.addCategory(Intent.CATEGORY_OPENABLE);
+                dpm.addCrossProfileIntentFilter(a, o, both);
+            }
+            dpm.addCrossProfileIntentFilter(a, typed(MediaStore.ACTION_PICK_IMAGES), both);
+            IntentFilter pick = new IntentFilter(MediaStore.ACTION_PICK_IMAGES);
+            pick.addCategory(Intent.CATEGORY_DEFAULT);
+            dpm.addCrossProfileIntentFilter(a, pick, both);
         } catch (RuntimeException e) { failed.add("sharing: " + e.getMessage()); }
 
         // the work side asks the personal side for its app list (Android hides Play Store apps of the other side)

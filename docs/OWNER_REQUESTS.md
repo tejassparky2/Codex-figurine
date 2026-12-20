@@ -830,3 +830,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-20 ~00:30 kick girl hair (owner re-sent the customer chat, annoyed it had to be said twice): customer said "Use the same color as
   the rendering"; owner DECIDED: hair + brows print in RUST COPPER (load it in the Dark Brown slot, T3; file unchanged). He had said this
   before: check the owner's chat screenshots before answering a colour question.
+- 2026-12-20 (screenshot of the photo picker "Access blocked by your IT admin") "See when I try to access work photos in personal space this comes i don't want any kind of restrictions" -> Yours3D Work 1.11.

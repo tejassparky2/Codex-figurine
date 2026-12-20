@@ -147,3 +147,9 @@ checks PASS; NOT yet run on a phone.
   it; its "Not always on" item is gone. The quick-settings tip says pausing work apps stops Print alarm too.
 - A second installed copy is warned about inside Print alarm itself (Settings, "Print alarm is on both sides").
 
+## v1.11 (owner 2026-12-20: "Access blocked by your IT admin" picking work photos in a personal app; "i don't want any kind of restrictions")
+- Android's photo picker (PICK_IMAGES, and GET_CONTENT with CATEGORY_OPENABLE + a type, which Android 14+ sends to
+  the picker) may now cross both ways: personal apps see work photos and work apps see personal ones.
+- Pretend phone (Android 16): before, "Blocked by your admin: Accessing Work data from a Personal app is not
+  permitted"; after the update (rules re-applied on MY_PACKAGE_REPLACED) both pickers switch sides both ways.
+

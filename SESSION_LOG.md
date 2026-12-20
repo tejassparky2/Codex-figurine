@@ -4122,3 +4122,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-20 ~02:15 HANDOFF (owner: "this account weekly limit almost done ... make sure i can continue from that account"):
   docs/HANDOFF_2026-12-20.md (printers, every order, scarf lady state + next chain, lessons), CLAUDE.md top pointer,
   docs/START_PROMPT.md new top block. Memory already in sync with docs/claude_memory (0 files differ).
+- 2026-12-20 YOURS3D WORK 1.11: photo picker crosses both sides (owner hit "Access blocked by your IT admin"); pretend phone: blocked before, opens both ways after.
