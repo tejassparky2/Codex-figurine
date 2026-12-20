@@ -4130,3 +4130,6 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-20 ~16:45 scarf lady ROUND 5 started (owner: leaks, bare edges, brows not on the clay). Fable worker in color_r5/ from color_r1/work/k14.npz
   -> color_r5/work/final_r5.npz + REPORT.md. Brows = whole sculpted pad (round 4 brow_shape.py was a drawn taper: refused). CIRCLE_LOG row added.
   Next: coordinator checks the npz (all sides + from above), re-split (split/run_split.sh -> split/partsC), pictures, no print file before OK.
+- 2026-12-20 ~16:55 Owner: "Kick girl pause done, Yellow out Black in" (before this session). Not confirmable here: U1 not reachable from
+  the PC since ~12:18 (ping 1/2, port 7125 times out); u1_bridge last read the job 00008F as "cancelled" at 12:08 IST and sent that to the
+  website (piece still state=printing, no pause/resume recorded). Asked the owner whether it is still printing past layer 520.
