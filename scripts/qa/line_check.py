@@ -5,9 +5,13 @@ visible horizontal line on the printed surface, before a file is sent.
 Checks:
  1 (with --3mf) modifier parts that change WALL settings (wall_loops, outer/inner wall speeds, seam): the outer wall
    splits where the box face cuts the surface -> a seam line (kick girl neck + forearm, 2026-12-20). FAIL.
- 2 per layer and per tool: median OUTER-WALL speed. A layer band whose speed differs from the layers just below and
+ 2 (only with --speed; owner 2026-12-20: "Nothing on speed", same speeds printed clean before) per layer and per tool: median OUTER-WALL speed. A layer band whose speed differs from the layers just below and
    above by more than --jump x prints a different gloss / width = a line (mala bust 2026-12-11: layers 68.20-68.52 mm
    at ~170 mm/s between ~55 mm/s layers, exactly where the owner saw a line under the ear).
+ 4 COLD FIRST USE: a toolhead first used mid-print heats from cold (preheat_time 30 s) while the part waits, then purges:
+   one layer cools longer (mala bust 2026-12-11: black head first used at z 68.2 = the nape-hair
+   bottom, where the line was; BUT bride bust T3 49.48 and kurta boy T3 89.48 also cold-started and printed clean: NOT proven, note only).
+   fix = Orca preheat_time long enough (e.g. 120 s) or start that colour lower, then re-check.
  3 per layer: pauses (M600 / PAUSE) and dwells (G4) longer than 5 s, listed with their height.
 Exit 1 when anything fails. CHECK 2 IS NOISY on the current template (outer wall 200 mm/s with overhang steps 60/30/10: speed swings on many layers of every print); use it to compare settings, not as a gate yet. Check 1 is the gate. Prints one row per suspect band: z range, tool, speed in band vs around."""
 import sys, re, math, argparse, zipfile, statistics as st
@@ -15,6 +19,7 @@ import sys, re, math, argparse, zipfile, statistics as st
 ap = argparse.ArgumentParser()
 ap.add_argument("gcode"); ap.add_argument("--from", dest="z0", type=float, default=0.0)
 ap.add_argument("--to", dest="z1", type=float, default=1e9); ap.add_argument("--jump", type=float, default=1.6)
+ap.add_argument("--speed", action="store_true"); ap.add_argument("--cold-from", type=float, default=3.0)
 ap.add_argument("--3mf", dest="tmf"); ap.add_argument("--min-pts", type=int, default=20)
 a = ap.parse_args()
 bad = 0
@@ -53,7 +58,16 @@ for ln in open(a.gcode, errors="ignore"):
 
 for l in L:
     if a.z0 <= l["z"] <= a.z1 and l["ev"]: print(f"note z {l['z']:.2f}: {l['ev'][:3]} (pause/dwell: check the layer below is not on a face)")
-tools = sorted({t for l in L for t in l["sp"]})
+first = {}; zz = 0.0; pre = None
+for ln in open(a.gcode, errors="ignore"):
+    if ln.startswith(";Z:"): zz = float(ln[3:])
+    elif ln.startswith("; preheat_time ="): pre = ln.split("=")[1].strip()
+    elif re.match(r"^T\d", ln) and ln.split()[0] not in first: first[ln.split()[0]] = zz
+for t, z in sorted(first.items(), key=lambda q: q[1]):
+    if z > a.cold_from:
+        print(f"note cold first use {t} at z {z:.2f} mm (preheat_time {pre} s): part waits while it heats = a line at this height; raise preheat_time and re-slice")
+    else: print(f"ok   {t} first used at z {z:.2f}")
+tools = sorted({t for l in L for t in l["sp"]}) if a.speed else []
 for t in tools:
     med = [st.median(l["sp"][t]) if len(l["sp"].get(t, [])) >= a.min_pts else None for l in L]
     i = 0; n = len(L)
