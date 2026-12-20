@@ -1,5 +1,7 @@
 # READ FIRST: which tool fixes which fault, and how fast (one page)
 
+> **FACES: `docs/FACE_LESSONS.md`** = every face lesson (eyes, iris size/gaze, lashes, corners, brows, teeth, hairline, checks) + the 10-line "BEFORE ANY FACE ROUND" pre-flight that every face brief copies.
+
 Owner 2026-12-20: "please go through all I made in another account all md tools we made build everything" and "We already
 made it speed". Every session and EVERY worker brief starts from this page. Details: `SCRIPT_REGISTRY.md` (exact file per
 step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured speed-ups). Never invent a method a row below covers.
