@@ -4196,3 +4196,8 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   2.13 -> 0.69 (0.65 of it old scarf-edge spots). Left: 0.1-0.15 mm frills at both outer corners (under nozzle size), scalloped
   lower band edge at L35/L60, right-lid 2.10 mm2 skin-on-black-clay (clay_smooth pulled a flap: discarded), right-cheek curtain
   streak. Final = color_r7/work/final_r7b.npz; pictures renders/r7b sent to the owner.
+- 2026-12-20 ~23:35 KICK GIRL tower: owner glued it back, "goes with print head and won't stand". G-code: at each change the nozzle
+  goes to Z 114.6 over the tower (X 227-252, Y ~45) and draws unload/prime lines; a glued tower whose top is above that (glue
+  layer, tilt) is hit and dragged. The tower is NOT an EXCLUDE_OBJECT (only the figure is), so it cannot be skipped live. Swapping
+  to an edited file while paused (M23/M26/RESUME) was looked at and NOT advised: the U1 inner_resume / power-loss macros are
+  custom. Advised: tower top ~1 mm lower (cut/sand) + glue fillet all round; or resume without it and watch for strings.
