@@ -4173,3 +4173,9 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   uncoloured 2.86 -> 2.29. NOT sent: lower lash edge still saw-tooth with white specks, hook at her right inner corner, dashes past
   her left outer corner; hairline not started. face_gate rejects this head ("eyes not level") then prints PASS: no verdict = bug.
   -> r6b (same worker): smooth lower curve painted + stubs below it white + clay_smooth.py on the stubs; then hairline j5 per side.
+- 2026-12-20 ~21:30 Scarf lady r6b/r6c (same Fable worker). r6b: patch test fixed (her comb is an overhanging lip: thickness along
+  the face-front direction < 1.2 mm, not the rim face normal) -> membrane collapses the lip to a bevel, eyeball vertices moved 0;
+  "paint smooth line + clay_smooth stubs" FAILED (white saw-tooth from below; clay_smooth moved eyeball vertices 0.6 mm) and was
+  dropped. r6c: right hairline one spline (j5 rule), left-eye tip cleaned; right-eye outer 4-5 teeth still saw-tooth at L35/L60
+  (extending the patch 1 mm did not reach them), left hairline not done. Gates her head r5h -> r6b -> r6c: bare_edge 23.85 -> 15.23
+  -> 18.78 mm2, uncoloured 2.86 -> 1.11 -> 1.58. r6c close-ups (renders/r6c/) sent to the owner as progress, faults named.
