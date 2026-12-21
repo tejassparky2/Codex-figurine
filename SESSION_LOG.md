@@ -4276,3 +4276,11 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   her left corner, R/L pearl studs (art), left ear lobe skin (was black). `tools/v20_wisps.py` forehead strands; parting/temple fixes by
   pick; fingertip cream -> skin; handle dots -> cream; `v16_pair_smooth.py --all` smooths designed edges too.
 - Face bare_edge 18.4 mm2 HOLD (hidden contact rows: mug/chin, hair underside, brow tail wall); looked at in renders.
+
+## 2026-12-21 ~23:15: scarf lady v11 (owner: "use all our checkers and detectors")
+- Final `color_v8/work14/final_v11b.npz`; pictures `renders/v11/`. Checkers run: face_gate (v10: FAIL 8 printable incl. eye skin 2.57 mm2 ->
+  v11 see qa_v10/face_gate3), scripts/qa/auto_review.py top 40 twice (qa_v10/ar, ar2; judged by eye), bare_edge face 15.3 mm2 / whole 42.3 mm2.
+- New tools: v21/v22/v23 (wisps / stubs / fin membranes, v12 copies), v24_collapse (FAILED: uniform Laplace on mixed edges made fans), more
+  v19 features (R_temple, L_ear2, L_stud2, L_strand, teeth_band, M_leg).
+- U1 (Girl): 24 failed picks in this print (h3 11, h1 4, h4 9), firmware paused at L357 22:36; owner cleaned + greased (asked: grease only
+  on the magnetic points), still h4 failures; second alcohol clean at ~22:44 -> 45 picks 0 failures to L384.
