@@ -26,7 +26,7 @@ prot = extra.get("protect", np.zeros(len(F), bool)).astype(bool)
 for name in ("R", "L"):
     m = np.load(W / f"eyemask_{name}.npz"); ppm = float(m["ppm"]); hw = float(m["hw"]); c, s_, u_, d_ = m["c"], m["s"], m["u"], m["d"]
     op, lash, iris = m["op"], m["lash"], m["iris"]; dd = m["dd"]
-    zone = cv2.dilate((op | lash).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(0.15 * ppm) + 1,) * 2)).astype(bool)
+    zone = cv2.dilate((op | lash | (m["clr"] if "clr" in m.files else op)).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(0.15 * ppm) + 1,) * 2)).astype(bool)
     fields = [sdf(op, ppm), None, sdf(lash, ppm)]
     icx, icy, ir = float(m["icx"]), float(m["icy"]), float(m["ir"])
     for k in range(3):

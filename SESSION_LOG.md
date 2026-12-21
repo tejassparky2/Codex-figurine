@@ -4250,3 +4250,20 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-21 ~07:55 Owner: U1 order after the beach couple = Girl + Dad first, then Krishna. Plan: beach ends ~18:15 Mon 21 -> Girl 18:20-23:35 (pause ~19:50 Pink->Black) -> Dad 23:40-07:25 Tue (pause ~03:00 Silver->Black) -> Krishna 07:30 Tue -> ~01:35 Wed 23 (pauses ~18:00 Yellow->Black, ~20:35 Grass Green->Pure White, ~23:15 Pure White->Grass Green); scarf lady after, for Porter 26. Krishna has little slack for Wed shipping.
 - 2026-12-21 ~19:55 Camera man print file started (owner: "Camera man still not ok I will fix frame lesks myself run ful print file pipeline on it"). Mesh color_r1/work/g4.npz -> ready/w/cam.npz (weld_safe withheld: 24 degenerate slivers, open 0 / non-manifold 0, so the mesh is exported as is). Leak sheet ready/leak/ clean. Pause plan: NO 4-head plan as coloured (belt line 56-57 mm: belt black, hands skin, shirt, jeans, buckle grey). Buckle grey -> black (9 mm2) + shoe-heel grey fleck -> black: upright, 4 pauses (red dot 2.8 mm2 costs 2 of them). + red dot -> black: TILTED -45, 2 pauses (L372 Bright Blue -> Simply Silver, L518 Royal Blue -> Pure White). Asked the owner (merges need his OK). pipeline/rules.py SHELF + Bright Blue (#3A5F9E, hex not measured). Family-4 mom: printed arm gap = file has no elbow (Tripo); no reprint, offered elbow piece or putty.
 - 2026-12-21 20:15 Camera man READY v1 built + published (option A): models/print_ready/CameraMan-150mm-U1-tilt45-READY-v1.3mf, 9 h 19, pauses L372 (~4 h 23) Bright Blue -> Simply Silver, L517 (~6 h 42) Royal Blue -> Pure White; tower left; check_ready/verify/line_check PASS; fragile gate FAIL at the hinge corners (0.71-0.82 mm2, joined 54-60 %). fuse70 (full and arms-only copy color_r1/fuse/f9_arms.py) REJECTED: grey slabs / craggy rims visible through the lenses. PRINT_NOTES.txt written.
+
+## 2026-12-21 night: scarf lady v9 colour pass (main session took it back from the stopped side session)
+- Start: work/z4.npz (side session's v12, stopped). Final: `projects/scarf_lady_labrador/color_v8/work14/final_v9b.npz` (4.65 M faces). Pictures `renders/v9final/`.
+- Eyes: `v4_eyes.py` lash now = traced ridge clipped to the opening columns, max 0.75 mm above the white, tapering (sin^0.6) to 0 at both
+  corners + a clear zone (old flicks / corner blobs -> skin); `v4c_cut.py` uses the clear zone; protect reset in the eye boxes first.
+  `v14_flakes.py`: loose black pieces < 1 mm2 round the eyes (not cut by the search box) -> skin.
+- Brows: view-based tracing (v5/v14_brows, kept for the record) pulled in forehead/lid. NEW `v15_pad3d.py` = pad found IN 3D: Laplacian
+  smoothing 300 it -> relief along normal, blur 12, core T (R 0.09 / L 0.13) + foot grow to relief 0.03 within 0.25 mm, close/open
+  3/2 rings, cut along the level, hair guard (black pieces reaching the crop border) + eye guard (protected faces). Clean smooth pads.
+- bare_edge `to` applied OUTSIDE the eye boxes only (inside it made spiky lashes again: lesson confirmed), then color_r1 edge_all.
+- Body: NEW `v16_pair_smooth.py A B box sigma` (area-weighted 3D Gaussian of the A/B indicator in 0.04 mm voxels, cut at 0): graph
+  diffusion failed because cut slivers (median edge 0.009 mm) sit exactly on old jagged edges. Fixed scarf stripe sawtooth (pre-existing),
+  cuffs, waist hem, dog lip, hand/mug. NEW `v17_pick.py`: flat ortho label picture + face-id map -> exact face lists from pictures
+  (trouser hem cream keyhole, cuff pocket, waist wedge, dog upper-lip pink/grey, neck grey patch on sweater knit -> blue, fingertips).
+- Checks: face-zone bare_edge 46/44.5 mm2 (z4) -> 17 / 12.6 mm2 HOLD (lash/brow walls + sub-mm rows, looked at); body islands cleaned.
+- Open: parting carved wisps on the forehead (clay), mug-hand fingertip cream where the handle touches (small), brow tips slightly rough at
+  extreme zoom. Pictures sent; print file only after the owner's OK.

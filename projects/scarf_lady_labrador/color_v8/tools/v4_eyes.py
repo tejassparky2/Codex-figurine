@@ -98,6 +98,20 @@ for name, c in EYES.items():
     lash = ndi.binary_fill_holes(lash)
     lash = ndi.gaussian_filter(lash.astype(float), 0.06 * PPM) > 0.5        # one smooth band, no skin between the ridge teeth
     lash &= ~op
+    # v14 clip (FACE_LESSONS: one band ending at the corners, no flick / no tail along the lid crease, nothing down the inner corner):
+    # keep lash only over the opening's columns (+0.15 mm at each end) and above the white's top edge (+0.08 mm)
+    xs_op = np.nonzero(op.any(0))[0]; cmin, cmax = xs_op.min() - px(0.15), xs_op.max() + px(0.15)
+    tops = np.full(Wd, -1.0); tops[xs_op] = [np.nonzero(op[:, x])[0].min() for x in xs_op]
+    tops[:xs_op.min()] = tops[xs_op.min()]; tops[xs_op.max() + 1:] = tops[xs_op.max()]
+    cols = np.arange(Wd)[None]; rows_ = np.arange(H)[:, None]
+    u = np.clip((cols - cmin) / max(1, cmax - cmin), 0, 1)                   # 0 .. 1 across the eye
+    env = px(0.75) * np.clip(np.sin(np.pi * u), 0, 1) ** 0.6                 # lash may sit at most 0.75 mm above the white, tapering to 0 at both corners
+    lash &= (cols >= cmin) & (cols <= cmax) & (rows_ <= tops[None] + px(0.08)) & (rows_ >= tops[None] - env)
+    lash = ndi.gaussian_filter(lash.astype(float), 0.04 * PPM) > 0.5          # round the tips
+    # v14 clear zone: old black (flicks, corner blobs, crease tails) round the eye goes back to skin
+    clr = (cols >= cmin - px(0.5)) & (cols <= cmax + px(0.5)) & (rows_ >= tops[None] - px(0.8)) & (dist_op <= 0.8)
+    lab_, _ = ndi.label(lash)
+    if lab_.max() > 1: lash = lab_ == np.bincount(lab_[lab_ > 0]).argmax()
     # iris: d = IRIS_F x W, gaze +s
     r = 0.5 * a.iris_f * W_mm * PPM
     u_mid = 0.5 * (xs.min() + xs.max())
@@ -108,8 +122,8 @@ for name, c in EYES.items():
     vcy = t_ - 0.20 * r + r            # top of the disc 0.10 x d above the opening's top = hidden under the upper lid
     yy, xx = np.mgrid[0:H, 0:Wd]
     iris = (np.hypot(xx - ucx, yy - vcy) <= r) & op
-    masks[name] = dict(ids=ids, op=op, lash=lash, iris=iris)
-    np.savez_compressed(str(Path(a.out).with_name(f"eyemask_{name}.npz")), op=op, lash=lash, iris=iris, dd=dd, c=c, s=fr["s"], u=fr["u"], d=fr["d"],
+    masks[name] = dict(ids=ids, op=op, lash=lash, iris=iris, clr=clr)
+    np.savez_compressed(str(Path(a.out).with_name(f"eyemask_{name}.npz")), op=op, lash=lash, iris=iris, clr=clr, dd=dd, c=c, s=fr["s"], u=fr["u"], d=fr["d"],
                         ppm=PPM, hw=HW, icx=ucx, icy=vcy, ir=r)
     widths[name] = W_mm
     Hc = (b_ - t_) / PPM
@@ -127,7 +141,7 @@ for name, c in EYES.items():
 lab_new = {}
 for name, m in masks.items():
     ids = m["ids"]; lab_px = np.full(ids.shape, -1, np.int16)
-    zone = cv2.dilate((m["op"] | m["lash"]).astype(np.uint8), disk(px(0.12))).astype(bool)
+    zone = cv2.dilate((m["op"] | m["lash"] | m.get("clr", m["op"])).astype(np.uint8), disk(px(0.12))).astype(bool)
     lab_px[zone] = SK; lab_px[m["op"]] = WHT; lab_px[m["iris"]] = BLK; lab_px[m["lash"]] = BLK
     sel = (ids >= 0) & (lab_px >= 0)
     fi = ids[sel]; li = lab_px[sel]
