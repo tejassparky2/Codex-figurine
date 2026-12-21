@@ -8,10 +8,11 @@ from scipy.sparse import coo_matrix, diags
 ROOT = Path(__file__).resolve().parents[4]; sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 import face_trace as FT
 z = dict(np.load(sys.argv[1])); A_, B_ = int(sys.argv[3]), int(sys.argv[4]); bx = [float(t) for t in sys.argv[5].split(",")]
-SIG = float(sys.argv[6]) if len(sys.argv) > 6 else 0.5
+SIG = float(sys.argv[6]) if len(sys.argv) > 6 and not sys.argv[6].startswith("--") else 0.5
 V = z["v"].astype(np.float64); F = z["f"].astype(np.int64); L = z["l"].astype(np.int16)
 fa = [k for k in z if k not in ("v", "f", "l") and len(z[k]) == len(F)]; ex = {k: z[k] for k in fa}
 pr = ex.get("protect", np.zeros(len(F), bool)).astype(bool)
+if "--all" in sys.argv: pr = np.zeros(len(F), bool)   # designed shapes: smooth their face-level teeth too
 C = V[F].mean(1); inb = (C[:, 0] > bx[0]) & (C[:, 0] < bx[1]) & (C[:, 1] > bx[2]) & (C[:, 1] < bx[3]) & (C[:, 2] > bx[4]) & (C[:, 2] < bx[5])
 ab = inb & np.isin(L, [A_, B_]) & ~pr
 # band: faces within 2 mm of an A-B vertex
@@ -42,6 +43,7 @@ fl = np.full(len(V2), np.nan); fl[:len(fld)] = fld; fl[len(fld):] = 0.0
 C2 = V2[F2].mean(1); inb2 = (C2[:, 0] > bx[0]) & (C2[:, 0] < bx[1]) & (C2[:, 1] > bx[2]) & (C2[:, 1] < bx[3]) & (C2[:, 2] > bx[4]) & (C2[:, 2] < bx[5])
 fv = fl[F2]; fv = np.where(np.abs(fv) < 1e-12, np.nan, fv); m = np.nanmean(fv, 1)
 pr2 = ex.get("protect", np.zeros(len(F2), bool)).astype(bool)
+if "--all" in sys.argv: pr2 = np.zeros(len(F2), bool)
 tgt = inb2 & np.isin(L, [A_, B_]) & np.isfinite(m) & ~pr2
 new = np.where(m > 0, A_, B_).astype(np.int16); ch = tgt & (new != L)
 L[tgt] = new[tgt]

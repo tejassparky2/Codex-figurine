@@ -4267,3 +4267,12 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - Checks: face-zone bare_edge 46/44.5 mm2 (z4) -> 17 / 12.6 mm2 HOLD (lash/brow walls + sub-mm rows, looked at); body islands cleaned.
 - Open: parting carved wisps on the forehead (clay), mug-hand fingertip cream where the handle touches (small), brow tips slightly rough at
   extreme zoom. Pictures sent; print file only after the owner's OK.
+
+## 2026-12-21 late: scarf lady v10 (owner circles on v9: "trace clay and color properly")
+- Final `projects/scarf_lady_labrador/color_v8/work14/final_v10d.npz`; pictures `renders/v10final/` (sent).
+- NEW `tools/v18_grid.py` (ortho grid in mm, `--relief` = jet relief with the paint edges in white: the clay becomes readable) and
+  `tools/v19_design.py` (Pixar way: feature = hand-traced spline on that grid, cut along its SDF, zone relabel with allowed-label sets,
+  iris guard). Features: R/L lash (whole lid ridge, top edge in the crease groove), R/L brow (pad + 0.08 mm to the foot), teeth band to
+  her left corner, R/L pearl studs (art), left ear lobe skin (was black). `tools/v20_wisps.py` forehead strands; parting/temple fixes by
+  pick; fingertip cream -> skin; handle dots -> cream; `v16_pair_smooth.py --all` smooths designed edges too.
+- Face bare_edge 18.4 mm2 HOLD (hidden contact rows: mug/chin, hair underside, brow tail wall); looked at in renders.
