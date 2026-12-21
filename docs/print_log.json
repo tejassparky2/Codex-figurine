@@ -69,6 +69,13 @@
    "file": "KickGirl-180mm-U1-tilt45-READY.3mf",
    "date": "2026-12-21",
    "status": "printed"
+  },
+  {
+   "job": "beach-couple",
+   "hours": 9.97,
+   "file": "BeachCouple-130mm-U1-tilt45-READY-v2-towerback.3mf",
+   "date": "2026-12-21",
+   "status": "printed"
   }
  ],
  "maintenance": [
