@@ -17,7 +17,7 @@ for j in (0,1):
     cc=np.where(o.any(0))[0]; tx=X[0][cc]; tz=np.array([Z[np.where(o[:,q])[0][0],q] for q in cc]); ds=np.r_[0,np.cumsum(np.hypot(np.diff(tx),np.diff(tz)))]; u=ds/ds[-1]; u=1-u if j==0 else u
     w=np.interp(u,[0,.05,.2,.4,.6,.8,1],D["W"]); reg=ndi.binary_dilation(o,iterations=int(1.2*PPM))&~o; ii=np.where(reg); d,q=cKDTree(np.c_[tx,tz]).query(np.c_[X[ii],Z[ii]]); band=np.zeros((n,n),bool); band[ii]=(w[q]>d)&(Z[ii]>np.interp(X[ii],tx,tz,left=9,right=9)-.02)
     wg=(mask(D["WG"][j])&~o) if D["WG"][j] else np.zeros((n,n),bool); lm=ndi.binary_closing(band|wg|o,iterations=int(.1*PPM))&~(o&(so>.2)); Lm|=lm&ndi.binary_dilation(band|wg,iterations=5)
-    wh=o&~(si>0); thin=wh&~ndi.binary_opening(wh,iterations=int(.24*PPM)); si=np.where(thin&((Z>iz)|(np.abs(X-ix)>1)),np.maximum(si,.1),si)      # white hooks under ~0.5 mm do not print
+    wh=o&~(si>0); thin=wh&~ndi.binary_opening(wh,iterations=int(.24*PPM)); pass  # camera man r1b: thin white slivers stay white (the owner read them as black dots)      # white hooks under ~0.5 mm do not print
     si=np.where(~o&(np.hypot(X-ix,Z-iz)<1.25*ir),np.maximum(si,.1),si)
     SO=np.maximum(SO,so); k=so>-.5; SI=np.where(k,np.maximum(SI,np.clip(ndi.gaussian_filter(np.clip(si,-1,1),.03*PPM),-1,1)),SI); SC=np.where(k,np.maximum(SC,np.clip(sc,-1,1)),SC)
 SL=sm(Lm,.05); ST=sm(mask(D["TE"]),.05) if D["TE"] else np.full((n,n),-2.)
