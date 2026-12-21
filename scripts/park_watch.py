@@ -21,11 +21,13 @@ def q(path):
 
 
 def alarm(state, layer, hrs, why):
-    p = [{"h": round(hrs, 2), "out": "PRINTER STOPPED", "in": "check head + dock", "layer": int(layer)}]
-    r = subprocess.run([sys.executable, str(ROOT / "scripts" / "publish_file.py"), "set", a.key, a.ready,
-                        "--printer", "U1", "--hours", str(a.hours), "--pauses", json.dumps(p)],
-                       capture_output=True, text=True)
-    print(time.strftime("%H:%M:%S"), "ALARM", state, "layer", layer, why, "| website:", (r.stdout + r.stderr).strip()[-300:], flush=True)
+    # post ONLY the pause (keeps the piece's printing state; publish_file set would mark it "ready")
+    sys.path.insert(0, str(ROOT / "scripts")); import publish_file as PF
+    job, piece = a.key.split("/", 1)
+    p = [{"h": round(max(hrs, 0.05), 2), "out": "PRINTER STOPPED", "in": "check head + dock", "layer": max(int(layer), 1)}]
+    try: r = PF.web({"jobs": [{"key": job, "pieces": [{"key": piece, "pauses": p}]}]})
+    except Exception as e: r = f"FAILED {e}"  # noqa: BLE001
+    print(time.strftime("%H:%M:%S"), "ALARM", state, "layer", layer, why, "| website:", r, flush=True)
 
 
 seen = {m["message"] for m in q("/server/gcode_store?count=300")["gcode_store"]}   # ignore old errors
