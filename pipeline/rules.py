@@ -11,7 +11,7 @@ STYLES = ("pixar", "semi_real", "statue")                      # RULES 2: ask th
 SHELF = {
     "Apricot": "#E6BAA8", "Black": "#0E0E10", "Pure White": "#FFFFFF", "Tan": "#B79A77", "Dark Brown": "#4C2C21",
     "Simply Silver": "#8C979D", "Royal Blue": "#01387B", "Orange": "#F9A800", "Yellow": "#FFCC33", "Red": "#BB1D11",
-    "Pink": "#F1B3C0", "Purple": "#854C83", "Light Blue": "#7FB2E5", "Grass Green": "#00B51B",
+    "Pink": "#F1B3C0", "Purple": "#854C83", "Light Blue": "#7FB2E5", "Bright Blue": "#3A5F9E", "Grass Green": "#00B51B",
     "Silk Gold": "#EFC13A",   # owner 2026-12-10 "turn yellow to gold": silk gold PLA (slicer swatch)
     "Matte Beige": "#B79A77",  # owner 2026-12-04: the "Tan" spool on the shelf IS PLA Matte Beige (light milk-brown);
                                # hex given by the owner 2026-12-08 (was the estimate #C9AE8F). Skin for dark-skinned clients.
