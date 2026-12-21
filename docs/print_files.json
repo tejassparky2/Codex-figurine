@@ -124,6 +124,10 @@
   "couple-bust/base": {
    "printer": "A1",
    "file": "projects/couple_bust_glasses_saree/base/CoupleBust-Base-QueenWithHer-v3-A1.3mf"
+  },
+  "camera-man/figure": {
+   "printer": "U1",
+   "file": "projects/camera_man_150/models/print_ready/CameraMan-150mm-U1-tilt45-READY-v1.3mf"
   }
  }
 }

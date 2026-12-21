@@ -1,0 +1,13 @@
+Camera man, Pixar, 150 mm, Snapmaker U1 - CameraMan-150mm-U1-tilt45-READY-v1.3mf (2026-12-21)
+Owner: "Camera man still not ok I will fix frame lesks myself run ful print file pipeline on it", then option A.
+Tilted -45 deg face up, 0.16 mm all layers, 782 layers, slicer 9 h 19 (check_ready PASS), easy tree supports, support enforcer on the soles,
+support blockers on the glasses box, infill-only neck band (no wall change = no lines on skin), tower LEFT x 15 y 150 (brim 8, cone 20).
+Colours at start: Black, Bright Blue (jeans), Matte Beige (skin), Royal Blue (shirt).
+PAUSES (real time after start): L372 ~4 h 23: Bright Blue out, Simply Silver in.   L517 ~6 h 42: Royal Blue out, Pure White in.
+Owner-approved colour merges (option A): belt buckle silver -> black (9 mm2), camera red dot -> black (2.8 mm2); + shoe-heel grey fleck -> black, hair black speck -> grey.
+Glasses: rims deepened from behind (deepen_frame --depth 2.0 --depth-level 2.6, median 1.37 -> 2.03 mm), smoothed; front unchanged.
+FRAGILE GATE: FAIL on both lens rims: joined 54-60 % (< 70 %), thinnest section 0.71-0.82 mm2 at the outer rim corners by the hinges
+(free section median 1.94-2.05 mm2); 0 support touches on the glasses. Tried and REJECTED (visible): fuse70 full (rims 0.5 -> 1.25 mm craggy,
+cheek joins seen through the lenses), arms-only fuse (grey slabs seen through the lenses). Handle the glasses gently at support removal.
+Checks run: leak sheet (clean), verify_3mf PASS, check_ready PASS (2 M600 in place, all 0.16), line_check PASS, fragile gate FAIL (above).
+Owner fixes the remaining frame paint leaks in Orca himself.
