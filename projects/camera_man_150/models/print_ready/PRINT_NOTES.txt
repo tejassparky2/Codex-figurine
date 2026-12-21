@@ -1,4 +1,4 @@
-Camera man, Pixar, 150 mm, Snapmaker U1 - CameraMan-150mm-U1-tilt45-READY-v1.3mf (2026-12-21)
+Camera man, Pixar, 150 mm, Snapmaker U1 - CameraMan-150mm-U1-tilt45-READY-v5.3mf (2026-12-21; v1-v4 in old/)
 Owner: "Camera man still not ok I will fix frame lesks myself run ful print file pipeline on it", then option A.
 Tilted -45 deg face up, 0.16 mm all layers, 782 layers, slicer 9 h 19 (check_ready PASS), easy tree supports, support enforcer on the soles,
 support blockers on the glasses box, infill-only neck band (no wall change = no lines on skin), tower LEFT x 15 y 150 (brim 8, cone 20).
@@ -11,3 +11,10 @@ FRAGILE GATE: FAIL on both lens rims: joined 54-60 % (< 70 %), thinnest section 
 cheek joins seen through the lenses), arms-only fuse (grey slabs seen through the lenses). Handle the glasses gently at support removal.
 Checks run: leak sheet (clean), verify_3mf PASS, check_ready PASS (2 M600 in place, all 0.16), line_check PASS, fragile gate FAIL (above).
 Owner fixes the remaining frame paint leaks in Orca himself.
+
+v5 (owner: "See how we made previously all glass frames strong follow that"): family-4 boy method = deepen_frame (now --depth 3.0 --depth-level 3.0,
+median rim depth 2.08 -> 2.90 mm, smoothed) + ARMS thicker on the inner side only (color_r1/tools/f10_arms.py, port of family_four_heart/ready/s6_glasses.py:
+left 0.96 -> 1.68 mm, right 1.01 -> 1.73 mm, joined to the head 35-36 %). Slicer 9 h 21, same 2 pauses (4 h 23 / 6 h 42).
+FRAGILE GATE v5: right lens PASS; left lens joined 74 %, free span 7.5 mm, free section 12.0 mm2 (was 2.05), only ONE point 1.49 mm2 < 1.5 floor
+(left arm at y -10 and the back of the left outer rim side). v6 (left arm 2.0 mm + rim back) put a grey block inside the left lens -> rejected.
+Fragile history: v1 0.78 / 0.82 mm2 thinnest, joined 54 / 60 % -> v5 right PASS, left 1.49 mm2.
