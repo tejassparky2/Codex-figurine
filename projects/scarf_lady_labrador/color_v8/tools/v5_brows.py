@@ -8,7 +8,7 @@ import numpy as np, cv2
 from scipy import ndimage as ndi
 ROOT = Path(__file__).resolve().parents[4]; sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from qa_az import render as RD
-ap = argparse.ArgumentParser(); ap.add_argument("inp"); ap.add_argument("out"); ap.add_argument("--dbg"); ap.add_argument("--pad_t", type=float, default=0.14)
+ap = argparse.ArgumentParser(); ap.add_argument("inp"); ap.add_argument("out"); ap.add_argument("--dbg"); ap.add_argument("--pad_t", type=float, default=0.14); ap.add_argument("--only", default=None); ap.add_argument("--rin_t", type=float, default=0.10); ap.add_argument("--trim", action="store_true")
 a = ap.parse_args()
 z = np.load(a.inp); V = z["v"].astype(np.float64); F = z["f"].astype(np.int64); L = z["l"].astype(np.int16).copy()
 E = RD.EmbreeIds(V, F); C = V[F].mean(1)
@@ -20,6 +20,7 @@ def px(mm): return max(1, int(round(mm * PPM)))
 def disk(r): k = 2 * r + 1; return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 rep = {}
 for name, (c, hw, hh) in BROWS.items():
+    if a.only and name != a.only: continue
     col = (np.abs(C[:, 0] - c[0]) < 0.15) & (np.abs(C[:, 2] - c[2]) < 0.15); c = C[col][np.argmin(C[col][:, 1])].copy()
     n = nF[np.linalg.norm(C - c, axis=1) < 1.5].mean(0); n /= np.linalg.norm(n)
     dvec = RD.view_dir(0, 0) if name == "Rin" else -n            # her right brow: the owner's front view sees the pad's top face
@@ -32,7 +33,7 @@ for name, (c, hw, hh) in BROWS.items():
     relB = -(dd - ndi.gaussian_filter(dd, 0.7 * PPM)); relS = -(dd - ndi.gaussian_filter(dd, 0.25 * PPM))
     win = (np.abs(gx) <= hw) & (np.abs(gy) <= hh)
     cy, cx = H // 2, W // 2
-    reg = (relB > ({'R': 0.10, 'Rin': 0.10}.get(name, a.pad_t))) & win & ok
+    reg = (relB > ({'R': 0.10, 'Rin': a.rin_t}.get(name, a.pad_t))) & win & ok
     lab, _ = ndi.label(reg)
     # seed: the largest piece that covers the centre 1 mm disk
     cand = lab[cy - px(0.5):cy + px(0.5), cx - px(0.5):cx + px(0.5)]; ks, cn = np.unique(cand[cand > 0], return_counts=True)
@@ -48,7 +49,8 @@ for name, (c, hw, hh) in BROWS.items():
     new = cnt.argmax(1).astype(np.int16)
     chg = hit & np.isin(L, [0, 1]) & ~((L == 1) & (new == 0) & (cnt[:, 1] > 0))
     # do not erase the eye's black (lash/iris): only black faces above the pad's lower side can turn skin
-    if name == 'Rin': chg &= new == 1          # add only
+    if name == 'Rin' and a.trim: chg = hit & (L == 1) & (new == 0) & (cnt[:, 0] > 0)   # --trim: black above the pad top in this window -> skin
+    elif name == 'Rin': chg &= new == 1          # add only
     L[chg] = np.where(new[chg] == 1, 1, 0)
     rep[name] = dict(pad_mm2=round(pad.sum() / PPM / PPM, 2), faces=int(chg.sum()))
     if a.dbg:
