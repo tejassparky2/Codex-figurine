@@ -4284,3 +4284,5 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   v19 features (R_temple, L_ear2, L_stud2, L_strand, teeth_band, M_leg).
 - U1 (Girl): 24 failed picks in this print (h3 11, h1 4, h4 9), firmware paused at L357 22:36; owner cleaned + greased (asked: grease only
   on the magnetic points), still h4 failures; second alcohol clean at ~22:44 -> 45 picks 0 failures to L384.
+- 2026-12-21 ~23:30 scarf v12 (`work14/final_v12.npz`, renders/v12): irises equal round 1.78 mm both (was R 2.14 deformed), openings filled (skin 0.01 mm2 each),
+  corner wedges filled, teeth pockets filled, finger/handle edge on the clay line. face_gate: only hair-wall (false, checked on clay) + corners 0.08-0.44 + brow tails < 0.1.
