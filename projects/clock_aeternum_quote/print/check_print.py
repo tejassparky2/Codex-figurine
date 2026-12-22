@@ -7,8 +7,8 @@ def mask(x, z):
     im = np.zeros((H, W), np.uint8); P = [np.round(np.c_[(q[:, 0] + 128 - X0) * S, (Y1 - 128 - q[:, 1]) * S] * 16).astype(np.int32) for q in x.slice(z).to_polygons()]
     if P: cv2.fillPoly(im, P, 1, cv2.LINE_8, 4)
     return im
-prev = None; top = np.full((H, W), 9, np.uint8); air = []; over = []
-for k in range(int(round((49.2 - .2) / .16)) + 1):
+TOPZ = max(x.bounding_box()[5] for x, _ in M); prev = None; top = np.full((H, W), 9, np.uint8); air = []; over = []
+for k in range(int(round((TOPZ - .2) / .16)) + 1):
     z = .1 if k == 0 else .2 + .16 * k - .08; L = [(mask(x, z), c) for x, c in M]; u = np.clip(sum(a for a, _ in L), 0, 1).astype(np.uint8)
     for a, c in L: top[a > 0] = c
     if prev is not None and u.any():

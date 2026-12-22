@@ -6,8 +6,8 @@ import io, contextlib, os, numpy as np, manifold3d as m3
 with contextlib.redirect_stdout(io.StringIO()):
     from parts import *
 ZH = ZD + 3.9; ZLB = 8.2     # underside of the hands; the lip is black from here up
-Z0 = -.565 * U
-body = rev([(r * U, z * U) for r, z in [(0, -.565), (1.459, -.565), (1.484, -.540), (1.493, -.50), (1.483, -.13), (1.486, -.112), (1.4935, -.10), (1.4935, ZP / U), (0, ZP / U)]])
+RED_H = 12.0; Z0 = ZP - RED_H      # thickness of the red body: 12 mm (owner 2026-12-23 "dont need this much space ... just a show piece"); the render's 34.4 mm was room for a movement.  12 keeps the dial on a layer edge (0.2 + n x 0.16)
+body = rev([(0, Z0), (1.459 * U, Z0), (1.459 * U + 1.9, Z0 + 1.9), (1.483 * U, -.13 * U), (1.486 * U, -.112 * U), (1.4935 * U, -.10 * U), (1.4935 * U, ZP), (0, ZP)])
 solid_bezel = bezel_full = (solid(*[np.load(H + "/_bezel_shell.npz")[k] for k in "vf"]) + ann(RLED, 1.342 * U, ZP, .052 * U))          # no holes, no floor: the red lobes stand on the red body
 # red around the white: drawn a little too big, then cut by the white itself = no gap, no overlap
 r_in = rev([(R0, ZD), (RB + .5, ZD), (RB + .5, ZS), (R0 + (RS - R0) * (ZLB / hz), ZLB), (R0, 0)][:0] or [(R0, ZD), (RI1 + 1, ZD), (RI1 + 1, ZLB), (min(RS, R0 + (RS - R0) * ZLB / hz), ZLB), (R0 + (RS - R0) * .98, hz * .98), (R0, 0)])

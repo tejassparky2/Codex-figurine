@@ -2,7 +2,8 @@
 python stand.py -> one/stand.npz (plate), clock_on_stand.npz (picture) + checks"""
 import numpy as np, manifold3d as m3, os
 M, CS = m3.Manifold, m3.CrossSection; H = os.path.dirname(os.path.abspath(__file__)); U = 100 / 1.4975
-TH = np.radians(14); A, B = 8.0, 9.0; HW = 33.4; TOP = 113.0; ZF, ZR = 54.0, -74.0; YB = 26.7; RB = 6.2; BAR = 8.0; PIN = 4.2
+TH = np.radians(14); A, B = 8.0, 9.0; HW = 33.4; TOP = 113.0; BACK = -15.34; ZF, ZR = 54.0 - (37.73 + BACK) * np.cos(np.radians(14)), -74.0      # BACK = back of the clock behind the dial plane (onepiece.Z0); the front hooks move with it
+YB_ = 0; YB = 26.7; RB = 6.2; BAR = 8.0; PIN = 4.2
 pt = lambda z, y: (z, y); zt = -(TOP - A / 2) * np.tan(TH)
 def stroke(P, r=A / 2): return CS.batch_boolean([CS.batch_hull([CS.circle(r, 48).translate(p), CS.circle(r, 48).translate(q)]) for p, q in zip(P, P[1:])], m3.OpType.Add)
 S = stroke([(ZF, YB - 3)] + [(ZF - 9 + 9 * np.cos(t), A / 2 + 9 - 9 * np.sin(t)) for t in np.linspace(0, np.pi / 2, 9)] + [(ZR, A / 2)]) + stroke([(0, A / 2), (zt, TOP)]) + stroke([(zt, TOP), (ZR, A / 2)])
@@ -21,14 +22,14 @@ right = half - M.batch_boolean([pin(n, PIN + .3, topz - 7.6, topz + 1) for n in 
 def world(h, side):      # plate pose (z_, y_, t) with t = 0 at the outer face
     q = h.to_mesh(); v = np.array(q.vert_properties[:, :3], float); f = np.array(q.tri_verts, np.int32); x = side * (HW + B / 2 - v[:, 2]); w = np.c_[x, -v[:, 0], v[:, 1]]; return w, (f[:, ::-1] if side > 0 else f)
 def solid(v, f): x = M(m3.Mesh(v.astype(np.float32), f.astype(np.uint32))); return x if x.volume() > 0 else M(m3.Mesh(v.astype(np.float32), f[:, ::-1].astype(np.uint32)))
-prof = [(0, -.565), (1.459, -.565), (1.484, -.540), (1.493, -.50), (1.4935, -.05), (1.4975, -.05), (1.4975, .020), (1.483, .044), (1.45, .076), (1.40, .112), (1.346, .142), (1.30, .160), (1.258, .166), (1.205, .172), (0, .172)]
+prof = [(0, BACK / U), (1.459, BACK / U), (1.487, BACK / U + .028), (1.4935, -.10), (1.4935, -.05), (1.4975, -.05), (1.4975, .020), (1.483, .044), (1.45, .076), (1.40, .112), (1.346, .142), (1.30, .160), (1.258, .166), (1.205, .172), (0, .172)]
 env = M.revolve(CS([[(r * U, z * U) for r, z in prof]], m3.FillRule.NonZero), 360)       # outer shape of the clock, front = +z
 def pose(dy, dz): return lambda v: np.c_[v[:, 0], -(v[:, 2] * np.cos(TH) - v[:, 1] * np.sin(TH)) + dy, v[:, 1] * np.cos(TH) + v[:, 2] * np.sin(TH) + dz]
 lw, lf = world(left, -1); rw, rf = world(right, 1); st = solid(lw, lf) + solid(rw, rf)
 q = env.to_mesh(); ev = np.array(q.vert_properties[:, :3], float); ef = np.array(q.tri_verts, np.int32)
 def hit(dy, dz): return (solid(pose(dy, dz)(ev), ef) ^ st).volume()
 # let the clock down on the rails, then back against the uprights
-dz = 130.0; dy = -17.5
+dz = 130.0; dy = -17.5 + (37.73 + BACK) * np.cos(TH)
 for step in (4, 1, .25, .05):
     while hit(dy, dz - step) < .5: dz -= step
 for step in (1, .25, .05):
@@ -38,7 +39,7 @@ for step in (.25, .05):
 if __name__ == "__main__":
     low = pose(dy, dz)(ev); print(f"clock sits: lowest point {low[:, 2].min():.2f} mm over the table; stand {np.ptp(np.r_[lw, rw], axis=0).round(1)} mm; overlap {hit(dy, dz):.2f} mm3; halves overlap {(solid(lw, lf) ^ solid(rw, rf)).volume():.3f}")
     fwd = next((d for d in np.arange(0, 12, .25) if hit(dy - d, dz) > .5), None); print("play forward until the balls hold it:", fwd, "mm")
-    com = pose(dy, dz)(np.array([[0, 0, -16.5]]))[0]; foot = (-ZF - A / 2, -ZR + A / 2); print(f"weight stands at y {com[1]:.1f} mm, feet from {foot[0]:.0f} (front) to {foot[1]:.0f} (back): tips back only past {np.degrees(np.arctan((foot[1] - com[1]) / com[2])):.0f} deg, forward {np.degrees(np.arctan((com[1] - foot[0]) / com[2])):.0f} deg; uprights hold up to {TOP:.0f} mm, middle of the weight {com[2]:.0f} mm")
+    com = pose(dy, dz)(np.array([[0, 0, BACK / 2 + 3]]))[0]; foot = (-ZF - A / 2, -ZR + A / 2); print(f"weight stands at y {com[1]:.1f} mm, feet from {foot[0]:.0f} (front) to {foot[1]:.0f} (back): tips back only past {np.degrees(np.arctan((foot[1] - com[1]) / com[2])):.0f} deg, forward {np.degrees(np.arctan((com[1] - foot[0]) / com[2])):.0f} deg; uprights hold up to {TOP:.0f} mm, middle of the weight {com[2]:.0f} mm")
     print("volume cm3", round((left.volume() + right.volume()) / 1000, 1), "pieces", len(left.decompose()), len(right.decompose()))
     P = []; 
     for h, m_, off in ((left, 1, 3), (right, -1, 3)):

@@ -10,7 +10,7 @@ print("touches when seated: post tops and boss at", round(ZH - Z0, 2), "mm; post
 z = np.load("one/p_hands.npz"); v = z["v"]; hv = np.load("one/hands.npz")["v"]; i = np.argmin(np.hypot(hv[:, 0] - hv[:, 0].mean() * 0, hv[:, 1]) + hv[:, 2] * 9); T = np.radians(305); R = np.array([[np.cos(T), np.sin(T)], [-np.sin(T), np.cos(T)]]); off = v[i, :2] - hv[i, :2] @ R; C2 = off + 128
 num = re.compile(r"([XYZE])(-?\d*\.?\d+)"); x = y = 0.; zl = 0.; w = .42; A = {}
 rot = lambda dx, dy: (dx * math.cos(-T) - dy * math.sin(-T), dx * math.sin(-T) + dy * math.cos(-T))
-for ln in open("one/w_d6/re/plate_1.gcode", errors="ignore"):
+for ln in open("one/w_e1/re/plate_1.gcode", errors="ignore"):
     if ln.startswith("; Z_HEIGHT:"): zl = float(ln.split(":")[1])
     elif ln.startswith("; LINE_WIDTH:"): w = float(ln.split(":")[1])
     elif ln[:2] in ("G0", "G1", "G2", "G3"):

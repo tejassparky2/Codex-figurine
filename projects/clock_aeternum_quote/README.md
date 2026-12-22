@@ -57,3 +57,8 @@ Splitting saves 1 h on the A1 and nothing on the U1: the red body is most of the
 
 ### Do the hands fit? (2026-12-23 02:55, `print/hands_fit.py`, on the A1's own lines of v4)
 Pin 3.61 mm, pocket 3.88-3.90 mm = about 0.14 mm a side; pin 1.7 mm high, pocket 2.0 mm deep; free way in from the front; both posts 100 % hidden and at the same height as the hub. The square pin takes the hands in 4 positions (I had told him "only one way": wrong). Right one: long hand to the 2 o'clock mark, both posts covered. Next time: a keyed pin.
+
+### v5 THIN (2026-12-23 ~03:00, owner: "dont need this much space no clock module goes it just a show piece"): the files to print
+- `AeternumClock-200mm-A1-v5-thin.3mf`: red body 12 mm instead of 34.4 (whole clock 26.8 instead of 49.2 mm), 14 h 05, White 130 / Black 10 / Red 169 g. `onepiece.py RED_H`; no `low=` range any more. Front, hands and colours unchanged; all checks PASS again.
+- `AeternumClock-Stand-A1-v2-thin.3mf`: hooks 21.7 mm further back to match, 2 h 09, Black 49 g; the clock sits 3 mm over the table, balls 1 mm in front, tips past 34 deg back / 24 deg forward (simulated). The first stand (v1) is too deep for the thin clock.
+- My miss: when he said "show piece" I kept the depth that was only there for a movement.
