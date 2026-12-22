@@ -35,3 +35,9 @@ Owner: "make clock print file", then "The clock no need running battery or clock
 - Checks (`check_print.py`): nothing starts in the air, no step wider than 0.35 mm; colour from the front as designed, 0.0 mm2 wrong away from the edges (`scripts/qa/printed_view.py` draws the G-code); Bambu warning empty; verify_3mf passed; first layer 286 cm2. Not opened in Bambu by hand.
 - Measured: red infill 10 % -> 7 % saves 37 g and 1 h 26. 0.20 mm = 12 h 18 against 14 h 06 at 0.16 (both 10 %). 0.20 mm only in the plain drum saves 40 min (not used, his rule is one layer height).
 - Failed: Bambu's command line crashes on a hand-made project without project settings and plate -> the new tool copies them from a finished project. `min_gap` of manifold3d on the big ring: > 2 min, use point distances.
+
+### v2 + stand (2026-12-23 ~02:00; owner: "make sure all settings are perfect and it won't print bad and what about stand?")
+- `models/print_ready/AeternumClock-200mm-A1-v2.3mf`: 13 h 59, White 113 / Black 9 / Red 234 g. Against v1: infill 7 % only below 31 mm and 10 % above, 15 % inside the white, outer walls and top surface 120 mm/s (were 200), avoid crossing walls (no strings over the white dial), more purge into red and white, all seams at 6 o'clock on the stand.
+  `a1_volumes_project.py ... seam_position=back wipe_tower_x=6 wipe_tower_y=205 low=31:sparse_infill_density:7% part1.sparse_infill_density=15% flush=0,200,300,700,0,600,700,250,0 reduce_crossing_wall=1 outer_wall_speed=120 top_surface_speed=120`
+- `stand.py` -> `AeternumClock-Stand-A1-v1.3mf`: black, 2 h 13, 51 g; look of the approved wire stand (two ball tips, 14 deg), rods 8 x 9 mm; 2 mirrored halves lie flat, 3 cross bars meet in the middle with square pins (0.15 mm play a side), glued once.
+- Simulated with the clock's outer shape: rests on the rails and uprights, balls 1.75 mm in front of it, 3 mm free under the clock.

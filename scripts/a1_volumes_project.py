@@ -7,7 +7,7 @@ from pathlib import Path
 BAMBU = r"C:\Program Files\Bambu Studio\bambu-studio.exe"
 tpl, out, work = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]); items = [a for a in sys.argv[4:] if "=" not in a]; SET = dict(a.strip().split("=", 1) for a in sys.argv[4:] if "=" in a)
 PART = {q: SET.pop(q) for q in list(SET) if q.startswith('part')}      # part3.sparse_infill_density=7%  one body only
-LOW = SET.pop('low', None)      # low=Z:H  layer height H from the plate up to Z (one object only: the prime tower needs one layer plan)
+LOW = SET.pop('low', None)      # low=Z:key:value  a setting of the first object from the plate up to Z, e.g. low=31:sparse_infill_density:7%  (a per-body setting wins over it)
 Z = zipfile.ZipFile(tpl); obj, comp, groups, k = [], [], {}, 0
 for a in items:
     p, *r = a.split(":"); e = r[0]; g = r[1] if len(r) > 1 else "1"; z = np.load(p); v, f = z["v"], z["f"]; k += 1; groups.setdefault(g, []).append((k, e, Path(p).stem.replace("p_", ""), len(f)))
@@ -23,13 +23,17 @@ for n, (g, L) in enumerate(groups.items()):
 head = Z.read("3D/3dmodel.model").decode(); head = head[:head.index("<resources>")]; model = head + f"<resources>{res}</resources><build p:UUID=\"{uuid.uuid4()}\">{build}</build></model>"
 ms = Z.read("Metadata/model_settings.config").decode(); plate = re.sub(r"<model_instance>.*</model_instance>", inst, ms[ms.index("<plate>"):ms.index("</plate>") + 8], flags=re.S); ms = f'<?xml version="1.0" encoding="UTF-8"?>\n<config>\n{conf}{plate}\n</config>'
 c = json.loads(Z.read("Metadata/project_settings.config")); d = c["different_settings_to_system"]
+FL = SET.pop("flush", None)      # flush=0,150,...  purge volumes mm3, rows = from, columns = to
+if FL: c["flush_volumes_matrix"] = FL.split(",")
+for q in list(SET):
+    if q.startswith("colour"): c["filament_colour"][int(q[6:]) - 1] = SET.pop(q)      # colour3=#C8241C
 for q, v in SET.items(): c[q] = [v] if isinstance(c.get(q), list) and len(c[q]) == 1 else v
 d[0] = ";".join(sorted(set(filter(None, d[0].split(";"))) | set(SET)))
 work.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as o:
     for n in Z.namelist():
         if n in ("[Content_Types].xml", "_rels/.rels", "3D/_rels/3dmodel.model.rels") or n.endswith(".png"): o.writestr(n, Z.read(n))
-    o.writestr("3D/3dmodel.model", model); o.writestr("3D/Objects/object_1.model", objects); o.writestr("Metadata/model_settings.config", ms); [o.writestr("Metadata/layer_config_ranges.xml", '<?xml version="1.0" encoding="utf-8"?>\n<objects><object id="1"><range min_z="0" max_z="%s"><option opt_key="extruder">0</option><option opt_key="layer_height">%s</option></range></object></objects>' % tuple(LOW.split(":"))) for _ in [0] if LOW]; o.writestr("Metadata/project_settings.config", json.dumps(c, indent=4))
+    o.writestr("3D/3dmodel.model", model); o.writestr("3D/Objects/object_1.model", objects); o.writestr("Metadata/model_settings.config", ms); [o.writestr("Metadata/layer_config_ranges.xml", '<?xml version="1.0" encoding="utf-8"?>\n<objects><object id="1"><range min_z="0" max_z="%s"><option opt_key="extruder">0</option><option opt_key="layer_height">%s</option><option opt_key="%s">%s</option></range></object></objects>' % ((z_ := LOW.split(":"))[0], c["layer_height"], z_[1], z_[2])) for _ in [0] if LOW]; o.writestr("Metadata/project_settings.config", json.dumps(c, indent=4))
 shutil.copy(out, work / "deliver.3mf"); (work / "re").mkdir(exist_ok=True)
 r = subprocess.run([BAMBU, "--debug", "2", "--slice", "0", "--outputdir", "re", "deliver.3mf"], cwd=work, capture_output=True, text=True, errors="ignore")
 j = work / "re" / "result.json"
