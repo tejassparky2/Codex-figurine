@@ -909,3 +909,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~03:32 owner: "started" + Orca screenshot: Krishna v9 one-gold on the U1 (17 h 34, pauses 12 h 28 and 15 h 09). Marked printing on the website.
 - 2026-12-23 ~03:30 owner (folding stand): "Na keep the stand same as render just make it open and close with heinge" -> v2 with the rods and ball tips of the render, closes to 18 mm, sent. ~03:40 two photos of the clock's first layer (no words): flat, closed, no lifting.
 - 2026-12-23 ~03:42 owner (folding stand): "It should be strong and heige should not break" -> v3-strong: taller hinge, 5 rings, braces, solid rods; stresses calculated; sent.
+- 2026-12-23 ~04:00 owner: "Don't fits" + 2 photos (mom + girl on the family-of-4 base) -> measured: mom right, girl 4 mm out; picture `Family4-girl-4mm.jpg` sent.
