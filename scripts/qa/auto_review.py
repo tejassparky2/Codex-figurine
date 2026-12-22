@@ -51,6 +51,7 @@ def run_checkers(a, out, names, hx):
         jobs["wrong_colour"] = ([PY, str(ROOT / "scripts/qa/wrong_colour.py"), a.mesh, str(out / "wc"), "--no-sheet", "--palette", pal], out / "wc" / "wrong_colour.json")
     if "clay_snap" not in a.skip:
         jobs["clay_snap"] = ([PY, str(ROOT / "scripts/auto/clay_snap.py"), a.mesh, "-", "--dry", "--no-protect", "--findings", str(out / "clay_snap.json")] + zone, out / "clay_snap.json")
+    np.load(a.mesh).close()                                    # a packed mesh is unpacked once here, not by three checkers at the same moment (2026-12-22: wrong_colour failed)
     P = {}
     for k, (cmd, f) in jobs.items():
         if a.reuse and f.exists():
