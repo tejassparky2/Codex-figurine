@@ -843,3 +843,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
   -> boy = push-on forearm with his OWN hand, mom = new whole arm; pictures sent, no print file before his OK.
 - 2026-12-22 (speed): "Whats taking so long use speed tools", "Use cpu gpu all no other agents running" -> GPU + parallel steps by default when he says nothing else runs.
 - 2026-12-22 (scarf lady v19 face): "clean up these three spots first and circled one too" -> v20 sent.
+- 2026-12-22 (family of 4): "Even mom's same like this" (picture of the first new-arm version) -> mom's hand reverted to her own turned hand; then 4 circles "Fix it smooth it" -> elbow and both wrists smoothed, `Family4-arms-smooth.jpg` sent.

@@ -4310,3 +4310,6 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   Flat edges 0; small islands 1 (a real tooth end); open edges 0; size unchanged. v43 on the mesh: 117 rows, the 31 visible ones listed, 6 longest visible looked at: 1 real (skin patch on the hair wall behind the left lobe, 8 mm2, fixed), 5 follow the clay.
   NOT rerun on v20: face_gate, bare_edge.
 - U1: camera man should end ~18:33. Next Krishna v6 (or mom first, his choice).
+- 2026-12-22 ~13:00 FAMILY OF 4: owner reverted both hands to the first version, then circled elbow + wrists. Now `arms_fix/mom4.npz` + `boy_arm.npz` smooth, picture `Family4-arms-smooth.jpg` sent, WAITING for his OK; no print file.
+  Checks: open edges 0, 1 body; overlaps mom/dad/boy/boy arm all 0.000 mm3; boy arm pushes on from behind with 0 hits; mom onto dad 31 free directions (old printed mom 25); mom onto girl 2 (same way in as the original split);
+  thinnest wrist section mom ~19-24 mm2, boy ~21 mm2. Left: two ~0.2 mm nicks on her upper arm under the hair (below print size). joint_path: run ONE at a time, three at once stop on memory.
