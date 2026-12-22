@@ -4286,3 +4286,11 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   on the magnetic points), still h4 failures; second alcohol clean at ~22:44 -> 45 picks 0 failures to L384.
 - 2026-12-21 ~23:30 scarf v12 (`work14/final_v12.npz`, renders/v12): irises equal round 1.78 mm both (was R 2.14 deformed), openings filled (skin 0.01 mm2 each),
   corner wedges filled, teeth pockets filled, finger/handle edge on the clay line. face_gate: only hair-wall (false, checked on clay) + corners 0.08-0.44 + brow tails < 0.1.
+- 2026-12-22 ~06:45 scarf v13 (`projects/scarf_lady_labrador/color_v8/work14/final_v13.npz`, 5.49 M faces, open edges 0; pictures `renders/v13`), sent, WAITING for the owner's OK. No print file yet.
+  Chain: t3 (v29_flatten) -> v30 face -> u5 (v32 islands) -> `tools/run_v13.sh` (dog mouth, heel, straps, neck) -> `run_v13b.sh` (brow, dog eye, thumb, lobe) -> `run_v13c.sh` (collar, letters, ears, neck, biscuit).
+  WORKED: v32_islands (every small one-colour island = ~20 real leaks no other checker listed), v31_flatedge (colour edge on flat clay = leak; 7 -> 0),
+  v34_surf (colour contest ALONG the surface, edge falls in the clay groove; limit it with `near` + `only`, else it bleeds), v37_linecut (one soft edge = one exact spline cut).
+  FAILED: view-by-view repaint (bleeds onto things behind), watershed, pair smoothing on a thin brow edge (0.1-0.2 mm spikes), line seeds in the contest (wobbly), pair smoothing over letters (closed the M's notches: read NUFFIN).
+  Checks: flat edges 0; islands 10, all real features; irises 1.78 / 1.78 mm. bare_edge HOLD 112 mm2 (v12: 86; top 24 looked at: folds and contact rows, 2 real ones worked on).
+  face_gate FAIL as on v12 (hair wall = known false, eye corners 0.04-0.46, brow tails < 0.1 mm2), run before the last ear/neck/biscuit fixes. Left: skin specks ~0.3 mm in the neck/scarf pocket, seen only from below.
+- U1: Dad print 90 % at 06:42 (layer 674/788).

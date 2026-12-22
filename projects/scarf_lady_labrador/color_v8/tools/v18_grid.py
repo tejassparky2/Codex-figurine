@@ -6,10 +6,13 @@ import numpy as np, cv2
 ROOT = Path(__file__).resolve().parents[4]; sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from qa_az import render as RD
 PAL = ["#E6BAA8", "#1C1C20", "#F4F4F2", "#01387B", "#FFCC33", "#8C979D", "#D7CAAB", "#F1B3C0"]
+HIDE = [int(x) for x in sys.argv[sys.argv.index("--hide") + 1].split(",")] if "--hide" in sys.argv else []
+if HIDE: del sys.argv[sys.argv.index("--hide") + 1]
 a = [x for x in sys.argv[1:] if not x.startswith("--")]; CLAY = "--clay" in sys.argv; REL = "--relief" in sys.argv
 z = np.load(a[0]); V = z["v"].astype(np.float64); F = z["f"].astype(np.int64); L = z["l"]
-yaw = float(a[2]); c = np.array([float(t) for t in a[3].split(",")]); hw, hh = [float(t) for t in a[4].split(",")]; ppm = float(a[5]) if len(a) > 5 else 100
-E = RD.EmbreeIds(V, F); d = RD.view_dir(yaw, 0); ids, fr = RD.ortho(E, None, d, c, hw, hh, ppm)
+if HIDE: k_ = ~np.isin(L, HIDE); F = F[k_]; L = L[k_]
+yaw, elev = ([float(t) for t in a[2].split(":")] + [0.0])[:2]; c = np.array([float(t) for t in a[3].split(",")]); hw, hh = [float(t) for t in a[4].split(",")]; ppm = float(a[5]) if len(a) > 5 else 100
+E = RD.EmbreeIds(V, F); d = RD.view_dir(yaw, elev); ids, fr = RD.ortho(E, None, d, c, hw, hh, ppm)
 n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
 ok = ids >= 0; f = np.clip(ids, 0, None)
 ld = -d + np.array([0.3, 0, 0.5]); ld /= np.linalg.norm(ld); sh = np.clip(n[f] @ (-ld) * -1, 0, 1) * 0.6 + 0.4

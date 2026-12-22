@@ -20,6 +20,8 @@ step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured spee
 | Owner says / fault | Tool (run as-is, change only numbers) |
 |---|---|
 | "uncoloured edges" / bare strip at a fold | `scripts/qa/bare_edge.py --bare --sheet` on EVERY head EVERY round, `--fix` or `color_r1/tools/bare_apply.py`; hair tips, brow ends: `projects/birthday_dad_three_men/ready/c1_trace.py` |
+| small leaks nobody listed; colour edge on flat clay | `projects/scarf_lady_labrador/color_v8/tools/v32_islands.py MESH --sheet` (every small one-colour island) + `projects/scarf_lady_labrador/color_v8/tools/v31_flatedge.py MESH OUT --min 0.6` (target 0); EVERY round (2026-12-22: ~20 real leaks the others missed) |
+| two parts meet in a groove, paint off the groove | `projects/scarf_lady_labrador/color_v8/tools/v34_surf.py` (seeds per colour on a grid picture `projects/scarf_lady_labrador/color_v8/tools/grid3.sh`, contest along the surface; always limit with `near` / `only`); one soft edge = `projects/scarf_lady_labrador/color_v8/tools/v37_linecut.py` (exact spline cut) |
 | "leaks" | `scripts/qa/leak_sheet.py` (clay beside paint, every head, above + below) before pictures AND before print files; `scripts/colour_cleanup.py` for specks |
 | jagged / saw-tooth edge | `scripts/auto/clay_snap.py --reach .9 --skeleton .7` then `scripts/auto/edge_cut.py` (`crease_deg=181, valley_k0=0`) |
 | "eyebrows not following clay" | whole sculpted pad: semi-real `couple_green_saree/color_v8/port_r1j` j1 -> j2 -> j3; `couple_gown_sherwani/color_r8/s_brows2.py`; ends traced with c1_trace |

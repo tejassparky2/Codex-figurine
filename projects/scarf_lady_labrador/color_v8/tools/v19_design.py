@@ -70,25 +70,52 @@ FEAT = [
    (450,296),(350,346),(250,401),(150,461),(50,531),(-60,610)],
   BK, SK, (SK, BK), (SK, BK), 0.4, 15),
 ]
+if "--feat" in sys.argv:
+    i = sys.argv.index("--feat"); ns = {}; exec(open(sys.argv[i + 1], encoding="utf8").read(), ns); FEAT = ns["FEAT"]; del sys.argv[i:i + 2]
 z = dict(np.load(sys.argv[1])); V = z["v"].astype(np.float64); F = z["f"].astype(np.int64); L = z["l"].astype(np.int16)
 fa = [k for k in z if k not in ("v", "f", "l") and len(z[k]) == len(F)]; ex = {k: z[k] for k in fa}
 only = sys.argv[3].split(",") if len(sys.argv) > 3 else None
-def view(V, F, yaw, c, hw, hh, ppm):
-    E = RD.EmbreeIds(V, F); d = RD.view_dir(yaw, 0); ids, fr = RD.ortho(E, None, d, c, hw, hh, ppm)
+def view(V, F, yaw, c, hw, hh, ppm, hide=()):
+    kp = np.flatnonzero(~np.isin(L, hide)) if len(hide) else None
+    E = RD.EmbreeIds(V, F if kp is None else F[kp]); d = RD.view_dir(*(yaw if isinstance(yaw, tuple) else (yaw, 0))); ids, fr = RD.ortho(E, None, d, c, hw, hh, ppm)
+    if kp is not None: ids = np.where(ids >= 0, kp[np.clip(ids, 0, None)], -1)
     H, W = ids.shape; ok = ids >= 0; f = np.clip(ids, 0, None)
     xs = (np.arange(W) + 0.5) / ppm - hw; ys = hh - (np.arange(H) + 0.5) / ppm; gx, gy = np.meshgrid(xs, ys)
     P = c + gx[..., None] * fr["s"] + gy[..., None] * fr["u"]; T0 = V[F[f, 0]]; nf = np.cross(V[F[f, 1]] - T0, V[F[f, 2]] - T0)
     den = nf @ fr["d"]; den = np.where(np.abs(den) < 1e-12, 1e-12, den); dd = np.where(ok, ((T0 - P) * nf).sum(-1) / den, 1e9)
     return ids, fr, dd
-for (nm, yaw, c, (hw, hh), ppm, pts, IN, OUT, ain, aout, zone_mm, xmin) in FEAT:
+for (nm, yaw, c, (hw, hh), ppm, pts, IN, OUT, ain, aout, zone_mm, xmin, *hd) in FEAT:
+    hd = hd[0] if hd else ()
     if only and nm not in only: continue
-    c = np.array(c, float); ids, fr, dd = view(V, F, yaw, c, hw, hh, ppm); H, W = ids.shape
-    P = np.array(pts, float); tck, _ = splprep(np.r_[P, P[:1]].T, s=len(P) * 4.0, per=1); q = np.array(splev(np.linspace(0, 1, 2000), tck)).T
-    m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [q.round().astype(np.int32)], 1); m = m > 0
-    if "brow" in nm: m = ndi.binary_dilation(m, iterations=max(1, int(0.08 * ppm)))      # v10: to the foot (bare_edge rows on the walls)
+    c = np.array(c, float); ids, fr, dd = view(V, F, yaw, c, hw, hh, ppm, hd); H, W = ids.shape
+    oth = None
+    if isinstance(pts, dict):   # v13: clay GEODESIC: seeds in / out / other (pixels); the edge = the deepest line of the groove between them
+        k_ = pts.get("k", 1.0); ddc = np.where(ids >= 0, dd, dd[ids >= 0].max() + 3); rel = -(ddc - ndi.gaussian_filter(ddc, 0.25 * ppm))
+        cost = np.clip(-ndi.gaussian_filter(rel, 0.03 * ppm), -0.05, 0.4); mk = np.zeros((H, W), np.int32); r_ = max(2, int(pts.get("r", 0.12) * ppm))
+        for v_, nm_ in ((1, "in"), (2, "out"), (3, "other")):
+            for (x_, y_) in pts.get(nm_, ()): cv2.circle(mk, (int(x_ * k_), int(y_ * k_)), r_, v_, -1)
+        mk[ids < 0] = 0
+        # geodesic fight between the seed sets: every pixel costs its length + 150 x groove depth; the edge falls inside the deepest groove
+        from skimage.graph import MCP_Geometric
+        jump = np.hypot(*np.gradient(ddc)) * ppm; cst = 1.0 + 150 * np.clip(cost - 0.012, 0, 0.3) / 0.1 + np.where(jump > 6, 60, 0); cst[ids < 0] = 1e4
+        D = np.stack([MCP_Geometric(cst).find_costs(np.argwhere(mk == v_))[0] if ((mk == v_) & (ids >= 0)).any() else np.full((H, W), np.inf) for v_ in (1, 2, 3)])
+        ws = D.argmin(0) + 1; ws[ids < 0] = 3; m = ndi.gaussian_filter((ws == 1).astype(np.float32), 0.05 * ppm) > 0.5; oth = ws == 3
+        if "clip" in pts:   # hand-traced limit: outside it is OUT, not "other"
+            cm_ = np.zeros((H, W), np.uint8); q_ = np.array(pts["clip"], float) * k_; tk_, _ = splprep(np.r_[q_, q_[:1]].T, s=len(q_) * 4.0, per=1)
+            cv2.fillPoly(cm_, [np.array(splev(np.linspace(0, 1, 3000), tk_)).T.round().astype(np.int32)], 1); m &= cm_ > 0
+        if "win" in pts:
+            wm_ = np.zeros((H, W), np.uint8); cv2.fillPoly(wm_, [(np.array(pts["win"]) * k_).round().astype(np.int32)], 1); oth |= wm_ == 0
+        lab_ = np.where(ids >= 0, L[np.clip(ids, 0, None)], 0); pv = np.array([[230,186,168],[28,28,32],[244,244,242],[1,56,123],[255,204,51],[140,151,157],[215,202,171],[241,179,192]], np.uint8)[lab_]
+        ed = ws != ndi.maximum_filter(ws, 3); pv = pv.copy(); pv[ed] = (255, 0, 0); pv[mk == 1] = (0, 255, 0); pv[mk == 2] = (255, 0, 255); pv[(mk == 3) & (ids >= 0)] = (0, 200, 255)
+        cv2.imwrite(f"dbg18/ws_{nm}.png", pv[..., ::-1])
+    else:
+        P = np.array(pts, float); tck, _ = splprep(np.r_[P, P[:1]].T, s=len(P) * 4.0, per=1); q = np.array(splev(np.linspace(0, 1, 2000), tck)).T
+        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [q.round().astype(np.int32)], 1); m = m > 0
+        if nm in ("R_brow", "L_brow"): m = ndi.binary_dilation(m, iterations=max(1, int(0.08 * ppm)))      # v10: to the foot (bare_edge rows on the walls)
     sd = (ndi.distance_transform_edt(~m) - ndi.distance_transform_edt(m)) / ppm          # > 0 outside, mm
     zone = sd < zone_mm
     if xmin is not None: zone[:, :xmin] = False
+    if oth is not None: zone &= ~oth
     def proj(Pt):
         r = Pt - c; return (r @ fr["s"] + hw) * ppm - 0.5, (hh - r @ fr["u"]) * ppm - 0.5, r @ fr["d"]
     def samp(img, x, y):
@@ -98,7 +125,7 @@ for (nm, yaw, c, (hw, hh), ppm, pts, IN, OUT, ain, aout, zone_mm, xmin) in FEAT:
     fld = np.full(len(V), np.nan); fld[vis] = -samp(sd, x[vis], y[vis])                      # > 0 inside
     arrs = [L] + [ex[k] for k in fa]
     V, F, arrs, ncut = FT.cut_split(V, F, fld, arrs); L = arrs[0]; [ex.__setitem__(k, a) for k, a in zip(fa, arrs[1:])]
-    ids2, _, dd2 = view(V, F, yaw, c, hw, hh, ppm)
+    ids2, _, dd2 = view(V, F, yaw, c, hw, hh, ppm, hd)
     C = V[F].mean(1); x, y, t = proj(C); inw = (x >= 0) & (x < W - 1) & (y >= 0) & (y < H - 1); idx = np.flatnonzero(inw)
     seen = np.zeros(len(F), bool); seen[np.unique(ids2[(ids2 >= 0) & zone])] = True
     idx = idx[seen[idx] | (np.abs(t[idx] - samp(dd2, x[idx], y[idx])) < 0.08)]
