@@ -4416,3 +4416,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-23 ~03:10 CLOCK #47 v6 ONE PIECE (use this one): `AeternumClock-200mm-A1-v6-onepiece.3mf` 13 h 37, Grid infill, hands printed on; stand `AeternumClock-Stand-A1-v2-thin.3mf` 2 h 09. Sent and on the website. v1-v5 are old.
 - 2026-12-23 ~03:05 SPOOL CLIP: `projects/spool_clip/` (clip.py, README): test plate S/M/L sent for the A1, Numakers rim size unknown. NEXT: he says which size fits -> plate of about 24.
 - 2026-12-23 03:14 CLOCK #47 v6 PRINTING on the A1 (owner; his slice 13 h 33 has our purge volumes: same grams). Done about 16:50. Then the stand v2-thin 2 h 09. The couple base before it: he has not said printed, not marked.
+- 2026-12-23 ~03:18 SPOOL CLIP v2 (monster, Y3D) sent: `projects/spool_clip/SpoolClip-Y3D-Test3-A1.3mf` (S, M, L; 26 min). NEXT: which size fits -> plate of about 24. U1 03:16: mom layer 682 / 699.
