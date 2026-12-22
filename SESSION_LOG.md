@@ -4302,11 +4302,11 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   Waiting for the owner's OK on the v19 pictures, then the print file chain (fragile check, READY, upright vs tilted). Ship by 26 Dec.
 - U1: camera man printing since 09:06 (150 mm; pauses told ~1:22 PM and ~3:41 PM). Next = Krishna v6. Girl 5.17 h and Dad ~7.5 h logged as printed.
 - 2026-12-22 ~09:55 Owner: "Update website it still shows krishna but we are printing men with camera" (photo = the bot's 7:24 AM message). Checked the queue data and the admin page /admin/print: camera man already = printing since 09:06, live from the printer (pauses 1:31 PM and 3:50 PM, done ~6:33 PM), Krishna only = Next. Nothing changed. The bot sends no message when a print starts, so its old "Next" line stays the last one he sees.
-- 2026-12-22 ~17:30 FAMILY OF 4 arms (`projects/family_four_heart/arms_fix/`, nothing exported yet, WAITING for the owner's OK). Boy: `boy_arm.npz` push-on forearm, socket 0.2 mm, his own mirrored hand (open adult hand tried = "worst", reverted),
+- 2026-12-22 ~12:10 FAMILY OF 4 arms (`projects/family_four_heart/arms_fix/`, nothing exported yet, WAITING for the owner's OK). Boy: `boy_arm.npz` push-on forearm, socket 0.2 mm, his own mirrored hand (open adult hand tried = "worst", reverted),
   overlap 0 with boy / dad / mom, pulls straight back freely, stub gripped 65-83 % over its last 4 mm. Mom: `mom4.npz` = whole new arm, 1 body, 0 open edges, joint paths vs dad and girl PASS. Front views unchanged.
   Next after OK: mom print file (r4_ready.sh chain, tilt -45, tower left) + the boy's one-colour Apricot piece; ask whether mom goes before Krishna.
   Failed: elbow filler piece on mom; cylinder unroll of the donor hand (bent knuckles); a script named socket.py (hid Python's own module, every import broke).
-- 2026-12-22 ~17:30 SCARF LADY v20 = `color_v8/work14/final_v20.npz` (chain `tools/run_v20.sh`), pictures `renders/v20` sent, WAITING for the owner's OK; then the print-file chain; ship by 26 Dec.
+- 2026-12-22 ~12:10 SCARF LADY v20 = `color_v8/work14/final_v20.npz` (chain `tools/run_v20.sh`), pictures `renders/v20` sent, WAITING for the owner's OK; then the print-file chain; ship by 26 Dec.
   Flat edges 0; small islands 1 (a real tooth end); open edges 0; size unchanged. v43 on the mesh: 117 rows, the 31 visible ones listed, 6 longest visible looked at: 1 real (skin patch on the hair wall behind the left lobe, 8 mm2, fixed), 5 follow the clay.
   NOT rerun on v20: face_gate, bare_edge.
 - U1: camera man should end ~18:33. Next Krishna v6 (or mom first, his choice).
