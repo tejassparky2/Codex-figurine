@@ -164,10 +164,6 @@
   "hug-couple/base": {
    "printer": "A1",
    "file": "projects/couple_hug_brown_blue/models/print_ready/HugCouple-Base-A1.3mf"
-  },
-  "saint-cobra/base": {
-   "printer": "A1",
-   "file": "projects/saint_naga_order52/models/print_ready/Saint-Base-plain-A1.3mf"
   }
  }
 }

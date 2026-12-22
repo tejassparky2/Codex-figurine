@@ -100,7 +100,7 @@
 - [Quick render engine](quick-render-engine.md) — pictures = scripts/quick_render.py (ours, 1-2 s), not Blender (1-3.5 min) nor Forma (200k-face limit)
 - [Tripo 2-year plan](tripo-plan-2-year.md) — Starter, 750 credits a month until ~Dec 2028 (~13 models at 55 cr; 2190 on 2026-12-18 + $20 referral), Studio + MCP, 3 at once; still ask before each spend
 - [Strong jewel, hidden](strong-jewel-hidden.md) — hanging earrings: strength only behind (a6_keel.py), never a visible block, never lean it back; front exactly like the art (owner 2026-12-18)
-- [Base text = website, never ask](base-text-from-website.md) — website orders tab base texts are always correct; build bases straight away (owner 2026-12-18)
+- [Base text = website, never ask](base-text-from-website.md) — website orders tab base texts are always correct; build bases straight away (owner 2026-12-18); no text on the order = NO base (saint, 2026-12-22)
 - [Profile before speed work](profile-before-speedup.md) — time the WHOLE chain + cProfile first; the real slowness was 100 MB mesh text I/O, not maths (2026-12-18, 260 s -> 114 s)
 - [Website = newest file](website-latest-files.md) — every sent file: scripts/publish_file.py set KEY FILE (list + website in one step), then check; old versions to old/ (owner 2026-12-18)
 - [Pauses in his awake hours](pause-in-wake-hours.md) — choose the pause layer inside the colour window so the clock time is when he is awake; tell start time if none fits (owner 2026-12-18)

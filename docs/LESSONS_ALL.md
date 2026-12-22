@@ -337,3 +337,5 @@ owner 12-08 "This 3d model shows both well"; RULES 9.10 #DEA485 and the #B79A77 
 - X19 Two colours that follow each other on ONE head without a gap in height (beads brown -> black): the pause planner refuses (it wants 0.6 mm). Cut the mesh on a layer line, put it in a groove between two beads, map the heads by hand, pause on the next layer. Check with `qa/readback.py`.
 - X20 A heart BETWEEN two names stays between them (`pipeline/basekit.py`); it used to move to the end of the line.
 - X21 A file over 30 MiB does not reach his phone: repack the 3MF with full compression (same contents) before sending.
+- X22 No text on the order = do NOT build a base unless he asks for a plain one (saint 14 Dec "No base for this", saint 22 Dec "Saints no base"): a seated figure already has its flat seat.
+- X23 Settings passed from a Python print into Bash carry a hidden line end on Windows: supports were silently off in the first A1 slice of the dog. After every A1 slice read `enable_support` and the infill back from the G-code. `qa/float_check.py` does not read Bambu G-code (0 layers = no check, not a PASS).

@@ -13,7 +13,7 @@ BAMBU = r"C:\Program Files\Bambu Studio\bambu-studio.exe"
 PROF = ROOT / "projects" / "pet_kylo_poodle" / "base" / "A1"
 SET = {"wall_generator": "arachne", "detect_thin_wall": "1", "wall_loops": "3"}   # 3 walls: owner 2026-12-18
 src, dst, work, cols = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), [a for a in sys.argv[4:] if "=" not in a]
-SET.update(a.split("=", 1) for a in sys.argv[4:] if "=" in a)
+SET.update(a.strip().split("=", 1) for a in sys.argv[4:] if "=" in a)     # strip: a stray Windows line end once turned enable_support=1 off without a word (2026-12-22)
 work.mkdir(parents=True, exist_ok=True)
 for n in ("machine.json", "filament.json"):
     shutil.copy(PROF / n, work / n)
