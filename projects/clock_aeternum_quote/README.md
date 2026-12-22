@@ -44,3 +44,6 @@ Owner: "make clock print file", then "The clock no need running battery or clock
 
 ### v3 (2026-12-23 ~02:20): `models/print_ready/AeternumClock-200mm-A1-v3.3mf`, 16 h 29, White 130 / Black 10 / Red 233 g
 His photos: red waste bits brown after black, and the label of the red (40-100 mm/s). Against v2: `flush=0,200,400,900,0,1000,900,250,0 outer_wall_speed=100 top_surface_speed=100 filament3.filament_max_volumetric_speed=7.2`. The slicer now orders the colours so that red never follows black.
+
+### v4 (2026-12-23 ~02:20): `models/print_ready/AeternumClock-200mm-A1-v4.3mf`, 17 h 01, White 130 / Black 10 / Red 245 g
+Against v3: `flush=0,200,600,900,0,2500,900,250,0` (more purge before the see-through Dream Polymers red; the 2500 keeps the slicer from ever printing red straight after black: with 1000 it did so 14 times).
