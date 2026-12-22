@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # r7_arm.sh EL AZ TAG : the boy's push-on arm, standing with the direction (EL, AZ) up, two copies (one spare), all Apricot on mom's Apricot head (slot 2)
-set -e; cd /c/Users/tejas/Documents/figurines; P=C:/Users/tejas/.venvs/e3d/Scripts/python.exe; J=projects/family_four_heart; W=$J/ready/w7_arm; T=$3; mkdir -p $W
+set -e -o pipefail; cd /c/Users/tejas/Documents/figurines; P=C:/Users/tejas/.venvs/e3d/Scripts/python.exe; J=projects/family_four_heart; W=$J/ready/w7_arm; T=$3; mkdir -p $W
 OUT=$W/Family4-BoyArm-x2-U1-$T.3mf
 $P - $1 $2 $W/plate_$T.npz <<'PY'
 import sys,numpy as np
@@ -8,6 +8,7 @@ z=np.load('projects/family_four_heart/ready/w7_arm/boyarm.npz'); V=z['v'].astype
 d=np.array([np.cos(e)*np.cos(a),np.cos(e)*np.sin(a),np.sin(e)]); x=np.cross([0,1,0],d) if abs(d[1])<.9 else np.cross([1,0,0],d); x/=np.linalg.norm(x); M=np.stack([x,np.cross(d,x),d]); Q=V@M.T; Q-=[*((Q.min(0)+Q.max(0))/2)[:2],Q[:,2].min()]
 n=len(V); w=np.ptp(Q[:,0])+14; V2=np.vstack([Q-[w/2,0,0],Q+[w/2,0,0]]); F2=np.vstack([F,F+n]); m=len(F2); np.savez(sys.argv[3],v=V2.astype('f4'),f=F2,l=np.zeros(m,int),cap=np.zeros(m,bool),protect=np.zeros(m,bool)); print('one arm',np.ptp(Q,0).round(1),'det',round(np.linalg.det(M),3)); np.save(sys.argv[3][:-4]+'_M.npy',M)
 PY
+rm -f $W/weld_$T.npz $W/e_$T-U1.3mf      # weld_safe refuses an existing file: the old shape stayed in the print file (2026-12-22)
 $P scripts/weld_safe.py $W/plate_$T.npz $W/weld_$T.npz | tail -1 | cut -c1-200
 $P scripts/export_paint.py $W/weld_$T.npz $W/e_$T-U1.3mf --palette "#FFFFFF,#E6BAA8,#BB1D11,#0E0E10" --to-slot 1 --no-gate | tail -2
 $P projects/family_70th_birthday/color/tools_ac/tilt_project.py $W/e_$T-U1.3mf projects/family_70th_birthday/models/parts/Family70-Grandpa-U1.3mf $W/t1_$T.3mf --tilt-x 0 --support-base 2 | tail -3

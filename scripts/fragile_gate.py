@@ -212,6 +212,9 @@ def analyse(V, F, L, vx=0.2, core_r=1.75, stick=1.0, join=6.0, min_vol=1.5, log=
     solid, org = voxelize(V, F, vx, box)
     shp = solid.shape
     log(f"  voxels {shp[0]} x {shp[1]} x {shp[2]} at {vx} mm; solid {solid.sum() * vx ** 3 / 1000:.1f} cm3")
+    vol = abs(np.einsum("ij,ij->i", V[F[:, 0]], np.cross(V[F[:, 1]], V[F[:, 2]])).sum()) / 6
+    if box is None and solid.sum() * vx ** 3 < .5 * vol:   # 2026-12-22: a 3MF with a modifier box was read twice, cancelled out, and "passed" with 0 parts
+        raise SystemExit("FRAGILE GATE FAIL: the model was not read as a solid (modifier boxes in the 3MF?): pass the .npz + --print-3mf")
     e1 = _edt(solid, vx)
     er = e1 > core_r
     del e1

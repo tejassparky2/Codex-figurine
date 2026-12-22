@@ -131,11 +131,11 @@
   },
   "family-4/boy-arm": {
    "printer": "U1",
-   "file": "projects/family_four_heart/models/print_ready/Family4-BoyArm-x2-U1-READY-v1.3mf"
+   "file": "projects/family_four_heart/models/print_ready/Family4-BoyArm-x2-U1-READY-v2.3mf"
   },
   "family-4/mom-reprint": {
    "printer": "U1",
-   "file": "projects/family_four_heart/models/print_ready/Family4-Mom-150mm-U1-tilt45-READY-v7-newarm.3mf"
+   "file": "projects/family_four_heart/models/print_ready/Family4-Mom-150mm-U1-tilt45-READY-v8-newarm.3mf"
   }
  }
 }

@@ -1,7 +1,7 @@
 """where the supports of the sliced arm (copy 1) touch: the side that shows, the hollow end's inside, the hidden side.  arm_touch.py plate_TAG.npz plate_1.gcode"""
 import sys,re,numpy as np, arm_pieces as A
 from scipy.spatial import cKDTree
-z=np.load(A.O/'boy_arm.npz'); V=z['v'].astype(float); F=z['f'].astype(int); n=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); a=np.linalg.norm(n,axis=1); n/=a[:,None]+1e-15; a/=2; C=V[F].mean(1)
+z=np.load(A.O.parent/'ready/w7_arm/boyarm.npz'); V=z['v'].astype(float); F=z['f'].astype(int); n=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); a=np.linalg.norm(n,axis=1); n/=a[:,None]+1e-15; a/=2; C=V[F].mean(1)
 R=np.random.default_rng(0); samp=lambda q: A.PARTS[q][0][R.permutation(len(A.PARTS[q][0]))[:600000]]
 db=cKDTree(samp('boy')).query(C,workers=-1)[0]; dd=cKDTree(samp('dad')).query(C,workers=-1)[0]; sock=db<.45; hid=(np.minimum(db,dd)<.9)&~sock; vis=~sock&~hid
 p=np.load(sys.argv[1]); Vp=p['v'].astype(float)[:len(V)]; Cp=Vp[F].mean(1); np_=np.cross(Vp[F[:,1]]-Vp[F[:,0]],Vp[F[:,2]]-Vp[F[:,0]]); np_/=np.linalg.norm(np_,axis=1)[:,None]+1e-15
