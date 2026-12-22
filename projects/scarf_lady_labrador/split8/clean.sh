@@ -1,0 +1,2 @@
+# clean.sh IN OUT : micro triangles out (colours kept), then the last bad ones; tries 3 strengths until the slicer weld is perfect.  Run from projects/scarf_lady_labrador
+P=C:/Users/tejas/.venvs/e3d/Scripts/python.exe; for t in .010 .013 .008 .016 .006; do $P split8/c_clean.py $1 $2.tmp.npz $t | grep -E "bodies|faces [0-9]|border|slicer"; rm -f $2; $P ../../scripts/weld_safe.py $2.tmp.npz $2 | tail -1 | cut -c1-420; [ -f $2 ] && break; done; rm -f $2.tmp.npz; ls -la $2

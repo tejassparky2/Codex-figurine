@@ -1,6 +1,6 @@
 *** v9 (2026-12-22, 17:00): owner: "I will use super gel to glue make sure everything glues perfectly and has space to glue", "Let it have few space to hit glues strong thin parts struggles i think", "I always use super glue or super gel never epoxy".  USE THESE TWO.
     Family4-Mom-150mm-U1-tilt45-READY-v9-newarm.3mf   8 h 09, 98.7 g.  Start: Pure White, Apricot, Red, Black.  Layer 126 (1 h 16) Pure White out, Matte Beige in; layer 360 (4 h 40) Red out, Pure White in.
-    Family4-BoyArm-x2-U1-READY-v3.3mf   23 min, 2.5 g, all Apricot, two copies.
+    Family4-BoyArm-x2-A1-READY.3mf   BAMBU A1 (one colour = A1, owner 2026-12-22 'I said single color print goes to a1 not u1'), 30 min, 2.3 g, Apricot, two copies, Bambu warning empty.  (U1 v3 in old/)
     GAPS set for super glue / gel (middle gap): mom-dad 0.17, girl-mom 0.20, boy-dad 0.18 (both printed), boy's arm on dad 0.27, on him 0.26.  family_70th, which glued well, measured with the same tool: 0.14-0.27.
     POCKETS for glue, 0.3 mm deep, hidden: 3 under mom's hand (none on her wrist), 35 on her other glue faces, 7 under the boy's hand and arm + 2 in the hollow end.  Wrist strength unchanged (36 N).
     ASSEMBLY SIMULATED in order with +-0.1 mm print error (assembly_sim.py), PASS: 1 girl onto mom from her front right side; 2 boy onto dad from the left, under dad's arm; 3 mom + girl onto dad from behind right; 4 boy's arm straight on from behind, last.  Then the feet into the base.

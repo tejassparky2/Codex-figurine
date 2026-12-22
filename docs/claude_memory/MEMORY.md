@@ -117,3 +117,4 @@
 - [Spool swap list](spool-swap-list.md) — owner 2026-12-21: every print file = table head | loaded now | needed | change; fewest swaps; U1 reports no spool data
 - [Plate keep-out: front-right](plate-keepout-corner.md) — glue film on the U1 plate front-right corner (x>190, y<80); keep prints/towers out until cleaned or flipped (2026-12-21)
 - [Glue = super glue, never epoxy](glue-is-super-glue.md) — owner 2026-12-22: always super glue / gel; gaps 0.16-0.25 mm (0.30 over support marks), hidden glue pockets on thin parts; never suggest epoxy
+- [New orders: pull from website](pull-new-orders-from-website.md) — owner 2026-12-22: scripts/pull_orders.py for size, base text and render of every new order; never ask him; flag ship date on or after the need date

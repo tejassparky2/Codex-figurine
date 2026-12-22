@@ -18,6 +18,7 @@ python scripts/quick_start.py NEW_JOB --from couple      # or solo / group: copi
 `couple` (beach_couple_wave) is the newest and cleanest: one face script for every head. Use it for solo too unless the head is strongly tilted (then `solo`).
 
 ## Steps
+0. **Order.** `python scripts/pull_orders.py`: size, base text, dates and the approved render come from the website, never from the owner (his rule 2026-12-22).
 1. **Before colour.** Clean art (solid hair and beard, plain cloth). Tripo H3.5 at 2 M. Weld + open edges. Look at every hand from 8 sides (`hv.py`): the 6th finger was at the back.
 2. **Palette.** Spools by measured colour against the art (dE), few colours: 4 colours = 0 pauses. Show the owner the spool names.
 3. **Body, one pass (6-8 min, GPU, free).** From `color_r1`:

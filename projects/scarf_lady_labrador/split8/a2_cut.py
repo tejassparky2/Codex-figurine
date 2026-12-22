@@ -1,0 +1,7 @@
+"""a2_cut.py split8/s0.npz split8/s1.npz Z : exact flat cut (manifold) .3 mm above the levelled floor -> closed mesh; sole faces take the colour of the wall next to them (cap = True)"""
+import sys,numpy as np,manifold3d as m3
+from scipy.spatial import cKDTree
+z=dict(np.load(sys.argv[1],allow_pickle=True)); v=z['v'].astype('f4'); f=z['f'].astype('u4'); Z=float(sys.argv[3]); M=m3.Manifold(m3.Mesh(vert_properties=v,tri_verts=f,run_index=np.array([0,3*len(f)],'u4'),run_original_id=np.array([1],'u4'),face_id=np.arange(len(f),dtype='u4')))
+R=M.trim_by_plane([0,0,1.],Z); parts=sorted(R.decompose(),key=lambda q:-q.volume()); print('bodies',[round(q.volume(),2) for q in parts[:4]]); o=parts[0].to_mesh(); V=np.asarray(o.vert_properties)[:,:3].astype(float); F=np.asarray(o.tri_verts).astype(np.int64); fid=np.asarray(o.face_id).astype(np.int64)
+T=V[F]; cap=(T[:,:,2].max(1)<Z+1e-3); fid=np.where(cap|(fid>=len(f)),0,fid); D={k:z[k][fid] for k in ('l','protect') if k in z}; C=T.mean(1); w=~cap&(T[:,:,2].min(1)<Z+.6); D['l']=D['l'].astype(int); D['l'][cap]=D['l'][w][cKDTree(C[w]).query(C[cap])[1]]; V[:,2]-=Z
+a=np.linalg.norm(np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]),axis=1)/2; e=np.sort(np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]],1); _,n=np.unique(e[:,0]*len(V)+e[:,1],return_counts=True); print('sole %.0f mm2'%a[cap].sum(),{int(k):round(float(a[cap&(D['l']==k)].sum())) for k in np.unique(D['l'][cap])},'open edges',int((n!=2).sum()),'faces',len(F)); np.savez(sys.argv[2],v=V.astype('f4'),f=F.astype('i4'),l=D['l'].astype('i4'),cap=cap,protect=D['protect'])
