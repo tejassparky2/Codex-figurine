@@ -1,0 +1,38 @@
+"""Several closed bodies = ONE Bambu object with one filament per body (exact colour borders, also inside), sliced and checked.
+a1_volumes_project.py TEMPLATE.3mf OUT.3mf WORK body.npz:FILAMENT[:group] ... [key=value ...]
+TEMPLATE = any finished A1 project of a1_base_project.py with the same colours (its settings, colours and flush matrix are kept; key=value changes one).
+Same group = one object; coordinates are kept (0,0 = plate centre 128,128), nothing is turned or arranged.  Bambu crashes on a hand-made project WITHOUT project settings + plate: that is why the template is needed."""
+import json, re, shutil, subprocess, sys, uuid, zipfile, numpy as np
+from pathlib import Path
+BAMBU = r"C:\Program Files\Bambu Studio\bambu-studio.exe"
+tpl, out, work = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]); items = [a for a in sys.argv[4:] if "=" not in a]; SET = dict(a.strip().split("=", 1) for a in sys.argv[4:] if "=" in a)
+PART = {q: SET.pop(q) for q in list(SET) if q.startswith('part')}      # part3.sparse_infill_density=7%  one body only
+LOW = SET.pop('low', None)      # low=Z:H  layer height H from the plate up to Z (one object only: the prime tower needs one layer plan)
+Z = zipfile.ZipFile(tpl); obj, comp, groups, k = [], [], {}, 0
+for a in items:
+    p, *r = a.split(":"); e = r[0]; g = r[1] if len(r) > 1 else "1"; z = np.load(p); v, f = z["v"], z["f"]; k += 1; groups.setdefault(g, []).append((k, e, Path(p).stem.replace("p_", ""), len(f)))
+    obj.append(f'<object id="{k}" type="model"><mesh><vertices>' + "".join('<vertex x="%.5f" y="%.5f" z="%.5f"/>' % tuple(x) for x in v) + "</vertices><triangles>" + "".join('<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(x) for x in f) + "</triangles></mesh></object>")
+NS = 'unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06"'
+objects = f'<?xml version="1.0" encoding="UTF-8"?>\n<model {NS} requiredextensions="p"><metadata name="BambuStudio:3mfVersion">1</metadata><resources>' + "".join(obj) + "</resources><build/></model>"
+res = build = conf = inst = ""
+for n, (g, L) in enumerate(groups.items()):
+    k += 1; res += f'<object id="{k}" p:UUID="{uuid.uuid4()}" type="model"><components>' + "".join(f'<component p:path="/3D/Objects/object_1.model" objectid="{i}" p:UUID="{uuid.uuid4()}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>' for i, *_ in L) + "</components></object>"
+    build += f'<item objectid="{k}" p:UUID="{uuid.uuid4()}" transform="1 0 0 0 1 0 0 0 1 128 128 0" printable="1"/>'
+    conf += f'<object id="{k}"><metadata key="name" value="{L[0][2].split("_")[0]}"/><metadata key="extruder" value="{L[0][1]}"/>' + "".join(f'<part id="{i}" subtype="normal_part"><metadata key="name" value="{nm}"/><metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/><metadata key="extruder" value="{e}"/>' + "".join(f'<metadata key="{q.split(".", 1)[1]}" value="{v}"/>' for q, v in PART.items() if q.split(".")[0] == f"part{i}") + f'<mesh_stat face_count="{c}" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/></part>' for i, e, nm, c in L) + "</object>\n"
+    inst += f'<model_instance><metadata key="object_id" value="{k}"/><metadata key="instance_id" value="0"/><metadata key="identify_id" value="{100 + n}"/></model_instance>'
+head = Z.read("3D/3dmodel.model").decode(); head = head[:head.index("<resources>")]; model = head + f"<resources>{res}</resources><build p:UUID=\"{uuid.uuid4()}\">{build}</build></model>"
+ms = Z.read("Metadata/model_settings.config").decode(); plate = re.sub(r"<model_instance>.*</model_instance>", inst, ms[ms.index("<plate>"):ms.index("</plate>") + 8], flags=re.S); ms = f'<?xml version="1.0" encoding="UTF-8"?>\n<config>\n{conf}{plate}\n</config>'
+c = json.loads(Z.read("Metadata/project_settings.config")); d = c["different_settings_to_system"]
+for q, v in SET.items(): c[q] = [v] if isinstance(c.get(q), list) and len(c[q]) == 1 else v
+d[0] = ";".join(sorted(set(filter(None, d[0].split(";"))) | set(SET)))
+work.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as o:
+    for n in Z.namelist():
+        if n in ("[Content_Types].xml", "_rels/.rels", "3D/_rels/3dmodel.model.rels") or n.endswith(".png"): o.writestr(n, Z.read(n))
+    o.writestr("3D/3dmodel.model", model); o.writestr("3D/Objects/object_1.model", objects); o.writestr("Metadata/model_settings.config", ms); [o.writestr("Metadata/layer_config_ranges.xml", '<?xml version="1.0" encoding="utf-8"?>\n<objects><object id="1"><range min_z="0" max_z="%s"><option opt_key="extruder">0</option><option opt_key="layer_height">%s</option></range></object></objects>' % tuple(LOW.split(":"))) for _ in [0] if LOW]; o.writestr("Metadata/project_settings.config", json.dumps(c, indent=4))
+shutil.copy(out, work / "deliver.3mf"); (work / "re").mkdir(exist_ok=True)
+r = subprocess.run([BAMBU, "--debug", "2", "--slice", "0", "--outputdir", "re", "deliver.3mf"], cwd=work, capture_output=True, text=True, errors="ignore")
+j = work / "re" / "result.json"
+if not j.exists(): sys.exit(f"SLICE FAILED code {r.returncode}: {(r.stdout + r.stderr)[-600:]}")
+q = json.load(open(j)); pl = q["sliced_plates"][0]; g = (work / "re" / "plate_1.gcode").read_text(errors="ignore")
+print(f"{out.name}: {q['error_string']} warning {pl.get('warning_message')!r} {pl['total_predication'] / 60:.0f} min, grams {[(x['id'], round(x['total_used_g'], 1)) for x in pl['filaments']]}, colour changes {len(re.findall(r'^M620 S[0-9]+A', g, re.M))}, {out.stat().st_size / 1e6:.1f} MB")

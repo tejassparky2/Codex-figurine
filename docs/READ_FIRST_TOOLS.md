@@ -70,3 +70,5 @@ Pictures: `scripts/quick_render.py` (lit for the owner; `--fast` for own checks)
 leak_sheet + fixes -> fragile + strength hidden from the front -> `scripts/qa/up_or_tilt.py` -> tilt_project (0.16 mm, support
 base, pauses in his awake hours via `pause_time.py`) -> support paint -> `ready_checks.py` (verify, check_ready, readback) ->
 pictures -> his OK -> `publish_file.py set`.
+
+**Designed objects in several colours on the A1 (2026-12-23, clock):** one closed body per colour -> `scripts/a1_volumes_project.py` (no paint, exact borders); look at the result with `scripts/qa/printed_view.py plate_1.gcode OUT.png` before any picture is sent. Fewest glued parts first: ask what must move; a show piece can be one print.
