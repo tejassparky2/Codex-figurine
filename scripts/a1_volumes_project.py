@@ -6,6 +6,7 @@ import json, re, shutil, subprocess, sys, uuid, zipfile, numpy as np
 from pathlib import Path
 BAMBU = r"C:\Program Files\Bambu Studio\bambu-studio.exe"
 tpl, out, work = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]); items = [a for a in sys.argv[4:] if "=" not in a]; SET = dict(a.strip().split("=", 1) for a in sys.argv[4:] if "=" in a)
+CEN = SET.pop("centre", "128"); EXE = r"C:\Program Files\Snapmaker_Orca\snapmaker-orca.exe" if SET.pop("slicer", "") == "orca" else BAMBU      # slicer=orca centre=135 + a U1 READY file as TEMPLATE: the same bodies for the U1
 PART = {q: SET.pop(q) for q in list(SET) if q.startswith('part')}      # part3.sparse_infill_density=7%  one body only
 LOW = SET.pop('low', None)      # low=Z:key:value  a setting of the first object from the plate up to Z, e.g. low=31:sparse_infill_density:7%  (a per-body setting wins over it)
 Z = zipfile.ZipFile(tpl); obj, comp, groups, k = [], [], {}, 0
@@ -17,7 +18,7 @@ objects = f'<?xml version="1.0" encoding="UTF-8"?>\n<model {NS} requiredextensio
 res = build = conf = inst = ""
 for n, (g, L) in enumerate(groups.items()):
     k += 1; res += f'<object id="{k}" p:UUID="{uuid.uuid4()}" type="model"><components>' + "".join(f'<component p:path="/3D/Objects/object_1.model" objectid="{i}" p:UUID="{uuid.uuid4()}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>' for i, *_ in L) + "</components></object>"
-    build += f'<item objectid="{k}" p:UUID="{uuid.uuid4()}" transform="1 0 0 0 1 0 0 0 1 128 128 0" printable="1"/>'
+    build += f'<item objectid="{k}" p:UUID="{uuid.uuid4()}" transform="1 0 0 0 1 0 0 0 1 {CEN} {CEN} 0" printable="1"/>'
     conf += f'<object id="{k}"><metadata key="name" value="{L[0][2].split("_")[0]}"/><metadata key="extruder" value="{L[0][1]}"/>' + "".join(f'<part id="{i}" subtype="normal_part"><metadata key="name" value="{nm}"/><metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/><metadata key="extruder" value="{e}"/>' + "".join(f'<metadata key="{q.split(".", 1)[1]}" value="{v}"/>' for q, v in PART.items() if q.split(".")[0] == f"part{i}") + f'<mesh_stat face_count="{c}" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/></part>' for i, e, nm, c in L) + "</object>\n"
     inst += f'<model_instance><metadata key="object_id" value="{k}"/><metadata key="instance_id" value="0"/><metadata key="identify_id" value="{100 + n}"/></model_instance>'
 head = Z.read("3D/3dmodel.model").decode(); head = head[:head.index("<resources>")]; model = head + f"<resources>{res}</resources><build p:UUID=\"{uuid.uuid4()}\">{build}</build></model>"
@@ -29,15 +30,20 @@ for q in list(SET):
     if q.startswith("colour"): c["filament_colour"][int(q[6:]) - 1] = SET.pop(q)      # colour3=#C8241C
 for q in list(SET):      # filament3.filament_max_volumetric_speed=7.2  a filament setting of one colour (list entry), e.g. the speed limit on the spool's label
     if re.match(r"filament\d+\.", q): i_, nm = q.split(".", 1); L_ = list(c[nm]); L_[int(i_[8:]) - 1] = SET.pop(q); c[nm] = L_; k_ = int(i_[8:]) + 0; d[k_] = ";".join(sorted(set(filter(None, d[k_].split(";"))) | {nm})) if len(d) > k_ else d
-for q, v in SET.items(): c[q] = [v] if isinstance(c.get(q), list) and len(c[q]) == 1 else v
+for q, v in SET.items(): c[q] = [v] * len(c[q]) if isinstance(c.get(q), list) else v
 d[0] = ";".join(sorted(set(filter(None, d[0].split(";"))) | set(SET)))
 work.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as o:
     for n in Z.namelist():
-        if n in ("[Content_Types].xml", "_rels/.rels", "3D/_rels/3dmodel.model.rels") or n.endswith(".png"): o.writestr(n, Z.read(n))
+        if n in ("[Content_Types].xml", "_rels/.rels") or n.endswith(".png"): o.writestr(n, Z.read(n))
+    o.writestr("3D/_rels/3dmodel.model.rels", '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/Objects/object_1.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
     o.writestr("3D/3dmodel.model", model); o.writestr("3D/Objects/object_1.model", objects); o.writestr("Metadata/model_settings.config", ms); [o.writestr("Metadata/layer_config_ranges.xml", '<?xml version="1.0" encoding="utf-8"?>\n<objects><object id="1"><range min_z="0" max_z="%s"><option opt_key="extruder">0</option><option opt_key="layer_height">%s</option><option opt_key="%s">%s</option></range></object></objects>' % ((z_ := LOW.split(":"))[0], c["layer_height"], z_[1], z_[2])) for _ in [0] if LOW]; o.writestr("Metadata/project_settings.config", json.dumps(c, indent=4))
 shutil.copy(out, work / "deliver.3mf"); (work / "re").mkdir(exist_ok=True)
-r = subprocess.run([BAMBU, "--debug", "2", "--slice", "0", "--outputdir", "re", "deliver.3mf"], cwd=work, capture_output=True, text=True, errors="ignore")
+r = subprocess.run([EXE, "--debug", "2", "--slice", "0", "--outputdir", "re", "deliver.3mf"], cwd=work, capture_output=True, text=True, errors="ignore")
+if EXE != BAMBU:
+    gs = list((work / "re").glob("*.gcode"))
+    if not gs: sys.exit(f"SLICE FAILED code {r.returncode}: {(r.stdout + r.stderr)[-600:]}")
+    t = gs[0].read_text(errors="ignore"); print(out.name, "U1:", *re.findall(r"^; (?:estimated printing time \(normal mode\)|filament used \[g\]|total filament change|total filament used \[g\])[^\n]*", t, re.M), "| head changes", len(re.findall(r"^T[0-3]\b", t, re.M))); sys.exit(0)
 j = work / "re" / "result.json"
 if not j.exists(): sys.exit(f"SLICE FAILED code {r.returncode}: {(r.stdout + r.stderr)[-600:]}")
 q = json.load(open(j)); pl = q["sliced_plates"][0]; g = (work / "re" / "plate_1.gcode").read_text(errors="ignore")

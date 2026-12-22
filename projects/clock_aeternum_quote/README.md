@@ -47,3 +47,10 @@ His photos: red waste bits brown after black, and the label of the red (40-100 m
 
 ### v4 (2026-12-23 ~02:20): `models/print_ready/AeternumClock-200mm-A1-v4.3mf`, 17 h 01, White 130 / Black 10 / Red 245 g
 Against v3: `flush=0,200,600,900,0,2500,900,250,0` (more purge before the see-through Dream Polymers red; the 2500 keeps the slicer from ever printing red straight after black: with 1000 it did so 14 times).
+
+### U1 or split? (2026-12-23 ~02:30, owner: "How much time it might take in u1? And will time reduce if we split to 2-3 perfect fit part?"), sliced, not guessed
+| | whole + hands | 3 parts (red body with rings and lip / white bezel / dial) |
+|---|---|---|
+| A1 | 17 h 01 | 10 h 39 + 1 h 39 + 3 h 43 (with hands) = 16 h 01 |
+| U1 | 11 h 15 (118 head changes) | 9 h 10 + 1 h 31 + 1 h 23 = 12 h 04, hands not included |
+Splitting saves 1 h on the A1 and nothing on the U1: the red body is most of the time, and a colour change costs about 3 min on the A1, seconds on the U1. `print/split3.py` = the test split (0.2 mm gaps, parts slide in from the front, checked). `a1_volumes_project.py ... slicer=orca centre=135` with a U1 READY file as template slices the same bodies for the U1 (all bodies in one group when `low=` is used: the prime tower needs one layer plan).
