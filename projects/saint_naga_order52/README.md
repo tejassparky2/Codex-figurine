@@ -19,3 +19,7 @@ NEXT after OK: supports under the seven cobra heads land above his hair and face
 
 ## Round 2 (2026-12-22 ~21:58, pictures sent, waits for his OK)
 Newest mesh `color_r1/work/h2.npz` (b7 -> 2 spots -> b8 -> edge_finish). 0 open edges. Pause heights as in round 1 (edges moved 0.1 mm).
+## Print file (2026-12-22 ~22:50, owner OK "make print file")
+`ready/w/`: s1b = bottom cut 1.2 mm, s2 = back to 130 mm, n = beads above z 69.28 black, bottom cap orange. Export: `export_paint.py n.npz part.3mf --palette "#E6BAA8,#F07A1E,#BB1D11,#EFC13A" --to-slot 0,1,2,3,2,1,1 --no-gate`; then
+`PART=Saint-130mm-U1.3mf scripts/print_chain.sh ready/w models/print_ready/Saint-130mm-U1-upright-READY-v1.3mf 0 "37.52:2 69.42:2 77.60:3"`. 11 h 57, 3 pauses (layers 235, 434, 485). Checks and grams: SESSION_LOG.
+Plain base for the A1 (100 x 76 x 15 mm): the order has no text.

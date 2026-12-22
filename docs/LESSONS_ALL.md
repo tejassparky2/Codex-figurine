@@ -331,3 +331,9 @@ owner 12-08 "This 3d model shows both well"; RULES 9.10 #DEA485 and the #B79A77 
 | U1 colours | "5 colours, OBJ+MTL fallback" (memory printer-snapmaker-u1) | 4 heads + pauses (RULES 9.14) |
 | Public repo photos | never push photos (CLAUDE.md) vs photos already on `figurines-data`; review said delete, owner said "leave it" | H3 |
 | Job notes | pause heights disagree inside notes (CGS groom 5 values; FDS 144.78/145.76; F70 boy; KG "M600 on layer 83.20" vs layer 520 = 83.2 mm; 3M layer 166 vs 334) | trust the READY file's check_ready slice, never a note |
+### 2026-12-22 night: print files of orders 52 and 53
+- X17 `fig.py soles` said "already flat" twice while only 671 of 3079 mm2 (saint) lay within one layer of the plate: its test counts anything within 0.6 mm. Always read the real contact (under 0.16 mm) and force `--cut`.
+- X18 The cap of a flat cut takes its colour from the nearest wall: 69 mm2 of the saint's bottom came out skin although his foot starts 1.4 mm higher. Check the colours of the bottom face after every cut.
+- X19 Two colours that follow each other on ONE head without a gap in height (beads brown -> black): the pause planner refuses (it wants 0.6 mm). Cut the mesh on a layer line, put it in a groove between two beads, map the heads by hand, pause on the next layer. Check with `qa/readback.py`.
+- X20 A heart BETWEEN two names stays between them (`pipeline/basekit.py`); it used to move to the end of the line.
+- X21 A file over 30 MiB does not reach his phone: repack the 3MF with full compression (same contents) before sending.

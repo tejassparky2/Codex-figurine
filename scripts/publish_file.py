@@ -2,6 +2,8 @@
 
   publish_file.py set KEY FILE --printer U1|A1 [--hours H] [--grams '{"Black": 12.3}'] [--pauses '[{"h":9.21,"out":"Orange","in":"Pure White","layer":470}]'] [--name Bride]
         one step: print_files.json -> FILE, website piece -> ready + fileKey + hours/grams/pauses.  Run it every time a file is SENT.
+  publish_file.py link JOB "Name" --order N --size MM
+        a NEW website order gets its job (once, before the first `set`): the order number brings text, dates and pictures with it.
   publish_file.py mark KEY printing|printed
         only when the OWNER said so in chat (owner 2026-12-19); same path as his admin tap (grams + printer hours booked).
   publish_file.py check
@@ -92,8 +94,15 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = a.add_subparsers(dest="cmd", required=True)
     p = s.add_parser("set"); p.add_argument("key"); p.add_argument("file"); p.add_argument("--printer", required=True); p.add_argument("--hours", type=float); p.add_argument("--grams"); p.add_argument("--pauses"); p.add_argument("--name"); p.add_argument("--no-pauses-known", action="store_true", help="the file has pauses but their times are not known yet: publish without an alarm")
     m = s.add_parser("mark", help="set a piece printing/printed ON THE OWNER'S OWN WORD (ownerSaid; website commit 76ea4b6)"); m.add_argument("key"); m.add_argument("state", choices=["printing", "printed"])
+    n = s.add_parser("link", help="give a new website order its job"); n.add_argument("key"); n.add_argument("name"); n.add_argument("--order", type=int, required=True); n.add_argument("--size", type=int, required=True)
     s.add_parser("check"); a = a.parse_args()
     if a.cmd == "check": return check()
+    if a.cmd == "link":
+        w = web(); old = [j for j in w["jobs"] if j["key"] == a.key or j.get("orderNumber") == a.order]
+        if old: print(f"already there: {[(j['key'], j.get('orderNumber')) for j in old]}"); return 0 if any(j["key"] == a.key and j.get("orderNumber") == a.order for j in old) else 1
+        if a.order not in [o["orderNumber"] for o in w.get("ordersWithoutJob") or []]: raise SystemExit(f"order {a.order} is not waiting for a job on the website")
+        web({"jobs": [{"key": a.key, "name": a.name, "orderNumber": a.order, "sizeMm": a.size}]}); j = [j for j in web()["jobs"] if j["key"] == a.key]
+        print("linked:", {k: j[0].get(k) for k in ("key", "name", "orderNumber", "sizeMm", "shipBy", "needBy")} if j else "NOT FOUND on the website"); return 0 if j else 1
     if a.cmd == "mark":
         job, piece = a.key.split("/", 1); r = web({"jobs": [{"key": job, "pieces": [{"key": piece, "state": a.state, "ownerSaid": True}]}]}); print("website:", r)
         return 1 if r.get("kept") else 0

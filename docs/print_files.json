@@ -152,6 +152,22 @@
   "camera-man/base": {
    "printer": "A1",
    "file": "projects/camera_man_150/models/print_ready/CameraMan-Base-NM-A1.3mf"
+  },
+  "saint-cobra/figure": {
+   "printer": "U1",
+   "file": "projects/saint_naga_order52/models/print_ready/Saint-130mm-U1-upright-READY-v1.3mf"
+  },
+  "hug-couple/figure": {
+   "printer": "U1",
+   "file": "projects/couple_hug_brown_blue/models/print_ready/HugCouple-150mm-U1-tilt45-READY-v1.3mf"
+  },
+  "hug-couple/base": {
+   "printer": "A1",
+   "file": "projects/couple_hug_brown_blue/models/print_ready/HugCouple-Base-A1.3mf"
+  },
+  "saint-cobra/base": {
+   "printer": "A1",
+   "file": "projects/saint_naga_order52/models/print_ready/Saint-Base-plain-A1.3mf"
   }
  }
 }

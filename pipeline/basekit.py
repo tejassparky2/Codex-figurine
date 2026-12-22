@@ -225,8 +225,12 @@ def build(fit, spec=None, log=print):
     lines = [str(s) for s in ([p["text"]] if isinstance(p["text"], str) else p["text"]) if str(s).strip()]
     # emojis in the website text are DRAWN as clean shapes after the text, never taken from an emoji font (owner 2026-12-17:
     # a font emoji at 7 mm "looks weird"): crown -> gold crown, heart -> red heart (2026-12-18, "Queen with Her <crown>")
+    # an icon BETWEEN two words stays between them ("A <heart> B", order 53, 2026-12-22); one at the end or on several lines goes after the text
+    mid = None
     for ch, icon in (("\U0001F451", "crown"), ("\u2764\ufe0f", "heart"), ("\u2764", "heart"), ("\u2665", "heart")):
         if any(ch in L for L in lines):
+            if len(lines) == 1 and lines[0].count(ch) == 1 and all(q.strip() for q in lines[0].split(ch)):
+                mid = [q.strip() for q in lines[0].split(ch)]
             lines = [L.replace(ch, "").strip() for L in lines]; lines = [L for L in lines if L]
             p["heart"] = icon if p["heart"] in (False, None, True, icon) else p["heart"]
             if icon == "crown" and p["colours"] == DEFAULTS["colours"]:
@@ -248,6 +252,10 @@ def build(fit, spec=None, log=print):
 
     # ---- text at em size 1, one common ink band for all lines
     outl = [line_polygons(L, p["font"], p["shaped_font"], p["ordinal_superscript"]) for L in lines]
+    if mid:                                             # left and right word as one line, the icon's room opened between them at drawing time
+        (ql, how), (qr, _) = (line_polygons(q, p["font"], p["shaped_font"], p["ordinal_superscript"]) for q in mid)
+        xl, x0r = max(q[:, 0].max() for q in ql), min(q[:, 0].min() for q in qr); mid_w = xl - min(q[:, 0].min() for q in ql)
+        mid_n = len(ql); outl = [(list(ql) + [q + [xl - x0r, 0.0] for q in qr], how)]
     ext = [(np.vstack(q).min(0), np.vstack(q).max(0)) for q, _ in outl]
     y0 = min(e[0][1] for e in ext) if ext else 0.0
     allh = (max(e[1][1] for e in ext) - y0) if ext else 1.0
@@ -256,7 +264,7 @@ def build(fit, spec=None, log=print):
     k0 = (ph_ - 2 * LINE_MARGIN - (len(lines) - 1) * LINE_GAP) / max(len(lines), 1) / allh
     k0 = min(k0, float(p["ink_height_mm"]) / allh)
     heart_w, heart_h, heart_gap = 9.0, 7.6, (3.2 if lines else 0.0)
-    extra = (heart_gap + heart_w) if p["heart"] and not plain else 0.0
+    extra = (heart_gap * (2 if mid else 1) + heart_w) if p["heart"] and not plain else 0.0
     sil = np.concatenate([np.array(q) for q in fit["silhouette"]])
     smin, smax = sil.min(0), sil.max(0)
     need_text = 0.0 if plain else wmax * k0 + extra + 2 * TEXT_SIDE + 2 * (CR + REC_SIDE + REC_CHAMFER + PLAQUE_CLEAR)
@@ -338,11 +346,14 @@ def build(fit, spec=None, log=print):
     row_w = wmax * k + extra
     txt = None
     for i, ((polys, _), (e0, e1)) in enumerate(zip(outl, ext)):
+        if mid:
+            polys = [q + [extra / k, 0.0] if j >= mid_n else q for j, q in enumerate(polys)]
         cs = m3.CrossSection([np.ascontiguousarray(q) for q in polys], m3.FillRule.EvenOdd)
         w_ = (e1[0] - e0[0]) * k
         cs = cs.translate([-e0[0], -y0]).scale([k, k]).translate([-row_w / 2 + (wmax * k - w_) / 2,
                                                                   total_h / 2 - (i + 1) * lh - i * LINE_GAP])
         txt = cs if txt is None else txt + cs
+    icon_x = -row_w / 2 + (mid_w if mid else wmax) * k + heart_gap
     stroke = min_stroke_mm(txt) if lines else None
     parts = [(0, plate)] + ([(1, slab(txt, PT - 0.01, PT + RAISE))] if lines else [])
     if p["heart"] == "crown":           # band + three points with a ball on each, 9 x 7.6 mm like the heart
@@ -351,7 +362,7 @@ def build(fit, spec=None, log=print):
             body = body + m3.CrossSection.circle(0.95, 48).translate([cx_, cy_])
         hb = np.array(body.bounds()).reshape(2, 2)
         heart = body.translate(-hb[0]).scale([heart_w / (hb[1, 0] - hb[0, 0]), heart_h / (hb[1, 1] - hb[0, 1])])
-        heart = heart.translate([-row_w / 2 + wmax * k + heart_gap, -heart_h / 2])
+        heart = heart.translate([icon_x, -heart_h / 2])
         parts.append((2, slab(heart, PT - 0.01, PT + RAISE)))
     elif p["heart"]:
         t = np.linspace(0, 2 * np.pi, 241)[:-1]
@@ -360,7 +371,7 @@ def build(fit, spec=None, log=print):
         heart = m3.CrossSection([np.c_[hx, hy]], m3.FillRule.NonZero)
         hb = np.array(heart.bounds()).reshape(2, 2)
         heart = heart.translate(-hb[0]).scale([heart_w / (hb[1, 0] - hb[0, 0]), heart_h / (hb[1, 1] - hb[0, 1])])
-        heart = heart.translate([-row_w / 2 + wmax * k + heart_gap, -heart_h / 2])
+        heart = heart.translate([icon_x, -heart_h / 2])
         parts.append((2, slab(heart, PT - 0.01, PT + RAISE)))
     Vp, Fp, Lp = _labelled(parts)
     Vb, Fb, Lb = _mesh(base)

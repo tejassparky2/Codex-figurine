@@ -23,6 +23,10 @@ step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured spee
 | **any marked spot** (owner circle, or a fault from `auto_review.py`) | `scripts/qa/spot_fix.py sheet` (close-ups with a ruler, hidden spots left out) -> picks.json with 3-6 points "this pixel is this colour" -> `spot_fix.py apply` (border goes into the fold, before / after sheet, 5 s). In a finished print file: `scripts/patch3mf.py` |
 | **every new model, start to pictures** | `docs/FAST_COLOUR_METHOD.md`, started with `scripts/quick_start.py JOB` |
 | thin light rim along hair / beard / brows / beads, raw jagged borders | `scripts/auto/edge_finish.py` (LAST step, after the review; specks, smooth cut, 0.10 mm over the fold), then `scripts/qa/before_after.py` |
+| "one last check, all angles, zoomed" before a print file | `scripts/qa/zoom_sweep.py MESH OUTDIR --pal` (16 views, gap-free tiles, place in mm on each) and LOOK at every sheet |
+| a colour must change at a height so 4 heads are enough (beads, buttons) | `scripts/auto/height_recolour.py IN OUT --pal --rule "brown>black:69.28-200"`: cuts the mesh exactly on a layer line (n x 0.16 when upright), closed mesh; then `export_paint.py --to-slot` + `--pause` on the next layer |
+| painted part -> READY file | `[PART=Name-U1.3mf] scripts/print_chain.sh WORKDIR OUT.3mf TILT "Z:HEAD ..."` (template, tilt, pauses, easy supports, tower left, verify, one slice, plate map, line check, supports on the model); then `qa/readback.py`, `qa/float_check.py`, `fragile_gate.py --slice --gcode-dir` |
+| new website order without a job | `scripts/publish_file.py link JOB "Name" --order N --size MM`, then `set` |
 | a new model's BODY | `scripts/auto/tex_cut.py IN OUT colours.json` (17-19 s), then `scripts/qa/pieces.py` for stray patches |
 | a WHOLE PART in the wrong colour (ear, cuff, shoe heel) | `spot_fix.py sheet`, 3-7 points per colour, `apply --keep 0.002 --pin .25-.7` |
 | designed EYES (both styles) | `scripts/auto/eye_cut.py` (coordinates read off a spot_fix sheet); lash comb first with `scripts/auto/lash_membrane.py` |
