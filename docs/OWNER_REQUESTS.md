@@ -881,3 +881,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~00:38 owner: "When krishna pauses comes after start?" -> +10 h 27, +13 h 02, +15 h 45, done +18 h (layers 378 / 485 / 622).
 - 2026-12-23 ~01:00 owner: "Is smipying the model in slicer helps prints faster?" -> no: faster slicing and a smaller file only; it can wipe painted colours. Time = colour changes, layers, tilt, supports, tower.
 - 2026-12-23 ~01:14 owner: "Scraf lady base printed next for a1" -> marked printed; `HugCouple-Base-A1.3mf` sent again (1 h 38, same three spools). It is the last A1 piece on the list.
+- 2026-12-23 ~01:16 owner: "Couple base started on a1" -> marked printing (1 h 38). Nothing is waiting for the A1 after it.
