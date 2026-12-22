@@ -18,4 +18,4 @@ PAUSES: 5 colours meet where the shirt buttons are (52-87 mm). With the 5 button
 Base text: on the website order.
 
 ## Round 2 (2026-12-22 ~21:58, pictures sent, waits for his OK)
-Newest mesh `color_r1/work/h3.npz` (e6 -> 9 spots -> crumbs -> hairline chip -> light dot back = e11 -> edge_finish). 0 open edges. There are SEVEN shirt buttons, two behind his fingers: all go to skin colour in the print plan.
+Newest mesh `color_r1/work/h3.npz` (e6 -> 9 spots -> crumbs -> hairline chip -> light dot back = e11 -> edge_finish). 0 open edges. In the print plan ALL white between 50 and 90 mm goes to skin colour: 4 buttons in front, the ones behind his fingers (z 61-65) and a hidden white patch under his hand (z 72).
