@@ -23,3 +23,10 @@ Folder `leak/`: `readback.py` (file -> colours as printed), `b1.py` (pieces), `c
 `p1_file.sh` (patch3mf + `solid_boxes.py`), `tr.py` = trace kit (polygon in a camera view -> conforming cut; numbers read off `gz.py`, clay | paint with a mm grid), `ba.py` (before | now). Numbers: `models/print_ready/PRINT_NOTES.txt`.
 Learnt: (1) read the job log before closing gaps: I first joined moustache and beard, which the owner had asked to keep apart. (2) `fragile_gate --slice` cannot find the U1 machine preset any more
 ("preset not found"); use `--gcode-dir` with the check_ready slice (+ the single-object 3MF as `sliced.3mf`), which also tests the real settings. (3) polygons must overlap where two views meet, or a notch stays.
+
+## READY-v8-onegold (2026-12-23): one gold, no yellow
+Owner: "why krishna has 2 same colors yellow and gold? ... use gold for all or yellow for all", then "go gold for all will use numaker molten golds". Yellow dhoti -> gold, every gold part = Numakers Silk Molten Gold.
+`ready4/onegold.py` (paint codes only, same clay), `ready4/unblock.py` (support blocker opened on the hidden underside of the beard, z 67.4-69.2, 80 mm2: a 5 mm2 island started in the air there), repacked with 7-Zip (25 MiB, same contents).
+17 h 14 (was 18 h 02), 2 pauses (was 3): layer 485 +12 h 16 Grass Green out, Pure White in; layer 622 +14 h 58 Pure White out, Grass Green in. Gold 78.5 g, Apricot 51.5, Black 36.8, Grass Green 36.5, Pure White 0.8.
+Heads changed so that only two spools move after mom: gold on Matte Beige's place, Grass Green on Pure White's place, Apricot and Black stay.
+Checks: verify, check_ready, line check, plate map PASS; colours read back 0.00 mm2 wrong; no support on face skin. `qa/float_check.py` still lists 5 spots of 0.3-1.8 mm2 (two hair tips at the forehead / temple, an eyelid edge, a finger, a back curl): support is blocked there on purpose so the face stays clean.
