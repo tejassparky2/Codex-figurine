@@ -77,3 +77,7 @@ Mistake caught in the print picture: panel B was laid on the plate with the same
 Simulated: folds free 0-15.3 deg a side and stops there; clock 4.8 mm over the table, 1.75 mm play to the balls; tips past 14 deg sideways, 24 forward, 38 back (the fixed stand: about 20 sideways). Both frames proven opposite hands. Not test printed.
 Not used: `fold.py` (solid panels, balls 12 cm apart: owner refused the look), `hinge.py` (hinge across the top: closes only to 55 mm).
 Seating simulation trap: after pushing the clock against the uprights it "stood" 13 mm too high because the allowed overlap was used up; ease off 0.1 mm and lower again. (The numbers of `fold.py` above have this error.)
+
+### Folding stand v3 STRONG (2026-12-23 ~03:50, owner: "It should be strong and heige should not break"): THE STAND TO PRINT
+`models/print_ready/AeternumClock-FoldingStand-A1-v3-strong.3mf`: black, 2 h 38, 81 g. Same look and folding as v2; hinge post 80 mm tall (was 62) with 5 rings (was 3), braces from the post into the bottom and the back rod, 8 walls = the 8 mm rods are solid.
+Calculated for a 2 kg pull outward on one ball (not tested): hinge rings 1.0 MPa, bevelled ends 1.3, pin 2.8, rod beside the post 19 MPa; PLA about 50 along / 15-25 across the layers. So the hinge has roughly 15 times reserve and a rod would give first, at about 5 kg on a ball.
