@@ -10,7 +10,7 @@ im.save('projects/spool_clip/outline.png')
 # on a spool: rim 200 mm, 2.5 thick, 60 between rims, wound filament, clip S, end in the clip
 R=100.; th=3.2; b,s,c=clip.solid(2.6,2); cyl=lambda r,h,x:m.Manifold.cylinder(h,r,r,240).rotate((0,90,0)).translate((x,0,0))
 off=(c-th)/2; rim=cyl(R,th,off)-cyl(27,th+2,off-1); rim2=cyl(R,th,off+th+60)-cyl(27,th+2,off+th+59); roll=cyl(78,60,off+th)-cyl(27,62,off+th-1)
-B=b.translate((0,0,-6)).translate((0,R,0)); part=[(roll,1),(rim+rim2,2),(B,0)]
+B=b.translate((0,0,-6.5)).translate((0,R,0)); part=[(roll,1),(rim+rim2,2),(B,0)]
 path=[]                                                          # filament: leaves the roll, rises over the rim edge, runs through the clip
 for u in np.linspace(0,1,60):
     a=-1.15*(1-u); q=min(1,max(0,(u-.35)/.5)); q=q*q*(3-2*q); r=79*(1-q)+(R+clip.CY)*q+3.6*np.exp(-((u-.83)/.10)**2); x=(off+th+7)*(1-q)+clip.CX*q; path.append((x,r*np.cos(a),r*np.sin(a)))

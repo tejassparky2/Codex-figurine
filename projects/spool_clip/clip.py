@@ -6,9 +6,9 @@ sloped ends, so the running filament slides over it.   Put it on the rim that lo
 UNLOADED: press the filament end DOWN between the outside face and the spring arm; that pushes the clip onto the rim, never off it."""
 import sys, numpy as np, manifold3d as m
 from pathlib import Path
-O = Path(__file__).resolve().parent; W = 12.0; FIL = 1.75; E_PLA = 3000.0; CS = m.CrossSection; J = m.JoinType.Round
-LEG, INN, TOP, BUMP, DEEP, HOLE, MOUTH, ARM, SLOT = 1.8, 1.5, 1.8, .7, 8.5, 1.85, 1.5, 1.1, .5
-CX, CY, ROOT, END = -LEG - .75, -2.7, -8.3, -15.0; FACE = -LEG - SLOT - ARM                      # filament centre, bottom of the slot, lower end, outside face
+O = Path(__file__).resolve().parent; W = 13.0; FIL = 1.75; E_PLA = 3000.0; CS = m.CrossSection; J = m.JoinType.Round
+LEG, INN, TOP, BUMP, DEEP, HOLE, MOUTH, ARM, SLOT = 2.0, 1.5, 1.6, .7, 8.5, 1.85, 1.5, 1.1, .5
+CX, CY, ROOT, END = -LEG - .75, -5.6, -11.2, -18.2; FACE = -LEG - SLOT - ARM                      # filament centre, bottom of the slot, lower end, outside face
 SIZES = {"S": (1.8, 2.0, 2.8), "M": (2.6, 2.8, 3.6), "L": (3.4, 3.6, 4.5)}                        # jaw, thinnest rim, thickest rim
 
 
@@ -20,12 +20,12 @@ def off(s, d): return s.offset(d, J, 2.0, 64)
 def outline(jaw):
     c = jaw + 2 * BUMP                                                                         # c = room for a thick rolled rim edge
     s = box(-LEG, 0, END, TOP) + box(c, c + INN, -10.3, TOP) + box(-LEG, c + INN, 0, TOP)         # outer leg, inner leg (short: clear of the wound filament), bridge
-    s += box(FACE, 0, END, ROOT) + box(FACE, FACE + ARM, ROOT - 1, CY) + (disc(CX, CY, HOLE / 2 + 1.1) ^ box(-9, -LEG + .1, CY - 9, -.9))      # solid foot with the letters, spring arm, ring round the filament
+    s += box(FACE, 0, END, ROOT) + box(FACE, FACE + ARM, ROOT - 1, CY) + (disc(CX, CY, HOLE / 2 + 1.1) ^ box(-9, -LEG + .1, CY - 9, CY + 2.0))      # solid foot with the letters, spring arm, ring round the filament
     s = off(off(off(s, .4), -.8), .4)
     s += (disc(-.9, -DEEP, .9 + BUMP) ^ box(-LEG, c, -20, 0)) + (disc(c + .9, -DEEP, .9 + BUMP) ^ box(0, c + INN, -20, 0))      # grip bumps, opposite each other
-    s -= CS([[(0, -11), (-1.1, END), (-1.1, END - 1), (0, END - 1)]]) + CS([[(c, -12), (c + .9, -12), (c + .9, -10.4), (c, -9.7)]])      # lead-in
-    s -= disc(CX, CY, HOLE / 2) + box(CX - MOUTH / 2, CX + MOUTH / 2, CY, 3) + box(-LEG - SLOT, -LEG, ROOT, CY)      # filament hole, mouth looking up, slot that lets the arm bend
-    s -= CS([[(CX + MOUTH / 2, CY + 1.0), (CX + MOUTH / 2, 3), (CX - MOUTH / 2 - 1.6, 3), (CX - MOUTH / 2 - 1.2, CY + 2.1), (CX - MOUTH / 2, CY + 1.0)]])      # funnel, opens to the outside only
+    s -= CS([[(0, -11), (-1.3, END), (-1.3, END - 1), (0, END - 1)]]) + CS([[(c, -12), (c + .9, -12), (c + .9, -10.4), (c, -9.7)]])      # lead-in
+    s -= disc(CX, CY, HOLE / 2) + box(CX - MOUTH / 2, CX + MOUTH / 2, CY, 6) + box(-LEG - SLOT, -LEG, ROOT, CY)      # filament hole, mouth looking up, slot that lets the arm bend
+    s -= CS([[(CX + MOUTH / 2, CY + 1.0), (CX + MOUTH / 2, CY + 5), (CX - MOUTH / 2 - 1.6, CY + 5), (CX - MOUTH / 2 - 1.2, CY + 2.1), (CX - MOUTH / 2, CY + 1.0)]])      # funnel, opens to the outside only
     return s, c
 
 
@@ -39,12 +39,24 @@ def y3d(dots, cap=4.4, pen=.85, deep=.5):      # "Y3D" cut into the outside face
     return g.extrude(deep + 1).transform(np.array([[0, 0, 1, FACE - 1], [0, 1, 0, 0], [1, 0, 0, W / 2]], float))
 
 
-def monster():      # the clip is a small monster that bites the filament (owner: "cooler and creative but easy to use and reliable"): eyes above the filament, teeth on the spring lip, Y3D on the chin
-    side = lambda s, x, deep: s.extrude(deep).transform(np.array([[0, 0, 1, x], [0, 1, 0, 0], [1, 0, 0, W / 2]], float)); eyes = CS(); teeth = CS()
-    for z in (-2.75, 2.75): eyes += disc(z, .05, 1.3) - disc(z - .3 * np.sign(z), -.3, .62)                                  # pupils look at the filament
-    for k in range(-2, 2): teeth += CS([[(2.5 * k + 1.25, -2.05), (2.5 * k + 2.15, -.2), (2.5 * k + .35, -.2)]])           # notches end above the edge that holds the filament
-    chin = m.Manifold.batch_boolean([m.Manifold.hull_points([(x, END + d, z) for x in (-9, 3) for d, z in ((-1, e - s_), (1.5, e - s_), (1.5, e), (0, e + 1.5 * s_), (-1, e + 1.5 * s_))]) for e, s_ in ((0, 1), (W, -1))], m.OpType.Add)
-    return side(eyes, -LEG - 1, 1.5) + side(teeth, -9, 9 - LEG - .75) + chin
+def side(s, x, deep): return s.extrude(deep).transform(np.array([[0, 0, 1, x], [0, 1, 0, 0], [1, 0, 0, W / 2]], float))      # a drawing on the outside face: (z from the middle, y) -> cut from x inwards
+def tri(z, y, w, h): return CS([[(z - w / 2, y), (z + w / 2, y), (z, y + h)]])
+def ell(z, y, a, b): return CS.circle(1, 48).scale((a, b)).translate((z, y))
+def pen(P, w): return CS.batch_boolean([(disc(*p, w / 2) + disc(*q, w / 2)).hull() for p, q in zip(P, P[1:])], m.OpType.Add)
+
+
+def kitten():      # a kitten that holds the yarn (owner: "more creative cool cute lovely but should be easy to use and reliable"): the spool is its ball of yarn, the spring lip its two paws
+    ears = side(tri(-3.6, TOP - .4, 4.7, 2.35) + tri(3.6, TOP - .4, 4.7, 2.35), -LEG, LEG)                                  # 45 degree sides: print without support, slide past anything
+    face = ell(-2.75, -.55, 1.3, 1.55) + ell(2.75, -.55, 1.3, 1.55) - disc(-2.3, .1, .52) - disc(3.2, .1, .52)              # deep dark eyes with a bright spot
+    face += CS([[(0, -2.95), (.75, -2.1), (-.75, -2.1)]]); fine = pen([(0, -2.7), (0, -3.2), (-.55, -3.6), (-1.1, -3.3)], .5) + pen([(0, -3.2), (.55, -3.6), (1.1, -3.3)], .5)      # nose, mouth
+    for s_ in (-1, 1): fine += pen([(s_ * 4.55, -1.75), (s_ * 6.0, -1.45)], .5) + pen([(s_ * 4.55, -2.75), (s_ * 6.0, -2.95)], .5)      # whiskers
+    fine += tri(-3.6, TOP + .1, 1.7, .85) + tri(3.6, TOP + .1, 1.7, .85)                                                  # inside of the ears
+    hug = CS([[(-.35, CY + .75), (.35, CY + .75), (1.75, CY + 2.15), (-1.75, CY + 2.15)]])                                  # gap between the paws; ends above the edge that holds the filament
+    hug += CS([[(-8, CY + .75), (-6.0, CY + .75), (-4.6, CY + 2.15), (-8, CY + 2.15)]]) + CS([[(6.0, CY + .75), (8, CY + .75), (8, CY + 2.15), (4.6, CY + 2.15)]])
+    ring = disc(CX, CY, 4) - disc(CX, CY, HOLE / 2 + 1.1 - .45); ring = ring ^ box(-9, CX, CY - .3, CY + 3); toes = m.Manifold.batch_boolean([ring.extrude(.5).translate((0, 0, W / 2 + z - .25)) for z in (-3.75, -2.6, 2.6, 3.75)], m.OpType.Add)
+    heart = (disc(-.62, -8.55, .72) + disc(.62, -8.55, .72)) + (disc(-.62, -8.55, .72) + disc(.62, -8.55, .72) + disc(0, -9.95, .2)).hull() - CS([[(0, -8.45), (.62, -7.5), (-.62, -7.5)]])
+    chin = m.Manifold.batch_boolean([m.Manifold.hull_points([(x, END + d, z) for x in (-9, 3) for d, z in ((-1, e - s_), (2.2, e - s_), (2.2, e), (0, e + 2.2 * s_), (-1, e + 2.2 * s_))]) for e, s_ in ((0, 1), (W, -1))], m.OpType.Add)
+    return ears, side(face, -LEG - 1, 1.65) + side(fine, -LEG - 1, 1.4) + side(hug, -9, 9 - LEG - .75) + toes + side(heart, FACE - 1, 1.45) + chin
 
 
 def solid(jaw, size=0):
@@ -55,7 +67,7 @@ def solid(jaw, size=0):
             P = [(c + .5, z0), (c + INN + .02, z0 + d * 2.6), (c + INN + 2, z0 + d * 2.6), (c + INN + 2, z0 - d), (c + .5, z0 - d)] if n[0] else [(.8, z0), (TOP + .02, z0 + d * 2.2), (TOP + 2, z0 + d * 2.2), (TOP + 2, z0 - d), (.8, z0 - d)]
             pts = [(p, y, z) for p, z in P for y in (-13., 3.)] if n[0] else [(x, p, z) for p, z in P for x in (0., c + 4)]
             b -= m.Manifold.hull_points(pts)
-    if size: b -= y3d(size); b -= monster(); b -= m.Manifold.batch_boolean([m.Manifold.cylinder(3, .5, .5, 24).rotate((0, 90, 0)).translate((c + INN - .4, -3 - 1.7 * k, W / 2)) for k in range(size)], m.OpType.Add)      # size dots on the inner leg
+    if size: ears, cut = kitten(); b = b + ears - cut - y3d(size); b -= m.Manifold.batch_boolean([m.Manifold.cylinder(3, .5, .5, 24).rotate((0, 90, 0)).translate((c + INN - .4, -3 - 1.7 * k, W / 2)) for k in range(size)], m.OpType.Add)      # size dots on the inner leg
     return b, s, c
 
 
