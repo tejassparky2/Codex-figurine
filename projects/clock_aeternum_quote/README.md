@@ -65,3 +65,9 @@ Pin 3.61 mm, pocket 3.88-3.90 mm = about 0.14 mm a side; pin 1.7 mm high, pocket
 
 ### v6 ONE PIECE (2026-12-23 ~03:10, owner: "Can't the hand directly print on clock why seperate?"): the clock file to print
 `AeternumClock-200mm-A1-v6-onepiece.3mf`: hands solid down to the dial (`onepiece.py HANDS_ON`), 3.0-4.6 mm high against 1.6 mm for the logo, no supports, nothing to glue; thin body as v5; Grid infill (his choice; Cross Hatch was 27 min slower). 13 h 37, White 129 / Black 10 / Red 170 g. All checks PASS. Stand: `AeternumClock-Stand-A1-v2-thin.3mf`.
+
+### Folding stand (2026-12-23 ~03:35, owner: "Can we make stand foldable with heinge but strong so it will be easy to ship folding"), `print/fold.py`
+`models/print_ready/AeternumClock-FoldingStand-A1-v1.3mf`: black, 2 h 39, 81 g, 3 pieces (2 flat panels 9 mm thick + 5 mm pin, 110 mm long), no supports, NOT sent yet (picture first).
+Book hinge: 5 knuckles over the full 112 mm height; the bevelled tails meet at 29 deg a side, so it stops by itself and the clock's weight holds it open. Folded 18 x 136 x 112 mm, open 132 x 122 x 112 mm. Pin drops in from the top, closed at the bottom, one drop of glue on the TOP knuckle only.
+Simulated: folds free from 0 to 29 deg, blocked at 29.5; clock 4.5 mm over the table, 2 mm play to the balls; tips past 18 deg sideways/back, 21 deg forward.
+Mistake caught in the print picture: panel B was laid on the plate with the same hand as A (a mirror error the 3D render cannot show). `fold.py` now proves that every printed part turns into its place by a pure rotation.
