@@ -76,6 +76,20 @@
    "file": "BeachCouple-130mm-U1-tilt45-READY-v2-towerback.3mf",
    "date": "2026-12-21",
    "status": "printed"
+  },
+  {
+   "job": "family4-girl",
+   "hours": 5.17,
+   "file": "",
+   "date": "2026-12-21",
+   "status": "printed"
+  },
+  {
+   "job": "family4-dad",
+   "hours": 7.5,
+   "file": "",
+   "date": "2026-12-22",
+   "status": "printed"
   }
  ],
  "maintenance": [
