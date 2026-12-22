@@ -40,6 +40,8 @@ tripo-fails-truncated-crops, fix-hands-add-finger.)
 - [ ] Task id will be written to `tasks.json` the moment it exists.
 
 ## Right after Tripo (free checks, before colouring)
+- [ ] **In Tripo's own viewer, before downloading: turn it to the BACK, both sides, above, below.** Every arm traced shoulder to hand, 5 fingers per hand, ears, feet, back of hair / clothes / straps. Missing or melted = not accepted: new run with FRONT + BACK pictures (owner 2026-12-23; RULES 3.8b).
+- [ ] The same on the mesh: `scripts/qa/model_look.py MESH OUT.jpg --check projects/JOB/model_check.json --people a,b`, close-up of every hand, list filled in.
 - [ ] Weld the GLB and count open edges before buying convert_model.
 - [ ] Count fingers on the **mesh** for every hand (grey clay render, close-up).
 - [ ] No raised dots where bindis/moles were; no hair strands as clay.

@@ -45,6 +45,11 @@ def main():
     ap.add_argument("job"); ap.add_argument("--from", dest="kit", choices=["fast", *KIT], default="fast"); a = ap.parse_args()
     if not re.fullmatch(r"[a-z0-9_]{3,60}", a.job):
         ap.error("job name: small letters, digits and _ only")
+    chk = P / a.job / "model_check.json"                    # owner 2026-12-23: hands, arms and the back are checked on the Tripo model itself, before any colour work
+    import sys; sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); from model_look import open_lines
+    bad = open_lines(chk) if chk.exists() else ["no model_check.json yet"]
+    if bad and not (P / a.job / "color_r1").exists():
+        raise SystemExit("STOP: check the Tripo model first (arms, hands, back).\n  python scripts/qa/model_look.py projects/%s/intake/mesh.npz projects/%s/look.jpg --check %s --people NAME,NAME\n  then --shot close-ups of every hand, fill in the list.  Something missing = ask the owner for a new Tripo run with FRONT + BACK pictures.\nOPEN:\n  %s" % (a.job, a.job, chk, "\n  ".join(bad)))
     if a.kit == "fast":                                     # the default since 2026-12-22: no per-job scripts
         d = P / a.job / "color_r1"; (d / "work").mkdir(parents=True, exist_ok=True); src = P / "saint_naga_order52" / "color_r1"
         for n, t in (("look.py", (src / "look.py").read_text(encoding="utf-8")), ("pal.txt", "skin=#DEA485,black=#0E0E10,white=#FFFFFF"), ("colours.json", '{"skin": [[67, 26, 53]], "black": [[12, 0, 0]], "white": [[92, 2, 8]]}'), ("GO.sh", FAST.replace("JOBNAME", a.job))):

@@ -1,6 +1,8 @@
 """model_look.py MESH.npz OUT.jpg [--shot name:yaw,elev:x,y,z:half ...] : a new Tripo model from 8 sides, clay | its own texture colours, for counting arms, hands, fingers
-and ears of every person BEFORE it is accepted (family of 4, 2026-12-22: a missing arm was seen only after printing).  With --shot: close-ups instead, clay | texture."""
-import argparse, sys
+and ears of every person BEFORE it is accepted (family of 4, 2026-12-22: a missing arm was seen only after printing).  With --shot: close-ups instead, clay | texture.
+--check projects/JOB/model_check.json --people boy,dad : also writes the list to fill in by LOOKING at the sheets (owner 2026-12-23, back of the family of 4: "Back is worst from next please
+check model hands everything in tripo itself if it's not there we will give front and back input to tripo").  scripts/quick_start.py refuses to start colouring until every line says ok."""
+import argparse, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
@@ -9,8 +11,19 @@ import npz_store  # noqa: F401,E402
 import quick_render as Q  # noqa: E402
 
 
+ITEMS = ("left arm: shoulder to hand, traced from behind", "right arm: shoulder to hand, traced from behind", "left hand: 5 fingers", "right hand: 5 fingers", "ears", "legs and feet",
+         "back of the hair", "back of the clothes, straps, bag", "where this person touches the others: nothing cut off or melted")
+
+
+def open_lines(path):
+    """what still stops a new model: lines not looked at, or not ok"""
+    d = json.loads(Path(path).read_text(encoding="utf-8")); return [f"{w}: {i} -> {v or 'not looked at'}" for w, L in d["people"].items() for i, v in L.items() if not str(v or "").lower().startswith("ok")]
+
+
 def main():
-    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("mesh"); ap.add_argument("out"); ap.add_argument("--shot", action="append", default=[]); ap.add_argument("--px", type=int, default=0); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("mesh"); ap.add_argument("out"); ap.add_argument("--shot", action="append", default=[]); ap.add_argument("--px", type=int, default=0); ap.add_argument("--check"); ap.add_argument("--people", default="person"); a = ap.parse_args()
+    if a.check and not Path(a.check).exists():
+        Path(a.check).write_text(json.dumps({"how": "write ok + what you saw, or missing + what; anything missing = no colouring, no repair: ask the owner for a new Tripo run with FRONT + BACK pictures", "people": {w: dict.fromkeys(ITEMS) for w in a.people.split(",")}}, indent=1), encoding="utf-8"); print("fill in", a.check)
     z = np.load(a.mesh); V, F = z["v"].astype(np.float32), z["f"].astype(np.int64); c = z["rgb"].astype(float); c = (c * 255 if c.max() <= 1 else c)[:, :3]; c = c[F].mean(1) if len(c) == len(V) != len(F) else c
     im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8).reshape(1, -1, 3)).quantize(32, method=Image.Quantize.MEDIANCUT); l = np.asarray(im).ravel().astype(int)     # the renderer takes 32 colours
     pal = ["#%02X%02X%02X" % tuple(im.getpalette()[3 * k:3 * k + 3]) for k in range(int(l.max()) + 1)]

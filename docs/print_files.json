@@ -168,6 +168,10 @@
   "clock/stand": {
    "printer": "A1",
    "file": "projects/clock_aeternum_quote/models/print_ready/AeternumClock-FoldingStand-A1-v3-strong.3mf"
+  },
+  "family-4/base-flat": {
+   "printer": "A1",
+   "file": "projects/family_four_heart/base/Family4-Base-Heart-FLAT-v4-A1.3mf"
   }
  }
 }

@@ -1,0 +1,41 @@
+# JOB.yaml - one spec per job.  No customer names here: job ids only.
+job: family_four_heart
+product: figure_group
+style: pixar
+height_mm: 150.0          # owner 2026-12-17: "Both 3 and 4 peoples are 150mm"
+approved: approved/family_four_art.jpg
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
+palette:                  # art colours first; the merges depend on split / one piece (owner decides)
+  skin: Apricot
+  black: Black            # dad + boy hair, mom's top; mom's + girl's very dark brown hair
+  white: Pure White
+  brown: Dark Brown       # dad's polo
+  orange: Orange          # boy's tee
+  red: Red                # mom's shorts
+  blue: Royal Blue        # boy's glasses
+  beige: Matte Beige      # bag + strap
+  denim: Light Blue       # girl's shorts
+  grey: Simply Silver     # dad's + boy's shoes (art is dark grey, no such spool)
+  pink: Pink              # girl's clogs (art is hot pink, spool is pale)
+people:
+  - id: boy
+    objects: {skin: skin, hair: black, brows: black, glasses: blue, eyes: {style: pixar}, mouth: {teeth: false},
+      garments: [{name: tee, colour: orange}, {name: shorts, colour: white}, {name: shoes, colour: grey}]}
+  - id: dad
+    objects: {skin: skin, hair: black, brows: black, eyes: {style: pixar}, mouth: {teeth: true},
+      garments: [{name: polo, colour: brown}, {name: shorts, colour: white}, {name: shoes, colour: grey}]}
+  - id: mom
+    objects: {skin: skin, hair: black, brows: black, eyes: {style: pixar}, mouth: {teeth: true},
+      garments: [{name: top, colour: black}, {name: shorts, colour: red}, {name: bag, colour: beige}, {name: shoes, colour: white}]}
+  - id: girl
+    objects: {skin: skin, hair: black, brows: black, eyes: {style: pixar}, mouth: {teeth: false},
+      garments: [{name: tee, colour: white}, {name: shorts, colour: denim}, {name: shoes, colour: pink}]}
+base: {text: [], heart: true, flat_top: true, width_mm: 120}   # owner 2026-12-23 "Give flat base": the glued family stands 4 mm wider than the pocket
+soles: {max_cut_mm: 1.5}
+parts: {island_share: 0.05}
+measured: {}
+files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
+decisions:
+  - "2026-12-17 owner: model without the base, base made separately"
+  - "2026-12-17 owner: 150 mm"
+  - "2026-12-17 owner: colours OK; split by person, as few pieces as possible (= 4)"

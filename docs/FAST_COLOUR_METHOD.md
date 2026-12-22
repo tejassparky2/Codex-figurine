@@ -14,7 +14,7 @@ Owner, 2026-12-22: "How was it this quick and good save the method but still the
 ## The steps (run from the repo root; `S=projects/JOB/color_r1`, `PAL="$(cat $S/pal.txt)"`)
 Start: `python scripts/quick_start.py JOB` (makes the folder and prints these commands with the job name).
 
-1. **Look first.** `scripts/qa/model_look.py`: 8 sides + every hand. People who look at each other: intake with `--overrides {"turn_deg": 0}`.
+1. **Look first, or nothing starts.** Turn the model in Tripo's viewer (back, sides, above, below), then `scripts/qa/model_look.py MESH OUT.jpg --check projects/JOB/model_check.json --people a,b` + close-ups of every hand; fill in the list. Missing hand / arm / bad back = new Tripo run with FRONT + BACK pictures, never a repair (owner 2026-12-23). `quick_start.py` refuses to start until the list is ok. People who look at each other: intake with `--overrides {"turn_deg": 0}`.
 2. **Colours.** Measure the texture's real Lab per part, write `colours.json` (one or more Lab values per colour) and `pal.txt` (`skin=#..,black=#..,white=#..`, order = label number).
 3. **Body:** `scripts/auto/tex_cut.py intake/mesh.npz $S/work/a1.npz $S/colours.json`. Look at 8 sides (`$S/look.py MESH OUT.jpg`).
 4. **What the texture had wrong** (black ear, brown cuff, shadow on a neck, a button):

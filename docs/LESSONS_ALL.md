@@ -281,6 +281,8 @@
 | X6 | Interrupting the main turn kills background agents; a stopped run leaves python children on Windows: kill them before rerunning. | 12-05 | - | - | - |
 | X7 | Auto-review judge = Opus (shortlist, not a gate). Since 12-22 its camera checks that it SEES the spot (28 of 246 test spots were hidden: circles caught there 6/20 -> 18/20). | 12-18, 12-22 | - | `scripts/qa/auto_review.py` | - |
 | X8 | Short plain answers, direct answer first; he is on his phone: end with the question. Never re-ask what a rule answers. | 12-16, 12-20 | "please dont keeping forgeting my request" | - | - |
+| X17 | Arms and hands missing on Tripo's back cannot be repaired nicely: an added arm shows a gap at the sleeve and looks wrong from behind. Check back + every hand in Tripo first; missing = new run with FRONT + BACK pictures. | 12-23 family of 4 glued | "Back is worst from next please check model hands everything in tripo itself" | front-only model, stumps found after printing, two rounds of built arms | `model_look.py --check`, gate in `quick_start.py`, RULES 3.8b |
+| X18 | A glued group is never exactly where the design puts it: a base pocket cut to the shoes then does not fit (girl 4 mm out). Groups glued from parts get a FLAT base top (`flat_top: true`, width = outline + 6 mm). | 12-23 family of 4 | "Don't fits", "Give flat base" | pocket with 0.8 mm room | `projects/family_four_heart/JOB_flat_base.yaml`, measuring from a photo: `base/fit_chk/` |
 
 ## 17. Speed
 | # | Rule | Taught by | Owner's words | Script | Proof |
