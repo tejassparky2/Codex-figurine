@@ -61,24 +61,10 @@ def finish(D, solid, name, g, open_r=.42):
 def boy():
     """his forearm: a hollow end that grips the stub like a connector (open only where dad's body is), a smooth arm, and his OWN other hand mirrored
     (owner 2026-12-22: the open hand copied from dad's was "worst", reverted to this one)"""
-    V, F, L = PARTS['boy']; dg = Grid((-56, -42, -16, -3, 35.5, 60)); o = dg.inside(V, F)
-    C = V[F].mean(1); m = ((C > [-58, -18, 33]) & (C < [-40, 0, 62])).all(1); arm = (L == 0) | ((L == 1) & (C[:, 0] < -43))
-    from scipy.spatial import cKDTree
-    P = dg.pts(); q = P[o]; near = cKDTree(C[m]).query(q, workers=-1)[1]; keep = arm[m][near]; od = np.zeros_like(o); od[o] = keep
-    lab, n = nd.label(od); od = lab == 1 + np.argmax(nd.sum(od, lab, range(1, n + 1))); ds = nd.gaussian_filter(exact(sdf(od), P, V, F, m & arm), 1.3)
-    g = Grid((-37, -3, 3, 27, 55, 79)); Q = g.pts()
-    E = np.array(PRM['E']); c0 = np.array([-50.1, -9.7, 55.]); a, b = np.radians(PRM['yaw']), np.radians(PRM['pitch'])
-    # new -> donor: x' = z0 - z, y' = y0 - y, z' = x - x0 (mirrored left hand, palm on dad's back, thumb up); yaw turns the hand onto the back
-    q = Q - E; x = q[..., 0] * np.cos(a) + q[..., 1] * np.sin(a); y = -q[..., 0] * np.sin(a) + q[..., 1] * np.cos(a); z = q[..., 2]
-    x, z = x * np.cos(b) + z * np.sin(b), -x * np.sin(b) + z * np.cos(b)
-    q = np.stack([c0[0] + z, c0[1] - y, c0[2] - x]); idx = [(q[i] - dg.ax[i][0]) / G for i in range(3)]
-    H = nd.map_coordinates(ds, idx, order=3, mode='nearest'); zd = c0[2] - x                                                    # zd = height on the donor hand (fingers low, forearm high)
-    def back(zz):                                                       # donor slice centre -> new frame, and its mean radius
-        k = int((zz - dg.ax[2][0]) / G); i, j = np.nonzero(od[:, :, k]); c = np.array([dg.ax[0][i].mean(), dg.ax[1][j].mean()]); r = np.sqrt(len(i) * G * G / np.pi)
-        X, Y, Z = c0[2] - zz, c0[1] - c[1], c[0] - c0[0]; X, Z = X * np.cos(b) - Z * np.sin(b), X * np.sin(b) + Z * np.cos(b)
-        return E + [X * np.cos(a) - Y * np.sin(a), X * np.sin(a) + Y * np.cos(a), Z], r
-    a0, a1 = PRM['wz']; w1, r1 = back(a1); w2, r2 = back((a0 + a1) / 2); w3, r3 = back(a0 - .6); print('wrist', w1.round(1), round(r1, 2), w3.round(1), round(r3, 2))
-    T = tube(Q, PRM['path'] + [tuple(w1), tuple(w2), tuple(w3)], PRM['rad'] + [r1, r2, r3]); D = loft(H, T, zd, a0, a1); D = np.where(zd > a1, T, D); D = np.maximum(D, PRM['yend'] - Q[..., 1])
+    import own_hand as H; V, F, L = PARTS['boy']; C = V[F].mean(1); near = ((C > [-58, -18, 33]) & (C < [-40, 0, 62])).all(1); arm = (L == 0) | ((L == 1) & (C[:, 0] < -43)); h = H.Hand(V, F, arm, near, (-56, -42, -16, -3, 34.5, 58), PRM['view'], True, PRM['c0'])
+    g = Grid((-37, -3, 3, 27, 55, 79)); Q = g.pts(); _, ys, back = H.cloth(g, *PARTS['dad'][:2]); h.seat(PRM['E'], PRM['tilt'], back, PRM['height'], PRM['rng']); Hf, zd = h.field(Q, ys, PRM['hmin'], np.where((Q[:, 0, :, 0] > PRM['tip'][0]) & (Q[:, 0, :, 2] > PRM['tip'][1]), .82, .6)); a0, a1 = PRM['wz']
+    (w1, r1), (w2, r2), (w3, r3) = h.at(a1), h.at((a0 + a1) / 2), h.at(a0 - .6); print('wrist', np.round(w1, 1), round(r1, 2), np.round(w3, 1), round(r3, 2))
+    T = tube(Q, PRM['path'] + [w1, w2, w3], PRM['rad'] + [r1, r2, r3]); D = np.where(zd > a1, T, loft(Hf, T, zd, a0, a1)); D = soften(soften(D, Q, w1, *PRM['soft']), Q, w1, *PRM['soft']); D = np.maximum(D, PRM['yend'] - Q[..., 1])
     solid = np.zeros(g.shape, bool)
     for n in ('boy', 'dad'): solid |= g.inside(*PARTS[n][:2])
     finish(D, solid, 'boy_arm', g)
@@ -86,7 +72,7 @@ def mom():
     g = Grid((-2, 24, 8, 34, 62, 90)); Q = g.pts(); solid = np.zeros(g.shape, bool)
     for n in ('mom', 'dad'): solid |= g.inside(*PARTS[n][:2])
     finish(tube(Q, PRM['mpath'], PRM['mrad']), solid, 'mom_elbow', g)
-PRM = dict(E=[-24.5, 18.2, 64.5], yaw=-6., pitch=6., wz=(43.6, 46.2), yend=6.2, path=[(-31.0, 7.6, 67.1), (-30.0, 12.1, 65.8), (-26.8, 16.8, 64.4), (-22.0, 18.4, 64.6)], rad=[4.35, 4.25, 3.6, 3.2], k=.8,
+PRM = dict(tip=(-12.2, 66.4), c0=[-49.5, -9.7, 42.], view=8, E=(-13.6, 65.8), tilt=-6., height=([35.5, 37, 40, 43, 46], [1.4, 2.2, 2.8, 3.6, 4.4]), rng=(35.5, 45), hmin=1.0, wz=(43.8, 46.4), soft=(2.8, 9), yend=6.2, path=[(-31.0, 7.6, 67.1), (-30.0, 12.1, 65.8), (-26.8, 16.8, 64.4), (-22.0, 18.0, 64.6)], rad=[4.35, 4.25, 3.6, 3.15],
            mpath=[(7.2, 23.5, 80.), (10.8, 25., 76.8), (15.5, 23.9, 73.2), (14.7, 19.8, 70.6)], mrad=[4.8, 4.85, 4.95, 4.2])
 if __name__ == '__main__':
     w = sys.argv[1:] or ['boy', 'mom']; [globals()[k]() for k in w]

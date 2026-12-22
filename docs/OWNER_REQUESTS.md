@@ -844,3 +844,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-22 (speed): "Whats taking so long use speed tools", "Use cpu gpu all no other agents running" -> GPU + parallel steps by default when he says nothing else runs.
 - 2026-12-22 (scarf lady v19 face): "clean up these three spots first and circled one too" -> v20 sent.
 - 2026-12-22 (family of 4): "Even mom's same like this" (picture of the first new-arm version) -> mom's hand reverted to her own turned hand; then 4 circles "Fix it smooth it" -> elbow and both wrists smoothed, `Family4-arms-smooth.jpg` sent.
+- 2026-12-22 ~12:30 (family of 4): "Why mom has only 3 fingers and there are color leaks" -> both hands re-laid with 4 fingers + thumb showing, picture sent, waiting for his OK.
+- 2026-12-22 ~12:45: "Clear disk it's low delete all old already printed unwanted things" (disk had 0.3 GB free). Lossless packing of the scarf rounds first (20 GB free, nothing lost); exact list of slicer output of finished orders + old logs made (584 files, 18.2 GB, `projects/_cleanup/`), deletion waits for his yes.
