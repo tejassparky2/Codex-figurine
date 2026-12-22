@@ -24,6 +24,9 @@ step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured spee
 | **every new model, start to pictures** | `docs/FAST_COLOUR_METHOD.md`, started with `scripts/quick_start.py JOB` |
 | thin light rim along hair / beard / brows / beads, raw jagged borders | `scripts/auto/edge_finish.py` (LAST step, after the review; specks, smooth cut, 0.10 mm over the fold), then `scripts/qa/before_after.py` |
 | "one last check, all angles, zoomed" before a print file | `scripts/qa/zoom_sweep.py MESH OUTDIR --pal` (16 views, gap-free tiles, place in mm on each) and LOOK at every sheet |
+| the spots the eye lets pass (owner 2026-12-23 "Why this didn't got catched?") | `scripts/qa/off_fold.py MESH.npz --pal ..` BEFORE every print file: list of colour edges that are not on a sculpted fold + tiny patches; repair or answer EVERY row |
+| 3MF over 30 MiB | `scripts/zip_tight.py IN OUT`, then verify_3mf on OUT |
+| disk full | `scripts/clean_printed.py` = exact list of printed jobs' files; `--delete LIST --yes` only after his yes |
 | a colour must change at a height so 4 heads are enough (beads, buttons) | `scripts/auto/height_recolour.py IN OUT --pal --rule "brown>black:69.28-200"`: cuts the mesh exactly on a layer line (n x 0.16 when upright), closed mesh; then `export_paint.py --to-slot` + `--pause` on the next layer |
 | painted part -> READY file | `[PART=Name-U1.3mf] scripts/print_chain.sh WORKDIR OUT.3mf TILT "Z:HEAD ..."` (template, tilt, pauses, easy supports, tower left, verify, one slice, plate map, line check, supports on the model); then `qa/readback.py`, `qa/float_check.py`, `fragile_gate.py --slice --gcode-dir` |
 | new website order without a job | `scripts/publish_file.py link JOB "Name" --order N --size MM`, then `set` |

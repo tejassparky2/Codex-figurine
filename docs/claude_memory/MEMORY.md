@@ -71,7 +71,7 @@
 - [Chibi neck: solid band](chibi-neck-solid.md) — elf neck snapped 2026-12-12: measure neck, widen hidden, solid infill band + easy supports on every big-head figure
 - [Paint fix = patch READY in place](paint-fix-patch-ready.md) — colour-only fixes: repaint triangles in the READY 3MF + one check_ready, never re-export (owner 2026-12-12)
 - [U1 maintenance by print hours](u1-maintenance-by-print-hours.md) — log every print the owner reports in scripts/print_hours.py; remind at 300/1000/1500 print h (owner 2026-12-12)
-- [No open rows before sending](no-open-rows-before-sending.md) — never READY/send while the report has OPEN faults; every round ends with the whole-body B4 sweep (owner 2026-12-14, couple collar/stole leaks shipped)
+- [No open rows before sending](no-open-rows-before-sending.md) — never READY/send while the report has OPEN faults; every round ends with the whole-body B4 sweep (owner 2026-12-14, couple collar/stole leaks shipped); 2026-12-23: also scripts/qa/off_fold.py on every figure, never pass a seen spot as too small
 - [One GPU job at a time](one-gpu-job-at-a-time.md) — ONE AI upscale at a time (two 4x runs froze the PC 2026-12-14); scripts/upscale_art.py is tiled + locked
 - [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before changing anything else (owner 2026-12-14, earrings changed with the nath)
 - [Clay is the target](clay-is-the-target.md) — ART decides WHICH colour each sculpted part gets, CLAY decides every edge (owner 2026-12-14 twice); score vs clay, art IoU info only
@@ -80,7 +80,7 @@
 - [Simple 3-step default](simple-3-step-default.md) — owner 2026-12-14 "Yes": docs/SIMPLE_DEFAULT.md: body 1 pass, face 1 pass with fixed proven scripts, 1 render round, READY; ~3-4 h
 - [Spool = measured match to photo](spool-match-photo-measured.md) — pick spools by ΔE to the customer photo + show the table before approval; never by name (Grass Green cost a 2 h groom print, 2026-12-14)
 - [Reusable scripts first](reusable-scripts-first.md) — owner 2026-12-14: no new per-model scripts unless strong need; extend wrong_colour/auto_colour/glue_fit/pin_holes; every owner circle -> detector class
-- [Keep all rounds for training](keep-all-rounds-for-training.md) — owner 2026-12-14: never delete old/rejected rounds, painted files, GLBs; they are ML training data; archive, ask before cleanup
+- [Printed jobs may be deleted](keep-all-rounds-for-training.md) — owner 2026-12-23: no ML training; scripts/clean_printed.py lists, delete only after his yes; keep tools, lessons, last print files, Tripo originals
 - [vast.ai GPU rental](vast-ai-gpu-rental.md) — owner account, $8.33 credit (2026-12-14); stages 2/4 only, estimate + OK first, Secure Cloud for customer data, destroy after
 - [Regions + edges are the goal](regions-and-edges-are-the-goal.md) — owner 2026-12-15: colour identity/spool does not matter; colours stay in their region, clean non-jagged edges, face first (lashes, brows, hairline, teeth)
 - [Pack meshes after rounds](pack-meshes-after-rounds.md) — run scripts/npz_store.py pack on the job after every round (lossless dedup, np.load auto-restores); disk hit 99 % on 2026-12-15

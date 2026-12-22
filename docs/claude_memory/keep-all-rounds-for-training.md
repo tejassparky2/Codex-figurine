@@ -1,23 +1,18 @@
 ---
 name: keep-all-rounds-for-training
-description: owner 2026-12-14 - never delete old rounds/models (rejected ones too); they are ML training data; archive instead of delete
+description: REPLACED 2026-12-23 - owner: no ML training, printed jobs' models may go; keep tools, lessons, last print file, Tripo originals
 metadata:
   node_type: memory
   type: feedback
-  originSessionId: 5fae27c3-ba11-4497-b57c-ccb48bc875c2
-  modified: 2026-12-14T16:52:44.388Z
 ---
 
-On 2026-12-14 the owner said: "We should have kept old model so we could train our ml strong with all models".
+On 2026-12-23 the owner said: "I think we don't do any ml training or anything so delete all already printed models but keep all tools lessons and things we need for future models". This replaces the 2026-12-14 rule (never delete old rounds, they are training data).
 
-Disk cleanups had deleted the rejected rounds of the family 70th (only r15 survives), so the 140 family circles have no "before" meshes. The earlier Narasimha job's models are gone too.
-
-**Why:** every rejected round, together with the owner's circles and the fixed round after it, is labelled training data for the ML colour model and the fault ranker (`scripts/ml/`). Once deleted, it is gone.
+**Why:** the 454 GB disk keeps filling up (8.5 GB free that night) and the ML training never happened.
 
 **How to apply:**
-- Never delete npz/3MF rounds, owner-painted files or Tripo GLBs.
-- When disk is short, move them to an archive drive or folder. Record the move in `docs/DATA_MANIFEST.md` (`scripts/data_manifest.py`).
-- Before any cleanup, ask the owner. Keep at least: each round the owner reviewed, his circles, his painted files, and the printed READY files.
-- External training data (MakerWorld painted 3MFs, Objaverse) only with the owner's OK. MakerWorld needs a login and has terms of use, so the owner downloads from it, not a script.
+- After a job is PRINTED, its working meshes, packed meshes and slices may go: `scripts/clean_printed.py` writes the exact list; `--delete LIST --yes` only after his yes to that list.
+- Always stays: scripts, notes, lessons, pictures, art, customer input, Tripo originals (paid), the newest print file of every piece (for a reprint), and the meshes that tools and tests name.
+- Jobs not printed yet keep everything.
 
-Related: [[reusable-scripts-first]], [[measure-colour-rounds]], [[glb-often-printable-skip-convert]].
+Related: [[pack-meshes-after-rounds]], [[no-open-rows-before-sending]].
