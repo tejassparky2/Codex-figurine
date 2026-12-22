@@ -35,12 +35,16 @@ for lo_, hi_, ang, on_logo in ((14, 34, 145.3, True), (20, 60, 30.1, False)):   
             if (c - under).area() < .02 and (not on_logo or (c - red2).area() < .05) and (best is None or r > best[0]): best = (r, x, y)
     if best: found.append(best); posts = posts + circ(1.2, best[1], best[2], 48)
 print("hidden posts (r, x, y):", [tuple(round(float(q), 1) for q in b) for b in found])
+HANDS_ON = True      # hands printed on the clock (owner 2026-12-23 "Can't the hand directly print on clock why seperate?"): solid down to the dial, no support, nothing to glue
+def on_dial(Up, Lo, G, h, e, r): piv = K([(1062, 611)], h)[0]; Up, Lo, G = (K(q, h) - piv for q in (Up, Lo, G)); return roof(Up, Lo, G, ZD, ZD + e, ZD + r)
+fixed = on_dial([(508,227),(800,372),(1050,502),(1205,618),(1250,711)], [(508,228),(700,386),(960,600),(1060,645),(1250,712)], [(507,227.5),(760,380),(1005,556),(1085,618),(1250,711.5)], .075, 2.72, 3.68) + on_dial([(2084,18),(1700,214),(1180,478),(1040,535),(1000,588),(912,706)], [(2084,20),(1700,264),(1212,606),(1150,655),(1030,684),(912,707)], [(2084,19),(1700,238),(1170,536),(1085,592),(1020,634),(912,706.5)], .115, 3.04, 4.16) + ext(circ(5.4, n=96), ZD, ZD + 4.16) + M.batch_hull([ext(circ(5.4, n=96), ZD + 4.15, ZD + 4.16), ext(circ(4.9, n=96), ZD + 4.63, ZD + 4.64)])
 boss = ext(circ(4.2, n=96), ZD - .3, ZH) + ext(CS.square((SQ, SQ), True), ZD - .3, ZH + 1.7)
 black = ext(black2, ZD, ZD + HF) + ext(circ(7.9, n=128), ZD, ZD + HF) + (blade - ext(circ(200), ZD - 9, ZD)) + lip1 - ext(circ(4.2, n=96), ZD - .3, 99)
+if HANDS_ON: black = black + (ext(circ(4.3, n=96), ZD, ZD + HF)) - fixed
 logo1 = ext(red2, ZD, ZD + HL) + ext(redt2, ZD, ZD + HF)
 red = union([body, r_in, r_b1 - lip1, r_b2, accent1]) - white - black
-red = red + (logo1 - black) + (ext(posts, ZD, ZH)) + boss - (black - boss)
-white = white - boss
+if HANDS_ON: red = red + (logo1 - black) + fixed
+else: red = red + (logo1 - black) + (ext(posts, ZD, ZH)) + boss - (black - boss); white = white - boss
 bits = lambda x: sorted((round(k.volume(), 2) for k in x.decompose()), reverse=True)
 
 if __name__ == "__main__":
@@ -51,8 +55,8 @@ if __name__ == "__main__":
     def arr(x): q = x.to_mesh(); return np.array(q.vert_properties[:, :3], np.float64), np.array(q.tri_verts, np.int32)
     for n, x in (("clock_white", white), ("clock_black", black), ("clock_red", red)): v, f = arr(x); np.savez(f"{H}/one/{n}.npz", v=v - [0, 0, Z0], f=f, l=np.zeros(len(f), np.int8))
     v, f = arr(hands); np.savez(H + "/one/hands.npz", v=v, f=f, l=np.zeros(len(f), np.int8))
-    hz_ = hands.translate((0, 0, ZH)); print("hands: overlap with the clock", round((hz_ ^ whole).volume(), 3), " gap to logo/letters", round(hz_.min_gap(whole - boss - ext(posts, ZD, 99), 5), 2), "mm, to the clear disc", round(ZG - hz_.bounding_box()[5], 2), "mm")
+    hz_ = fixed if HANDS_ON else hands.translate((0, 0, ZH)); print("hands (volume shared with the clock = printed on it): overlap with the clock", round((hz_ ^ whole).volume(), 3), " gap to logo/letters", round(hz_.min_gap(whole - boss - ext(posts, ZD, 99), 5), 2), "mm, to the clear disc", round(ZG - hz_.bounding_box()[5], 2), "mm")
     import sys; sys.path.insert(0, H); from shade import sharp
     V, F, L, o = [], [], [], 0
-    for x, c in ((white, WHITE), (black, BLACK), (red, RED), (hz_, RED)): v, f = sharp(*arr(x)); V.append(v); F.append(f + o); L.append(np.full(len(f), c, np.int8)); o += len(v)
+    for x, c in ((white, WHITE), (black, BLACK), (red, RED)) + (() if HANDS_ON else ((hz_, RED),)): v, f = sharp(*arr(x)); V.append(v); F.append(f + o); L.append(np.full(len(f), c, np.int8)); o += len(v)
     v = np.vstack(V); np.savez(H + "/clock_assembled.npz", v=np.c_[v[:, 0], -v[:, 2], v[:, 1] + 100], f=np.vstack(F), l=np.concatenate(L)); print(f"{time.time() - T0:.0f} s")

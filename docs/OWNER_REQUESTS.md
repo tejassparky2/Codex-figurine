@@ -899,3 +899,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 02:54 owner (clock open in Bambu): "that clock hand fits perfetly?" -> measured on the print lines: 0.14 mm a side, yes; told him it goes on 4 ways and which is right.
 - 2026-12-23 02:55 owner (clock from the side in Bambu): "and dont need this much space no clock module goes it just a show piece why so much space" -> red body 34.4 -> 12 mm, v5-thin 14 h 05 + stand v2-thin, sent.
 - 2026-12-23 ~03:03 owner (clock): "Well making gird won't add much time but gives some strength" -> his choice of Grid infill kept; sliced to compare with Cross Hatch.
+- 2026-12-23 ~03:05 owner (clock): "Can't the hand directly print on clock why seperate?" -> yes: v6, hands printed solid on the dial, nothing to glue, 13 h 37, sent.

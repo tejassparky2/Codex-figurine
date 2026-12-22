@@ -62,3 +62,6 @@ Pin 3.61 mm, pocket 3.88-3.90 mm = about 0.14 mm a side; pin 1.7 mm high, pocket
 - `AeternumClock-200mm-A1-v5-thin.3mf`: red body 12 mm instead of 34.4 (whole clock 26.8 instead of 49.2 mm), 14 h 05, White 130 / Black 10 / Red 169 g. `onepiece.py RED_H`; no `low=` range any more. Front, hands and colours unchanged; all checks PASS again.
 - `AeternumClock-Stand-A1-v2-thin.3mf`: hooks 21.7 mm further back to match, 2 h 09, Black 49 g; the clock sits 3 mm over the table, balls 1 mm in front, tips past 34 deg back / 24 deg forward (simulated). The first stand (v1) is too deep for the thin clock.
 - My miss: when he said "show piece" I kept the depth that was only there for a movement.
+
+### v6 ONE PIECE (2026-12-23 ~03:10, owner: "Can't the hand directly print on clock why seperate?"): the clock file to print
+`AeternumClock-200mm-A1-v6-onepiece.3mf`: hands solid down to the dial (`onepiece.py HANDS_ON`), 3.0-4.6 mm high against 1.6 mm for the logo, no supports, nothing to glue; thin body as v5; Grid infill (his choice; Cross Hatch was 27 min slower). 13 h 37, White 129 / Black 10 / Red 170 g. All checks PASS. Stand: `AeternumClock-Stand-A1-v2-thin.3mf`.
