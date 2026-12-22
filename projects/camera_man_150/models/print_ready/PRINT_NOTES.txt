@@ -18,3 +18,4 @@ left 0.96 -> 1.68 mm, right 1.01 -> 1.73 mm, joined to the head 35-36 %). Slicer
 FRAGILE GATE v5: right lens PASS; left lens joined 74 %, free span 7.5 mm, free section 12.0 mm2 (was 2.05), only ONE point 1.49 mm2 < 1.5 floor
 (left arm at y -10 and the back of the left outer rim side). v6 (left arm 2.0 mm + rim back) put a grey block inside the left lens -> rejected.
 Fragile history: v1 0.78 / 0.82 mm2 thinnest, joined 54 / 60 % -> v5 right PASS, left 1.49 mm2.
+BASE (2026-12-22)  CameraMan-Base-NM-A1.3mf   Bambu A1, 55 x 65 x 15 mm + plaque 34.7 x 13.9 mm, text "NM" = the website base text of order 51.  52 min, Black 20.1 g, White 1.6 g, warning empty.  Feet drop into the 1 mm pocket, no contact with the walls.

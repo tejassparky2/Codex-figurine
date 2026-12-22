@@ -136,6 +136,22 @@
   "family-4/mom-reprint": {
    "printer": "U1",
    "file": "projects/family_four_heart/models/print_ready/Family4-Mom-150mm-U1-tilt45-READY-v9-newarm.3mf"
+  },
+  "scarf-lady/lady": {
+   "printer": "U1",
+   "file": "projects/scarf_lady_labrador/models/print_ready/ScarfLady-Lady-150mm-U1-upright-READY-v1.3mf"
+  },
+  "scarf-lady/dog": {
+   "printer": "U1",
+   "file": "projects/scarf_lady_labrador/models/print_ready/ScarfLady-Dog-150mm-U1-tilt45-READY-v1.3mf"
+  },
+  "scarf-lady/base": {
+   "printer": "A1",
+   "file": "projects/scarf_lady_labrador/models/print_ready/ScarfLady-Base-HappyBirthdayMama-A1.3mf"
+  },
+  "camera-man/base": {
+   "printer": "A1",
+   "file": "projects/camera_man_150/models/print_ready/CameraMan-Base-NM-A1.3mf"
   }
  }
 }

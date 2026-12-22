@@ -118,6 +118,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Bare / spilled strip between a paint edge and the clay fold, with repair | `scripts/qa/bare_edge.py` | family of 4 2026-12-17 (found the owner's circle: 1.09 -> 0 mm2) | MUST, every head, every round (PROVEN B1c) |
 | One colour edge that must sit in a sculpted fold (cuff, neck, tooth, lash corner, mouth lining) | `scripts/fold_pick.py IN OUT VIEW.npz "panel r=3 b=0.3 1@px,py;.. 6@px,py;.."` on a zoom made by `projects/scarf_lady_labrador/split8/zoom.py` | scarf lady 2026-12-22 (about 20 spots, each right in 1-2 tries) | after bare_edge --fix, for what it leaves |
 | Where would a mug / arm / neck snap, and how thick is it there | `scripts/qa/weakest_cut.py MESH "name:ax,ay,az,r:bx,by,bz,r:box"` | scarf lady 2026-12-22 | when fragile_gate flags a big feature |
+| Orca says "Potentially lost branch": does anything print on air? | `scripts/qa/float_check.py plate_1.gcode` | scarf lady + dog 2026-12-22 | whenever check_ready prints that WARN |
 | New website order -> size, base text, dates, approved render | `scripts/pull_orders.py` | orders 50, 52, 53 (2026-12-22) | MUST, first step of every order |
 | Clock time of each pause, corrected with real prints | `scripts/pause_time.py` (`--at LAYER HH:MM`) | saint 2026-12-17 (1 print) | MUST for every pause time told to the owner or the website |
 | Leak check before a print file (clay beside paint, all heads, above + below, body) | `scripts/qa/leak_sheet.py` | three men 2026-12-17 | MUST, every print file (RULES 6.6b) |

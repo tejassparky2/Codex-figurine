@@ -1,0 +1,12 @@
+SCARF LADY + MUFFIN, 150 mm, order 50 (ship Sat 26 Dec), files of 2026-12-22, white mug (owner: "yes make print files, white mug")
+DOG   ScarfLady-Dog-150mm-U1-tilt45-READY-v1.3mf   U1, tilted -45, 9 h 32, 140 g, NO pause.  Light Beige, Black, Pure White, Pink.
+LADY  ScarfLady-Lady-150mm-U1-upright-READY-v1.3mf  U1, upright (no 4-colour plan exists at -45), 16 h 09, 210 g, 4 pauses.  Start: Light Beige, Black, Royal Blue, Yellow.
+      layer 178  3 h 28 after the start   Light Beige out, Simply Silver in
+      layer 387  7 h 12                   Black out, Apricot in
+      layer 570 10 h 45                   Simply Silver out, Pure White in
+      layer 601 11 h 24                   Yellow out, Black in
+BASE  ScarfLady-Base-HappyBirthdayMama-A1.3mf   Bambu A1, 185 x 130 x 15 mm, 3 h 28, Black, White, Red.
+ORDER ON THE U1: dog first, then lady = only Pure White out / Royal Blue in, Pink out / Yellow in between them.
+GLUE (super glue gel): plaque into the base; dry-fit; dog's mouth onto the biscuit from the side; then both down into the base pockets together.
+CHECKS: verify 1/1 x3, check_ready PASS x2, colours read back 0.00 mm2 wrong x2, line check PASS x2, no part starts in mid-air (float_check; 2 hidden hair tips land on what is 0.5-1 mm below),
+      supports: none on the front of her face (under the chin, hair, hands, mug); dog only under the chin and ear edges.  A1 warning empty.  Not opened by hand in Orca, nothing printed yet.

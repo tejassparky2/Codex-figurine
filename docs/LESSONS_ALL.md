@@ -176,7 +176,7 @@
 | O5 | Stuck supports: top Z 0.2 rounds to one layer on ~13 % of contact; 0.28 + spacing 0.5 is NOT proven; he declined the test piece: do not offer it again; keep the current settings. | KUR chin 12-18 | "The stubborn supports like this sticks hard" | `scripts/qa/support_gap.py` | - |
 | O6 | Match HIS tilt (from his screenshot or G-code: match each head's Z range within ~0.3 mm); pause windows hold only at the exact rotation; a turn baked into the 3MF means `--turn 0` at READY. | bust 12-11; F70 grandpa -43.6/11.0 | "not tilited as i showed you in scrennshot" | `scripts/verify_gcode.py --detect` | - |
 | O7 | Props don't inherit the figure tilt: scan flat poses. A strength fill that would show through a slit becomes a support blocker instead. | ELF wand 12-11; KFS hem 12-15 | - | `projects/anime_elf_staff/work/tools/a21_flat_scan.py` | - |
-| O8 | Check "potentially lost branch" warnings; cut supports with flush cutters, never twist. | FDS, F70 | - | `scripts/check_ready.py` (warns) | - |
+| O8 | Check "potentially lost branch" warnings; cut supports with flush cutters, never twist. | FDS, F70 | - | `scripts/check_ready.py` (warns), then `scripts/qa/float_check.py` on the slice | - |
 
 ## 9. Pauses and alarms
 | # | Rule | Taught by | Owner's words | Script | Proof |
