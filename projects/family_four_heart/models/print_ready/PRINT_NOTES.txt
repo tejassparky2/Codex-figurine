@@ -1,10 +1,19 @@
-*** v8 (2026-12-22): owner: "Make sure it glues perfectly and strong enough to survive shipping".  USE THESE, v7 mom + BoyArm v1 are in old/ (never printed).
+*** v9 (2026-12-22, 17:00): owner: "I will use super gel to glue make sure everything glues perfectly and has space to glue", "Let it have few space to hit glues strong thin parts struggles i think", "I always use super glue or super gel never epoxy".  USE THESE TWO.
+    Family4-Mom-150mm-U1-tilt45-READY-v9-newarm.3mf   8 h 09, 98.7 g.  Start: Pure White, Apricot, Red, Black.  Layer 126 (1 h 16) Pure White out, Matte Beige in; layer 360 (4 h 40) Red out, Pure White in.
+    Family4-BoyArm-x2-U1-READY-v3.3mf   23 min, 2.5 g, all Apricot, two copies.
+    GAPS set for super glue / gel (middle gap): mom-dad 0.17, girl-mom 0.20, boy-dad 0.18 (both printed), boy's arm on dad 0.27, on him 0.26.  family_70th, which glued well, measured with the same tool: 0.14-0.27.
+    POCKETS for glue, 0.3 mm deep, hidden: 3 under mom's hand (none on her wrist), 35 on her other glue faces, 7 under the boy's hand and arm + 2 in the hollow end.  Wrist strength unchanged (36 N).
+    ASSEMBLY SIMULATED in order with +-0.1 mm print error (assembly_sim.py), PASS: 1 girl onto mom from her front right side; 2 boy onto dad from the left, under dad's arm; 3 mom + girl onto dad from behind right; 4 boy's arm straight on from behind, last.  Then the feet into the base.
+    PRINTED LINES of the slice against the neighbours (printed_fit.py): boy's arm 0.24-0.26 mm room, 0 % touching; mom 0.17 mm, only ~1 mm marks at sharp corners (measuring error, her wall is on the model there).
+    Look from outside: 0.000 % of the pixels changed in 4 views, 0.08 % in one.  verify + check_ready PASS x2, glue_fit PASS on all pairs.  Fragile gate mom: bag strap flagged as before (0.6 mm free).
+    Not tested: a real glued and dropped piece.
+
+v8 (2026-12-22, replaced by v9, now in old/, never printed): owner: "Make sure it glues perfectly and strong enough to survive shipping".
     Family4-Mom-150mm-U1-tilt45-READY-v8-newarm.3mf   8 h 07, 98.6 g.  Same colours and pauses: layer 126 (1 h 16) Pure White out, Matte Beige in; layer 360 (4 h 39) Red out, Pure White in.
     Family4-BoyArm-x2-U1-READY-v2.3mf   23 min, 2.5 g, all Apricot, two copies.
     Changed, hidden from view (<= 0.03 % of the pixels from behind): the air behind both wrists is filled up to dad's back (more glue + thicker wrist: mom 17 -> 22 mm2, 25 -> 35 N on the fingertips);
       mom's whole arm is solid inside (box, no wall change); 0.35 mm glue room over the support marks on dad's back, 0.30 on the boy's stub.
     GLUE AREA (gap <= 0.5 mm) / safety against a 100 g parcel shock at 3 MPa: mom-dad 538 mm2 / 40x, boy-dad 451 / 69x, girl-mom 719 / 155x, boy's arm 76 on him + 100 on dad / > 490x, all feet on the base 985 mm2.
-    GLUE: clear 2-part epoxy (5 min), not thin instant glue: the gaps are 0.17-0.39 mm and instant glue leaves white marks on black and brown.
     ORDER: dry-fit all -> girl to mom -> boy to dad -> mom to dad -> boy's arm LAST, pushed straight on from behind -> feet into the base.
     Checks: verify + check_ready PASS x2, line_check PASS, paint read back 0.00 mm2 wrong, way in dad 30 / girl 2 free ways, glue_fit PASS on all 10 pairs, boy's arm straight back 0 hits.
       Fragile gate mom: 8 of 9 thin parts ok; flagged: the bag strap behind her (0.6 mm free, 98 % joined), same shape as the printed v3 which survived.

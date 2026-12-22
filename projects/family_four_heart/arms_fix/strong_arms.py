@@ -1,6 +1,6 @@
 """strong_arms.py mom|boy : hidden strength + glue room for the two new arms (owner 2026-12-22: "glues perfectly and strong enough to survive shipping")
  1 the air between the wrist and dad's back is filled from behind the wrist (inside its silhouette, INSET mm in, so nobody sees it): thicker wrist + more glue surface
- 2 room to the printed parts: .35 mm over dad's back (support scars there), .30 mm on the boy's stub (scarred too), .22 at the lip
+ 2 room to the printed parts: super glue gel (rated to .25 mm): .22 mm over dad's back, .30 only on his support marks; .22-.30 on the boy's stub (scarred)
  3 boy: the lip of the hollow end thinner than .5 mm is cut off (the stub behind it has the same skin colour)
  Way in from behind stays free: whatever would have to pass through a printed part is cut.   mom4.npz -> mom5.npz, boy_arm.npz -> boy_arm2.npz"""
 import sys, numpy as np, manifold3d as m3, arm_pieces as A
@@ -21,13 +21,15 @@ if who == 'mom': arm &= (Y > 12)
 sil = arm.any(1); ylo = np.where(sil, g.ax[1][np.argmax(arm, 1)], 99.).astype('f4'); yhi = np.where(sil, g.ax[1][-1] - np.argmax(arm[:, ::-1], 1) * G, -99.).astype('f4')
 ins = (nd.distance_transform_edt(sil) * G).astype('f4'); gap = ylo - dtop; ok = sil & (gap < CF['deep']) & (gap > .2)
 xx = g.ax[0][:, None]; w = np.clip((CF['x'][1] - xx) / CF['ramp'], 0, 1) if who == 'mom' else np.clip((xx - CF['x'][0]) / CF['ramp'], 0, 1); w = (w * w * (3 - 2 * w)).astype('f4')      # fades out towards the elbow
-low = np.maximum(dtop + .35, np.where(ylo < 90, ylo, 0) - CF['deep'] * w); idx = ni.distance_transform_edt(~sil, return_distances=False, return_indices=True); low = low[tuple(idx)]; low = nd.gaussian_filter(low, 4).astype('f4'); low = np.maximum(low, nd.gaussian_filter(np.where(dtop > 0, dtop, 0) + .35, 1.5))
+low = np.maximum(dtop + .2, np.where(ylo < 90, ylo, 0) - CF['deep'] * w); idx = ni.distance_transform_edt(~sil, return_distances=False, return_indices=True); low = low[tuple(idx)]; low = nd.gaussian_filter(low, 4).astype('f4'); low = np.maximum(low, nd.gaussian_filter(np.where(dtop > 0, dtop, 0) + .2, 1.5))
 mid = np.where(sil, (np.where(ylo < 90, ylo, 0) + np.where(yhi > 0, yhi, 0)) / 2, 0)[tuple(idx)]; mid = nd.gaussian_filter(mid.astype('f4'), 3)
 side = nd.gaussian_filter((CF['inset'] - ins).astype('f4'), 1.5); xr = np.maximum(CF['x'][0] - xx, xx - CF['x'][1]).astype('f4')
 Ff = np.maximum(np.maximum(low[:, None, :] - Y, Y - mid[:, None, :]), np.maximum(side, xr)[:, None, :]); Ff = nd.gaussian_filter(Ff.astype('f4'), 1.2)
 fill = Ff < 0; print('fill new volume %.1f mm3'%((fill & ~o).sum() * G ** 3))
 # 2 room
-room = np.where(D['dad'] - .35 < 0, D['dad'] - .35, np.minimum(D['dad'] - .35, 5)).astype('f4')
+ds = np.load(A.J / 'hit_dad.npy'); dc = A.PARTS['dad'][0][A.PARTS['dad'][1][ds]].mean(1); q = g.pts(); near = D['dad'] < 1; sc = np.full(near.shape, 9., 'f4'); sc[near] = cKDTree(dc).query(q[near], workers=-1)[0]; del q
+CL = (.18 + .08 * np.clip(1.6 - sc, 0, 1)).astype('f4'); CL = nd.gaussian_filter(CL, 3)      # + .04 of the voxel step = .22 / .30 real
+room = (D['dad'] - CL).astype('f4')
 if who == 'mom': room = np.where((X < CF['x'][1] + 1) & (Y > 11.5), room, .5)       # only under the hand and wrist: her glue faces with dad stay as printed and fitted
 if who == 'boy':
     vis = nd.distance_transform_edt(o | P['boy'] | P['dad']) * G; c = .22 + .08 * np.clip((vis - .5) / .8, 0, 1); room = np.minimum(room, D['boy'] - c)

@@ -33,7 +33,7 @@ GLUING (picture: color_v3/renders/tseg2_assembly.jpg)
     should close by hand.  If not, look for a support scar on the glue face; do not force it.
  3. Dry-fit the pot with pin D: it goes in last, down and inward along the pin.
  4. Take apart.  Thin layer of glue on the saint's back only, 2 mm away from the visible edge.  Push straight back, hold.
-    Suggestion, not tested on this model: gel super glue, press 1-2 min, rubber bands 30 min; or 5-min epoxy if you want time to adjust.
+    Suggestion, not tested on this model: gel super glue, press 1-2 min, rubber bands 30 min.
     The glue's own label decides the times.  Leave it 24 h before shipping.
  5. Glue the pot the same way.  Turn it until its edge meets the cloth: it can turn about 1 degree on its pin (0.2 mm at the edge).
 
@@ -43,9 +43,9 @@ NOT CLEAN: the job gate (fig.py gate) said FAIL on these parts, see NOTES_v3 "ts
 
 GLUE TEST 2026-12-16 (owner: "Make sure it glues perfectly simulate it"): new saint + pot files; the SEAT file is unchanged and stays valid.
  The hidden back of the saint and pot now has 0.3 mm of room (was 0.12) so sagging over the supports does not hold the joint open; the visible edge is still tight (0.03 mm).
- Dry-fit first.  If a line stays open, sand or scrape the thin strip just inside the edge, mainly under his lap where he sits on the seat.  Use gel super glue or epoxy: it fills the 0.3 mm.
+ Dry-fit first.  If a line stays open, sand or scrape the thin strip just inside the edge, mainly under his lap where he sits on the seat.  Use gel super glue.3 mm.
  Fragile gate on this saint says FAIL for one spot ("5 support touches trapped", his left hem tip): checked by hand, the support there is open to the back and below; the hem tip is the same shape as in the file that passed.
 
-PINS OR PLAIN GLUE (2026-12-16): glue the saint like the family of 6 (shaped joint + 5-min epoxy); pins A, B, C are optional.  Simulated play when closed: 0.07 mm with or without them.
+PINS OR PLAIN GLUE (2026-12-16): glue the saint like the family of 6 (shaped joint + super glue gel); pins A, B, C are optional.  Simulated play when closed: 0.07 mm with or without them.
  Use pin D for the pot: up-play 0.42 mm without, 0.19 mm with it.  Holes are hidden, no new files needed.
 POT ON THE A1 (owner 2026-12-17: "Saint pot goes on A1"): print Pot-A1-upright-glue-READY.3mf, Bambu A1, Silk Gold, 0.16 mm, easy tree supports, 22 min, 1.3 g, no pause.  Same mesh and size as the U1 file; Bambu slice Success, warning empty.  Not printed yet.

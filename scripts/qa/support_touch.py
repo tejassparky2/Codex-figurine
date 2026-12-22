@@ -3,7 +3,7 @@ support_touch.py MODEL.npz(v,f,l upright) plate_1.gcode TILT_X [--names a,b,..] 
 touch = mesh area (mm2) whose outside (0.05-0.45 mm along the normal) holds a 'Support interface' line; boxes are in the model's own coordinates"""
 import argparse,re,numpy as np
 from scipy.spatial import cKDTree
-p=argparse.ArgumentParser(description=__doc__); p.add_argument("model"); p.add_argument("gcode"); p.add_argument("tilt",type=float); p.add_argument("--names"); p.add_argument("--box",action="append",default=[]); p.add_argument("--png"); a=p.parse_args()
+p=argparse.ArgumentParser(description=__doc__); p.add_argument("model"); p.add_argument("gcode"); p.add_argument("tilt",type=float); p.add_argument("--names"); p.add_argument("--box",action="append",default=[]); p.add_argument("--save"); p.add_argument("--png"); a=p.parse_args()
 z=np.load(a.model); V=z["v"].astype(float); F=z["f"].astype(int); l=z["l" if "l" in z else "labels"].astype(int); t=np.radians(a.tilt); c,s=np.cos(t),np.sin(t); R=np.array([[1,0,0],[0,c,-s],[0,s,c]]); W=V@R.T; W[:,2]-=W[:,2].min()
 import sys; from pathlib import Path; sys.path.insert(0,str(Path(__file__).resolve().parents[1])); import fast3mf
 g=fast3mf.gcode(a.gcode); A0,A1,h=fast3mf.segments(g,lambda k:k.lower().startswith("support interface")); n=np.maximum(1,(np.hypot(*(A1-A0).T)/.2).astype(int)); i=np.repeat(np.arange(len(n)),n+1); k=(np.arange(len(i))-np.repeat(np.cumsum(n+1)-n-1,n+1))/n[i]
@@ -11,6 +11,7 @@ P=np.c_[A0[i]+k[:,None]*(A1-A0)[i],h[i]]; O=fast3mf.segments(g,lambda k:"outer w
 off=np.median([O[:,:2].min(0)-W[:,:2].min(0),O[:,:2].max(0)-W[:,:2].max(0)],axis=0); W[:,:2]+=off
 A,B,C=W[F[:,0]],W[F[:,1]],W[F[:,2]]; N=np.cross(B-A,C-A); ar=np.linalg.norm(N,axis=1)/2; N/=np.maximum(2*ar,1e-12)[:,None]; M=(A+B+C)/3; cand=np.flatnonzero(N[:,2]<.35)
 d,i=cKDTree(P).query(M[cand],distance_upper_bound=.75); ok=np.isfinite(d); cand=cand[ok]; v=P[i[ok]]-M[cand]; up=(v*N[cand]).sum(1); hit=cand[(up>-.05)&(np.linalg.norm(v[:,:2],axis=1)<.45)]
+np.save(a.save,hit) if a.save else None
 nm=a.names.split(",") if a.names else [str(k) for k in range(l.max()+1)]; U=V[F].mean(1)
 print("interface points",len(P),"offset",off.round(2),"touched mm2 total",ar[hit].sum().round(1),{nm[k]:float(ar[hit][l[hit]==k].sum().round(1)) for k in np.unique(l[hit])})
 for b in a.box:

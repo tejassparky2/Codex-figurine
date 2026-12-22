@@ -1,0 +1,12 @@
+---
+name: glue-is-super-glue
+description: The owner ALWAYS glues with super glue or super glue gel, never epoxy; plan every glue gap and note for that (owner 2026-12-22)
+metadata:
+  type: feedback
+---
+
+The owner glues every split model with **super glue or super glue gel, never epoxy** ("I always use super glue or super gel never epoxy don't assume", 2026-12-22). Do not suggest epoxy or plan gaps for it.
+
+**Why:** the family-of-4 arms were planned with 0.34-0.39 mm gaps for epoxy; super glue sets well only in thin gaps (Henkel lists 0.25 mm gap fill for its gel Loctite 454; its regional pages differ).
+
+**How to apply:** glue gaps 0.16-0.25 mm, about 0.30 only over support marks (`scripts/qa/glue_room.py`); thin parts such as hands also get small hidden glue pockets 0.3 mm deep, never on the thinnest cut (`arms_fix/glue_pockets.py`, "Let it have few space to hit glues strong thin parts struggles i think"). Do not assume any material or tool he has not named: look it up or ask. See [[glue-fit-before-ready]], [[glue-joints-behind]], [[flat-soles-for-gluing]].

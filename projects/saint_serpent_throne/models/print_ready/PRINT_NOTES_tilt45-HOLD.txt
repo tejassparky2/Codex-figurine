@@ -25,7 +25,7 @@ GLUING (picture: color_v3/renders/tseg2_assembly.jpg)
     should close by hand.  If not, look for a support scar on the glue face; do not force it.
  3. Dry-fit the pot with pin D: it goes in last, down and inward along the pin.
  4. Take apart.  Thin layer of glue on the saint's back only, 2 mm away from the visible edge.  Push straight back, hold.
-    Suggestion, not tested on this model: gel super glue, press 1-2 min, rubber bands 30 min; or 5-min epoxy if you want time to adjust.
+    Suggestion, not tested on this model: gel super glue, press 1-2 min, rubber bands 30 min.
     The glue's own label decides the times.  Leave it 24 h before shipping.
  5. Glue the pot the same way.  Turn it until its edge meets the cloth: it can turn about 1 degree on its pin (0.2 mm at the edge).
 

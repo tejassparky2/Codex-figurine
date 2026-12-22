@@ -15,7 +15,7 @@ Measured from `base/fit.json`: only 306 mm² of the soles is within 0.6 mm of th
 - Before exporting any figurine that goes on a base, plane-cut the bottom 1–1.5 mm so every sole is flat, and check that the flat contact is at least about 80% of the 1.5 mm footprint.
 - For finished prints, tell the owner:
   - sand the soles flat on sandpaper laid on a tile, using a marker to check that all of each sole is sanded;
-  - use 2-part epoxy (Araldite) or gel CA with baking soda, not thin Fevikwik;
+  - use super glue gel (owner 2026-12-22: always super glue or gel, NEVER epoxy);
   - add 1.75 mm filament pins for strength.
 - A base pocket of 2.5–3 mm cut from the 4 mm foot outline (feet4) gives side grip.
 
