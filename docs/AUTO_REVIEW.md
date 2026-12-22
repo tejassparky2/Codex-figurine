@@ -69,6 +69,13 @@ So an APPROVED figure still gets HOLD with 13 confirmed spots (teeth edge, lash 
 were accepted, some are below what he cares about). With `--art` the judge also listed "shorts pink, art khaki" and "irises black, art brown":
 both are our own approved choices. **Not a gate yet.** One job only.
 
+## 2026-12-22: the camera did not always see the spot (fixed), judge = Opus 5.6
+`Crops.view` looked along the average surface normal and never checked for something in the way: 28 of the 246 blind-test spots were hidden (rays, embreex).
+Now, when that camera sees < 30 % of the spot, it takes the direction that sees most of it (yaw every 15 deg, 7 heights). Spots that were seen keep their view.
+Redrawn: 36 spots, seen 4 % -> 58 % on average. Blind, reshuffled: circled spots caught 6/20 (Opus 5.5, old camera) -> 18/20 (Opus 5.6, new camera); fixed spots
+called fault 2/16 -> 7/16. Same judge both ways (12 spots): 4/8 -> 8/8 and 0/4 -> 2/4. Test: `selftest_pipeline.py review`. This does item 1 of "Next" for hidden spots.
+Opus 5.6 against 5.5 on the same first 80 items: 38/49 + 14/31 false (5.5: 31/49 + 6/31): stricter, not proven sharper (`docs/OPUS_5_6.md`).
+
 ## Research: what else exists (Dec 2026; desk research, nothing uploaded)
 | Tool | Could catch | Runs on | Licence | Verdict |
 |---|---|---|---|---|

@@ -53,7 +53,7 @@ Pictures: `scripts/quick_render.py` (lit for the owner; `--fast` for own checks)
 - Sub-0.5 mm2 leftovers and anything a 0.4 mm nozzle will not print: list, don't chase (owner brushes them in Orca).
 - `quick_render.py --fast` (0.1 s) for own looks, never Blender. Heavy steps in the background, in parallel.
 - `scripts/speed.py` (GPU, all cores, crop/splice) for whole-mesh maths; `scripts/ready_checks.py` for all READY checks at once.
-- Readers / routine rounds on Opus; Fable only for hard faces failed 2+ rounds and shared tools.
+- The session does the work itself (Opus 5.6); Fable only if the owner asks (2026-12-20).
 
 ## 5. Print file (after the owner's OK only) = the whole chain
 leak_sheet + fixes -> fragile + strength hidden from the front -> `scripts/qa/up_or_tilt.py` -> tilt_project (0.16 mm, support

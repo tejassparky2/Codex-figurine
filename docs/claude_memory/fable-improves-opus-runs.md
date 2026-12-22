@@ -1,6 +1,6 @@
 ---
 name: fable-improves-opus-runs
-description: "Roles (owner 2026-12-15): Fable 5.2 only for hard tasks and building good shared tools, Opus 5.5 runs everything else; earlier: since 2026-12-04 the colouring worker is Opus at xhigh effort instead of Fable (Fable burns all usage at once), same family-70th sculpt-trace method (docs/SCULPT_TRACE_METHOD.md)"
+description: "CURRENT RULE (owner 2026-12-20/22): the session does the work itself, on Opus 5.6; Fable only if the owner asks. Older role splits (Fable builds, Opus 5.5 xhigh workers) are history"
 metadata:
   node_type: memory
   type: feedback
@@ -35,3 +35,5 @@ Owner (2026-12-02): "I want fable to improve pipeline not work on it, working is
 **Update (owner, 2026-12-04 late):** "Not only fable sessio opus or agent opus anyon can make model related code if it helps". Model-specific code for a live job is allowed for ANY session or agent (main Opus session, Opus agent, Fable) whenever it helps the output; keep it in the job folder and log it.
 
 **Update (owner, 2026-12-20 ~22:00, scarf lady after Fable r6-r6c): "don't use fable agent use opus 5.5".** The "fix failed 2+ rounds -> Fable" exception was tried on the scarf lady face (r6, r6b, r6c: 2 h, lash bevel worked, teeth/eyes/leaks not) and the owner called the result "Worst". Live-model colour rounds now go to **Opus 5.5 xhigh** workers, also after failed rounds. Fable only if the owner asks for it.
+
+**Update (2026-12-22): CURRENT RULE.** The owner moved to Opus 5.6 ("use all features it provides so we can do better") and wants the session itself to do the work, not agents. Fable only if he asks. Measured: 5.6 is stricter than 5.5 on his circles, not proven sharper; see [[opus-5-6-measured]].

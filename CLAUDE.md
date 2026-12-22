@@ -59,77 +59,9 @@ table (done / not done + evidence + reason). Never downgrade a proven fix to "ju
 
 **NEW ACCOUNT, START HERE (2026-12-04 late):** the method that fixed the family 70th (trace every feature to the
 sculpt + cut along it; a coordinator + ONE worker on the live model) is written in **`docs/SCULPT_TRACE_METHOD.md`**.
-Any session or agent may write model-specific code when it helps (owner). **Owner 2026-12-15: Fable 5.2 (`model: "fable"`) ONLY for hard tasks and building good shared tools; Opus 5.5 (`model: "opus", effort: "xhigh"`) runs everything else.** Earlier: worker as Opus xhigh instead of Fable,
-because Fable uses all the usage at once. Start prompt for a new session: `docs/START_PROMPT.md`. **Every session starts with `git fetch origin; git merge origin/figurines`** (the other account may have pushed). The sections below the table are the older round-4 notes.
+Any session or agent may write model-specific code when it helps (owner). **The session does the work itself (owner 2026-12-21/22), on Opus 5.6 since 2026-12-22; Fable only when the owner asks (2026-12-20). What 5.6 changes for us, measured: `docs/OPUS_5_6.md`.** Start prompt for a new session: `docs/START_PROMPT.md`. **Every session starts with `git fetch origin; git merge origin/figurines`** (the other account may have pushed). The sections below the table are the older round-4 notes.
 
-The owner moved to a second account (weekly limit 93 %). Everything is committed and pushed; models live only on this
-PC. Owner's words: `docs/OWNER_REQUESTS.md`. Detail: the last entries of `SESSION_LOG.md`. Raw chat transcripts stay
-local (`C:\Users\tejas\.claude\projects\C--Users-tejas-Documents-figurines\*.jsonl`).
-
-### Order status (owner asked "All order ready to print?")
-| Order | State |
-|---|---|
-| Teal bust 130 mm (`projects/teal_shirt_bust`) | PRINTED, owner 2026-12-05: "came out quick and good". Was printed from the owner's OWN painted project (1 stop, layer 458 = 73.3 mm at 0.16: head 4 Yellow -> Pure White, ~8 h 11 in). Do NOT rebuild it. |
-| White tee + jeans 130 mm (`projects/white_tee_jeans`) | SENT `models/print_ready/WhiteTeeJeans-130mm-U1-tilt45-READY.3mf`: 0 stops, support enforcer on the soles, 0.20/0.16 layers (6 h 18). Gate PASS. Owner approved the look (round 2). |
-| Family 70th: grandpa, dad | printed |
-| Family 70th: grandma | file sent (`models/parts/Family70-Grandma-U1.3mf`), STRAIGHT, 2 stops; pauses NOT in the file (heights in `models/parts/PRINT_NOTES.md`). Can be re-made READY: `tilt_project.py ... --tilt-x 0 --pause Z:HEAD ...`. |
-| Family 70th: girl (0 stops), mom (0), boy (1) | NO READY files yet. Make them with `tilt_project.py` (-45, support base, all 0.16 mm). Mom: gate FAIL (soles 79.9 % < 80 %: plane-cut ~1 mm; designed stripes to declare). Boy: recompute the 1 pause at -45 (PRINT_NOTES says 58.00 mm, SESSION_LOG says window 42.3-52.6 at -45). |
-| Family 70th: base | `base/out/Family70-base-U1.3mf`, flat, verify PASS. |
-| Couple gown + sherwani 130 mm | ROUND r5u SENT 2026-12-04 late, waiting for the owner's OK (gate PASS, 29/29 fixtures, `models/parts_r5u/`, sheets `renders/r5u_*`). After OK: `tilt_project.py` READY files (-45, support base, all 0.16 mm, groom `--pause 76.17` T2 Yellow -> Pure White). Round history r4 -> r5u: SESSION_LOG. If more circles: docs/SCULPT_TRACE_METHOD.md section 3. |
-
-### Couple round 4 (`projects/couple_gown_sherwani`; owner: "fix his beard and her eyes and theeth", then round 3 refused: "still not fixed ... do what you did for family of 7")
-- Method = the one that worked on white_tee_jeans this week (owner OK in 1-2 rounds): designed features on a FRONT
-  camera, then `decal_refine` at sub-triangle resolution. Tools to copy from `projects/white_tee_jeans/color/tools/`:
-  `design_fig.py` (Pixar eyes RULES 4.9: opening from the texture eye component, lash 0.45 mm perpendicular, iris 0.52 x
-  opening, catchlight 0.3 x iris at +0.42R/+0.42R, symmetric gaze; teeth = one crescent, deg-4 fit pinned at corners;
-  brow pads), `grow_features.py`, `decal_refine.py`, `protect_fig.py`, `labview_bust.py`.
-- The heads are TURNED, so round 4 works in a head frame: `color/r4/headcam.py NAME` (frames in `color/r4/frames.json`)
-  maps x' = (p-o).right, y' = -(p-o).normal, z' = (p-o).up + 100, and renders printable.npz face ids at 80 px/mm
-  -> `r4/NAME/ids.npy, tex.png, lab.png, tex_grid.png, lab_grid.png, labp.npy, frame.json` (labp = printable-face
-  label = majority of the final_r2v children). Groom frame from `intake/measure.json` (person2). DONE: groom rendered.
-  Bride: intake found no frame (person1): estimate origin/right/up/normal from her eyes in the texture, then render.
-- Labels 0 skin #E6BAA8, 1 black, 2 white, 3 gold #FFCC33, 4 purple #854C83. Start mesh `color/whole/final_r2v.npz`
-  (whole couple, 150 mm frame, 4.09 M faces, `parent` -> printable.npz faces which carry `rgb`). NOT ac/r3c (its beard
-  redraw is what the owner refused).
-- Groom target (art `approved/couple_v2.png`): short trimmed SOLID beard = jaw band from the sideburns, joined to the
-  moustache at the mouth corners and covering the WHOLE chin below the lower lip (r3 left big skin patches on the chin
-  sides and a thin goatee sliver: wrong); lower lip skin; smooth outer edge on the cheek; no stubble dots. Eyes: one
-  catchlight (r3 had a doubled dot), clean lash. Brows: smooth pads.
-- Bride target: Pixar eyes (r3 lashes were spiky blobs, ragged white rims), teeth one crescent (r3 teeth decal was OK),
-  smooth hairline at the cheeks.
-- Then: design -> transform the final mesh into the head frame -> decal_refine (`--cam X0 Z1 PPM` of that frame;
-  windows: eyes with --levels 2, beard with --levels 1, two runs) -> transform the vertices back (M orthonormal:
-  p = (q - [0,0,100]) @ M + o) -> `relabel_parts.py <new whole>.npz parts130_r2 parts130_r4` -> `fig.py export --tilt
-  -45 --no-gate` -> `fig.py gate --slice` (declared.json holds the groom watch) -> verify_3mf -> `tilt_project.py` per
-  part (groom had 1 pause at 76.39 mm T2 Yellow -> White in r3: re-read the new print-notes) -> preview_sheets -> send
-  hero + face close-ups for the owner's OK before print files.
-- Never fix autocheck "strands" on buttons (false positives, `cleanup.json` `_removed`). autocheck --fix with a protect
-  mask wrecked both eyes in r3 (discarded).
-
-### Couple round 4 progress (2026-12-04 ~18:00, owner: "they looks so jagged and both pupil white dot should be looking same side as art"; circled the chin skin patches: "art has hair here but model don't")
-- Catchlight on the art's side: UPPER LEFT on both eyes of both people (`catch_side: -1` in `color/r4/design.json`).
-- DONE designs (`color/r4/design_head.py NAME`, params `r4/design.json`, output `r4/NAME/cls.npy`, `design_grid.png`):
-  groom = solid beard over the whole chin (lips = two designed arcs, RULES 4.3), brows re-smoothed, eyes RULES 4.9;
-  bride frame computed from her irises + face normal (`r4/frames.json` bride), eyes traced from the texture sclera in an
-  ellipse round each iris (`eye_from_tex`, `eye_ellipse`, `lid_smooth`), irises at the texture iris (`iris_at_tex`),
-  teeth crescent. Tried and FAILED on the bride: label-component openings (white wings in the lash flicks); lips by
-  pinkness (G-B) on the groom (lips too thin, beard climbed the cheeks); a 1.2 mm closing at 80 px/mm (minutes: now
-  done at 20 px/mm); smoothing inside a box (cut rectangles into the hair: smooth on the whole image, apply in the box).
-- Paint order (decal_refine cannot run on the whole mesh before relabel_parts: relabel needs identical triangles):
-  1 `r4/apply.py whole/final_r2v.npz whole/final_r4a.npz` (levels 0 repaint per head) ->
-  2 `relabel_parts.py whole/final_r4a.npz parts130_r2 parts130_r4a` (prints the z shift DZ) ->
-  3 `r4/part_decal.py parts130_r4a parts130_r4 DZ` (eyes + teeth at --levels 2 per part, protect mask) ->
-  4 export / gate / verify / tilt_project (all 0.16 mm, support base) / preview_sheets.
-  ACTUAL run: step 3 (part_decal, --levels 2) was DROPPED: face triangles are already 0.035 mm median at print size and
-  it made 6.4 M / 5.9 M-face parts; `r4/protect_parts.py` adds the protect mask instead. Gate r4a FAILED: groom 26
-  leaks / bride 5 (r3: 14 / 4), mostly strands on sideburns, ear rims and eye corners seen at 40-90 deg (the camera
-  smears the design on grazing faces) + 3 button islands (false positives). Fix in test: `r4/revert_grazing.py`
-  (grazing faces cos < 0.45 back to r2 labels) -> final_r4b -> parts130_r4b -> parts130_r4 -> `r4/run_r4.sh`
-  (log color/r4/run_r4b.log). Bride teeth boundary check (objects.json) also FAILED: wiggle 0.37 rad/mm, 1 island.
-- Dot (owner's assistant) finding, NOT fixed: an art-vs-model agreement checker ignores mismatches within 0.35 mm of
-  ANY edge, including edges made by the bad paint itself, so a streak thinner than ~0.7 mm escapes. Fix: build the
-  tolerance band from the target (art) edges only; add the boy's blue streak behind the glasses as a fixture (clean
-  passes, streaked fails). Find the script with `grep -rn edge_tol_mm` (not in scripts/; likely Codex-figurine).
+The order table and the couple round-4 notes of that day are old: `docs/HANDOFF_2026-12-04.md` (today's state: `docs/READ_ALL.md`).
 
 ### New owner rules on 2026-12-04 (all in docs/RULES.md)
 - Sizes 130 / 150 / 180 mm only, never 120 (9.12). `fig.py export` does not scale: scale the npz, circles.json and

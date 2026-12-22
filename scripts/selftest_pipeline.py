@@ -780,9 +780,37 @@ def test_intake(tmp):
           and (tmp / "in0" / "sides-texture.png").is_file())
 
 
+def test_review(tmp):
+    print("review: the camera of a close-up must SEE the spot (2026-12-22: 28 of 246 test spots were hidden)")
+    sys.path.insert(0, str(HERE / "qa"))
+    try:
+        import embreex  # noqa: F401
+        import review_crops as RC
+    except ImportError as e:
+        print(f"  skip  review cases ({e})")
+        return
+
+    def sheet(x0, x1, z0, z1, y, step=.25):                    # a flat grid that faces the front (-Y)
+        X, Z = np.meshgrid(np.arange(x0, x1 + 1e-6, step), np.arange(z0, z1 + 1e-6, step), indexing="ij"); n, m = X.shape
+        i = (np.arange(n - 1)[:, None] * m + np.arange(m - 1)).ravel()
+        return np.c_[X.ravel(), np.full(X.size, float(y)), Z.ravel()], np.vstack([np.c_[i, i + m, i + 1], np.c_[i + 1, i + m, i + m + 1]])
+    a, fa = sheet(-10, 10, 0, 20, 0)                           # a wall
+    b, fb = sheet(-4, 4, 4, 16, -5)                            # a plate 5 mm in front of its middle
+    try:
+        C = RC.Crops(np.vstack([a, b]), np.vstack([fa, fb + len(a)]), np.zeros(len(fa) + len(fb), int), ["#DEA485"])
+    except Exception as e:  # noqa: BLE001
+        print(f"  skip  review cases (no GL context: {type(e).__name__})")
+        return
+    y, e = C.view([0, 0, 10])
+    check("a spot behind a plate: straight on sees nothing", C.seen([0, 0, 10], 0, 0) == 0)
+    check("a spot behind a plate: the camera moves to where it is seen", C.seen([0, 0, 10], y, e) > .2, f"yaw {y:.0f} elev {e:.0f}")
+    y, e = C.view([8, 0, 2])
+    check("a free spot keeps the straight view", abs(y) < 1 and abs(e) < 1, f"yaw {y:.0f} elev {e:.0f}")
+
+
 GROUPS = {"circles": test_circles, "objects": test_objects, "contact": test_contact, "job": test_job,
           "intake": test_intake, "holes": test_holes, "face": test_face,
-          "preview": test_preview}
+          "preview": test_preview, "review": test_review}
 
 
 def main():

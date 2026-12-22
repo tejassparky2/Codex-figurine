@@ -16,13 +16,13 @@
 1. Read the job README + its OWNER_REQUESTS lines + its CIRCLE_LOG rows first. Some gaps are his wishes (Krishna: moustache must NOT join the beard).
 2. Never state stock, colours or past decisions from memory: `docs/filament_seed.json`, job README, `docs/OWNER_REQUESTS.md`. Name the job back. Change ONLY what was asked.
 3. Precedent table: each feature -> its row in PROVEN_METHODS / SCRIPT_REGISTRY / FACE_LESSONS. New code only for a GAP. ~45 min box, picture at ~20 min, max 2 tries per method.
-4. Workers = Opus 5.5 xhigh. Fable only if the owner asks (2026-12-20). Copy READ_FIRST_TOOLS sections 2-4.
+4. The session does the work itself (owner 2026-12-21/22), Opus 5.6. Fable only if the owner asks (2026-12-20). If he asks for a worker: Opus. Copy READ_FIRST_TOOLS sections 2-4.
 5. Grey clay first: the CLAY decides every edge, the ART decides which colour. Paint moved off the clay to match the art -> `scripts/auto/clay_smooth.py`.
 6. Pause plan BEFORE colouring: count every designed colour per height at the print tilt (`scripts/pause_plan.py` min-pause + `count_stops`). Tilt only with 0-2 stops. NEVER split without his OK.
 7. Every round, before any picture: `scripts/qa/bare_edge.py` on EVERY head, `scripts/qa/leak_sheet.py` (above + below), `scripts/clay_check.py` (exit 2 = HOLD), whole-body sweep. No OPEN report rows. Never apply `bare_edge` labels blindly on faces.
 8. Pictures: `scripts/quick_render.py` LIT, spool colours, white background, 4 sides + every head at 0/±35/±60, above, below. `--fast` only for own looks.
 9. Print file only after his OK on the pictures. "Make print file" = the whole chain below, unasked.
-10. Chain: leak_sheet on the final mesh -> fragile check ONCE -> strengthen hidden from the front (pixel diff yaw 0/±35 = 0) -> `scripts/qa/up_or_tilt.py` report -> `tilt_project.py` (0.16 mm, gyroid 10 %, 3 walls, enforcer on the base, blockers on faces/lenses) -> pauses in his awake hours (`scripts/pause_time.py`) -> prime tower BEHIND, brim 8, cone 20.
+10. Chain: leak_sheet on the final mesh -> fragile check ONCE -> strengthen hidden from the front (pixel diff yaw 0/±35 = 0) -> `scripts/qa/up_or_tilt.py` report -> `tilt_project.py` (0.16 mm, gyroid 10 %, 3 walls, enforcer on the base, blockers on faces/lenses) -> pauses in his awake hours (`scripts/pause_time.py`) -> prime tower LEFT (`scripts/set_tower_back.py --x 15 --y 150`), brim 8, cone 20.
 11. Strength boxes / bands must NOT change walls (`scripts/qa/line_check.py --3mf` PASS). Infill-only.
 12. `scripts/ready_checks.py` (verify_3mf + ONE check_ready slice + paint readback; `--glue-with` for split parts) -> look at the slice: tower place, pauses, lost branches.
 13. Pause notes = clock time + layer + colour OUT -> IN. Never a toolhead number.
@@ -198,7 +198,7 @@
 | L1r | **RETIRED**: 0.20 body / 0.16 face (12-04 -> 12-05). `--fine-from` refused unless `--mixed-layers`. | | | | |
 | L2 | Infill gyroid 10 %, 3 walls (U1). Bases: 0.20 mm, 3 walls, 10 % Cross Hatch (A1). [CONFLICT: CGS and ELF files used 15 %] | 12-07 | "Go for gyroid"; "10"; "Yes, 0.20 for bases" | `tilt_project.py --infill gyroid` | slice settings |
 | L2r | **RETIRED**: Adaptive Cubic (12-07 morning, same day). | | | | |
-| L3 | Prime tower BEHIND the figure (high Y, by the docks), >= ~25 mm from the model, inside the bed; prime_tower_brim_width 8, wipe_tower_cone_angle 20; all four keys in different_settings_to_system. Check its place in the check_ready slice. [CONFLICT: KG (222,40 front-right, fell at L714), FDS/KFS (15,140) were older placements] | KG tower fell 12-20 | "And keep tower always there behind figurine not on front side" | tilt_project keys; rescue `projects/_print_fixes/tower_block.py` | tower extrusion extents in the G-code |
+| L3 | Prime tower LEFT (x 15 y 150: clear of the docks, never at the front; owner 2026-12-21, after a tower behind the figure came with 2 failed head parks), >= ~25 mm from the model, inside the bed; prime_tower_brim_width 8, wipe_tower_cone_angle 20; all four keys in different_settings_to_system. Check its place in the check_ready slice. [CONFLICT: KG (222,40 front-right, fell at L714), FDS/KFS (15,140) were older placements; BEHIND (12-20) is RETIRED] | KG tower fell 12-20; beach couple parks failed 12-21 | "And keep tower always there behind figurine not on front side" (12-20), then "Yes move tower left on all three" (12-21) | `scripts/set_tower_back.py --x 15 --y 150`; rescue `projects/_print_fixes/tower_block.py` | tower extrusion extents in the G-code |
 | L4 | Prime tower volume/off: OPEN owner decision (prime_volume 20 -> 10 = -33 min on KFS; off = -4 h 47, untested). Template unchanged until he says. | KFS 12-15/16 | (never answered) | - | RULES 10 row 9 |
 | L5 | Bambu names: organic supports = "tree_organic" ("organic" silently became default); Bambu rejects 100 % gyroid (zig-zag). A1 with > 3 colours: move the tower inside the plate. | groom A1 12-18, glasses 12-02 | - | `scripts/a1_base_project.py` | Bambu warning empty |
 | L6 | Paint depth: no owner rule found in any doc. Paint is surface `paint_color` only; deliver paint_color, never colorgroup/basematerials (Snapmaker Orca imports them blank). | EXP-036, barista | - | `scripts/export_paint.py` | `scripts/verify_3mf.py` |
@@ -263,14 +263,14 @@
 ## 16. Agents and models
 | # | Rule | Taught by | Owner's words | Script | Proof |
 |---|---|---|---|---|---|
-| X1 | Live colour rounds, READY files, checks, renders = **Opus 5.5 xhigh** workers, also after failed rounds. Fable 5.2 only if the owner asks (or for shared tool building he OKs). [CONFLICT: READ_FIRST_TOOLS sec. 4 and CLAUDE.md still say "Fable for hard faces failed 2+ rounds" = retired 12-20] | SL r6-r6c "Worst" 12-20 | "don't use fable agent use opus 5.5" | `Agent model: "opus", effort: "xhigh"` | - |
+| X1 | Live colour rounds, READY files, checks, renders = **the session itself, Opus 5.6** (owner 12-21/22; was Opus 5.5 xhigh workers), also after failed rounds. Fable 5.2 only if the owner asks (or for shared tool building he OKs). | SL r6-r6c "Worst" 12-20 | "don't use fable agent use opus 5.5" | `Agent model: "opus", effort: "xhigh"` | - |
 | X1r | **RETIRED**: Fable as the live worker (12-02/03); "Fable for fixes failed 2+ rounds" (12-15). | | | | |
 | X2 | Coordinator + ONE worker in its own folder on the live model; continue the same worker with SendMessage; the coordinator sweeps the worker's mid-round mesh. | F70, GS 12-04/05 | - | `docs/SCULPT_TRACE_METHOD.md` | - |
 | X3 | Brief = spot, rule, PROVEN row + script to copy, checks, outputs, ~45 min box, picture at ~20 min, 2 tries per method; report = row table. Spot round 10 min; checks never skipped at the box. | 12-09, 12-14, 12-20 | "single job is taking more then hours even after I said you to go with fastest method" | `docs/SCRIPT_REGISTRY.md` | row table |
 | X4 | Anyone may write model-specific code if it helps, kept in the job folder and logged. | 12-04 | "anyon can make model related code if it helps" | - | - |
 | X5 | No hallucinations: every claim scored or looked up; never state facts from memory. Merge another agent's work only if it scores better. | 12-05, 12-15, 12-16, 12-20 | "please stop hallucinating"; "Dont hallucinate" | - | source in the answer |
 | X6 | Interrupting the main turn kills background agents; a stopped run leaves python children on Windows: kill them before rerunning. | 12-05 | - | - | - |
-| X7 | Auto-review judge = Opus (shortlist, not a gate). | 12-18 | - | `scripts/qa/auto_review.py` | - |
+| X7 | Auto-review judge = Opus (shortlist, not a gate). Since 12-22 its camera checks that it SEES the spot (28 of 246 test spots were hidden: circles caught there 6/20 -> 18/20). | 12-18, 12-22 | - | `scripts/qa/auto_review.py` | - |
 | X8 | Short plain answers, direct answer first; he is on his phone: end with the question. Never re-ask what a rule answers. | 12-16, 12-20 | "please dont keeping forgeting my request" | - | - |
 
 ## 17. Speed
@@ -308,13 +308,13 @@ owner 12-08 "This 3d model shows both well"; RULES 9.10 #DEA485 and the #B79A77 
 | Tilt | -34.5 deg (WORKFLOW_V2, PLAYBOOK row 13, COLOUR_CHAIN, pipeline/README); "0-1 stop" (reference_models ACCEPTANCE.md); "upright only if the owner says" (JOB_SPEC_TEMPLATE) | O1, O2 |
 | Split | Stage 6 split as a normal step (README, WORKFLOW_V2, HANDOFF_CODEX) | G1 |
 | Fragile check | "every file" (CLAUDE.md fragile section, 12-02) | S2 once, after colour approval |
-| Fable | "Fable for hard faces failed 2+ rounds" (READ_FIRST_TOOLS sec. 4, CLAUDE.md) | X1 Opus; Fable only if he asks |
+| Fable | "Fable for hard faces failed 2+ rounds" (removed from READ_FIRST_TOOLS and CLAUDE.md on 12-22) | X1 the session itself; Fable only if he asks |
 | bare_edge | "`--fix`" (READ_FIRST_TOOLS row 1) vs "never apply blindly" (HANDOFF 12-20, PARTMAP) | E4 |
 | Neck band | 100 % infill + 6 walls (memory chibi-neck-solid, FRAGILE_PARTS, `a22_solid_band.py`) vs no wall changes (12-20) | S8 infill-only |
 | Mesh density | ~0.95 M (PROVEN P3) vs "never below 1.4 M" (RULES 8.7, F1.md) | I4 |
 | Bambu CLI | "warning_message empty" required (PROVEN F4, memory check-in-bambu) vs the CLI crashes since 12-07 | G8: say when the Bambu check did not run |
 | Infill | gyroid 10 % (RULES 5.16) vs 15 % in CGS / ELF files | L2 10 % |
-| Prime tower | KG (222,40) front-right; FDS/KFS (15,140) | L3 behind |
+| Prime tower | KG (222,40) front-right; behind (12-20) | L3 LEFT, x 15 y 150 |
 | Edge sweeps | "stop 8-angle sweeps every round" (SIMPLE_DEFAULT) vs whole-body sweep every round (memory no-open-rows, PROVEN B4) | E8 sweep every round (newer complaints: 12-14, 12-20) |
 | Hand paint | "owner brushes small leftovers in Orca" (SIMPLE_DEFAULT, QUICK_PIXAR_RECIPE) vs zero hand-painting (RULES 4.1) | sub-0.5 mm2 / sub-nozzle only; never leaks or bare edges |
 | Colour delivery | "Use colorgroup" (README trap 18), colorgroup default (old colorize skill) | L6 paint_color only |

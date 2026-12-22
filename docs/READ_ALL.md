@@ -104,7 +104,7 @@ not scripts | 5 must-read list | 6 how to keep this file current.
 - Never re-ask what a rule answers. Never state stock, colours or decisions from memory: look them up.
 - Pictures first; a print file only after his OK. "Make print file" = the whole chain (LESSONS_ALL section 11).
 - Every circle or complaint becomes a `docs/CIRCLE_LOG.md` row the same turn.
-- Workers are Opus 5.5 xhigh. Fable only if he asks (2026-12-20: "don't use fable agent use opus 5.5").
+- The session does the work itself, on Opus 5.6 (since 2026-12-22; facts in `docs/OPUS_5_6.md`). Fable only if he asks (2026-12-20: "don't use fable agent use opus 5.5").
 - Quality first, then speed. Rounds are time-boxed (~45 min). He hates waiting hours and hates repeating himself.
 
 ---
@@ -218,7 +218,7 @@ Commits: Sep 14-17 = 43, Oct 18-19 = 2, Nov 15 = 1, Nov 30 = 12, then every day 
 ### Daily log (add one line per day here)
 - 2026-12-20: LESSONS_ALL.md + READ_ALL.md + FACE_LESSONS.md written (owner: "Read all", "don't keep forgetting").
 - 2026-12-21: tower left after failed head parks; scarf v8 + camera man coloured by the session itself.
-- 2026-12-22: camera man printed; mom reprint printing; scarf lady files ready; new-order pull; handoff to the other account.
+- 2026-12-22: camera man printed; mom reprint printing; scarf lady files ready; new-order pull; handoff to the other account. Back on this account with Opus 5.6: measured on the owner's circles, reviewer camera fixed, old rules cleaned.
 
 ---
 
@@ -312,7 +312,7 @@ Recipe by style first (READ_FIRST_TOOLS section 1). Each step names the proven s
 | 19 | Leak sheet on the final mesh | `scripts/qa/leak_sheet.py` | clean |
 | 20 | Fragile check once + strength hidden from the front | `scripts/fragile_gate.py --gcode-dir`; glasses `projects/family_70th_birthday/color/tools_ac/deepen_frame.py`, `projects/family_70th_birthday/color/glasses_fuse/fuse70.py`, `projects/family_70th_birthday/color/tools_ac/block_lens_supports.py`, `projects/birthday_dad_three_men/ready/s2_rims.py`; sheets `projects/krishna_flute_seated/ready2/s1_strong.py`; earrings `projects/couple_bust_glasses_saree/ready/a6_keel.py`; necks `projects/anime_elf_staff/work/tools/a22_neck.py` | pixel diff at yaw 0/±35 = 0; NO wall-changing boxes |
 | 21 | Upright or tilted | `scripts/qa/up_or_tilt.py`, `scripts/qa/support_touch.py` | table to the owner; figures tilted, busts upright |
-| 22 | Export + READY file | `scripts/fig.py export`, `projects/family_70th_birthday/color/tools_ac/tilt_project.py` (0.16 mm, gyroid 10 %, `--support-base 2`, `--pause Z:HEAD`); upright supports `projects/seated_sweatshirt_mala/color_r1g/fuse/set_support.py`; blockers `projects/krishna_flute_seated/ready2/block_paint.py` | tower BEHIND (brim 8, cone 20) |
+| 22 | Export + READY file | `scripts/fig.py export`, `projects/family_70th_birthday/color/tools_ac/tilt_project.py` (0.16 mm, gyroid 10 %, `--support-base 2`, `--pause Z:HEAD`); upright supports `projects/seated_sweatshirt_mala/color_r1g/fuse/set_support.py`; blockers `projects/krishna_flute_seated/ready2/block_paint.py` | tower LEFT, x 15 y 150 (`scripts/set_tower_back.py`; brim 8, cone 20) |
 | 23 | Pause times in his awake hours | `scripts/pause_time.py`, `projects/birthday_dad_three_men/ready/move_pause.py` | clock + layer + colour out -> in |
 | 24 | All READY checks, one slice | `scripts/ready_checks.py` (verify_3mf + check_ready + readback, `--glue-with` for split parts), `scripts/qa/line_check.py --3mf` | all PASS; tower place and pauses in the slice |
 | 25 | Pictures of the READY file -> owner OK | `scripts/quick_render.py` | his OK |
@@ -438,7 +438,7 @@ that points to `scripts/legacy/` (do not use). Every row: name: what it does. Wh
 
 ### scripts/qa/ (checks)
 - `art_pixel_test.py`, `disagreement.py`, `inject_faults.py`, `owner_paint_truth.py`, `colour_bench.py`, `edge_score.py`, `review_crops.py`, `face_art_check.py`, `circle_recall/*`: benches, calibration and ground truth for checkers. Building checkers. EXPERIMENTAL.
-- `auto_review.py`: automatic reviewer with an Opus judge; a shortlist, not a gate. Before pictures. EXPERIMENTAL.
+- `auto_review.py`: automatic reviewer with an Opus judge; a shortlist, not a gate. Before pictures. EXPERIMENTAL. Camera fixed 2026-12-22 (it now checks that it sees the spot).
 - `bare_edge.py`: uncoloured edges found on the surface itself (no camera, steep walls, undersides). EVERY head EVERY round. PROVEN (MUST); `--fix` never blindly on faces.
 - `bump_gate.py`: one bump = one colour; edge sawtooth per label pair; `--fix`. Beads, studs, rings. USED (CGS bride, KFS, CB).
 - `clay_lines.py`, `clay_parts.py`: where the clay has a line; crease-bounded parts. Research. EXPERIMENTAL.
@@ -479,7 +479,7 @@ that points to `scripts/legacy/` (do not use). Every row: name: what it does. Wh
 - `projects/birthday_dad_three_men/ready/c1_trace.py`, `s2_rims.py`, `move_pause.py`, `necks.py`: bare tips/brow tails traced on the clay; thin rims; pause to his awake hours; neck sections. USED (3M, F4, KG).
 - `projects/krishna_flute_seated/ready2/s1_strong.py`, `projects/krishna_flute_seated/ready2/block_paint.py`, `projects/krishna_flute_seated/renders/customer/studio4.py`: hidden strength behind sheets; support blockers; 4-side customer sheet. USED (KFS).
 - `projects/anime_elf_staff/work/tools/a22_neck.py`, `a22_neck_column.py`, `a20_strengthen.py`, `a21_flat_scan.py`, and the anime eye chain `a9_clay.py` .. `a12_check.py`: neck sections and hidden widening; uniform tip offset; flat prop poses; anime eyes. USED (ELF). `a22_solid_band.py` (100 % infill + **6 walls**): RETIRED for the walls part by the 12-20 no-lines rule (LESSONS_ALL S8).
-- `projects/martial_girl_kick/ready/solid_boxes.py`: neck/wrist/ankle modifier boxes with wall_loops 6. **RETIRED 12-20** (printed lines on KG's neck). `projects/martial_girl_kick/ready/set_tower.py`: tower placement (KG put it front-right: now BEHIND).
+- `projects/martial_girl_kick/ready/solid_boxes.py`: neck/wrist/ankle modifier boxes with wall_loops 6. **RETIRED 12-20** (printed lines on KG's neck). `projects/martial_girl_kick/ready/set_tower.py`: tower placement (KG put it front-right; now LEFT with `scripts/set_tower_back.py --x 15 --y 150`).
 - `projects/couple_green_saree/color_v8/ready/push_out.py`, `projects/couple_green_saree/color_v8/cover/flat_strips.py`, `projects/couple_green_saree/color_v8/kada/build_rim2.py`, `projects/couple_green_saree/color_r1d/coord_sweep.py`, `projects/couple_green_saree/hero_r1f/joint_hero.py`, `projects/couple_green_saree/tools/face_compare.py`: overlap push-out; flat cover strips; bangle rim; coordinator sweep; joined hero; Tripo candidate face compare. USED (CGS).
 - `projects/family_portrait_compare/new_frames/gcode_columns.py`, `projects/family_portrait_compare/new_frames/gcode_overhang.py`, `projects/family_portrait_compare/remake/remove_bumps.py`: thin columns / overhangs in G-code for small parts; remove a sculpted dot. USED.
 - `projects/_print_fixes/tower_block.py`: replacement block when a prime tower falls. Rescue. USED (KG 12-20).
