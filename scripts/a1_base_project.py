@@ -14,6 +14,8 @@ PROF = ROOT / "projects" / "pet_kylo_poodle" / "base" / "A1"
 SET = {"wall_generator": "arachne", "detect_thin_wall": "1", "wall_loops": "3"}   # 3 walls: owner 2026-12-18
 src, dst, work, cols = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), [a for a in sys.argv[4:] if "=" not in a]
 SET.update(a.strip().split("=", 1) for a in sys.argv[4:] if "=" in a)     # strip: a stray Windows line end once turned enable_support=1 off without a word (2026-12-22)
+if SET["wall_generator"] == "classic" and not any(a.strip().startswith("detect_thin_wall=") for a in sys.argv[4:]):
+    SET["detect_thin_wall"] = "0"     # figures: thin walls are for base LETTERS (Arachne) only.  Groom on the A1 2026-12-22: 491 wall scraps on his head instead of 289, dots at the irises, frayed glasses
 work.mkdir(parents=True, exist_ok=True)
 for n in ("machine.json", "filament.json"):
     shutil.copy(PROF / n, work / n)
