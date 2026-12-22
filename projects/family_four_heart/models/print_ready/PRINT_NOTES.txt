@@ -1,3 +1,16 @@
+*** v7 (2026-12-22): MOM REPRINT with the new arm + the BOY'S push-on arm.  Owner: "yes make print files, before krishna".  Mom v3 is printed, its file is in old/.
+    Family4-Mom-150mm-U1-tilt45-READY-v7-newarm.3mf   8 h 05 (slicer), 699 layers, all 0.16 mm, 98.1 g, tilted -45, tower LEFT (45 mm clear of her), nothing in the front-right corner.
+      colours at start: Pure White, Apricot, Red, Black
+      layer 126 (1 h 15): Pure White out, Matte Beige in        layer 360 (4 h 37): Red out, Pure White in
+    Family4-BoyArm-x2-U1-READY-v1.3mf   23 min, 2.5 g, one colour (Apricot, on the same head as in mom's file), no pause, no tower, 5 mm brim, TWO copies (one spare).
+      stands on its hollow end, fingers up; support blocked inside the hollow end; 0.15 mm more play inside where supports touched.
+    Checks: verify PASS x2, check_ready PASS x2, line_check PASS (mom), paint read back 0.00 mm2 wrong (mom), fragile gate mom PASS (11 thin parts, 0 failing),
+      way in: mom->dad 27 free ways, girl->mom 1; glue_fit PASS on all pairs (max 0.003 mm3); supports on mom's face 0 mm2.
+      Fragile gate on the arm says FAIL ("trapped" support under the rim): checked, 0 of 27 269 support points have any part of the arm below them = pulls straight down.
+    Upright instead: 0.3 h faster but 149 mm2 of support on her face -> tilted.
+    KNOWN: supports touch 83 mm2 of the outside of mom's new hand and 63 mm2 of the forearm (seen from behind).  Not checked: no real dry fit, not opened by hand in Orca.
+    GLUE: dry-fit first.  Mom + dad as before; push the boy's arm on from BEHIND, straight forward, until the hollow end covers his stub.
+
 *** v4 (2026-12-18 evening): DAD and GIRL remade so every joint slides together with NO sanding (owner: "I don't want to do sanding").
     Use Family4-Dad-...-READY-v4.3mf and Family4-Girl-...-READY-v4.3mf.  Boy (printing) and Mom stay v3.
     Hooks of 0.2-0.3 mm cut off the hidden glue faces of dad (at boy + mom) and girl (at mom); glue room now 0.26-0.33 mm (family of 6 glued smoothly with 0.27-0.81).

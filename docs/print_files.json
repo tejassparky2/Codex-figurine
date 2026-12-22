@@ -39,7 +39,7 @@
   },
   "family-4/mom": {
    "printer": "U1",
-   "file": "projects/family_four_heart/models/print_ready/Family4-Mom-150mm-U1-tilt45-READY-v3.3mf"
+   "file": "projects/family_four_heart/models/print_ready/old/Family4-Mom-150mm-U1-tilt45-READY-v3.3mf"
   },
   "family-4/girl": {
    "printer": "U1",
@@ -128,6 +128,14 @@
   "camera-man/figure": {
    "printer": "U1",
    "file": "projects/camera_man_150/models/print_ready/CameraMan-150mm-U1-tilt45-READY-v5.3mf"
+  },
+  "family-4/boy-arm": {
+   "printer": "U1",
+   "file": "projects/family_four_heart/models/print_ready/Family4-BoyArm-x2-U1-READY-v1.3mf"
+  },
+  "family-4/mom-reprint": {
+   "printer": "U1",
+   "file": "projects/family_four_heart/models/print_ready/Family4-Mom-150mm-U1-tilt45-READY-v7-newarm.3mf"
   }
  }
 }
