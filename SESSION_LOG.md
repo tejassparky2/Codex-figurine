@@ -4414,3 +4414,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   CLOCK #47: its own session sliced both ways: 17 h 01 on the A1, 11 h 15 on the U1; advice A1 while Krishna runs. Files sent there.
 - 2026-12-23 ~03:00 CLOCK #47 v5 THIN (use this one): `AeternumClock-200mm-A1-v5-thin.3mf` 14 h 05 (White 130, Black 10, Red 169 g) + `AeternumClock-Stand-A1-v2-thin.3mf` 2 h 09, sent and on the website. v1-v4 and stand v1 are old. His Bambu showed infill pattern Grid where the file has Cross Hatch: told him.
 - 2026-12-23 ~03:10 CLOCK #47 v6 ONE PIECE (use this one): `AeternumClock-200mm-A1-v6-onepiece.3mf` 13 h 37, Grid infill, hands printed on; stand `AeternumClock-Stand-A1-v2-thin.3mf` 2 h 09. Sent and on the website. v1-v5 are old.
+- 2026-12-23 ~03:05 SPOOL CLIP: `projects/spool_clip/` (clip.py, README): test plate S/M/L sent for the A1, Numakers rim size unknown. NEXT: he says which size fits -> plate of about 24.
