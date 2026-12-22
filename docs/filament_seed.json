@@ -232,11 +232,14 @@
    "name": "Traffic Red",
    "hex": null,
    "maker": "Dream Polymers PLA PRO",
-   "open": [],
-   "sealedGrams": [
-    1000
+   "open": [
+    {
+     "where": "A1",
+     "gramsEstimated": 950
+    }
    ],
-   "note": "sealed; a different red from the open Snapmaker spool"
+   "sealedGrams": [],
+   "note": "opened by 2026-12-23 (owner's photos, black plastic reel; 1 kg reel, only a few grams used); looks brown when thin (0.84 mm) on black"
   },
   {
    "name": "Imperial Red (maroon)",
