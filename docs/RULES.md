@@ -261,6 +261,7 @@ proportion fix to "about 40 %" (`website/yourideas3d/lib/ai/render.ts` L61, L65,
 (MEM/pixar-style-means-chibi, 2026-11-17) is older wording. Rule 1.5 forbids changing the prompt, so the prompt wins.
 
 ### 9.7 Slicer version and the CLI crash
+- **Since 2026-12-22 check slices use Snapmaker Orca** (`slice_cli.py` default, the program the owner prints with; upstream Orca 2.5.3 packs its presets away). The lines below are the older rule.
 - Check slices use **upstream OrcaSlicer 2.4.2** at `C:\Program Files\OrcaSlicer\orca-slicer.exe` (file version
   read on 2026-12-01: 2.4.2; `scripts/slice_cli.py` L43; EXP-094).
 - The Snapmaker Orca CLI crashes on these files (SESSION_LOG.md 2026-11-30: "Snapmaker Orca 2.4.1 still

@@ -119,4 +119,4 @@
 - [Glue = super glue, never epoxy](glue-is-super-glue.md) — owner 2026-12-22: always super glue / gel; gaps 0.16-0.25 mm (0.30 over support marks), hidden glue pockets on thin parts; never suggest epoxy
 - [New orders: pull from website](pull-new-orders-from-website.md) — owner 2026-12-22: scripts/pull_orders.py for size, base text and render of every new order; never ask him; flag ship date on or after the need date
 - [U1 "downloading" stuck](cloud-stuck-send-over-wifi.md) — Snapmaker cloud slow: restart, or copy the G-code over Wi-Fi (match_loaded.py, print=false); he starts it (2026-12-22)
-- [Opus 5.6 measured](opus-5-6-measured.md) — stricter than 5.5 on his circles, not proven sharper; reviewer camera fixed; re-run the blind sheets at every model change (docs/OPUS_5_6.md)
+- [Opus 5.6 measured](opus-5-6-measured.md) — stricter reviewer, found 5 real bugs in our print scripts; marked spots: scripts/qa/spot_fix.py with named colours, never blind; new models: model_look.py first (docs/OPUS_5_6.md)

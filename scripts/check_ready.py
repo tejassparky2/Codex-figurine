@@ -12,6 +12,7 @@ Checks:
 usage: check_ready.py READY.3mf [--expect 85.65:3 ...] [--layer 0.16] [--gcode plate_1.gcode] [--out DIR]
 """
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -19,7 +20,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-ORCA = r"C:\Program Files\Snapmaker_Orca\snapmaker-orca.exe"
+ORCA = os.environ.get("ORCA_EXE", r"C:\Program Files\Snapmaker_Orca\snapmaker-orca.exe")
 
 
 def file_pauses(path):
@@ -43,6 +44,8 @@ def main(argv=None):
     bad = []
     fp = file_pauses(a.ready)
     print(f"{Path(a.ready).name}: pauses in the file {fp or 'none'}")
+    if a.expect is None and fp:
+        print("  NOTE: the file has pauses and no --expect was given: nobody compared them with the plan")
     if a.expect is not None:
         want = sorted((round(float(z), 2), int(h)) for z, h in (e.split(":") for e in a.expect))
         if sorted((round(z, 2), h) for z, h in fp) != want:
@@ -53,9 +56,13 @@ def main(argv=None):
     else:
         out = Path(a.out or tempfile.mkdtemp(prefix="check_ready_"))
         out.mkdir(parents=True, exist_ok=True)
+        for old in out.glob("plate_*.gcode"):
+            old.unlink()                                        # a slice left from an earlier run must never be judged as this one (2026-12-22)
         r = subprocess.run([ORCA, "--slice", "0", "--outputdir", str(out), a.ready], capture_output=True, text=True)
         log = (r.stdout or "") + (r.stderr or "")
         g = out / "plate_1.gcode"
+        if r.returncode:
+            bad.append(f"Orca ended with code {r.returncode}")
         if not g.is_file():
             print("\n".join(log.strip().splitlines()[-8:]))
             print("FAIL: Orca wrote no G-code")

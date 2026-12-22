@@ -4360,3 +4360,10 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
   LEARNT: review the mesh that is IN the print file. Krishna's `gold_fix/k1.npz` looked bad, but READY-v6 holds `leak/final.npz` (every triangle row compared); its faces are clean.
   `auto_review.py` now opens the mesh once before the three checkers start (wrong_colour died when all three unpacked a packed mesh at once). Runs fine; not yet tried on a packed mesh.
   The times "~20:30" in the entry above should read ~19:35. U1 at 19:45: layer 54 of 699, not paused. Website list: only orders 52 + 53 are new.
+- 2026-12-22 ~20:30 (owner: "Yes and also make new orders models", then "see if opus 5.6 can help us improve advanced our codes tools pipeline ... (important)")
+  PRINT FILES with the paint fixes, on the website: Krishna READY-v7-edges (18 h 02, pauses 378 / 485 / 622 unchanged), dog READY-v2 (9 h 31), lady READY-v3 (16 h 08, pauses 178 / 387 / 570 / 601; v3 = v2 + a skin chip on her other temple lock). Same clay, supports and settings as before (compared triangle by triangle); verify, check_ready, line check PASS. Old files in old/.
+  NEW MODELS: orders 52 + 53, pictures fixed in ChatGPT, Tripo 2 x 70 cr (2180 -> 2040), both watertight, hands / ears / arms counted from 8 sides. Notes in both READMEs. NOT coloured.
+  TOOLS: bugs found and fixed in patch3mf, check_ready, slice_cli, publish_file, set_tower_back; new spot_fix.py, fix_spot.py, model_look.py, selftest_ready.py, circle_recall/hint_score.py + fix_score.py. All tables: docs/OPUS_5_6.md. All self-tests pass.
+  FAILED: blind spot repair (no gain). Known, left alone: READY files say first layer 0.16, the Orca window uses the preset's 0.20 (0.04 mm shift, same layer numbers).
+  PRINTERS: camera man base printed (owner's word), boy's arm on the A1 since ~20:07 (30 min), U1 mom paused at layer 125 at 20:27 as planned. A1 next: scarf base (3 h 28; Red is on the U1 until ~23:51).
+  NEXT: colour orders 52 + 53 (52 first, needed 27 Dec).

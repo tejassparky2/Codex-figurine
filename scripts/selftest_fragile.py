@@ -212,7 +212,7 @@ def main():
             zf = zipfile.ZipFile(f3)
             n = sum(zf.read(nm).count(b'paint_supports="8"') for nm in zf.namelist() if nm.startswith("3D/"))
         check("fixed 3MF carries paint_supports blockers", n > 100, f"{n} triangles")
-        if not slice_cli.SLICERS["orca"].exists():
+        if not slice_cli.SLICERS["snapmaker"].exists():
             print("  skip  slicer case: OrcaSlicer not installed")
         elif f3.is_file():
             rc0, t0 = run(HERE / "fragile_gate.py", three, "-o", tmp / "s_before", "--slice", "--frame-labels", 2)

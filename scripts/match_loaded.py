@@ -17,6 +17,8 @@ with zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED) as zo:
             for k,v in j.items():
                 if isinstance(v,list) and len(v)==n and (k.startswith('filament_') or k.startswith('nozzle_temperature')) and len(set(map(str,v)))>1:
                     w=list(v); [w.__setitem__(o[i],v[i]) for i in range(n)]; j[k]=w; ch.append((k,v,w))
+            stay=[k for k,v in j.items() if isinstance(v,list) and len(v)==n and len(set(map(str,v)))>1 and k not in [c[0] for c in ch] and not k.startswith(('machine_','printer_','extruder_','nozzle_','retract','wipe','z_hop','max_','min_'))]
+            if stay: print('LOOK: these differ per colour and were NOT moved:',{k:j[k] for k in stay})
             print('settings moved:',ch); d=json.dumps(j,indent=4,ensure_ascii=False).encode()
         elif it.filename.endswith('custom_gcode_per_layer.xml'):
             d=re.sub(rb'extruder="(\d+)"',lambda m:b'extruder="%d"'%(o[int(m[1])-1]+1 if 1<=int(m[1])<=n else int(m[1])),d); print(d.decode()[:900])

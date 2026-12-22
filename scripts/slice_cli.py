@@ -50,7 +50,7 @@ DEFAULT_MACHINE = "Snapmaker U1 (0.4 nozzle)"
 DEFAULTS = {
     "orca": ("0.16 Optimal @Snapmaker U1 (0.4 nozzle)", "Snapmaker PLA @U1"),
     "snapmaker": ("0.16mm Standard @Snapmaker U1 (0.4 nozzle)",
-                  "Snapmaker PLA Basic @U1"),
+                  "Generic PLA @U1 0.4 nozzle"),          # what every READY file uses
 }
 
 
@@ -189,6 +189,39 @@ def write_tilted_copy(src: Path, dst: Path, deg: float) -> None:
                 zout.writestr(n, data)
 
 
+def write_placed_copy(src: Path, gcode: Path, dst: Path) -> None:
+    """sliced.3mf without the slicer's own export (Snapmaker Orca 2.4.2 crashes on --export-3mf, 2026-12-22): the model
+    moved to where the G-code prints it.  Outer walls against the mesh: same size within 1.5 mm or it stops (turned part)."""
+    lo, hi, wall, x, y = [math.inf] * 2, [-math.inf] * 2, False, 0.0, 0.0
+    num = re.compile(r"([XYE])(-?[0-9.]+)")
+    with open(gcode, encoding="utf-8", errors="replace") as fh:
+        for ln in fh:
+            if ln.startswith(";TYPE:"):
+                wall = ln[6:].strip() in ("Outer wall", "Overhang wall")
+            elif ln.startswith(("G1 ", "G0 ")):
+                m = {k: float(v) for k, v in num.findall(ln.split(";")[0])}
+                nx, ny = m.get("X", x), m.get("Y", y)
+                if wall and m.get("E", 0) > 0:
+                    lo = [min(lo[0], x, nx), min(lo[1], y, ny)]; hi = [max(hi[0], x, nx), max(hi[1], y, ny)]
+                x, y = nx, ny
+    with zipfile.ZipFile(src) as zin:
+        models = [n for n in zin.namelist() if n.endswith(".model")]
+        P = [(float(m.group(1)), float(m.group(2)), float(m.group(3))) for n in models for m in _V.finditer(zin.read(n))]
+        a = [min(p[k] for p in P) for k in (0, 1)]; b = [max(p[k] for p in P) for k in (0, 1)]
+        off = [abs((hi[k] - lo[k]) - (b[k] - a[k])) for k in (0, 1)]
+        if max(off) > 1.5:
+            raise SystemExit(f"the G-code outline is {off} mm off the model: the slicer turned or cut it, no placement")
+        d = [(lo[k] + hi[k] - a[k] - b[k]) / 2 for k in (0, 1)]
+        place = rf'\g<1> transform="1 0 0 0 1 0 0 0 1 {d[0]:.6f} {d[1]:.6f} {-min(p[2] for p in P):.6f}"'.encode()   # as the slicer writes it
+        with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
+            for n in zin.namelist():
+                data = zin.read(n)
+                if n in models:
+                    data = re.sub(rb'(<item [^>]*?) transform="[^"]*"', rb"\1", data)
+                    data = re.sub(rb'(<item objectid="\d+")', place, data)
+                zout.writestr(n, data)
+
+
 # ------------------------------------------------------------------- main ---
 def project_filament_count(path: Path) -> int:
     with zipfile.ZipFile(path) as z:
@@ -218,7 +251,8 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("model", type=Path, help="painted paint_color 3MF")
     ap.add_argument("-o", "--outdir", type=Path, required=True)
-    ap.add_argument("--slicer", choices=sorted(SLICERS), default="orca")
+    ap.add_argument("--slicer", choices=sorted(SLICERS), default="snapmaker",
+                    help="snapmaker = the program the owner prints with (default since 2026-12-22: upstream OrcaSlicer 2.5.3 packs its presets into .opc archives)")
     ap.add_argument("--slicer-exe", type=Path, help="override the slicer path")
     ap.add_argument("--machine", default=DEFAULT_MACHINE)
     ap.add_argument("--process", help="process preset (default per slicer)")
@@ -257,8 +291,10 @@ def main(argv=None) -> int:
     mach, proc, fil = write_flat_presets(exe, out, a.machine, a.process,
                                          a.filament, n_fil, a.set, a.label)
     exported = out / "sliced.3mf"
+    for old in [*out.glob("*.gcode"), exported]:
+        old.unlink(missing_ok=True)                  # a slice left from an earlier run must never be judged as this one
     cmd = [str(exe), "--slice", "0", "--outputdir", str(out),
-           "--export-3mf", exported.name,   # bare name: the CLI joins it to --outputdir
+           *(["--export-3mf", exported.name] if a.slicer == "orca" else []),   # bare name: the CLI joins it to --outputdir
            "--load-settings", f"{mach};{proc}",
            "--load-filaments", ";".join([str(fil)] * n_fil),
            *a.extra, str(model)]
@@ -272,6 +308,8 @@ def main(argv=None) -> int:
         rc, so, se = "timeout", e.stdout or "", e.stderr or ""
     dt = time.time() - t0
     gcodes = extract_gcode(out, exported)
+    if gcodes and rc == 0 and not exported.exists():
+        write_placed_copy(model, gcodes[0], exported)
     report = {
         "model": str(a.model), "sliced_model": str(model), "slicer": str(exe),
         "machine": a.machine, "process": a.process, "filament": a.filament,
@@ -283,6 +321,9 @@ def main(argv=None) -> int:
                                            encoding="utf-8")
     print(f"  exit {rc} after {dt:.1f} s; G-code: "
           f"{', '.join(g.name for g in gcodes) or 'NONE'}")
+    if gcodes and rc != 0:
+        print(f"  the slicer ended with code {rc}: its G-code may be cut short, not used")
+        return 1
     if not gcodes:
         print("  stderr tail:\n" + (se or "")[-1500:])
         return 1

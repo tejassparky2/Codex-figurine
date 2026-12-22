@@ -197,8 +197,8 @@ def main():
 
     # 9. slicer round trip (skips without OrcaSlicer) -----------------------------------
     import slice_cli
-    if not slice_cli.SLICERS["orca"].exists():
-        print("  skip  slicer tests: OrcaSlicer not installed")
+    if not slice_cli.SLICERS["snapmaker"].exists():
+        print("  skip  slicer tests: Snapmaker Orca not installed")
     else:
         sd = tmp / "slice"
         rc, out = run(HERE / "slice_cli.py", clean, "-o", sd)

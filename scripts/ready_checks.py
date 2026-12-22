@@ -34,13 +34,13 @@ def split_part(npz):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("ready"); p.add_argument("--npz", required=True); p.add_argument("--out", required=True); p.add_argument("--expect", nargs="*", default=[]); p.add_argument("--tilt", type=float, default=0)
+    p.add_argument("ready"); p.add_argument("--npz", required=True); p.add_argument("--out", required=True); p.add_argument("--expect", nargs="*", default=None, help="Z:HEAD ...; give it EMPTY to say: this file must have no pause"); p.add_argument("--tilt", type=float, default=0)
     p.add_argument("--heads"); p.add_argument("--as", dest="al", default=""); p.add_argument("--fragile-box", nargs="*", default=[]); p.add_argument("--touch-box", action="append", default=[])
     p.add_argument("--glue-with", nargs="*", default=[], help="partner part npz files (same frame as --npz)"); p.add_argument("--clearance", type=float, default=0.45, help="designed glue gap p95 limit, mm (family of 6 glued smoothly with 0.27-0.81)")
     p.add_argument("--not-split", action="store_true"); a = p.parse_args()
     out = Path(a.out); sl = out / "slice"; sl.mkdir(parents=True, exist_ok=True); t0 = time.time(); res = []
     first = [("verify_3mf", [PY, S / "verify_3mf.py", a.ready]),
-             ("check_ready", [PY, S / "check_ready.py", a.ready, *(["--expect", *a.expect] if a.expect else []), "--out", sl])]
+             ("check_ready", [PY, S / "check_ready.py", a.ready, *(["--expect", *a.expect] if a.expect is not None else []), "--out", sl])]
     # the partner stays, this part is moved out of its seat in every direction; run ONE AT A TIME after the slice (2026-12-18: two of them
     # beside the Orca slice took the PC under 1.5 GB free and the memory guard stopped both)
     last = [(f"joint_path {Path(q).stem}", [PY, S / "qa/joint_path.py", q, a.npz, "--max-gb", 3, "--out", out / f"joint_{Path(q).stem}"]) for q in a.glue_with]

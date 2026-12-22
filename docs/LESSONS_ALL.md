@@ -264,6 +264,10 @@
 | # | Rule | Taught by | Owner's words | Script | Proof |
 |---|---|---|---|---|---|
 | X1 | Live colour rounds, READY files, checks, renders = **the session itself, Opus 5.6** (owner 12-21/22; was Opus 5.5 xhigh workers), also after failed rounds. Fable 5.2 only if the owner asks (or for shared tool building he OKs). | SL r6-r6c "Worst" 12-20 | "don't use fable agent use opus 5.5" | `Agent model: "opus", effort: "xhigh"` | - |
+| X8 | Review the mesh that is IN the print file (compare its triangles), not the newest-looking npz: Krishna k1.npz had faults the file does not have. | 12-22 | - | `scripts/patch3mf.py` asserts it | - |
+| X9 | A repaired spot in a print file goes to the head of that colour AT THAT HEIGHT (pauses change heads). | 12-22 | - | `scripts/patch3mf.py`, `selftest_ready.py patch` | - |
+| X10 | Automatic spot repair without a named colour gains nothing (109 circles); name the colour at 3-6 points. | 12-22 | - | `scripts/qa/spot_fix.py` | `hint_score.py` |
+| X11 | People who look at each other: intake may turn the model 90 deg ("faces on that side"). Look at `model_look.py` first, then `--overrides {"turn_deg": 0}`. | 12-22 order 53 | - | `scripts/qa/model_look.py` | - |
 | X1r | **RETIRED**: Fable as the live worker (12-02/03); "Fable for fixes failed 2+ rounds" (12-15). | | | | |
 | X2 | Coordinator + ONE worker in its own folder on the live model; continue the same worker with SendMessage; the coordinator sweeps the worker's mid-round mesh. | F70, GS 12-04/05 | - | `docs/SCULPT_TRACE_METHOD.md` | - |
 | X3 | Brief = spot, rule, PROVEN row + script to copy, checks, outputs, ~45 min box, picture at ~20 min, 2 tries per method; report = row table. Spot round 10 min; checks never skipped at the box. | 12-09, 12-14, 12-20 | "single job is taking more then hours even after I said you to go with fastest method" | `docs/SCRIPT_REGISTRY.md` | row table |
@@ -291,7 +295,7 @@ Fable vs Opus (X1), mesh density (I4), pause placement (P2), skin preview hex (A
 owner 12-08 "This 3d model shows both well"; RULES 9.10 #DEA485 and the #B79A77 in MB/AD notes are older).
 
 ## Still open (no rule yet; do not invent one)
-- Prime tower volume / off (L4). Gate slicer after Orca 2.5.3 (CLI slice broke; "separate 2.4.2 copy?" unanswered).
+- Prime tower volume / off (L4). (Gate slicer: solved 2026-12-22, `slice_cli.py` uses Snapmaker Orca.)
 - `line_check.py` does not read `layer_config_ranges` bands; the mala bust jaw line (no boxes) is unexplained.
 - Sole arch fill is not in the shared sole cut. No automatic "seam hidden from the front" check exists.
 - Support top gap 0.28 (O5) unproven and not to be offered again.
@@ -304,7 +308,7 @@ owner 12-08 "This 3d model shows both well"; RULES 9.10 #DEA485 and the #B79A77 
 | Skin preview hex | #DEA485 (RULES 9.10, 10.2); Matte Beige #B79A77 (MB, AD notes) | Apricot #E6BAA8, Matte Beige #C1A084 |
 | Sizes | 120 default (JOB_SPEC_TEMPLATE), bust 120 (WORKFLOW_V2), "man 120 / woman 110 not retired" (RULES 10.3) | A11: never 120 |
 | Slicing | `print_gate --slice` on every file (RULES 6.1, PROVEN B1); deliver/slice before review (WORKFLOW_V2, colorize skill) | F1: one slice after his OK |
-| Gate slicer | upstream OrcaSlicer 2.4.2 (RULES 9.7) vs Snapmaker Orca CLI in check_ready; Orca 2.5.3 broke the gate preset | `--gcode-dir` with the check_ready slice (open question) |
+| Gate slicer | upstream OrcaSlicer 2.4.2 (RULES 9.7) vs Snapmaker Orca CLI in check_ready | Snapmaker Orca everywhere since 2026-12-22 (without `--export-3mf`, which crashes it) |
 | Tilt | -34.5 deg (WORKFLOW_V2, PLAYBOOK row 13, COLOUR_CHAIN, pipeline/README); "0-1 stop" (reference_models ACCEPTANCE.md); "upright only if the owner says" (JOB_SPEC_TEMPLATE) | O1, O2 |
 | Split | Stage 6 split as a normal step (README, WORKFLOW_V2, HANDOFF_CODEX) | G1 |
 | Fragile check | "every file" (CLAUDE.md fragile section, 12-02) | S2 once, after colour approval |

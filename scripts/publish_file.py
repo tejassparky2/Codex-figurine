@@ -8,9 +8,9 @@
         every link: the file exists, no newer print file sits next to it (a v2 that never got linked), every website 'ready' piece
         has a file, every linked key is on the website.  Exit 1 on any problem.
 The key and address of the website list stay in the user folder (.config/yours3d/print-queue.env), never in the repo."""
-import argparse, json, os, re, sys, zipfile, urllib.request as U
+import argparse, json, os, re, sys, time, zipfile, urllib.request as U
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]; LIST = ROOT / "docs" / "print_files.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent)); ROOT = Path(__file__).resolve().parents[1]; LIST = ROOT / "docs" / "print_files.json"
 
 
 def env():
@@ -69,9 +69,28 @@ def print_name(path):
         return None
 
 
+def save_list(D):
+    """write beside, then swap: a crash or a second session never leaves half a list; a short lock (virus scanner, editor) is waited out (2026-12-22)"""
+    t = LIST.with_suffix(".tmp"); t.write_text(json.dumps(D, indent=1, ensure_ascii=False), encoding="utf8", newline="\n")
+    for k in range(8):
+        try: os.replace(t, LIST); return
+        except PermissionError: time.sleep(.4)
+    raise SystemExit(f"{LIST} is locked by another program: nothing was published, run it again")
+
+
+def pause_guard(path, pauses, none_ok):
+    """the website's pauses ring the owner's alarm: they must be the ones in the file (2026-12-22: leaving --pauses out used to wipe them silently)"""
+    from check_ready import file_pauses
+    n = len(file_pauses(path)); m = len(pauses or [])
+    if n != m and not (none_ok and not m): raise SystemExit(f"NOT PUBLISHED: the file stops {n} time(s), --pauses lists {m}. Give every pause (h, out, in, layer from check_ready), or his alarm stays silent.")
+    for q in pauses or []:
+        if not all(q.get(k) for k in ("h", "out", "in", "layer")): raise SystemExit(f"NOT PUBLISHED: pause {q} needs h, out, in and layer")
+    if [q["h"] for q in pauses or []] != sorted(q["h"] for q in pauses or []): raise SystemExit("NOT PUBLISHED: the pauses are not in time order")
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = a.add_subparsers(dest="cmd", required=True)
-    p = s.add_parser("set"); p.add_argument("key"); p.add_argument("file"); p.add_argument("--printer", required=True); p.add_argument("--hours", type=float); p.add_argument("--grams"); p.add_argument("--pauses"); p.add_argument("--name")
+    p = s.add_parser("set"); p.add_argument("key"); p.add_argument("file"); p.add_argument("--printer", required=True); p.add_argument("--hours", type=float); p.add_argument("--grams"); p.add_argument("--pauses"); p.add_argument("--name"); p.add_argument("--no-pauses-known", action="store_true", help="the file has pauses but their times are not known yet: publish without an alarm")
     m = s.add_parser("mark", help="set a piece printing/printed ON THE OWNER'S OWN WORD (ownerSaid; website commit 76ea4b6)"); m.add_argument("key"); m.add_argument("state", choices=["printing", "printed"])
     s.add_parser("check"); a = a.parse_args()
     if a.cmd == "check": return check()
@@ -79,15 +98,19 @@ def main():
         job, piece = a.key.split("/", 1); r = web({"jobs": [{"key": job, "pieces": [{"key": piece, "state": a.state, "ownerSaid": True}]}]}); print("website:", r)
         return 1 if r.get("kept") else 0
     f = Path(a.file).resolve(); rel = f.relative_to(ROOT).as_posix(); assert f.is_file() and f.suffix == ".3mf", f
-    D = json.load(open(LIST, encoding="utf8")); old = (D["files"].get(a.key) or {}).get("file"); D["files"][a.key] = {"printer": a.printer, "file": rel}
-    json.dump(D, open(LIST, "w", encoding="utf8", newline="\n"), indent=1, ensure_ascii=False); print(f"{a.key}: {old} -> {rel}")
+    pauses = json.loads(a.pauses) if a.pauses else []; pause_guard(f, pauses, a.no_pauses_known)
+    D = json.loads(LIST.read_text(encoding="utf8")); old = (D["files"].get(a.key) or {}).get("file"); D["files"][a.key] = {"printer": a.printer, "file": rel}
+    save_list(D); print(f"{a.key}: {old} -> {rel}")
     job, piece = a.key.split("/", 1); pc = {"key": piece, "printer": a.printer, "state": "ready", "why": "", "fileKey": a.key}
     if a.name: pc["name"] = a.name
     if a.hours is not None: pc["hours"] = a.hours
     if a.grams: pc["grams"] = json.loads(a.grams)
-    pc["pauses"] = json.loads(a.pauses) if a.pauses else []
+    pc["pauses"] = pauses
     if PRINTNAME_LIVE: pc["printName"] = print_name(ROOT / rel) if a.printer == "U1" else None   # off the U1 -> null (website 2026-12-18)
-    print("website:", web({"jobs": [{"key": job, "pieces": [pc]}]})); return check()
+    w = web({"jobs": [{"key": job, "pieces": [pc]}]}); print("website:", w)
+    now = [q for j in web()["jobs"] if j["key"] == job for q in j["pieces"] if q["key"] == piece]; q = now[0] if now else {}
+    ok = q.get("fileKey") == a.key and len(q.get("pauses") or []) == len(pauses) and not w.get("kept"); check()                     # check() is about ALL files: its problems do not make this one fail
+    print(f"PUBLISHED {a.key}: read back from the website, {len(pauses)} pause(s)" if ok else f"NOT OK {a.key}: the website shows {({k: q.get(k) for k in ('state', 'fileKey', 'pauses')})}, kept {w.get('kept')}"); return 0 if ok else 1
 
 
 if __name__ == "__main__": sys.exit(main())

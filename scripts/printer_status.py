@@ -44,6 +44,7 @@ def main():
            "progress": round(s["virtual_sdcard"]["progress"], 3), "printing_min": round(p.get("print_duration", 0) / 60, 1), "since_start_min": round(p.get("total_duration", 0) / 60, 1)}
     if a.gcode and L:
         lay, stops, tot = PT.read(a.gcode); m0 = lay[L][0]
+        if out["layers"] and out["layers"] != len(lay): out["WARNING"] = f"the printer says {out['layers']} layers, this G-code has {len(lay)}: NOT the running file, do not use the times below"
         out["next_pauses"] = [{"layer": z, "in_min": round(lay[z][0] - m0), "clock": (now + timedelta(minutes=lay[z][0] - m0)).strftime("%H:%M")} for z in stops if z > L]
         out["end"] = {"in_min": round(tot - m0), "clock": (now + timedelta(minutes=tot - m0)).strftime("%H:%M"), "note": "plus the time you wait at a pause"}
     if a.toolchange: out["toolchange"] = toolchange_health()

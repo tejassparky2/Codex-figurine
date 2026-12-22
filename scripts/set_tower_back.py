@@ -1,15 +1,15 @@
-"""set_tower_back.py IN.3mf OUT.3mf [--x X] [--y 205] [--brim 8] [--cone 20]
-Owner rule 2026-12-20 ("keep tower always there behind figurine not on front side"; kick girl tower fell): U1 prime tower
-at the BACK of the plate (high Y, by the tool docks), wide base (brim 8 mm, cone angle 20). Copies the project, sets
+"""set_tower_back.py IN.3mf OUT.3mf [--x 15] [--y 150] [--brim 8] [--cone 20]
+Owner rule 2026-12-21 ("Yes move tower left on all three"): U1 prime tower on the LEFT side, x 15 y 150, clear of the tool docks (a tower at the back
+came with 2 failed head parks), never at the front (kick girl tower fell), wide base (brim 8 mm, cone angle 20). The name is from the older rule. Copies the project, sets
 wipe_tower_x / wipe_tower_y / prime_tower_brim_width / wipe_tower_cone_angle and lists them in
-different_settings_to_system[0] so Orca keeps them. --x defaults to the file's own X. Nothing else changes.
+different_settings_to_system[0] so Orca keeps them. Nothing else changes.
 Then: python scripts/check_ready.py OUT --expect ... and python scripts/set_tower_back.py --check OUT.gcode to see
-the tower box vs the model box in the slice (they must not overlap; tower Y must be behind the model)."""
+the tower box vs the model box in the slice (they must not overlap; scripts/qa/plate_map.py draws it)."""
 import sys, json, zipfile, argparse, re
 
 ap = argparse.ArgumentParser()
 ap.add_argument("inp", nargs="?"); ap.add_argument("out", nargs="?")
-ap.add_argument("--x", type=float); ap.add_argument("--y", type=float, default=205.0)
+ap.add_argument("--x", type=float, default=15.0); ap.add_argument("--y", type=float, default=150.0)
 ap.add_argument("--brim", type=float, default=8.0); ap.add_argument("--cone", type=float, default=20.0)
 ap.add_argument("--check", help="sliced G-code: print tower box vs model box")
 a = ap.parse_args()

@@ -226,7 +226,7 @@ Individual scripts are documented in `README.md` § Script reference and
 ## Handoff reporting
 
 Every delivered file gets `verify_3mf.py` and `print_gate.py --slice` run on
-it (the gate slices with OrcaSlicer 2.4.2 from the command line and checks the
+it (the gate slices with Snapmaker Orca, the program the owner prints with, from the command line and checks the
 G-code; EXP-094), and the report states:
 path, height and W×D×H, filament count **with the hex list**, watertight/open
 edges/body count, face distribution percentages, the `_views.png` render, **any
