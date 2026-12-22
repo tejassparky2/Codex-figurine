@@ -27,6 +27,8 @@ FL = SET.pop("flush", None)      # flush=0,150,...  purge volumes mm3, rows = fr
 if FL: c["flush_volumes_matrix"] = FL.split(",")
 for q in list(SET):
     if q.startswith("colour"): c["filament_colour"][int(q[6:]) - 1] = SET.pop(q)      # colour3=#C8241C
+for q in list(SET):      # filament3.filament_max_volumetric_speed=7.2  a filament setting of one colour (list entry), e.g. the speed limit on the spool's label
+    if re.match(r"filament\d+\.", q): i_, nm = q.split(".", 1); L_ = list(c[nm]); L_[int(i_[8:]) - 1] = SET.pop(q); c[nm] = L_; k_ = int(i_[8:]) + 0; d[k_] = ";".join(sorted(set(filter(None, d[k_].split(";"))) | {nm})) if len(d) > k_ else d
 for q, v in SET.items(): c[q] = [v] if isinstance(c.get(q), list) and len(c[q]) == 1 else v
 d[0] = ";".join(sorted(set(filter(None, d[0].split(";"))) | set(SET)))
 work.mkdir(parents=True, exist_ok=True)

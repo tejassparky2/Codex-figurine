@@ -41,3 +41,6 @@ Owner: "make clock print file", then "The clock no need running battery or clock
   `a1_volumes_project.py ... seam_position=back wipe_tower_x=6 wipe_tower_y=205 low=31:sparse_infill_density:7% part1.sparse_infill_density=15% flush=0,200,300,700,0,600,700,250,0 reduce_crossing_wall=1 outer_wall_speed=120 top_surface_speed=120`
 - `stand.py` -> `AeternumClock-Stand-A1-v1.3mf`: black, 2 h 13, 51 g; look of the approved wire stand (two ball tips, 14 deg), rods 8 x 9 mm; 2 mirrored halves lie flat, 3 cross bars meet in the middle with square pins (0.15 mm play a side), glued once.
 - Simulated with the clock's outer shape: rests on the rails and uprights, balls 1.75 mm in front of it, 3 mm free under the clock.
+
+### v3 (2026-12-23 ~02:20): `models/print_ready/AeternumClock-200mm-A1-v3.3mf`, 16 h 29, White 130 / Black 10 / Red 233 g
+His photos: red waste bits brown after black, and the label of the red (40-100 mm/s). Against v2: `flush=0,200,400,900,0,1000,900,250,0 outer_wall_speed=100 top_surface_speed=100 filament3.filament_max_volumetric_speed=7.2`. The slicer now orders the colours so that red never follows black.

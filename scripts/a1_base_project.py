@@ -44,7 +44,8 @@ def flush_mm3(a, b):
     v = math.sqrt(lf * lf + hf * hf + lf * hf)          # c^2 = a^2 + b^2 - 2ab cos 120
     v = max(v, 150)
     if lb > 0.8: v = max(v, 600)
-    return int(min(v, 900))
+    if la < 0.12 and lb > 0.15: v = max(v, 1000)     # black -> any colour: at 374 mm3 the red waste bits were still BROWN almost to the end and the plaque heart printed brown (owner photos 2026-12-23)
+    return int(min(v, 1000))
 
 
 FLUSH = [str(flush_mm3(a, b)) for a in cols for b in cols]
