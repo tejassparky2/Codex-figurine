@@ -15,7 +15,7 @@ class nd:                                                              # scipy.n
         return getattr(nd0, name)(*args, **kw)
 for _n in ('distance_transform_edt', 'gaussian_filter', 'map_coordinates', 'label'): setattr(nd, _n, staticmethod(lambda *a, _n=_n, **k: nd._run(_n, a, k)))
 nd.sum = staticmethod(lambda o, l, i: np.bincount(np.asarray(l).ravel(), np.asarray(o).ravel().astype(float), minlength=max(i) + 1)[list(i)]); nd.zoom = nd0.zoom; nd.binary_erosion = nd0.binary_erosion
-from scipy.interpolate import CubicSpline
+from scipy.interpolate import CubicSpline, PchipInterpolator as Pchip
 from skimage.measure import marching_cubes
 from pathlib import Path
 R = Path(__file__).resolve().parents[3]; sys.path[:0] = [str(R / 'scripts')]
@@ -35,11 +35,14 @@ def exact(D, Q, V, F, m, near=.55):
     """voxel distance -> true distance to the sculpt's own triangles next to the surface (no terraces on flat skin)"""
     from scipy.spatial import cKDTree
     f = F[m]; C = V[f].mean(1); N = np.cross(V[f[:, 1]] - V[f[:, 0]], V[f[:, 2]] - V[f[:, 0]]); N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12; k = np.abs(D) < near; q = Q[k]; d, i = cKDTree(C).query(q, workers=-1); e = ((q - C[i]) * N[i]).sum(1); ok = (d < .7) & (np.abs(e) < .7); o = D[k]; o[ok] = e[ok]; D = D.copy(); D[k] = o; return D
+def smax(a, b, k):
+    """rounded maximum (edge radius about k)"""
+    h = np.clip(k - np.abs(a - b), 0, None) / k; return np.maximum(a, b) + h * h * h * k / 6
 def loft(a, b, x, x0, x1):
     """field a below x0, field b above x1, a smooth change of section between (no step, no seam ring)"""
     t = np.clip((x - x0) / (x1 - x0), 0, 1); t = t * t * t * (t * (6 * t - 15) + 10); return a * (1 - t) + b * t
 def tube(P, pts, rad, n=160):
-    x = cp if cp is not None else np; Q = x.asarray(P); t = np.r_[0, np.cumsum(np.sqrt(np.linalg.norm(np.diff(np.array(pts, float), axis=0), axis=1)))]; t = t / t[-1]; s = np.linspace(0, 1, n); C = CubicSpline(t, np.array(pts, float))(s).astype('f4'); r = np.interp(s, t, rad).astype('f4'); d = x.full(P.shape[:3], 99, x.float32)
+    x = cp if cp is not None else np; Q = x.asarray(P); t = np.r_[0, np.cumsum(np.sqrt(np.linalg.norm(np.diff(np.array(pts, float), axis=0), axis=1)))]; t = t / t[-1]; s = np.linspace(0, 1, n); C = CubicSpline(t, np.array(pts, float))(s).astype('f4'); r = Pchip(t, rad)(s).astype('f4'); d = x.full(P.shape[:3], 99, x.float32)
     for a, b, ra, rb in zip(C[:-1], C[1:], r[:-1], r[1:]):
         u = b - a; q = Q - x.asarray(a); w = x.clip((q @ x.asarray(u)) / float(u @ u), 0, 1); q -= w[..., None] * x.asarray(u); d = x.minimum(d, x.sqrt((q * q).sum(-1)) - (float(ra) + float(rb - ra) * w))
     if x is np: return d
@@ -62,9 +65,11 @@ def boy():
     """his forearm: a hollow end that grips the stub like a connector (open only where dad's body is), a smooth arm, and his OWN other hand mirrored
     (owner 2026-12-22: the open hand copied from dad's was "worst", reverted to this one)"""
     import own_hand as H; V, F, L = PARTS['boy']; C = V[F].mean(1); near = ((C > [-58, -18, 33]) & (C < [-40, 0, 62])).all(1); arm = (L == 0) | ((L == 1) & (C[:, 0] < -43)); h = H.Hand(V, F, arm, near, (-56, -42, -16, -3, 34.5, 58), PRM['view'], True, PRM['c0'])
-    g = Grid((-37, -3, 3, 27, 55, 79)); Q = g.pts(); _, ys, back = H.cloth(g, *PARTS['dad'][:2]); h.seat(PRM['E'], PRM['tilt'], back, PRM['height'], PRM['rng']); Hf, zd = h.field(Q, ys, PRM['hmin'], np.where((Q[:, 0, :, 0] > PRM['tip'][0]) & (Q[:, 0, :, 2] > PRM['tip'][1]), .82, .6)); a0, a1 = PRM['wz']
+    g = Grid((-37, -3, 3, 27, 55, 79)); Q = g.pts(); _, ys, back = H.cloth(g, *PARTS['dad'][:2]); h.seat(PRM['E'], PRM['tilt'], back, PRM['height'], PRM['rng']); Hf, zd = h.field(Q, ys, PRM['hmin'], np.where((Q[:, 0, :, 0] > PRM['tip'][0]) & (Q[:, 0, :, 2] > PRM['tip'][1]), .82, .6), tipz=PRM['tipz']); a0, a1 = PRM['wz']
     (w1, r1), (w2, r2), (w3, r3) = h.at(a1), h.at((a0 + a1) / 2), h.at(a0 - .6); print('wrist', np.round(w1, 1), round(r1, 2), np.round(w3, 1), round(r3, 2))
-    T = tube(Q, PRM['path'] + [w1, w2, w3], PRM['rad'] + [r1, r2, r3]); D = np.where(zd > a1, T, loft(Hf, T, zd, a0, a1)); D = soften(soften(D, Q, w1, *PRM['soft']), Q, w1, *PRM['soft']); D = np.maximum(D, PRM['yend'] - Q[..., 1])
+    T = tube(Q, PRM['path'] + [w1, w2, w3], PRM['rad'] + [r1, r2, r3]); D = np.where(zd > a1, T, loft(Hf, T, zd, a0, a1)); D = soften(soften(D, Q, w1, *PRM['soft']), Q, w1, *PRM['soft']); st = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); wt = (st(zd, 42.4, 45.2) * st(Q[..., 0], -29, -25)).astype(D.dtype)
+    for sig in (9, 7): D = D * (1 - wt) + nd.gaussian_filter(D, sig) * wt
+    D = np.maximum(D, PRM['yend'] - Q[..., 1])
     solid = np.zeros(g.shape, bool)
     for n in ('boy', 'dad'): solid |= g.inside(*PARTS[n][:2])
     finish(D, solid, 'boy_arm', g)
@@ -72,7 +77,7 @@ def mom():
     g = Grid((-2, 24, 8, 34, 62, 90)); Q = g.pts(); solid = np.zeros(g.shape, bool)
     for n in ('mom', 'dad'): solid |= g.inside(*PARTS[n][:2])
     finish(tube(Q, PRM['mpath'], PRM['mrad']), solid, 'mom_elbow', g)
-PRM = dict(tip=(-12.2, 66.4), c0=[-49.5, -9.7, 42.], view=8, E=(-13.6, 65.8), tilt=-6., height=([35.5, 37, 40, 43, 46], [1.4, 2.2, 2.8, 3.6, 4.4]), rng=(35.5, 45), hmin=1.0, wz=(43.8, 46.4), soft=(2.8, 9), yend=6.2, path=[(-31.0, 7.6, 67.1), (-30.0, 12.1, 65.8), (-26.8, 16.8, 64.4), (-22.0, 18.0, 64.6)], rad=[4.35, 4.25, 3.6, 3.15],
+PRM = dict(tipz=37.4, tip=(-12.2, 66.4), c0=[-49.5, -9.7, 42.], view=8, E=(-13.6, 65.8), tilt=-6., height=([35.5, 37, 40, 43, 46], [1.4, 2.2, 2.8, 3.6, 4.4]), rng=(35.5, 45), hmin=1.0, wz=(43.8, 46.4), soft=(2.8, 9), yend=6.2, path=[(-31.0, 7.6, 67.1), (-30.0, 12.1, 65.8), (-26.8, 16.8, 64.4), (-22.0, 18.0, 64.6)], rad=[4.35, 4.25, 3.6, 3.15],
            mpath=[(7.2, 23.5, 80.), (10.8, 25., 76.8), (15.5, 23.9, 73.2), (14.7, 19.8, 70.6)], mrad=[4.8, 4.85, 4.95, 4.2])
 if __name__ == '__main__':
     w = sys.argv[1:] or ['boy', 'mom']; [globals()[k]() for k in w]
