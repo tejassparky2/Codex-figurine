@@ -20,7 +20,9 @@ import kit
 import manifold3d as m3
 from skimage import measure
 
-LOW, GAP_MIN, DEPTH, CLR, CELL, ZB = 14.0, 0.3, 3.0, 0.15, 0.2, -0.6
+LOW, GAP_MIN, DEPTH, CLR, CELL, ZB = 14.0, 0.3, 1.5, 0.15, 0.2, -0.6
+INSET, MIN_AREA = 0.8, 30.0   # tall posts: pulled INSET mm inside the toe's outline (owner 2026-12-08 "Why its so wide": a
+                              # 3 mm-deep footprint gave a 176 mm2 block as wide as the shoe), but keep >= MIN_AREA mm2 to glue
 
 ap = argparse.ArgumentParser(); ap.add_argument("job"); ap.add_argument("figure"); ap.add_argument("out")
 ap.add_argument("--text", nargs="*"); ap.add_argument("--name", required=True); g = ap.parse_args()
@@ -71,6 +73,11 @@ for k in range(n):
     h = np.full((nx, ny), np.inf); np.minimum.at(h, (ix, iy), P[:, 2])
     mask = ndimage.binary_closing(np.isfinite(h), iterations=2)
     mask = ndimage.binary_fill_holes(mask)
+    if gap > 2.0:                                  # tall post: inset under the toe, hidden from the sides
+        for it in range(int(round(INSET / CELL)), 0, -1):
+            er = ndimage.binary_erosion(mask, iterations=it)
+            if er.sum() * CELL * CELL >= MIN_AREA:
+                mask = er; break
     idx = ndimage.distance_transform_edt(~np.isfinite(h), return_distances=False, return_indices=True)
     hfill = h[idx[0], idx[1]]; hfill = ndimage.grey_erosion(hfill, size=(3, 3)) - CLR   # min filter: never above the surface
     sd = (ndimage.distance_transform_edt(mask) - ndimage.distance_transform_edt(~mask)) * CELL

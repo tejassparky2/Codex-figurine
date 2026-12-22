@@ -8,9 +8,9 @@
 > **TOOLS + SPEED (owner 2026-12-20): `docs/READ_FIRST_TOOLS.md`** = which tool fixes which fault, the gates before
 > pictures, the speed rules. Copy its sections 2-4 into EVERY worker brief. Never re-invent a method it lists.
 
-> **LATEST HANDOFF (2026-12-20 ~02:15): read `docs/HANDOFF_2026-12-20.md` FIRST.** It has the printer state (kick girl
-> printing, pause layer 520 Yellow -> Black), every order, the scarf lady job waiting for the owner's OK, and the rules
-> broken most often lately. Start prompt to paste in a new account: `docs/START_PROMPT.md` (top block).
+> **LATEST HANDOFF (2026-12-22 ~19:30): read `docs/HANDOFF_2026-12-22.md` FIRST.** What both printers are doing and the next
+> pauses, what prints next, every order, the questions waiting for the owner, the new tools and the lessons of 20-22 Dec.
+> Start prompt to paste in a new account: `docs/START_PROMPT.md` (top block).
 
 > **Several Claude sessions share this folder.** Read `SESSION_LOG.md` first.
 > After every meaningful step, update it with what you did, what you learnt and

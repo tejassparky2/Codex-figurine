@@ -1,0 +1,5 @@
+# gates.sh MESH TAG : bare_edge (her head zone as color_r5/tools/be.sh), face_gate, clay_check (her head box), leak_sheet (her head)
+P=C:/Users/tejas/.venvs/e3d/Scripts/python.exe; R=C:/Users/tejas/Documents/figurines; J=$R/projects/scarf_lady_labrador; W=$J/color_r6/work; LK=$J/color_r6/look; M=$1; G=$2
+$P $R/scripts/qa/bare_edge.py $M $W/be_${G}_her.json --zone=-60,-12,-66,-8,100,150 --names skin,black,white,blue,yellow,grey,cream,pink --sheet $LK/be_${G}_her.jpg --palette "#E6BAA8,#1C1C20,#F4F4F2,#01387B,#FFCC33,#8C979D,#D7CAAB,#F1B3C0" --faces $W/be_${G}_her.npz --top 40 > $W/be_${G}_her.txt 2>&1; echo bare_edge $G: $(head -1 $W/be_${G}_her.txt)
+$P $R/scripts/qa/face_gate.py $M --palette "skin=#E6BAA8,black=#1C1C20,white=#F4F4F2,blue=#01387B,yellow=#FFCC33,grey=#8C979D,cream=#D7CAAB,pink=#F1B3C0" --style semi_real --out $W/fg_$G.json > $W/fg_$G.txt 2>&1; echo face_gate $G exit $?: $(tail -3 $W/fg_$G.txt)
+$P $R/scripts/clay_check.py $M $LK/clay_$G --palette "#E6BAA8,#1C1C20,#F4F4F2,#01387B,#FFCC33,#8C979D,#D7CAAB,#F1B3C0" --box=-60,-12,-66,-8,100,150 > $W/clay_$G.txt 2>&1; echo clay_check $G exit $?: $(tail -4 $W/clay_$G.txt)

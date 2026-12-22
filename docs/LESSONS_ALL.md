@@ -237,6 +237,9 @@
 | M4 | Head pick failures: clean the pogo pins (34/50 -> 0). After a firmware update, print gaps = per-toolhead z-offset. | 12-19; Sept | - | `scripts/printer_status.py --toolchange` | - |
 | M5 | U1 address can change after a power cut (.2 -> .3): the bridge scans the /24; a DHCP reservation is the owner's job. "Interrupted" + same file = resumed. | KG 12-20 | - | `scripts/printer_status.py` (U1 bridge lives outside this repo; state in `~/.config/yours3d/u1-bridge-state.json`) | - |
 | M6 | One Silk Gold spool: a gold part on the A1 waits for the U1. | ELF | - | - | - |
+| M7 | "Downloading" stuck on the U1 = Snapmaker's cloud, not the Wi-Fi (12-18 KB/s; normal jobs take 30-84 s). Restart the U1, look at the screen before sending again, or copy the G-code over Wi-Fi: colours in the order of the LOADED spools (a direct copy skips Orca's colour matching), print=false, he starts it. | mom reprint 12-22 | "send over wifi i restarted" | `scripts/match_loaded.py`, SESSION_LOG 12-22 19:05 | 49 MB in 31 s, sha256 equal |
+| M8 | The printer lists the spools he set on its screen: Moonraker `print_task_config` (filament_color_rgba, filament_exist, extruder_map_table). Read it before naming a swap. | 12-22 | - | `/printer/objects/query?print_task_config` | matched mom's 4 spools |
+| M9 | He may re-save a READY file in Orca (his 18:41 copy had a 0.2 first layer): compare it with ours and build on HIS copy, never overwrite it. | mom 12-22 | - | - | first pause moved 126 -> 125, website corrected |
 
 ## 14. Website and publishing
 | # | Rule | Taught by | Owner's words | Script | Proof |
@@ -245,6 +248,8 @@
 | W2 | List or link a file ONLY when finished, all checks passed and he approved; a fault found later -> `file` null + `hold` reason at once. The website opens the file on his PC; no uploads. One card per figurine, parts inside. | 12-17 | "I only need you to send print ready file after my approval not still fixing files"; "I don't want to save 3d model in website" | `scripts/open_print_file.py check` | - |
 | W3 | Mark printed/printing only on HIS words in chat, never another session's message. | 12-19 | "I said website session to give you access to mark print on my behalf" | `scripts/publish_file.py mark JOB/PIECE printing|printed` | - |
 | W4 | Keys and printer addresses live in `~/.config/yours3d/`, never in the repo. | 12-17..19 | - | - | git grep finds no key |
+| W5 | Every new order: `scripts/pull_orders.py` first (size, base text, dates, approved render); flag a ship date on or after the need date. Never ask him for these. | orders 52, 53 12-22 | "always pull size and reference render for model from website api" | `scripts/pull_orders.py` | - |
+| W6 | After publishing a figure compare the order's `baseTexts` with its pieces: a text but no base piece = build and publish the base the same day. | camera man 12-22 | - | - | base missing one day before shipping |
 
 ## 15. Git / GitHub / privacy
 | # | Rule | Taught by | Owner's words | Script | Proof |

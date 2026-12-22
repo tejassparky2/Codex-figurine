@@ -199,6 +199,11 @@ Commits: Sep 14-17 = 43, Oct 18-19 = 2, Nov 15 = 1, Nov 30 = 12, then every day 
   r5-r8 (Fable r6 "Worst" -> OWNER "don't use fable agent use opus 5.5"). Kick girl prime tower FELL (front spot) -> tower
   behind, brim 8, cone 20. Kick girl neck/forearm LINES from wall-changing boxes -> line_check.py, no-lines rule. Mala bust
   jaw line unexplained. LESSONS_ALL.md, FACE_LESSONS.md, READ_ALL.md written.
+- 12-21: beach couple tries failed at head parks (tower behind) -> tower LEFT (x 15 y 150), then it printed. Girl + Dad printed. Scarf
+  lady regenerated in Tripo (v8) and coloured without agents. Camera man (#51, urgent) Tripo -> coloured -> READY in one day.
+- 12-22: camera man printed. Family-4 hands: smoothed / bent hands refused ("frog"), a real sculpted hand from the beach couple accepted;
+  super glue gel, never epoxy; assembly simulated; one-colour parts to the A1. Scarf lady finished (equal pupils, edges in the folds),
+  white mug, 3 print files. pull_orders.py (orders 52, 53). Snapmaker cloud stuck -> print copied over Wi-Fi. Account switch.
 
 ### Threads across the months
 - Glasses/thin parts: broke (12-02), spaghetti (12-02/03), trapped supports (12-06), neck snapped (12-12), thin rims passed
@@ -208,27 +213,32 @@ Commits: Sep 14-17 = 43, Oct 18-19 = 2, Nov 15 = 1, Nov 30 = 12, then every day 
 - Rules that flipped: split (12-01 -> 12-05); layers (12-04 -> 12-05); infill (12-07); tilt by default -> busts upright
   (12-10/11/18); Fable -> Opus -> Fable for builds -> "don't use fable" (12-02 / 12-04 / 12-15 / 12-20).
 - Printed so far: army couple; family 70th; teal bust; white tee; couple gown r8; elf; upright bust; Kylo; serpent seat; saint
-  + pot; three men; saree groom + bride; family-4 boy + mom; bust bride v3; kick girl (printing 12-20); bases on the A1.
+  + pot; three men; saree groom + bride; family-4 boy + mom + girl + dad; bust bride v3; kick girl; beach couple; camera man; bases on the A1.
 
 ### Daily log (add one line per day here)
 - 2026-12-20: LESSONS_ALL.md + READ_ALL.md + FACE_LESSONS.md written (owner: "Read all", "don't keep forgetting").
+- 2026-12-21: tower left after failed head parks; scarf v8 + camera man coloured by the session itself.
+- 2026-12-22: camera man printed; mom reprint printing; scarf lady files ready; new-order pull; handoff to the other account.
 
 ---
 
 ## 3. Every job under projects/
-State on 2026-12-20 ~23:30. Sources, newest first: `docs/OWNER_REQUESTS.md`, `docs/print_files.json` (PF, what the website
-opens), `docs/HANDOFF_2026-12-20.md`, `docs/print_log.json`, `docs/print_tracker_seed.json` (12-17, often stale), the job's
+Active orders: state on 2026-12-22 ~19:30; the rest 2026-12-20. Sources, newest first: `docs/OWNER_REQUESTS.md`, `docs/print_files.json` (PF, what the website
+opens), `docs/HANDOFF_2026-12-22.md`, `docs/print_log.json`, `docs/print_tracker_seed.json` (12-17, often stale), the job's
 README / PRINT_NOTES. Paths are under `projects/<job>/` unless they start with `projects/`. **Before printing or sending,
 always trust the file the website opens (PF) and its own check_ready slice, never a note.**
 
 ### Active orders (December 2026)
 | Job (order) | Style | Size | State | Last good mesh / print file | Ship by | Open faults |
 |---|---|---|---|---|---|---|
-| `scarf_lady_labrador` (#50, lady + labrador "Muffin") | semi-real | 150 | colour rounds r5-r8c on 12-20 (face); dog split APPROVED; no READY | `color_r8/work/final_r8c.npz` (last reported; `final_r8d.npz` = corner-membrane round in progress late 12-20; HANDOFF names the older `color_r1/work/k14.npz`); split `split/partsB/lady.npz`, `dog_t.npz`; base `base/ScarfLady-Base-HappyBirthdayMama-A1.3mf` (not on the website, no OK yet) | 26 Dec | iris must follow the sculpted clay disc (circle 12-21); bare_edge HOLD on her head; lashes ragged; dog tongue tip jagged; colours per part + pause plan not done |
-| `martial_girl_kick` (#48, kick girl) | Pixar | 180 | figure PRINTING since 19 Dec 23:37; tower fell ~L714, glued, print continues; base printed | `ready/w1.npz`; `models/print_ready/KickGirl-180mm-U1-tilt45-READY.3mf`; base `models/print_ready/KickGirl-RoundBase-180mm-A1.3mf` | urgent | lines on neck + forearm (wall-changing boxes); tower at the front (old file); hair loaded Rust Copper in the Dark Brown slot |
-| `family_four_heart` (#45) | Pixar | 150, split 4 (OK'd) | boy + mom printed; dad + girl READY; base printed | `ready/g1.npz`; PF: `Family4-Dad/Girl-150mm-U1-tilt45-READY-v4.3mf`; on disk newer `...READY-v5-towerback.3mf` (12-20, NOT in PF) | 21 Dec (late) | decide v4 vs v5-towerback and update PF with publish_file; boy pause layer 456 vs 457 in notes |
-| `beach_couple_wave` (#49) | Pixar | 130 | figure READY v2-towerback, given to print 12-20 night (10 h 26); base printed | `color_r1/work/final_r2.npz`; `models/print_ready/BeachCouple-130mm-U1-tilt45-READY-v2-towerback.3mf`; base `base/BeachCouple-Base-MyLifeHerRules-v3-A1.3mf` | - | README "Open" section out of date |
-| `krishna_flute_seated` (#40) | semi-real | 130 | figure READY v4 (straight, 3 pauses); base printed | `color_r1h/work/krishna_r1h.npz` (README also names `gold_fix/k1.npz`); `models/print_ready/Krishna-130mm-U1-straight-READY-v4.3mf`; base `base/Krishna-Base-LimitedEdition-v3-A1.3mf` | 21 Dec (late) | v4 has 4 WALL-CHANGING strength boxes: remake infill-only with the tower behind before printing; pause heights differ in notes (77.76/104.48 vs file 77.62/99.54); back panel green, earrings gold, feather eye A never confirmed |
+| `scarf_lady_labrador` (#50, lady + labrador "Muffin") | semi-real | 150, dog split (OK'd) | **3 print files READY 12-22, white mug**, nothing printed yet | `split8/lady_w.npz`, `split8/dog_p.npz`; `models/print_ready/ScarfLady-Lady-150mm-U1-upright-READY-v1.3mf` (16 h 09, 4 pauses), `ScarfLady-Dog-150mm-U1-tilt45-READY-v1.3mf` (9 h 32, 0), `ScarfLady-Base-HappyBirthdayMama-A1.3mf` | 26 Dec | print dog overnight, lady by day |
+| `camera_man_150` (#51) | Pixar | 150 | figure printed 12-22; base (text "NM") printing on the A1 12-22 | `ready/w/cam_k.npz`; `models/print_ready/CameraMan-150mm-U1-tilt45-READY-v5.3mf`, `CameraMan-Base-NM-A1.3mf` | 23 Dec | glue |
+| `saint_naga_order52` (#52) | seated saint, 7-headed naga | 130 | NOT STARTED: waits for his yes (picture fix + Tripo) | art `projects/_new_orders/order_52` | 28 Dec, needed 27 | 4 toes, tilak off, flat seat |
+| `couple_hug_brown_blue` (#53) | hugging couple | 150 | NOT STARTED: waits for his yes (picture fix + Tripo) | art `projects/_new_orders/order_53` | 29 Dec | solid beard + hairline, front view only |
+| `martial_girl_kick` (#48, kick girl) | Pixar | 180 | figure + base printed (12-20) | `ready/w1.npz`; `models/print_ready/KickGirl-180mm-U1-tilt45-READY.3mf` | 23 Dec | lines on neck + forearm (wall-changing boxes, rule changed) |
+| `family_four_heart` (#45) | Pixar | 150, split 4 (OK'd) | boy, dad, girl, first mom, base printed; **mom reprint (new arm) printing 12-22**, boy's push-on arm ready for the A1 | `arms_fix/mom7.npz`; `models/print_ready/Family4-Mom-150mm-U1-tilt45-READY-v9-newarm.3mf`, `Family4-BoyArm-x2-A1-READY.3mf` | 21 Dec (late) | glue-up order: PRINT_NOTES |
+| `beach_couple_wave` (#49) | Pixar | 130 | figure + base printed (12-21, with the tower on the left) | `color_r1/work/final_r2.npz`; base `base/BeachCouple-Base-MyLifeHerRules-v3-A1.3mf` | 23 Dec | - |
+| `krishna_flute_seated` (#40) | semi-real | 130 | base printed; **figure READY v6, next on the U1 after mom** (18 h, 3 pauses) | `models/print_ready/Krishna-130mm-U1-straight-READY-v6-towerleft.3mf` (boxes are infill-only) | 21 Dec (late) | - |
 | `saint_serpent_throne` (#41) | semi-real idol | 150, split seat / saint / pot | all printed | `Serpent-seat-150mm-U1-upright-READY.3mf`, `Saint-150mm-U1-tilt45-glue-READY.3mf`, `Pot-A1-upright-glue-READY.3mf` | - | PRINT_NOTES says fragile PASS and FAIL (hem tip) |
 | `birthday_dad_three_men` (#46) | Pixar | 150 | printed | `ready/w5.npz`; `models/print_ready/ThreeMen-150mm-U1-tilt45-READY-v3-earlypause.3mf`; base `base/ThreeMen-Base-HappyBirthdayDad-v3-A1.3mf` | - | README pause layer 334 vs PRINT_NOTES 166 |
 | `couple_bust_glasses_saree` (#42) | semi-real bust | 130, split (OK'd) | all printed (groom on the A1, bride v3 on the U1) | `parts/bride.npz` (color_r3q); `models/print_ready/CoupleBust-Groom-130mm-A1-upright-READY.3mf`, `CoupleBust-Bride-v3-130mm-U1-upright-READY.3mf`; base `base/CoupleBust-Base-QueenWithHer-v3-A1.3mf` | - | gold brushed by hand (~1,170-1,290 mm2, his choice); dry fit of A1 groom + U1 bride to confirm |
@@ -523,7 +533,7 @@ that points to `scripts/legacy/` (do not use). Every row: name: what it does. Wh
 5. `docs/PROVEN_METHODS.md`: how each feature is done by default, with the job that proved it.
 6. `docs/RULES.md`: the owner rules by number with sources (section 9 settles contradictions; check LESSONS_ALL for newer ones).
 7. `docs/SCRIPT_REGISTRY.md`: the exact file per step; new code only for GAP rows.
-8. The latest `docs/HANDOFF_*.md` (now `docs/HANDOFF_2026-12-20.md`) + `docs/PREV_SESSION_REVIEW_2026-12-20.md`: printer state, orders, open work.
+8. The latest `docs/HANDOFF_*.md` (now `docs/HANDOFF_2026-12-22.md`) + `docs/PREV_SESSION_REVIEW_2026-12-20.md`: printer state, orders, open work.
 9. `docs/OWNER_REQUESTS.md`, newest first: his own words and decisions by date.
 10. `docs/CIRCLE_LOG.md`: every circle, cause and fix: what he keeps catching.
 11. The last ~200 lines of `SESSION_LOG.md`: what the other sessions did today.

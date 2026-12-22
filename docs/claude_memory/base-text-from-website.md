@@ -9,3 +9,5 @@ Take every base text from the website orders tab (print-queue `baseTexts`) and b
 **Why:** owner 2026-12-18: "All base text from website are always correct don't ask". I had been holding three bases (Krishna, couple bust, beach couple) waiting for a text OK.
 
 **How to apply:** base step = read `baseTexts` from the print queue -> make the base (A1, smallest, see [[bases-smallest]], [[bases-on-a1]]) -> pictures. Spell it exactly as written, emoji included (ask only if a character cannot be printed).
+
+**2026-12-22:** the camera man (order 51) had a base text on the website but no base piece, one day before shipping. After publishing any figure, compare the order's `baseTexts` with its pieces; text without a base piece = build the base the same day.

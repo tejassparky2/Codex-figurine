@@ -1,6 +1,19 @@
 # Start prompt for a new session / account
 
-## CURRENT (2026-12-20): paste this block
+## CURRENT (2026-12-22): paste this block
+
+```
+You are continuing the figurines work from my other account, in this same folder. Before anything else:
+1. git fetch origin; git merge origin/figurines
+2. Read docs/HANDOFF_2026-12-22.md fully, then "Read all" = docs/READ_ALL.md and every file in its must-read list.
+3. If your memory folder is empty or older, copy docs/claude_memory/* into it (this project's memory, in sync on 2026-12-22).
+4. Tell me in a few lines: what the U1 and the A1 are printing, the next pause (clock time, colour out -> in), and what prints next.
+5. Then ask me about orders 52 and 53 (picture fixes in ChatGPT, then Tripo credits). Spend nothing before my yes.
+Rules: do the work yourself, not with agents; short answers; one-colour parts and bases go to the A1; glue = super glue gel;
+look things up in the files before saying them; pictures before print files; save and push after every step.
+```
+
+## Older prompt (2026-12-20)
 
 ```
 You are continuing the figurines work from my other account (its weekly limit ran out). Before anything else:

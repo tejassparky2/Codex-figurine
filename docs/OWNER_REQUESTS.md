@@ -859,3 +859,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-22 ~17:50 owner: "For scraf lady both eyes pupils must be same size" -> one circle, one face direction, 1.93 mm both.
 - 2026-12-22 ~18:25 owner (scarf lady pictures): "yes make print files, white mug  Also give next print file for u1 and a1" -> 3 scarf files built, checked, sent, on the website; next U1 = family-4 mom v9; next A1 = camera man base (new).
 - 2026-12-22 ~18:50-19:05 owner: "u1 stuck on downloadin 20% goining very slow"; "how to cancel download"; "send over wifi i restarted" -> mom copied straight to the U1 over Wi-Fi in 31 s, not started.
+- 2026-12-22 ~18:40-19:12 owner: "u1 for f4 mom colors to change now camera man finished"; "give camera man base"; "started base in a1 and f4 mom in u1".
+- 2026-12-22 ~19:15 owner: "you pulled new orders from website and started making models?" -> pulled yes, models no (needs his yes for credits); asked again, not answered yet.
+- 2026-12-22 ~19:20 owner: "now i am chaging account so push all to folder all we did leanred made created from my recent continue so my other account session can continue" -> docs/HANDOFF_2026-12-22.md + everything pushed.

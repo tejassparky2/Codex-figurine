@@ -72,6 +72,8 @@ for nm, e in EJ.items():
     irF = np.hypot((cF - o) @ eu - ic[0], (cF - o) @ ev - ic[1]) < Ri + 0.1
     ar = area(V, F); old = lb.copy()
     inL = fz & (fL < 0) & ~irF; inI = fz & (fI < 0) & ~inL & ~irF; outs = fz & (fL >= 0) & (fI >= 0) & ~irF & np.isin(lb, [WH, BK])
+    if os.environ.get("ONLY_SKIN_TO_WHITE"):   # A14: only eyeball skin -> white inside the ring, nothing else touched
+        inI = inI & (old == SK); inL = np.zeros_like(inL); outs = np.zeros_like(outs)
     lb[inL] = BK; lb[inI] = WH; lb[outs] = SK; PROT[inL | inI | outs] = True
     INFO[nm] = dict(black_to_white=round(float(ar[inI & (old == BK)].sum()), 3), skin_to_white=round(float(ar[inI & (old == SK)].sum()), 3),
                     to_black=round(float(ar[inL & (old != BK)].sum()), 3), to_skin=round(float(ar[outs & (old != SK)].sum()), 3),
@@ -83,5 +85,5 @@ for nm, e in EJ.items():
 OUT = os.environ.get("OUT", "figure_a11.npz")
 np.savez(OUT, v=V.astype(np.float32), f=F.astype(np.int32), l=lb.astype(np.int16), rgb=RGB, parent=PAR.astype(np.int32), kind=KIND.astype(np.int8), protect=PROT)
 Ed = np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1); _, cnt = np.unique(Ed, axis=0, return_counts=True)
-INFO["edges_not2"] = int((cnt != 2).sum()); INFO["faces"] = int(len(F)); json.dump(INFO, open("a11_eyes.json", "w"), indent=1)
+INFO["edges_not2"] = int((cnt != 2).sum()); INFO["faces"] = int(len(F)); json.dump(INFO, open(os.environ.get("JSON", "a11_eyes.json"), "w"), indent=1)
 log("saved", OUT, INFO["edges_not2"], INFO["faces"])

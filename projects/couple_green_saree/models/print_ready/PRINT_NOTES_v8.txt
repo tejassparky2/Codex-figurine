@@ -16,3 +16,20 @@ BRIDE  CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-READY.3mf
 Checks run: verify_3mf PASS both (watertight, 1 body, 4 paint codes); check_ready PASS both (Orca CLI slice: pauses in place, every layer 0.16); fragile gate PASS both (groom 14 thin features, bride 10, voxel only, support touches not checked); eye_rules PASS both. Hand painting planned: 0 mm2.
 Known leftovers (owner fixes in Orca): bride temples bare where the sculpt has no hair; groom brows = thin strip on the sculpt under the frame; ~8 small 0.5-1 mm2 spots on clothes / jewellery; groom as-printed lash not measured.
 Glue: him | her split approved 2026-12-07, glue faces as r1j.
+
+== 2026-12-14 16:35 GLUE FIT update ==
+GROOM: print the file the owner hand-painted in Orca (saved 16:17). Unchanged.
+BRIDE: print CoupleGreenSaree-Bride-200mm-U1-v8-tilt15-FIT-READY.3mf (NOT the 15:58 or 16:14 bride files).
+  Her part = original minus the painted groom (exact boolean): the parts overlapped 4.25 mm3 at his hands, now 0.08 mm3 (seam noise).
+  Pauses unchanged: 153.50 mm T3 green -> black (13 h 39 in), 171.43 mm T1 gold -> white (15 h 07 in). 15 h 46, all layers 0.16.
+GLASSES (groom): no support touches them at -45; 86 % joined to the face; one 1.6 mm stretch of the frame, ~0.65 x 0.65 mm,
+  stands off the cheek -> one drop of thin CA glue behind it after printing.
+
+== 2026-12-14 17:25 GROOM FINAL (strong glasses) ==
+PRINT: CoupleGreenSaree-Groom-200mm-U1-v8-tilt45-STRONG-D-READY.3mf  (replaces every earlier groom file)
+  Heads T1 Silk Gold, T2 Grass Green, T3 White, T4 Apricot.  1 PAUSE at 129.63 mm (M600 at 129.60, 12 h 44 in): T2 green -> BLACK.
+  15 h 04, 1002 layers all 0.16 mm, tilt -45 face up, support enforcer on the base, lens support blockers.
+  Glasses: rims deepened behind (front unchanged), arms fused to the head 100 %, no free stretch; sliced strength
+  check with the owner's settings PASS (head 172 support touches, 0 on free material, 0 trapped; whole body PASS).
+  Glue fit vs the bride part: overlap 0.08 mm3 (exact boolean), caps p95 0.00 mm, same floor.
+BRIDE: earring stems being deepened; her STRONG file follows (same 2 pauses).

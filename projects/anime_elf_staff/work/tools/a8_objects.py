@@ -37,7 +37,7 @@ REG = []
 for nm, e in EJ.items():
     out = -1.0 if nm == "eye_L" else 1.0; ic = np.array(e["iris_c_ab"], float)
     REG.append(dict(nm=nm, ctr=(ic[0] + out * 0.8, ic[1] + 0.5), half=8.0, ppm=60, R=0.7, tgt=BK, ic=ic, Ri=float(e["iris_r"]), out=out))
-REG.append(dict(nm="brow_L", ctr=(-3.0, 5.6), half=2.6, ppm=60, R=1.5, tgt=WH, box=(-5.6, -0.4, 3.0, 8.0)))
+if not os.environ.get("SKIPBROW"): REG.append(dict(nm="brow_L", ctr=(-3.0, 5.6), half=2.6, ppm=60, R=1.5, tgt=WH, box=(-5.6, -0.4, 3.0, 8.0)))
 for R_ in REG:
     nm = R_["nm"]; ctr = R_["ctr"]; half = R_["half"]; PPM = R_["ppm"]
     rl = V[F].mean(1) - o; A_, B_, H_ = rl @ eu, rl @ ev, rl @ en
@@ -107,4 +107,4 @@ np.savez(os.environ.get("OUT", "figure_a8.npz"), v=V.astype(np.float32), f=F.ast
          parent=PAR.astype(np.int32), kind=KIND.astype(np.int8), protect=PROT)
 Ed = np.sort(np.r_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]], 1); _, cnt = np.unique(Ed, axis=0, return_counts=True)
 INFO["edges_not2"] = int((cnt != 2).sum()); INFO["faces"] = int(len(F))
-json.dump(INFO, open("a8_objects.json", "w"), indent=1); print(INFO["edges_not2"], INFO["faces"], f"{time.time()-t0:.0f}s")
+json.dump(INFO, open(os.environ.get("JSON", "a8_objects.json"), "w"), indent=1); print(INFO["edges_not2"], INFO["faces"], f"{time.time()-t0:.0f}s")
