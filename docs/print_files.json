@@ -70,8 +70,8 @@
    "file": null
   },
   "clock/clock": {
-   "printer": "U1",
-   "file": null
+   "printer": "A1",
+   "file": "projects/clock_aeternum_quote/models/print_ready/AeternumClock-200mm-A1-v4.3mf"
   },
   "saree-couple/groom": {
    "printer": "U1",
@@ -164,6 +164,10 @@
   "hug-couple/base": {
    "printer": "A1",
    "file": "projects/couple_hug_brown_blue/models/print_ready/HugCouple-Base-A1.3mf"
+  },
+  "clock/stand": {
+   "printer": "A1",
+   "file": "projects/clock_aeternum_quote/models/print_ready/AeternumClock-Stand-A1-v1.3mf"
   }
  }
 }
