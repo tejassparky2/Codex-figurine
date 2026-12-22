@@ -1,0 +1,24 @@
+eye_rules projects/couple_green_saree/color_v8/work/final_s4.npz bride (semi_real)
+  l: {"W_mm": 3.227, "interior_mm2": 1.802, "iris_d_mm": 1.387, "iris_d_over_W": 0.43, "iris_hidden_pct": 19.8, "white_above_iris_mm2": 0.0, "white_sides_mm": [0.562, 0.487], "catchlight_mm2": 0.0, "painted_W_mm": 3.025, "lash_holes_mm2": 0.0, "lash_cover": 1.0, "lash_w_min_p05_mm": 0.403, "lash_w_mean_mm": 0.473}
+  r: {"W_mm": 2.915, "interior_mm2": 1.459, "iris_d_mm": 1.387, "iris_d_over_W": 0.476, "iris_hidden_pct": 20.7, "white_above_iris_mm2": 0.0, "white_sides_mm": [0.312, 0.425], "catchlight_mm2": 0.0, "painted_W_mm": 2.9, "lash_holes_mm2": 0.0, "lash_cover": 1.0, "lash_w_min_p05_mm": 0.403, "lash_w_mean_mm": 0.484}
+  row                                value                        result  rule
+  l iris d/W                         0.43                         PASS    0.40-0.50
+  l iris hidden %                    19.8                         PASS    >= 10
+  l white above iris mm2             0.0                          PASS    <= 0.02
+  l catchlight mm2                   0.0                          PASS    none (semi_real)
+  l white sides mm                   [0.562, 0.487]               PASS    both >= 0.2
+  l lash cover                       1.0                          PASS    >= 0.95
+  l lash holes mm2                   0.0                          PASS    <= 0.01
+  l lash width min(p05)/mean mm      [0.403, 0.473]               PASS    min >= 0.38
+  r iris d/W                         0.476                        PASS    0.40-0.50
+  r iris hidden %                    20.7                         PASS    >= 10
+  r white above iris mm2             0.0                          PASS    <= 0.02
+  r catchlight mm2                   0.0                          PASS    none (semi_real)
+  r white sides mm                   [0.312, 0.425]               PASS    both >= 0.2
+  r lash cover                       1.0                          PASS    >= 0.95
+  r lash holes mm2                   0.0                          PASS    <= 0.01
+  r lash width min(p05)/mean mm      [0.403, 0.484]               PASS    min >= 0.38
+  L/R W_mm                           [3.227, 2.915]               PASS    within 15 %
+  L/R iris_d_mm                      [1.387, 1.387]               PASS    within 15 %
+  L/R lash_w_mean_mm                 [0.473, 0.484]               PASS    within 15 %
+  => PASS (0 failing rows)

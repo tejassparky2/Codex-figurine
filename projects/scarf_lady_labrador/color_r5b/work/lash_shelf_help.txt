@@ -1,0 +1,19 @@
+connected, below the brows, that carry lash black (the method of r3g g1_shelf.py).  For each view direction (the
+frame's normal = the face's front, its +-30 turns about `up`, and every --view X,Y,Z = direction TOWARDS the camera, e.g.
+the hero view 0,-1,0) and each eye: mm2 of SKIN shelf faces that face the camera and are not hidden by the mesh.
+FAIL when any view of any eye shows more than --max mm2 (default 0.15 = one 0.4 mm nozzle dot).  Exit 1 on FAIL.
+
+usage: lash_shelf.py IN.npz FRAMES.json WHO [--view 0,-1,0 ...] [--max 0.15] [--thk 0.40] [--labels skin,black=0,1] [--json OUT]
+
+positional arguments:
+  npz
+  frames
+  who
+
+options:
+  -h, --help       show this help message and exit
+  --view VIEW
+  --max MAX
+  --thk THK
+  --labels LABELS
+  --json JSON

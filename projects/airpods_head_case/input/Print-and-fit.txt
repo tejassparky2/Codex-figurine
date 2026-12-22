@@ -1,0 +1,63 @@
+DRAKE   /   AIRPODS PRO 2   /   LIGHTNING
+Narrow hinge cutout • Two-piece print
+
+Print one of each STL in millimeters at 100% scale. The white case and
+earbuds in the reference image show the assembly and are not printed.
+
+PARTS                                     SIZE IN FILE    X × Y × Z (mm)
+Drake-Pro2-Lightning-Face.stl              54.82 × 37.98 × 95.35
+Drake-Pro2-Lightning-Body.stl              73.73 × 58.87 × 99.68
+Assembled, with the neck upright           73.73 × 87.02 × 99.68
+
+FOR THE PRINT SHOP
+
+• Import as separate objects. The files share a closed-assembly origin.
+  Separate and orient them on the bed before slicing. The face sits
+  2.83 mm above the common base plane in its assembled position.
+• The body has a flat neck base. Give the face its own supported
+  orientation, keeping support marks off the portrait and lid seat.
+  Remove all support remnants from both sockets and the hinge recess.
+• Keep the moving face light. For FDM, a starting point is a 0.12 mm
+  layer height, 2–3 walls and 5–10% infill. Check the sliced mass before
+  printing. A solid face has 72.9 cm³ of material and can overload the
+  lid or its mounting tabs. Avoid a solid resin face.
+• Preserve the socket dimensions. Avoid paint, glue and thick coatings
+  on the fitted surfaces. Do not scale the entire head to tune fit.
+
+FITTING THE CASE
+
+1. Remove any other cover and lanyard. Test without adhesive first.
+   Slide the charging case sideways into the body, with the port facing
+   the opening between the braids. Align the metal hinge with the slot
+   immediately in front of the ear. The earbuds should face the portrait.
+2. With the case closed, seat the face on the lid. Check the seam around
+   the head. Support the face with your hand and open the lid gently.
+   Stop if the shells rub, the case binds or the hinge cannot hold the
+   weight. Never force the hinge to a target angle.
+3. Once the dry fit works, use small, thin, removable double-sided tabs
+   inside each socket as needed. The nominal allowance is 0.33 mm per
+   side. Choose tape to suit the measured fit. Keep the face attached
+   only to the lid and the body only to the case base. Leave the seam,
+   hinge, setup button and charging openings clear of tape.
+4. Recheck opening, closure, earbud access and the Lightning plug. The
+   setup button, front LED and lanyard loop are covered. Remove the
+   shell for access to those features or for wireless charging.
+
+DIGITAL FIT CHECK
+
+Both exported STLs were reloaded. Each is one closed, consistently
+oriented solid. Cross-sections at 0.12 mm intervals had no open ends
+or crossings. Original portrait and ear landmarks were retained.
+
+The modeled case is 60.62 × 45.21 × 21.70 mm. A hinge sweep in 1°
+increments from 0° through 115° gave 0.63 mm minimum sampled clearance
+between printed parts and 0.61 mm between moving face and case base.
+The straight plug test used a 13.7 × 7.4 mm connector housing.
+Oversized and right-angle plugs may not reach the port.
+
+The hinge axis and case contours are modeled approximations. These
+checks do not establish physical fit, adhesive strength or hinge load.
+Print tolerances, support cleanup and mounting alignment affect travel.
+
+Apple dimensional drawing for the Lightning charging case
+https://developer.apple.com/download/files/accessories/dimensional-drawings/magsafe-charging-case-for-airpods-pro-2nd-generation.pdf

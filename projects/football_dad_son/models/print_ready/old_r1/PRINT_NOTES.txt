@@ -1,0 +1,10 @@
+FootballDadSon-180mm-U1-tilt45-READY.3mf  (Snapmaker U1, 2026-12-08)
+Size 151.5 x 113.4 x 179 mm figure; 185.3 mm tall on the plate, tilted -45 deg face up (turn -15 baked in).
+Heads: T1 Orange | T2 Pure White -> Black | T3 Royal Blue -> Pure White | T4 Apricot (skin)
+PAUSE 1 at 130.40 mm (~23 h 12 min in): T2 Pure White -> Black
+PAUSE 2 at 144.80 mm (~25 h 29 min in): T3 Royal Blue -> Pure White
+0.16 mm all layers, gyroid 10 %, 3 walls, tree supports, support enforcer painted on the base.
+Estimated 29 h 14 min, filament g: orange 61, white/black 71, blue 148, skin 83 (363 g).
+Hand-painting: 0 mm2. Check: check_ready PASS (2 M600 where planned, all layers 0.16).
+Orca warns 2 'potentially lost branch' tree supports: look at the supports in the preview.
+Object moved 35 mm right and the prime tower to (15, 140): it collided with the template's tower.

@@ -1,0 +1,9 @@
+bcw / beach: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 75.27 x 58.63 x 129.6 mm; height on the plate at this tilt 100.37 mm.
+  T1 #B79A77: Matte Beige
+  T2 #E6BAA8: Apricot
+  T3 #0E0E10: Black
+  T4 #FFFFFF: Pure White
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

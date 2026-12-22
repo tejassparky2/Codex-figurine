@@ -1,0 +1,8 @@
+cand_standing_blk.3mf (standing): support 23880 mm of line, interface 798 mm; G-code shift [-0.011, 0.045]
+  dad: touching 165.25 mm2: hidden 155.23, rim edge 6.43, VISIBLE 0.13, lens wall 0.82; trapped support in a lens opening 0.0 mm
+      {'front (visible)': 0.13, 'back of rim (hidden, glued)': 0.76, 'rim outer edge': 6.43, 'lens opening wall': 0.82, 'arm inside (hidden, glued)': 4.6, 'arm outside (seen from the side)': 2.65, 'arm underside': 149.88}
+      section at the touches: min 4.35 / median 12.58 mm2; worst touch front (visible) at worn [-6.9, -2.2, -3.1]: 4.57 mm2, lever 12.4 mm -> breaks at 3.93 N  (ref vox4: 3.13 mm2 -> 2.22 N; ref worst 1.68 N)
+  mom: touching 41.64 mm2: hidden 41.39, rim edge 0.0, VISIBLE 0.0, lens wall 0.0; trapped support in a lens opening 0.0 mm
+      {'arm inside (hidden, glued)': 1.64, 'arm outside (seen from the side)': 0.25, 'arm underside': 39.75}
+      section at the touches: min 7.72 / median 14.78 mm2; worst touch arm underside at worn [-20.5, 18.5, -5.0]: 8.05 mm2, lever 14.4 mm -> breaks at 7.93 N  (ref vox4: 7.33 mm2 -> 6.9 N; ref worst 5.59 N)
+PASS

@@ -1,0 +1,8 @@
+cand_tilt52_enf.3mf (tilt52): support 114195 mm of line, interface 38226 mm; G-code shift [-0.021, 0.0]
+  dad: touching 364.77 mm2: hidden 242.17, rim edge 63.19, VISIBLE 0.0, lens wall 33.77; trapped support in a lens opening 436.3 mm
+      {'back of rim (hidden, glued)': 142.51, 'rim outer edge': 63.19, 'lens opening wall': 33.77, 'arm inside (hidden, glued)': 26.96, 'arm outside (seen from the side)': 1.57, 'arm underside': 72.7, 'arm top': 24.07}
+      section at the touches: min 3.76 / median 6.02 mm2; worst touch rim outer edge at worn [-3.8, -1.4, -1.7]: 3.83 mm2, lever 14.9 mm -> breaks at 2.52 N  (ref vox4: 3.2 mm2 -> 1.92 N; ref worst 0.4 N)
+  mom: touching 323.0 mm2: hidden 223.21, rim edge 41.71, VISIBLE 0.0, lens wall 29.11; trapped support in a lens opening 416.1 mm
+      {'back of rim (hidden, glued)': 151.83, 'rim outer edge': 41.71, 'lens opening wall': 29.11, 'arm inside (hidden, glued)': 39.82, 'arm outside (seen from the side)': 1.07, 'arm underside': 31.56, 'arm top': 27.91}
+      section at the touches: min 3.97 / median 5.93 mm2; worst touch back of rim (hidden, glued) at worn [-1.1, 0.1, -3.8]: 3.97 mm2, lever 16.5 mm -> breaks at 2.39 N  (ref vox4: 2.89 mm2 -> 1.49 N; ref worst 1.4 N)
+FAIL

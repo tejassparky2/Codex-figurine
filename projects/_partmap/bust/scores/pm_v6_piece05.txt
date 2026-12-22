@@ -1,0 +1,16 @@
+== pm_v6_piece05: differs 6.14 % (3710.3 of 60463.7 mm2; left out 10.6 mm2)
+   differs_pct_without_white_red: 6.13 %
+   colour     accepted mm2   recall  precision   IoU   biggest miss mm2
+   skin           9719.4    82.2     95.0    78.8      537.7
+   black         11741.1    97.5     99.6    97.1       40.6
+   white            43.2    84.7     10.8    10.6        0.0
+   brown         22352.8    97.0     97.4    94.5      497.3
+   purple        11204.5    94.1     91.7    86.7      396.3
+   orange         4272.5    97.0     82.2    80.2       50.2
+   gold           1129.1    80.1     64.2    55.4       85.3
+   red               1.0     0.0      -       0.0        0.0
+   gaps >= limit: 28; biggest: 537.7 mm2 accepted skin / pred orange at [38.6, 21.2, 23.2]; 497.3 mm2 accepted brown / pred purple at [5.1, -8.1, 0.2]; 396.3 mm2 accepted purple / pred brown at [33.2, 29.4, 0.0]; 169.4 mm2 accepted skin / pred gold at [-15.6, -4.1, 46.9]; 141.4 mm2 accepted skin / pred orange at [39.6, 34.3, 8.2]; 129.6 mm2 accepted skin / pred purple at [42.8, 24.6, 10.1]; 100.7 mm2 accepted skin / pred orange at [22.6, 5.2, 64.3]; 85.3 mm2 accepted gold / pred purple at [-4.5, -14.9, 19.1]
+   small accepted pieces kept: skin 1/3 (44.9/96.6 mm2), white 7/10 (36.5/43.0 mm2), black 3/7 (23.1/57.5 mm2), purple 3/3 (101.2/121.7 mm2), gold 2/3 (199.5/264.6 mm2), red 0/1 (0.0/1.0 mm2)
+   edge_accepted_to_pred: median 0.218 mm, 95 % 3.524 mm, within 0.2 mm 47.7 %, 0.4 mm 63.3 %, 0.8 mm 77.8 % (of 2683.0 mm)
+   edge_pred_to_accepted: median 0.464 mm, 95 % 11.051 mm, within 0.2 mm 35.5 %, 0.4 mm 47.2 %, 0.8 mm 60.6 % (of 3656.9 mm)
+   edge_accepted_to_pred_without_white_red: median 0.211 mm, 95 % 3.488 mm, within 0.2 mm 48.6 %, 0.4 mm 64.2 %, 0.8 mm 78.6 % (of 2555.2 mm)

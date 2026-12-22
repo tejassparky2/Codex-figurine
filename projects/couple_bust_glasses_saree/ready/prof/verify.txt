@@ -1,0 +1,21 @@
+
+=== projects\couple_bust_glasses_saree\models\print_ready\CoupleBust-Bride-v2-130mm-U1-upright-READY.3mf
+      24.86 MB
+  ok   zip order: [Content_Types].xml first
+  ok   _rels/.rels present
+      Bambu project;  mesh in 3D/Objects/bust-bride_1.model;  build in 3D/3dmodel.model
+  ok   <build>: 1 item(s) -> objects [2]
+  ok   trimesh.load(process=False): 942,446 vertices, 1,900,000 faces
+      object 1: 942,446 vertices, 1,900,000 faces
+      W x D x H = 84.38 x 98.01 x 117.44 mm
+  ok   watertight, bodies=1
+  ok   Bambu paint_color: 4 code(s)
+        code (none) -> slot 1 #854C83   32.90% faces
+        code   0C -> slot 3 #D67842   16.33% faces
+        code   1C -> slot 4 #0E0E10   24.36% faces
+        code    8 -> slot 2 #E6BAA8   26.42% faces
+      project filament_colour: #854C83, #E6BAA8, #D67842, #0E0E10
+
+      => passed
+
+1/1 passed

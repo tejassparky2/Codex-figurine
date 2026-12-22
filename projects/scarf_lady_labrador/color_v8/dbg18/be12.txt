@@ -1,0 +1,17 @@
+{'status': 'HOLD', 'findings': 198, 'area_mm2': 85.98, 'length_mm': 392.6, 'seconds': 25.1}
+  0 on 1 clay (bare)                 at [-38.64, -35.18, 120.78]  5.15 x 0.33 mm, 1.711 mm2, turn 52
+  7 on 6 clay (bare)                 at [32.18, -35.49, 86.86]  1.21 x 1.16 mm, 1.407 mm2, turn 43
+  0 on 1 clay (bare)                 at [-40.54, -37.38, 123.53]  3.57 x 0.35 mm, 1.231 mm2, turn 37
+  6 on 7 clay (bare)                 at [30.91, -41.74, 87.77]  1.13 x 1.08 mm, 1.221 mm2, turn 59
+  6 on 0 clay (bare)                 at [-38.14, -39.87, 105.1]  7.03 x 0.16 mm, 1.113 mm2, turn 65
+  1 on 2 clay (spill)                at [49.69, -28.6, 65.19]  5.67 x 0.19 mm, 1.088 mm2, turn 35
+  0 on 1 clay (bare)                 at [-37.32, -36.56, 121.88]  4.79 x 0.22 mm, 1.076 mm2, turn 55
+  1 on 3 clay (bare)                 at [-19.89, -11.75, 109.78]  2.08 x 0.51 mm, 1.07 mm2, turn 41
+  7 on 6 clay (bare)                 at [29.87, -43.66, 83.95]  2.33 x 0.45 mm, 1.054 mm2, turn 19
+  6 on 1 clay (bare)                 at [-46.39, -42.05, 9.17]  2.41 x 0.42 mm, 1.02 mm2, turn 162
+  6 on 2 clay (spill)                at [50.6, -27.71, 67.65]  4.82 x 0.21 mm, 0.997 mm2, turn 88
+  1 on 4 clay (spill)                at [-37.76, -32.94, 50.42]  4.2 x 0.23 mm, 0.963 mm2, turn 77
+  6 on 1 clay (bare)                 at [41.6, -18.06, 43.74]  5.04 x 0.19 mm, 0.962 mm2, turn 74
+  0 on 1 clay (spill)                at [-24.95, -16.03, 119.13]  1.54 x 0.62 mm, 0.957 mm2, turn 140
+  6 on 7 clay (spill)                at [30.97, -40.87, 87.25]  1.36 x 0.7 mm, 0.953 mm2, turn 43
+  6 on 1 clay (spill)                at [28.0, 44.0, 9.79]  5.54 x 0.17 mm, 0.93 mm2, turn 113

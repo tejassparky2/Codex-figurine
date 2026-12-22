@@ -1,0 +1,34 @@
+eye_rules color_r8/work/final_r8b.npz her (semi_real)
+  l: {"W_mm": 3.378, "interior_mm2": 4.444, "opening": "almond", "crease_W_mm": 6.611, "almond": {"W_mm": 3.385, "H_mm": 2.013, "almond_mm2": 4.444, "cornea_W_mm": 2.356, "lid_support": 0.789, "skin_inside_mm2": 0.459, "skin_inside_this_trace_mm2": 0.912, "skin_inside_raw_mm2": 1.387, "other_colour_inside_mm2": 0.0, "white_outside_mm2": 0.106, "white_outside_this_trace_mm2": 0.106, "white_on_lid_margin_mm2": 0.672, "white_in_almond_mm2": 1.442, "painted_W_mm": 3.147, "painted_W_over_W": 0.93, "warns": [], "fails": ["skin inside the sculpted eye 0.459 mm2 > 0.15"], "verdict": "UNSURE", "note": "trace not supported by lid margins (0.789 < 0.85): look at the debug image"}, "iris_d_mm": 2.647, "iris_d_over_W": 0.784, "iris_hidden_pct": 47.0, "white_above_iris_mm2": 0.0, "white_sides_mm": [0.0, 0.022], "catchlight_mm2": 0.0, "painted_W_mm": 3.184, "lash_holes_mm2": 0.0, "lash_cover": 0.455, "lash_w_min_p05_mm": 0.0, "lash_w_mean_mm": 0.199, "iris_disc": {"disc_found": true, "disc_support": 0.8, "disc_arc": 0.312, "disc_polarity": -1, "fails": ["painted iris edge 0.91 mm from the sculpted disc edge > 0.19"], "disc_cx": -1.496, "disc_cy": 0.539, "disc_r": 0.652, "paint_cx": 1.185, "paint_cy": 0.021, "paint_r": 0.617, "centre_off_mm": 2.731, "dr_mm": -0.035, "edge_off_left_mm": 0.911, "edge_off_right_mm": 0.781, "edge_off_mm": 0.911, "verdict": "FAIL"}}
+  r: {"W_mm": 2.729, "interior_mm2": 5.335, "opening": "almond", "crease_W_mm": 8.438, "almond": {"W_mm": 2.737, "H_mm": 2.55, "almond_mm2": 5.335, "cornea_W_mm": 2.043, "lid_support": 0.831, "skin_inside_mm2": 2.791, "skin_inside_this_trace_mm2": 2.853, "skin_inside_raw_mm2": 3.506, "other_colour_inside_mm2": 0.0, "white_outside_mm2": 0.0, "white_outside_this_trace_mm2": 0.046, "white_on_lid_margin_mm2": 0.506, "white_in_almond_mm2": 0.987, "painted_W_mm": 2.2, "painted_W_over_W": 0.804, "warns": [], "fails": ["skin inside the sculpted eye 2.791 mm2 > 0.15"], "verdict": "UNSURE", "note": "trace not supported by lid margins (0.831 < 0.85): look at the debug image"}, "iris_d_mm": 1.372, "iris_d_over_W": 0.503, "iris_hidden_pct": 4.3, "white_above_iris_mm2": 0.0, "white_sides_mm": [0.0, 0.604], "catchlight_mm2": 0.0, "painted_W_mm": 2.095, "lash_holes_mm2": 0.0001, "lash_cover": 0.129, "lash_w_min_p05_mm": 0.0, "lash_w_mean_mm": 0.0, "iris_disc": {"disc_found": true, "disc_support": 0.605, "disc_arc": 0.528, "disc_polarity": -1, "fails": ["painted iris edge 1.10 mm from the sculpted disc edge > 0.19"], "disc_cx": 0.025, "disc_cy": -0.826, "disc_r": 0.652, "paint_cx": 1.44, "paint_cy": -1.44, "paint_r": 2.157, "centre_off_mm": 1.543, "dr_mm": 1.505, "edge_off_left_mm": 1.095, "edge_off_right_mm": 1.095, "edge_off_mm": 1.095, "verdict": "FAIL"}}
+  row                                value                        result  rule
+  l sculpted almond W x H mm         [3.385, 2.013]               INFO    lid support 0.789; old crease W 6.611
+  l skin inside sculpted eye mm2     0.459                        UNSURE   <= 0.15
+  l white on the lids mm2            0.106                        UNSURE   <= 0.15
+  l sculpted iris disc (dome) centre, r mm [-1.496, 0.539, 0.652]       INFO    support 0.8, arc 0.312
+  l painted iris edge off the sculpted disc mm 0.911                        WARN    <= 0.186 (dish = FAIL, dome = WARN; Pixar eyes are designed, RULES 4.9: INFO)
+  l iris d/W                         0.784                        FAIL    0.40-0.50
+  l iris hidden %                    47.0                         PASS    >= 10
+  l white above iris mm2             0.0                          PASS    <= 0.02
+  l catchlight mm2                   0.0                          PASS    none (semi_real; <= 0.005 = raster specks)
+  l white sides mm                   [0.0, 0.022]                 FAIL    both >= 0.2
+  l lash cover                       0.455                        FAIL    >= 0.95
+  l lash holes mm2                   0.0                          PASS    <= 0.01
+  l lash width min(p05)/mean mm      [0.0, 0.199]                 FAIL    min >= 0.38
+  r sculpted almond W x H mm         [2.737, 2.55]                INFO    lid support 0.831; old crease W 8.438
+  r skin inside sculpted eye mm2     2.791                        UNSURE   <= 0.15
+  r white on the lids mm2            0.0                          UNSURE   <= 0.15
+  r sculpted iris disc (dome) centre, r mm [0.025, -0.826, 0.652]       INFO    support 0.605, arc 0.528
+  r painted iris edge off the sculpted disc mm 1.095                        WARN    <= 0.186 (dish = FAIL, dome = WARN; Pixar eyes are designed, RULES 4.9: INFO)
+  r iris d/W                         0.503                        FAIL    0.40-0.50
+  r iris hidden %                    4.3                          FAIL    >= 10
+  r white above iris mm2             0.0                          PASS    <= 0.02
+  r catchlight mm2                   0.0                          PASS    none (semi_real; <= 0.005 = raster specks)
+  r white sides mm                   [0.0, 0.604]                 FAIL    both >= 0.2
+  r lash cover                       0.129                        FAIL    >= 0.95
+  r lash holes mm2                   0.0001                       PASS    <= 0.01
+  r lash width min(p05)/mean mm      [0.0, 0.0]                   FAIL    min >= 0.38
+  L/R W_mm                           [3.378, 2.729]               FAIL    within 15 %
+  L/R iris_d_mm                      [2.647, 1.372]               FAIL    within 15 %
+  L/R lash_w_mean_mm                 [0.199, 0.0]                 FAIL    within 15 %
+  => FAIL (12 failing rows)

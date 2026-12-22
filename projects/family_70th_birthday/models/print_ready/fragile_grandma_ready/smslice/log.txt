@@ -1,0 +1,12 @@
+sentry_init returned: 0
+sentry_init succeeded, init_success set to true
+Starting Sentry session and setting flags...
+[2026-12-06 16:27:51.348581] [0x00004e0c] [trace]   Initializing StaticPrintConfigs
+[2026-12-06 16:27:54.762493] [0x00004e0c] [error]   Slic3r::GUI::PartPlate::calc_exclude_triangles:Unable to create exclude triangles
+
+[2026-12-06 16:27:54.762493] [0x00004e0c] [error]   Slic3r::GUI::PartPlate::calc_exclude_triangles:Unable to create exclude triangles
+
+[sentry] DEBUG crash-safe logs flush
+[sentry] DEBUG crash-safe logs flush complete
+[sentry] DEBUG crash-safe metrics flush
+[sentry] DEBUG crash-safe metrics flush complete

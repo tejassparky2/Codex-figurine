@@ -1,0 +1,27 @@
+face order check 0.0000 mm
+pin-hole blockers kept 603 | new blockers 579973 faces 13724 mm2
+verify cobra 0
+Serpent-seat-150mm-U1-upright-READY.3mf: pauses in the file none
+  filament used [g] = 42.92, 105.85, 15.93, 26.23
+  estimated printing time (normal mode) = 12h 45m 40s
+  layers 937, top 149.92 mm, not 0.16 mm after the first: 0
+  extruding moves 2,413,180; M600 in the G-code: 0
+  WARN 1 'Potentially lost branch' tree-support warning(s): look at the supports in Orca
+RESULT: PASS
+visible touched mm2: down 64 side 1 up 0 | facing front: down 46 side 1 up 0
+  down  15.9 mm2 at [-40, 8, 104] front 72% labels {1: 0.6, 4: 15.3}
+  down  15.2 mm2 at [40, 8, 104] front 71% labels {1: 0.6, 4: 14.6}
+  down  13.8 mm2 at [32, 8, 120] front 77% labels {1: 0.8, 4: 13.0}
+  down  11.5 mm2 at [-32, 8, 120] front 84% labels {1: 1.0, 4: 10.6}
+  down   2.2 mm2 at [-32, 16, 120] front 18% labels {4: 2.2}
+  down   2.1 mm2 at [32, 16, 120] front 33% labels {4: 2.1}
+  down   1.1 mm2 at [24, -32, 0] front 100% labels {6: 1.1}
+  down   0.8 mm2 at [-40, 8, 112] front 72% labels {1: 0.0, 4: 0.8}
+  down   0.5 mm2 at [48, 8, 112] front 38% labels {4: 0.5}
+  down   0.4 mm2 at [-40, 16, 104] front 100% labels {4: 0.4}
+  side   0.4 mm2 at [-40, 8, 104] front 100% labels {4: 0.4}
+  side   0.1 mm2 at [40, 8, 112] front 100% labels {1: 0.1, 4: 0.0}
+  side   0.1 mm2 at [48, 8, 112] front 100% labels {1: 0.0, 4: 0.1}
+  side   0.1 mm2 at [32, -32, 0] front 100% labels {6: 0.1}
+  side   0.0 mm2 at [-16, 8, 96] front 100% labels {1: 0.0, 3: 0.0}
+  side   0.0 mm2 at [-40, 16, 104] front 100% labels {4: 0.0}

@@ -1,0 +1,42 @@
+136 layers to z 16.40 mm; first layer 1236 mm2 without brim
+unsupported overhang (over 0.5 x 0.42 mm past the layer below): 91 chain(s), 106.1 mm2 summed over height; bridges: 101, longest 1.1 mm
+   z 11.12-11.60 ( 4 layers):   80 deg from vertical, run  2.75 mm, worst layer 1.70 mm,  13.8 mm2 at x 105.2 y 116.13
+   z 12.32-13.40 (10 layers):   79 deg from vertical, run  5.62 mm, worst layer 0.90 mm,  13.3 mm2 at x 165.56 y 115.26
+   z 10.04-11.12 (10 layers):   78 deg from vertical, run  5.31 mm, worst layer 0.91 mm,  12.2 mm2 at x 148.62 y 116.49
+   z 14.00-15.20 (10 layers):   74 deg from vertical, run  4.28 mm, worst layer 0.90 mm,   9.0 mm2 at x 88.16 y 116.6
+   z 14.72-15.32 ( 5 layers):   75 deg from vertical, run  2.23 mm, worst layer 0.73 mm,   7.2 mm2 at x 87.13 y 116.74
+   z 10.64-11.48 ( 7 layers):   73 deg from vertical, run  2.72 mm, worst layer 0.66 mm,   5.5 mm2 at x 107.04 y 116.62
+   z 10.64-11.00 ( 3 layers):   78 deg from vertical, run  1.65 mm, worst layer 0.93 mm,   4.2 mm2 at x 150.96 y 115.95
+   z 12.80-13.28 ( 4 layers):   75 deg from vertical, run  1.81 mm, worst layer 0.70 mm,   4.1 mm2 at x 166.64 y 116.9
+   z  0.20- 0.56 ( 3 layers):   81 deg from vertical, run  2.21 mm, worst layer 0.93 mm,   3.6 mm2 at x 111.19 y 120.72
+   z  5.84- 6.32 ( 4 layers):   78 deg from vertical, run  2.25 mm, worst layer 0.64 mm,   2.0 mm2 at x 83.47 y 117.69
+   z  4.52- 5.12 ( 5 layers):   76 deg from vertical, run  2.43 mm, worst layer 0.59 mm,   2.0 mm2 at x 161.31 y 114.53
+   z  4.76- 5.60 ( 7 layers):   74 deg from vertical, run  3.00 mm, worst layer 0.50 mm,   1.1 mm2 at x 171.54 y 121.73
+stacks standing on the plate: 7; the most slender:
+   16.40 mm tall on  647.3 mm2, narrow width 33.85 mm, height/width 0.48, at x 97.24 y 124.89
+   15.20 mm tall on  588.3 mm2, narrow width 32.02 mm, height/width 0.47, at x 157.63 y 124.44
+    0.20 mm tall on    1.6 mm2, narrow width  0.45 mm, height/width 0.44, at x 111.25 y 118.51
+    0.20 mm tall on    1.6 mm2, narrow width  0.45 mm, height/width 0.44, at x 143.75 y 118.46
+    0.20 mm tall on    0.2 mm2, narrow width  0.51 mm, height/width 0.39, at x 113.74 y 124.46
+    0.20 mm tall on  645.8 mm2, narrow width 33.80 mm, height/width 0.01, at x 97.2 y 124.9
+    0.20 mm tall on  586.8 mm2, narrow width 32.00 mm, height/width 0.01, at x 157.67 y 124.46
+islands starting in mid-air: 0
+FAIL: 18 problem(s)
+   - overhang 81 deg from vertical for 3 layers, z 0.2-0.56, 2.21 mm sideways, 3.6 mm2, at x 111.19 y 120.72 (limits 55.0 deg, 1.5 mm)
+   - overhang 77 deg from vertical for 3 layers, z 0.56-0.92, 1.60 mm sideways, 0.9 mm2, at x 113.79 y 122.65 (limits 55.0 deg, 1.5 mm)
+   - overhang 73 deg from vertical for 6 layers, z 2.24-2.96, 2.31 mm sideways, 0.7 mm2, at x 102.8 y 117.52 (limits 55.0 deg, 1.5 mm)
+   - overhang 71 deg from vertical for 5 layers, z 2.36-2.96, 1.77 mm sideways, 0.4 mm2, at x 151.45 y 115.53 (limits 55.0 deg, 1.5 mm)
+   - overhang 76 deg from vertical for 5 layers, z 4.52-5.12, 2.43 mm sideways, 2.0 mm2, at x 161.31 y 114.53 (limits 55.0 deg, 1.5 mm)
+   - overhang 74 deg from vertical for 7 layers, z 4.76-5.6, 3.00 mm sideways, 1.1 mm2, at x 171.54 y 121.73 (limits 55.0 deg, 1.5 mm)
+   - overhang 73 deg from vertical for 8 layers, z 5.0-5.96, 3.10 mm sideways, 0.9 mm2, at x 170.77 y 117.32 (limits 55.0 deg, 1.5 mm)
+   - overhang 73 deg from vertical for 6 layers, z 5.24-5.96, 2.32 mm sideways, 0.7 mm2, at x 86.18 y 117.38 (limits 55.0 deg, 1.5 mm)
+   - overhang 78 deg from vertical for 4 layers, z 5.84-6.32, 2.25 mm sideways, 2.0 mm2, at x 83.47 y 117.69 (limits 55.0 deg, 1.5 mm)
+   - overhang 73 deg from vertical for 5 layers, z 8.6-9.2, 1.99 mm sideways, 0.5 mm2, at x 180.36 y 139.58 (limits 55.0 deg, 1.5 mm)
+   - overhang 78 deg from vertical for 10 layers, z 10.04-11.12, 5.31 mm sideways, 12.2 mm2, at x 148.62 y 116.49 (limits 55.0 deg, 1.5 mm)
+   - overhang 73 deg from vertical for 7 layers, z 10.64-11.48, 2.72 mm sideways, 5.5 mm2, at x 107.04 y 116.62 (limits 55.0 deg, 1.5 mm)
+   - overhang 78 deg from vertical for 3 layers, z 10.64-11.0, 1.65 mm sideways, 4.2 mm2, at x 150.96 y 115.95 (limits 55.0 deg, 1.5 mm)
+   - printed in the air: 1.70 mm past the layer below at x 105.2 y 116.13 z 11.6 (limit 1.0)
+   - overhang 79 deg from vertical for 10 layers, z 12.32-13.4, 5.62 mm sideways, 13.3 mm2, at x 165.56 y 115.26 (limits 55.0 deg, 1.5 mm)
+   - overhang 75 deg from vertical for 4 layers, z 12.8-13.28, 1.81 mm sideways, 4.1 mm2, at x 166.64 y 116.9 (limits 55.0 deg, 1.5 mm)
+   - overhang 74 deg from vertical for 10 layers, z 14.0-15.2, 4.28 mm sideways, 9.0 mm2, at x 88.16 y 116.6 (limits 55.0 deg, 1.5 mm)
+   - overhang 75 deg from vertical for 5 layers, z 14.72-15.32, 2.23 mm sideways, 7.2 mm2, at x 87.13 y 116.74 (limits 55.0 deg, 1.5 mm)

@@ -1,0 +1,8 @@
+wrote projects/scarf_lady_labrador/color_r5b/look/leak_r5b/her_0.jpg
+wrote projects/scarf_lady_labrador/color_r5b/look/leak_r5b/her_1.jpg
+wrote projects/scarf_lady_labrador/color_r5b/look/leak_r5b/dog_0.jpg
+wrote projects/scarf_lady_labrador/color_r5b/look/leak_r5b/dog_1.jpg
+wrote projects/scarf_lady_labrador/color_r5b/look/leak_r5b/body0_0.jpg
+wrote projects/scarf_lady_labrador/color_r5b/look/leak_r5b/body0_1.jpg
+wrote projects/scarf_lady_labrador/color_r5b/look/leak_r5b/body1_0.jpg
+wrote projects/scarf_lady_labrador/color_r5b/look/leak_r5b/body1_1.jpg

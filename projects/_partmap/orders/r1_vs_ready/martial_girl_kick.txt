@@ -1,0 +1,11 @@
+== martial_girl_kick: differs 0.01 % (7.2 of 48392.9 mm2; left out 282.2 mm2)
+   colour     accepted mm2   recall  precision   IoU   biggest miss mm2
+   skin          14464.5   100.0    100.0   100.0        0.0
+   hair          18414.3   100.0    100.0   100.0        0.0
+   white         13954.9   100.0    100.0   100.0        0.0
+   black           517.8   100.0    100.0   100.0        0.0
+   yellow         1041.5   100.0    100.0   100.0        0.0
+   gaps >= limit: 0; biggest: 
+   small accepted pieces kept: black 2/2 (145.7/145.7 mm2), white 10/10 (213.0/213.3 mm2), hair 2/2 (132.5/132.5 mm2), skin 1/1 (17.5/17.5 mm2)
+   edge_accepted_to_pred: median 0.0 mm, 95 % 0.039 mm, within 0.2 mm 99.3 %, 0.4 mm 99.6 %, 0.8 mm 99.8 % (of 1153.4 mm)
+   edge_pred_to_accepted: median 0.0 mm, 95 % 0.04 mm, within 0.2 mm 98.7 %, 0.4 mm 99.2 %, 0.8 mm 99.5 % (of 1169.9 mm)

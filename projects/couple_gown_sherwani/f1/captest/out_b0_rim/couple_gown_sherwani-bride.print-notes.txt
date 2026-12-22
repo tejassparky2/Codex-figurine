@@ -1,0 +1,9 @@
+couple_gown_sherwani / bride: Snapmaker U1, tilted -45.0 deg about X, face up. planned at the print tilt.
+Size 71.63 x 68.08 x 117.59 mm; height on the plate at this tilt 115.52 mm.
+  T1 #FFCC33: Yellow
+  T2 #0E0E10: Black
+  T3 #E6BAA8: Apricot
+  T4 #FFFFFF: Pure White
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

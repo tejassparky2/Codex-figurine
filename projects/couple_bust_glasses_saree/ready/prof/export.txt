@@ -1,0 +1,12 @@
+bust / bride: Snapmaker U1, upright (straight). planned at the print tilt.
+Size 84.38 x 98.01 x 117.44 mm; height on the plate at this tilt 117.44 mm.
+  T1 #854C83: Purple -> Red
+  T2 #E6BAA8: Apricot
+  T3 #D67842: Orange -> Pure White
+  T4 #0E0E10: Black
+  PAUSE at 75.22 mm (layer 471 at 0.16 mm; any height from 72.16 to 78.29 mm): T3 Orange -> Pure White
+  PAUSE at 87.56 mm (layer 548 at 0.16 mm; any height from 82.3 to 92.81 mm): T1 Purple -> Red
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.
+
+bride        upright (straight), 2 pause(s), gate not run (--no-gate)

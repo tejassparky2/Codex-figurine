@@ -1,0 +1,11 @@
+football_dad_son r1: beard pass 3 (jaw wisps) - PARTLY DONE, exported 17:47
+3MF: projects/football_dad_son/models/parts_r1/football_dad_son-r1-U1.3mf   (turn -15 baked, tilt -45; pauses unchanged
+     130.36 T2 white->black, 144.78 T3 blue->white; hand-paint 0)
+done: s9i_relief.py now clips the relief paint to |a| <= 6.6 mm (the goatee's outer ends at the chin corners): relief
+      black 33.3 -> 19.5 mm2, top edge unchanged, csmooth sigma 0.5.
+NOT done: the thin black wisps still visible at yaw -35 / +35 along the jaw (check6/beard_vs_art3.png) were NOT found
+      as dad black faces at |a| > 7 / -27 < b < -15 in his face frame (s9j_jawwisp.py changed 0 faces, twice), and they
+      appear in the pass-1 render too (check6/beard_vs_art.png), so s9i did not make them. They need a face-id pick on the
+      yaw-35 view (rv.Look.ids) to find their frame coords; skipped for the 6-minute limit.
+checks: gate --slice / verify NOT run on this file (the check8 run on the pass-2 file was stopped when this pass began).
+      Run: bash projects/football_dad_son/color_r1/check8/run_seq.sh  (one at a time; logs in color_r1/check8/).

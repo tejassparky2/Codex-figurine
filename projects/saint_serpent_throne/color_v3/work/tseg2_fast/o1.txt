@@ -1,0 +1,21 @@
+== saint-45
+b_saint-45.3mf: pauses in the file [(63.5, 3)]
+  filament used [g] = 52.55, 40.55, 23.78, 10.80
+  estimated printing time (normal mode) = 11h 11m 21s
+  layers 480, top 76.80 mm, not 0.16 mm after the first: 0
+  pause T3 asked at 63.50 mm -> M600 on layer Z 63.52 (10 h 42 min into the print)
+RESULT: PASS
+== saint-60
+b_saint-60.3mf: pauses in the file [(48.2, 3)]
+  filament used [g] = 50.51, 38.07, 21.55, 8.45
+  estimated printing time (normal mode) = 10h 25m 21s
+  layers 358, top 57.28 mm, not 0.16 mm after the first: 0
+  pause T3 asked at 48.20 mm -> M600 on layer Z 48.16 (9 h 59 min into the print)
+RESULT: PASS
+== saint-70
+b_saint-70.3mf: pauses in the file [(39.2, 3)]
+  filament used [g] = 46.32, 35.43, 23.47, 7.34
+  estimated printing time (normal mode) = 9h 48m 49s
+  layers 281, top 44.96 mm, not 0.16 mm after the first: 0
+  pause T3 asked at 39.20 mm -> M600 on layer Z 39.20 (9 h 23 min into the print)
+RESULT: PASS

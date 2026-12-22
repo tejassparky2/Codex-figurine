@@ -1,0 +1,4 @@
+{'status': 'HOLD', 'findings': 2, 'area_mm2': 1.48, 'length_mm': 3.3, 'seconds': 2.3}
+  black on skin clay (bare)          at [-24.77, -33.44, 132.09]  2.0 x 0.46 mm, 0.916 mm2, turn 57
+  black on skin clay (bare)          at [-40.39, -40.55, 132.64]  1.27 x 0.44 mm, 0.567 mm2, turn 45
+repaired mm2 1.94 faces 2255458 -> 2256468

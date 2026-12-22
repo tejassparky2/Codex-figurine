@@ -1,0 +1,7 @@
+lash_shelf color_r8/work/final_r8c.npz her: shelf 2.13 mm2, skin on it 0.258 mm2
+  front                  skin on the shelf l 0.199 / r 0.0 mm2  FAIL
+  front -30              skin on the shelf l 0.241 / r 0.0 mm2  FAIL
+  front +30              skin on the shelf l 0.114 / r 0.0 mm2  PASS
+  view 0 (0,-1,0)        skin on the shelf l 0.25 / r 0.0 mm2  FAIL
+  view 1 (0,-0.9,-0.42)  skin on the shelf l 0.187 / r 0.0 mm2  FAIL
+  => FAIL (worst 0.25 mm2, limit 0.15)

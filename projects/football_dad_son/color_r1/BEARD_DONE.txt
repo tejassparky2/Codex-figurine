@@ -1,0 +1,10 @@
+football_dad_son r1: owner circle "Fix dad upper beard match to photo" (2026-12-08) - EXPORTED 17:41
+3MF: projects/football_dad_son/models/parts_r1/football_dad_son-r1-U1.3mf   (turn -15 baked, tilt -45 in the build)
+npz: projects/football_dad_son/color_r1/final/football_dad_son.npz   (1,263,834 faces)
+fix: s9h_beard.py (final_export.sh step after s9g): one soul patch from right under the lower lip (b -16.05, half-width
+     2.4 mm), wedge to a 1.05 mm neck at b -17.9, concave shoulders overlapping the goatee top; symmetric about the face
+     centre line; lips + upper lip skin (no moustache); painted 12.28 mm2 skin -> black on the front surface, then C5
+     csmooth (sigma 0.4) on the whole chin black|skin chain (65.4 mm).
+pauses unchanged: 130.36 mm (126.52-134.20) T2 Pure White -> Black ; 144.78 mm (141.08-148.47) T3 Royal Blue -> Pure White
+renders: color_r1/check6/beard_vs_art.png (art | yaw 0 / -35 / +35), check6/beard_look3.png (face-frame mm grid)
+checks: gate --slice + verify running one at a time after this note (results in color_r1/check7/).

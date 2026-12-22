@@ -1,0 +1,8 @@
+OK   bride.npz:head_1   (D= 7.9mm) wig=0.171 rms=0.0180 notches= 3 slivers= 0 specks=  0 spots= 3 warn_zones=[-] (1.1s)
+    hairline     : len= 22.4 wig=0.169 maxLW=0.68 rms=0.0139 notches= 0 slivers= 0 specks=  0
+    sideburns    : len=  3.5 wig=0.118 maxLW=0.80 rms=0.0259 notches= 0 slivers= 0 specks=  0
+    brows        : len= 25.2 wig=0.146 maxLW=0.40 rms=0.0142 notches= 0 slivers= 0 specks=  0
+    ear_rims     : len= 18.6 wig=0.265 maxLW=0.91 rms=0.0172 notches= 3 slivers= 0 specks=  0
+    eye_lash     : len= 10.9 wig=0.024 maxLW=0.04 rms=0.0142 notches= 0 slivers= 0 specks=  0
+    back_hair    : len= 54.2 wig=0.154 maxLW=0.77 rms=0.0206 notches= 0 slivers= 0 specks=  0
+HAIR_EDGE OK: 0/1 head(s) flagged (notches=3, slivers=0, specks=0)

@@ -1,0 +1,12 @@
+cm / cam_c: Snapmaker U1, upright (straight). 3 stops at -45.0 deg, more than 2, so upright (owner rule 2026-12-03).
+Size 47.18 x 47.01 x 150.0 mm; height on the plate at this tilt 150.0 mm.
+  T1 #0E0E10: Black
+  T2 #3A5F9E: Bright Blue -> Simply Silver
+  T3 #B79A77: Matte Beige -> Red -> Matte Beige
+  T4 #01387B: Royal Blue -> Pure White
+  PAUSE at 63.5 mm (layer 397 at 0.16 mm; any height from 63.0 to 73.16 mm): T2 Bright Blue -> Simply Silver
+  PAUSE at 69.37 mm (layer 434 at 0.16 mm; any height from 68.87 to 78.65 mm): T3 Matte Beige -> Red
+  PAUSE at 81.49 mm (layer 510 at 0.16 mm; any height from 80.99 to 91.56 mm): T3 Red -> Matte Beige
+  PAUSE at 105.73 mm (layer 661 at 0.16 mm; any height from 105.23 to 117.03 mm): T4 Royal Blue -> Pure White
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

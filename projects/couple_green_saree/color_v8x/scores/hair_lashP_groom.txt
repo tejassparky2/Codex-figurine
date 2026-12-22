@@ -1,0 +1,7 @@
+OK   groom_lash0.425p.npz:head_1   (D= 8.3mm gl) wig=0.232 rms=0.0163 notches= 0 slivers= 0 specks=  0 spots= 1 warn_zones=[-] (1.5s)
+    hairline     : len= 45.0 wig=0.276 maxLW=1.21 rms=0.0124 notches= 0 slivers= 0 specks=  0
+    brows        : len=  1.5 wig=0.391 maxLW=0.67 rms=0.0198 notches= 0 slivers= 0 specks=  0
+    ear_rims     : len= 12.3 wig=0.164 maxLW=0.51 rms=0.0107 notches= 0 slivers= 0 specks=  0
+    back_hair    : len= 43.3 wig=0.201 maxLW=0.53 rms=0.0206 notches= 0 slivers= 0 specks=  0
+    glasses_frame: len= 54.7 wig=0.150 maxLW=0.76 rms=0.0291 notches= 3 slivers= 0 specks=  0
+HAIR_EDGE OK: 0/1 head(s) flagged (notches=0, slivers=0, specks=0)

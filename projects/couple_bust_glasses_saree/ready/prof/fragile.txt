@@ -1,0 +1,4 @@
+  voxels 206 x 272 x 232 at 0.15 mm; solid 23.5 cm3
+  ok   #1 label 1 at [148.0, 121.4, 71.7]: centre line 32.3 mm, joined 100 %, free span 0.0 mm, free section - mm2, lever - N touches 347 (free 0, trapped 0)
+  supports: 347 interface moves on thin features, 0 on free material, 0 trapped in an opening; longest bridge on a thin feature 0.0 mm
+FRAGILE GATE PASS: 2 thin features, 0 failing  -> projects\couple_bust_glasses_saree\ready\prof\fg\fragile.json

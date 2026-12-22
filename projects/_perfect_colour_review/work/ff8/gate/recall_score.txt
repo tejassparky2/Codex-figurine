@@ -1,0 +1,80 @@
+{
+ "face_gate_any": {
+  "all": "24/47",
+  "per_feature": {
+   "brow": "11/12",
+   "eye": "4/11",
+   "hairline": "7/22",
+   "lash": "2/2"
+  },
+  "per_job": {
+   "couple_gown_sherwani": "14/33",
+   "couple_green_saree": "6/6",
+   "football_dad_son": "0/1",
+   "saint_serpent_throne": "0/2",
+   "seated_sweatshirt_mala": "2/3",
+   "white_tee_jeans": "2/2"
+  }
+ },
+ "face_gate_printable": {
+  "all": "23/47",
+  "per_feature": {
+   "brow": "11/12",
+   "eye": "4/11",
+   "hairline": "7/22",
+   "lash": "1/2"
+  }
+ },
+ "old_union": {
+  "all": "40/47",
+  "per_feature": {
+   "brow": "9/12",
+   "eye": "9/11",
+   "hairline": "20/22",
+   "lash": "2/2"
+  }
+ },
+ "old_union_plus_clay": {
+  "all": "44/47",
+  "per_feature": {
+   "brow": "10/12",
+   "eye": "11/11",
+   "hairline": "21/22",
+   "lash": "2/2"
+  }
+ },
+ "union_with_face_gate": {
+  "all": "45/47"
+ },
+ "still_flagged_on_after_printable": "22/47",
+ "still_flagged_on_after_any": "23/47"
+}
+  FAIL   6/  8 {'hair_wall_rim': 3, 'eye_corner_wedge': 1, 'brow_tail': 2} before projects/couple_gown_sherwani/color/parts130_r5e/groom.npz
+  FAIL   6/  7 {'hair_wall_rim': 3, 'eye_corner_wedge': 1, 'brow_tail': 2} after,before projects/couple_gown_sherwani/color/parts130_r5m/groom.npz
+  FAIL   9/ 13 {'hair_wall_rim': 6, 'eye_corner_wedge': 1, 'brow_tail': 2} before projects/couple_gown_sherwani/color/parts130_r5e/bride.npz
+  FAIL   7/ 12 {'hair_wall_rim': 4, 'eye_corner_wedge': 1, 'brow_tail': 2} after,before projects/couple_gown_sherwani/color/parts130_r5m/bride.npz
+  FAIL   8/ 10 {'hair_wall_rim': 6, 'eye_corner_wedge': 0, 'brow_tail': 2} after projects/couple_gown_sherwani/color/parts130_r5r/groom.npz
+  FAIL   6/  7 {'hair_wall_rim': 3, 'eye_corner_wedge': 1, 'brow_tail': 2} after projects/couple_gown_sherwani/color/parts130_r5r/bride.npz
+  FAIL   8/ 10 {'hair_wall_rim': 6, 'eye_corner_wedge': 0, 'brow_tail': 2} before projects/couple_gown_sherwani/color/parts130_r5s/groom.npz
+  FAIL   5/  8 {'hair_wall_rim': 3, 'eye_corner_wedge': 0, 'brow_tail': 2} after,before projects/couple_gown_sherwani/color/parts130_r5u/groom.npz
+  FAIL   5/  6 {'hair_wall_rim': 3, 'eye_corner_wedge': 0, 'brow_tail': 2} after,before projects/couple_gown_sherwani/color/parts130_r5u/bride.npz
+  FAIL   6/  7 {'hair_wall_rim': 3, 'eye_corner_wedge': 1, 'brow_tail': 2} after,before projects/couple_gown_sherwani/color_r6/out/bride.npz
+  FAIL   4/  6 {'hair_wall_rim': 2, 'eye_corner_wedge': 0, 'brow_tail': 2} after,before projects/couple_gown_sherwani/color_r6/out/groom.npz
+  FAIL   7/  8 {'hair_wall_rim': 4, 'eye_corner_wedge': 1, 'brow_tail': 2} after,before projects/couple_gown_sherwani/color_r7/out/bride.npz
+  FAIL   5/  5 {'hair_wall_rim': 2, 'eye_corner_wedge': 1, 'brow_tail': 2} after,before projects/couple_gown_sherwani/color_r7/out/groom.npz
+  FAIL   6/  6 {'hair_wall_rim': 2, 'eye_corner_wedge': 2, 'brow_tail': 2} after projects/couple_gown_sherwani/color_r8/out/groom.npz
+  FAIL   8/  9 {'hair_wall_rim': 5, 'eye_corner_wedge': 1, 'brow_tail': 2} after projects/couple_gown_sherwani/color_r8/out/bride.npz
+  FAIL   9/ 11 {'hair_wall_rim': 5, 'eye_corner_wedge': 2, 'brow_tail': 2} before projects/football_dad_son/color_r1/final/football_dad_son.npz
+  FAIL  12/ 15 {'hair_wall_rim': 8, 'eye_corner_wedge': 2, 'brow_tail': 2} after projects/football_dad_son/color_r1b/work/hl7.npz
+  FAIL  13/ 15 {'hair_wall_rim': 9, 'eye_corner_wedge': 2, 'brow_tail': 2} before projects/couple_green_saree/color_r1k/work/groom_li.npz
+  FAIL  12/ 15 {'hair_wall_rim': 8, 'eye_corner_wedge': 2, 'brow_tail': 2} after projects/couple_green_saree/color_r1m/work/groom_m.npz
+  FAIL   8/ 10 {'hair_wall_rim': 5, 'eye_corner_wedge': 2, 'brow_tail': 1} before projects/couple_green_saree/color_r1k/work/bride_li.npz
+  FAIL   8/ 10 {'hair_wall_rim': 5, 'eye_corner_wedge': 2, 'brow_tail': 1} after projects/couple_green_saree/color_r1m/work/bride_m.npz
+  FAIL   6/  9 {'hair_wall_rim': 4, 'eye_corner_wedge': 2, 'brow_tail': 0} before projects/couple_green_saree/color_r1j/ready/final/bride.npz
+  FAIL   6/  8 {'hair_wall_rim': 3, 'eye_corner_wedge': 2, 'brow_tail': 1} after projects/couple_green_saree/color_r1k/work/bride_k3.npz
+  FAIL   8/  8 {'hair_wall_rim': 4, 'eye_corner_wedge': 2, 'brow_tail': 2} before projects/seated_sweatshirt_mala/color_r1c/final_r1c.npz
+  FAIL   7/  7 {'hair_wall_rim': 3, 'eye_corner_wedge': 2, 'brow_tail': 2} after projects/seated_sweatshirt_mala/color_r1d/final_r1d.npz
+  FAIL   8/ 11 {'hair_wall_rim': 5, 'eye_corner_wedge': 1, 'brow_tail': 2} before projects/white_tee_jeans/color/r1keep/white_tee_jeans.npz
+  FAIL   8/ 11 {'hair_wall_rim': 5, 'eye_corner_wedge': 1, 'brow_tail': 2} after projects/white_tee_jeans/color/final/white_tee_jeans.npz
+  PASS   0/  0 {'hair_wall_rim': 0, 'eye_corner_wedge': 0, 'brow_tail': 0} before C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc/saint_r1_saint.npz
+  PASS   0/  1 {'hair_wall_rim': 0, 'eye_corner_wedge': 0, 'brow_tail': 0} after C:/Users/tejas/AppData/Local/Temp/claude/s/807956082965/scratchpad/wc/copy_r2final_saint.npz

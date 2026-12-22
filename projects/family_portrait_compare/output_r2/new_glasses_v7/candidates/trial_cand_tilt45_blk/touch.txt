@@ -1,0 +1,8 @@
+cand_tilt45_blk.3mf (tilt45): support 66232 mm of line, interface 283 mm; G-code shift [-0.007, -0.003]
+  dad: touching 22.93 mm2: hidden 14.62, rim edge 4.41, VISIBLE 0.0, lens wall 2.71; trapped support in a lens opening 0.0 mm
+      {'back of rim (hidden, glued)': 10.9, 'rim outer edge': 4.41, 'lens opening wall': 2.71, 'arm inside (hidden, glued)': 0.19, 'arm outside (seen from the side)': 0.32, 'arm underside': 3.53, 'arm top': 0.88}
+      section at the touches: min 5.64 / median 6.12 mm2; worst touch arm underside at worn [-21.3, 27.8, 2.3]: 10.83 mm2, lever 23.5 mm -> breaks at 7.59 N  (ref vox4: 1.96 mm2 -> 0.58 N; ref worst 0.58 N)
+  mom: touching 30.11 mm2: hidden 21.55, rim edge 5.48, VISIBLE 0.0, lens wall 0.0; trapped support in a lens opening 0.0 mm
+      {'back of rim (hidden, glued)': 16.82, 'rim outer edge': 5.48, 'arm inside (hidden, glued)': 0.32, 'arm outside (seen from the side)': 0.32, 'arm underside': 4.41, 'arm top': 2.77}
+      section at the touches: min 4.34 / median 5.86 mm2; worst touch rim outer edge at worn [2.4, -0.7, -1.0]: 4.4 mm2, lever 15.6 mm -> breaks at 2.96 N  (ref vox4: 3.88 mm2 -> 2.46 N; ref worst 2.38 N)
+PASS

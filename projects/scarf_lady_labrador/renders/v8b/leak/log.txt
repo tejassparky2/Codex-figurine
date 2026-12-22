@@ -1,0 +1,8 @@
+wrote renders/v8b/leak/her_0.jpg
+wrote renders/v8b/leak/her_1.jpg
+wrote renders/v8b/leak/dog_0.jpg
+wrote renders/v8b/leak/dog_1.jpg
+wrote renders/v8b/leak/body0_0.jpg
+wrote renders/v8b/leak/body0_1.jpg
+wrote renders/v8b/leak/body1_0.jpg
+wrote renders/v8b/leak/body1_1.jpg

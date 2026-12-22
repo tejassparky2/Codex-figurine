@@ -1,0 +1,12 @@
+== krishna_flute_seated: differs 7.67 % (3141.9 of 40950.4 mm2; left out 2853.7 mm2)
+   colour     accepted mm2   recall  precision   IoU   biggest miss mm2
+   skin           8222.5    95.5     97.0    92.8       56.1
+   black          9201.5    94.7     99.7    94.4       33.3
+   white             9.8    92.8      1.4     1.4        0.0
+   gold           5625.7    95.2     89.5    85.6       22.0
+   yellow        13555.4    95.3     91.7    87.7      276.6
+   green          4335.4    68.4     87.0    62.1      881.1
+   gaps >= limit: 15; biggest: 881.1 mm2 accepted green / pred yellow at [-3.7, 27.1, 48.6]; 276.6 mm2 accepted yellow / pred green at [-1.2, 30.1, 31.2]; 115.0 mm2 accepted green / pred yellow at [49.4, 4.9, 3.1]; 71.7 mm2 accepted green / pred gold at [-16.5, 14.7, 39.7]; 61.0 mm2 accepted green / pred gold at [18.6, 9.0, 38.9]; 56.1 mm2 accepted skin / pred yellow at [38.6, 8.9, 4.8]; 55.2 mm2 accepted yellow / pred gold at [-17.1, -17.1, 5.2]; 50.4 mm2 accepted yellow / pred gold at [16.3, -1.2, 28.6]
+   small accepted pieces kept: yellow 15/15 (35.1/35.1 mm2), skin 9/16 (254.1/360.6 mm2), gold 8/10 (344.2/396.3 mm2), black 2/9 (88.7/225.3 mm2), green 1/3 (109.8/193.8 mm2), white 4/4 (9.1/9.8 mm2)
+   edge_accepted_to_pred: median 0.138 mm, 95 % 1.069 mm, within 0.2 mm 60.8 %, 0.4 mm 80.2 %, 0.8 mm 93.4 % (of 3647.5 mm)
+   edge_pred_to_accepted: median 0.229 mm, 95 % 2.392 mm, within 0.2 mm 46.2 %, 0.4 mm 67.4 %, 0.8 mm 84.4 % (of 5875.0 mm)

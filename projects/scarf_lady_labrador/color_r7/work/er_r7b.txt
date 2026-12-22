@@ -1,0 +1,30 @@
+eye_rules C:/Users/tejas/Documents/figurines/projects/scarf_lady_labrador/color_r7/work/final_r7b.npz her (semi_real)
+  l: {"W_mm": 1.819, "interior_mm2": 1.632, "opening": "almond", "crease_W_mm": 2.823, "almond": {"W_mm": 1.827, "H_mm": 1.223, "almond_mm2": 1.632, "cornea_W_mm": 1.186, "lid_support": 0.679, "skin_inside_mm2": 0.017, "skin_inside_this_trace_mm2": 0.017, "skin_inside_raw_mm2": 0.114, "other_colour_inside_mm2": 0.0, "white_outside_mm2": 0.002, "white_outside_this_trace_mm2": 0.002, "white_on_lid_margin_mm2": 1.222, "white_in_almond_mm2": 0.209, "painted_W_mm": 2.021, "painted_W_over_W": 1.106, "warns": [], "fails": [], "verdict": "UNSURE", "note": "trace not supported by lid margins (0.679 < 0.85): look at the debug image"}, "iris_d_mm": 1.342, "iris_d_over_W": 0.738, "iris_hidden_pct": 3.3, "white_above_iris_mm2": 0.0, "white_sides_mm": [0.246, 0.0], "catchlight_mm2": 0.0, "painted_W_mm": 1.819, "lash_holes_mm2": 0.0, "lash_cover": 1.0, "lash_w_min_p05_mm": 0.15, "lash_w_mean_mm": 0.28}
+  r: {"W_mm": 2.476, "interior_mm2": 2.024, "opening": "almond", "crease_W_mm": 5.866, "almond": {"W_mm": 2.483, "H_mm": 1.461, "almond_mm2": 2.024, "cornea_W_mm": 1.35, "lid_support": 0.695, "skin_inside_mm2": 1.239, "skin_inside_this_trace_mm2": 1.239, "skin_inside_raw_mm2": 1.717, "other_colour_inside_mm2": 0.0, "white_outside_mm2": 0.005, "white_outside_this_trace_mm2": 0.005, "white_on_lid_margin_mm2": 0.124, "white_in_almond_mm2": 0.122, "painted_W_mm": 1.439, "painted_W_over_W": 0.58, "warns": [], "fails": ["skin inside the sculpted eye 1.239 mm2 > 0.15"], "verdict": "UNSURE", "note": "trace not supported by lid margins (0.695 < 0.85): look at the debug image"}, "iris_d_mm": 0.529, "iris_d_over_W": 0.214, "iris_hidden_pct": 0.0, "white_above_iris_mm2": 0.0, "white_sides_mm": [0.0, 0.082], "catchlight_mm2": 0.0, "painted_W_mm": 1.32, "lash_holes_mm2": 0.0001, "lash_cover": 0.91, "lash_w_min_p05_mm": 0.0, "lash_w_mean_mm": 0.384}
+  row                                value                        result  rule
+  l sculpted almond W x H mm         [1.827, 1.223]               INFO    lid support 0.679; old crease W 2.823
+  l skin inside sculpted eye mm2     0.017                        UNSURE   <= 0.15
+  l white on the lids mm2            0.002                        UNSURE   <= 0.15
+  l iris d/W                         0.738                        FAIL    0.40-0.50
+  l iris hidden %                    3.3                          FAIL    >= 10
+  l white above iris mm2             0.0                          PASS    <= 0.02
+  l catchlight mm2                   0.0                          PASS    none (semi_real; <= 0.005 = raster specks)
+  l white sides mm                   [0.246, 0.0]                 FAIL    both >= 0.2
+  l lash cover                       1.0                          PASS    >= 0.95
+  l lash holes mm2                   0.0                          PASS    <= 0.01
+  l lash width min(p05)/mean mm      [0.15, 0.28]                 FAIL    min >= 0.38
+  r sculpted almond W x H mm         [2.483, 1.461]               INFO    lid support 0.695; old crease W 5.866
+  r skin inside sculpted eye mm2     1.239                        UNSURE   <= 0.15
+  r white on the lids mm2            0.005                        UNSURE   <= 0.15
+  r iris d/W                         0.214                        FAIL    0.40-0.50
+  r iris hidden %                    0.0                          FAIL    >= 10
+  r white above iris mm2             0.0                          PASS    <= 0.02
+  r catchlight mm2                   0.0                          PASS    none (semi_real; <= 0.005 = raster specks)
+  r white sides mm                   [0.0, 0.082]                 FAIL    both >= 0.2
+  r lash cover                       0.91                         FAIL    >= 0.95
+  r lash holes mm2                   0.0001                       PASS    <= 0.01
+  r lash width min(p05)/mean mm      [0.0, 0.384]                 FAIL    min >= 0.38
+  L/R W_mm                           [1.819, 2.476]               FAIL    within 15 %
+  L/R iris_d_mm                      [1.342, 0.529]               FAIL    within 15 %
+  L/R lash_w_mean_mm                 [0.28, 0.384]                FAIL    within 15 %
+  => FAIL (12 failing rows)

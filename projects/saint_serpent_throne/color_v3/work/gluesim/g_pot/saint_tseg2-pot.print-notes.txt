@@ -1,0 +1,6 @@
+saint_tseg2 / pot: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 16.0 x 16.07 x 16.21 mm; height on the plate at this tilt 16.5 mm.
+  T1 #EFC13A: Silk Gold
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

@@ -1,0 +1,34 @@
+246 layers to z 29.60 mm
+first layer: 9 island(s), 941 mm2 without brim; each: [np.float64(1.6), np.float64(73.4), np.float64(88.0), np.float64(88.4), np.float64(91.3), np.float64(105.1), np.float64(146.7), np.float64(147.2), np.float64(199.8)]
+thin columns (island under 2.0 mm2 for more than 2.0 mm of height): 29
+   x  114.0 y  133.0: from z 2.84, 5.40 mm tall, min section 0.59 mm2, narrow width 0.67 mm, height/width 8.0
+   x  168.3 y  127.8: from z 21.32, 4.44 mm tall, min section 0.57 mm2, narrow width 0.54 mm, height/width 8.2
+   x  113.8 y  132.5: from z 2.84, 4.44 mm tall, min section 1.55 mm2, narrow width 0.89 mm, height/width 5.0
+   x  166.1 y  128.0: from z 21.32, 4.32 mm tall, min section 0.29 mm2, narrow width 0.45 mm, height/width 9.7
+   x  165.7 y  127.9: from z 21.32, 4.20 mm tall, min section 1.21 mm2, narrow width 0.71 mm, height/width 5.9
+   x  136.8 y  128.4: from z 6.68, 3.60 mm tall, min section 0.25 mm2, narrow width 0.50 mm, height/width 7.2
+   x  136.7 y  128.2: from z 6.68, 3.36 mm tall, min section 0.48 mm2, narrow width 0.54 mm, height/width 6.2
+   x  147.8 y  118.1: from z 2.00, 3.12 mm tall, min section 0.63 mm2, narrow width 0.50 mm, height/width 6.2
+   x  134.4 y  139.1: from z 0.20, 3.12 mm tall, min section 0.24 mm2, narrow width 0.45 mm, height/width 7.0
+   x  138.7 y  125.4: from z 12.32, 3.00 mm tall, min section 0.21 mm2, narrow width 0.42 mm, height/width 7.1
+   x  173.1 y  126.4: from z 19.04, 3.00 mm tall, min section 2.00 mm2, narrow width 1.00 mm, height/width 3.0
+   x  134.4 y  138.7: from z 0.20, 2.88 mm tall, min section 0.47 mm2, narrow width 0.58 mm, height/width 4.9
+   x  138.9 y  125.4: from z 12.32, 2.88 mm tall, min section 0.34 mm2, narrow width 0.42 mm, height/width 6.8
+   x  147.1 y  125.4: from z 19.64, 2.76 mm tall, min section 1.47 mm2, narrow width 0.81 mm, height/width 3.4
+   x  178.6 y  132.5: from z 10.04, 2.52 mm tall, min section 0.55 mm2, narrow width 0.50 mm, height/width 5.0
+   x  180.4 y  140.5: from z 9.08, 2.52 mm tall, min section 0.52 mm2, narrow width 0.50 mm, height/width 5.0
+   x  115.1 y  122.1: from z 12.68, 2.52 mm tall, min section 0.15 mm2, narrow width 0.42 mm, height/width 5.9
+   x   76.0 y  142.5: from z 4.88, 2.40 mm tall, min section 0.28 mm2, narrow width 0.45 mm, height/width 5.4
+   x   79.4 y  130.2: from z 0.20, 2.40 mm tall, min section 0.64 mm2, narrow width 0.45 mm, height/width 5.4
+   x  115.1 y  122.4: from z 12.68, 2.28 mm tall, min section 0.61 mm2, narrow width 0.51 mm, height/width 4.5
+   x   87.1 y  117.0: from z 0.20, 2.28 mm tall, min section 0.38 mm2, narrow width 0.45 mm, height/width 5.1
+   x   87.4 y  117.1: from z 2.48, 2.28 mm tall, min section 0.46 mm2, narrow width 0.50 mm, height/width 4.6
+   x  180.4 y  140.2: from z 9.08, 2.28 mm tall, min section 0.62 mm2, narrow width 0.50 mm, height/width 4.6
+   x  176.6 y  129.9: from z 14.24, 2.28 mm tall, min section 0.34 mm2, narrow width 0.42 mm, height/width 5.4
+   x  138.6 y  124.9: from z 12.32, 2.28 mm tall, min section 0.34 mm2, narrow width 0.42 mm, height/width 5.4
+   x  139.3 y  133.3: from z 7.04, 2.16 mm tall, min section 0.48 mm2, narrow width 0.57 mm, height/width 3.8
+   x  176.7 y  129.7: from z 14.24, 2.16 mm tall, min section 0.34 mm2, narrow width 0.50 mm, height/width 4.3
+   x  104.7 y  112.4: from z 16.40, 2.04 mm tall, min section 0.30 mm2, narrow width 0.50 mm, height/width 4.1
+   x  147.1 y  125.1: from z 19.64, 2.04 mm tall, min section 1.47 mm2, narrow width 0.81 mm, height/width 2.5
+slender columns under 6 mm2 and over 2.0 mm tall, for information: 37; worst height/width 9.7 (4.3 mm tall, 0.45 mm wide, min 0.3 mm2)
+separate islands by height: 0-1 mm: 23, 1-2 mm: 23, 2-3 mm: 22, 3-4 mm: 20, 4-5 mm: 17, 5-6 mm: 18, 6-7 mm: 19, 7-8 mm: 21, 8-9 mm: 21, 9-10 mm: 24, 10-11 mm: 24, 11-12 mm: 21, 12-13 mm: 25, 13-14 mm: 25, 14-15 mm: 28, 15-16 mm: 30, 16-17 mm: 25, 17-18 mm: 29, 18-19 mm: 32, 19-20 mm: 31, 20-21 mm: 33, 21-22 mm: 23, 22-23 mm: 21, 23-24 mm: 16, 24-25 mm: 15, 25-26 mm: 6, 26-27 mm: 4, 27-28 mm: 5, 28-29 mm: 3, 29-30 mm: 2

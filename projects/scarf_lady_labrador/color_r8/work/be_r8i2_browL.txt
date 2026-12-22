@@ -1,0 +1,2 @@
+{'status': 'HOLD', 'findings': 1, 'area_mm2': 0.35, 'length_mm': 0.9, 'seconds': 2.5}
+  skin on white clay (bare)          at [-28.0, -35.73, 123.66]  0.95 x 0.36 mm, 0.348 mm2, turn 31

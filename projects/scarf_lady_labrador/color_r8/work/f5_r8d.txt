@@ -1,0 +1,85 @@
+{
+ "l (her right)": {
+  "iris_r": 1.275,
+  "iris_centre_a": -3.635,
+  "iris_centre_b": 0.145,
+  "iris_off_from_almond_centre": 0.385,
+  "white_left": 0.77,
+  "white_right": 0.0,
+  "almond_W_on_iris_row": 3.32,
+  "along_chord_iris_to_inner": 1.245,
+  "along_chord_white_inner": 0.0,
+  "along_chord_iris_to_outer": 1.275,
+  "along_chord_white_outer": 0.92,
+  "no_lash_columns_a": [],
+  "opening_H_at_iris": 0.595,
+  "lash_p05": 0.42,
+  "lash_mean": 0.431,
+  "lash_p95": 0.44,
+  "black_under_lower_lid_mm2": 0.0
+ },
+ "r (her left)": {
+  "iris_r": 0.915,
+  "iris_centre_a": 7.305,
+  "iris_centre_b": 0.745,
+  "iris_off_from_almond_centre": 0.235,
+  "white_left": 0.58,
+  "white_right": 0.11,
+  "almond_W_on_iris_row": 2.52,
+  "along_chord_iris_to_inner": 0.915,
+  "along_chord_white_inner": 1.035,
+  "along_chord_iris_to_outer": 1.74,
+  "along_chord_white_outer": 0.0,
+  "no_lash_columns_a": [],
+  "opening_H_at_iris": 0.79,
+  "lash_p05": 0.42,
+  "lash_mean": 0.432,
+  "lash_p95": 0.44,
+  "black_under_lower_lid_mm2": 0.0
+ },
+ "L_minus_R": {
+  "iris_r": 0.36,
+  "iris_off_from_almond_centre": 0.15,
+  "white_left": 0.19,
+  "white_right": -0.11,
+  "almond_W_on_iris_row": 0.8,
+  "along_chord_iris_to_inner": 0.33,
+  "along_chord_white_inner": -1.035,
+  "along_chord_iris_to_outer": -0.465,
+  "along_chord_white_outer": 0.92,
+  "opening_H_at_iris": -0.195,
+  "lash_p05": 0.0,
+  "lash_mean": -0.001,
+  "lash_p95": 0.0,
+  "black_under_lower_lid_mm2": 0.0
+ }
+}
+{
+ "l (her right)": {
+  "iris_d": 1.84,
+  "eye_W_chord": 4.591,
+  "d_over_W": 0.401,
+  "iris_visible_pct": 83.7,
+  "hidden_upper_pct": 11.3,
+  "hidden_lower_pct": 4.8,
+  "white_above_iris_mm2": 0.001,
+  "disc_centre": [
+   -3.995,
+   0.128
+  ]
+ },
+ "r (her left)": {
+  "iris_d": 1.84,
+  "eye_W_chord": 4.668,
+  "d_over_W": 0.394,
+  "iris_visible_pct": 83.2,
+  "hidden_upper_pct": 8.7,
+  "hidden_lower_pct": 8.1,
+  "white_above_iris_mm2": 0.0013,
+  "disc_centre": [
+   7.303,
+   0.681
+  ]
+ }
+}
+white beside the iris (widest row), mm: {"l (her right)": {"inner": 0.98, "outer": 2.04}, "r (her left)": {"inner": 2.26, "outer": 0.81}}

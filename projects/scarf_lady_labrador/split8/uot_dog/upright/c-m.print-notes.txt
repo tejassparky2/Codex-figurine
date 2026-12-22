@@ -1,0 +1,9 @@
+c / m: Snapmaker U1, upright (straight). planned at the print tilt.
+Size 76.25 x 111.89 x 109.34 mm; height on the plate at this tilt 109.34 mm.
+  T1 #0E0E10: Black
+  T2 #D7CAAB: Light Beige
+  T3 #FFFFFF: Pure White
+  T4 #F1B3C0: Pink
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

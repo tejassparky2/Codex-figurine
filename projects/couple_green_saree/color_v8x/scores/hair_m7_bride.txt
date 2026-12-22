@@ -1,0 +1,8 @@
+WARN bride.npz:head_1   (D= 7.9mm) wig=0.601 rms=0.0353 notches=37 slivers= 0 specks=  1 spots=42 warn_zones=[hairline,brows,ear_rims,back_hair] (1.6s)
+  ! hairline     : len= 25.4 wig=0.397 maxLW=1.29 rms=0.0287 notches= 1 slivers= 0 specks=  0  <- wiggle 0.40 >= 0.35 rad/mm
+    sideburns    : len=  2.6 wig=0.088 maxLW=1.29 rms=0.0336 notches= 0 slivers= 0 specks=  0
+  ! brows        : len= 31.1 wig=0.435 maxLW=1.27 rms=0.0326 notches= 7 slivers= 0 specks=  0  <- wiggle 0.44 >= 0.35 rad/mm; 7 notches > 0.15 mm
+  ! ear_rims     : len= 30.7 wig=0.990 maxLW=1.90 rms=0.0408 notches=12 slivers= 0 specks=  1  <- wiggle 0.99 >= 0.35 rad/mm; sawtooth rms 0.041 >= 0.036 mm; 12 notches > 0.15 mm
+    eye_lash     : len= 11.1 wig=0.027 maxLW=0.04 rms=0.0137 notches= 0 slivers= 0 specks=  0
+  ! back_hair    : len= 69.0 wig=0.597 maxLW=1.63 rms=0.0362 notches=17 slivers= 0 specks=  0  <- wiggle 0.60 >= 0.35 rad/mm; sawtooth rms 0.036 >= 0.036 mm; 17 notches > 0.15 mm
+HAIR_EDGE WARN: 1/1 head(s) flagged (notches=37, slivers=0, specks=1) [bride:head_1]

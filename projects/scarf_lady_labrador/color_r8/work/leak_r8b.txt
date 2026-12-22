@@ -1,0 +1,8 @@
+wrote color_r8/look/leak_r8b/her_0.jpg
+wrote color_r8/look/leak_r8b/her_1.jpg
+wrote color_r8/look/leak_r8b/dog_0.jpg
+wrote color_r8/look/leak_r8b/dog_1.jpg
+wrote color_r8/look/leak_r8b/body0_0.jpg
+wrote color_r8/look/leak_r8b/body0_1.jpg
+wrote color_r8/look/leak_r8b/body1_0.jpg
+wrote color_r8/look/leak_r8b/body1_1.jpg

@@ -1,0 +1,4 @@
+100,150 face 1804476 part groom lab 4 at [14.942, -5.192, 63.891]
+150,160 face 1804170 part groom lab 4 at [15.84, -5.717, 63.719]
+200,170 face 1804793 part groom lab 0 at [16.643, -6.208, 63.574]
+120,155 face 1804023 part groom lab 4 at [15.295, -5.428, 63.794]

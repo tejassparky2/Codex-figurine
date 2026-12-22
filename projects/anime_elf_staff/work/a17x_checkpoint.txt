@@ -1,0 +1,3 @@
+A17x end 00:59:54: splines + inset-ring loft; IoU 0.942 face-on; genus 0, thin 0 outside tips
+A17y end 01:16:23: gaps matched (2 of 8 rays 0.33-0.40 off), overlap 0.48 + pin r 0.7; IoU 0.922; genus 0; 2 crease faces at the strap
+A17z end 01:21:39: one ellipse inner arc through tips + contact point, tips rounded 0.8 mm, ball unmoved, overlap 0.49 + pin; thin 0; IoU 0.874

@@ -1,0 +1,9 @@
+f4 / dad: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 47.73 x 46.66 x 149.4 mm; height on the plate at this tilt 126.16 mm.
+  T1 #FFFFFF: Pure White
+  T2 #8C979D: Simply Silver -> Black
+  T3 #E6BAA8: Apricot
+  T4 #4C2C21: Dark Brown
+  PAUSE at 48.74 mm (layer 305 at 0.16 mm; any height from 20.84 to 76.64 mm): T2 Simply Silver -> Black
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

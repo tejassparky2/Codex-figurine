@@ -1,0 +1,5 @@
+{'status': 'HOLD', 'findings': 4, 'area_mm2': 1.77, 'length_mm': 6.2, 'seconds': 3.9}
+  black on skin clay (bare)          at [-25.09, -34.05, 132.54]  1.67 x 0.36 mm, 0.597 mm2, turn 30
+  black on skin clay (spill)         at [-41.57, -39.87, 132.23]  2.47 x 0.17 mm, 0.424 mm2, turn 43
+  black on skin clay (bare)          at [-36.46, -41.62, 133.25]  1.05 x 0.39 mm, 0.404 mm2, turn 50
+  black on skin clay (bare)          at [-24.38, -32.2, 131.86]  1.01 x 0.34 mm, 0.342 mm2, turn 48

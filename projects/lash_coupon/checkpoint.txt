@@ -1,0 +1,3 @@
+lash_coupon 2026-12-14 ~05:20 IST: DONE. READY = models/LashCoupon-U1-tilt45-READY.3mf (check_ready PASS, 1 h 45, 20.3 g,
+0 pauses, 0.16 mm). README.md has the layout, how to judge the print, and the G-code prediction table. No git commits
+(coordinator commits).

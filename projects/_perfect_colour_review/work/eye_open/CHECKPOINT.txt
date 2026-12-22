@@ -1,0 +1,11 @@
+eye_open checkpoint (~50 min)
+DONE scripts/eye_opening.py: trace_eye (cornea fit -> sclera fit -> almond walk, in eye-relative units), 4 candidates
+  (BACK 0.35/0.6 x sclera rounds 8/25) scored by lid_support (outline has a lid step behind it), check_paint
+  (skin inside / white outside, min over equally supported traces), debug image, auto_frames (MediaPipe).
+NUMBERS couple bust: groom r3e front 5.35 x 1.81 / 4.96 x 1.91 PASS (head frame 5.61 x 1.96 / 5.23 x 1.98 PASS);
+  r3d FAIL skin inside 0.75-1.28 mm2; r3c FAIL 2.4 / 1.9; bride r3c eye r FAIL 0.34 skin + 0.28 white outside, eye l PASS.
+FAILED: single parameter set (bride l stopped short at 8 sclera rounds: 4.79 wide, support 0.75; TOL2 0.12 leaks).
+NEXT fixtures on approved models (cache + auto frames), eye_rules / face_gate wiring, selftest, docs.
+
+FINAL (~1 h 50): 10 candidates + lid support; eye_rules + face_gate wired; selftest 20/20 synthetic, 25/25 with --jobs;
+table in fixtures.md; SESSION_LOG entry 2026-12-15 ~23:00. Open: Pixar sculpted irises, wide cornea domes, kurta boy not run.

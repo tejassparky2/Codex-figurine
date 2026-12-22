@@ -1,0 +1,4 @@
+final/bride_cv1.npz earR stem band z 166.77-168.17: min section 0.48 mm2 at z 167.62
+final/bride_cv1.npz earL stem band z 166.74-167.94: min section 0.34 mm2 at z 167.49
+final/bride_es.npz earR stem band z 166.77-168.17: min section 2.08 mm2 at z 167.47
+final/bride_es.npz earL stem band z 166.74-167.94: min section 1.94 mm2 at z 166.74

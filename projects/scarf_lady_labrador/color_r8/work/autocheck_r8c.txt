@@ -1,0 +1,3 @@
+round 0: 345 findings {'island': 180, 'strand': 165}, 0 faces changed, 63 s
+findings in the last round: 345
+exit 1

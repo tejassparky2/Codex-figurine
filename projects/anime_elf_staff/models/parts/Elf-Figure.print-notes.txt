@@ -1,0 +1,9 @@
+Elf / Figure: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 67.96 x 56.66 x 136.98 mm; height on the plate at this tilt 109.31 mm.
+  T1 #0E0E10: Black
+  T2 #FFFFFF: Pure White
+  T3 #EFC13A: Silk Gold
+  T4 #B79A77: Matte Beige
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate PASS; NOT sliced.

@@ -1,0 +1,12 @@
+sl / lady: Snapmaker U1, upright (straight). planned at the print tilt.
+Size 112.0 x 79.53 x 150.0 mm; height on the plate at this tilt 150.0 mm.
+  T1 #D7CAAB: Light Beige -> Simply Silver -> Pure White
+  T2 #0E0E10: Black -> Apricot
+  T3 #01387B: Royal Blue
+  T4 #FFCC33: Yellow -> Black
+  PAUSE at 28.42 mm (layer 178 at 0.16 mm; any height from 27.92 to 53.79 mm): T1 Light Beige -> Simply Silver
+  PAUSE at 61.97 mm (layer 388 at 0.16 mm; any height from 61.47 to 68.69 mm): T2 Black -> Apricot
+  PAUSE at 91.13 mm (layer 570 at 0.16 mm; any height from 90.63 to 91.96 mm): T1 Simply Silver -> Pure White
+  PAUSE at 96.19 mm (layer 602 at 0.16 mm; any height from 96.05 to 96.34 mm): T4 Yellow -> Black
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

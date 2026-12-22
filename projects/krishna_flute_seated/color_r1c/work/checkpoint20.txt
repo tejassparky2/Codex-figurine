@@ -1,0 +1,1 @@
+r1c checkpoint 02:38: c1 eyes (lower lash off, hook fix) done; c2 brows taper (mid line, TAPER0 0.6, TAIL 0.5) + goatee hull + beard smooth done; c3 body (local majority, 27 back beads gold per blob) done; c4 temples crease (crown crease tried: worse, OFF); c5 speck/sliver/brow-bit/hand-blob merge: hair_edge slivers 0. Next: csmooth + re-merge, renders, checks, plan, handback.

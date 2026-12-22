@@ -1,0 +1,10 @@
+== beach_couple_wave: differs 1.22 % (296.7 of 24222.5 mm2; left out 0.0 mm2)
+   colour     accepted mm2   recall  precision   IoU   biggest miss mm2
+   skin           7811.4    99.5     97.0    96.5        0.0
+   black         12196.1    98.4     99.8    98.2       24.3
+   white          2956.6    97.7     99.2    97.0        0.0
+   shorts         1258.5    99.9     99.5    99.4        0.0
+   gaps >= limit: 3; biggest: 24.3 mm2 accepted black / pred skin at [14.4, -6.0, 102.3]; 21.1 mm2 accepted black / pred skin at [26.0, -3.1, 100.9]; 21.1 mm2 accepted black / pred skin at [-5.6, -16.8, 83.8]
+   small accepted pieces kept: black 5/9 (153.6/278.8 mm2), white 2/10 (28.0/78.5 mm2), skin 1/2 (59.8/66.4 mm2)
+   edge_accepted_to_pred: median 0.084 mm, 95 % 1.063 mm, within 0.2 mm 75.5 %, 0.4 mm 87.9 %, 0.8 mm 93.5 % (of 1400.8 mm)
+   edge_pred_to_accepted: median 0.07 mm, 95 % 0.591 mm, within 0.2 mm 78.4 %, 0.4 mm 91.4 %, 0.8 mm 97.6 % (of 1449.3 mm)

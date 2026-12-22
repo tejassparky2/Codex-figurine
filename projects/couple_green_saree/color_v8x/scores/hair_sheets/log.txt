@@ -1,0 +1,14 @@
+WARN groom_D.npz:head_1   (D= 8.3mm gl) wig=0.407 rms=0.0241 notches= 9 slivers= 0 specks=  0 spots=12 warn_zones=[back_hair] (2.2s)
+    hairline     : len= 47.6 wig=0.325 maxLW=1.24 rms=0.0213 notches= 2 slivers= 0 specks=  0
+    sideburns    : len=  0.6 wig=0.292 maxLW=0.31 rms=0.0301 notches= 0 slivers= 0 specks=  0
+    brows        : len=  2.1 wig=0.239 maxLW=0.40 rms=0.0269 notches= 0 slivers= 0 specks=  0
+    ear_rims     : len= 12.7 wig=0.286 maxLW=0.85 rms=0.0121 notches= 0 slivers= 0 specks=  0
+  ! back_hair    : len= 52.5 wig=0.518 maxLW=2.11 rms=0.0281 notches= 7 slivers= 0 specks=  0  <- wiggle 0.52 >= 0.35 rad/mm; 7 notches > 0.15 mm
+    glasses_frame: len= 58.1 wig=0.284 maxLW=1.96 rms=0.0301 notches= 5 slivers= 0 specks=  0
+OK   groom.npz:head_1   (D= 8.3mm gl) wig=0.232 rms=0.0163 notches= 0 slivers= 0 specks=  0 spots= 1 warn_zones=[-] (1.1s)
+    hairline     : len= 46.1 wig=0.280 maxLW=1.21 rms=0.0125 notches= 0 slivers= 0 specks=  0
+    brows        : len=  0.6 wig=0.313 maxLW=0.32 rms=0.0242 notches= 0 slivers= 0 specks=  0
+    ear_rims     : len= 12.2 wig=0.164 maxLW=0.51 rms=0.0104 notches= 0 slivers= 0 specks=  0
+    back_hair    : len= 43.4 wig=0.200 maxLW=0.53 rms=0.0206 notches= 0 slivers= 0 specks=  0
+    glasses_frame: len= 65.7 wig=0.130 maxLW=0.76 rms=0.0317 notches= 6 slivers= 3 specks=  0
+HAIR_EDGE WARN: 1/2 head(s) flagged (notches=9, slivers=0, specks=0) [groom_D:head_1]

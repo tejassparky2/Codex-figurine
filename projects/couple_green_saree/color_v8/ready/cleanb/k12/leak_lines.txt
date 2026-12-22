@@ -1,0 +1,24 @@
+  strand   red->black  0.57 0.57 mm2, 1.4 mm long    [16.0, -4.4, 185.8] z186
+  strand   red->black  0.52 0.80 mm2, 2.6 mm long    [16.0, -4.4, 185.2] z185
+  strand   red->black  0.66 0.66 mm2, 2.5 mm long    [15.9, -4.4, 185.0] z185
+  island white->black  0.55                          [19.0, -5.1, 175.3] bride face a+3.2 b-0.1
+  island  gold->skin   0.57                          [17.7, -7.3, 170.3] bride face a+2.0 b-5.2
+  strand  gold->skin   0.57 0.57 mm2, 1.5 mm long    [17.7, -7.3, 170.3] bride face a+2.0 b-5.2
+  strand   red->gold   0.82 0.82 mm2, 2.9 mm long    [-3.4, -2.6, 155.4] z155
+  strand  gold->red    0.55 0.55 mm2, 1.6 mm long    [-4.1, -4.5, 154.1] z154
+  strand  gold->red    0.50 0.74 mm2, 2.0 mm long    [-4.1, -4.6, 153.8] z154
+  strand  gold->red    0.58 1.48 mm2, 5.0 mm long    [-4.3, -5.4, 151.8] z152
+  strand  gold->red    0.60 0.60 mm2, 4.1 mm long    [-4.8, -6.3, 149.6] z150
+  strand  gold->red    1.92 1.92 mm2, 6.7 mm long    [-4.7, -6.6, 149.2] z149
+  strand  gold->red    0.55 0.55 mm2, 1.7 mm long    [-5.1, -7.4, 147.4] z147
+  strand green->gold   1.91 1.90 mm2, 5.8 mm long    [24.8, -7.6, 145.1] z145
+  strand   red->skin   0.51 0.50 mm2, 1.8 mm long    [11.9, -11.8, 143.4] z143
+  strand  gold->skin   0.59 0.59 mm2, 2.3 mm long    [-5.7, -9.2, 143.3] z143
+  strand  gold->green  0.62 0.62 mm2, 4.1 mm long    [17.1, -21.9, 113.5] z113
+  strand green->gold   0.52 0.52 mm2, 1.9 mm long    [16.3, -18.9, 107.3] z107
+  strand  skin->red    0.59 0.59 mm2, 2.2 mm long    [16.4, -16.0, 101.0] z101
+  strand green->red    0.95 0.95 mm2, 4.0 mm long    [37.7, -5.5, 69.6] z70
+  strand   red->green  0.76 0.75 mm2, 4.0 mm long    [16.5, -16.8, 52.4] z52
+  strand  skin->red    0.85 0.85 mm2, 2.9 mm long    [22.4, -8.0, 6.3] z6
+  island  skin->gold   0.55                          [12.6, -13.9, 6.2] z6
+  island  skin->gold   0.51                          [12.6, -13.9, 6.2] z6

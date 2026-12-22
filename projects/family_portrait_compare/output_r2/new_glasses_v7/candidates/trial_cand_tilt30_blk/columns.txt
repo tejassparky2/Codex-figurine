@@ -1,0 +1,45 @@
+215 layers to z 25.88 mm
+first layer: 6 island(s), 1154 mm2 without brim; each: [np.float64(72.9), np.float64(92.1), np.float64(113.9), np.float64(161.1), np.float64(298.1), np.float64(415.5)]
+thin columns (island under 2.0 mm2 for more than 2.0 mm of height): 40
+   x  134.9 y  133.9: from z 0.32, 3.96 mm tall, min section 0.25 mm2, narrow width 0.45 mm, height/width 8.9
+   x  163.9 y  117.2: from z 3.20, 3.96 mm tall, min section 0.61 mm2, narrow width 0.50 mm, height/width 7.9
+   x  180.6 y  141.1: from z 8.48, 3.96 mm tall, min section 0.35 mm2, narrow width 0.50 mm, height/width 7.9
+   x   75.8 y  138.7: from z 0.44, 3.84 mm tall, min section 0.47 mm2, narrow width 0.50 mm, height/width 7.7
+   x   75.7 y  138.7: from z 0.44, 3.72 mm tall, min section 0.47 mm2, narrow width 0.50 mm, height/width 7.4
+   x  113.9 y  133.7: from z 3.44, 3.72 mm tall, min section 0.48 mm2, narrow width 0.51 mm, height/width 7.3
+   x  163.7 y  116.1: from z 3.20, 3.72 mm tall, min section 0.61 mm2, narrow width 0.50 mm, height/width 7.4
+   x  141.0 y  131.5: from z 7.64, 3.60 mm tall, min section 0.51 mm2, narrow width 0.50 mm, height/width 7.2
+   x  114.7 y  116.4: from z 15.20, 3.48 mm tall, min section 0.25 mm2, narrow width 0.36 mm, height/width 9.7
+   x  170.0 y  119.3: from z 7.40, 3.36 mm tall, min section 1.60 mm2, narrow width 0.58 mm, height/width 5.8
+   x  107.2 y  121.7: from z 14.96, 3.36 mm tall, min section 1.43 mm2, narrow width 0.73 mm, height/width 4.6
+   x  114.8 y  116.4: from z 15.20, 3.36 mm tall, min section 0.25 mm2, narrow width 0.36 mm, height/width 9.3
+   x  170.0 y  119.2: from z 7.40, 3.24 mm tall, min section 1.60 mm2, narrow width 0.58 mm, height/width 5.6
+   x  107.5 y  121.7: from z 14.96, 3.24 mm tall, min section 1.43 mm2, narrow width 0.73 mm, height/width 4.5
+   x   82.5 y  129.5: from z 16.64, 3.24 mm tall, min section 0.34 mm2, narrow width 0.50 mm, height/width 6.5
+   x   75.8 y  138.9: from z 0.44, 3.12 mm tall, min section 0.47 mm2, narrow width 0.50 mm, height/width 6.2
+   x  163.5 y  116.0: from z 0.20, 3.00 mm tall, min section 0.33 mm2, narrow width 0.45 mm, height/width 6.7
+   x  164.5 y  117.5: from z 0.20, 3.00 mm tall, min section 1.94 mm2, narrow width 0.50 mm, height/width 6.0
+   x  114.9 y  116.1: from z 15.20, 3.00 mm tall, min section 0.25 mm2, narrow width 0.36 mm, height/width 8.3
+   x  166.4 y  125.3: from z 19.76, 2.88 mm tall, min section 1.35 mm2, narrow width 0.81 mm, height/width 3.6
+   x  139.7 y  128.6: from z 0.44, 2.76 mm tall, min section 0.55 mm2, narrow width 0.50 mm, height/width 5.5
+   x  166.8 y  125.2: from z 19.76, 2.76 mm tall, min section 1.35 mm2, narrow width 0.85 mm, height/width 3.3
+   x  134.7 y  134.3: from z 0.32, 2.64 mm tall, min section 1.67 mm2, narrow width 0.92 mm, height/width 2.9
+   x  138.5 y  137.6: from z 5.72, 2.52 mm tall, min section 0.34 mm2, narrow width 0.45 mm, height/width 5.6
+   x  170.6 y  121.0: from z 0.20, 2.52 mm tall, min section 0.40 mm2, narrow width 0.45 mm, height/width 5.6
+   x  140.3 y  128.2: from z 0.44, 2.52 mm tall, min section 0.55 mm2, narrow width 0.50 mm, height/width 5.0
+   x  164.4 y  116.3: from z 3.20, 2.52 mm tall, min section 0.64 mm2, narrow width 0.50 mm, height/width 5.0
+   x   80.1 y  140.6: from z 10.64, 2.52 mm tall, min section 0.57 mm2, narrow width 0.51 mm, height/width 4.9
+   x   83.9 y  127.3: from z 18.92, 2.52 mm tall, min section 0.48 mm2, narrow width 0.50 mm, height/width 5.0
+   x  140.4 y  128.3: from z 0.44, 2.40 mm tall, min section 0.55 mm2, narrow width 0.50 mm, height/width 4.8
+   x  139.8 y  127.2: from z 0.44, 2.28 mm tall, min section 0.55 mm2, narrow width 0.50 mm, height/width 4.6
+   x  177.9 y  138.9: from z 0.20, 2.28 mm tall, min section 0.57 mm2, narrow width 0.50 mm, height/width 4.6
+   x   80.3 y  140.6: from z 10.64, 2.28 mm tall, min section 0.89 mm2, narrow width 0.51 mm, height/width 4.5
+   x  142.5 y  127.9: from z 13.04, 2.16 mm tall, min section 0.37 mm2, narrow width 0.50 mm, height/width 4.3
+   x   80.8 y  134.8: from z 11.96, 2.16 mm tall, min section 0.69 mm2, narrow width 0.50 mm, height/width 4.3
+   x  177.6 y  138.7: from z 0.20, 2.04 mm tall, min section 0.57 mm2, narrow width 0.50 mm, height/width 4.1
+   x   76.2 y  144.4: from z 8.24, 2.04 mm tall, min section 0.21 mm2, narrow width 0.50 mm, height/width 4.1
+   x   82.8 y  114.7: from z 14.36, 2.04 mm tall, min section 0.22 mm2, narrow width 0.50 mm, height/width 4.1
+   x   85.3 y  123.6: from z 19.76, 2.04 mm tall, min section 0.53 mm2, narrow width 0.64 mm, height/width 3.2
+   x   87.5 y  123.9: from z 19.76, 2.04 mm tall, min section 1.17 mm2, narrow width 0.76 mm, height/width 2.7
+slender columns under 6 mm2 and over 2.0 mm tall, for information: 45; worst height/width 9.7 (3.5 mm tall, 0.36 mm wide, min 0.2 mm2)
+separate islands by height: 0-1 mm: 31, 1-2 mm: 28, 2-3 mm: 25, 3-4 mm: 26, 4-5 mm: 25, 5-6 mm: 24, 6-7 mm: 26, 7-8 mm: 27, 8-9 mm: 29, 9-10 mm: 30, 10-11 mm: 34, 11-12 mm: 34, 12-13 mm: 38, 13-14 mm: 33, 14-15 mm: 34, 15-16 mm: 36, 16-17 mm: 30, 17-18 mm: 24, 18-19 mm: 23, 19-20 mm: 23, 20-21 mm: 20, 21-22 mm: 13, 22-23 mm: 5, 23-24 mm: 4, 24-25 mm: 4, 25-26 mm: 3

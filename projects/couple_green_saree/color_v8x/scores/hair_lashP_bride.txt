@@ -1,0 +1,8 @@
+OK   bride_lash0.425p.npz:head_1   (D= 7.9mm) wig=0.140 rms=0.0180 notches= 0 slivers= 0 specks=  0 spots= 1 warn_zones=[-] (1.3s)
+    hairline     : len= 21.8 wig=0.164 maxLW=0.38 rms=0.0124 notches= 0 slivers= 0 specks=  0
+    sideburns    : len=  3.1 wig=0.011 maxLW=0.15 rms=0.0271 notches= 0 slivers= 0 specks=  0
+    brows        : len= 24.9 wig=0.107 maxLW=0.34 rms=0.0119 notches= 0 slivers= 0 specks=  0
+    ear_rims     : len= 18.6 wig=0.123 maxLW=0.34 rms=0.0128 notches= 0 slivers= 0 specks=  0
+    eye_lash     : len= 12.9 wig=0.055 maxLW=0.25 rms=0.0186 notches= 0 slivers= 0 specks=  0
+    back_hair    : len= 54.6 wig=0.158 maxLW=0.69 rms=0.0225 notches= 0 slivers= 0 specks=  0
+HAIR_EDGE OK: 0/1 head(s) flagged (notches=0, slivers=0, specks=0)

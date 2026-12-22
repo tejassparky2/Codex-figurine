@@ -1,0 +1,7 @@
+football_dad_son r1: coordinator beard pass 2 (sculpted relief strip above the goatee -> black) - EXPORTED
+3MF: projects/football_dad_son/models/parts_r1/football_dad_son-r1-U1.3mf   (turn -15 baked, tilt -45 in the build)
+npz: projects/football_dad_son/color_r1/final/football_dad_son.npz
+fix: s9i_relief.py after s9h_beard.py in final_export.sh: rough front faces (normal deviation > 18 deg vs 0.6 mm mean)
+     connected to the goatee painted black up to the relief top, soul patch zone (|a| < 3, b > -18.7) and lips untouched,
+     C5 csmooth sigma 0.5 on the chin chain.  33.3 mm2 skin -> black.
+render: color_r1/check6/beard_vs_art2.png ; face-frame grid check6/beard_look5.png

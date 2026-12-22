@@ -1,0 +1,7 @@
+WARN groom.npz:head_1   (D= 8.3mm gl) wig=0.244 rms=0.0315 notches=25 slivers= 1 specks=  0 spots=29 warn_zones=[ear_rims,back_hair] (1.6s)
+    hairline     : len= 42.3 wig=0.126 maxLW=0.73 rms=0.0102 notches= 0 slivers= 0 specks=  0
+    brows        : len=  1.1 wig=0.460 maxLW=0.46 rms=0.0074 notches= 0 slivers= 0 specks=  0
+  ! ear_rims     : len= 28.8 wig=0.425 maxLW=1.15 rms=0.0367 notches= 7 slivers= 0 specks=  0  <- wiggle 0.42 >= 0.35 rad/mm; sawtooth rms 0.037 >= 0.036 mm; 7 notches > 0.15 mm
+  ! back_hair    : len= 93.7 wig=0.240 maxLW=0.80 rms=0.0360 notches=18 slivers= 1 specks=  0  <- 18 notches > 0.15 mm
+    glasses_frame: len= 62.8 wig=0.216 maxLW=1.11 rms=0.0343 notches= 7 slivers= 0 specks=  0
+HAIR_EDGE WARN: 1/1 head(s) flagged (notches=25, slivers=1, specks=0) [groom:head_1]

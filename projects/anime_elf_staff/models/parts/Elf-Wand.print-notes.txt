@@ -1,0 +1,7 @@
+Elf / Wand: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 36.51 x 44.09 x 94.46 mm; height on the plate at this tilt 74.1 mm.
+  T1 #EFC13A: Silk Gold
+  T2 #BB1D11: Red
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate FAIL; NOT sliced.

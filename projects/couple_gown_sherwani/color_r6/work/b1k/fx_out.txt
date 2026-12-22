@@ -1,0 +1,44 @@
+PASS   r5.G1 brow inner end                          black 100.0 % of the circle
+PASS   r5.G2 cheek crease line                       black 0.004 mm2 inside the circle
+PASS   r5.G3 temple hairline                         clean
+PASS   r5.G4 ear/hair border                         clean
+PASS   r5.G5 jaw skin dot                            skin 0.000 mm2 inside the circle
+PASS   r5.G6 collar                                  black 0.000 mm2 inside the circle
+PASS   r5.G6 neck                                    skin 0.000 mm2 inside the circle
+PASS   r5.G7 cuff edge                               skin 0.000 mm2 inside the circle
+PASS   r5.G9 fingers                                 purple 0.027 mm2 inside the circle
+PASS   r5.B5 left bangles                            gold 100.0 % of the circle
+PASS   r5.B1 earring top                             gold 0.000 mm2 inside the circle
+PASS   r5.B2 temple skin tongue                      skin 0.000 mm2 inside the circle
+PASS   r5.B1 eye-corner streak                       skin 0.000 mm2 inside the circle
+PASS   r5.B3 necklace pendant                        gold 100.0 % of the circle
+PASS   r5.B4 bodice side                             gold 100.0 % of the circle
+PASS   r5.B6 right bangles                           gold 100.0 % of the circle
+PASS   r5.N1 groom R cheek beard                     black 97.1 % of the circle
+PASS   r5.N2 groom L jaw beard edge                  clean
+PASS   r5.N4 bride L hair gap                        skin 0.000 mm2 inside the circle
+PASS   r5.N5 bride R forearm                         gold 0.000 mm2 inside the circle
+PASS   r5.N6 groom L thumb                           purple 0.000 mm2 inside the circle
+PASS   r5.N7 trouser by L hand                       skin 0.000 mm2 inside the circle
+PASS   r5.S1 groom R temple sliver                   skin 0.000 mm2 inside the circle
+PASS   r5.S2 groom collar tip                        black 0.000 mm2 inside the circle
+PASS   r5.S3 groom neck flap                         black 100.0 % of the circle
+PASS   r5.S4 bride L strap                           gold 100.0 % of the circle
+PASS   r5.S5 jacket flecks                           black 0.000 mm2 inside the circle
+PASS   r5.S6 watch rim                               gold 100.0 % of the circle
+PASS   r5.S7 hem toe                                 black 0.000 mm2 inside the circle
+FAIL   r6.B1 bride R temple/cheek hair edge          skin|black ragged (rms 0.018 mm, wiggle 0.22 rad/mm, 1 fragments over 4.4 mm)
+PASS   r6.B2 bride forehead hairline L               black 100.0 % of the circle
+PASS   r6.B3 bride forehead hairline R / parting     clean
+PASS   r6.B4 bride L cheek / hair edge               clean
+PASS   r6.B5 necklace left                           clean
+PASS   r6.B6 necklace right / strap                  clean
+PASS   r6.G1 groom R side of face by the ear         clean
+PASS   r6.G2 groom L temple hairline                 clean
+PASS   r6.G3 groom L cheek beard edge by the ear     clean
+PASS   r6.G4 groom collar under the beard (his L)    clean
+PASS   r6.G5 clasped hands / groom R fingers         clean
+PASS   r6.G6 jacket below the hands, by the buttons  gold 0.000 mm2 inside the circle
+PASS   r6.G7 watch and L hand                        clean
+PASS   r6.G8 gown hem by the groom's shoe            gold 0.000 mm2 inside the circle
+42 of 43 pass   (load 0.4 s, check 9.4 s)

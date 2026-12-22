@@ -1,0 +1,44 @@
+PASS   r5.G1 brow inner end                          black 100.0 % of the circle
+PASS   r5.G2 cheek crease line                       black 0.000 mm2 inside the circle
+PASS   r5.G3 temple hairline                         clean
+PASS   r5.G4 ear/hair border                         clean
+PASS   r5.G5 jaw skin dot                            skin 0.000 mm2 inside the circle
+PASS   r5.G6 collar                                  black 0.000 mm2 inside the circle
+PASS   r5.G6 neck                                    skin 0.000 mm2 inside the circle
+PASS   r5.G7 cuff edge                               skin 0.000 mm2 inside the circle
+PASS   r5.G9 fingers                                 purple 0.027 mm2 inside the circle
+PASS   r5.B5 left bangles                            gold 100.0 % of the circle
+PASS   r5.B1 earring top                             gold 0.000 mm2 inside the circle
+PASS   r5.B2 temple skin tongue                      skin 0.000 mm2 inside the circle
+PASS   r5.B1 eye-corner streak                       skin 0.015 mm2 inside the circle
+PASS   r5.B3 necklace pendant                        gold 100.0 % of the circle
+PASS   r5.B4 bodice side                             gold 100.0 % of the circle
+PASS   r5.B6 right bangles                           gold 100.0 % of the circle
+PASS   r5.N1 groom R cheek beard                     black 97.1 % of the circle
+PASS   r5.N2 groom L jaw beard edge                  clean
+PASS   r5.N4 bride L hair gap                        skin 0.000 mm2 inside the circle
+PASS   r5.N5 bride R forearm                         gold 0.000 mm2 inside the circle
+PASS   r5.N6 groom L thumb                           purple 0.000 mm2 inside the circle
+PASS   r5.N7 trouser by L hand                       skin 0.000 mm2 inside the circle
+PASS   r5.S1 groom R temple sliver                   skin 0.000 mm2 inside the circle
+PASS   r5.S2 groom collar tip                        black 0.000 mm2 inside the circle
+PASS   r5.S3 groom neck flap                         black 100.0 % of the circle
+PASS   r5.S4 bride L strap                           gold 100.0 % of the circle
+PASS   r5.S5 jacket flecks                           black 0.000 mm2 inside the circle
+PASS   r5.S6 watch rim                               gold 100.0 % of the circle
+PASS   r5.S7 hem toe                                 black 0.000 mm2 inside the circle
+FAIL   r6.B1 bride R temple/cheek hair edge          skin|black ragged (rms 0.031 mm, wiggle 0.64 rad/mm, 7 fragments over 11.3 mm)
+FAIL   r6.B2 bride forehead hairline L               black 0.0 % of the circle
+FAIL   r6.B3 bride forehead hairline R / parting     skin|black ragged (rms 0.044 mm, wiggle 0.27 rad/mm, 0 fragments over 8.0 mm)
+FAIL   r6.B4 bride L cheek / hair edge               2 island(s), 0.07 mm2; skin|black ragged (rms 0.023 mm, wiggle 0.01 rad/mm, 3 fragments over 4.8 mm)
+FAIL   r6.B5 necklace left                           skin|gold ragged (rms 0.033 mm, wiggle 0.16 rad/mm, 18 fragments over 18.4 mm)
+FAIL   r6.B6 necklace right / strap                  skin|gold ragged (rms 0.049 mm, wiggle 0.27 rad/mm, 0 fragments over 7.6 mm)
+FAIL   r6.G1 groom R side of face by the ear         3 island(s), 0.04 mm2; skin|black ragged (rms 0.051 mm, wiggle 0.65 rad/mm, 6 fragments over 12.7 mm)
+FAIL   r6.G2 groom L temple hairline                 skin|black ragged (rms 0.046 mm, wiggle 0.23 rad/mm, 0 fragments over 5.8 mm)
+FAIL   r6.G3 groom L cheek beard edge by the ear     skin|black ragged (rms 0.026 mm, wiggle 0.15 rad/mm, 4 fragments over 10.6 mm)
+FAIL   r6.G4 groom collar under the beard (his L)    black|purple ragged (rms 0.033 mm, wiggle 0.73 rad/mm, 4 fragments over 17.8 mm)
+FAIL   r6.G5 clasped hands / groom R fingers         skin|purple ragged (rms 0.045 mm, wiggle 0.22 rad/mm, 1 fragments over 3.3 mm)
+FAIL   r6.G6 jacket below the hands, by the buttons  gold 0.473 mm2 inside the circle
+FAIL   r6.G7 watch and L hand                        black|gold ragged (rms 0.026 mm, wiggle 0.16 rad/mm, 106 fragments over 24.3 mm)
+FAIL   r6.G8 gown hem by the groom's shoe            gold 0.906 mm2 inside the circle
+29 of 43 pass   (load 0.8 s, check 7.3 s)

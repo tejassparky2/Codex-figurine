@@ -1,0 +1,9 @@
+couple_green_saree-v8strong / groom: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 63.77 x 75.45 x 199.0 mm; height on the plate at this tilt 160.37 mm.
+  T1 #EFC13A: Silk Gold
+  T2 #00B51B: Grass Green -> Black
+  T3 #FFFFFF: Pure White
+  T4 #E6BAA8: Apricot
+  PAUSE at 129.63 mm (layer 811 at 0.16 mm; any height from 127.36 to 131.91 mm): T2 Grass Green -> Black
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

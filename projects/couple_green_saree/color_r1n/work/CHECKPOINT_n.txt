@@ -1,0 +1,4 @@
+checkpoint 01:22: work/bride_n1 (eyes lash-only cut), work/groom_n2 (clay_check flatrelief collar fix). next: groom R temple, bride hairline band, stole
+checkpoint 01:35: finals groom_n = n6 (n5 + stole gold blob), bride_n = n1; n_final.sh running then n_final2.sh (groom reruns)
+01:40 groom_n = n8 (n6 + shoulder/stole-border reverts), bride_n = n1v
+01:45 groom_n = n9 (n8 + ear-rim notch revert, hair_edge OK); bride_n = n1v; restarted finals (n_final4.sh)

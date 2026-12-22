@@ -1,0 +1,9 @@
+saint_tseg2 / cobra: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 105.87 x 65.44 x 150.0 mm; height on the plate at this tilt 118.61 mm.
+  T1 #4C2C21: Dark Brown
+  T2 #0E0E10: Black
+  T3 #F9A800: Orange
+  T4 #FFFFFF: Pure White
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

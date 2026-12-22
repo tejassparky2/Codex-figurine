@@ -1,0 +1,15 @@
+{'status': 'HOLD', 'findings': 14, 'area_mm2': 9.44, 'length_mm': 24.4, 'seconds': 2.5}
+  pink on yellow clay (bare)         at [30.98, -39.97, 86.67]  4.06 x 0.42 mm, 1.693 mm2, turn 45
+  pink on yellow clay (bare)         at [28.45, -47.44, 82.33]  2.52 x 0.47 mm, 1.189 mm2, turn 46
+  cream on pink clay (bare)          at [31.77, -49.65, 86.76]  3.88 x 0.3 mm, 1.159 mm2, turn 40
+  pink on cream clay (bare)          at [36.96, -47.58, 83.33]  0.95 x 1.12 mm, 1.07 mm2, turn 30
+  cream on pink clay (bare)          at [34.64, -49.24, 85.13]  1.44 x 0.72 mm, 1.034 mm2, turn 46
+  black on cream clay (bare)         at [47.36, -42.23, 99.67]  2.71 x 0.27 mm, 0.735 mm2, turn 47
+  cream on pink clay (bare)          at [37.58, -42.73, 82.42]  1.03 x 0.48 mm, 0.501 mm2, turn 61
+  pink on cream clay (spill)         at [28.74, -45.88, 86.82]  1.08 x 0.43 mm, 0.458 mm2, turn 33
+  black on cream clay (bare)         at [44.78, -40.33, 97.49]  1.74 x 0.21 mm, 0.361 mm2, turn 31
+  cream on black clay (spill)        at [34.27, -51.52, 94.24]  0.91 x 0.32 mm, 0.296 mm2, turn 35
+  pink on yellow clay (spill)        at [29.1, -37.2, 84.59]  0.94 x 0.3 mm, 0.285 mm2, turn 32
+  cream on black clay (spill)        at [32.16, -51.12, 87.07]  1.01 x 0.26 mm, 0.263 mm2, turn 22
+  yellow on skin clay (bare)         at [21.9, -38.14, 86.16]  1.28 x 0.2 mm, 0.253 mm2, turn 82
+  pink on cream clay (spill)         at [38.98, -40.63, 82.74]  0.85 x 0.17 mm, 0.145 mm2, turn 29

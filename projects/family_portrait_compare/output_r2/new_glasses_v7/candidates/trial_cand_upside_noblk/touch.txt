@@ -1,0 +1,8 @@
+cand_upside_noblk.3mf (upside): support 51229 mm of line, interface 1732 mm; G-code shift [0.009, 0.07]
+  dad: touching 305.87 mm2: hidden 13.1, rim edge 134.06, VISIBLE 1.83, lens wall 35.47; trapped support in a lens opening 2339.7 mm
+      {'front (visible)': 1.83, 'back of rim (hidden, glued)': 10.46, 'rim outer edge': 134.06, 'lens opening wall': 35.47, 'arm inside (hidden, glued)': 2.65, 'arm outside (seen from the side)': 2.96, 'arm top': 118.44}
+      section at the touches: min 4.47 / median 6.5 mm2; worst touch lens opening wall at worn [-7.1, -2.0, -2.1]: 4.47 mm2, lever 12.2 mm -> breaks at 3.87 N  (ref vox4: 3.04 mm2 -> 2.17 N; ref worst 2.17 N)
+  mom: touching 169.78 mm2: hidden 6.3, rim edge 102.88, VISIBLE 1.2, lens wall 36.29; trapped support in a lens opening 1820.1 mm
+      {'front (visible)': 1.2, 'back of rim (hidden, glued)': 6.05, 'rim outer edge': 102.88, 'lens opening wall': 36.29, 'arm inside (hidden, glued)': 0.25, 'arm outside (seen from the side)': 0.38, 'arm top': 22.74}
+      section at the touches: min 4.32 / median 5.84 mm2; worst touch rim outer edge at worn [-2.7, -0.7, 3.2]: 4.61 mm2, lever 15.3 mm -> breaks at 3.24 N  (ref vox4: 4.45 mm2 -> 3.07 N; ref worst 2.64 N)
+FAIL

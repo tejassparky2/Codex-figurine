@@ -1,0 +1,3 @@
+{'status': 'HOLD', 'findings': 1, 'area_mm2': 0.7, 'length_mm': 1.3, 'seconds': 2.3}
+  black on skin clay (spill)         at [-20.91, -25.32, 128.77]  1.27 x 0.55 mm, 0.703 mm2, turn 22
+repaired mm2 1.36 faces 2251514 -> 2251844

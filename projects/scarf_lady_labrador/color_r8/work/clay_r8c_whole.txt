@@ -1,0 +1,27 @@
+view +0,+0: 9x8 tiles, findings so far 9, 36 s
+view +45,+0: 8x8 tiles, findings so far 19, 65 s
+view -45,+0: 8x8 tiles, findings so far 29, 94 s
+view +90,+0: 7x8 tiles, findings so far 29, 115 s
+view -90,+0: 7x8 tiles, findings so far 31, 133 s
+view +135,+0: 8x8 tiles, findings so far 33, 160 s
+view -135,+0: 8x8 tiles, findings so far 34, 186 s
+view +180,+0: 9x8 tiles, findings so far 35, 229 s
+view +0,+35: 9x8 tiles, findings so far 41, 265 s
+view +0,-35: 9x9 tiles, findings so far 48, 301 s
+{
+ "status": "HOLD",
+ "totals": {
+  "uncoloured": 0.372,
+  "spill": 6.519,
+  "flatrelief": 0,
+  "offcrease": 11.675
+ },
+ "counts": {
+  "uncoloured": 2,
+  "spill": 32,
+  "flatrelief": 0,
+  "offcrease": 9
+ },
+ "circles": []
+}
+exit 2

@@ -1,0 +1,25 @@
+{'status': 'HOLD', 'findings': 24, 'area_mm2': 16.64, 'length_mm': 46.5, 'seconds': 3.8}
+  skin on black clay (bare)          at [-35.75, -39.24, 122.01]  3.36 x 0.5 mm, 1.662 mm2, turn 29
+  black on skin clay (bare)          at [-25.34, -34.88, 124.46]  1.95 x 0.65 mm, 1.266 mm2, turn 41
+  white on black clay (bare)         at [-35.12, -38.3, 121.74]  2.11 x 0.59 mm, 1.253 mm2, turn 61
+  black on skin clay (bare)          at [-25.06, -33.93, 132.54]  2.94 x 0.4 mm, 1.189 mm2, turn 53
+  black on skin clay (bare)          at [-23.33, -29.78, 130.06]  1.4 x 0.77 mm, 1.082 mm2, turn 39
+  black on white clay (bare)         at [-38.77, -39.04, 120.48]  7.05 x 0.14 mm, 1.019 mm2, turn 26
+  black on skin clay (bare)          at [-36.49, -41.62, 133.2]  2.53 x 0.4 mm, 1.009 mm2, turn 66
+  black on skin clay (bare)          at [-22.73, -27.69, 128.24]  2.51 x 0.36 mm, 0.915 mm2, turn 54
+  skin on black clay (bare)          at [-23.57, -19.89, 126.92]  1.62 x 0.53 mm, 0.858 mm2, turn 21
+  skin on black clay (bare)          at [-39.06, -37.94, 120.21]  1.73 x 0.44 mm, 0.76 mm2, turn 36
+  white on skin clay (bare)          at [-34.67, -37.98, 121.18]  3.55 x 0.2 mm, 0.704 mm2, turn 45
+  black on skin clay (spill)         at [-20.91, -25.32, 128.77]  1.27 x 0.55 mm, 0.703 mm2, turn 22
+  blue on black clay (bare)          at [-55.39, -22.14, 105.22]  0.91 x 0.68 mm, 0.618 mm2, turn 30
+  black on skin clay (bare)          at [-43.53, -38.68, 127.28]  2.48 x 0.25 mm, 0.612 mm2, turn 50
+  skin on black clay (bare)          at [-27.12, -36.18, 124.71]  0.93 x 0.63 mm, 0.585 mm2, turn 23
+  blue on black clay (bare)          at [-54.07, -22.43, 105.16]  0.98 x 0.49 mm, 0.486 mm2, turn 74
+  white on black clay (bare)         at [-35.93, -38.28, 120.96]  0.91 x 0.52 mm, 0.478 mm2, turn 44
+  skin on black clay (bare)          at [-22.47, -25.91, 127.86]  1.79 x 0.17 mm, 0.296 mm2, turn 68
+  skin on black clay (bare)          at [-25.77, -35.26, 124.26]  1.08 x 0.22 mm, 0.232 mm2, turn 43
+  skin on white clay (bare)          at [-26.53, -35.57, 124.11]  1.16 x 0.2 mm, 0.232 mm2, turn 52
+  skin on black clay (spill)         at [-46.22, -34.14, 122.22]  1.59 x 0.13 mm, 0.207 mm2, turn 47
+  black on white clay (spill)        at [-24.38, -34.37, 124.91]  0.88 x 0.2 mm, 0.174 mm2, turn 45
+  black on skin clay (spill)         at [-45.54, -28.11, 119.2]  0.87 x 0.2 mm, 0.173 mm2, turn 24
+  skin on black clay (spill)         at [-41.47, -40.45, 129.86]  0.95 x 0.13 mm, 0.126 mm2, turn 39

@@ -1,0 +1,1 @@
+CHECKPOINT 02:08 (10 min): d1 brows (clay relief pad, 19.1/19.9 mm2 vs r1 15.8/14.2) + beard/moustache (clay roughness, 147 mm2, skin->black 60.3) and e2 eyes (clay opening 5.5-5.9 mm wide, OH 1.64 -> iris r 0.952, lash 0.4, lower lash row 0.51/0.56 mm under the lid) done in work/e2.npz; next: back panel, specks, feather rib, renders, checks

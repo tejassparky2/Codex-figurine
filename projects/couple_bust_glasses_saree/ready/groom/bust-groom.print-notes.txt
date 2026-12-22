@@ -1,0 +1,9 @@
+bust / groom: Snapmaker U1, upright (straight). planned at the print tilt.
+Size 90.88 x 91.55 x 130.0 mm; height on the plate at this tilt 130.0 mm.
+  T1 #8D4931: Rust Copper
+  T2 #E6BAA8: Apricot
+  T3 #0E0E10: Black
+  T4 #FFFFFF: Pure White
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

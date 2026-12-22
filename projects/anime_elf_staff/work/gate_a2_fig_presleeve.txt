@@ -1,0 +1,3 @@
+  FAIL #8 label 2 at [-1.3, -1.4, 42.7]: centre line 291.6 mm, joined 29 %, free span 60.0 mm, free section 12.0 mm2, lever 10.77 N  <- free span 60.0 mm > 13.0; joined 29 % < 70 %
+  FAIL #6 label 2 at [4.6, 4.9, 65.1]: centre line 171.0 mm, joined 33 %, free span 39.5 mm, free section 12.0 mm2, lever 10.97 N  <- free span 39.5 mm > 13.0; joined 33 % < 70 %
+  FAIL #10 label 0 at [-12.6, -20.6, 84.7]: centre line 60.0 mm, joined 54 %, free span 27.4 mm, free section 12.0 mm2, lever 0.23 N  <- free span 27.4 mm > 13.0; joined 54 % < 70 %

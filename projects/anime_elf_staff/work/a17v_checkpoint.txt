@@ -1,0 +1,2 @@
+A17v checkpoint 00:35:50: frame a17v_frame.json (moon plane contains axis, arc bottom on axis t 70.9), tools/a17v_blender.py written (lathe + disc stack + elliptical flare loft + exact union + voxel remesh 0.07 + join-zone smooth); first Blender run starting
+A17v checkpoint 2 00:36:52: built; genus 0, 1 body, 0 open edges, fit unchanged, staff 145.50; thin: only horn tips (all <= 2.63 mm from a tip); renders next

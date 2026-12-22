@@ -1,0 +1,6 @@
+lash_shelf work/final_r8j.npz her: shelf 0.29 mm2, skin on it 0.138 mm2
+  front                  skin on the shelf l 0.082 / r 0.0 mm2  PASS
+  front -30              skin on the shelf l 0.133 / r 0.0 mm2  PASS
+  front +30              skin on the shelf l 0.038 / r 0.0 mm2  PASS
+  view 0 (0,-1,0)        skin on the shelf l 0.118 / r 0.0 mm2  PASS
+  => PASS (worst 0.133 mm2, limit 0.15)

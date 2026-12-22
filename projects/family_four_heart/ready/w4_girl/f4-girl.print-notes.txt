@@ -1,0 +1,9 @@
+f4 / girl: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 36.19 x 32.03 x 96.04 mm; height on the plate at this tilt 72.55 mm.
+  T1 #F1B3C0: Pink -> Black
+  T2 #E6BAA8: Apricot
+  T3 #7FB2E5: Light Blue
+  T4 #FFFFFF: Pure White
+  PAUSE at 26.02 mm (layer 163 at 0.16 mm; any height from 17.42 to 34.63 mm): T1 Pink -> Black
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

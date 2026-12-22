@@ -1,0 +1,9 @@
+teal_shirt_bust / teal_shirt_bust_130: Snapmaker U1, tilted -45.0 deg about X, face up. planned at the print tilt.
+Size 101.38 x 67.2 x 130.0 mm; height on the plate at this tilt 119.08 mm.
+  T1 #4B5320: Army Green
+  T2 #0E0E10: Black
+  T3 #C9AE8F: Matte Beige
+  T4 #FFCC33: Yellow -> Pure White
+  PAUSE at 73.37 mm (layer 367 at 0.2 mm; any height from 57.52 to 89.22 mm): T4 Yellow -> Pure White
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

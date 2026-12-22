@@ -1,0 +1,11 @@
+== birthday_dad_three_men: differs 0.93 % (436.5 of 46943.9 mm2; left out 0.0 mm2)
+   colour     accepted mm2   recall  precision   IoU   biggest miss mm2
+   skin           8771.8    99.2     97.5    96.7        0.0
+   black         21896.2    99.2     99.5    98.7        0.0
+   white          7957.0    99.1     99.8    98.9        0.0
+   grey           6885.7    98.4     99.6    98.0       21.8
+   brown          1433.3   100.0     96.3    96.3        0.0
+   gaps >= limit: 1; biggest: 21.8 mm2 accepted grey / pred skin at [8.8, -17.9, 127.3]
+   small accepted pieces kept: grey 0/6 (0.0/57.4 mm2), black 11/15 (373.3/438.1 mm2), white 2/20 (8.8/50.3 mm2)
+   edge_accepted_to_pred: median 0.083 mm, 95 % 5.464 mm, within 0.2 mm 73.9 %, 0.4 mm 82.6 %, 0.8 mm 88.6 % (of 2367.8 mm)
+   edge_pred_to_accepted: median 0.069 mm, 95 % 0.679 mm, within 0.2 mm 79.4 %, 0.4 mm 90.1 %, 0.8 mm 95.8 % (of 2330.9 mm)

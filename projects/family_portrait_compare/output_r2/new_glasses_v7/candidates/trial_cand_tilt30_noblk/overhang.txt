@@ -1,0 +1,29 @@
+215 layers to z 25.88 mm; first layer 1112 mm2 without brim
+unsupported overhang (over 0.5 x 0.42 mm past the layer below): 13 chain(s), 3.5 mm2 summed over height; bridges: 15, longest 0.8 mm
+   z 18.08-18.80 ( 6 layers):   73 deg from vertical, run  2.35 mm, worst layer 0.72 mm,   0.9 mm2 at x 108.53 y 120.74
+   z 13.28-14.00 ( 6 layers):   72 deg from vertical, run  2.18 mm, worst layer 0.38 mm,   0.6 mm2 at x 150.59 y 117.78
+   z 15.32-15.56 ( 2 layers):   71 deg from vertical, run  0.69 mm, worst layer 0.40 mm,   0.5 mm2 at x 167.85 y 119.81
+   z 15.56-15.68 ( 1 layers):   77 deg from vertical, run  0.51 mm, worst layer 0.51 mm,   0.4 mm2 at x 166.42 y 119.47
+   z 21.92-22.04 ( 1 layers):   78 deg from vertical, run  0.56 mm, worst layer 0.56 mm,   0.3 mm2 at x 86.28 y 123.7
+   z 24.68-24.80 ( 1 layers):   81 deg from vertical, run  0.79 mm, worst layer 0.79 mm,   0.2 mm2 at x 90.35 y 119.15
+   z 17.84-17.96 ( 1 layers):   74 deg from vertical, run  0.43 mm, worst layer 0.43 mm,   0.2 mm2 at x 109.43 y 119.98
+   z 19.88-20.00 ( 1 layers):   71 deg from vertical, run  0.35 mm, worst layer 0.35 mm,   0.1 mm2 at x 110.03 y 120.04
+   z  5.96- 6.08 ( 1 layers):   71 deg from vertical, run  0.35 mm, worst layer 0.35 mm,   0.1 mm2 at x 114.29 y 132.19
+   z 15.32-15.44 ( 1 layers):   70 deg from vertical, run  0.32 mm, worst layer 0.32 mm,   0.1 mm2 at x 168.68 y 119.84
+   z 15.32-15.44 ( 1 layers):   67 deg from vertical, run  0.28 mm, worst layer 0.28 mm,   0.1 mm2 at x 169.35 y 120.45
+   z 20.60-20.72 ( 1 layers):   69 deg from vertical, run  0.32 mm, worst layer 0.32 mm,   0.1 mm2 at x 151.07 y 122.29
+stacks standing on the plate: 12; the most slender:
+    6.20 mm tall on    1.2 mm2, narrow width  0.45 mm, height/width 13.78, at x 116.61 y 136.72
+    6.08 mm tall on    0.9 mm2, narrow width  0.45 mm, height/width 13.51, at x 135.68 y 138.77
+   17.48 mm tall on  149.0 mm2, narrow width 10.69 mm, height/width 1.63, at x 175.56 y 133.11
+   15.80 mm tall on   72.2 mm2, narrow width 10.09 mm, height/width 1.57, at x 166.17 y 119.57
+   18.08 mm tall on  249.9 mm2, narrow width 13.08 mm, height/width 1.38, at x 81.33 y 128.21
+   15.80 mm tall on  302.7 mm2, narrow width 15.69 mm, height/width 1.01, at x 142.2 y 127.04
+   18.08 mm tall on  337.8 mm2, narrow width 18.36 mm, height/width 0.98, at x 110.45 y 124.13
+   25.88 mm tall on  524.0 mm2, narrow width 30.90 mm, height/width 0.84, at x 154.99 y 127.74
+islands starting in mid-air: 0
+FAIL: 4 problem(s)
+   - overhang 72 deg from vertical for 6 layers, z 13.28-14.0, 2.18 mm sideways, 0.6 mm2, at x 150.59 y 117.78 (limits 55.0 deg, 1.5 mm)
+   - overhang 73 deg from vertical for 6 layers, z 18.08-18.8, 2.35 mm sideways, 0.9 mm2, at x 108.53 y 120.74 (limits 55.0 deg, 1.5 mm)
+   - stack 6.2 mm tall on 1.2 mm2 of plate (narrow width 0.5 mm) at x 116.61 y 136.72 (limit 25.0 mm2)
+   - stack 6.1 mm tall on 0.9 mm2 of plate (narrow width 0.5 mm) at x 135.68 y 138.77 (limit 25.0 mm2)

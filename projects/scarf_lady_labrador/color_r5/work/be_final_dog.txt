@@ -1,0 +1,4 @@
+{'status': 'HOLD', 'findings': 3, 'area_mm2': 1.44, 'length_mm': 6.5, 'seconds': 2.7}
+  black on cream clay (bare)         at [46.97, -41.97, 99.66]  4.26 x 0.26 mm, 1.104 mm2, turn 47
+  yellow on pink clay (bare)         at [31.92, -37.55, 87.18]  1.14 x 0.17 mm, 0.193 mm2, turn 93
+  pink on yellow clay (bare)         at [30.36, -43.36, 83.08]  1.1 x 0.13 mm, 0.144 mm2, turn 89

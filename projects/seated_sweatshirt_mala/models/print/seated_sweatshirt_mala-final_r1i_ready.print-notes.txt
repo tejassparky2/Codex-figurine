@@ -1,0 +1,9 @@
+seated_sweatshirt_mala / final_r1i_ready: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 112.67 x 89.55 x 130.0 mm; height on the plate at this tilt 141.08 mm.
+  T1 #FFFFFF: Pure White
+  T2 #BB1D11: Red
+  T3 #B79A77: Matte Beige
+  T4 #0E0E10: Black
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

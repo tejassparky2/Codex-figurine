@@ -1,0 +1,26 @@
+view +0,+0: 3x3 tiles, findings so far 2, 4 s
+view +45,+0: 3x3 tiles, findings so far 3, 8 s
+view -45,+0: 3x3 tiles, findings so far 8, 12 s
+view +90,+0: 3x3 tiles, findings so far 10, 15 s
+view -90,+0: 3x3 tiles, findings so far 15, 18 s
+view +135,+0: 3x3 tiles, findings so far 15, 23 s
+view -135,+0: 3x3 tiles, findings so far 17, 26 s
+view +180,+0: 3x3 tiles, findings so far 22, 31 s
+view +0,+35: 3x3 tiles, findings so far 22, 35 s
+view +0,-35: 3x3 tiles, findings so far 25, 39 s
+{
+ "status": "HOLD",
+ "totals": {
+  "uncoloured": 1.179,
+  "spill": 2.0,
+  "flatrelief": 0,
+  "offcrease": 11.125
+ },
+ "counts": {
+  "uncoloured": 4,
+  "spill": 12,
+  "flatrelief": 0,
+  "offcrease": 8
+ },
+ "circles": []
+}

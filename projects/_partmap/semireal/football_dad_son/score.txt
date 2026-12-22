@@ -1,0 +1,11 @@
+== football_dad_son: differs 4.35 % (3167.0 of 72791.1 mm2; left out 193.0 mm2)
+   colour     accepted mm2   recall  precision   IoU   biggest miss mm2
+   skin          16380.7    96.8     95.2    92.3      117.8
+   black          8287.3    99.2     95.9    95.2       20.5
+   white          7739.6    96.7     85.5    83.0       77.4
+   blue          36388.0    97.8     99.9    97.6       58.6
+   orange         3995.4    62.5     78.2    53.2      562.2
+   gaps >= limit: 24; biggest: 562.2 mm2 accepted orange / pred skin at [-44.6, 56.2, 28.4]; 516.5 mm2 accepted orange / pred white at [-42.2, 53.2, 30.3]; 161.6 mm2 accepted orange / pred white at [-63.1, -51.5, 1.2]; 117.8 mm2 accepted skin / pred orange at [27.2, -25.5, 127.1]; 92.0 mm2 accepted skin / pred black at [30.0, -29.4, 147.8]; 77.6 mm2 accepted orange / pred black at [-40.6, -40.7, 72.9]; 77.4 mm2 accepted white / pred skin at [-43.6, 49.7, 10.3]; 71.4 mm2 accepted orange / pred black at [-39.8, -45.7, 81.2]
+   small accepted pieces kept: white 5/9 (35.2/62.1 mm2), orange 9/10 (734.2/738.9 mm2), skin 2/9 (5.0/22.3 mm2), blue 4/13 (157.3/513.1 mm2), black 2/5 (18.3/64.9 mm2)
+   edge_accepted_to_pred: median 0.177 mm, 95 % 3.98 mm, within 0.2 mm 54.0 %, 0.4 mm 74.5 %, 0.8 mm 86.2 % (of 3772.3 mm)
+   edge_pred_to_accepted: median 0.194 mm, 95 % 5.587 mm, within 0.2 mm 50.9 %, 0.4 mm 70.9 %, 0.8 mm 84.1 % (of 4641.9 mm)

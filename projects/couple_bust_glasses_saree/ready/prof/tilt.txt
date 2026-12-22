@@ -1,0 +1,4 @@
+bust-bride: turn 0.0 deg about Z, tilt 0.0 deg about X, face normal now [ 0. -1.  0.], size on plate [ 84.4  98.  117.4] mm, centre (135.5, 136.0)
+infill: gyroid 10%, walls 3
+layers: 0.16 mm for the whole print (preset 0.16mm Standard @Snapmaker U1 (0.4 nozzle))
+wrote projects/couple_bust_glasses_saree/ready/prof/t1.3mf filaments ['#854C83', '#E6BAA8', '#D67842', '#0E0E10'] pauses ['75.22:3', '87.56:1'] (read back: 2 pause(s) OK)

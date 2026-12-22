@@ -1,0 +1,10 @@
+f4 / mom: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 45.74 x 52.25 x 136.88 mm; height on the plate at this tilt 111.91 mm.
+  T1 #FFFFFF: Pure White -> Matte Beige
+  T2 #E6BAA8: Apricot
+  T3 #BB1D11: Red -> Pure White
+  T4 #0E0E10: Black
+  PAUSE at 35.44 mm (layer 222 at 0.16 mm; any height from 19.59 to 51.28 mm): T1 Pure White -> Matte Beige
+  PAUSE at 71.96 mm (layer 450 at 0.16 mm; any height from 57.11 to 86.81 mm): T3 Red -> Pure White
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

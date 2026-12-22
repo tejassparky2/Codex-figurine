@@ -1,0 +1,21 @@
+{'status': 'HOLD', 'findings': 20, 'area_mm2': 7.94, 'length_mm': 29.9, 'seconds': 8.9}
+  black on cream clay (bare)         at [46.97, -41.97, 99.66]  4.26 x 0.25 mm, 1.066 mm2, turn 49
+  grey on blue clay (spill)          at [-32.74, -30.7, 86.86]  1.5 x 0.68 mm, 1.017 mm2, turn 38
+  white on black clay (bare)         at [-34.64, -38.24, 121.71]  1.56 x 0.61 mm, 0.955 mm2, turn 67
+  blue on black clay (bare)          at [-55.39, -22.14, 105.22]  0.91 x 0.68 mm, 0.618 mm2, turn 30
+  yellow on pink clay (bare)         at [30.46, -39.94, 83.66]  0.82 x 0.55 mm, 0.453 mm2, turn 37
+  black on blue clay (bare)          at [-67.35, 6.03, 44.48]  0.83 x 0.51 mm, 0.425 mm2, turn 22
+  skin on black clay (bare)          at [-23.73, -32.88, 125.95]  2.14 x 0.19 mm, 0.413 mm2, turn 21
+  white on skin clay (bare)          at [-34.67, -38.05, 121.15]  3.0 x 0.13 mm, 0.398 mm2, turn 45
+  white on black clay (spill)        at [-35.51, -38.16, 120.68]  0.89 x 0.32 mm, 0.285 mm2, turn 35
+  skin on white clay (bare)          at [-33.7, -37.35, 121.59]  1.64 x 0.17 mm, 0.275 mm2, turn 31
+  skin on black clay (bare)          at [-27.41, -35.62, 124.2]  1.02 x 0.25 mm, 0.259 mm2, turn 82
+  black on cream clay (bare)         at [-55.13, -30.5, 22.41]  1.05 x 0.24 mm, 0.252 mm2, turn 45
+  white on skin clay (bare)          at [-38.51, -37.99, 120.11]  1.81 x 0.13 mm, 0.23 mm2, turn 60
+  black on skin clay (spill)         at [-23.37, -33.04, 125.9]  1.41 x 0.16 mm, 0.222 mm2, turn 41
+  black on skin clay (bare)          at [-39.81, -37.52, 120.47]  1.07 x 0.2 mm, 0.218 mm2, turn 68
+  skin on black clay (spill)         at [-46.22, -34.14, 122.22]  1.59 x 0.13 mm, 0.207 mm2, turn 47
+  black on skin clay (spill)         at [-45.54, -28.11, 119.2]  0.87 x 0.2 mm, 0.173 mm2, turn 24
+  yellow on pink clay (bare)         at [31.81, -37.53, 87.19]  1.07 x 0.16 mm, 0.169 mm2, turn 93
+  black on skin clay (bare)          at [-37.39, -38.47, 120.23]  1.38 x 0.12 mm, 0.165 mm2, turn 81
+  pink on yellow clay (bare)         at [30.36, -43.36, 83.08]  1.1 x 0.13 mm, 0.144 mm2, turn 89

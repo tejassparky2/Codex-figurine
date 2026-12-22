@@ -1,0 +1,9 @@
+birthday_dad / threemen: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 109.04 x 48.04 x 149.21 mm; height on the plate at this tilt 124.96 mm.
+  T1 #0E0E10: Black
+  T2 #8D4931: Rust Copper -> Pure White
+  T3 #8C979D: Simply Silver
+  T4 #E6BAA8: Apricot
+  PAUSE at 39.97 mm (layer 250 at 0.16 mm; any height from 26.04 to 53.9 mm): T2 Rust Copper -> Pure White
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

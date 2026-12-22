@@ -1,0 +1,18 @@
+== cobra-60
+b_cobra-60.3mf: pauses in the file none
+  filament used [g] = 84.04, 110.62, 15.07, 11.13
+  estimated printing time (normal mode) = 17h 33m 50s
+  layers 571, top 91.36 mm, not 0.16 mm after the first: 0
+RESULT: PASS
+== cobra-75
+b_cobra-75.3mf: pauses in the file none
+  filament used [g] = 78.29, 100.52, 9.89, 11.31
+  estimated printing time (normal mode) = 15h 56m 26s
+  layers 394, top 63.04 mm, not 0.16 mm after the first: 0
+RESULT: PASS
+== cobra-90
+b_cobra-90.3mf: pauses in the file none
+  filament used [g] = 59.65, 95.90, 11.31, 11.89
+  estimated printing time (normal mode) = 13h 17m 10s
+  layers 409, top 65.44 mm, not 0.16 mm after the first: 0
+RESULT: PASS

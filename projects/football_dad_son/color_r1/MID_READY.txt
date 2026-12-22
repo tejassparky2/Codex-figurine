@@ -1,0 +1,10 @@
+football_dad_son color_r1 mid-round checkpoint (refreshed 2026-12-08 ~17:45, after the six review fixes + final passes + s9g cuff csmooth)
+coloured npz (before compact / soles / crease cut / export):
+  projects/football_dad_son/color_r1/work/clean.npz   (v, f, l, parent, protect, person; intake frame)
+labels: 0 skin 1 black 2 white 3 blue 4 orange ; person 0 dad, 1 boy ; frame = intake frame (Z up, front -Y, 180 mm)
+chain: run_mid.sh (s5b ball radial shell -> colour_cleanup -> s6b restore protected -> s8 csmooth -> s3c mouth)
+  -> run_tail.sh compact (crease cut with protect dilated 1 mm) -> final_chain.sh (s9 autofix, s9c, s9b, s9d)
+  -> final_export.sh (s9e islands, s9g cuff csmooth, export); FINAL 1,261,848 faces
+FINAL npz (turn -15 baked, soles z - 1.0): projects/football_dad_son/color_r1/final/football_dad_son.npz
+3MF: projects/football_dad_son/models/parts_r1/football_dad_son-r1-U1.3mf
+plan: tilt -45, turn -15, 2 stops: 130.36 (126.52-134.20, T2 white -> black), 144.78 (141.08-148.47, T3 blue -> white)

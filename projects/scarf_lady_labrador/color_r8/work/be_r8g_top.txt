@@ -1,0 +1,2 @@
+{'status': 'HOLD', 'findings': 1, 'area_mm2': 0.92, 'length_mm': 1.4, 'seconds': 2.3}
+  black on skin clay (bare)          at [-41.08, -40.15, 132.41]  1.37 x 0.67 mm, 0.92 mm2, turn 43

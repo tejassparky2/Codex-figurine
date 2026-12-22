@@ -1,0 +1,42 @@
+face order check 0.0000 mm
+pin-hole blockers kept 1118 | new blockers 589873 faces 12578 mm2
+verify saint 0
+Saint-150mm-U1-upright-READY.3mf: pauses in the file [(99.6, 3)]
+  filament used [g] = 58.18, 42.35, 39.65, 13.46
+  estimated printing time (normal mode) = 13h 33m 38s
+  layers 760, top 121.60 mm, not 0.16 mm after the first: 0
+  extruding moves 2,118,022; M600 in the G-code: 1
+  pause T3 asked at 99.60 mm -> M600 on layer Z 99.68 (12 h 31 min into the print)
+  WARN 5 'Potentially lost branch' tree-support warning(s): look at the supports in Orca
+RESULT: PASS
+visible touched mm2: down 396 side 5 up 14 | facing front: down 162 side 2 up 6
+  down  41.1 mm2 at [-24, -8, 64] front 54% labels {0: 41.1}
+  down  33.6 mm2 at [0, -8, 104] front 61% labels {0: 31.9, 1: 1.1, 3: 0.6}
+  down  30.1 mm2 at [-32, 0, 64] front 13% labels {0: 30.1}
+  down  22.2 mm2 at [-40, -32, 8] front 25% labels {2: 22.2}
+  down  19.1 mm2 at [40, -32, 8] front 33% labels {2: 19.1}
+  down  18.3 mm2 at [24, 0, 56] front 1% labels {0: 18.3}
+  down  16.8 mm2 at [-32, -8, 64] front 92% labels {0: 16.8}
+  down  16.0 mm2 at [16, -32, 24] front 47% labels {1: 16.0}
+  down  15.3 mm2 at [0, -32, 32] front 22% labels {1: 15.3}
+  down  15.1 mm2 at [-8, -32, 24] front 63% labels {1: 15.1}
+  side   0.6 mm2 at [-48, -8, 24] front 0% labels {1: 0.6}
+  side   0.6 mm2 at [48, -32, 8] front 68% labels {2: 0.6}
+  side   0.4 mm2 at [48, -8, 24] front 0% labels {1: 0.4}
+  side   0.4 mm2 at [-16, 8, 64] front 0% labels {0: 0.1, 1: 0.3}
+  side   0.4 mm2 at [48, -24, 24] front 5% labels {1: 0.4}
+  side   0.3 mm2 at [40, 8, 64] front 33% labels {1: 0.3}
+  side   0.3 mm2 at [-48, -16, 24] front 0% labels {1: 0.3}
+  side   0.3 mm2 at [24, 0, 56] front 100% labels {0: 0.3}
+  side   0.2 mm2 at [-32, -32, 8] front 100% labels {1: 0.2, 2: 0.0}
+  side   0.2 mm2 at [0, -8, 104] front 100% labels {1: 0.1, 3: 0.2}
+  up     2.8 mm2 at [24, 0, 56] front 0% labels {0: 1.4, 2: 1.3}
+  up     2.2 mm2 at [32, -8, 56] front 0% labels {1: 2.0, 2: 0.2}
+  up     1.9 mm2 at [-16, -32, 24] front 100% labels {1: 1.9}
+  up     1.8 mm2 at [8, -24, 24] front 100% labels {1: 1.8}
+  up     1.4 mm2 at [32, 0, 56] front 0% labels {1: 0.8, 2: 0.6}
+  up     0.7 mm2 at [-40, 0, 32] front 1% labels {1: 0.7}
+  up     0.4 mm2 at [24, -8, 56] front 0% labels {0: 0.1, 2: 0.4}
+  up     0.4 mm2 at [-40, 0, 64] front 99% labels {0: 0.4}
+  up     0.4 mm2 at [40, 8, 32] front 0% labels {1: 0.4}
+  up     0.3 mm2 at [40, 0, 32] front 0% labels {1: 0.3}

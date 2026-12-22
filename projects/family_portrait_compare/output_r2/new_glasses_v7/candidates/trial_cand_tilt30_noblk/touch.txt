@@ -1,0 +1,8 @@
+cand_tilt30_noblk.3mf (tilt30): support 97361 mm of line, interface 450 mm; G-code shift [-0.022, 0.004]
+  dad: touching 43.66 mm2: hidden 20.03, rim edge 9.64, VISIBLE 0.0, lens wall 12.85; trapped support in a lens opening 2719.9 mm
+      {'back of rim (hidden, glued)': 16.51, 'rim outer edge': 9.64, 'lens opening wall': 12.85, 'arm inside (hidden, glued)': 0.82, 'arm outside (seen from the side)': 0.06, 'arm underside': 2.71, 'arm top': 1.07}
+      section at the touches: min 4.35 / median 5.89 mm2; worst touch back of rim (hidden, glued) at worn [-5.5, 2.1, -2.0]: 4.62 mm2, lever 12.1 mm -> breaks at 4.09 N  (ref vox4: 3.64 mm2 -> 2.86 N; ref worst 0.54 N)
+  mom: touching 51.66 mm2: hidden 23.37, rim edge 12.29, VISIBLE 0.0, lens wall 14.36; trapped support in a lens opening 2049.3 mm
+      {'back of rim (hidden, glued)': 17.39, 'rim outer edge': 12.29, 'lens opening wall': 14.36, 'arm outside (seen from the side)': 0.32, 'arm underside': 5.99, 'arm top': 1.32}
+      section at the touches: min 4.42 / median 5.41 mm2; worst touch lens opening wall at worn [-3.0, 2.4, 1.8]: 4.59 mm2, lever 14.2 mm -> breaks at 3.47 N  (ref vox4: 4.43 mm2 -> 3.28 N; ref worst 3.28 N)
+FAIL

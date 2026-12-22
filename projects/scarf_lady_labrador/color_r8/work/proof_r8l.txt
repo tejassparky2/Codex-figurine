@@ -1,0 +1,10 @@
+old vertices moved: 0 (max 0.000000 mm); new vertices 612
+face-feature box (eyes/lids/brows/nose): relabelled 852 faces 0.4968 mm2; split 586 faces 0.2984 mm2
+below v=-1 (mouth/ears/body): relabelled 0 faces 0.0000 mm2; split 0 faces 0.0000 mm2
+rest (hairline): relabelled 0 faces 0.0000 mm2; split 0 faces 0.0000 mm2
+changed faces span: u -6.72..-5.76  v -0.74..0.48
+face box bins (u, v, mm2, world xyz):
+   -7 0 0.397 [-38.23 -39.07 120.73]
+   -7 -1 0.344 [-38.15 -38.37 120.58]
+   -6 0 0.045 [-37.72 -38.7  120.98]
+   -6 -1 0.009 [-37.54 -38.3  120.41]

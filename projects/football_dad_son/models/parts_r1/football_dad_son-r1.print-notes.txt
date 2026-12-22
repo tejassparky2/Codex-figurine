@@ -1,0 +1,11 @@
+football_dad_son-r1 / football_dad_son: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 151.53 x 113.4 x 179.0 mm; height on the plate at this tilt 185.29 mm.
+  T1 #F9A800: Orange
+  T2 #FFFFFF: Pure White -> Black
+  T3 #01387B: Royal Blue -> Pure White
+  T4 #E6BAA8: Apricot
+  PAUSE at 130.36 mm (layer 815 at 0.16 mm; any height from 126.52 to 134.2 mm): T2 Pure White -> Black
+  PAUSE at 144.78 mm (layer 905 at 0.16 mm; any height from 141.08 to 148.47 mm): T3 Royal Blue -> Pure White
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.
+NOTE: the -15 deg turn about Z (pause plan) is BAKED into the mesh; place the file as is, tilt -45 about X is in the build transform. Plan: color_r1/final_plan.json + PLAN.md.

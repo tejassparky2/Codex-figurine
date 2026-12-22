@@ -1,0 +1,3 @@
+sam2   oracle: masks/view 25, covered 93.0 % of the figure pixels, right where covered 95.7 %, right of all figure pixels 89.0 %
+sam3   oracle: masks/view 30, covered 98.6 % of the figure pixels, right where covered 95.9 %, right of all figure pixels 94.5 %
+sam3   names : masks/view 30, covered 98.6 % of the figure pixels, right where covered 97.3 %, right of all figure pixels 95.9 %

@@ -1,0 +1,9 @@
+white_tee_jeans / white_tee_jeans_130: Snapmaker U1, tilted -45.0 deg about X, face up. planned at the print tilt.
+Size 47.14 x 50.5 x 130.0 mm; height on the plate at this tilt 109.35 mm.
+  T1 #FFFFFF: Pure White
+  T2 #01387B: Royal Blue
+  T3 #E6BAA8: Apricot
+  T4 #0E0E10: Black
+  No pauses.
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.

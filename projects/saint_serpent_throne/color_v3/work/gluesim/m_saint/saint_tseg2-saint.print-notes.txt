@@ -1,0 +1,9 @@
+saint_tseg2 / saint: Snapmaker U1, turn 0 deg about Z, tilt -45.0 deg about X. planned at the print tilt.
+Size 99.82 x 49.32 x 121.69 mm; height on the plate at this tilt 76.65 mm.
+  T1 #F9A800: Orange
+  T2 #8D4931: Rust Copper
+  T3 #BB1D11: Red -> Black
+  T4 #FFFFFF: Pure White
+  PAUSE at 63.4 mm (layer 397 at 0.16 mm; any height from 55.75 to 71.04 mm): T3 Red -> Black
+Hand-painting: 0 mm2.
+Checks run: export_paint swap check; print_gate not run (--no-gate); NOT sliced.
