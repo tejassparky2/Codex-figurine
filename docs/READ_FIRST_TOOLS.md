@@ -21,6 +21,10 @@ step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured spee
 |---|---|
 | "uncoloured edges" / bare strip at a fold | `scripts/qa/bare_edge.py --bare --sheet` on EVERY head EVERY round, `--fix` or `color_r1/tools/bare_apply.py`; hair tips, brow ends: `projects/birthday_dad_three_men/ready/c1_trace.py` |
 | **any marked spot** (owner circle, or a fault from `auto_review.py`) | `scripts/qa/spot_fix.py sheet` (close-ups with a ruler, hidden spots left out) -> picks.json with 3-6 points "this pixel is this colour" -> `spot_fix.py apply` (border goes into the fold, before / after sheet, 5 s). In a finished print file: `scripts/patch3mf.py` |
+| a new model's BODY | `scripts/auto/tex_cut.py IN OUT colours.json` (17-19 s), then `scripts/qa/pieces.py` for stray patches |
+| a WHOLE PART in the wrong colour (ear, cuff, shoe heel) | `spot_fix.py sheet`, 3-7 points per colour, `apply --keep 0.002 --pin .25-.7` |
+| designed EYES (both styles) | `scripts/auto/eye_cut.py` (coordinates read off a spot_fix sheet); lash comb first with `scripts/auto/lash_membrane.py` |
+| a small part before it goes to a printer | `scripts/qa/first_layer.py plate_1.gcode`: is the brim really drawn, what holds the part |
 | what bare_edge leaves; a tooth / lash corner / cuff half coloured | `scripts/fold_pick.py` (pick 2 colours on a zoom picture, border = the sculpted fold) |
 | "pupils same size" | `projects/scarf_lady_labrador/split8/h_iris.py` + `eyes.py`: one circle, ONE face direction for both eyes, then measure width x height |
 | small leaks nobody listed; colour edge on flat clay | `projects/scarf_lady_labrador/color_v8/tools/v32_islands.py MESH --sheet` (every small one-colour island) + `projects/scarf_lady_labrador/color_v8/tools/v31_flatedge.py MESH OUT --min 0.6` (target 0); EVERY round (2026-12-22: ~20 real leaks the others missed) |

@@ -120,3 +120,4 @@
 - [New orders: pull from website](pull-new-orders-from-website.md) — owner 2026-12-22: scripts/pull_orders.py for size, base text and render of every new order; never ask him; flag ship date on or after the need date
 - [U1 "downloading" stuck](cloud-stuck-send-over-wifi.md) — Snapmaker cloud slow: restart, or copy the G-code over Wi-Fi (match_loaded.py, print=false); he starts it (2026-12-22)
 - [Opus 5.6 measured](opus-5-6-measured.md) — stricter reviewer, found 5 real bugs in our print scripts; marked spots: scripts/qa/spot_fix.py with named colours, never blind; new models: model_look.py first (docs/OPUS_5_6.md)
+- [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22 "arms not sticking": print small glued parts on their hidden side; scripts/qa/first_layer.py must show a drawn brim before sending

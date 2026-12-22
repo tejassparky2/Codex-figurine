@@ -1,0 +1,1 @@
+skin=#DEA485,black=#0E0E10,white=#FFFFFF,brown=#8D4931,blue=#01387B

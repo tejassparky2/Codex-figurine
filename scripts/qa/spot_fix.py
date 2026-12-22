@@ -70,11 +70,11 @@ def sheets(P, out, stem):
 def sheet(a):
     z, names, hx, C = load(a.mesh, a.pal); out = Path(a.dir); out.mkdir(parents=True, exist_ok=True); K, P, meta = {}, [], {}
     for n, at, half in spots(a):
-        s, y, e = max((C.seen(at, y, e) * (1 - .002 * abs(e)), y, e) for y in range(-180, 180, 15) for e in (-20, 0, 20, 40))
+        s, y, e = max((C.seen(at, y, e) * (1 - .002 * abs(e)), y, e) for y in ([a.yaw] if a.yaw is not None else range(-180, 180, 15)) for e in ([a.elev] if a.elev is not None else (-20, 0, 20, 40)))
         if s < a.min_seen: print(f"{n:12s} hidden (seen {s:.2f}): left out"); continue
         im, i, p = panel(C, at, half, y, e, hx); cl, *_ = panel(C, at, half, y, e, hx, True); here = np.unique(C.L[i[i >= 0]])
         P.append((ruler(im, f"{n}  yaw {y} elev {e}"), ruler(cl, f"{2 * half:.0f} mm"))); K[n + "_p"] = p.astype(np.float32); K[n + "_i"] = i.astype(np.int32); meta[n] = dict(at=list(map(float, at)), half=half, yaw=y, elev=e)
-        print(f"{n:12s} yaw {y:4d} elev {e:3d} seen {s:.2f}  colours: {', '.join(names[k] for k in here)}")
+        print(f"{n:12s} yaw {y:4.0f} elev {e:3.0f} seen {s:.2f}  colours: {', '.join(names[k] for k in here)}")
     np.savez_compressed(out / "points.npz", **K); (out / "views.json").write_text(json.dumps(meta, indent=1)); (out / "picks_example.json").write_text(json.dumps({n: {"skin": [[270, 270]]} for n in list(meta)[:1]}))
     print("\n".join(sheets(P, out, "spots")))
 
@@ -104,7 +104,7 @@ def apply(a):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = ap.add_subparsers(dest="cmd", required=True)
-    p = s.add_parser("sheet"); p.add_argument("mesh"); p.add_argument("dir"); p.add_argument("--pal", required=True); p.add_argument("--candidates"); p.add_argument("--answers"); p.add_argument("--at", action="append", default=[]); p.add_argument("--sure", type=int, default=2); p.add_argument("--min-seen", type=float, default=.08)
+    p = s.add_parser("sheet"); p.add_argument("mesh"); p.add_argument("dir"); p.add_argument("--pal", required=True); p.add_argument("--candidates"); p.add_argument("--answers"); p.add_argument("--at", action="append", default=[]); p.add_argument("--sure", type=int, default=2); p.add_argument("--min-seen", type=float, default=.08); p.add_argument("--yaw", type=float, help="fixed direction instead of the best one"); p.add_argument("--elev", type=float)
     p = s.add_parser("apply"); p.add_argument("mesh"); p.add_argument("dir"); p.add_argument("out"); p.add_argument("--pal", required=True); p.add_argument("--picks"); p.add_argument("--keep", type=float, default=.3); p.add_argument("--pin", type=float, default=.15)
     a = ap.parse_args(argv); (sheet if a.cmd == "sheet" else apply)(a)
 

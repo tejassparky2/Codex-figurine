@@ -866,3 +866,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-22 ~19:50 owner: "Yes and also make new orders models" (= paint fixes into the 3 print files; picture fixes + Tripo credits for orders 52 and 53) -> done, 140 credits.
 - 2026-12-22 ~19:55 owner: "Also see if opus 5.6 can help us improve advanced our codes tools pipeline more anthropic says it's more good in code intelegence and 3d models (important)" -> docs/OPUS_5_6.md.
 - 2026-12-22 ~20:05 owner: "Send next a1 print the base of camera man printed"; "started" (boy's arm on the A1).
+- 2026-12-22 ~20:35 owner: "Yes start coloring" (orders 52 and 53) -> both coloured, pictures sent ~21:15 and ~21:25, wait for his OK.
+- 2026-12-22 ~20:40 owner: "What next goes in u1 print" -> Krishna v7.  Then a video link (Instagram reel, a maker's support settings): read frame by frame: tree organic, 25 deg, on build plate only, top interface layers 2 -> 5, pattern rectilinear, 0.16 mm. Ours: same tree, 30 deg, 2 layers at 0.3. Not changed; only told him.
+- 2026-12-22 ~20:50 owner: "Arms getting failed and not sticking" + photo -> new lying file sent and published (family-4/boy-arm; the website still says printed).

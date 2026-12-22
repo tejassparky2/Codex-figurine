@@ -42,3 +42,6 @@ Tests: `scripts/selftest_ready.py` 17 / 17 (the old scripts fail 8 of 14), `self
 1. Before pictures go to the owner: `auto_review.py MESH OUT --pal JOB.yaml --top 40` (14 s on a 0.7 M-face figure), look at every sheet, then look at each
    suspicious spot from normal angles (yaw all round, elev -20..40) before calling it a fault: most hits sit in deep folds.
 2. The session does the work itself; Fable only if the owner asks.
+
+## First two models made with the new steps (2026-12-22 evening)
+Saint (order 52, semi-real) and hugging couple (order 53, Pixar): body colours in 17-19 s with `tex_cut.py`, then named points for what the texture had wrong, eyes with `eye_cut.py`, checks side by side. Both have pictures the same evening as the Tripo model; nothing hand-traced. Judged by the owner: not yet.
