@@ -54,3 +54,6 @@ Against v3: `flush=0,200,600,900,0,2500,900,250,0` (more purge before the see-th
 | A1 | 17 h 01 | 10 h 39 + 1 h 39 + 3 h 43 (with hands) = 16 h 01 |
 | U1 | 11 h 15 (118 head changes) | 9 h 10 + 1 h 31 + 1 h 23 = 12 h 04, hands not included |
 Splitting saves 1 h on the A1 and nothing on the U1: the red body is most of the time, and a colour change costs about 3 min on the A1, seconds on the U1. `print/split3.py` = the test split (0.2 mm gaps, parts slide in from the front, checked). `a1_volumes_project.py ... slicer=orca centre=135` with a U1 READY file as template slices the same bodies for the U1 (all bodies in one group when `low=` is used: the prime tower needs one layer plan).
+
+### Do the hands fit? (2026-12-23 02:55, `print/hands_fit.py`, on the A1's own lines of v4)
+Pin 3.61 mm, pocket 3.88-3.90 mm = about 0.14 mm a side; pin 1.7 mm high, pocket 2.0 mm deep; free way in from the front; both posts 100 % hidden and at the same height as the hub. The square pin takes the hands in 4 positions (I had told him "only one way": wrong). Right one: long hand to the 2 o'clock mark, both posts covered. Next time: a keyed pin.
