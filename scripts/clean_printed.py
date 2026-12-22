@@ -48,7 +48,7 @@ for j in jobs:
         if not packed and ext not in HEAVY: S["stay"] += s; continue
         base = n[:-len(".packed.json")] if packed else n
         if n in listed or base in ref or any(base.startswith(r + "/") for r in ref if r.count("/") >= 3 and not Path(r).suffix and Path(r).is_dir()): keep["named by a tool or the print list"] += s; S["stay"] += s; continue
-        if ext == ".3mf" and p.parent.name.startswith("print_ready") and "READY" in p.name.upper(): keep["last print files"] += s; S["stay"] += s; continue
+        if ext == ".3mf" and (p.parent.name.startswith("print_ready") or (s < 6e6 and (p.name.endswith("-A1.3mf") or "READY" in p.name.upper())) or "owner_painted" in n): keep["last print files"] += s; S["stay"] += s; continue     # small glued parts and bases too (2026-12-23: 69 of them were still on the first list)
         files.append({"p": n, "s": s}); S["go"] += s
         if packed: S["packed"] += 1
     per[j] = S
