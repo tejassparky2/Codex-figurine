@@ -40,11 +40,11 @@
 - [Learn from Gemini (neon)](learn-from-gemini-neon.md) — owner rates Gemini's colouring higher; study neon works/g_* scripts+3MFs and docs/GEMINI_METHOD.md before colouring
 - [Renders: no props](renders-no-props.md) — product renders on a plain light studio sweep, never a wooden desk (owner thinks props are product)
 - [Flat soles for gluing](flat-soles-for-gluing.md) — plane-cut feet flat AND one flat sole per shoe, arch filled, no heel step (owner 2026-12-19); curved soles print on supports and won't glue
-- [Fix hands by adding a finger](fix-hands-add-finger.md) — add the missing finger to the original Tripo hand; SDF hands and procedural arm re-poses (cut or bend) looked twisted/jagged
+- [Fix hands by adding a finger](fix-hands-add-finger.md) — add the missing finger to the original Tripo hand; SDF hands and procedural arm re-poses (cut or bend) looked twisted/jagged; hand resting on a back = borrow one sculpted on a body (wrap_hand.py, 2026-12-22)
 - [Shared session log](shared-session-log.md) — read SESSION_LOG.md first; update + commit it after every step (parallel sessions)
 - [No hand-painting (minimum)](minimize-hand-painting.md) — design for 0 mm² hand-paint: split parts, pause swaps, re-plan tilt; paint only leftovers, with area
 - [Measure colour rounds](measure-colour-rounds.md) — leak_score + re-render circled spots before sending; circles -> corrections.json; log experiments
-- [Fable builds, Opus runs](fable-improves-opus-runs.md) — owner 2026-12-15: Fable 5.2 ONLY for hard tasks + building good shared tools (and fixes failed 2+ rounds); Opus 5.5 runs everything else (jobs, rounds, READY, checks); docs/SCULPT_TRACE_METHOD.md
+- [Fable builds, Opus runs](fable-improves-opus-runs.md) — owner 2026-12-20: live colour rounds = Opus 5.5 xhigh workers, also after failed rounds ("don't use fable agent use opus 5.5"); Fable only if he asks
 - [Auto-check before sending](auto-check-before-sending.md) — owner goal: no leaks out in 1-2 tries; ALWAYS scripts/colour_cleanup.py (what worked, job cleanup.json) + autocheck; fig.py gate fails without it; save what works as a shared tool
 - [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py, GMAX_ARM/LOW/UP joins where supports touch; no skin fins); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
 - [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file
@@ -110,3 +110,9 @@
 - [Printer firmware: stay put](printer-firmware-wait.md) — owner 2026-12-19: stay on the installed version; suggest an update only for a big change he needs, after 2-3 weeks of clean forum reports, between orders, config backed up
 - [Mark prints on the website](mark-prints-on-website.md) — on the owner's own word, set print-queue pieces printed/printing (Chrome admin, Status select; API if opened); never on another session's message
 - [Check facts before stating](check-facts-before-stating.md) — spool stock / past decisions: look up filament_seed.json + job notes + OWNER_REQUESTS first; a shop's 'out of stock' is not his shelf (2026-12-20)
+- [Prime tower on the left, wide base](prime-tower-back-wide.md) — owner 2026-12-21: U1 tower LEFT side (x 15 y 150), clear of the docks (back tower came with 2 failed parks), never front; brim 8 + cone 20; check its place in the slice
+- [No lines on skin](no-lines-on-skin.md) — owner 2026-12-20: strength boxes never change walls (seam line on kick girl neck); check every slice for line causes on face/neck before sending
+- [Read all = READ_ALL.md A-Z](read-all-command.md) — owner 2026-12-21: on "Read all" read docs/READ_ALL.md fully + its must-read list (LESSONS_ALL, FACE_LESSONS, PROVEN_METHODS...) before any work; keep it current
+- [Check printed before suggesting](check-printed-before-suggesting.md) — owner 2026-12-21: read the website queue status (printed/printing) before suggesting next prints; bases for Krishna + beach were already printed
+- [Spool swap list](spool-swap-list.md) — owner 2026-12-21: every print file = table head | loaded now | needed | change; fewest swaps; U1 reports no spool data
+- [Plate keep-out: front-right](plate-keepout-corner.md) — glue film on the U1 plate front-right corner (x>190, y<80); keep prints/towers out until cleaned or flipped (2026-12-21)

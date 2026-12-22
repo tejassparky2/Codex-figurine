@@ -62,12 +62,10 @@ def finish(D, solid, name, g, open_r=.42):
     if vol < 0: f = f[:, ::-1]
     np.savez(O / f'{name}.npz', v=v.astype(np.float32), f=f.astype(np.int32), l=np.zeros(len(f), np.uint8)); print(name, 'mm3 %.0f' % abs(vol), 'size', np.ptp(v, 0).round(1), 'faces', len(f), 'thickest %.1f' % (2 * G * nd.distance_transform_edt(o2).max()))
 def boy():
-    """his forearm: a hollow end that grips the stub like a connector (open only where dad's body is), a smooth arm, and his OWN other hand mirrored
-    (owner 2026-12-22: the open hand copied from dad's was "worst", reverted to this one)"""
-    import own_hand as H; V, F, L = PARTS['boy']; C = V[F].mean(1); near = ((C > [-58, -18, 33]) & (C < [-40, 0, 62])).all(1); arm = (L == 0) | ((L == 1) & (C[:, 0] < -43)); h = H.Hand(V, F, arm, near, (-56, -42, -16, -3, 34.5, 58), PRM['view'], True, PRM['c0'])
-    g = Grid((-37, -3, 3, 27, 55, 79)); Q = g.pts(); _, ys, back = H.cloth(g, *PARTS['dad'][:2]); h.seat(PRM['E'], PRM['tilt'], back, PRM['height'], PRM['rng']); Hf, zd = h.field(Q, ys, PRM['hmin'], np.where((Q[:, 0, :, 0] > PRM['tip'][0]) & (Q[:, 0, :, 2] > PRM['tip'][1]), .82, .6), tipz=PRM['tipz']); a0, a1 = PRM['wz']
-    (w1, r1), (w2, r2), (w3, r3) = h.at(a1), h.at((a0 + a1) / 2), h.at(a0 - .6); print('wrist', np.round(w1, 1), round(r1, 2), np.round(w3, 1), round(r3, 2))
-    T = tube(Q, PRM['path'] + [w1, w2, w3], PRM['rad'] + [r1, r2, r3]); D = np.where(zd > a1, T, loft(Hf, T, zd, a0, a1)); D = soften(soften(D, Q, w1, *PRM['soft']), Q, w1, *PRM['soft']); st = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); wt = (st(zd, 42.4, 45.2) * st(Q[..., 0], -29, -25)).astype(D.dtype)
+    """his forearm: a hollow end that grips the stub like a connector (open only where dad's body is), a smooth arm, and the sculpted hand of wrap_hand.py mirrored
+    (owner 2026-12-22: the open hand copied from dad's was "worst", his own fist laid flat looked "like frog")"""
+    import own_hand as H, wrap_hand as W; g = Grid((-37, -3, 3, 27, 55, 79)); Q = g.pts(); _, ys, back = H.cloth(g, *PARTS['dad'][:2]); w = W.Wrap(*PRM['hand']); Hf, zd = w.field(Q, ys, thick=PRM['thick']); a0, a1 = PRM['wz']
+    w3, r3 = w.at(Q, Hf, zd, a0); print('wrist', np.round(w3, 1), round(r3, 2)); T = tube(Q, PRM['path'] + [w3], PRM['rad'] + [r3]); D = np.where(zd > a1, T, loft(Hf, T, zd, a0, a1)); st = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); wt = (st(zd, *PRM['skin']) * st(Q[..., 0], -29, -25)).astype(D.dtype)
     for sig in (9, 7): D = D * (1 - wt) + nd.gaussian_filter(D, sig) * wt
     D = np.maximum(D, PRM['yend'] - Q[..., 1])
     solid = np.zeros(g.shape, bool)
@@ -77,7 +75,7 @@ def mom():
     g = Grid((-2, 24, 8, 34, 62, 90)); Q = g.pts(); solid = np.zeros(g.shape, bool)
     for n in ('mom', 'dad'): solid |= g.inside(*PARTS[n][:2])
     finish(tube(Q, PRM['mpath'], PRM['mrad']), solid, 'mom_elbow', g)
-PRM = dict(tipz=37.4, tip=(-12.2, 66.4), c0=[-49.5, -9.7, 42.], view=8, E=(-13.6, 65.8), tilt=-6., height=([35.5, 37, 40, 43, 46], [1.4, 2.2, 2.8, 3.6, 4.4]), rng=(35.5, 45), hmin=1.0, wz=(43.8, 46.4), soft=(2.8, 9), yend=6.2, path=[(-31.0, 7.6, 67.1), (-30.0, 12.1, 65.8), (-26.8, 16.8, 64.4), (-22.0, 18.0, 64.6)], rad=[4.35, 4.25, 3.6, 3.15],
+PRM = dict(hand=((-13.2, 65.4), 20., .62, True, (-6., 57.5), 1.1), thick=.5, wz=(14., 18.5), skin=(13.5, 17.), yend=6.2, path=[(-31.0, 7.6, 67.1), (-30.0, 12.1, 65.8), (-26.8, 16.8, 64.4), (-22.0, 18.2, 64.9)], rad=[4.35, 4.25, 3.6, 3.15],
            mpath=[(7.2, 23.5, 80.), (10.8, 25., 76.8), (15.5, 23.9, 73.2), (14.7, 19.8, 70.6)], mrad=[4.8, 4.85, 4.95, 4.2])
 if __name__ == '__main__':
     w = sys.argv[1:] or ['boy', 'mom']; [globals()[k]() for k in w]

@@ -35,3 +35,8 @@ What fixed it in v7:
   - keep the original;
   - transplant a sculpted donor part (Tripo Free Retry costs 0 credits, a single-figure run about 60);
   - regenerate.
+
+**A hand resting on somebody's back, shoulder or waist (owner 2026-12-22, family of 4: "it looks like frog").**
+- Five rounds failed: open hand copied from dad, her own fist laid flat, then smoothing it.
+- What worked: a hand Tripo had SCULPTED LYING ON A BODY in another of our models (beach couple, his hand on her waist), unrolled and laid on the new back with `projects/family_four_heart/arms_fix/wrap_hand.py` (mirror for a left hand, size factor). No credits.
+- Look through our own GLBs for such a hand first; he allows Tripo when we have none.

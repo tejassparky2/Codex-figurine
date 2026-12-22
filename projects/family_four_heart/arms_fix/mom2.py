@@ -69,25 +69,22 @@ def upper_faces():
     return m & (c[F[:, 0]] == c[f[np.argmin(np.linalg.norm(C[m] - [6.4, 27, 82], axis=1)), 0]])
 def new_arm():
     """her OWN sculpted hand turned round dad's back (owner 2026-12-22: "Even mom's same like this"; the open hand copied from dad's was refused)"""
-    import own_hand as H; m = arm_faces(); C = V[F].mean(1); near = ((C > [0, 0, 42]) & (C < [20, 24, 70])).all(1); h = H.Hand(V, F, m, near, PRM['donor'], PRM['view'], False, PRM['c0'])
-    g = A.Grid(PRM['box']); Q = g.pts(); dadi, ys, back = H.cloth(g, *A.PARTS['dad'][:2]); h.seat(PRM['E'], PRM['tilt'], back, PRM['height'], PRM['rng']); Hf, zd = h.field(Q, ys, PRM['hmin'], rnd=.95, edge=1.6, tipz=PRM['tipz']); a0, a1 = PRM['wz']
-    (w1, r1), (w2, r2), (w3, r3) = h.at(a1), h.at((a0 + a1) / 2), h.at(a0 - .6); print('wrist', np.round(w1, 1), round(r1, 2), np.round(w3, 1), round(r3, 2))
-    e = np.array(PRM['path'][-1]); re = PRM['rad'][-1]; w1, w2 = (tuple(e + (np.array(w3) - e) * k) for k in (.4, .7)); r1, r2 = (re + (r3 - re) * k for k in (.4, .7))     # straight run into the hand, no dip at the wrist
-    T = A.tube(Q, PRM['path'] + [w1, w2, w3], PRM['rad'] + [r1, r2, r3]); D = np.where(zd > a1, T, A.loft(Hf, T, zd, a0, a1)); D = A.soften(A.soften(D, Q, PRM['path'][-1], 3., 8.), Q, w2, *PRM['soft'])
+    import own_hand as H, wrap_hand as W; g = A.Grid(PRM['box']); Q = g.pts(); dadi, ys, back = H.cloth(g, *A.PARTS['dad'][:2]); w = W.Wrap(*PRM['hand']); Hf, zd = w.field(Q, ys, thick=PRM['thick']); a0, a1 = PRM['wz']
+    (w1, r1), (w3, r3) = w.at(Q, Hf, zd, a1), w.at(Q, Hf, zd, a0); print('wrist', np.round(w3, 1), round(r3, 2), 'forearm', np.round(w1, 1), round(r1, 2)); w2 = PRM['path'][-1]
+    T = A.tube(Q, PRM['path'] + [w3], PRM['rad'] + [r3]); D = np.where(zd > a1, T, A.loft(Hf, T, zd, a0, a1)); far = zd > a1 + 8; D = np.where(far, T, D)
     # her own upper arm runs over into the new arm above the elbow (its lumpy end is gone)
-    o = g.inside(V, F); C = V[F].mean(1); um = upper_faces(); near = np.linalg.norm(C - [7, 20, 83], axis=1) < 14; od = np.zeros_like(o); od[o] = um[near][cKDTree(C[near]).query(Q[o], workers=-1)[1]]; U = nd.gaussian_filter(A.exact(A.sdf(od), Q, V, F, um & near), 1.); s = (Q - AX0) @ AXU
+    o = g.inside(V, F); C = V[F].mean(1); um = upper_faces(); near = np.linalg.norm(C - [7, 20, 83], axis=1) < 14; od = np.zeros_like(o); od[o] = um[near][cKDTree(C[near]).query(Q[o], workers=-1)[1]]; U = nd.gaussian_filter(A.exact(A.sdf(od), Q, V, F, um & near), 1.); s = (Q - AX0) @ AXU + np.clip(-Q[..., 0], 0, 9)     # only the upper arm: without the last term this step reached the hand and ate the thumb
     s0, s1 = PRM['up']; D = np.where(s < s1, A.loft(U, D, s, s0, s1) + np.interp(s, [4.8, 7., 8.6, 11.], [.5, -.15, -.15, 0]).astype(D.dtype), D); D = np.maximum(D, PRM['ucut'] - 3 - s)
     # one skin from above the elbow to the wrist: no lines, no bumps (owner 2026-12-22 "Not right smooth it")
     st = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1)); wt = (st(s, 7.5, 10.5) * st(zd, *PRM['skin'])).astype(D.dtype)
     for sig in PRM['sig']: D = D * (1 - wt) + nd.gaussian_filter(D, sig) * wt
-    D = H.thumb(D, Q, *PRM["thumb"], back, 1.2)
     S = A.sdf(dadi) - PRM['gap']; block = S < 0; ahead = np.flip(np.maximum.accumulate(np.flip(block, 1), 1), 1); D = np.maximum(D, -S); D[ahead] = np.maximum(D[ahead], .5)
     o = D < 0; e = nd.distance_transform_edt(o) * G > .4; o2 = o & (nd.distance_transform_edt(~e) * G <= .45); lab, n = nd.label(o2); o2 = lab == 1 + np.argmax(nd.sum(o2, lab, range(1, n + 1))); D = np.where(o & ~o2, .05, D); D = nd.gaussian_filter(D, 1.)
     v, f, _, _ = marching_cubes(np.pad(D, 1, constant_values=5.), 0.); v = (v - 1) * G + [q[0] for q in g.ax]
     if np.einsum('ij,ij->i', v[f[:, 0]], np.cross(v[f[:, 1]], v[f[:, 2]])).sum() < 0: f = f[:, ::-1]
     return v, f
-PRM = dict(thumb=((-11.6, 79.9, 1.3, 3.2), (-16.6, 83.45, 1.1, 2.4)), donor=(1, 19, 1, 23, 45, 68), c0=[9.5, 9.3, 58.], view=135, E=(-13.5, 80.), tilt=0., height=([47, 48.5, 52, 56, 61], [1.6, 2.4, 3.0, 3.8, 5.2]), rng=(47, 61), hmin=1.0, tipz=53.5, wz=(56.5, 63.5), gap=.25, box=(-26, 17, 8, 34, 68, 96), up=(8., 12.), ucut=7.8,
-           path=[(8.9, 15.7, 85.8), (7.2, 19.4, 83.4), (5.0, 22.8, 80.9), (1.4, 23.6, 79.7), (-3.2, 21.8, 79.6)], rad=[4.5, 4.65, 4.55, 4.1, 3.6], soft=(4.2, 11), skin=(55.5, 60.), sig=(10, 8), spots=[(7.3, 88.55, 1.4, 150), (9.0, 88.6, 1.4, 150), (9.6, 88.6, 1.4, 150)])
+PRM = dict(hand=((-13.4, 80.), 22., .82, False, (-6., 57.5), 1.2), thick=.3, wz=(14., 18.5), gap=.25, box=(-26, 17, 8, 34, 68, 96), up=(8., 12.), ucut=7.8,
+           path=[(8.9, 15.7, 85.8), (7.2, 19.4, 83.4), (5.0, 22.6, 81.1), (1.8, 23.0, 80.3), (-1.6, 21.2, 80.2)], rad=[4.5, 4.6, 4.45, 3.9, 3.2], skin=(13.5, 17.), sig=(10, 8), spots=[(7.3, 88.55, 1.4, 150), (9.0, 88.6, 1.4, 150), (9.6, 88.6, 1.4, 150)])
 if __name__ == '__main__' and '--arm' in sys.argv: v, f = new_arm(); np.savez(O / 'mom_arm.npz', v=v.astype('f4'), f=f.astype('i4'), l=np.zeros(len(f), np.uint8))
 elif __name__ == '__main__':
     V1, F1, L1, X1 = close(V, F, L, X, arm_faces()); uf = np.zeros(len(F1), bool); C1 = V1[F1].mean(1); k = cKDTree(V[F].mean(1)); d, q = k.query(C1); uf = (d < 1e-6) & upper_faces()[q] & ((C1 - AX0) @ AXU > PRM['ucut']); V1, F1, L1, X1 = close(V1, F1, L1, X1, uf, 0); e = np.sort(np.r_[F1[:, [0, 1]], F1[:, [1, 2]], F1[:, [2, 0]]], 1); print('open edges after closing', (np.unique(e, axis=0, return_counts=True)[1] != 2).sum())
