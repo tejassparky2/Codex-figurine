@@ -16,3 +16,6 @@ lash comb -> `lash_membrane.py` -> eye_cut x4 (`eyes_w, eyes_w2, eyes_m1, eyes_m
 Checks: bare_edge, clay_check 8 views, leak_sheet both heads + body, fragile gate PASS (12 thin parts, no slice yet). Not sliced.
 PAUSES: 5 colours meet where the shirt buttons are (52-87 mm). With the 5 buttons in SKIN colour 4 heads are enough: tilted -45, 2 stops: start Pure White, Black, Rust Copper, Royal Blue; z 28-48 Pure White -> Apricot; z 72-90 Royal Blue -> Pure White (eyes).
 Base text: on the website order.
+
+## Round 2 (2026-12-22 ~21:58, pictures sent, waits for his OK)
+Newest mesh `color_r1/work/h3.npz` (e6 -> 9 spots -> crumbs -> hairline chip -> light dot back = e11 -> edge_finish). 0 open edges. There are SEVEN shirt buttons, two behind his fingers: all go to skin colour in the print plan.

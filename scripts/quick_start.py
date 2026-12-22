@@ -1,6 +1,7 @@
 """Start a Pixar colour job with the tools that worked on 2026-12-17 (recipe: docs/QUICK_PIXAR_RECIPE.md).
 
-    python scripts/quick_start.py NEW_JOB [--from couple|solo|group]
+    python scripts/quick_start.py NEW_JOB                      (default: the fast method, docs/FAST_COLOUR_METHOD.md)
+    python scripts/quick_start.py NEW_JOB --from couple|solo|group   (the older kits)
 
 Copies color_r1/tools + prompts.json of the proven job into projects/NEW_JOB/color_r1, puts the new job name in, and lists
 every place that still holds numbers of the OLD model.  Never overwrites a file.
@@ -9,6 +10,16 @@ import argparse, re, shutil
 from pathlib import Path
 
 P = Path(__file__).resolve().parents[1] / "projects"
+FAST = """S=projects/JOBNAME/color_r1; PAL="$(cat $S/pal.txt)"; PY=C:/Users/tejas/.venvs/e3d/Scripts/python.exe        (docs/FAST_COLOUR_METHOD.md)
+$PY scripts/auto/tex_cut.py projects/JOBNAME/intake/mesh.npz $S/work/a1.npz $S/colours.json            # body, 20 s
+$PY $S/look.py $S/work/a1.npz $S/work/a1.jpg                                                          # 8 sides
+$PY scripts/qa/spot_fix.py sheet $S/work/a1.npz $S/s1 --pal "$PAL" --at name:x,y,z:4:yaw,elev          # then picks.json
+$PY scripts/qa/spot_fix.py apply $S/work/a1.npz $S/s1 $S/work/a2.npz --pal "$PAL" --keep 0.002 --pin .14
+$PY scripts/auto/eye_cut.py $S/work/a2.npz $S/eyes $S/eyes.json $S/work/a3.npz --pal "$PAL"            # comb first: lash_membrane.py
+$PY scripts/qa/auto_review.py $S/work/a3.npz $S/ar --pal "$PAL" --top 72                               # look at EVERY sheet, fix
+$PY scripts/auto/edge_finish.py $S/work/a4.npz $S/work/final.npz --pal "$PAL"                          # never skip
+$PY scripts/colour_pics.py $S/work/final.npz $S/pic --pal "$PAL" --art projects/JOBNAME/approved/X.png --face "Face:0,0:x,y,z:20"
+"""
 KIT = {"couple": "beach_couple_wave", "solo": "martial_girl_kick", "group": "family_four_heart"}
 TODO = [("common.py", "labels N, colours H, PAL, head positions HD"), ("heads.py", "SEED: iris, iris, mouth of each head (x, z in mm, from look0)"),
         ("hf.py", "head frame: origin between the eyes, right, up"), ("frame.py", "seed points of the eyes and the mouth"),
@@ -31,9 +42,15 @@ $PY $R/scripts/quick_render.py $J/renders/$RR/$OUT $J/color_r1/work/final_$RR.np
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("job"); ap.add_argument("--from", dest="kit", choices=KIT, default="couple"); a = ap.parse_args()
+    ap.add_argument("job"); ap.add_argument("--from", dest="kit", choices=["fast", *KIT], default="fast"); a = ap.parse_args()
     if not re.fullmatch(r"[a-z0-9_]{3,60}", a.job):
         ap.error("job name: small letters, digits and _ only")
+    if a.kit == "fast":                                     # the default since 2026-12-22: no per-job scripts
+        d = P / a.job / "color_r1"; (d / "work").mkdir(parents=True, exist_ok=True); src = P / "saint_naga_order52" / "color_r1"
+        for n, t in (("look.py", (src / "look.py").read_text(encoding="utf-8")), ("pal.txt", "skin=#DEA485,black=#0E0E10,white=#FFFFFF"), ("colours.json", '{"skin": [[67, 26, 53]], "black": [[12, 0, 0]], "white": [[92, 2, 8]]}'), ("GO.sh", FAST.replace("JOBNAME", a.job))):
+            if (d / n).exists(): print("kept (already there)", n)
+            else: (d / n).write_text(t, encoding="utf-8", newline="\n"); print("made", d / n)
+        print("\nMeasure the texture colours into colours.json, the spool colours into pal.txt, then follow GO.sh line by line:\n\n" + FAST.replace("JOBNAME", a.job)); return
     old = KIT[a.kit]; src = P / old / "color_r1"; dst = P / a.job / "color_r1"
     if a.job == old:
         ap.error("that is the kit itself")

@@ -38,7 +38,8 @@ Face step, clay-line check, circle recall: paths, numbers, open list and the que
 
 ## SIMPLE 3-STEP DEFAULT (owner 2026-12-14 "Yes"): `docs/SIMPLE_DEFAULT.md`
 Body in one pass, face in one pass with the FIXED proven scripts (no new methods), one render round, then READY. Target ~3-4 h + one owner round; small leftovers the owner brushes in Orca.
-**Every Pixar colour job starts with `python scripts/quick_start.py NEW_JOB --from couple|solo|group` and follows `docs/QUICK_PIXAR_RECIPE.md`** (owner 2026-12-17: "today's colors were quick and good please save this for future models").
+**Every colour job (Pixar AND semi-realistic) starts with `python scripts/quick_start.py NEW_JOB` and follows `docs/FAST_COLOUR_METHOD.md`** (owner 2026-12-22: "How was it this quick and good save
+the method"). `edge_finish.py` is its last step and is never skipped (his "still there are some uncolored edges"). `docs/QUICK_PIXAR_RECIPE.md` stays for face lessons and hiding places.
 
 ## "MAKE PRINT FILE" = THE WHOLE CHAIN (owner 2026-12-17)
 "leaks check and fix uncolored eged fix frglie fix all parts strong to ship and remove supporte and all our print settings and support paints".

@@ -91,7 +91,7 @@
 - [Leak check before every print file](leak-check-every-print-file.md) — owner 2026-12-17: scripts/qa/leak_sheet.py (clay | paint, every head, above + below) on the final mesh BEFORE any print file; approved colours can still have bare edges
 - [Customer renders: white, 4 sides](customer-renders-white-no-files.md) — plain white + all 4 sides, never their photo background; "send 3D model" = pictures, not files (owner 2026-12-17)
 - [Open print file from website](open-print-file-from-website.md) — send/list/link a print file ONLY when finished AND owner-approved, never one still being fixed (2026-12-17); tracker in website admin; list = docs/print_files.json
-- [Quick Pixar recipe](quick-pixar-recipe.md) — EVERY Pixar colour job: scripts/quick_start.py + docs/QUICK_PIXAR_RECIPE.md (owner 2026-12-17: "quick and good"; first pictures in 22-37 min)
+- [Quick Pixar recipe](quick-pixar-recipe.md) — OLDER (face lessons, hiding places; new default = fast-colour-method): scripts/quick_start.py + docs/QUICK_PIXAR_RECIPE.md (owner 2026-12-17: "quick and good"; first pictures in 22-37 min)
 - ["Make print file" = the whole chain](make-print-file-means.md) — owner 2026-12-17: leak + bare-edge fixes, fragile fixes, strong to ship, our settings, support paint, checks; pictures first, file after his OK
 - [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in, never a toolhead number; his alarm app sets itself from the website at print start, re-checks from 15 min before, rings only AT the pause (owner 2026-12-19); website pause data must be right at send
 - [Upright or tilted: always report](upright-or-tilted-report.md) — owner 2026-12-18: slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; pause while he is awake (up till ~4 AM); default: full figures TILTED, busts UPRIGHT
@@ -121,3 +121,4 @@
 - [U1 "downloading" stuck](cloud-stuck-send-over-wifi.md) — Snapmaker cloud slow: restart, or copy the G-code over Wi-Fi (match_loaded.py, print=false); he starts it (2026-12-22)
 - [Opus 5.6 measured](opus-5-6-measured.md) — stricter reviewer, found 5 real bugs in our print scripts; marked spots: scripts/qa/spot_fix.py with named colours, never blind; new models: model_look.py first (docs/OPUS_5_6.md)
 - [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22 "arms not sticking": print small glued parts on their hidden side; scripts/qa/first_layer.py must show a drawn brim before sending
+- [Fast colour method](fast-colour-method.md) — DEFAULT for every new model (owner 2026-12-22 "quick and good save the method"): scripts/quick_start.py JOB + docs/FAST_COLOUR_METHOD.md; edge_finish.py is never skipped

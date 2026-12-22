@@ -21,6 +21,8 @@ step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured spee
 |---|---|
 | "uncoloured edges" / bare strip at a fold | `scripts/qa/bare_edge.py --bare --sheet` on EVERY head EVERY round, `--fix` or `color_r1/tools/bare_apply.py`; hair tips, brow ends: `projects/birthday_dad_three_men/ready/c1_trace.py` |
 | **any marked spot** (owner circle, or a fault from `auto_review.py`) | `scripts/qa/spot_fix.py sheet` (close-ups with a ruler, hidden spots left out) -> picks.json with 3-6 points "this pixel is this colour" -> `spot_fix.py apply` (border goes into the fold, before / after sheet, 5 s). In a finished print file: `scripts/patch3mf.py` |
+| **every new model, start to pictures** | `docs/FAST_COLOUR_METHOD.md`, started with `scripts/quick_start.py JOB` |
+| thin light rim along hair / beard / brows / beads, raw jagged borders | `scripts/auto/edge_finish.py` (LAST step, after the review; specks, smooth cut, 0.10 mm over the fold), then `scripts/qa/before_after.py` |
 | a new model's BODY | `scripts/auto/tex_cut.py IN OUT colours.json` (17-19 s), then `scripts/qa/pieces.py` for stray patches |
 | a WHOLE PART in the wrong colour (ear, cuff, shoe heel) | `spot_fix.py sheet`, 3-7 points per colour, `apply --keep 0.002 --pin .25-.7` |
 | designed EYES (both styles) | `scripts/auto/eye_cut.py` (coordinates read off a spot_fix sheet); lash comb first with `scripts/auto/lash_membrane.py` |

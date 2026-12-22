@@ -1,5 +1,7 @@
 # Quick Pixar colour recipe (4 models on 2026-12-17)
 
+> **Since 2026-12-22 the default is `docs/FAST_COLOUR_METHOD.md`** (no per-job scripts, both styles). This file stays for its face lessons and the list of hiding places; its kits: `quick_start.py JOB --from couple|solo|group`.
+
 Owner, 2026-12-17: "today's colors were quick and good please save this for future models". This is HOW the Pixar jobs run from now on; `SIMPLE_DEFAULT.md` caps the effort.
 
 | Job | Model file -> first colour pictures | After that |

@@ -28,7 +28,7 @@ not scripts | 5 must-read list | 6 how to keep this file current.
 
 ### Styles
 - **Pixar = chibi**: big head (~40 % of the height), big round eyes, small smooth toy body, still recognisably the person.
-  Fast recipe: `scripts/quick_start.py` + `docs/QUICK_PIXAR_RECIPE.md` (first pictures in 22-37 min).
+  **DEFAULT colour method since 2026-12-22, both styles: `scripts/quick_start.py JOB` + `docs/FAST_COLOUR_METHOD.md`** (first pictures in 17-22 min; `edge_finish.py` never skipped). Older: `docs/QUICK_PIXAR_RECIPE.md`.
 - **Semi-realistic**: natural proportions, the face must match the approved art. The hardest style (owner: "the most we always
   struggle is with semi realstic style"). Standing couples are drawn 6.5 heads tall. Recipe: `docs/SIMPLE_DEFAULT.md`.
 - **Anime**: sculpted lashes coloured by the clay. Recipe: `docs/ANIME_METHOD.md`.

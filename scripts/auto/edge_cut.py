@@ -72,8 +72,9 @@ def _fields(c, L, free, band, sigma, pairs=None, min_len=1.0, pin_mm=0.12):
     return out
 
 
-def cut_smooth(V, F, L, free, sigma=0.25, drift=0.35, band=0.7, pairs=None, crease_deg=18.0, valley_k0=0.6, valley_sigma=0.12, log=print):
-    """-> V2, F2, L2, parent (index into F).  Faces outside `free` never change colour."""
+def cut_smooth(V, F, L, free, sigma=0.25, drift=0.35, band=0.7, pairs=None, crease_deg=18.0, valley_k0=0.6, valley_sigma=0.12, log=print, cover=None):
+    """-> V2, F2, L2, parent (index into F).  Faces outside `free` never change colour.
+    cover(a, b) -> mm: how far colour a reaches past the edge into b (negative: b into a); a raised dark part then covers its whole foot."""
     import edge_lock as ELK
     from pipeline import conforming_cut as CC
     from qa_az.core import Part
@@ -90,6 +91,8 @@ def cut_smooth(V, F, L, free, sigma=0.25, drift=0.35, band=0.7, pairs=None, crea
     parent = np.arange(len(F))
     moved_mm2 = 0.0; ncut = 0
     for a, b, idx, sd, x, pin in fl:
+        if cover is not None:
+            x = x + float(cover(a, b))
         # face field -> vertex field (area weighted), nan away from the band
         num = np.zeros(nv); den = np.zeros(nv)
         w = P.area[idx]

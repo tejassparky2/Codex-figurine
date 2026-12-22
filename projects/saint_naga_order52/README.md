@@ -16,3 +16,6 @@ Checks: bare_edge top 16 looked at one by one (real: bead end under the snake, h
 PAUSES, upright (tilted -45 has 5+ colours from 40 to 62 mm = no plan). Heights: orange 0-38, red 32-78, brown 39-80, gold 59-130, black 71-107, white 90-91, skin 2-100.
   A (beads stay brown, 3 stops): start Apricot, Orange, Red, Silk Gold; z 38.5 Orange -> Dark Brown; z ~71 Dark Brown -> Black (78 mm2 of beads above, 17 of it in front, print black); z 78-89 Red -> Pure White.   B (all beads black, 2 stops): start Apricot, Orange, Red, Black; z 43-59 Orange -> Silk Gold; z 78-89 Red -> Pure White.
 NEXT after OK: supports under the seven cobra heads land above his hair and face: slice, look, block the face. Small base (no text on the order).
+
+## Round 2 (2026-12-22 ~21:58, pictures sent, waits for his OK)
+Newest mesh `color_r1/work/h2.npz` (b7 -> 2 spots -> b8 -> edge_finish). 0 open edges. Pause heights as in round 1 (edges moved 0.1 mm).
