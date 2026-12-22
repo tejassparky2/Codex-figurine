@@ -71,3 +71,9 @@ Pin 3.61 mm, pocket 3.88-3.90 mm = about 0.14 mm a side; pin 1.7 mm high, pocket
 Book hinge: 5 knuckles over the full 112 mm height; the bevelled tails meet at 29 deg a side, so it stops by itself and the clock's weight holds it open. Folded 18 x 136 x 112 mm, open 132 x 122 x 112 mm. Pin drops in from the top, closed at the bottom, one drop of glue on the TOP knuckle only.
 Simulated: folds free from 0 to 29 deg, blocked at 29.5; clock 4.5 mm over the table, 2 mm play to the balls; tips past 18 deg sideways/back, 21 deg forward.
 Mistake caught in the print picture: panel B was laid on the plate with the same hand as A (a mirror error the 3D render cannot show). `fold.py` now proves that every printed part turns into its place by a pure rotation.
+
+### Folding stand v2 with the approved look (2026-12-23 ~03:55, owner: "Na keep the stand same as render just make it open and close with heinge"), `print/fold2.py`: THE STAND TO PRINT
+`models/print_ready/AeternumClock-FoldingStand-A1-v2.3mf`: black, 1 h 58, 53 g; two rod frames with ball tips 7 cm apart (as the render), one hinge post 62 mm tall at the back, 5 mm pin from the top, one drop of glue on the top ring. Closed 18 x 136 x 117 mm, open 80 x 132 x 117 mm.
+Simulated: folds free 0-15.3 deg a side and stops there; clock 4.8 mm over the table, 1.75 mm play to the balls; tips past 14 deg sideways, 24 forward, 38 back (the fixed stand: about 20 sideways). Both frames proven opposite hands. Not test printed.
+Not used: `fold.py` (solid panels, balls 12 cm apart: owner refused the look), `hinge.py` (hinge across the top: closes only to 55 mm).
+Seating simulation trap: after pushing the clock against the uprights it "stood" 13 mm too high because the allowed overlap was used up; ease off 0.1 mm and lower again. (The numbers of `fold.py` above have this error.)
