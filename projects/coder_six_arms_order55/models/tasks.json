@@ -1,0 +1,12 @@
+{
+ "order55_v1": {
+  "studio_task": "97134dc3-a9d8-4e5c-8735-2eb05732ceb3",
+  "url": "https://studio.tripo3d.ai/workspace/generate/97134dc3-a9d8-4e5c-8735-2eb05732ceb3",
+  "date": "2026-12-23 ~15:58",
+  "input": ["approved/order55_front.png (Front)", "approved/order55_back.png (Back)"],
+  "settings": "HD Model, multi-view front + back, Ultra, 4K, Remove Lighting, PBR, 2 M, private",
+  "credits": 70,
+  "balance": "2040 -> 1970",
+  "why": "customer approved the v4 picture (owner 2026-12-23)"
+ }
+}

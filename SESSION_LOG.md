@@ -4434,3 +4434,5 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-23 14:35 ORDER 55 v3 pictures (no wristbands) sent; Tripo input = `art/front_v3_4k.png` + `art/back_v3_4k.png`, waits for his yes on 70 credits.
 - 2026-12-23 15:29:21 KRISHNA PAUSE 1 (layer 485) seen by the fixed bridge at once; the pause was closed on the website at 15:29:08 (his alarm), printing again 15:32:22. Alarm fix works. U1 off the Wi-Fi ~15:33-15:34, back after.
 - 2026-12-23 15:36 ORDER 55 v4 sent (face shape + jaw beard as the customer asked). Waits for the customer / owner, then 70 Tripo credits: `art/front_v4_4k.png` + `art/back_v3_4k.png`.
+- 2026-12-23 ~15:58 ORDER 55: customer approved the picture (owner). Tripo run started, front + back, 70 cr (2040 -> 1970), task 97134dc3-a9d8-4e5c-8735-2eb05732ceb3 (`models/tasks.json`).
+- 2026-12-23 16:05 ORDER 55 MODEL MADE + CHECKED (front + back pictures, 70 cr, balance 1970): all six arms, hands, back complete; `projects/coder_six_arms_order55/README.md`. Sent; waits for his "start colouring" + the customer's skin colour. Needs it 28 Dec: print it before the hugging couple (needed 30 Dec).

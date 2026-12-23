@@ -22,3 +22,10 @@ All six wristbands removed. NEWEST: look `art/full_v3.png`; Tripo input `art/fro
 - NEWEST: look `art/full_v4.png`; Tripo input `art/front_v4_4k.png` + `art/back_v3_4k.png`.
 - Skin: the owner asked the customer to choose between our two skin spools; answer open.
 - LESSON: a face edit inside the whole picture drifts; send the head ALONE, large, "trace it", then paste it on the body.
+
+## 16:05 MODEL MADE (customer approved the v4 picture)
+Tripo multi-view front + back, 70 cr (2040 -> 1970), task in `models/tasks.json`; one FREE RETRY is still open on it. `models/order55_v1_tripo.glb` sha1 cee929b0: 1,999,324 faces, 125.3 x 75.0 x 150 mm, open 0, non-manifold 1 edge (repair), 1 body.
+Checked from 8 sides + every hand (`model_check.json`, `intake/look8.jpg`, `hands1/2.jpg`, `below.jpg`, `lap.jpg`): six complete arms, thumb + 4 fingers on every hand, ears, back of hair and shirt clean. Two pictures (front + back) = the first model with a finished back: keep this way.
+Numbers: neck 17.8 x 17.0 mm at z 88; forearms 7.6-9.8 mm; held blocks 4.8-7.5 mm thick (console y 9-15, tile 11-17, tablet 4-9, bag 3-10); laptop lid 3.3 mm; eyes 17.4 mm apart, openings 7.3 x 2.4 mm; soles 22 % on the floor = flat cut needed.
+Odd but only from straight below: the raised hands are smooth underneath (finger tips in front, knuckles behind). Jeans have a fine leather grain (about 0.1 mm).
+NEXT: skin spool (customer chooses), colour step, cut the four blocks out and make our own pieces with the logos, books, mug, base.
