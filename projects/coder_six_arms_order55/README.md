@@ -43,3 +43,7 @@ NOT DONE: skin spool (customer), slide-in path of the 4 pieces (tablet: hand abo
 Base: round, 142 mm across, 14 mm high, centre (0,-12), text 90 mm bent round the front; books 2.5 mm and mug 3.2 mm inside the rim; overlap with the man 0.
 Leak check: 25 zoom sheets from 22 directions, then the model turned upside down (`scripts/qa/look_under.py`) so the undersides are lit, 3 more sheets; every sheet looked at. Found and repaired: skin patch in the hair behind each ear, a back tooth in skin colour, skin on one heel, a jeans notch in the tee hem, both ankle edges at the shoe collar, right brow end. Hair, beard and brow edges smoothed.
 Chain: `color_r1/chain4.sh` (first two steps, picks in s6) then `chain5.sh` (picks in s7) -> c5.npz -> pieces/man.npz. Left: 2 hidden places (shirt hem under the laptop, under a foot).
+
+## Round 3 (2026-12-23 ~17:35): irises 10 % smaller (pictures sent, waits for his OK)
+Owner: "Reduce the size of iris slightly in both eyes". Iris 3.99 -> 3.58 mm in both eyes (0.54 -> 0.48 of the eye width; approved picture 0.46). `color_r1/chain6.sh`: c5 -> eye_cut (eyes.json, old design = eyes_r2.json) -> `scripts/auto/iris_rim.py` (Tripo's iris is a disc 0.26 mm proud; its rim moved with the paint, no ring left in the white) -> small_pieces -> c7 -> pieces/man.npz.
+The white light dots were lost in round 2 (small_pieces took them as crumbs, 0.46 mm2): back, now 0.55 mm2 (over the 0.5 mm2 gate limit). Outside the eyes every colour area is the same as in r2; open edges 0.
