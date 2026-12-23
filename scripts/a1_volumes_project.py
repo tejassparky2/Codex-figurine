@@ -8,6 +8,7 @@ BAMBU = r"C:\Program Files\Bambu Studio\bambu-studio.exe"
 tpl, out, work = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3]); items = [a for a in sys.argv[4:] if "=" not in a]; SET = dict(a.strip().split("=", 1) for a in sys.argv[4:] if "=" in a)
 CEN = SET.pop("centre", "128"); EXE = r"C:\Program Files\Snapmaker_Orca\snapmaker-orca.exe" if SET.pop("slicer", "") == "orca" else BAMBU      # slicer=orca centre=135 + a U1 READY file as TEMPLATE: the same bodies for the U1
 PART = {q: SET.pop(q) for q in list(SET) if q.startswith('part')}      # part3.sparse_infill_density=7%  one body only
+PAUSE = [q.split(':') for q in SET.pop('pause', '').split(',') if q]      # pause=4.2:3,4.2:4  stop BEFORE the layer whose top is 4.2 to change the spool of filament 3 and 4 (U1: M600 of that head; A1: one plain stop per height, the slots in the hotend at the stop are printed below)
 LOW = SET.pop('low', None)      # low=Z:key:value  a setting of the first object from the plate up to Z, e.g. low=31:sparse_infill_density:7%  (a per-body setting wins over it)
 Z = zipfile.ZipFile(tpl); obj, comp, groups, k = [], [], {}, 0
 for a in items:
@@ -38,13 +39,25 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as o:
         if n in ("[Content_Types].xml", "_rels/.rels") or n.endswith(".png"): o.writestr(n, Z.read(n))
     o.writestr("3D/_rels/3dmodel.model.rels", '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/Objects/object_1.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
     o.writestr("3D/3dmodel.model", model); o.writestr("3D/Objects/object_1.model", objects); o.writestr("Metadata/model_settings.config", ms); [o.writestr("Metadata/layer_config_ranges.xml", '<?xml version="1.0" encoding="utf-8"?>\n<objects><object id="1"><range min_z="0" max_z="%s"><option opt_key="extruder">0</option><option opt_key="layer_height">%s</option><option opt_key="%s">%s</option></range></object></objects>' % ((z_ := LOW.split(":"))[0], c["layer_height"], z_[1], z_[2])) for _ in [0] if LOW]; o.writestr("Metadata/project_settings.config", json.dumps(c, indent=4))
+if PAUSE:
+    U1 = EXE != BAMBU; stops = PAUSE if U1 else [[h, '1'] for h in dict.fromkeys(q[0] for q in PAUSE)]
+    with zipfile.ZipFile(out, "a", zipfile.ZIP_DEFLATED) as o: o.writestr("Metadata/custom_gcode_per_layer.xml", '<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n<plate_info id="1"/>\n' + "".join(f'<layer top_z="{float(h):.6f}" type="1" extruder="{e}" color="" extra="" gcode="{"M600" if U1 else "M400 U1"}"/>\n' for h, e in stops) + '<mode value="MultiAsSingle"/>\n</plate>\n</custom_gcodes_per_layer>\n')
+def stops_of(t):
+    """every stop in the G-code: height of the layer it stands in front of, and the filament that is in the hotend there (never change THAT spool on the A1)"""
+    z = tool = None; q = []
+    for l in t.splitlines():
+        if l.startswith(("; Z_HEIGHT:", ";Z:")): z = l.split(":")[1].strip()
+        elif re.match(r"M620 S\d+A|T[0-3]\b", l): tool = int(re.findall(r"\d+", l)[0]) + 1
+        elif l.startswith(("M400 U1", "M600", "; PAUSE_PRINTING")): q.append((l.split(";")[0].strip() or l.strip(), "layer z " + str(z), "filament in the hotend " + str(tool)))
+    return q
 shutil.copy(out, work / "deliver.3mf"); (work / "re").mkdir(exist_ok=True)
 r = subprocess.run([EXE, "--debug", "2", "--slice", "0", "--outputdir", "re", "deliver.3mf"], cwd=work, capture_output=True, text=True, errors="ignore")
 if EXE != BAMBU:
     gs = list((work / "re").glob("*.gcode"))
     if not gs: sys.exit(f"SLICE FAILED code {r.returncode}: {(r.stdout + r.stderr)[-600:]}")
-    t = gs[0].read_text(errors="ignore"); print(out.name, "U1:", *re.findall(r"^; (?:estimated printing time \(normal mode\)|filament used \[g\]|total filament change|total filament used \[g\])[^\n]*", t, re.M), "| head changes", len(re.findall(r"^T[0-3]\b", t, re.M))); sys.exit(0)
+    t = gs[0].read_text(errors="ignore"); print(out.name, "U1:", *re.findall(r"^; (?:estimated printing time \(normal mode\)|filament used \[g\]|total filament change|total filament used \[g\])[^\n]*", t, re.M), "| head changes", len(re.findall(r"^T[0-3]\b", t, re.M)), "| stops", stops_of(t)); sys.exit(0)
 j = work / "re" / "result.json"
 if not j.exists(): sys.exit(f"SLICE FAILED code {r.returncode}: {(r.stdout + r.stderr)[-600:]}")
 q = json.load(open(j)); pl = q["sliced_plates"][0]; g = (work / "re" / "plate_1.gcode").read_text(errors="ignore")
 print(f"{out.name}: {q['error_string']} warning {pl.get('warning_message')!r} {pl['total_predication'] / 60:.0f} min, grams {[(x['id'], round(x['total_used_g'], 1)) for x in pl['filaments']]}, colour changes {len(re.findall(r'^M620 S[0-9]+A', g, re.M))}, {out.stat().st_size / 1e6:.1f} MB")
+if PAUSE: print("stops", stops_of(g))

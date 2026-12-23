@@ -69,6 +69,8 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-23 ~22:25 ORDER 55 (coder, six arms): five print files made, checked, sent, on the website (`projects/coder_six_arms_order55/README.md`, last section). Needed 28 Dec. Proposed order: U1 = this man after the dog (dog ends ~06:05 on 24 Dec), then scarf lady (goes on 26 Dec); A1 = clock stand, then base + mug, then the two small plates. Skin spool: waits for the owner (Apricot or Matte Beige). `a1_volumes_project.py` has `pause=`, `new_islands.py` reads Bambu G-code.
+
 ### Family group 70th birthday, 6 figures (`projects/family_70th_birthday/`)
 - 2026-12-01 late night, round 9 (owner: "worst teeth, mouth, frame"; asked what Gemini does with SAM 2.1).
   - **SAM 2.1 is now in our chain.** It runs on the Python 3.13 install, which has torch 2.6 cu124, transformers

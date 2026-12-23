@@ -2,10 +2,13 @@
 Run after a support was blocked: what loses its support must still have something to stand on. (scarf lady's biscuit, 2026-12-23)"""
 import argparse, sys, numpy as np; from pathlib import Path; from scipy import ndimage as ndi; sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import fast3mf
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("gcode"); ap.add_argument("--min", type=float, default=1.0); ap.add_argument("--gap", type=float, default=.55, help="height below that still counts as standing on something (support gap), mm"); a = ap.parse_args()
-g = fast3mf.gcode(a.gcode); bad = ("prime tower", "skirt", "brim", "custom", "wipe")
+q = Path(a.gcode).read_bytes()
+if b"\n; FEATURE: " in q:      # a Bambu G-code: same lines, other names
+    import tempfile, os; t = Path(tempfile.gettempdir()) / f"islands_{os.getpid()}.gcode"; t.write_bytes(q.replace(b"\n; FEATURE: ", b"\n;TYPE:").replace(b"\n; Z_HEIGHT: ", b"\n;Z:")); a.gcode = str(t)
+g = fast3mf.gcode(a.gcode); [t.unlink() for t in [globals().get("t")] if t]; bad = ("prime tower", "skirt", "brim", "custom", "wipe")
 def pts(test):
     A, B, h = fast3mf.segments(g, test); n = np.maximum(1, (np.hypot(*(B - A).T) / .15).astype(int)); i = np.repeat(np.arange(len(n)), n + 1); k = (np.arange(len(i)) - np.repeat(np.cumsum(n + 1) - n - 1, n + 1)) / n[i]; return np.c_[A[i] + k[:, None] * (B - A)[i], h[i]]
-M = pts(lambda k: "support" not in k.lower() and not any(b in k.lower() for b in bad)); S = pts(lambda k: "support" in k.lower()); s = .2; o = np.minimum(M[:, :2].min(0), S[:, :2].min(0)) - 2; sh = tuple((np.ceil((np.maximum(M[:, :2].max(0), S[:, :2].max(0)) + 2 - o) / s)).astype(int)); Z = np.unique(M[:, 2].round(3))
+M = pts(lambda k: "support" not in k.lower() and not any(b in k.lower() for b in bad)); S = pts(lambda k: "support" in k.lower()); S = S if len(S) else M[:1] * [1, 1, 0] - [0, 0, 9]; s = .2; o = np.minimum(M[:, :2].min(0), S[:, :2].min(0)) - 2; sh = tuple((np.ceil((np.maximum(M[:, :2].max(0), S[:, :2].max(0)) + 2 - o) / s)).astype(int)); Z = np.unique(M[:, 2].round(3))
 def grid(P): q = ((P[:, :2] - o) / s).astype(int); m = np.zeros(sh, bool); m[q[:, 0], q[:, 1]] = True; return ndi.binary_dilation(m, iterations=1)
 im = {z: k for z, k in zip(*[Z, range(len(Z))])}; mo = np.argsort(M[:, 2], kind="stable"); M = M[mo]; ms = np.searchsorted(M[:, 2].round(3), np.r_[Z, 1e9]); so = np.argsort(S[:, 2], kind="stable"); S = S[so]; sz = S[:, 2]; prev = []; n = 0
 for k, z in enumerate(Z):

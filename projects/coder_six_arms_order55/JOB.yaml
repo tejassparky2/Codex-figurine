@@ -9,6 +9,8 @@ palette:                    # colour name -> spool on the shelf (pipeline/rules.
   skin: Apricot
   black: Black
   white: Pure White
+  shirt: Light Blue       # open shirt
+  jeans: Royal Blue
 people:
   - id: person1
     objects:                # every object the customer would name, with its colour
@@ -18,7 +20,10 @@ people:
       eyes: {style: pixar}
       mouth: {teeth: false}
       garments:
-        - {name: top, colour: white}
+        - {name: t-shirt, colour: white}
+        - {name: shirt, colour: shirt}
+        - {name: jeans, colour: jeans}
+        - {name: shoes, colour: white}
 base: {text: [], heart: false, flat_top: false}   # kit.py base; more keys: pipeline/basekit.py DEFAULTS
 soles: {max_cut_mm: 1.5}     # kit.py soles: plane cut when under 80 % of the footprint touches (RULES 5.7)
 parts: {island_share: 0.05}  # kit.py split: one part per entry of `people`, in that order

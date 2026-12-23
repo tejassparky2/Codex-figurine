@@ -56,3 +56,17 @@ Look at the slice: the upper lip hangs about 1.3 mm over the teeth.
 ## Round 5 (2026-12-23 ~17:55): teeth traced from the approved picture (pictures sent, waits for his OK)
 Owner: "Try to make theeth as same as art". `color_r1/teeth_art.json` = lip lines, 10 upper teeth, lower-row lines traced from the approved picture (10x crop); `chain7.sh` lays them on the model's lip lines with `teeth_fill.py --art .. --corner black`: every upper tooth a cushion with round edges, lower row 0.42 mm behind, mouth corners 1.3 mm deeper and black as in the picture (about 1.7 mm2 each). Middle teeth 2.0 mm wide, then 1.4, 1.1; the two outer ones each side 0.5-0.75 mm will melt together in print. r4 (plain even row) = same line without --art, kept as `work/man_r4.npz`.
 Checks: open edges 0, no colour piece under 0.5 mm2, nothing changed outside the mouth. Lips stay skin colour (pink would be a sixth colour).
+
+## PRINT FILES (2026-12-23 ~22:25): five files in `models/print_ready/`, on the website list, sent (owner "Ok" to "Can I make the print files?")
+Skin spool still open (Apricot in the pictures; Matte Beige = the other photo): only the spool changes, not the file.
+| File | Printer | Time | Spools | Stops |
+|---|---|---|---|---|
+| Coder-Man-150mm-U1-upright-READY-v1 | U1 upright (tilt -45 has 5 colours at one height) | 14 h 23 | Pure White, Royal Blue, Apricot, Light Blue | layer 125 (+2 h 53) Pure White -> Black; layer 237 (+5 h 23) Royal Blue -> Pure White |
+| Coder-Books-U1-v1 | U1 | 1 h 16 | Royal Blue, Black, Pure White, Pink | the last 3 layers but two: 87 Royal Blue -> Red, 88 Black -> Dark Green, 89 Pure White -> Yellow |
+| Coder-Base-Mug-A1-v1 (base, text strip, mug) | A1 | 5 h 10 | Black, White | none |
+| Coder-Chips-Tile-A1-v1 | A1 | 1 h 39 | Red, Yellow, White, Dark Green | none |
+| Coder-Console-Screen-A1-v1 | A1 | 2 h 20 | Black, White, Red, Bright Blue | layer 22 (+2 h 11) Red -> Dark Green and Bright Blue -> Yellow (black is in the hotend, both slots are free) |
+Chain: `ready/build_print.py` (hand pieces for 0.2 layers) -> `ready/man.sh` (slots, laptop sign 78 % and 3.3 mm higher, shoes cut flat 2 mm) -> `ready/base_print.py` (pockets 1 mm for the shoes, hidden seat pad 0.9 mm, 0.8 mm places for books and mug) -> `ready/put_pieces.py` (fit) -> `ready/ready.sh` (man) -> `ready/plates.py` + `ready/slice_plates.sh a b c d` -> `ready/pics_ready.py a|b`.
+Checked: man verify, check_ready, plate map, line check, settings listed, colours read back 0.00 mm2 wrong, 0 patches start in the air on all five files, no support on eyes, nose, mouth or in the hand slots. Strength gate: 16 of 17 thin features pass; the laptop lid is flagged, measured: 38.7 x 2.9 mm = 110 mm2 at its foot, held by both hands as well = strong; its "trapped" supports are two finger tips, open to the outside. Pieces: overlap in place 0, each has a free way out. Man in the base: overlap 0, drops in from above, glue area shoes 213 mm2 + seat 133 mm2.
+Glue order: hand pieces (console, tile up and out of the hand; screen from his right side; bag from his left side), then the man on the base, then books, mug, text strip (1.2 mm, bends round the front into its own place).
+Changed against the pictures he saw: green and yellow bar of the screen stand 0.6 mm proud; mug handle has a 45 degree root; the lowest 2 mm of the T-shirt behind the laptop are shirt blue (four spools are enough); the text sits on a strip with a hair line round it.
