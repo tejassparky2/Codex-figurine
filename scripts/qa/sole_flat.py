@@ -1,0 +1,38 @@
+"""sole_flat.py FILE.3mf|MESH.npz ... [--png OUT.jpg] [--h 4.0] : is every shoe ONE flat sole?  (owner 2026-12-19 "let shoe be flat ... not up down like this", again 2026-12-23 "always make shoes like flat to glue not heals or 2 size")
+The model as it stands (a tilted print file is read without its tilt).  Per foot: outline = everything within --h mm of the floor; flat = what lies on the floor (first 0.1 mm); the rest of the outline (less a 0.8 mm rounded rim) is a hollow, an arch or a second level, with its height.
+PASS = 88 % of that inner outline is on the floor and no hollow over 12 mm2.  Exit 1 = do not print it to glue it: pipeline/solecut.py flat_soles() fills it."""
+import sys, zipfile, argparse, re, numpy as np, manifold3d as M; from pathlib import Path; sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])]; import fast3mf
+CS = M.CrossSection; RIM = .8; MINP = 88.; MAXG = 12.
+def load(p):
+    if str(p).endswith(".npz"): z = np.load(p); return z["v"].astype(float), z["f"].astype(np.int64)
+    z = zipfile.ZipFile(p); best = None
+    for n in z.namelist():
+        if n.endswith(".model"):
+            for b in z.read(n).split(b"<object ")[1:]:
+                r = fast3mf.parse_mesh(b)
+                if r is not None and len(r[1]) and (best is None or len(r[1]) > len(best[1])): best = r
+    return np.asarray(best[0], float), np.asarray(best[1], np.int64)
+def measure(V, F, h=4.):
+    lo = V[:, 2].min(); k = V[F][:, :, 2].min(1) < lo + h + 6; m = M.Manifold(M.Mesh(vert_properties=np.array(V, np.float32, order="C"), tri_verts=np.array(F, np.uint32, order="C")))
+    zs = [.1, .3, .6, 1., 1.5, 2., 2.6, 3.2, h]; S = [m.slice(float(lo + q)) for q in zs]; out = CS.batch_boolean(S, M.OpType.Add); feet = []
+    for foot in out.decompose():
+        if foot.area() < 25: continue
+        foot = CS([p for p in foot.to_polygons() if .5 * np.sum(p[:, 0] * np.roll(p[:, 1], -1) - p[:, 1] * np.roll(p[:, 0], -1)) > 0])      # holes of the outline filled
+        inner = foot.offset(-RIM, M.JoinType.Round, 2, 32); on = S[0].offset(.12, M.JoinType.Round, 2, 32) ^ inner; gap = (inner - on).offset(-.35, M.JoinType.Round, 2, 32).offset(.35, M.JoinType.Round, 2, 32); g = sorted(gap.decompose(), key=lambda c: -c.area()); g = [c for c in g if c.area() > 2]; G = []
+        for c in g:
+            a0 = c.area(); hi = next((zs[i] for i in range(1, len(S)) if (c - S[i].offset(.15, M.JoinType.Round, 2, 32)).area() < .1 * a0), h); G.append((round(a0, 1), hi, [round(x, 1) for x in c.bounds()]))
+        feet.append(dict(outline=foot, on=S[0] ^ foot, inner=inner.area(), flat=100 * on.area() / max(inner.area(), 1e-6), gaps=G, bounds=foot.bounds()))
+    return feet, float(lo)
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="+"); a.add_argument("--h", type=float, default=4.); a.add_argument("--png"); a = a.parse_args(); bad = 0; im = []
+    for p in a.files:
+        V, F = load(p); feet, lo = measure(V, F, a.h); print(Path(p).name)
+        for i, f in enumerate(feet):
+            air = f["on"].area() < 8; ok = air or (f["flat"] >= MINP and (not f["gaps"] or f["gaps"][0][0] <= max(MAXG, .05 * f["inner"]))); bad += not ok; print(f"  foot {i + 1} at {[round(x) for x in f['bounds']]}: {f['on'].area():.0f} of {f['outline'].area():.0f} mm2 on the floor, inner outline {f['flat']:.0f} % flat; " + ("no hollow" if not f["gaps"] else "hollows " + "; ".join(f"{g[0]} mm2 up to {g[1]} mm" for g in f["gaps"][:3])) + ("  (hangs over the floor, not a shoe)" if air else "  ok" if ok else "  NOT FLAT"))
+        if a.png and feet:
+            import cv2; B = np.array([f["bounds"] for f in feet]); x0, y0 = B[:, :2].min(0) - 2; x1, y1 = B[:, 2:].max(0) + 2; s = 700 / max(x1 - x0, y1 - y0); I = np.full((int((y1 - y0) * s), int((x1 - x0) * s), 3), 255, np.uint8); q = lambda c: [np.round((w - [x0, y0]) * s).astype(np.int32) for w in c.to_polygons()]
+            for f in feet: cv2.fillPoly(I, q(f["outline"]), (60, 60, 230)); cv2.fillPoly(I, q(f["on"]), (120, 200, 120))
+            cv2.putText(I, Path(p).stem[:44], (6, 20), 0, .55, (0, 0, 0), 1); im.append(I)
+    if im: import cv2; w = max(i.shape[1] for i in im); cv2.imwrite(a.png, np.vstack([cv2.copyMakeBorder(i, 0, 12, 0, w - i.shape[1], cv2.BORDER_CONSTANT, value=(255, 255, 255)) for i in im]))
+    print("RESULT", "PASS" if not bad else f"FAIL {bad} foot/feet not flat"); return 1 if bad else 0
+if __name__ == "__main__": sys.exit(main())

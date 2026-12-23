@@ -21,4 +21,6 @@ Measured from `base/fit.json`: only 306 mm² of the soles is within 0.6 mm of th
 
 See [[verify-before-declaring-done]] and [[print-tilt-face-up]].
 
-**Update 2026-12-19 (owner photo of printed black shoes with heel blocks):** "Fron now on don't make shoes like this let shoe be flat which helps to glue well not up down like this". The plane cut alone leaves Tripo's heel block + arch gap. From now on every shoe = ONE flat sole: fill the arch down to the floor inside the shoe outline, then cut (RULES 5.7b). Not yet in `pipeline/solecut.py` (open). Never tell him to sand ([[split-family6-way]]).
+**Update 2026-12-19 (owner photo of printed black shoes with heel blocks):** "Fron now on don't make shoes like this let shoe be flat which helps to glue well not up down like this". The plane cut alone leaves Tripo's heel block + arch gap. From now on every shoe = ONE flat sole: fill the arch down to the floor inside the shoe outline, then cut (RULES 5.7b).  Never tell him to sand ([[split-family6-way]]).
+
+**Update 2026-12-23 (photo of the family of 4 soles, mom circled):** "Again always make shoes like flat to glue not heals or 2 size". Mom was printed AFTER the 19 Dec rule with only 29 of 161 mm2 of one shoe on the floor, because the rule was written down but not in any tool. Now `fig.py soles` fills arch, heel step and hollow heel by default (`pipeline/solecut.py flat_soles`), and `check_ready.py` fails an uneven shoe (`scripts/qa/sole_flat.py FILE.3mf --png`). Run it on every waiting figure, also ones approved earlier.

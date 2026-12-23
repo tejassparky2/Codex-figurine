@@ -40,6 +40,7 @@ def main(argv=None):
     ap.add_argument("--tol", type=float, default=0.25)
     ap.add_argument("--gcode", help="use an existing slice instead of slicing")
     ap.add_argument("--out", help="slice output folder (default: a temp folder)")
+    ap.add_argument("--soles", help="why a foot may stay uneven (kneeling knee, paws): the sole FAIL becomes a note. Shoes: never, fill them with pipeline/solecut.py flat_soles()")
     a = ap.parse_args(argv)
     bad = []
     fp = file_pauses(a.ready)
@@ -113,6 +114,16 @@ def main(argv=None):
     lost = log.count("Potentially lost branch")
     if lost:
         print(f"  WARN {lost} 'Potentially lost branch' tree-support warning(s): look at the supports in Orca")
+    try:        # every shoe ONE flat sole (owner 2026-12-19 and, after mom of the family of 4 was printed with a hollow heel, again 2026-12-23)
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import sole_flat as SF
+        feet = SF.measure(*SF.load(str(a.ready)))[0]; off = [f for f in feet if f["on"].area() >= 8 and (f["flat"] < SF.MINP or (f["gaps"] and f["gaps"][0][0] > max(SF.MAXG, .05 * f["inner"])))]
+        for f in off:
+            t = f"sole at {[round(q) for q in f['bounds']]} is not one flat plane: {f['on'].area():.0f} of {f['outline'].area():.0f} mm2 on the floor" + (f", hollow {f['gaps'][0][0]} mm2 up to {f['gaps'][0][1]} mm" if f["gaps"] else "")
+            if a.soles: print("  note", t, "| allowed:", a.soles)
+            else: bad.append(t)
+        if feet and not off: print("  soles: flat")
+    except Exception as e:  # noqa: BLE001
+        (print if a.soles else bad.append)(f"soles not checked: {type(e).__name__} {e}")
     try:                              # what his Orca puts back when it opens the file: our slice must be the slice he prints (2026-12-23, supports in the dog's mouth)
         sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import unlisted_settings as US
         for k, was, ours in US.unlisted(str(a.ready if hasattr(a, "ready") else a.file))[1] or []: bad.append(f"setting {k}: our file {ours}, but it is not listed as changed, so his slicer uses {was} (run scripts/qa/unlisted_settings.py --fix)")

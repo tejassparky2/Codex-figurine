@@ -116,3 +116,6 @@ protect + slivers). Pictures renders/r3/r3_face.jpg, r3_4sides.jpg sent. NEXT = 
   --pairs skin:black --no-protect` (226 triangles cut) = **work/k14.npz**.  Then `bash split/run_split.sh color_r1/work/k14.npz split/partsB`
   (same split numbers as before; dog unchanged; joint path PASS, exact 0.031 mm side touch as before).  Base unchanged (same footprint).
   Why auto-fix missed it: see docs/CIRCLE_LOG.md 2026-12-20.  Lashes not touched (not asked).
+
+## Lady v6 (2026-12-23 ~23:35): v5 with flat soles, THE file; v5 in `old/`
+`split8/v24/a9_soles.py` (fill kept 0.3 mm inside the pockets of the base that is already printed) -> `split8/v24/p_lady6.sh`. On the floor 971 -> 1251 mm2 (shoe 610, knee 534, toe 107). 16 h 15; layer 177 (+3 h 26) Light Beige -> Simply Silver, 387 (+7 h 13) Black -> Apricot, 569 (+10 h 48) Simply Silver -> Pure White, 601 (+11 h 29) Yellow -> Black. verify, check_ready, plate map, line, air check PASS; colours 0.00 mm2 wrong; no support on the face.

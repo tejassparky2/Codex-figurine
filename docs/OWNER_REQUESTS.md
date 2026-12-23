@@ -929,3 +929,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~21:22 owner: "make sure next files are perfetly ready with no leaks no uncolored edges and all parts strong to remove support and shipping" -> scarf lady v5, saint v2, hugging couple v2 checked, repaired, rebuilt, on the website, pictures sent.
 - 2026-12-23 ~21:50 owner on order 55: "Send 55 render", then "Ok" (to "Can I make the print files?") -> five print files made, sent, on the website. Skin spool not chosen yet.
 - 2026-12-23 ~22:27 owner on order 55: "See for minimum split" -> 9 pieces became 5 (man with the tile, base with books + mug + text, console, screen, bag), three prints; v1 files moved to old/.
+- 2026-12-23 ~23:06 owner (photo of the family of 4 soles, mom circled): "Again always make shoes like flat to glue not heals or 2 size" -> now a tool AND a stop in the print check, order 55 man + scarf lady rebuilt.
+- 2026-12-23 ~23:18 owner (two Polyfix activators on Amazon): "Which activator to buy for all figurine glueing" -> the 100 ml glass pump bottle (says non-blooming, 4.3 stars from 97), not the 200 ml can (3.2 from 4); test on a black scrap first.

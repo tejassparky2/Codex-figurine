@@ -39,7 +39,7 @@
 - [Base: no heart unless asked](base-no-heart-unless-asked.md) — quote/name plaques text only; heart or ornaments only on request
 - [Learn from Gemini (neon)](learn-from-gemini-neon.md) — owner rates Gemini's colouring higher; study neon works/g_* scripts+3MFs and docs/GEMINI_METHOD.md before colouring
 - [Renders: no props](renders-no-props.md) — product renders on a plain light studio sweep, never a wooden desk (owner thinks props are product)
-- [Flat soles for gluing](flat-soles-for-gluing.md) — plane-cut feet flat AND one flat sole per shoe, arch filled, no heel step (owner 2026-12-19); curved soles print on supports and won't glue
+- [Flat soles for gluing](flat-soles-for-gluing.md) — plane-cut feet flat AND one flat sole per shoe, arch filled, no heel step (owner 2026-12-19, again 2026-12-23: now in fig.py soles + check_ready FAILS uneven shoes); curved soles print on supports and won't glue
 - [Fix hands by adding a finger](fix-hands-add-finger.md) — add the missing finger to the original Tripo hand; SDF hands and procedural arm re-poses (cut or bend) looked twisted/jagged; hand resting on a back = borrow one sculpted on a body (wrap_hand.py, 2026-12-22)
 - [Shared session log](shared-session-log.md) — read SESSION_LOG.md first; update + commit it after every step (parallel sessions)
 - [No hand-painting (minimum)](minimize-hand-painting.md) — design for 0 mm² hand-paint: split parts, pause swaps, re-plan tilt; paint only leftovers, with area

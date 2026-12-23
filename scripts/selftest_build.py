@@ -103,11 +103,15 @@ def test_soles(tmp):
     v, f = z["v"], z["f"]
     check("cut mesh is closed, one body, stands on z = 0",
           meshops.open_edge_count(f, len(v)) == 0 and meshops.body_count(f, len(v)) == 1 and abs(v[:, 2].min()) < 1e-9)
-    n, _ = meshops.face_normals_areas(v, f)
-    check("cap faces face down and take the sole colour", bool((n[z["cap"]][:, 2] < -0.999).all())
+    n, area = meshops.face_normals_areas(v, f)
+    check("cap faces face down and take the sole colour", bool((n[z["cap"] & (area > 1e-4)][:, 2] < -0.999).all()) and area[z["cap"] & (n[:, 2] > -0.999)].sum() < 1e-3      # empty slivers of the sole fill have no direction
           and bool((z["l"][z["cap"]] == 0).all()), f"{int(z['cap'].sum())} cap faces")
     keep = z["parent"] >= 0
     check("labels carry over through `parent`", bool((z["l"][keep] == lab[z["parent"][keep]]).all()))
+    import manifold3d as m3      # a shoe with a heel block, an arch and a hollow heel becomes ONE flat sole (owner 2026-12-19, 2026-12-23)
+    shoe = m3.Manifold.cube((10, 26, 8)) - m3.Manifold.cube((12, 6, 1.5)).translate((-1, 9, -.01)) - m3.Manifold.cube((12, 8, 2.5)).translate((-1, 19, -.01)); g = shoe.to_mesh()
+    V3, F3, L3, r3 = SC.flat_soles(np.asarray(g.vert_properties)[:, :3], np.asarray(g.tri_verts), np.full(shoe.num_tri(), 3))
+    check("arch and hollow heel are filled to one flat sole, in the shoe's colour", len(r3) == 1 and r3[0]["before"] < 135 and r3[0]["after"] > 235 and set(L3) == {3} and meshops.open_edge_count(F3, len(V3)) == 0, str(r3))
     rc2, out2 = run(HERE / "kit.py", "soles", tmp / "JOB.yaml", tmp / "flat.npz", tmp / "flat2.npz")
     check("an already flat model is left unchanged", rc2 == 0 and "already flat" in out2
           and len(np.load(tmp / "flat2.npz")["f"]) == len(f))

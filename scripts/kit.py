@@ -76,6 +76,25 @@ def _palette(job, names_arg=None):
 
 
 # ------------------------------------------------------------------ soles
+def _one_sole(out, spec):
+    """after the plane cut: arch, heel step and hollow heel of every shoe are filled to ONE flat sole (owner 2026-12-19, 2026-12-23; RULES 5.7b).  JOB.yaml soles: {fill: false} turns it off."""
+    if spec.get("fill", True) is False or "l" not in out: return out
+    from pipeline import solecut as SC; from scipy.spatial import cKDTree
+    V, F = np.asarray(out["v"], float), np.asarray(out["f"], np.int64)
+    try: V2, F2, L2, rep = SC.flat_soles(V, F, out["l"], high=float(spec.get("fill_mm", 3.2)))
+    except Exception as e:  # noqa: BLE001
+        print("SOLES NOT FILLED:", type(e).__name__, e); return out
+    if not rep or all(r["after"] - r["before"] < 2 for r in rep): return out
+    near = cKDTree(V[F].mean(1)).query(V2[F2].mean(1), workers=-1)[1]; new = {"v": V2, "f": F2, "l": np.asarray(L2).astype(np.asarray(out["l"]).dtype)}
+    for k, q in out.items():
+        if k in new: continue
+        q = np.asarray(q); new[k] = q[near] if q.ndim and len(q) == len(F) else q
+    if "cap" in new:      # the floor faces of the new mesh
+        z = V2[F2][:, :, 2]; new["cap"] = (z.max(1) < V2[:, 2].min() + 1e-5)
+        if "parent" in new: new["parent"] = np.where(new["cap"], -1, new["parent"])
+    print("one flat sole per shoe: " + "; ".join(f"at {r['at']} {r['before']} -> {r['after']} mm2 on the floor" for r in rep)); return new
+
+
 def cmd_soles(a):
     from pipeline import solecut as SC
     job = _job(a.job)
@@ -85,6 +104,7 @@ def cmd_soles(a):
     cut = a.cut if a.cut is not None else spec.get("cut_mm")
     max_cut = a.max_cut if a.max_cut is not None else spec.get("max_cut_mm", SC.MAX_CUT_MM)
     out, rep = SC.flatten(m["v"], m["f"], arrays, cut_mm=cut, max_cut=max_cut)
+    out = _one_sole(out, spec)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     np.savez(a.out, **out)
     Path(str(a.out) + ".soles.json").write_text(json.dumps(rep, indent=1))
@@ -128,6 +148,7 @@ def cmd_split(a):
         from pipeline import solecut as SC
         cutm, srep = SC.flatten(V, F, {"l": L, "person": person},
                                 max_cut=(job.get("soles") or {}).get("max_cut_mm", SC.MAX_CUT_MM))
+        cutm = _one_sole(cutm, job.get("soles") or {})
         V, F, L, person = cutm["v"], np.asarray(cutm["f"], np.int64), cutm["l"].astype(int), cutm["person"].astype(int)
     allow = None
     if a.own_colours:

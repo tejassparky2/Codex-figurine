@@ -223,3 +223,41 @@ def flatten(V, F, arrays=None, cut_mm=None, max_cut=MAX_CUT_MM, target=R.SOLE_CO
     log(f"soles: contact {before.get('contact_share')} -> {after.get('contact_share')} after a {cut_mm:.1f} mm cut; "
         f"cap {rep['cap_mm2']} mm2 in {c['loops']} loop(s); open edges {rep['open_edges']}, bodies {rep['bodies']}")
     return out, rep
+
+
+# ---------------------------------------------------------------- one flat sole per shoe (RULES 5.7b)
+def _solid_poly(cs, m3):
+    """a cross section without its holes"""
+    return m3.CrossSection([p for p in cs.to_polygons() if np.sum(p[:, 0] * np.roll(p[:, 1], -1) - p[:, 1] * np.roll(p[:, 0], -1)) > 0])
+
+
+def sole_fill(m, floor, high=3.2, rim=0.5, step=0.16, min_contact=8.0, within=None):
+    """The solid that is missing under every shoe: from the floor up into the shoe, inside its outline (less `rim`, so the rounded edge stays).  Only feet that touch the floor (>= min_contact mm2).
+    m = manifold of the standing figure; within = cross section the fill must stay in (the pockets of a base that is already printed, less 0.3 mm).  -> list of (cross section on the floor, manifold)."""
+    import manifold3d as m3
+    zs = np.arange(step, high + 1e-6, step); S = [m.slice(float(floor + z)) for z in zs]; top = m3.CrossSection.batch_boolean(S, m3.OpType.Add); out = []
+    for foot in top.decompose():
+        near = foot.offset(.05, m3.JoinType.Round, 2, 16)
+        if (m.slice(float(floor + .08)) ^ near).area() < min_contact: continue
+        lay, acc = [], m3.CrossSection()
+        for z, s in zip(zs, S):
+            acc = acc + (s ^ near); a = _solid_poly(acc, m3).offset(-rim, m3.JoinType.Round, 2, 32).offset(-1.2, m3.JoinType.Round, 2, 48).offset(1.2, m3.JoinType.Round, 2, 48).simplify(.01)      # 1.2: laces and small bumps leave no waves in the new edge
+            if within is not None: a = a ^ within
+            if a.area() > .5: lay.append(m3.Manifold.extrude(a, float(z)).translate((0, 0, float(floor))))
+        if lay: b = m3.Manifold.batch_boolean(lay, m3.OpType.Add); out.append((b.slice(float(floor + .05)), b))
+    return out
+
+
+def flat_soles(V, F, L, high=3.2, rim=0.5, within=None):
+    """Every shoe gets ONE flat sole: arch, heel step and hollow heel are filled down to the floor (owner 2026-12-19 and again 2026-12-23).  Labels carry over; the fill takes the shoe's own colour.  -> V, F, L, report"""
+    import manifold3d as m3
+    V = np.asarray(V, float); F = np.asarray(F, np.int64); L = np.asarray(L).astype(int); lo = float(V[:, 2].min()); ID = int(m3.Manifold.reserve_ids(1))
+    m = m3.Manifold(m3.Mesh(vert_properties=np.array(V, np.float32, order="C"), tri_verts=np.array(F, np.uint32, order="C"), run_index=np.array([0, 3 * len(F)], np.uint32), run_original_id=np.array([ID], np.uint32), face_id=np.arange(len(F), dtype=np.uint32)))
+    T = V[F]; C = T.mean(1); ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1) / 2; col = {}; rep = []; before = m.slice(lo + .08)
+    for cs, b in sole_fill(m, lo, high, rim, within=within):
+        x0, y0, x1, y1 = cs.bounds(); k = (C[:, 2] < lo + high) & (C[:, 0] > x0) & (C[:, 0] < x1) & (C[:, 1] > y0) & (C[:, 1] < y1); c = int(np.bincount(L[k], ar[k]).argmax()); near = cs.offset(.6, m3.JoinType.Round, 2, 16); a0 = (before ^ near).area()
+        b = b.as_original(); col[b.original_id()] = c; m = m + b; rep.append(dict(colour=c, before=round(a0, 1), after=round((m.slice(lo + .08) ^ near).area(), 1), at=[round(q) for q in cs.bounds()]))
+    g = m.to_mesh(); V2 = np.asarray(g.vert_properties)[:, :3].astype(float); F2 = np.asarray(g.tri_verts).astype(np.int64); fid = np.asarray(g.face_id).astype(np.int64); src = np.repeat(np.asarray(g.run_original_id), np.diff(np.asarray(g.run_index)) // 3)
+    L2 = np.where(src == ID, L[np.minimum(fid, len(L) - 1)], 0)
+    for i, c in col.items(): L2[src == i] = c
+    return V2, F2, L2, rep
