@@ -10,3 +10,5 @@ The owner glues every split model with **super glue or super glue gel, never epo
 **Why:** the family-of-4 arms were planned with 0.34-0.39 mm gaps for epoxy; super glue sets well only in thin gaps (Henkel lists 0.25 mm gap fill for its gel Loctite 454; its regional pages differ).
 
 **How to apply:** glue gaps 0.16-0.25 mm, about 0.30 only over support marks (`scripts/qa/glue_room.py`); thin parts such as hands also get small hidden glue pockets 0.3 mm deep, never on the thinnest cut (`arms_fix/glue_pockets.py`, "Let it have few space to hit glues strong thin parts struggles i think"). Do not assume any material or tool he has not named: look it up or ask. See [[glue-fit-before-ready]], [[glue-joints-behind]], [[flat-soles-for-gluing]].
+
+**His glue (photo + Amazon page, 2026-12-23/24):** Polyfix instant glue LV on the table = the thin, runny one (only for tight hairline joints); one Loctite Super Glue Power Gel 4 g bought 23 Dec 2026 (gel, no drip, flexible) = for feet, bases and glued parts. Asked about a Polyfix activator: advised the 100 ml glass bottle.
