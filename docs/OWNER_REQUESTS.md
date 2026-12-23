@@ -923,3 +923,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~16:45 owner on order 55: "We can make round base and look for any and all color leaks or uncolored edges from all side all angles".
 - 2026-12-23 ~16:55 owner on order 55 r2: "Reduce the size of iris slightly in both eyes".
 - 2026-12-23 ~17:35 owner on order 55 r3: "Fix theeth please".
+- 2026-12-23 ~17:45 owner on order 55 r4: "Try to make theeth as same as art".

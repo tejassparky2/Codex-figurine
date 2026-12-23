@@ -4442,3 +4442,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-23 ~16:55 ORDER 55 r2: round base 142 mm, leak check from 22 directions + from below, 7 places repaired, pictures sent; waits for his OK + the customer's skin colour, then the print-file chain. `spot_fix.py` no longer touches a colour nobody named; new `scripts/qa/look_under.py`.
 - 2026-12-23 ~17:35 ORDER 55 r3: irises 10 % smaller, light dots back, pictures sent; still waits for his OK + the customer skin colour. New `scripts/auto/iris_rim.py`, `scripts/qa/crumbs.py`.
 - 2026-12-23 ~17:45 ORDER 55 r4: teeth rebuilt as one even row, pictures sent; waits for his OK + the customer skin colour. New `scripts/auto/teeth_fill.py`, `scripts/qa/colour_diff.py`.
+- 2026-12-23 ~17:55 ORDER 55 r5: teeth traced from the approved picture, pictures sent; waits for his OK + the customer skin colour.
