@@ -90,6 +90,27 @@
    "file": "",
    "date": "2026-12-22",
    "status": "printed"
+  },
+  {
+   "job": "camera-man",
+   "hours": 9.04,
+   "file": "",
+   "date": "2026-12-22",
+   "status": "printed"
+  },
+  {
+   "job": "family4-mom-reprint",
+   "hours": 7.89,
+   "file": "",
+   "date": "2026-12-23",
+   "status": "printed"
+  },
+  {
+   "job": "krishna",
+   "hours": 16.76,
+   "file": "",
+   "date": "2026-12-23",
+   "status": "printed"
   }
  ],
  "maintenance": [
