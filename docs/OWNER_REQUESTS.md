@@ -936,3 +936,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-24 ~00:45 owner: "Order 55 also porter" -> local delivery, so U1 order = dog, SCARF LADY, order 55 base, order 55 man.
 - 2026-12-24 ~01:38 owner (photo): "This failed 3 times" (clock folding stand v3, A1) -> v4 with flat underside, brim, middle of the plate; order 55 hand pieces got a brim too (v3).
 - 2026-12-24 ~04:00, scarf lady (order 50): "Where light beige goes in lady?" (both shoes only) -> "Use white for shoe" + "And make sure shoes are flat and glues correctly" -> lady v7, only the colour of one spool changed; flat bottoms and seat in the printed base measured again.
+- 2026-12-24 ~04:45 owner: "Give filaments clips to print in a1 i have pink green white black loaded", then "Not pink it's in u1 instead of pink orange" -> fit test (26 min) + 24 kittens in white, green, orange with black (9 h 47) sent (`projects/spool_clip/README.md`).

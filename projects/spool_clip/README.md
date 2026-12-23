@@ -3,6 +3,13 @@ Owner: "design prefer fit clib which stay on rool and when I unload and keep fil
 Then: "Just crave Y3D on clip", "It should fit and stay both when loaded or unloaded" (photo of his two spools on the U1), "Make it cooler and creative but easy to use and reliable".
 Then: "Make more creative cool cute lovely but should be easy to use and reliable" -> v3.
 Then: "for clip the filament goes and it holds strong and when needed it comes smooth? and you can make it multi colur so it looks good cute creative cool" -> v4.
+## 24 Dec: four colours for the A1 (current files)
+Owner: "Give filaments clips to print in a1 i have pink green white black loaded", then "Not pink it's in u1 instead of pink orange". `four.sh NAME` (t3, mix, S, M, L) with `kit_mix.py` (clips by size + body colour) and `pic3.py` (picture). White kittens with orange ears / cheeks / heart, green and orange kittens with white ones, white bright spots in every eye (white prints in every layer anyway: no extra change).
+- `SpoolClip-1-FitTest-S-M-L-A1.3mf`: one of each size, one colour, 26 min, 3.7 g. FIRST: the clip was never printed, the rim size of his spools is not known. Dots on the inner leg: 1 = S (rim 2.0-2.8 mm), 2 = M (2.8-3.6), 3 = L (3.6-4.5).
+- `SpoolClip-2-Kittens-24-S-M-L-A1.3mf`: 8 of each size, 9 h 47, white 64, black 15, orange 30, green 22 g, 193 colour changes, no supports, tower x 23-66 y 202-246. `...-24-all-S / -M / -L-A1.3mf`: 24 of one size, same hours, made and checked, not sent.
+- 0.20 mm layers: 9 h 44 against 11 h 58 at 0.16; 24 white ones only: 7 h. A third body colour costs almost nothing more than a second one. First layer 25 / 45 mm/s (the clock stand came loose on this plate three times on 24 Dec).
+- Checks: Bambu warning empty, 0 patches in the air, first layer ok (its brim warning is about the whole plate; every clip has its own one-layer foot around it, peel it off), verify PASS. Not printed yet.
+
 **v4 = colour kitten whose paws SQUEEZE the filament (current, `clip.py`)**. v3 held the end only against popping out: its hole (1.85) was wider than the filament (1.75), so the end could slide lengthwise (same complaint as the MakerWorld Numakers clip). Now hole 1.6, mouth 1.35, spring 1.0 thick x 6.8 long. Calculated: squeeze 4.7 N, lengthwise slip above about 2.8 N, snap in and out about 12 N, bend 1.3 %; hole flared at both ends. NOT printed yet.
 - Colour = 3 labels from the cutters (`colours()`): body, black (eyes, mouth, whiskers, Y3D), pink (ears, nose, cheeks, heart). Exact edges, no hand painting. Body spool is free: white, orange, light blue, pink with a red heart.
 - `SpoolClip-Kitten-FitTest-S-M-L-Black-A1.3mf` = one colour, one of each size, 29 min: print FIRST (fit + squeeze).

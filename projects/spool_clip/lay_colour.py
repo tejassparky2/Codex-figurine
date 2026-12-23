@@ -2,12 +2,13 @@
 import re, sys, numpy as np
 from PIL import Image, ImageDraw
 g, Z, out = sys.argv[1], [float(a) for a in sys.argv[2].split(",")], sys.argv[3]; box = [float(a) for a in sys.argv[4].split(",")] if len(sys.argv) > 4 else [0, 256, 0, 256]; S = float(sys.argv[5]) if len(sys.argv) > 5 else 4
-C = ["#c3c9d2", "#101010", "#ee5f86", "#cc9900"]; H = int((box[3] - box[2]) * S); w0 = int((box[1] - box[0]) * S); im = Image.new("RGB", (w0 * len(Z), H), "white"); d = ImageDraw.Draw(im); x = y = z = 0; t = 0; w = .42; ty = ""; tow = []; num = re.compile(r"([XYE])(-?\d*\.?\d+)")
+C = (sys.argv[6].split(",") if len(sys.argv) > 6 else ["#c3c9d2", "#101010", "#ee5f86", "#cc9900"]); H = int((box[3] - box[2]) * S); w0 = int((box[1] - box[0]) * S); im = Image.new("RGB", (w0 * len(Z), H), "white"); d = ImageDraw.Draw(im); x = y = z = 0; t = 0; w = .42; ty = ""; tow = []; num = re.compile(r"([XYE])(-?\d*\.?\d+)")
 for L in open(g, encoding="utf-8", errors="ignore"):
     if L[0] == ";":
         if L.startswith("; Z_HEIGHT:"): z = float(L.split(":")[1])
         elif L.startswith("; LINE_WIDTH:"): w = float(L.split(":")[1])
         elif L.startswith("; FEATURE:"): ty = L.split(":")[1].strip()
+    elif L.startswith("M620 S") and L[6:].split("A")[0].isdigit() and int(L[6:].split("A")[0]) < 16: t = int(L[6:].split("A")[0])      # also the spool the print starts with
     elif L[0] == "T" and L[1:].strip().isdigit() and int(L[1:]) < 16: t = int(L[1:])
     elif L[:2] in ("G1", "G0", "G2", "G3"):
         m = {a: float(b) for a, b in num.findall(L)}; nx, ny = m.get("X", x), m.get("Y", y)
