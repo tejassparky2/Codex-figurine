@@ -1,0 +1,3 @@
+"""eyes_only.py IN OUT : `protect` only on the designed eyes, so edge_finish.py also smooths brows, moustache and beard"""
+import sys, numpy as np; from pathlib import Path; R=Path(__file__).resolve().parents[4]; sys.path[:0]=[str(R/'scripts')]; import npz_store; from scipy.spatial import cKDTree
+z=dict(np.load(sys.argv[1])); C=z['v'][z['f']].mean(1); L=z['l']; w=(L==2)&(C[:,2]>113)&(C[:,2]<121)&(C[:,1]<0); p=z['protect'].astype(bool)&(cKDTree(C[w]).query(C,distance_upper_bound=4.6)[0]<4.6)&(C[:,2]<120.6); br=(L==1)&(C[:,2]>119.3); d=cKDTree(C[w]).query(C)[0]; p&=~(br&(d>1.9)); z['protect']=p; print('protected faces',p.sum()); np.savez(sys.argv[2],**z)

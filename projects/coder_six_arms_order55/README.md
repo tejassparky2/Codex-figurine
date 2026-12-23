@@ -38,3 +38,8 @@ Pieces: `pieces/frames.py` (plane, tilt, size of every block) -> `trace.py` (log
 Sizes: console 27.9 x 14.3 x 4.4, tile 19.4 x 16.8 x 4.8, screen 27.0 x 24.4 x 4.3, bag 22.1 x 24.7 x 5.9, books 34 x 14 x 25, mug 18.4 x 19.5, base 140 x 84 x 14 mm (rounded rectangle, not round: books + mug on a round base need about 170 mm).
 Laptop shown BLACK (no dark grey spool; black is loaded for the hair, saves a colour on the man). Book titles: letters 3.3 mm, BIM & Construction squeezed to 57 %.
 NOT DONE: skin spool (customer), slide-in path of the 4 pieces (tablet: hand above it), pause plan, flat cut of the seat (22 %), fragile check, no print file, nothing sliced.
+
+## Round 2 (2026-12-23 ~16:55): round base + leak check from every side (pictures sent, waits for his OK)
+Base: round, 142 mm across, 14 mm high, centre (0,-12), text 90 mm bent round the front; books 2.5 mm and mug 3.2 mm inside the rim; overlap with the man 0.
+Leak check: 25 zoom sheets from 22 directions, then the model turned upside down (`scripts/qa/look_under.py`) so the undersides are lit, 3 more sheets; every sheet looked at. Found and repaired: skin patch in the hair behind each ear, a back tooth in skin colour, skin on one heel, a jeans notch in the tee hem, both ankle edges at the shoe collar, right brow end. Hair, beard and brow edges smoothed.
+Chain: `color_r1/chain4.sh` (first two steps, picks in s6) then `chain5.sh` (picks in s7) -> c5.npz -> pieces/man.npz. Left: 2 hidden places (shirt hem under the laptop, under a foot).

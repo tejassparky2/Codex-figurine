@@ -106,6 +106,8 @@ def apply(a):
                 H.append((K[n + "_p"][int(y), int(x)].astype(float), names.index(c)))
         p = np.array([h[0] for h in H]); at = p.mean(0); R = max(2.5, np.linalg.norm(p - at, axis=1).max() + 1.3); near = np.flatnonzero(np.linalg.norm(X.cen - at, axis=1) < R); hit = np.unique(PC[X.tree.query(p)[1]])
         lone = [c for c in np.unique(PC[near]) if c not in hit and SZ[c] == (PC[near] == c).sum() and X.area[near[PC[near] == c]].sum() > .3]; keepf = (np.zeros(len(X.L), bool) if pr is None else pr.copy()); far = PR0 & (np.min([np.linalg.norm(X.cen - q, axis=1) for q in p], axis=0) > .8) if a.free and PR0 is not None else None; keepf = keepf | far if far is not None else keepf; keepf[near[np.isin(PC[near], lone)]] = True      # a whole painted piece nobody marked (a brow!) stays as it is
+        other = ~np.isin(X.L, [names.index(c) for c in cols]) & ~np.isin(PC, hit); keepf = keepf | other; w = np.unique(X.L[near][other[near]])   # a colour in the window nobody named stays as it is (order 55: a moustache end was wiped, 2026-12-23)
+        if len(w): print(f"{n:12s} not named, kept as it is: " + ", ".join(names[i] for i in w))
         o = X.solve(at, R / 2.5, keep=a.keep, hints=H, pin=a.pin, protect=keepf); print(f"{n:12s}", {k: v for k, v in o.items() if k[0] != "_"})
     d = dict(z); d["l"] = X.L.astype(z["l"].dtype); np.savez(a.out, **d); ch = X.L != L0; c0, c1 = crumbs(X.F, L0, X.area, len(X.V)), crumbs(X.F, X.L, X.area, len(X.V))
     print(f"{a.out}: {ch.sum()} faces, {X.area[ch].sum():.2f} mm2 repainted, clay untouched, crumbs (0.02-0.5 mm2) {c0} -> {c1}, {time.time() - t:.0f} s" + ("   LOOK: new crumbs" if c1 > c0 else ""))

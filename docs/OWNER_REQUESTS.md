@@ -920,3 +920,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 owner, with the v4 picture: "This is approved by customer" (answer to: make the man in Tripo for 70 credits) -> Tripo run started.
 - 2026-12-23 ~16:20 owner: "Any Christmas proportions on snapmaker u1?" (offers looked up), then "Start coloring" (order 55).
 - 2026-12-23 ~16:15-16:25 owner: "If I import from snapmaker using there promotion price what will be estimated final price with shipping"; "Do i need to buy second u1 or wait because sales its just boomed due to session?" -> import dearer than India; wait until about 20 January (numbers in SESSION_LOG).
+- 2026-12-23 ~16:45 owner on order 55: "We can make round base and look for any and all color leaks or uncolored edges from all side all angles".
