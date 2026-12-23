@@ -915,3 +915,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~12:55 owner: "So printer prints faster then slicer estimates?" (yes, ~3.4 % on 24 prints) then "Na but Alaram always runs late" -> causes measured, bridge patch ready in `tools/u1_bridge_fix/`, asked for his OK to put it in and restart the bridge.
 - 2026-12-23 ~13:33 owner: "Yes and also pull and model new orfdr" -> alarm fix live; order 55 pulled, pictures made, asked for the picture OK + 70 credits.
 - 2026-12-23 ~13:45 owner on order 55: "No he wants all logo and text just simplified"; "Keep shirt plain" -> all logos + texts drawn in thick flat shapes, shirt plain, sent again.
+- 2026-12-23 ~14:30 owner on order 55: "Remove black band from all hands" -> front, back and full picture v3 without the six wristbands.

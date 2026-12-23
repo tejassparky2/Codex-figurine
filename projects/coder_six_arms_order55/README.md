@@ -12,3 +12,6 @@ Order: ships by 30 Dec, needs it by 28 Dec; no base text in the order. Customer 
 - Tripo still gets the plain `front_v2_4k.png` + `back_v2_4k.png`; the four things, books, mug and base are our own flat pieces with the logos in them (glued: tell him).
 - `stroke_check.py full_v1.png 15 1180` at 150 mm: logos and base text 0.6-2.0 mm lines = fine; book titles 0.47-0.52 mm, 3.5 mm high = the limit: use a bolder type, print the spines flat, face up.
 - Replaces "white T-shirt ... no logos" above: only the shirt stays plain.
+
+## 14:35 owner: "Remove black band from all hands"
+All six wristbands removed. NEWEST: look `art/full_v3.png`; Tripo input `art/front_v3_4k.png` + `art/back_v3_4k.png` (v2 = with bands, old). No wristbands = black is gone from the arms: at arm height the man has skin, light blue, white (+ black hair). Still waits for his yes + 70 credits.
