@@ -147,3 +147,5 @@ update rules.py SHELF/PREVIEW_HEX "Silk Gold" if renders no longer match the spo
 Sealed 1 kg: Pure White x2, Pitch Black, Apricot, Simply Silver, Matte Beige, Light Beige (new), Beige Brown (new), Silk Molten Gold, Dream Polymers Traffic Red. Sealed 500 g Snapmaker SnapSpeed: black, white.
 Open: Apricot x2, Matte Beige, dark brown (~1/3, no spare), black x2, Haiteng silk gold (~200 g), yellow, orange, red (Snapmaker SnapSpeed), maroon, pink, purple, WOL3D bright blue, WOL3D dark blue (= our "Royal Blue"; owner does not remember the maker's names), light blue, grass green (looks more lime than #00B51B), WOL3D dark bottle green, silver, rust copper, white on the U1 (low), Cool White on the A1.
 Grams of open spools are eye estimates (+-150 g). Grams per print: scripts/grams_by_spool.py.
+
+**2026-12-24:** Numakers Silk Molten Gold is open (about 920 g left after Krishna) and the owner likes the print: "Silk Molten gold came out good". Use it as THE gold for new files; the old Haiteng Silk Gold (about 200 g) only to finish. Never mix both golds on one order.

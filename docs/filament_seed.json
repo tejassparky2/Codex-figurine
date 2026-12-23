@@ -182,11 +182,14 @@
    "name": "Silk Molten Gold",
    "hex": null,
    "maker": "Numakers PLA Silk",
-   "open": [],
-   "sealedGrams": [
-    1000
+   "open": [
+    {
+     "where": "table",
+     "gramsEstimated": 920
+    }
    ],
-   "note": "next gold (owner 2026-12-13); measure a print before use"
+   "sealedGrams": [],
+   "note": "opened for Krishna v9 (80 g); owner 2026-12-24: \"Silk Molten gold came out good\". The gold for new files; swatch not measured, shop photo about #EFC304"
   },
   {
    "name": "Yellow",

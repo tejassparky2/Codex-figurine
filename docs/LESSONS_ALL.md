@@ -110,7 +110,7 @@
 | C9 | Filters on a group stay inside each person; protect masks for every designed feature; speck cleanup per person. | PLAYBOOK 12-01, F70 | - | `scripts/colour_cleanup.py` | protect array passed |
 | C10 | Hidden faces recoloured to save colour changes gained nothing (0 of 2,588 slots). Don't re-try. | KFS 12-15 | "reduce useless color changes and time" | `scripts/change_reduce.py --report-only` | report hidden_only = 0 |
 | C11 | Before writing a rule, pick the faulty pixel and print its label (5 rules once built on a wrong diagnosis). | F70 | - | `projects/couple_gown_sherwani/color_r7/pick.py` | - |
-| C12 | Customer-red buttons may print white and he paints them; gold: Silk Gold now, Molten Gold next (sealed). | ELF 12-10, 12-13 | "make it white will paint red"; "I decided molten gold" | - | filament_seed.json |
+| C12 | Customer-red buttons may print white and he paints them; gold: Numakers Silk Molten Gold (owner 2026-12-24 "came out good"); old Silk Gold only to finish. | ELF 12-10, 12-13 | "make it white will paint red"; "I decided molten gold" | - | filament_seed.json |
 
 ## 5. Edges / leaks / bare edges / clay follows paint
 | # | Rule | Taught by | Owner's words | Script | Proof |

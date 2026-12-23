@@ -7,7 +7,7 @@
 - [Tripo crumpled cheek bands](tripo-crumpled-cheek-bands.md) — crumpled face bands that smoothing cannot repair; regenerate instead
 - [Figurine faces need scale](figurine-faces-need-scale.md) — 20 mm heads cannot carry a face in 6 filaments; print busts large
 - [Verify before declaring done](verify-before-declaring-done.md) — show a large flat-shaded face close-up before calling a figurine finished
-- [Filament stock](filament-stock.md) — FULL list from owner photos 2026-12-17 (docs/filament_seed.json: 22 open, 12 sealed); skin Apricot #E6BAA8 / Matte Beige #C1A084 renders; next gold Numakers Silk Molten Gold (sealed, on the shelf)
+- [Filament stock](filament-stock.md) — FULL list from owner photos 2026-12-17 (docs/filament_seed.json: 22 open, 12 sealed); skin Apricot #E6BAA8 / Matte Beige #C1A084 renders; gold for new files = Numakers Silk Molten Gold (open, owner 2026-12-24 "came out good")
 - [Always ship a 4-side turnaround](always-four-side-turnaround.md) — front/right/back/left on every figurine, one locked lens across all four
 - [Hero render = FRONT](hero-render-recipe.md) — "hero render" always means the straight-front full figure, never 3/4; Blender mm scenes need clip_end raised
 - [Blender GPU needs driver 580](blender-gpu-driver.md) — Cycles fell back to CPU on driver 577; fixed with 621.24 on 2026-11-17
