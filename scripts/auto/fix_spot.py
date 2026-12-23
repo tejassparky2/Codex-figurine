@@ -74,7 +74,7 @@ class Fixer:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("inp"); ap.add_argument("out"); ap.add_argument("--at", action="append", default=[])
-    ap.add_argument("--answers"); ap.add_argument("--candidates"); ap.add_argument("--keep", type=float, default=.05); ap.add_argument("--grow", type=float, default=2.5); ap.add_argument("--sure", type=int, default=2); a = ap.parse_args(argv)
+    ap.add_argument("--answers"); ap.add_argument("--candidates"); ap.add_argument("--keep", type=float, default=.05); ap.add_argument("--grow", type=float, default=2.5); ap.add_argument("--sure", type=int, default=2); ap.add_argument("--allow-vanish", action="store_true", help="small whole pieces may be painted over (a wrong speck)"); a = ap.parse_args(argv)
     t = time.time(); z = dict(np.load(a.inp)); X = Fixer(z["v"], z["f"], z["l"]); S = []
     for q in a.at: v = [float(x) for x in q.split(",")]; S.append((q, v[:3], v[3] if len(v) > 3 else 1.))
     if a.answers:
@@ -82,6 +82,10 @@ def main(argv=None):
         S += [(f"#{c['no']}", c["at"], float(np.clip(c.get("r", c.get("radius", 1.)) or 1., .6, 3))) for c in C if "no" in c and A.get(str(c["no"]), {}).get("fault") and A[str(c["no"])].get("sure", 2) >= a.sure]
     pr = z["protect"].astype(bool) if "protect" in z else None
     for n, at, r in S: o = X.solve(at, r, keep=a.keep, grow=a.grow, protect=pr); print(f"{n:28s}", {k: v for k, v in o.items() if k[0] != "_"})
+    if not a.allow_vanish:                                          # a pearl, a button, a light dot inside a repaired spot is a small piece of its own: it never disappears (scarf lady 2026-12-23: both pearls were painted over)
+        from spot_fix import pieces
+        L0 = np.asarray(z["l"]).astype(np.int64); c = pieces(X.F, L0, len(X.V)); ar = np.bincount(c, X.area); gone = np.bincount(c, (X.L == L0) * X.area) < .15 * ar; small = (ar > .3) & (ar < 6) & gone
+        for k in np.flatnonzero(small): w = c == k; X.L[w] = L0[w]; print(f"KEPT a whole piece of colour {L0[w][0]}, {ar[k]:.2f} mm2 at {np.round(X.cen[w].mean(0), 1).tolist()} (would have vanished; --allow-vanish lets it go)")
     z["l"] = X.L.astype(z["l"].dtype); np.savez(a.out, **z); print(a.out, len(S), "spots", round(time.time() - t, 1), "s")
 
 

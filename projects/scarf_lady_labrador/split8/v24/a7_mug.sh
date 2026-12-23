@@ -1,0 +1,1 @@
+C:/Users/tejas/.venvs/e3d/Scripts/python.exe scripts/auto/fix_spot.py $W/a6.npz $W/a7.npz --at=-50.73,-24.56,104.47,1.0 --at=-38.76,-35.80,94.22,1.1 --at=-40.05,-34.50,95.68,1.0 --at=-38.32,-35.43,94.29,1.0
