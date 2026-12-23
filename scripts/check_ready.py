@@ -41,6 +41,7 @@ def main(argv=None):
     ap.add_argument("--gcode", help="use an existing slice instead of slicing")
     ap.add_argument("--out", help="slice output folder (default: a temp folder)")
     ap.add_argument("--soles", help="why a foot may stay uneven (kneeling knee, paws): the sole FAIL becomes a note. Shoes: never, fill them with pipeline/solecut.py flat_soles()")
+    ap.add_argument("--faces", help="REPORT.json of scripts/qa/face_lines.py with every row answered, or 'none: why there is no face on this part' (owner 2026-12-24, eight circles on a face that had passed every check)")
     a = ap.parse_args(argv)
     bad = []
     fp = file_pauses(a.ready)
@@ -124,6 +125,17 @@ def main(argv=None):
         if feet and not off: print("  gluing bottoms: flat")
     except Exception as e:  # noqa: BLE001
         (print if a.soles else bad.append)(f"soles not checked: {type(e).__name__} {e}")
+    if not a.faces: bad.append("faces not looked at: run scripts/qa/face_lines.py on every face (--report R.json --sheet S.jpg), look at each row, answer it, then --faces R.json; no face on this part: --faces 'none: why'")
+    elif not a.faces.startswith("none"):
+        import json
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import sole_flat as SF
+            R = json.loads(Path(a.faces).read_text(encoding="utf-8")); op = [r["no"] for r in R["rows"] if not r.get("answer")]; n = len(SF.load(str(a.ready))[1])
+            if R["stamp"][0] != n: bad.append(f"the face report is of another paint ({R['stamp'][0]} faces, this file {n}): run face_lines.py again")
+            elif op: bad.append(f"face report: {len(op)} rows not answered: {op[:12]}")
+            else: print(f"  faces: {len(R['rows'])} places looked at and answered")
+        except Exception as e: bad.append(f"face report not readable: {type(e).__name__} {e}")
+    else: print("  faces:", a.faces)
     try:                              # what his Orca puts back when it opens the file: our slice must be the slice he prints (2026-12-23, supports in the dog's mouth)
         sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import unlisted_settings as US
         for k, was, ours in US.unlisted(str(a.ready if hasattr(a, "ready") else a.file))[1] or []: bad.append(f"setting {k}: our file {ours}, but it is not listed as changed, so his slicer uses {was} (run scripts/qa/unlisted_settings.py --fix)")

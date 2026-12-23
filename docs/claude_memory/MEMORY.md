@@ -125,3 +125,4 @@
 - [Check back + hands in Tripo first](check-back-and-hands-in-tripo.md) — owner 2026-12-23: back, arms, every hand checked in Tripo before accepting; missing = new run with FRONT + BACK pictures, never a repaired arm; glued groups get a FLAT base
 - [Teeth same as the art](teeth-same-as-art.md) — owner 2026-12-23: open smiles = single teeth traced from the approved picture (`teeth_fill.py --art`), never a plain white band; check the mouth against the picture in round 1
 - [Face against the art](face-against-art.md) — owner 2026-12-23 (dog Muffin "so many leaks ... why not catched"): every face, animals too, through scripts/qa/art_face.py against the approved picture before sending
+- [Face lines check](face-lines-check.md) — owner 2026-12-24 (8 circles, "make sure from next all get catch"): scripts/qa/face_lines.py on every face, every row looked at + answered, before pictures and files; check_ready.py --faces FAILS without it

@@ -76,3 +76,5 @@ base, pauses in his awake hours via `pause_time.py`) -> support paint -> `ready_
 pictures -> his OK -> `publish_file.py set`.
 
 **Designed objects in several colours on the A1 (2026-12-23, clock):** one closed body per colour -> `scripts/a1_volumes_project.py` (no paint, exact borders); look at the result with `scripts/qa/printed_view.py plate_1.gcode OUT.png` before any picture is sent. Fewest glued parts first: ask what must move; a show piece can be one print.
+
+| Torn hairline / lash / lip line, bare mouth or eye corner (owner 2026-12-24) | find: `scripts/qa/face_lines.py` (every face, every row answered, `check_ready.py --faces`); his circles -> places: `scripts/qa/circle_spots.py`; repair: `scripts/auto/poly_paint.py` | scarf lady v8 |
