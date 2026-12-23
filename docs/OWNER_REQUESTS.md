@@ -914,3 +914,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~04:12 owner: "Bad is worst from next please check model hands everything in tripo itself if it's not there we will give front and back input to tripo" ("Bad" = back; 2 photos of the back) -> RULES 3.8b, gate in quick_start.py.
 - 2026-12-23 ~12:55 owner: "So printer prints faster then slicer estimates?" (yes, ~3.4 % on 24 prints) then "Na but Alaram always runs late" -> causes measured, bridge patch ready in `tools/u1_bridge_fix/`, asked for his OK to put it in and restart the bridge.
 - 2026-12-23 ~13:33 owner: "Yes and also pull and model new orfdr" -> alarm fix live; order 55 pulled, pictures made, asked for the picture OK + 70 credits.
+- 2026-12-23 ~13:45 owner on order 55: "No he wants all logo and text just simplified"; "Keep shirt plain" -> all logos + texts drawn in thick flat shapes, shirt plain, sent again.

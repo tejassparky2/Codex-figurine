@@ -6,3 +6,9 @@ Order: ships by 30 Dec, needs it by 28 Dec; no base text in the order. Customer 
 - Plan: logos + code lines + laptop sign as thin flat coloured plates (A1), glued on the FRONT of the plain blocks; books, mug and base as own pieces (A1). Book titles would be ~2 mm high = not readable at this size: ask / bigger letters.
 - Watch in Tripo: 6 arms from shoulder to hand, 5 fingers per hand (front + back picture both show finger tips), neck, forearms ~6 mm, flat seat. Fill `model_check.json` first.
 - Colours: skin, black, light blue, navy, white, dark grey, red, green, bright blue = 9 on one body: pause plan decides which held things are printed apart.
+
+## 13:55 owner: "No he wants all logo and text just simplified", then "Keep shirt plain"
+- **Look to follow: `art/full_v2.png`** (ChatGPT, all logos + texts in thick flat shapes, base, 4 books, mug; T-shirt plain). Waits for his yes + 70 credits.
+- Tripo still gets the plain `front_v2_4k.png` + `back_v2_4k.png`; the four things, books, mug and base are our own flat pieces with the logos in them (glued: tell him).
+- `stroke_check.py full_v1.png 15 1180` at 150 mm: logos and base text 0.6-2.0 mm lines = fine; book titles 0.47-0.52 mm, 3.5 mm high = the limit: use a bolder type, print the spines flat, face up.
+- Replaces "white T-shirt ... no logos" above: only the shirt stays plain.
