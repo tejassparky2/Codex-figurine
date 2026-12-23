@@ -11,6 +11,7 @@ palette:                    # colour name -> spool on the shelf (pipeline/rules.
   white: Pure White
   shirt: Light Blue       # open shirt
   jeans: Royal Blue
+  tile: Dark Green        # ChatGPT tile, on the man since v2
 people:
   - id: person1
     objects:                # every object the customer would name, with its colour

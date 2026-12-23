@@ -175,23 +175,15 @@
   },
   "coder-six-arms/figure": {
    "printer": "U1",
-   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Man-150mm-U1-upright-READY-v1.3mf"
+   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Man-150mm-U1-upright-READY-v2.3mf"
   },
   "coder-six-arms/base": {
-   "printer": "A1",
-   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Base-Mug-A1-v1.3mf"
-  },
-  "coder-six-arms/chips-tile": {
-   "printer": "A1",
-   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Chips-Tile-A1-v1.3mf"
+   "printer": "U1",
+   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Base-Books-Mug-U1-v2.3mf"
   },
   "coder-six-arms/console-screen": {
    "printer": "A1",
-   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Console-Screen-A1-v1.3mf"
-  },
-  "coder-six-arms/books": {
-   "printer": "U1",
-   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Books-U1-v1.3mf"
+   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Console-Screen-Bag-A1-v2.3mf"
   }
  }
 }

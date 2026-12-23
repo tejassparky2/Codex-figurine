@@ -1,14 +1,14 @@
-"""pics_ready.py a|b : the PRINT pieces put together (man, 4 hand pieces, books, mug, base with the bent text strip) in the spool colours.  a = front + four sides, b = close-ups"""
+"""pics_ready.py a|b : the PRINT pieces put together (v2, minimum split: man with the tile, 3 hand pieces, one base with books, mug and text) in the spool colours.  a = front + four sides, b = close-ups"""
 import sys, numpy as np; sys.path[:0]=['scripts','projects/coder_six_arms_order55/pieces']; import quick_render as Q; from shapes import COL; from PIL import Image, ImageDraw, ImageFont
 J='projects/coder_six_arms_order55/ready/'; O='projects/coder_six_arms_order55/'; HEX=['#E6BAA8','#0E0E10','#FFFFFF','#7FB2E5','#01387B','#8C979D','#BB1D11','#0F7A4A','#1E8FD8','#FFCC33','#F1B3C0']; V,F,L=[],[],[]; n=0
 def put(v,f,l):
     global n; v=v.astype(float); V.append(v); F.append(f.astype(np.int64)+n); L.append(l.astype(int)); n+=len(v)
-z=np.load(J+'fit/man.npz'); put(z['v'],z['f'],z['l'])
-for k in ('console','tile','tablet','bag','books','mug'):
+z=np.load(J+'m3.npz'); l=z['l'].astype(int).copy(); l[l==5]=7; put(z['v']-np.array([0,0,1.]),z['f'],l)      # v2: the tile is part of him
+for k in ('console','tablet','bag'):
     z=np.load(J+f'fit/{k}.npz'); v=z['v'].copy()
-    if k in ('console','tile','tablet','bag'): v[:,2]-=1.
+    v[:,2]-=1.
     v=v[z['f']].reshape(-1,3); put(v,np.arange(len(v)).reshape(-1,3),z['l'])
-for c in ('black','white'): z=np.load(J+f'p/scene_{c}.npz'); v=z['v'][z['f']].reshape(-1,3); put(v,np.arange(len(v)).reshape(-1,3),np.full(len(v)//3,COL.index(c)))
+for c in ('black','white','jeans','yellow','green','pink','red'): z=np.load(J+f'p/e_{c}.npz'); v=z['v'][z['f']].reshape(-1,3)-np.array([0,12.,14.]); put(v,np.arange(len(v)).reshape(-1,3),np.full(len(v)//3,COL.index(c)))
 S=Q.Studio(np.vstack(V),np.vstack(F),np.concatenate(L),HEX,-1); ft=ImageFont.truetype('arialbd.ttf',34)
 def sheet(T,out,c):
     w,h=T[0][1].size; o=Image.new('RGB',(c*w,-(-len(T)//c)*(h+56)),'white'); d=ImageDraw.Draw(o)

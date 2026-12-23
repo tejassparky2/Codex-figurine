@@ -41,14 +41,14 @@ k='console'; W,H=FR[k]['w'],FR[k]['h']; c=near(T[k],{'black':(20,20,20),'white':
 wm=c['white'].copy(); wm[:, :int(9*PPM)]=0; wm[:,int(19*PPM):]=0; wm[int(10.6*PPM):]=0; logo=poly(wm,k,.06)
 body=rr(-W/2,-H/2,W/2,H/2,3.3); bl=CS.square((6.25,H+2)).translate((-W/2,-H/2-1)); rd=CS.square((6.2,H+2)).translate((W/2-6.2,-H/2-1)); bt=[]
 for x,y,r in ((88,101,40),(88,183,17),(55,214,17),(122,214,17),(88,249,17),(614,105,40),(614,191,17),(581,228,17),(648,226,17),(614,263,17)): bt.append(circ(*mm(k,x*s,y*s),r*s))
-bt=CS.batch_boolean(bt,M.OpType.Add); finish(k,body,'black',[('white',logo),('black',bt)],4.0,full=[('blue',bl),('red',rd)],raised=[('black',bt,.4)])
+bt=CS.batch_boolean(bt,M.OpType.Add); finish(k,body,'black',[('white',logo),('black',bt)],4.0,full=[('blue',bl),('red',rd)])
 # tile
 k='tile'; W,H=FR[k]['w'],FR[k]['h']; c=near(T[k],{'green':(8,125,60),'white':(250,250,250),'skin':(255,170,115)}); wm=c['white'].copy(); wm[:int(1.6*PPM)]=0; wm[int(15.1*PPM):]=0; wm[:,:int(3*PPM)]=0; wm[:,int(17.2*PPM):]=0; finish(k,rr(-W/2,-H/2,W/2,H/2,3.6),'green',[('white',poly(wm,k,.06))],4.8)
 # tablet
 k='tablet'; W,H=FR[k]['w'],FR[k]['h']; s=W/700; c=near(T[k],{'black':(25,25,25),'lb':(55,190,245),'blue':(5,145,250),'x':(250,75,75),'g':(45,225,80),'w':(250,250,250),'y':(255,235,5),'skin':(255,170,115)})
 q=(c['lb']|c['blue']); q[:int(1.7*PPM)]=0; q[int(6.65*PPM):]=0; q[:,:int(2.5*PPM)]=0; q[:,int(12.6*PPM):]=0; ln=lambda a,b,y0,y1: cap(mm(k,a*s,0)[0],mm(k,b*s,0)[0],mm(k,0,(y0+y1)/2*s)[1],(y1-y0)*s)
 out=rr(-W/2,-H/2,W/2,H/2,2.7); rim=out.offset(-.35,M.JoinType.Round,2,48)-out.offset(-1.5,M.JoinType.Round,2,48)
-finish(k,out,'black',[('blue',poly(q,k,.07)+ln(107,607,181,241)),('red',ln(115,458,257,310)),('white',ln(120,442,410,464)+ln(117,551,332,388)+ln(117,583,484,540))],4.0,raised=[('black',rim,.4),('white',ln(117,551,332,388)+ln(117,583,484,540),.2),('green',ln(117,551,332,388),.4,.2),('yellow',ln(117,583,484,540),.4,.2)],under=('blue','red'))
+finish(k,out,'black',[('blue',poly(q,k,.07)+ln(107,607,181,241)),('red',ln(115,458,257,310)),('white',ln(120,442,410,464)+ln(117,551,332,388)+ln(117,583,484,540))],4.0,groove=out.offset(-1.0,M.JoinType.Round,2,48)-out.offset(-1.5,M.JoinType.Round,2,48),raised=[('white',ln(117,551,332,388)+ln(117,583,484,540),.2),('green',ln(117,551,332,388),.4,.2),('yellow',ln(117,583,484,540),.4,.2)],under=('blue','red'))
 # bag : outline = the block's own outline seen from the front
 k='bag'; W,H=FR[k]['w'],FR[k]['h']; z=np.load('projects/coder_six_arms_order55/color_r1/work/c1.npz'); V=z['v'].astype(float)-np.array(FR[k]['centre']); F=z['f'][(z['l']==6)]; a,b,d=V@np.array(FR[k]['u']),V@np.array(FR[k]['v']),V@np.array(FR[k]['n']); m=(np.abs(a[F]).max(1)<W/2+1)&(np.abs(b[F]).max(1)<H/2+1)&(np.abs(d[F]).max(1)<8); g=np.zeros((int(H*PPM),int(W*PPM)),np.uint8)
 pts=np.stack([(a[F[m]]+W/2)*PPM,(H/2-b[F[m]])*PPM],2).round().astype(np.int32); cv2.fillPoly(g,list(pts),1) if False else [cv2.fillConvexPoly(g,t,1) for t in pts]; g=cv2.morphologyEx(g,cv2.MORPH_CLOSE,np.ones((151,151),np.uint8)) if False else g; f=g.copy()

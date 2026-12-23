@@ -17,6 +17,7 @@ SHELF = {
                                # hex given by the owner 2026-12-08 (was the estimate #C9AE8F). Skin for dark-skinned clients.
     "Rust Copper": "#8D4931",  # owner 2026-12-11 (Kylo poodle coat): Numakers PLA+ Rust Copper, maker hex
     "Light Beige": "#D7CAAB", "Imperial Red": "#6E0B05",   # owner photos 2026-12-17 (full spool list: docs/filament_seed.json); maker hexes
+    "Dark Green": "#0F7A4A",   # WOL3D bottle green, open on the table (docs/filament_seed.json); shown colour, swatch not measured (2026-12-23)
     "Army Green": "#4B5320",   # owner 2026-12-03 (bust shirt): on the shelf; hex = standard army green, OWNER CONFIRM swatch. 2026-12-14: the owner's dark green spool is WOL3D; photo looks bottle/teal green (~#233331 in dim light), NOT olive: measure the real swatch
 }
 SKIN_SLICER_HEX = "#E6BAA8"     # RULES 9.10 (OWNER TO CONFIRM)

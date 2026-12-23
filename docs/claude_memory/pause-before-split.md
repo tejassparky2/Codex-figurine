@@ -33,3 +33,5 @@ Related: [[minimize-hand-painting]].
 **Owner, 2026-12-05 ~17:50 (final form of the rule):** "Splitting only for big models or impossible to print with pause models only after asking me". Split is allowed ONLY when (a) the model is big (like the
 6-person family 70th) or (b) no pause plan exists at any turn/tilt, AND only after the owner says yes. Benchmark
 split copies inside an agent worktree (never printed) are OK for comparing with historical per-part gates.
+
+**2026-12-23, order 55 ("See for minimum split"):** I had sent a man in nine glued pieces without weighing it. Before any print file: make the colour-by-height table with every item in place, keep each item on the figure when a spool is free at its height (one more stop beats one more glue joint), print everything that stands on the base WITH the base (U1), and say why each loose piece must be loose. Lesson X43 in docs/LESSONS_ALL.md.

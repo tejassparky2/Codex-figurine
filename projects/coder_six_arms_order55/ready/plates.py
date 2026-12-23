@@ -32,6 +32,11 @@ save('b',B); C={}
 for c,m in parts(O+'bag.npz').items(): add(C,c,m.translate((-18,0,0)))
 for c,m in parts(O+'tile.npz').items(): add(C,c,m.translate((16,0,0)))
 save('c',C)
+# g: the three hand pieces that must be glued, on one plate: black, white, red, bright blue; ONE stop at 4.4 mm (black -> dark green, bright blue -> yellow; layer 4.2 has no blue, white or red is in the hotend)
+G={}
+for k,x in (('console',-32),('tablet',2),('bag',32)):
+    for c,m in parts(O+k+'.npz').items(): add(G,c,m.translate((x,0,0)))
+save('g',G)
 # d: books, spines up; the little squares stand 0.48 mm proud on white
 bk=parts(J+'pieces/books.npz'); R=np.array([[1,0,0,45.85],[0,0,1,-12.5],[0,-1,0,-25.2]],float); D={}; sq=('yellow','green','pink','red'); top=13.8; LIFT={'pink':0.,'red':0.,'green':.16,'yellow':.32}      # one spool changes per layer: 13.96 blue -> red, 14.12 black -> green, 14.28 white -> yellow
 for c,m in bk.items():
