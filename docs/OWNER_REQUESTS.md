@@ -925,3 +925,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~17:35 owner on order 55 r3: "Fix theeth please".
 - 2026-12-23 ~17:45 owner on order 55 r4: "Try to make theeth as same as art".
 - 2026-12-23 ~19:56-20:05 owner (dog Muffin): "There so many leaks in dog face why it's not catched? Fix them", "Please match to art trace and color correctly", "Will this be ready until u1 current print finishes? Speed up use multi workers" -> face traced from the approved picture, v4 sliced 9 h 00, two helpers used, `art_face.py` added.
+- 2026-12-23 ~20:58-21:05 owner: "with tilted too support touch mouth right" (his slice), "or any seetings to avoid those stubborn support marks?", "the traffic red prints well?" + photo of two brown hearts, "dog started with current only leave", "But traffic red printed well on clock" + photo -> cause of the different slice found (first layer), red explained (see-through: bright on white, brown on black).

@@ -113,6 +113,10 @@ def main(argv=None):
     lost = log.count("Potentially lost branch")
     if lost:
         print(f"  WARN {lost} 'Potentially lost branch' tree-support warning(s): look at the supports in Orca")
+    try:                              # what his Orca puts back when it opens the file: our slice must be the slice he prints (2026-12-23, supports in the dog's mouth)
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import unlisted_settings as US
+        for k, was, ours in US.unlisted(str(a.ready if hasattr(a, "ready") else a.file))[1] or []: bad.append(f"setting {k}: our file {ours}, but it is not listed as changed, so his slicer uses {was} (run scripts/qa/unlisted_settings.py --fix)")
+    except Exception as e: print("  settings check not run:", e)
     for b in bad:
         print("FAIL:", b)
     print("RESULT:", "FAIL" if bad else "PASS")

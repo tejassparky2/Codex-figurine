@@ -180,6 +180,9 @@ with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as zo:
         elif n == "Metadata/model_settings.config":
             zo.writestr(n, ms)
         elif n == "Metadata/project_settings.config":
+            import sys as _s; from pathlib import Path as _P; _s.path.insert(0, str(_P(__file__).resolve().parents[4] / "scripts" / "qa")); import unlisted_settings as _US
+            _r = _US.align(cfg)                      # what his Orca puts back when it opens the file (first layer 0.20): the file says so itself, so our slice = his slice (2026-12-23)
+            if _r: print("set to the preset, as his slicer does:", ", ".join(f"{k} {b} -> {v}" for k, v, b in _r))
             zo.writestr(n, json.dumps(cfg, indent=4))
         elif n == "Metadata/custom_gcode_per_layer.xml":
             zo.writestr(n, cg)
