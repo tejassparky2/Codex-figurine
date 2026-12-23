@@ -119,3 +119,7 @@ protect + slivers). Pictures renders/r3/r3_face.jpg, r3_4sides.jpg sent. NEXT = 
 
 ## Lady v6 (2026-12-23 ~23:35): v5 with flat soles, THE file; v5 in `old/`
 `split8/v24/a9_soles.py` (fill kept 0.3 mm inside the pockets of the base that is already printed) -> `split8/v24/p_lady6.sh`. On the floor 971 -> 1251 mm2 (shoe 610, knee 534, toe 107). 16 h 15; layer 177 (+3 h 26) Light Beige -> Simply Silver, 387 (+7 h 13) Black -> Apricot, 569 (+10 h 48) Simply Silver -> Pure White, 601 (+11 h 29) Yellow -> Black. verify, check_ready, plate map, line, air check PASS; colours 0.00 mm2 wrong; no support on the face.
+
+## v7, 24 Dec: white shoes
+Owner: "Use white for shoe" + "make sure shoes are flat and glues correctly". `split8/v24/a10_white_shoes.py`: the shoes are all that the first spool of that head prints below layer 177, so only the colour of filament 1 changed (Light Beige -> Pure White); paint, supports, stops untouched. Start Pure White, Black, Royal Blue, Yellow; layer 177 Pure White -> Simply Silver, 387 Black -> Apricot, 569 Simply Silver -> Pure White, 601 Yellow -> Black; 16 h 15.
+Seat in the printed base (pockets 1 mm deep): shoe 609 of 724 mm2, knee 534 of 563, back toe 107 of 127, all three on one plane, she can slide 0.32 mm, overlap 0. Muffin v4 (already printing): 2635 of 3381 mm2, slide 0.56-0.9 mm. verify, check_ready, read-back 0.00 mm2, air 0, settings all listed, plate map: pass.
