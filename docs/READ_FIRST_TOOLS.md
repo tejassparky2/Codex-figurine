@@ -25,6 +25,7 @@ step), `PROVEN_METHODS.md` (how each feature is done), `SPEED.md` (measured spee
 | thin light rim along hair / beard / brows / beads, raw jagged borders | `scripts/auto/edge_finish.py` (LAST step, after the review; specks, smooth cut, 0.10 mm over the fold), then `scripts/qa/before_after.py` |
 | "one last check, all angles, zoomed" before a print file | `scripts/qa/zoom_sweep.py MESH OUTDIR --pal` (16 views, gap-free tiles, place in mm on each) and LOOK at every sheet |
 | the spots the eye lets pass (owner 2026-12-23 "Why this didn't got catched?") | `scripts/qa/off_fold.py MESH.npz --pal ..` BEFORE every print file: list of colour edges that are not on a sculpted fold + tiny patches; repair or answer EVERY row |
+| a face that differs from the approved picture (owner 2026-12-23, dog Muffin) | `scripts/qa/art_face.py MESH ART --pal --lm --box --out` on EVERY face, animals too, before the first pictures: lists every patch where the picture shows another colour (4+ points seen in both) |
 | 3MF over 30 MiB | `scripts/zip_tight.py IN OUT`, then verify_3mf on OUT |
 | disk full | `scripts/clean_printed.py` = exact list of printed jobs' files; `--delete LIST --yes` only after his yes |
 | a colour must change at a height so 4 heads are enough (beads, buttons) | `scripts/auto/height_recolour.py IN OUT --pal --rule "brown>black:69.28-200"`: cuts the mesh exactly on a layer line (n x 0.16 when upright), closed mesh; then `export_paint.py --to-slot` + `--pause` on the next layer |

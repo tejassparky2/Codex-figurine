@@ -924,3 +924,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~16:55 owner on order 55 r2: "Reduce the size of iris slightly in both eyes".
 - 2026-12-23 ~17:35 owner on order 55 r3: "Fix theeth please".
 - 2026-12-23 ~17:45 owner on order 55 r4: "Try to make theeth as same as art".
+- 2026-12-23 ~19:56-20:05 owner (dog Muffin): "There so many leaks in dog face why it's not catched? Fix them", "Please match to art trace and color correctly", "Will this be ready until u1 current print finishes? Speed up use multi workers" -> face traced from the approved picture, v4 sliced 9 h 00, two helpers used, `art_face.py` added.
