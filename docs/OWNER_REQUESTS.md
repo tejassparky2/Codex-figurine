@@ -912,3 +912,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~04:00 owner: "Don't fits" + 2 photos (mom + girl on the family-of-4 base) -> measured: mom right, girl 4 mm out; picture `Family4-girl-4mm.jpg` sent.
 - 2026-12-23 ~04:10 owner: photo of the glued family + "Give flat base" -> `Family4-Base-Heart-FLAT-v4-A1.3mf` (120 x 77 x 15 mm, flat top, 1 h 34), key `family-4/base-flat`.
 - 2026-12-23 ~04:12 owner: "Bad is worst from next please check model hands everything in tripo itself if it's not there we will give front and back input to tripo" ("Bad" = back; 2 photos of the back) -> RULES 3.8b, gate in quick_start.py.
+- 2026-12-23 ~12:55 owner: "So printer prints faster then slicer estimates?" (yes, ~3.4 % on 24 prints) then "Na but Alaram always runs late" -> causes measured, bridge patch ready in `tools/u1_bridge_fix/`, asked for his OK to put it in and restart the bridge.

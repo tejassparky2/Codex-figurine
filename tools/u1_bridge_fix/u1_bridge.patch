@@ -1,0 +1,121 @@
+--- a/tools/u1-bridge/u1_bridge.py
++++ b/tools/u1-bridge/u1_bridge.py
+@@ -11,7 +11,8 @@
+ Log: ~/.config/yours3d/u1-bridge.log    State: ~/.config/yours3d/u1-bridge-state.json
+ 
+ Next pause and end: the running G-code is read from the printer once per print (GET), and the time is counted from the
+-live layer at slicer speed, so the alarm is never early. While the PC is off nothing is sent; when it is back, a print
++live layer at the speed this print really runs (the U1 is ~3 % faster than the slicer), a look every minute in the last
++15 minutes before a pause or the end. While the PC is off nothing is sent; when it is back, a print
+ that finished meanwhile is filled in from the printer's job history.
+ 
+   pythonw u1_bridge.py          run (listens live, full look every 5 min), no window
+@@ -27,6 +28,9 @@
+ CACHE = Path.home() / ".cache" / "yours3d-u1"
+ TICK = 300       # a full look at least every 5 minutes (owner, 18 Dec 2026: "check every 5 minutes that's enough")
+ PROGRESS = 290   # live layer and times go with every look
++SOON = 15 * 60   # this close to a pause or the end: a look every minute and at every new layer (owner, 23 Dec 2026: "alarm always
++SOON_TICK = 60   # runs late": the site's layer was up to 5 minutes old, and the app holds the ring until the layer is there)
++QUIET = 45       # the printer sends something every second; this long without a word = the connection is dead: connect again
+ # Between looks the bridge listens to the printer's own live updates (Moonraker websocket, subscribe = read only),
+ # so a start, pause, resume or finish is sent within seconds (owner, 19 Dec 2026).
+ ENDED = {"completed": "finished", "cancelled": "cancelled", "error": "cancelled", "klippy_shutdown": "cancelled",
+@@ -173,6 +177,14 @@
+     return st
+ 
+ 
++def pace(real_s, slicer_min):
++    """How fast this print really runs next to the slicer (0.95 = 5 % faster). Early in a print mostly the U1's usual 0.97
++    (24 finished prints, Dec 2026: middle value 3.4 % faster), later its own measured speed."""
++    if not real_s or slicer_min < 5 or not 0.85 < real_s / 60 / slicer_min < 1.15:   # e.g. a power-loss recovery counts from 0
++        return 0.97
++    return (real_s / 60 + 120 * 0.97) / (slicer_min + 120)
++
++
+ def step(base, st, now=None):
+     """One look at the printer; returns the events to send, in order."""
+     now = now or time.time()
+@@ -213,6 +225,7 @@
+         if followed:
+             cur["last"] = "done"
+ 
++    st["soon"] = False
+     j = next((x for x in jobs if x.get("status") == "in_progress" and x.get("filename") == ps.get("filename")), None)
+     if j and ps.get("state") in ("printing", "paused"):
+         if cur.get("job") != j["job_id"]:
+@@ -227,18 +240,29 @@
+         L = info.get("current_layer") or 0
+         # The whole plan goes as soon as layer 1 prints (not during heating: counting from then would be early).
+         first = state == "printing" and L >= 1 and not cur.get("planSent")
+-        if state == "printing" and (now - cur.get("progressAt", 0) >= PROGRESS or events or first):
++        if L != cur.get("layer"):      # the time left is counted from the moment this layer was first seen
++            cur["layer"], cur["layerAt"] = L, now
++        due = min(cur.get("dueAt") or [float("inf")], key=lambda t: t if t > now - SOON else float("inf"))
++        near = -SOON < due - now < SOON
++        st["soon"] = state == "printing" and near
++        every = SOON_TICK - 5 if near else PROGRESS
++        if state == "printing" and (now - cur.get("progressAt", 0) >= every or events or first or (near and cur["layerAt"] == now)):
+             e = ev("progress", j, now, live=True)
+             try:
+                 at, stops, tot = gcode_times(base, j["job_id"], j["filename"])
+                 if L >= 1 and L in at:
+                     ahead = [z for z in stops if z > L]
+-                    plan = [{"layer": z, "at": int((now + (at[z] - at[L]) * 60) * 1000)} for z in ahead]
++                    v = pace(ps.get("print_duration"), at[L])
++                    t0 = max(cur["layerAt"], now - 300)
++                    clock = lambda minute: int(max(now, t0 + (minute - at[L]) * 60 * v) * 1000)
++                    plan = [{"layer": z, "at": clock(at[z])} for z in ahead]
+                     if plan:
+                         e["nextPause"] = plan[0]
+                         e["pauses"] = plan
+                     if tot:
+-                        e["finishAt"] = int((now + (tot - at[L]) * 60) * 1000)
++                        e["finishAt"] = clock(tot)
++                    cur["dueAt"] = [x["at"] / 1000 for x in plan[:1]] + ([e["finishAt"] / 1000] if tot else [])
++                    st["soon"] = any(-SOON < t - now < SOON for t in cur["dueAt"])
+                     if first:
+                         cur["planSent"] = True
+                         log(f"plan for {e['printName']}: {len(plan)} pause(s) at layers {[x['layer'] for x in plan]}, "
+@@ -339,13 +363,16 @@
+                     return msg.decode("utf8", "ignore")
+ 
+     def wait(self, seconds, want_layer):
+-        """Waits up to `seconds`; returns early when the print state changes, or layer 1 starts if want_layer."""
++        """Waits up to `seconds`; returns early when the print state changes, or at a new layer if want_layer.
++        A connection can die without a word (Wi-Fi drop, printer switched off and on): silence for QUIET s is an error."""
+         end = time.time() + seconds
+         if not self.sock:
+             self.connect()
+         while (left := end - time.time()) > 0:
+-            raw = self.message(left)
++            raw = self.message(min(left, QUIET))
+             if raw is None:
++                if left > QUIET:
++                    raise OSError(f"no word for {QUIET} s")
+                 return False
+             try:
+                 m = json.loads(raw)
+@@ -406,9 +433,9 @@
+         except Exception as e:
+             log(f"error: {e!r}")
+         cur = st.get("print") or {}
+-        want_layer = cur.get("last") == "printing" and not cur.get("planSent")
++        want_layer = cur.get("last") == "printing" and (not cur.get("planSent") or st.get("soon"))
+         try:
+-            if ear.wait(TICK, want_layer):
++            if ear.wait(SOON_TICK if st.get("soon") else TICK, want_layer):
+                 time.sleep(2)  # let the printer settle, then look
+             if deaf:
+                 log("listening to the printer again")
+@@ -416,9 +443,9 @@
+         except (OSError, ValueError) as e:
+             ear.close()
+             if not deaf:
+-                log(f"can't listen to the printer ({e}); looking every 5 minutes instead")
++                log(f"can't listen to the printer ({e}); looking every 20 seconds until it works again")
+                 deaf = str(e)
+-            time.sleep(60 if offline else TICK)
++            time.sleep(60 if offline else 20)
+ 
+ 
+ if __name__ == "__main__":
