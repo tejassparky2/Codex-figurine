@@ -81,3 +81,6 @@ Seating simulation trap: after pushing the clock against the uprights it "stood"
 ### Folding stand v3 STRONG (2026-12-23 ~03:50, owner: "It should be strong and heige should not break"): THE STAND TO PRINT
 `models/print_ready/AeternumClock-FoldingStand-A1-v3-strong.3mf`: black, 2 h 38, 81 g. Same look and folding as v2; hinge post 80 mm tall (was 62) with 5 rings (was 3), braces from the post into the bottom and the back rod, 8 walls = the 8 mm rods are solid.
 Calculated for a 2 kg pull outward on one ball (not tested): hinge rings 1.0 MPa, bevelled ends 1.3, pin 2.8, rod beside the post 19 MPa; PLA about 50 along / 15-25 across the layers. So the hinge has roughly 15 times reserve and a rod would give first, at about 5 kg on a ball.
+
+### Folding stand v4 (2026-12-24 ~02:00, v3 failed 3 times on the A1: the back frame tore off): THE STAND TO PRINT
+`models/print_ready/AeternumClock-FoldingStand-A1-v4.3mf`: black, 2 h 53, 83.5 g + brim. Same stand, hinge and pin (`print/fold4.py` = fold2.py with a 0.25 mm instead of 1.2 mm chamfer on the plate side), parts turned to the middle of the plate (`print/plate4.py`), settings in `print/slice4.sh`. Folds free, pin free, stops open: simulated again. v3 in `old/`.

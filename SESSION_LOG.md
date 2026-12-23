@@ -69,6 +69,7 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-24 ~02:00 CLOCK STAND v3 FAILED 3 TIMES on the A1 (owner photo). v4 sent + on the website (state back to ready). Order 55 hand pieces: v3 with a 3 mm brim. His A1 plate needs a wash with dish soap (boy arm failed on it on 22 Dec too).
 - 2026-12-24 ~00:45 U1 ORDER (owner: order 55 also goes by Porter): dog until ~06:00 -> scarf lady v6 (Thu noon, 16 h 15) -> order 55 base v4 (Fri noon, 4 h 20) -> order 55 man v4 (Fri ~16:30, 15 h 15, skin spool still open). A1: clock stand -> order 55 console + screen + bag.
 - 2026-12-24 ~00:35 Owner gluing KRISHNA without activator, it moved: his seat touches 3319 of 5627 mm2 (2.6 mm hollow ring), base place 0.8 mm wide; glue map sent. All glued bottoms (seats, knees) now filled and checked, base place 0.4. Order 55 man v4 + base v4 on the website and sent. He has no activator left; Loctite Power Gel bought 23 Dec.
 - 2026-12-23 ~23:35 FLAT SOLES built into the tools (owner photo of mom's shoes): `solecut.flat_soles`, `qa/sole_flat.py`, `check_ready.py` fails uneven shoes. New files on the website: scarf lady v6, order 55 man v3 + base v3. Heel piece for mom (A1, white, 11 min, 2 copies) sent, optional: `projects/family_four_heart/ready/heel_fill.py`. Saint and hugging couple pass as they are. U1 order proposed: order 55 base, man, scarf lady.
