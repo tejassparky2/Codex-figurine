@@ -1,7 +1,7 @@
 # U1 bridge fix: the alarm runs late (owner 2026-12-23 "Na but Alaram always runs late")
 
-The bridge itself lives in the website repo (`tools/u1-bridge/u1_bridge.py`), running on the PC. State: PATCH READY AND TESTED, NOT PUT IN; waits for the owner's yes
-(copy the patched file in, restart the bridge, commit it in the website repo).
+The bridge itself lives in the website repo (`tools/u1-bridge/u1_bridge.py`), running on the PC. State: LIVE since 2026-12-23 13:34 (owner "Yes")
+
 
 Real pauses (printer's own `klippylogs/klippy.log*`, UTC, +5:30) against the bridge's log:
 
