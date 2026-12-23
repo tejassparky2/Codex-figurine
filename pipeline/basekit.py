@@ -35,7 +35,7 @@ OPENSCAD = [r"C:\Program Files\OpenSCAD\openscad.exe", r"C:\Program Files\OpenSC
 
 DEFAULTS = dict(
     text=[], heart=False, flat_top=False, width_mm=None, height_mm=15.0, setback_mm=10.0, corner_r_mm=6.0,
-    top_margin_mm=4.0, pocket_depth_mm=1.0, pocket_clear_mm=0.8, raise_mm=0.85, plaque_t_mm=1.5,
+    top_margin_mm=4.0, pocket_depth_mm=1.0, pocket_clear_mm=0.4, raise_mm=0.85, plaque_t_mm=1.5,
     ink_height_mm=7.5, font=None, shaped_font="Nirmala UI:style=Bold", ordinal_superscript=True,
     colours=["Black", "Pure White", "Red"], width_step_mm=1.0, bed=[270.0, 270.0])
 # pocket on the slope: side inset, top/bottom inset, depth, entry chamfer, corner radius; plaque clearance

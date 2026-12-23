@@ -84,3 +84,6 @@ Checked: man verify, check_ready, plate map, line check, colours read back 0.00 
 
 ## FLAT SOLES (2026-12-23 ~23:35, owner "always make shoes like flat to glue"): man v3 + base v3 are THE files; v2 in `old/`
 Shoes on the floor 222 -> 526 mm2 (`pipeline/solecut.flat_soles` in `ready/m2_colours.py`), pockets of the base follow. Man 15 h 04: layer 125 (+2 h 45) Pure White -> Black, 237 (+5 h 10) Royal Blue -> Pure White, 554 (+10 h 40) Light Blue -> Dark Green. Base 4 h 20, stops as v2. Man v3 and base v3 belong together (v2 base pockets are too small). Whole chain: `ready/v3.sh` (after `man.sh` made m1.npz). Checks as v2, all PASS; colours 0.00 mm2 wrong; soles: flat.
+
+## v4 (2026-12-24 ~00:35): the seat is flat too. Man v4 + base v4 are THE files; v3 in `old/`
+Owner: "make sure all gluing botton are flat to perfectly glue". Flat on the floor now shoes 276 + 286 mm2, seat 345 mm2 (was hanging 1.1 mm over the base on a small pad); every one stands in its own place, 1 mm deep, 0.3 mm room. Man 15 h 15: layer 125 (+2 h 46), 237 (+5 h 14), 554 (+10 h 48), same spools as v3. Base 4 h 19, stops as before. All checks PASS, colours 0.00 mm2 wrong, overlap man / base 0.

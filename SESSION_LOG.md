@@ -69,6 +69,7 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-24 ~00:35 Owner gluing KRISHNA without activator, it moved: his seat touches 3319 of 5627 mm2 (2.6 mm hollow ring), base place 0.8 mm wide; glue map sent. All glued bottoms (seats, knees) now filled and checked, base place 0.4. Order 55 man v4 + base v4 on the website and sent. He has no activator left; Loctite Power Gel bought 23 Dec.
 - 2026-12-23 ~23:35 FLAT SOLES built into the tools (owner photo of mom's shoes): `solecut.flat_soles`, `qa/sole_flat.py`, `check_ready.py` fails uneven shoes. New files on the website: scarf lady v6, order 55 man v3 + base v3. Heel piece for mom (A1, white, 11 min, 2 copies) sent, optional: `projects/family_four_heart/ready/heel_fill.py`. Saint and hugging couple pass as they are. U1 order proposed: order 55 base, man, scarf lady.
 - 2026-12-23 23:05 A1: clock folding stand v3 started (owner), 2 h 38, ends about 01:43. Family of 4 flat base printed (website, 22:54). Hinge measured in the print file: pin 5.0 mm, holes 5.6 mm, closed bottom, glue only on top of the pin. A1 next: order 55 console + screen + bag (stop at +2 h 17), start it in his awake hours. U1: dog until about 06:05.
 - 2026-12-23 ~22:45 ORDER 55 minimum split (owner): three files instead of five: U1 base with books, mug, text (4 h 20), U1 man with the tile (15 h 19), A1 console + screen + bag (2 h 47). Website changed; two rows there say NOT NEEDED (the API cannot delete). Skin spool still open.

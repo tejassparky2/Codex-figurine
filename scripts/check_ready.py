@@ -116,12 +116,12 @@ def main(argv=None):
         print(f"  WARN {lost} 'Potentially lost branch' tree-support warning(s): look at the supports in Orca")
     try:        # every shoe ONE flat sole (owner 2026-12-19 and, after mom of the family of 4 was printed with a hollow heel, again 2026-12-23)
         sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import sole_flat as SF
-        feet = SF.measure(*SF.load(str(a.ready)))[0]; off = [f for f in feet if f["on"].area() >= 8 and (f["flat"] < SF.MINP or (f["gaps"] and f["gaps"][0][0] > max(SF.MAXG, .05 * f["inner"])))]
-        for f in off:
-            t = f"sole at {[round(q) for q in f['bounds']]} is not one flat plane: {f['on'].area():.0f} of {f['outline'].area():.0f} mm2 on the floor" + (f", hollow {f['gaps'][0][0]} mm2 up to {f['gaps'][0][1]} mm" if f["gaps"] else "")
+        feet = SF.measure(*SF.load(str(a.ready)))[0]; off = [(f, w) for f in feet for w in [SF.uneven(f)] if w]
+        for f, w in off:
+            t = f"the bottom at {[round(q) for q in f['bounds']]} is not one flat plane: {w}"
             if a.soles: print("  note", t, "| allowed:", a.soles)
             else: bad.append(t)
-        if feet and not off: print("  soles: flat")
+        if feet and not off: print("  gluing bottoms: flat")
     except Exception as e:  # noqa: BLE001
         (print if a.soles else bad.append)(f"soles not checked: {type(e).__name__} {e}")
     try:                              # what his Orca puts back when it opens the file: our slice must be the slice he prints (2026-12-23, supports in the dog's mouth)

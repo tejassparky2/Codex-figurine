@@ -1,4 +1,4 @@
-"""sole_flat.py FILE.3mf|MESH.npz ... [--png OUT.jpg] [--h 4.0] : is every shoe ONE flat sole?  (owner 2026-12-19 "let shoe be flat ... not up down like this", again 2026-12-23 "always make shoes like flat to glue not heals or 2 size")
+"""sole_flat.py FILE.3mf|MESH.npz ... [--png OUT.jpg] [--h 4.0] : is every bottom that will be glued ONE flat plane: shoes, seats, knees?  (owner 2026-12-19 "let shoe be flat ... not up down like this", again 2026-12-23 "always make shoes like flat to glue not heals or 2 size"; 2026-12-24, Krishna would not glue, 3319 of 5627 mm2 touched: "make sure all gluing botton are flat to perfectly glue")
 The model as it stands (a tilted print file is read without its tilt).  Per foot: outline = everything within --h mm of the floor; flat = what lies on the floor (first 0.1 mm); the rest of the outline (less a 0.8 mm rounded rim) is a hollow, an arch or a second level, with its height.
 PASS = 88 % of that inner outline is on the floor and no hollow over 12 mm2.  Exit 1 = do not print it to glue it: pipeline/solecut.py flat_soles() fills it."""
 import sys, zipfile, argparse, re, numpy as np, manifold3d as M; from pathlib import Path; sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])]; import fast3mf
@@ -21,14 +21,19 @@ def measure(V, F, h=4.):
         inner = foot.offset(-RIM, M.JoinType.Round, 2, 32); on = S[0].offset(.12, M.JoinType.Round, 2, 32) ^ inner; gap = (inner - on).offset(-.35, M.JoinType.Round, 2, 32).offset(.35, M.JoinType.Round, 2, 32); g = sorted(gap.decompose(), key=lambda c: -c.area()); g = [c for c in g if c.area() > 2]; G = []
         for c in g:
             a0 = c.area(); hi = next((zs[i] for i in range(1, len(S)) if (c - S[i].offset(.15, M.JoinType.Round, 2, 32)).area() < .1 * a0), h); G.append((round(a0, 1), hi, [round(x, 1) for x in c.bounds()]))
-        feet.append(dict(outline=foot, on=S[0] ^ foot, inner=inner.area(), flat=100 * on.area() / max(inner.area(), 1e-6), gaps=G, bounds=foot.bounds()))
+        feet.append(dict(outline=foot, on=S[0] ^ foot, inner=inner.area(), flat=100 * on.area() / max(inner.area(), 1e-6), gaps=G, bounds=foot.bounds(), low=next((zs[i] for i in range(len(S)) if (S[i] ^ foot).area() > 2), h)))
     return feet, float(lo)
+def uneven(f):
+    """why this part will not glue flat, or None"""
+    if f["on"].area() < 8: return f"hangs {f['low']:.1f} mm over the floor ({f['outline'].area():.0f} mm2): fill it down (flat_soles(hang=100))" if f["outline"].area() >= 100 and f["low"] <= 3.2 else None
+    g = f["gaps"][0] if f["gaps"] else None
+    if f["flat"] < MINP or (g and g[0] > max(MAXG, .05 * f["inner"])): return f"{f['on'].area():.0f} of {f['outline'].area():.0f} mm2 on the floor" + (f", hollow {g[0]} mm2 up to {g[1]} mm" if g else "")
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="+"); a.add_argument("--h", type=float, default=4.); a.add_argument("--png"); a = a.parse_args(); bad = 0; im = []
     for p in a.files:
         V, F = load(p); feet, lo = measure(V, F, a.h); print(Path(p).name)
         for i, f in enumerate(feet):
-            air = f["on"].area() < 8; ok = air or (f["flat"] >= MINP and (not f["gaps"] or f["gaps"][0][0] <= max(MAXG, .05 * f["inner"]))); bad += not ok; print(f"  foot {i + 1} at {[round(x) for x in f['bounds']]}: {f['on'].area():.0f} of {f['outline'].area():.0f} mm2 on the floor, inner outline {f['flat']:.0f} % flat; " + ("no hollow" if not f["gaps"] else "hollows " + "; ".join(f"{g[0]} mm2 up to {g[1]} mm" for g in f["gaps"][:3])) + ("  (hangs over the floor, not a shoe)" if air else "  ok" if ok else "  NOT FLAT"))
+            air = f["on"].area() < 8; ok = not uneven(f); bad += not ok; print(f"  foot {i + 1} at {[round(x) for x in f['bounds']]}: {f['on'].area():.0f} of {f['outline'].area():.0f} mm2 on the floor, inner outline {f['flat']:.0f} % flat; " + ("no hollow" if not f["gaps"] else "hollows " + "; ".join(f"{g[0]} mm2 up to {g[1]} mm" for g in f["gaps"][:3])) + ("  ok" if ok and not air else "  (small, hangs over the floor)" if ok else "  NOT FLAT" + (" (hangs over the floor: fill it down)" if air else "")))
         if a.png and feet:
             import cv2; B = np.array([f["bounds"] for f in feet]); x0, y0 = B[:, :2].min(0) - 2; x1, y1 = B[:, 2:].max(0) + 2; s = 700 / max(x1 - x0, y1 - y0); I = np.full((int((y1 - y0) * s), int((x1 - x0) * s), 3), 255, np.uint8); q = lambda c: [np.round((w - [x0, y0]) * s).astype(np.int32) for w in c.to_polygons()]
             for f in feet: cv2.fillPoly(I, q(f["outline"]), (60, 60, 230)); cv2.fillPoly(I, q(f["on"]), (120, 200, 120))
