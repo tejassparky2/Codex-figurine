@@ -916,3 +916,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-23 ~13:33 owner: "Yes and also pull and model new orfdr" -> alarm fix live; order 55 pulled, pictures made, asked for the picture OK + 70 credits.
 - 2026-12-23 ~13:45 owner on order 55: "No he wants all logo and text just simplified"; "Keep shirt plain" -> all logos + texts drawn in thick flat shapes, shirt plain, sent again.
 - 2026-12-23 ~14:30 owner on order 55: "Remove black band from all hands" -> front, back and full picture v3 without the six wristbands.
+- 2026-12-23 ~14:45 order 55, customer message sent on by the owner: "Face shape is odd can you check once"; "Match this photo for beard not below the lip" -> head traced from the photo, jaw beard, no patch below the lip.

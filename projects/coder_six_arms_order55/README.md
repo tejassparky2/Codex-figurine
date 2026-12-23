@@ -15,3 +15,10 @@ Order: ships by 30 Dec, needs it by 28 Dec; no base text in the order. Customer 
 
 ## 14:35 owner: "Remove black band from all hands"
 All six wristbands removed. NEWEST: look `art/full_v3.png`; Tripo input `art/front_v3_4k.png` + `art/back_v3_4k.png` (v2 = with bands, old). No wristbands = black is gone from the arms: at arm height the man has skin, light blue, white (+ black hair). Still waits for his yes + 70 credits.
+
+## 15:35 customer (through the owner): "Face shape is odd can you check once", "Match this photo for beard not below the lip"
+- Head traced again from the customer photo (`art/head_v4.png`, own chat, "trace, change only the surface"), then put on our body by `head_swap.py` (no redraw of the body). Widths of the face at 4 heights: photo 935 / 949 / 949 / 878, new 932 / 949 / 949 / 876, old v3 922 / 949 / 949 / 848 with a flat square chin (my prompt said "square chin": wrong).
+- Beard = one solid black band along the jaw and under the chin where the photo has stubble; no patch below the lip.
+- NEWEST: look `art/full_v4.png`; Tripo input `art/front_v4_4k.png` + `art/back_v3_4k.png`.
+- Skin: the owner asked the customer to choose between our two skin spools; answer open.
+- LESSON: a face edit inside the whole picture drifts; send the head ALONE, large, "trace it", then paste it on the body.

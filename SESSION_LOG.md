@@ -4432,3 +4432,5 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-23 13:45 NEW ORDER 55 pulled (coder with six arms, 150 mm, needs it 28 Dec, website ship date 30 Dec = too late): front + back pictures ready in `projects/coder_six_arms_order55/`, wait for the owner's OK + 70 Tripo credits.
 - 2026-12-23 13:55 ORDER 55: look picture with every logo + text simplified, shirt plain (`art/full_v2.png`), sent; waits for his yes on 70 Tripo credits.
 - 2026-12-23 14:35 ORDER 55 v3 pictures (no wristbands) sent; Tripo input = `art/front_v3_4k.png` + `art/back_v3_4k.png`, waits for his yes on 70 credits.
+- 2026-12-23 15:29:21 KRISHNA PAUSE 1 (layer 485) seen by the fixed bridge at once; the pause was closed on the website at 15:29:08 (his alarm), printing again 15:32:22. Alarm fix works. U1 off the Wi-Fi ~15:33-15:34, back after.
+- 2026-12-23 15:36 ORDER 55 v4 sent (face shape + jaw beard as the customer asked). Waits for the customer / owner, then 70 Tripo credits: `art/front_v4_4k.png` + `art/back_v3_4k.png`.
