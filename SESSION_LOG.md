@@ -69,6 +69,7 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-23 23:05 A1: clock folding stand v3 started (owner), 2 h 38, ends about 01:43. Family of 4 flat base printed (website, 22:54). Hinge measured in the print file: pin 5.0 mm, holes 5.6 mm, closed bottom, glue only on top of the pin. A1 next: order 55 console + screen + bag (stop at +2 h 17), start it in his awake hours. U1: dog until about 06:05.
 - 2026-12-23 ~22:45 ORDER 55 minimum split (owner): three files instead of five: U1 base with books, mug, text (4 h 20), U1 man with the tile (15 h 19), A1 console + screen + bag (2 h 47). Website changed; two rows there say NOT NEEDED (the API cannot delete). Skin spool still open.
 - 2026-12-23 ~22:25 ORDER 55 (coder, six arms): five print files made, checked, sent, on the website (`projects/coder_six_arms_order55/README.md`, last section). Needed 28 Dec. Proposed order: U1 = this man after the dog (dog ends ~06:05 on 24 Dec), then scarf lady (goes on 26 Dec); A1 = clock stand, then base + mug, then the two small plates. Skin spool: waits for the owner (Apricot or Matte Beige). `a1_volumes_project.py` has `pause=`, `new_islands.py` reads Bambu G-code.
 
