@@ -20,16 +20,16 @@ if __name__=='__main__':
     seg=[((-4.6,5.0),(-10.0,.2)),((-10.0,.2),(-4.6,-4.6)),((2.0,6.3),(-2.6,-6.3)),((5.2,5.0),(10.6,.2)),((10.6,.2),(5.2,-4.6))]; D=np.full(len(V),9.)
     for p,q in seg: p,q=np.array(p),np.array(q); t=np.clip(((a-p[0])*(q-p)[0]+(b-p[1])*(q-p)[1])/((q-p)@(q-p)),0,1); D=np.minimum(D,np.hypot(a-p[0]-t*(q-p)[0],b-p[1]-t*(q-p)[1]))
     s=np.where(front,D-.95,np.nan); V2,F2,(L,),nc=FT.cut_split(V.astype(float),F.astype(np.int64),s,[L]); full=np.zeros(len(V2)); full[:len(V)]=np.where(front,D-.95,5.); hit=(full[F2].sum(1)<0)&(L==5); L=L.copy(); L[hit]=2; V,F=V2.astype(np.float32),F2.astype(np.uint32); print('sign faces',hit.sum(),'cut',nc)
-    m=M.Manifold(M.Mesh(vert_properties=V,tri_verts=F,face_id=np.arange(len(F),dtype=np.uint32))); print('body status',m.status(),'faces',m.num_tri()); base=len(F)
+    ID=int(M.Manifold.reserve_ids(1)); m=M.Manifold(M.Mesh(vert_properties=V,tri_verts=F,run_index=np.array([0,3*len(F)],np.uint32),run_original_id=np.array([ID],np.uint32),face_id=np.arange(len(F),dtype=np.uint32))); print('body status',m.status(),'faces',m.num_tri()); base=len(F)
     for k in SLAB:
         q=np.load(J+k+'.npz'); W,H=FR[k]['w'],FR[k]['h']; t=SLAB[k][1]; b=M.Manifold(M.Mesh(vert_properties=q['v'],tri_verts=q['f'].astype(np.uint32))) if False else None
         o_=np.load(J+k+'_out.npz'); o_=CS([o_[i] for i in o_.files],M.FillRule.EvenOdd).offset(.28,M.JoinType.Round,2,48); out=M.CrossSection.batch_boolean([o_,o_.translate((0,.4))],M.OpType.Add) if k!='bag' else CS.square((W+1.2,H+1.2)).translate((-W/2-.6,-H/2-.25)); tool=M.Manifold.extrude(out,t+.4).translate((0,0,-.2))
         if k=='bag': up=CS.square((W+2,H/2+5.6)).translate((-W/2-1.5,-4.6)); tool=tool+M.Manifold.extrude(up,t+3).translate((0,0,-1.6))+shell(k,V0,F0,L0,6,t)
         m=m-put(tool,k)
-    g=m.to_mesh(); V=np.asarray(g.vert_properties)[:,:3]; F=np.asarray(g.tri_verts).astype(np.int64); fid=np.asarray(g.face_id).astype(np.int64); own=(fid<base)
+    g=m.to_mesh(); V=np.asarray(g.vert_properties)[:,:3]; F=np.asarray(g.tri_verts).astype(np.int64); fid=np.asarray(g.face_id).astype(np.int64); own=np.repeat(np.asarray(g.run_original_id),np.diff(np.asarray(g.run_index))//3)==ID      # the slot walls carry their own face numbers: they are skin, never a colour of the man (2026-12-23: 540 mm2 came out blue)
     # which triangles still come from the man: same plane / label by nearest old face
     from scipy.spatial import cKDTree
-    C=V[F].mean(1); T=cKDTree(z['v'][z['f']].mean(1)); d,i=T.query(C); L=np.where(own,np.r_[L,np.zeros(1,int)][np.minimum(fid,base-1)],0) if own.any() else L0[i]
+    C=V[F].mean(1); T=cKDTree(z['v'][z['f']].mean(1)); d,i=T.query(C); L=np.where(own,L[np.minimum(fid,base-1)],0)
     n0=len(F); e=np.sort(np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1); kk=e[:,0]*len(V)+e[:,1]; o=np.argsort(kk,kind='stable'); mm=kk[o][1:]==kk[o][:-1]; tt=np.tile(np.arange(n0),3)[o]; nc,g=cc(sparse.coo_matrix((np.ones(mm.sum()),(tt[:-1][mm],tt[1:][mm])),shape=(n0,)*2),directed=False); big=np.bincount(g).argmax(); print('bodies',nc,'kept faces',(g==big).sum(),'dropped',(g!=big).sum()); F,L=F[g==big],L[g==big]
     C=V[F].mean(1); arm=(C[:,2]>50)&(np.abs(C[:,0])>24)&(~((C[:,2]>95)&(np.abs(C[:,0])<27.5))); bad=arm&np.isin(L,[1,6,7,8]); print('block colour left on the hands',bad.sum(),'faces -> skin'); L[bad]=0
     u_,inv=np.unique(F,return_inverse=True); np.savez(sys.argv[2],v=V[u_].astype(np.float32),f=inv.reshape(-1,3).astype(np.int32),l=L.astype(np.int16)); print(sys.argv[2],len(F))

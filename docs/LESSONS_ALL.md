@@ -358,3 +358,4 @@ owner 12-08 "This 3d model shows both well"; RULES 9.10 #DEA485 and the #B79A77 
 
 - **2026-12-23 (order 55): undersides look black in our lit pictures, so leaks hide there.** Turn the model over first (`scripts/qa/look_under.py MESH OUT.npz`), then `zoom_sweep.py OUT.npz DIR --views "0,80;0,35;120,35;-120,35" --tile 30`.
 - **2026-12-23 (order 55): `spot_fix.py apply` wiped a moustache end because black was in the window and nobody had named it (second time).** The tool now keeps every colour that has no pick and prints it. Look behind BOTH ears, at both heels, the back teeth and the corners of a hem: that is where the leftovers were.
+- **2026-12-23 (order 55): after every small fix run `scripts/qa/colour_diff.py OLD NEW --box x,y,z,hx,hy,hz`.** It must say 0 outside the box. A teeth fix had turned 540 mm2 inside the hand slots blue (boolean tools numbered their faces like the man's: give every solid its own `run_original_id`).

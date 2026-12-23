@@ -47,3 +47,8 @@ Chain: `color_r1/chain4.sh` (first two steps, picks in s6) then `chain5.sh` (pic
 ## Round 3 (2026-12-23 ~17:35): irises 10 % smaller (pictures sent, waits for his OK)
 Owner: "Reduce the size of iris slightly in both eyes". Iris 3.99 -> 3.58 mm in both eyes (0.54 -> 0.48 of the eye width; approved picture 0.46). `color_r1/chain6.sh`: c5 -> eye_cut (eyes.json, old design = eyes_r2.json) -> `scripts/auto/iris_rim.py` (Tripo's iris is a disc 0.26 mm proud; its rim moved with the paint, no ring left in the white) -> small_pieces -> c7 -> pieces/man.npz.
 The white light dots were lost in round 2 (small_pieces took them as crumbs, 0.46 mm2): back, now 0.55 mm2 (over the 0.5 mm2 gate limit). Outside the eyes every colour area is the same as in r2; open edges 0.
+
+## Round 4 (2026-12-23 ~17:45): even teeth (pictures sent, waits for his OK)
+Owner: "Fix theeth please". Tripo's mouth had pointed eye teeth, an uneven lower edge, gaps to the lower lip and open corners. `color_r1/chain7.sh`: c7 -> `scripts/auto/teeth_fill.py` (old crowns cut back, one dental arch y = -12.65 + 0.062 dx^2 around x 0.8 from lip to lip, corner to corner, soft grooves at 0, 2.1, 3.8, 5.2 mm; lower lip edge evened by up to 0.3 mm) -> c9 -> pieces/man.npz.
+Checks: open edges 0, no colour piece under 0.5 mm2, `scripts/qa/colour_diff.py` r3 against r4 = nothing changed outside the mouth. `pieces/body.py` repaired: slot walls in the hands took a colour of the man by chance (540 mm2 jeans blue in the first try); now always skin.
+Look at the slice: the upper lip hangs about 1.3 mm over the teeth.

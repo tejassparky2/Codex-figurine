@@ -124,6 +124,8 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Undersides are black in the pictures (leaks hide) | `scripts/qa/look_under.py MESH.npz OUT.npz`, then `zoom_sweep.py` on OUT | order 55, 2026-12-23 | views: 0,80 and 0/120/-120,35 |
 | Iris too big / too small on a finished model | `scripts/auto/eye_cut.py` (new radius) then `scripts/auto/iris_rim.py` | order 55, 2026-12-23 | sculpted rim must land on the painted circle; look at the clay |
 | Colour pieces too small to print | `scripts/qa/crumbs.py MESH.npz` | order 55, 2026-12-23 | limit 0.5 mm2 |
+| Teeth pointed, uneven, gaps, open mouth corners | `scripts/auto/teeth_fill.py` | order 55, 2026-12-23 (not printed yet) | measure the lip depth first (`color_r1/mouth_sec.py`); arch just behind the lower lip edge |
+| Did a small fix change anything else? | `scripts/qa/colour_diff.py OLD NEW --box ..` | order 55, 2026-12-23 | 0 outside the box |
 | Snapmaker cloud download is stuck: copy the G-code straight to the U1 | `scripts/match_loaded.py` (colours in the order of the loaded spools) -> check_ready + readback -> Moonraker upload with print=false (SESSION_LOG 2026-12-22 19:05) | family-4 mom 2026-12-22, 31 s | only when he asks to send over Wi-Fi; he starts it |
 | New website order -> size, base text, dates, approved render | `scripts/pull_orders.py` | orders 50, 52, 53 (2026-12-22) | MUST, first step of every order |
 | Clock time of each pause, corrected with real prints | `scripts/pause_time.py` (`--at LAYER HH:MM`) | saint 2026-12-17 (1 print) | MUST for every pause time told to the owner or the website |
