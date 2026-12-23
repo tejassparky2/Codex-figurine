@@ -29,3 +29,12 @@ Checked from 8 sides + every hand (`model_check.json`, `intake/look8.jpg`, `hand
 Numbers: neck 17.8 x 17.0 mm at z 88; forearms 7.6-9.8 mm; held blocks 4.8-7.5 mm thick (console y 9-15, tile 11-17, tablet 4-9, bag 3-10); laptop lid 3.3 mm; eyes 17.4 mm apart, openings 7.3 x 2.4 mm; soles 22 % on the floor = flat cut needed.
 Odd but only from straight below: the raised hands are smooth underneath (finger tips in front, knuckles behind). Jeans have a fine leather grain (about 0.1 mm).
 NEXT: skin spool (customer chooses), colour step, cut the four blocks out and make our own pieces with the logos, books, mug, base.
+
+## Coloured, round 1 (2026-12-23 ~16:35, pictures sent, waits for his OK)
+Newest: man `color_r1/work/c3.npz` (labels skin, black, white, shirt, jeans, grey, red, green, blue), `pieces/man.npz` = the same without the four blocks + sign on the lid, and `pieces/{console,tile,tablet,bag,books,mug,base}.npz`.
+Chain (about 3 min): `color_r1/chain3.sh` (tex_cut a1 -> tools/hair_pads.py brows, moustache, beard -> tools/small_pieces.py -> spot_fix s1..s5 -> eye_cut -> edge_finish = c2) -> tools/flatten_loose.py = c3.
+Looked at: auto_review 72 spots, zoom_sweep 20 sheets, off_fold 36 places (ankle at the shoe collar and the drawn hair edges stay). Found by looking and repaired: hair undersides, hair behind both ears, shirt edge, tee hem, jeans cuff, both brow tails.
+Pieces: `pieces/frames.py` (plane, tilt, size of every block) -> `trace.py` (logos straightened out of the approved picture, proportions within 2 %) -> `build.py` (one closed body per colour, logo 0.8 mm deep) -> `body.py` (slots in the hands) -> `objects.py --fit` (base, books, mug; overlap with the man 0) -> `pics.py`.
+Sizes: console 27.9 x 14.3 x 4.4, tile 19.4 x 16.8 x 4.8, screen 27.0 x 24.4 x 4.3, bag 22.1 x 24.7 x 5.9, books 34 x 14 x 25, mug 18.4 x 19.5, base 140 x 84 x 14 mm (rounded rectangle, not round: books + mug on a round base need about 170 mm).
+Laptop shown BLACK (no dark grey spool; black is loaded for the hair, saves a colour on the man). Book titles: letters 3.3 mm, BIM & Construction squeezed to 57 %.
+NOT DONE: skin spool (customer), slide-in path of the 4 pieces (tablet: hand above it), pause plan, flat cut of the seat (22 %), fragile check, no print file, nothing sliced.
