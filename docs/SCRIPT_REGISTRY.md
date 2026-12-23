@@ -119,6 +119,9 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | One colour edge that must sit in a sculpted fold (cuff, neck, tooth, lash corner, mouth lining) | `scripts/fold_pick.py IN OUT VIEW.npz "panel r=3 b=0.3 1@px,py;.. 6@px,py;.."` on a zoom made by `projects/scarf_lady_labrador/split8/zoom.py` | scarf lady 2026-12-22 (about 20 spots, each right in 1-2 tries) | after bare_edge --fix, for what it leaves |
 | Same, for a whole part (tongue, lip): strokes `7@U:400,570>540,590` from several panels in one cut, `base=.25` against islands | `scripts/fold_pick.py` | dog Muffin 2026-12-23 | |
 | Points the slicer melts together after finer triangles / cuts ("Ambiguous topology remains") | `scripts/weld_apart.py IN OUT`, then `weld_safe.py` | dog Muffin 2026-12-23: 102 points, 0.003 mm | |
+| No support on a face; none trapped between fingers | `scripts/face_block.py IN.3mf MODEL.npz OUT.3mf --box .. [--under ..]`, then `scripts/qa/new_islands.py plate_1.gcode` | lady, saint, couple 2026-12-23 | |
+| Grams per spool when a head changes its spool at a pause | `scripts/qa/grams_by_colour.py` | same | |
+| Settings his slicer puts back | `scripts/qa/unlisted_settings.py` (in check_ready; `--fix`) | all U1 files 2026-12-23 | |
 | Where would a mug / arm / neck snap, and how thick is it there | `scripts/qa/weakest_cut.py MESH "name:ax,ay,az,r:bx,by,bz,r:box"` | scarf lady 2026-12-22 | when fragile_gate flags a big feature |
 | Orca says "Potentially lost branch": does anything print on air? | `scripts/qa/float_check.py plate_1.gcode` | scarf lady + dog 2026-12-22 | whenever check_ready prints that WARN |
 | Brows / moustache / beard sculpted as a fringe of hairs: solid black over every hair, one cut edge | `projects/coder_six_arms_order55/color_r1/tools/hair_pads.py` (+ `flatten_loose.py` for hairs left outside) | order 55, 2026-12-23 | black on smooth clay: raise `rough` or add `!` |

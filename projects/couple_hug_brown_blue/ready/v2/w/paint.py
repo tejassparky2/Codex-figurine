@@ -1,0 +1,1 @@
+import subprocess, sys; subprocess.run([sys.executable,'scripts/face_block.py',sys.argv[1],'projects/couple_hug_brown_blue/ready/v2/w/n.npz',sys.argv[2],'--box=-19,3,-32,-6,99,127','--box=3,26,-32,0,97,124'],check=True)

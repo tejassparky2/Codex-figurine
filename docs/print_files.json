@@ -139,7 +139,7 @@
   },
   "scarf-lady/lady": {
    "printer": "U1",
-   "file": "projects/scarf_lady_labrador/models/print_ready/ScarfLady-Lady-150mm-U1-upright-READY-v4.3mf"
+   "file": "projects/scarf_lady_labrador/models/print_ready/ScarfLady-Lady-150mm-U1-upright-READY-v5.3mf"
   },
   "scarf-lady/dog": {
    "printer": "U1",
@@ -155,11 +155,11 @@
   },
   "saint-cobra/figure": {
    "printer": "U1",
-   "file": "projects/saint_naga_order52/models/print_ready/Saint-130mm-U1-upright-READY-v1.3mf"
+   "file": "projects/saint_naga_order52/models/print_ready/Saint-130mm-U1-upright-READY-v2.3mf"
   },
   "hug-couple/figure": {
    "printer": "U1",
-   "file": "projects/couple_hug_brown_blue/models/print_ready/HugCouple-150mm-U1-tilt45-READY-v1.3mf"
+   "file": "projects/couple_hug_brown_blue/models/print_ready/HugCouple-150mm-U1-tilt45-READY-v2.3mf"
   },
   "hug-couple/base": {
    "printer": "A1",

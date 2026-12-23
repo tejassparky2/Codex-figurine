@@ -23,3 +23,5 @@ Newest mesh `color_r1/work/h3.npz` (e6 -> 9 spots -> crumbs -> hairline chip -> 
 `ready/w/`: s1 = soles cut 0.6 mm, s2 = back to 150 mm, n = white between 45 and 97 mm in skin colour. `fig.py export --tilt -45`, then
 `PART=HugCouple-150mm-U1.3mf scripts/print_chain.sh ready/w models/print_ready/HugCouple-150mm-U1-tilt45-READY-v1.3mf -45 "30.00:1 88.00:3"`. 15 h 35, 2 pauses (layers 187, 550). Upright (`ready/w/up`) was 1 h shorter but supports sat on both faces.
 Base for the A1: 105 x 81 x 15 mm, text from the website order (local only).
+## Print file v2 (2026-12-23 ~21:40)
+`ready/v2/chain.sh` (her blue hem under his shirt, his neck behind the fingers, his eye dots 0.51 mm2) -> `ready/v2/ready.sh`: his Orca settings, both faces blocked for supports. 15 h 25, pauses layer 187 (+3 h 01) Pure White -> Apricot, 550 (+12 h 37) Royal Blue -> Pure White. Strength gate PASS (12 thin parts).
