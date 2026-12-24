@@ -34,7 +34,7 @@ ym = (y0 + y1) / 2; dash = [line((s * .555 * U, ym * U), (s * .68 * U, ym * U), 
 circle = circ(16.6, n=360) - circ(16.0, n=360); ink = add([logo, *big, *small, *dash, circle])
 # ---- medallion + loop
 R, T, LW, YC = 20.0, 4.0, 9.0, 22.6                                                          # loop: 9 mm wide; ring centre line at YC inside it
-HY0, HY1, FLOOR, HTOP, WALL = -2.4, 2.6, .8, 5.6, 1.6                                         # hole in the loop: 5.1 x 4.8 mm
+HY0, HY1, FLOOR, HTOP, WALL = -2.4, 3.2, .8, 5.9, 1.6                                         # hole in the loop: 5.6 x 5.1 mm
 def disc(r, z1, c0=.25, c1=.5): return M.revolve(poly([(0, 0), (r - c0, 0), (r, c0), (r, z1 - c1), (r - c1, z1), (0, z1)]), 360)
 sect = lambda ang, r0, r1, w: poly([(r * np.cos(t), r * np.sin(t)) for r, tt in ((r0, 1), (r1, -1)) for t in np.radians(ang) + tt * np.linspace(w / 2 / 19, -w / 2 / 19, 9)])
 notch = add([sect(a, 17.35, 23, 5.0) for a in (160, 20, -40, -90, -140)]); body = disc(R, T) - ext(notch, 2.4, 9)

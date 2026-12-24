@@ -1,6 +1,6 @@
 # Aeternum keychain (owner 2026-12-24 "Make this Keychain quick", customer's picture in `w/reference.jpg`, local)
 ## v2 ONE PIECE (owner: "Just make 1 piece ... just need to look same as Keychain in tbat photo", "But the Keychain should freely move from hanger"): THE FILE
-- `key.py` (logo traced from the picture, flattened by the medallion's ellipse) -> `slice.sh` -> `Aeternum-Keychain-A1-v2-onepiece.3mf`; `pic.py` = view; `slide.py` = does the ring turn through the loop. Medallion 40 x 4 mm, ring 32 / 38 x 4.2 mm, loop hole 5.0 x 4.8 mm.
+- `key.py` (logo traced from the picture, flattened by the medallion's ellipse) -> `slice.sh` -> `Aeternum-Keychain-A1-v2-onepiece.3mf`; `pic.py` = view; `slide.py` = does the ring turn through the loop. Medallion 40 x 4 mm, ring 32 / 38 x 4.2 mm, loop hole 5.6 x 5.1 mm (5.0 wide caught on the corners of the straight part).
 - Printed with the ring already through the loop, nothing to put together, no supports: the ring lies on the plate; only inside the loop its underside is 1.4 mm up and bridges 0.6 mm above the loop's floor. The ring is STRAIGHT for 14 mm there: a curved line
   sags in the air, a straight one bridges (Bambu's "floating cantilever" warning went away with it). Simulated: swings 0-150 deg without touching, turns all the way round through the loop.
 - Hook joint in the ring (0.16 mm play, a ridge so it clicks): twist the ends sideways to open it for keys.
