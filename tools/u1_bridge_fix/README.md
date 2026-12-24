@@ -32,5 +32,5 @@ phone looks in that moment, the app drops the finish alarm (its time is over) an
 "finished" for 15 min only. `FinishSim.java` (the app's own classes, 2000 made-up ends): normal looks 1.1 % never ring + 14.6 % more than 5 min late; battery
 saving 12.3 % never ring. Pauses do not have this hole. What the phone itself did that night is NOT known (no log from it).
 Fix `finish_alarm.patch` (one line in the bridge: while it still prints, the finish is never sooner than now + 2 min): 0 % never, latest 2.0 min after the end; pause
-ring times unchanged (`sim_ring_time.py`). State: NOT live, waits for the owner's yes (needs a restart of the bridge).
+ring times unchanged (`sim_ring_time.py`). State: LIVE since 2026-12-24 08:38 (owner "Yes"), not yet seen on a real print end.
 Run the simulation: javac with LinkParser, AlarmBook, Swap, Report, Json, FeedPlan from tools/print_alarm_app/src + FinishSim.java, then java app.yours3d.printalarm.FinishSim.
