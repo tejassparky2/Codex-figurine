@@ -1,7 +1,7 @@
 """face_lines.py MESH.npz --pal JOB.yaml --head x0,x1,y0,y1,z0,z1 --yaw Y [--sheet OUT.jpg] [--known "x,y,z;x,y,z"] : the face faults that passed every other check (owner 2026-12-24, eight circles on the scarf lady: "make sure from next all get catch").
 Looks at the head from 10 sides round the way the face looks (--yaw as in quick_render) at 0.03 mm a pixel and lists
   RAGGED  a colour line that jumps more than --rag mm off its own smooth course (torn hairline, notched lash, white tab on the lip), where both colours lie on the same surface
-  BARE    skin in a hollow beside white: mouth corner, inner eye corner, a gap at the teeth (dark or white, as the approved picture has it)
+  BARE    skin in a hollow beside white: mouth corner, inner eye corner, a gap at the teeth (tooth clay = white, lip = skin, NEVER black: RULES 4.3)
   SLIT    a narrow slit in the skin beside the hair (stubs of hair strands left skin)
 Every row is looked at (--sheet draws them, biggest first), then repaired with scripts/auto/poly_paint.py or answered in writing:  --report R.json keeps the list, then  face_lines.py say R.json "1-6=inside the tooth crease, under 0.1 mm" "7=fixed" ...  check_ready.py --faces R.json FAILS while a row has no answer or the paint has changed since.  --known: how many of these places are found (test on his circles)."""
 import argparse, json, sys, zlib, numpy as np, cv2; from pathlib import Path; from scipy import ndimage as ndi; from scipy.spatial import cKDTree
