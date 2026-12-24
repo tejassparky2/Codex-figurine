@@ -1,7 +1,7 @@
 """key.py : Aeternum keychain from the customer's picture (owner 2026-12-24 "Make this Keychain quick").  Medallion 40 x 4 mm, red loop, ring 32 / 38 mm.
 Logo traced from the picture: the medallion flattened by its ellipse, 1 unit = radius of the black circle line (16.3 mm).  Text a little taller and gaps at least 0.5 mm, so a 0.4 nozzle prints it.
 v2 (owner: "Just make 1 piece ... just need to look same as Keychain in tbat photo"): ONE print, nothing to put together.  The ring is printed already THROUGH the loop and swings: it lies on the plate, only inside the loop
-its underside is 1.4 mm up and bridges over the loop's floor (0.6 mm air).  Hook joint in the ring: twist the ends sideways to open it for keys."""
+its underside is 1.2 mm up and bridges over the loop's floor (0.6 mm air).  Hook joint in the ring: twist the ends sideways to open it for keys."""
 import numpy as np, manifold3d as m3, os
 from matplotlib.textpath import TextPath
 from matplotlib.font_manager import FontProperties
@@ -33,21 +33,21 @@ y0, y1 = -.622, -.472; small = [glyph(c, 700, a * U, b * U, y0 * U, y1 * U) for 
 ym = (y0 + y1) / 2; dash = [line((s * .555 * U, ym * U), (s * .68 * U, ym * U), .26) for s in (-1, 1)]
 circle = circ(16.6, n=360) - circ(16.0, n=360); ink = add([logo, *big, *small, *dash, circle])
 # ---- medallion + loop
-R, T, LW, YC = 20.0, 4.0, 9.0, 22.6                                                          # loop: 9 mm wide; ring centre line at YC inside it
-HY0, HY1, FLOOR, HTOP, WALL = -2.4, 3.2, .8, 5.9, 1.6                                         # hole in the loop: 5.6 x 5.1 mm
+R, T, LW, YC = 20.0, 4.0, 6.5, 22.0                                                          # loop: 6.5 mm wide (owner "The loop seems so big": was 9 x 8.8 x 7.5 mm); ring centre line at YC inside it
+HY0, HY1, FLOOR, HTOP, WALL = -2.0, 2.35, .6, 4.9, 1.2                                         # hole in the loop: 4.35 x 4.3 mm
 def disc(r, z1, c0=.25, c1=.5): return M.revolve(poly([(0, 0), (r - c0, 0), (r, c0), (r, z1 - c1), (r - c1, z1), (0, z1)]), 360)
 sect = lambda ang, r0, r1, w: poly([(r * np.cos(t), r * np.sin(t)) for r, tt in ((r0, 1), (r1, -1)) for t in np.radians(ang) + tt * np.linspace(w / 2 / 19, -w / 2 / 19, 9)])
 notch = add([sect(a, 17.35, 23, 5.0) for a in (160, 20, -40, -90, -140)]); body = disc(R, T) - ext(notch, 2.4, 9)
 ya, yb = YC + HY0, YC + HY1; ym_ = (ya + yb) / 2; ho = (yb - ya) / 2
-hol2 = (poly([(ya, FLOOR), (yb, FLOOR), (yb, 3.6), (ya, 3.6)]) + CS.circle(1, 96).scale((ho, HTOP - 3.6)).translate((ym_, 3.6))).offset(-.5, RJ).offset(.5, RJ)      # (y, z), arched roof
-tube = (hol2.offset(WALL, RJ) + poly([(ya, 0), (yb, 0), (yb, 2), (ya, 2)]) + poly([(17.6, 0), (ya + .5, 0), (ya + .5, 5.4), (ya - .9, 5.4), (17.6, 2.8)])) ^ poly([(10, 0), (40, 0), (40, 20), (10, 20)])
-tube = tube + poly([(yb, 0), (yb + 1.0, 0), (yb + WALL, .6), (yb + WALL, 3), (yb, 3)])
+hol2 = (poly([(ya, FLOOR), (yb, FLOOR), (yb, 3.4), (ya, 3.4)]) + CS.circle(1, 96).scale((ho, HTOP - 3.4)).translate((ym_, 3.4))).offset(-.5, RJ).offset(.5, RJ)      # (y, z), arched roof
+tube = (hol2.offset(WALL, RJ) + poly([(ya, 0), (yb, 0), (yb, 2), (ya, 2)]) + poly([(17.6, 0), (ya + .3, 0), (ya + .3, 4.6), (ya - .8, 4.6), (18.2, 4.0), (17.6, 4.0)])) ^ poly([(10, 0), (40, 0), (40, 20), (10, 20)])
+tube = tube + poly([(yb, 0), (yb + .7, 0), (yb + WALL, .5), (yb + WALL, 3), (yb, 3)])
 X = lambda c, w: M.extrude(c, w).transform(np.array([[0, 0, 1, -w / 2], [1, 0, 0, 0], [0, 1, 0, 0]], float))
 hole = X(hol2, LW + 2); loop = X(tube, LW)
-foot = ext(poly([(-2.2, 18.5), (2.2, 18.5), (3.9, 13.6), (-3.9, 13.6)]), .8, 3.2); loopz = M.cube((LW, 14, 12)).translate((-LW / 2, 17.8, 0))
+foot = ext(poly([(-2.0, 19.1), (2.0, 19.1), (3.6, 14.0), (-3.6, 14.0)]), .8, 3.2); loopz = M.cube((LW, 14, 12)).translate((-LW / 2, 18.7, 0))
 red = ((loop ^ loopz) + foot) - hole; silver = body - red - hole; black = (ext(ink, T - .6, T) + (ext(notch ^ circ(R), 2.0, 2.4) ^ disc(R, T))) - red - hole; silver = silver - black
-# ---- ring: radial 16 .. 19, 4.2 high, hook joint at 62 deg (opens), the same hook without gap at -48 deg (black and red locked)
-R0, R1, HR = 16.0, 19.0, 4.2; XB = 7.2; YB = (np.sqrt(R1 ** 2 - XB ** 2) + np.sqrt(R0 ** 2 - XB ** 2)) / 2; YR = YC + YB; ZUP, SUP = 1.4, 5.7;      # the ring is straight for 14 mm at the loop: a curved line sags in the air, a straight one bridges
+# ---- ring: radial 16 .. 19, 3.6 high, hook joint at 62 deg (opens), the same hook without gap at -48 deg (black and red locked)
+R0, R1, HR = 16.0, 19.0, 3.6; XB = 5.6; YB = (np.sqrt(R1 ** 2 - XB ** 2) + np.sqrt(R0 ** 2 - XB ** 2)) / 2; YR = YC + YB; ZUP, SUP = 1.2, 4.3;      # the ring is straight for 11 mm at the loop: a curved line sags in the air, a straight one bridges
 RM = 17.5; PLAY = .16
 def hook(z, gap, side):          # region belonging to the part on the +s side (side 1) or the -s side, near a joint; (r - R0, s) -> polygon
     w = .45 * max(0, 1 - abs(z - HR / 2) / .9); P = [(4.5, -2.6), (.95 + w, -2.6), (.85 + w, -1.2), (1.3 + w, -1.3), (1.3 + w, 1.3), (1.75 + w, 1.2), (1.85 + w, 2.6), (-1.5, 2.6)]
@@ -82,7 +82,7 @@ if __name__ == "__main__":
     from scipy.spatial import cKDTree                                                         # min_gap() takes minutes on meshes like these
     near = M.cube((26, 16, 9), False).translate((-13, 16, -.5)); rn, bn = rg ^ near, bd ^ near; pr, pb = (arr(q.refine_to_length(.25))[0] for q in (rn, bn)); pr = pr[abs(pr[:, 0]) < 11]; g_, k_ = cKDTree(pb).query(pr); i_ = g_.argmin()
     print("ring against the rest: touch", round((rg ^ bd).volume(), 3), "| smallest air", round(float(g_[i_]), 2), "mm at", pr[i_].round(1))
-    ax = np.array([0, YC + .2, 2.9]); big_ = M.cylinder(11, 23, 23, 180); bd2 = bd                    # does the ring swing?  turned about the loop, moved a little if it needs to
+    ax = np.array([0, YC + .1, 2.5]); big_ = M.cylinder(11, 23, 23, 180); bd2 = bd                    # does the ring swing?  turned about the loop, moved a little if it needs to
     for a in (15, 30, 45, 60, 90, 120, 150, 175):
         q = rg.translate(tuple(-ax)).rotate((a, 0, 0)).translate(tuple(ax)); o = []
         for dy, dz in ((0, 0), (0, .4), (.4, 0), (.4, .4), (-.4, 0), (.8, .4), (.8, 0), (0, .8), (.4, -.4), (-.4, .4), (0, -.4), (.8, .8)):
