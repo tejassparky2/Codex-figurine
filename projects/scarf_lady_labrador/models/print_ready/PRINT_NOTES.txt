@@ -1,6 +1,6 @@
 SCARF LADY + MUFFIN, 150 mm, order 50 (ship Sat 26 Dec), files of 2026-12-22, white mug (owner: "yes make print files, white mug")
 DOG   ScarfLady-Dog-150mm-U1-tilt45-READY-v4.3mf   U1, tilted -45, 9 h 00, 133 g, NO pause.  Light Beige, Black, Pure White, Pink.  (v4, 23 Dec: face traced from the approved picture, harness spots repaired, underside one colour)
-LADY  ScarfLady-Lady-150mm-U1-upright-READY-v8.3mf  U1, upright (no 4-colour plan exists at -45), 16 h 15, 213 g, 4 pauses.  Start: Pure White, Black, Royal Blue, Yellow.  (v8, 24 Dec: white shoes + the 8 places he circled on her face: hairline, lashes, eye corners, lower lip, dark mouth corners; flat bottoms as v6)
+LADY  ScarfLady-Lady-150mm-U1-upright-READY-v9.3mf  U1, upright (no 4-colour plan exists at -45), 16 h 15, 213 g, 4 pauses.  Start: Pure White, Black, Royal Blue, Yellow.  (v9 = v8 with the colours in the order he has them loaded: Royal Blue, Yellow, Pure White, Black)  (v8, 24 Dec: white shoes + the 8 places he circled on her face: hairline, lashes, eye corners, lower lip, dark mouth corners; flat bottoms as v6)
       layer 177  3 h 27 after the start   Pure White out, Simply Silver in
       layer 387  7 h 14                   Black out, Apricot in
       layer 569 10 h 49                   Simply Silver out, Pure White in
