@@ -1,8 +1,8 @@
 """h3_tabs.py : the connector is PART OF THE PIECE (owner 2026-12-24, slicer photo: "Why the connectors printing seperate i want them print together so i can glue slide in hand and it fits and stays perfectly please see how slicer connectors works" = the "plug" of the slicer's cut tool).
 Tab on the lower edge of console, code screen and bag, 6 mm wide, 3.0 mm deep in the palm, printed flat with the piece, no support: console and screen from the plate up (0 - 3.2 mm), the bag's with a 45 degree underside (its palm starts farther in).
-Slot in the palm = the tab + 0.15 mm all round, 3.2 deep, mouth opened 0.3 mm.   v5/n2b.npz -> v5/n3.npz ; ready/p/<piece>.npz -> v5/p/<piece>.npz ; plate -> v5/p/g_<colour>.npz"""
+Slot in the palm = the tab + 0.22 mm all round (0.15 left only 0.06 mm as printed at the bag, scripts/qa/printed_plug.py), 3.3 deep, mouth opened 0.3 mm.   v5/n2b.npz -> v5/n3.npz ; ready/p/<piece>.npz -> v5/p/<piece>.npz ; plate -> v5/p/g_<colour>.npz"""
 import sys, numpy as np; sys.path[:0]=['projects/coder_six_arms_order55/ready/v5']; from h1_palms import *; from shapes import COL
-J='projects/coder_six_arms_order55/ready/'; DEEP,GAP,CL=3.0,.4,.15; CS=M.CrossSection
+J='projects/coder_six_arms_order55/ready/'; DEEP,GAP,CL=3.0,.4,.22; CS=M.CrossSection
 TABS={'console':(-.25,5.6,3.2,0),'tablet':(.95,6.0,3.2,0),'bag':(-1.1,6.0,4.4,1)}      # middle x, width, top z, 1 = sloped underside
 KEYS=TABS
 def side(ramp,top,inside,tip,c=.3):
