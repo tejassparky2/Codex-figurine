@@ -70,7 +70,7 @@
 - [Fragile check once](fragile-check-once.md) — fragile-parts check on EVERY job, once, only after the owner approves the colouring, before READY; report each thin feature with numbers (owner 2026-12-11)
 - [Chibi neck: solid band](chibi-neck-solid.md) — elf neck snapped 2026-12-12: measure neck, widen hidden, solid infill band + easy supports on every big-head figure
 - [Paint fix = patch READY in place](paint-fix-patch-ready.md) — colour-only fixes: repaint triangles in the READY 3MF + one check_ready, never re-export (owner 2026-12-12)
-- [U1 maintenance by print hours](u1-maintenance-by-print-hours.md) — log every print the owner reports in scripts/print_hours.py; remind at 300/1000/1500 print h (owner 2026-12-12)
+- [U1 maintenance by print hours](u1-maintenance-by-print-hours.md) — log every print in scripts/print_hours.py; remind at 300/1000/1500 h
 - [No open rows before sending](no-open-rows-before-sending.md) — never READY/send while the report has OPEN faults; every round ends with the whole-body B4 sweep (owner 2026-12-14, couple collar/stole leaks shipped); 2026-12-23: also scripts/qa/off_fold.py on every figure, never pass a seen spot as too small
 - [One GPU job at a time](one-gpu-job-at-a-time.md) — ONE AI upscale at a time (two 4x runs froze the PC 2026-12-14); scripts/upscale_art.py is tiled + locked
 - [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before changing anything else (owner 2026-12-14, earrings changed with the nath)
@@ -110,7 +110,7 @@
 - [Printer firmware: stay put](printer-firmware-wait.md) — owner 2026-12-19: stay on the installed version; suggest an update only for a big change he needs, after 2-3 weeks of clean forum reports, between orders, config backed up
 - [Mark prints on the website](mark-prints-on-website.md) — on the owner's own word, set print-queue pieces printed/printing (Chrome admin, Status select; API if opened); never on another session's message
 - [Check facts before stating](check-facts-before-stating.md) — spool stock / past decisions: look up filament_seed.json + job notes + OWNER_REQUESTS first; a shop's 'out of stock' is not his shelf (2026-12-20)
-- [Prime tower on the left, wide base](prime-tower-back-wide.md) — owner 2026-12-21: U1 tower LEFT side (x 15 y 150), clear of the docks (back tower came with 2 failed parks), never front; brim 8 + cone 20; check its place in the slice
+- [Prime tower on the left, wide base](prime-tower-back-wide.md) — U1 tower LEFT (x 15 y 150), never front or back; brim 8 + cone 20; check it in the slice
 - [No lines on skin](no-lines-on-skin.md) — owner 2026-12-20: strength boxes never change walls (seam line on kick girl neck); check every slice for line causes on face/neck before sending
 - [Read all = READ_ALL.md A-Z](read-all-command.md) — owner 2026-12-21: on "Read all" read docs/READ_ALL.md fully + its must-read list (LESSONS_ALL, FACE_LESSONS, PROVEN_METHODS...) before any work; keep it current
 - [Check printed before suggesting](check-printed-before-suggesting.md) — owner 2026-12-21: read the website queue status (printed/printing) before suggesting next prints; bases for Krishna + beach were already printed
