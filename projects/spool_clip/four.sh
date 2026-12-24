@@ -6,8 +6,8 @@ SET="layer_height=0.2 wall_generator=arachne wall_loops=5 brim_type=no_brim enab
 plate(){ case $1 in
   t3)  $P $D/kit_mix.py $W/t3.npz SW*1 MW*1 LW*1; $P -c "import numpy as np; z=np.load('$W/t3.npz'); np.savez('$W/t3.npz',v=z['v'],f=z['f'],l=z['l']*0)"; $P scripts/export_paint.py $W/t3.npz $W/t3-U1.3mf --palette "#00B51B" --tilt-x 0 --no-gate --name kitten-test
        $P scripts/a1_base_project.py $W/t3-U1.3mf $D/SpoolClip-1-FitTest-S-M-L-A1.3mf $W/s_t3 "#00B51B" $SET;;
-  t1)  $P $D/kit_mix.py $W/t1.npz MW*1; $P -c "import numpy as np; z=np.load('$W/t1.npz'); np.savez('$W/t1.npz',v=z['v'],f=z['f'],l=z['l']*0)"; $P scripts/export_paint.py $W/t1.npz $W/t1-U1.3mf --palette "#00B51B" --tilt-x 0 --no-gate --name kitten-test-M
-       $P scripts/a1_base_project.py $W/t1-U1.3mf $D/SpoolClip-1-FitTest-one-M-A1.3mf $W/s_t1 "#00B51B" $SET;;
+  t1)  $P $D/kit_mix.py $W/t1.npz SW*1; $P -c "import numpy as np; z=np.load('$W/t1.npz'); np.savez('$W/t1.npz',v=z['v'],f=z['f'],l=z['l']*0)"; $P scripts/export_paint.py $W/t1.npz $W/t1-U1.3mf --palette "#00B51B" --tilt-x 0 --no-gate --name clip-lock-test
+       $P scripts/a1_base_project.py $W/t1-U1.3mf $D/SpoolClip-3-NewLock-Test-Small-A1.3mf $W/s_t1 "#00B51B" $SET;;
   mix) $P $D/kit_mix.py $W/mix.npz SW*3 SG*2 SO*3 MW*2 MG*3 MO*3 LW*3 LG*3 LO*2;;
   *)   $P $D/kit_mix.py $W/$1.npz $1W*2 $1G*2 $1O*2 $1W*2 $1G*2 $1O*2 $1W*2 $1G*2 $1O*2 $1W*2 $1G*2 $1O*2;; esac
   [ $1 = t3 ] || [ $1 = t1 ] || { $P scripts/export_paint.py $W/$1.npz $W/$1-U1.3mf --palette "#FFFFFF,#0E0E10,#F07A1E,#00B51B" --tilt-x 0 --no-gate --name kittens-$1

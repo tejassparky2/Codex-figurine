@@ -3,7 +3,17 @@ Owner: "design prefer fit clib which stay on rool and when I unload and keep fil
 Then: "Just crave Y3D on clip", "It should fit and stay both when loaded or unloaded" (photo of his two spools on the U1), "Make it cooler and creative but easy to use and reliable".
 Then: "Make more creative cool cute lovely but should be easy to use and reliable" -> v3.
 Then: "for clip the filament goes and it holds strong and when needed it comes smooth? and you can make it multi colur so it looks good cute creative cool" -> v4.
-## 24 Dec: four colours for the A1 (current files)
+## v5 = V slot (current `clip.py`, 24 Dec ~13:20): the fit test was printed
+Owner: "Filament clip small one good but Filament not getting locked and coming off". So S fits his spools (rim 2.0-2.8 mm); the v4 filament lock FAILED.
+- Why: v4's mouth opened to the TOP, the way the loose end pulls, and it held only by a printed spring 0.15 mm tighter than the filament.
+- v5: slot between paws and belly, open to the OUTSIDE: the filament is pressed toward the rim. V, 4 degrees a side (locks itself like a jam cleat), 1.50 mm at the bottom, 2.0 at the mouth, 4.4 deep; the slot waves
+  0.3 mm along the filament, so it cannot slide. Calculated, pressed in with 20 N: slides above about 25 N (v4: 2.8), pulls straight out with about 21 N, filament bent 2.6 %. To open: lift one end and peel.
+- Works for a slot printed 0.25 mm narrower to 0.2 mm wider than drawn; `slot_printed.py G-CODE` = the printed lines give exactly the drawn width.
+- Grip on the rim as v4 (127 against 134 N/mm). Stands 5.5 mm out from the rim (v4: 4.6): keep it on the rim that looks away from the printer.
+- `SpoolClip-3-NewLock-Test-Small-A1.3mf`: one small clip, one colour, 18 min, 1.6 g. Bambu warning empty, 0 patches in the air, first layer ok, verify PASS. NOT printed yet. When it locks: `four.sh S` = 24 small in 4 colours (the 24-plates
+  in this folder are still v4: do not print them). Old design: `clip_v4_squeeze.py`. Pictures: `pic5.py`, `sect.py`, `compose5.py`.
+
+## 24 Dec: four colours for the A1 (v4 files)
 Owner: "Give filaments clips to print in a1 i have pink green white black loaded", then "Not pink it's in u1 instead of pink orange". `four.sh NAME` (t3, mix, S, M, L) with `kit_mix.py` (clips by size + body colour) and `pic3.py` (picture). White kittens with orange ears / cheeks / heart, green and orange kittens with white ones, white bright spots in every eye (white prints in every layer anyway: no extra change).
 - `SpoolClip-1-FitTest-S-M-L-A1.3mf`: one of each size, one colour, 26 min, 3.7 g. FIRST: the clip was never printed, the rim size of his spools is not known. Dots on the inner leg: 1 = S (rim 2.0-2.8 mm), 2 = M (2.8-3.6), 3 = L (3.6-4.5).
 - `SpoolClip-2-Kittens-24-S-M-L-A1.3mf`: 8 of each size, 9 h 47, white 64, black 15, orange 30, green 22 g, 193 colour changes, no supports, tower x 23-66 y 202-246. `...-24-all-S / -M / -L-A1.3mf`: 24 of one size, same hours, made and checked, not sent.

@@ -3,12 +3,16 @@ One flat outline, printed lying on its side: the layers follow the U, so it bend
 x = across the rim (minus = outside of the spool), y = away from the spool centre, z = along the rim.  jaw = gap between the two grip bumps with nothing in it.
 LOADED on the U1 (his photo): two spools hang about 10 mm apart, so only 1.8 mm stands above the rim; the filament holder is on the OUTSIDE face, where nothing passes; the part between the rims is thin with
 sloped ends, so the running filament slides over it.   Put it on the rim that looks away from the printer.
-UNLOADED: press the filament end DOWN between the outside face and the spring arm; that pushes the clip onto the rim, never off it."""
+UNLOADED (v5, owner 2026-12-24 "small one good but Filament not getting locked and coming off"): press the filament end INTO the slot between the paws and the belly, toward the rim.
+The slot is a V (it gets narrower toward the rim): the filament wedges itself, whatever the printer makes of the last 0.2 mm, and a small wave in the slot bends it, so it cannot slide lengthwise.
+v4 held it with a spring, open to the TOP, and the loose end pulls exactly that way.  To take it out: lift one end out of the slot and peel."""
 import sys, numpy as np, manifold3d as m
 from pathlib import Path
 O = Path(__file__).resolve().parent; W = 13.0; FIL = 1.75; E_PLA = 3000.0; CS = m.CrossSection; J = m.JoinType.Round
-LEG, INN, TOP, BUMP, DEEP, HOLE, MOUTH, ARM, SLOT = 2.0, 1.5, 1.6, .7, 8.5, 1.6, 1.35, 1.0, .6
-CX, CY, ROOT, END = -LEG - .65, -5.6, -12.4, -19.0; FACE = -LEG - SLOT - ARM                      # filament centre, bottom of the slot, lower end, outside face
+LEG, INN, TOP, BUMP, DEEP = 2.0, 1.5, 1.6, .7, 8.5
+CY, ROOT, END, FACE = -7.35, -12.4, -19.0, -5.5                      # middle of the slot, top of the letters, lower end, outside face
+VX, VW, VA, WAVE = -1.1, 1.5, .14, .3                                 # V slot: bottom (1.1 mm of leg stays), width there, how much wider per mm outward (4 degrees a side: locks itself), wave
+PAW = 2.05                                                            # thickness of the paws above the slot
 SIZES = {"S": (1.8, 2.0, 2.8), "M": (2.6, 2.8, 3.6), "L": (3.4, 3.6, 4.5)}                        # jaw, thinnest rim, thickest rim
 
 
@@ -17,15 +21,26 @@ def disc(x, y, r): return CS.circle(r, 96).translate((x, y))
 def off(s, d): return s.offset(d, J, 2.0, 64)
 
 
+def vw(x): return VW + VA * (VX - x)      # width of the slot at x
+
+
+def slot():      # the V, its mouth opened up at 45 degrees; waved along the filament; both ends flared so nothing sharp marks it
+    a, b, e = VX, FACE + .6, FACE - .2; V = CS([[(a, CY - VW / 2), (a, CY + VW / 2), (b, CY + vw(b) / 2), (e, CY + vw(b) / 2 + .7), (e, CY - vw(b) / 2 - .7), (b, CY - vw(b) / 2)]])
+    lift = lambda z: np.where(abs(z - W / 2) < 5.5, WAVE * (.5 + .5 * np.cos(2 * np.pi * (z - W / 2) / 11)), 0)
+    t = V.extrude(W, 64).warp_batch(lambda p: np.c_[p[:, 0], p[:, 1] + lift(p[:, 2]), p[:, 2]])
+    for k in range(5):
+        q = off(V, .4 * (1 - k / 5)); t += q.extrude(.2).translate((0, 0, .2 * k)) + q.extrude(.2).translate((0, 0, W - .2 * (k + 1)))
+    return t
+
+
 def outline(jaw):
     c = jaw + 2 * BUMP                                                                         # c = room for a thick rolled rim edge
     s = box(-LEG, 0, END, TOP) + box(c, c + INN, -10.3, TOP) + box(-LEG, c + INN, 0, TOP)         # outer leg, inner leg (short: clear of the wound filament), bridge
-    s += box(FACE, 0, END, ROOT) + box(FACE, FACE + ARM, ROOT - 1, CY) + (disc(CX, CY, HOLE / 2 + 1.1) ^ box(-9, -LEG + .1, CY - 9, CY + 2.0))      # solid foot with the letters, spring arm, ring round the filament
+    top = CY + vw(FACE) / 2                                                                    # underside of the paws, on the outside
+    s += box(FACE, 0, END, CY) + box(FACE, 0, CY, top + PAW)                                   # belly with the letters, paws
     s = off(off(off(s, .4), -.8), .4)
     s += (disc(-.9, -DEEP, .9 + BUMP) ^ box(-LEG, c, -20, 0)) + (disc(c + .9, -DEEP, .9 + BUMP) ^ box(0, c + INN, -20, 0))      # grip bumps, opposite each other
     s -= CS([[(0, -11), (-1.3, END), (-1.3, END - 1), (0, END - 1)]]) + CS([[(c, -12), (c + .9, -12), (c + .9, -10.4), (c, -9.7)]])      # lead-in
-    s -= disc(CX, CY, HOLE / 2) + box(CX - MOUTH / 2, CX + MOUTH / 2, CY, 6) + box(-LEG - SLOT, -LEG, ROOT, CY)      # filament hole, mouth looking up, slot that lets the arm bend
-    s -= CS([[(CX + MOUTH / 2, CY + 1.0), (CX + MOUTH / 2, CY + 5), (CX - MOUTH / 2 - 1.6, CY + 5), (CX - MOUTH / 2 - 1.2, CY + 2.1), (CX - MOUTH / 2, CY + 1.0)]])      # funnel, opens to the outside only
     return s, c
 
 
@@ -52,10 +67,11 @@ def kitten():      # a kitten that holds the yarn (owner: "more creative cool cu
     for s_ in (-1, 1): line += pen([(s_ * 4.6, -.95), (s_ * 5.75, -.7)], .5)                                                # whiskers
     pink = CS([[(0, -2.75), (.8, -1.95), (-.8, -1.95)]]) + ell(-4.55, -2.45, 1.0, .6) + ell(4.55, -2.45, 1.0, .6)          # nose, blushing cheeks
     pink += tri(-3.7, TOP - .1, 2.5, 1.25) + tri(3.7, TOP - .1, 2.5, 1.25)                                                # inside of the ears
-    hug = CS([[(-.35, CY + .75), (.35, CY + .75), (1.75, CY + 2.15), (-1.75, CY + 2.15)]])                                  # gap between the paws; ends above the edge that holds the filament
-    hug += CS([[(-8, CY + .75), (-6.0, CY + .75), (-4.6, CY + 2.15), (-8, CY + 2.15)]]) + CS([[(6.0, CY + .75), (8, CY + .75), (8, CY + 2.15), (4.6, CY + 2.15)]])
-    ring = disc(CX, CY, 4) - disc(CX, CY, HOLE / 2 + 1.1 - .4); ring = ring ^ box(-9, CX, CY - .3, CY + 3); toes = m.Manifold.batch_boolean([ring.extrude(.5).translate((0, 0, W / 2 + z - .25)) for z in (-3.75, -2.6, 2.6, 3.75)], m.OpType.Add)
-    hy = -9.0; heart = (disc(-.65, hy, .76) + disc(.65, hy, .76)) + (disc(-.65, hy, .76) + disc(.65, hy, .76) + disc(0, hy - 1.5, .2)).hull() - CS([[(0, hy + .1), (.65, hy + 1.1), (-.65, hy + 1.1)]])
+    pt = CY + vw(FACE) / 2 + PAW                                                                                         # top of the paws
+    hug = CS([[(-.45, pt - .85), (.45, pt - .85), (1.6, pt + .3), (-1.6, pt + .3)]])                                      # gap between the paws, 45 degrees: prints without support; the jaw under it stays whole
+    hug += CS([[(-8, pt - 1.3), (-6.3, pt - 1.3), (-4.7, pt + .3), (-8, pt + .3)]]) + CS([[(6.3, pt - 1.3), (8, pt - 1.3), (8, pt + .3), (4.7, pt + .3)]])
+    toes = m.Manifold.batch_boolean([m.Manifold.hull_points([(FACE + dx, y, W / 2 + z + dz) for dx, dz in ((-.1, -.45), (-.1, .45), (.4, 0)) for y in (pt - 1.45, pt + .2)]) for z in (-3.85, -2.7, 2.7, 3.85)], m.OpType.Add)
+    hy = -10.35; heart = (disc(-.65, hy, .76) + disc(.65, hy, .76)) + (disc(-.65, hy, .76) + disc(.65, hy, .76) + disc(0, hy - 1.5, .2)).hull() - CS([[(0, hy + .1), (.65, hy + 1.1), (-.65, hy + 1.1)]])
     chin = m.Manifold.batch_boolean([m.Manifold.hull_points([(x, END + d, z) for x in (-9, 3) for d, z in ((-1, e - s_), (2.2, e - s_), (2.2, e), (0, e + 2.2 * s_), (-1, e + 2.2 * s_))]) for e, s_ in ((0, 1), (W, -1))], m.OpType.Add)
     D = .3                                                                                                              # colour sits 0.3 mm deep: a clean edge, and the thin spring stays strong
     return ears, side(eyes + line, -LEG - 1, 1 + D), side(pink, -LEG - 1, 1 + D) + side(heart, FACE - 1, 1.2), side(hug, -9, 9 - LEG - .75) + toes + chin
@@ -76,7 +92,7 @@ def solid(jaw, size=0):
             P = [(c + .5, z0), (c + INN + .02, z0 + d * 2.6), (c + INN + 2, z0 + d * 2.6), (c + INN + 2, z0 - d), (c + .5, z0 - d)] if n[0] else [(.8, z0), (TOP + .02, z0 + d * 2.2), (TOP + 2, z0 + d * 2.2), (TOP + 2, z0 - d), (.8, z0 - d)]
             pts = [(p, y, z) for p, z in P for y in (-13., 3.)] if n[0] else [(x, p, z) for p, z in P for x in (0., c + 4)]
             b -= m.Manifold.hull_points(pts)
-    for z, d in ((0, 0), (W, 180)): b -= m.Manifold.cylinder(.7, HOLE / 2 + .7, HOLE / 2, 48).rotate((d, 0, 0)).translate((CX, CY, z))
+    b -= slot()
     if size: ears, black, pink, cut = kitten(); BLACK, PINK = (black + y3d(size)).as_original(), pink.as_original(); IDS[BLACK.original_id()] = 1; IDS[PINK.original_id()] = 2; b = b + ears - cut - BLACK - PINK; b -= m.Manifold.batch_boolean([m.Manifold.cylinder(3, .5, .5, 24).rotate((0, 90, 0)).translate((c + INN - .4, -3 - 1.7 * k, W / 2)) for k in range(size)], m.OpType.Add)      # size dots on the inner leg
     return b, s, c
 
@@ -86,8 +102,12 @@ def foot(s, w=3.0):          # own brim, one layer, only AROUND the clip: the sl
 
 
 def numbers(jaw, lo, hi):
-    L = DEEP + .9; k = [3 * E_PLA * (W * t ** 3 / 12) / L ** 3 for t in (LEG, INN)]; ks = k[0] * k[1] / (k[0] + k[1]); d = [t - jaw for t in (lo, hi)]; di = d[1] * k[0] / sum(k); La = CY - ROOT; q = FIL - MOUTH; ka = 3 * E_PLA * (W * ARM ** 3 / 12) / La ** 3; sq = FIL - HOLE
-    return f"grip {ks * d[0]:.0f}-{ks * d[1]:.0f} N, bend at most {150 * INN * di / L ** 2:.1f} %; paws squeeze the filament with {ka * sq:.1f} N, it slides lengthwise only above {.6 * ka * sq:.1f} N, snaps in and out with about {ka * q:.0f} N, bend {150 * ARM * q / La ** 2:.1f} %"
+    y = np.linspace(0, DEEP, 4000); lev = (DEEP - y) ** 2; pb, pt_ = CY + vw(FACE) / 2, CY + vw(FACE) / 2 + PAW; t = np.where(-y > pt_, LEG, np.where(-y > CY + VW / 2, -FACE, np.where(-y > CY - VW / 2, -VX, -FACE)))
+    ko = E_PLA * W / 12 / np.trapezoid(lev / t ** 3, y); ki = E_PLA * W / 12 / np.trapezoid(lev / INN ** 3, y); ks = ko * ki / (ko + ki); d = [a - jaw for a in (lo, hi)]
+    mu, al, push = .3, np.arctan(VA / 2), 20.; N = push / (2 * (np.sin(al) + mu * np.cos(al))); I = np.pi * FIL ** 4 / 64; Fb = 48 * E_PLA * I * WAVE / 11 ** 3
+    seat = VX - (FIL / np.cos(al) - VW) / VA
+    return (f"grip {ks * d[0]:.0f}-{ks * d[1]:.0f} N (v4: same formula, leg {LEG} mm all the way, {E_PLA * W / 12 / np.trapezoid(lev / LEG ** 3, y):.0f} against {ko:.0f} N/mm); filament sits at x {seat:.2f}, slot mouth {FACE}; pressed in with {push:.0f} N it slides lengthwise only above about "
+            f"{2 * mu * N + 2 * mu * Fb:.0f} N (V {2 * mu * N:.0f} + wave {2 * mu * Fb:.0f}), pulls straight out with about {2 * N * (mu * np.cos(al) - np.sin(al)) + 2 * mu * Fb:.0f} N; bends the filament {6 * WAVE * FIL / 11 ** 2 * 100:.1f} %")
 
 
 if __name__ == "__main__":
