@@ -278,3 +278,15 @@ power saving alone did not block the app).
   (opPlayAudio) and the call-sound player started, not muted, on the speaker; stops with Stop, call volume back. Internet off + total silence + clock
   moved to pause 2: it rang. Limit: with the screen off the full-screen alarm did NOT open in total silence; he opens Print alarm to press Stop.
 - Not tested: his Samsung (its sleep mode, the loudness of the call sound).
+
+## v3.19 (owner 2026-12-24 19:42 "Already swapped but alarm ran 2 time", 19:46 "Alarm ran again now total 3 times")
+- Cause, replayed with the old rules: the website's time is whole minutes, so near a pause it can be up to a minute early. The alarm rang one layer
+  before the stop, his Stop did not count yet ("printer not there"), so it came back at the real stop. And an alarm he never answered on the phone
+  (he swapped and pressed continue at the printer) rang again every 10 minutes: nothing told it that the printer runs again.
+- `FeedPlan.almost`: while the printer said less than 3 minutes ago that it still prints 1 to 3 layers below the pause, the ring waits, 45 s at a time.
+  "paused" rings at once as before; news older than 3 minutes: rings by its time (never lost).
+- `AlarmBook.ranOn` + `Alarms.ranOn`: the website says the pause was continued -> its alarm is over (also while it sounds, also the one that would come
+  back in 3 or 10 minutes) and goes to the list of done swaps.
+- Tested: 365 checks on the PC, lint clean, APK checks PASS. Pretend phone with a test feed (website a minute early, printer stops, runs again 70 s later): silent before
+  the stop, rang once 42 s after it, went quiet by itself at the next look after the printer ran on, next pause set, 0 crashes. Not tested on his Samsung.
+- Old against new, same evening (website 0 / 20 / 50 s early): with his Stop 1 / 2 / 2 rings -> 1 / 1 / 1; without his Stop 2 / 3 / 3 -> 1 / 1 / 1.

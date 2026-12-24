@@ -19,6 +19,14 @@ public class Tests {
         ok(want.equals(got), what + ": want <" + want + "> got <" + got + ">");
     }
 
+    static LinkParser.Link goodAt(String link, long now) {
+        try {
+            return LinkParser.parse(link, now);
+        } catch (LinkParser.BadLink e) {
+            throw new AssertionError("FAILED: refused a good link " + link + ": " + e.getMessage());
+        }
+    }
+
     static LinkParser.Link good(String link) {
         try {
             return LinkParser.parse(link, NOW);
@@ -547,6 +555,52 @@ public class Tests {
         FeedPlan.Print waits = FeedPlan.read(String.format(boy, "paused", 476, NOW + HOUR)).get(0);
         waits.liveAt = NOW - 40 * MIN;
         ok(!FeedPlan.stale(waits, NOW), "paused 40 min with no news: a long wait, not a stopped bridge");
+
+        // v3.19 (owner 2026-12-24 "alarm ran 2 time"): the lady's pause at 569, the website's time a minute early at layer 568
+        FeedPlan.Print near = FeedPlan.read(String.format(boy, "printing", 455, NOW - 10_000)).get(0);
+        near.liveAt = NOW - 20_000;
+        eq(NOW + FeedPlan.NEAR_HOLD_MS, good(FeedPlan.link(near, "yours3dindia.com", none, NOW)).alarms.get(0).at, "one layer to go, printer spoke just now: waits, no ring");
+        near.layer = 453;
+        eq(NOW + FeedPlan.NEAR_HOLD_MS, good(FeedPlan.link(near, "yours3dindia.com", none, NOW)).alarms.get(0).at, "three layers to go: waits");
+        eq(NOW + FeedPlan.NEAR_HOLD_MS, good(FeedPlan.link(near, "yours3dindia.com", none, stopped, NOW)).alarms.get(0).at, "stopped early is held the same short time");
+        near.liveAt = NOW - 4 * MIN;
+        eq(NOW + FeedPlan.RING_NOW_MS, good(FeedPlan.link(near, "yours3dindia.com", none, NOW)).alarms.get(0).at, "the printer's word is 4 min old: rings by time, never lost");
+        near.liveAt = NOW - 20_000;
+        near.layer = 456;
+        eq(NOW + FeedPlan.RING_NOW_MS, good(FeedPlan.link(near, "yours3dindia.com", none, NOW)).alarms.get(0).at, "at the pause's layer: rings");
+        near.layer = 455;
+        near.status = "paused";
+        eq(NOW + FeedPlan.RING_NOW_MS, good(FeedPlan.link(near, "yours3dindia.com", none, NOW)).alarms.get(0).at, "paused: rings at once");
+        near = FeedPlan.read(String.format(boy, "printing", 455, NOW + 4 * MIN)).get(0);
+        near.liveAt = NOW;
+        eq(NOW + 4 * MIN, good(FeedPlan.link(near, "yours3dindia.com", none, NOW)).alarms.get(0).at, "one slow layer to go, 4 min: the website's time stays");
+        // the whole evening once: one ring, whatever he taps
+        AlarmBook eve = new AlarmBook();
+        int rings = 0;
+        java.util.Set<String> eveRang = new java.util.HashSet<>();
+        long real = NOW + 70_000;                                   // the printer stops here, the website says NOW
+        for (long t = NOW - 60_000; t <= NOW + 5 * MIN; t += 5_000) {
+            FeedPlan.Print q = FeedPlan.read(String.format(boy, t < real ? "printing" : "paused", t < real ? 455 : 456, t < real ? NOW : real)).get(0);
+            q.liveAt = t < real ? t - 15_000 : real;
+            String ln = FeedPlan.link(q, "yours3dindia.com", eveRang, t);
+            eve.follow("fam/boy", ln == null ? Collections.<AlarmBook.Entry>emptyList() : goodAt(ln, t).alarms, eveRang, true, t);
+            AlarmBook.Entry x = eve.get("fam/boy/2");
+            if (x != null && x.next > 0 && x.next <= t && eve.fired("fam/boy/2", t) != null) {
+                rings++;
+                eveRang.add("fam/boy/2");
+                ok(t >= real && t <= real + 60_000, "rings within a minute after the real stop, not before");
+            }
+        }
+        eq(1, rings, "the lady's evening again: one ring");
+        // he swapped and never touched the phone: the printer runs on, the alarm is over
+        ok(eve.ranOn("fam/boy/2", real + 3 * MIN) && eve.get("fam/boy/2") == null, "printer runs again: the ringing alarm goes");
+        ok(Math.abs(eve.history().get(0).waited() - 3 * MIN) <= 10_000, "and is in the list of done swaps with its wait");
+        ok(!eve.ranOn("fam/boy/2", NOW), "only once");
+        eve.set(alarm("fam/boy/3", NOW + HOUR, "White to Red"), NOW);
+        ok(eve.ranOn("fam/boy/3", NOW + HOUR) && eve.get("fam/boy/3") == null, "one that comes back in 3 minutes after an early Stop goes too");
+        eve.set(alarm("fam/boy/done", NOW + HOUR, "Boy finished"), NOW);
+        ok(!eve.ranOn("fam/boy/done", NOW) && eve.get("fam/boy/done") != null, "the finish is never a pause that ran on");
+        eq(NOW - 50 * MIN, FeedPlan.read(feedJson("printing", pause(1, NOW - HOUR, true, NOW - 50 * MIN), "null")).get(0).pauses.get(0).continuedAt, "the time it ran on is read");
 
         // ring now must not push an alarm that is already due
         AlarmBook due = new AlarmBook();

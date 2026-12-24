@@ -30,6 +30,12 @@ final class FeedPlan {
     static final int LAYERS_BEHIND = 3;
     /** A pause the printer has not reached although its time has come: look again this much later. */
     static final long HOLD_MS = 2 * 60_000;
+    /**
+     * v3.19 (owner 2026-12-24: "alarm ran 2 time"): on the last layers the website's time is up to a minute early. It rang
+     * at layer 567 or 568 of 569, his Stop did not count yet, and it rang again at the real stop. While the printer has
+     * just said (NEAR_FRESH_MS) that it still prints below the pause's layer, the ring waits, NEAR_HOLD_MS at a time.
+     */
+    static final long NEAR_HOLD_MS = 45_000, NEAR_FRESH_MS = 3 * 60_000;
     /** v3.18: a guess is never closer than this: the pause before it is still open. */
     static final long GUESS_HOLD_MS = 15 * 60_000;
     /** A print that leaves the feed this close to its last layer finished; further away it was cancelled. */
@@ -48,6 +54,7 @@ final class FeedPlan {
         int n, layer;
         long at;
         boolean sure, continued;
+        long continuedAt;                 // v3.19: when the printer ran on, 0 = it has not (or not known)
         String out, in;
     }
 
@@ -101,7 +108,8 @@ final class FeedPlan {
                 a.n = (int) n;
                 a.at = at;
                 a.sure = Json.bool(q, "sure");
-                a.continued = Json.num(q, "continued", 0) > 0;
+                a.continuedAt = Json.num(q, "continued", 0);
+                a.continued = a.continuedAt > 0;
                 a.layer = layer > 0 && layer <= 999_999 ? (int) layer : 0;
                 a.out = spool(Json.str(q, "out"));
                 a.in = spool(Json.str(q, "in"));
@@ -221,7 +229,9 @@ final class FeedPlan {
                 any = true;
                 continue;
             }
-            if (notThereYet(status, layer, a.layer) || (early.contains(p.id + "/" + a.n) && !stopCounts(status, layer, a.layer))) {
+            if (almost(p, a.layer, now)) {
+                if (at <= now + NEAR_HOLD_MS) at = now + NEAR_HOLD_MS; // v3.19: a layer or two to go
+            } else if (notThereYet(status, layer, a.layer) || (early.contains(p.id + "/" + a.n) && !stopCounts(status, layer, a.layer))) {
                 if (at <= now + HOLD_MS) at = now + HOLD_MS;          // never before the printer gets there
             } else if (a == open && !rang && (atPause(status, layer, a.layer) || (at <= now + RING_NOW_MS && (at > now - LATE_MS || !fresh)))) {
                 at = now + RING_NOW_MS;                               // it is there (or paused, or no fresh news): ring now
@@ -325,6 +335,12 @@ final class FeedPlan {
     /** The printer is clearly not at this pause yet: printing (not paused) and more than LAYERS_BEHIND below its layer. */
     static boolean notThereYet(String status, int liveLayer, int pauseLayer) {
         return !atPause(status, liveLayer, pauseLayer) && liveLayer > 0 && pauseLayer > 0 && liveLayer < pauseLayer - LAYERS_BEHIND;
+    }
+
+    /** v3.19: the printer said a moment ago that it still prints, 1 to LAYERS_BEHIND layers below this pause. */
+    static boolean almost(Print p, int pauseLayer, long now) {
+        return "printing".equals(p.status) && p.layer > 0 && p.layer < pauseLayer && p.layer >= pauseLayer - LAYERS_BEHIND
+                && p.liveAt > 0 && now - p.liveAt <= NEAR_FRESH_MS;
     }
 
     /** v3.8: Stop counts (and goes to the website) only once the printer really paused: "paused", or at or past the

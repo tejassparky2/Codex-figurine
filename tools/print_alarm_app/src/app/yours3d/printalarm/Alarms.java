@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 
 import java.util.Collection;
 import java.util.List;
@@ -76,6 +78,21 @@ final class Alarms {
             save(c, b);
             for (AlarmBook.Entry e : ch.set) clock(c, e);
         }
+    }
+
+    /** v3.19: the printer prints again after this pause: its alarm goes quiet by itself and rings no more. */
+    static void ranOn(Context c, String id, long at) {
+        String text;
+        synchronized (Alarms.class) {
+            AlarmBook b = book(c);
+            AlarmBook.Entry e = b.get(id);
+            if (e == null || !b.ranOn(id, at)) return;
+            text = e.text;
+            unclock(c, id);
+            save(c, b);
+        }
+        Diary.add(c, "The printer runs again, alarm off: " + text);
+        new Handler(Looper.getMainLooper()).post(() -> RingService.drop(id)); // the feed looks from its own thread
     }
 
     /** v3.11: the printer says this print finished: its pauses go, its finish rings now (made if it had none). */

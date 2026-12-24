@@ -220,6 +220,7 @@ final class Feed {
                 } catch (SecurityException notAllowed) { /* the app's checks say what to switch on */ }
                 continue;
             }
+            for (FeedPlan.Pause a : print.pauses) if (a.continued) Alarms.ranOn(c, print.id + "/" + a.n, a.continuedAt); // v3.19
             String link = FeedPlan.link(print, site, rang, set(c, EARLY), now);
             List<AlarmBook.Entry> want = Collections.emptyList();
             if (link != null) {

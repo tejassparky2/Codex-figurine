@@ -281,6 +281,17 @@ final class AlarmBook {
         return waited;
     }
 
+    /**
+     * v3.19: the printer itself says it prints again after this pause (he swapped and never touched the phone, or his
+     * Stop came too early): whatever is left of its alarm is over, also the ring that would come back in 3 or 10 minutes. Later pauses stay: the website has their new times already.
+     */
+    boolean ranOn(String id, long at) {
+        Entry e = entries.get(id);
+        if (e == null || e.isEnd()) return false;
+        close(e, Math.max(e.at, at));
+        return true;
+    }
+
     /** Is there a later pause that resumed() would move? */
     boolean hasLater(Entry e) {
         for (Entry l : entries.values()) if (!l.waiting && l != e && l.group().equals(e.group()) && l.at > e.at) return true;
