@@ -25,3 +25,7 @@ Newest mesh `color_r1/work/h3.npz` (e6 -> 9 spots -> crumbs -> hairline chip -> 
 Base for the A1: 105 x 81 x 15 mm, text from the website order (local only).
 ## Print file v2 (2026-12-23 ~21:40)
 `ready/v2/chain.sh` (her blue hem under his shirt, his neck behind the fingers, his eye dots 0.51 mm2) -> `ready/v2/ready.sh`: his Orca settings, both faces blocked for supports. 15 h 25, pauses layer 187 (+3 h 01) Pure White -> Apricot, 550 (+12 h 37) Royal Blue -> Pure White. Strength gate PASS (12 thin parts).
+
+## Print file v3 (2026-12-24 ~18:50): THE file, v2 in `old/`
+Owner: "Maks sure all going print files are strong to ship and has no color leaks or uncolored edges and perfectly print ready". `ready/v3/p1.json .. p4.json` drawn with `poly_paint.py` on `ready/v2/a4.npz` -> `c1 .. c4.npz`: both lash ends of the man (torn 0.2-0.3 mm), his outer lash end, black flecks under his nose, crack at the sideburn corner, her two lash ends and the notched dot in her iris (0.61 mm2 repainted for the dot, 0.4 mm2 elsewhere). Clay not moved. 262 face places looked at and answered (`ready/v3/faces.json`).
+`ready/v3/ready.sh`: 15 h 24, pauses layer 187 (+3 h 00) Pure White -> Apricot, 550 (+12 h 37) Royal Blue -> Pure White. check_ready PASS, parcel strength 259 g (limit 120), 12 thin parts PASS, 0 patches in the air, colours read back 0.00 mm2 wrong, line check + plate map PASS. 3 "lost branch" support warnings (v2 had 2), none of them starts anything in the air. Not opened in Orca by hand.

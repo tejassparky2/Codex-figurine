@@ -1,0 +1,1448 @@
+{
+ "stamp": [
+  2127518,
+  53357048
+ ],
+ "rows": [
+  {
+   "no": 1,
+   "face": "saint",
+   "kind": "BARE",
+   "at": [
+    1.67,
+    -7.52,
+    89.73
+   ],
+   "size": 0.107,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 2,
+   "face": "saint",
+   "kind": "BARE",
+   "at": [
+    -2.3,
+    -7.54,
+    89.62
+   ],
+   "size": 0.09,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 3,
+   "face": "saint",
+   "kind": "BARE",
+   "at": [
+    -5.73,
+    -7.08,
+    89.85
+   ],
+   "size": 0.052,
+   "answer": "eye white, iris and lash clean, skin is the sculpted lid rim"
+  },
+  {
+   "no": 4,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    0.16,
+    -8.95,
+    81.87
+   ],
+   "size": 0.361,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 5,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -3.94,
+    0.22,
+    71.89
+   ],
+   "size": 0.672,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 6,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -1.58,
+    -8.47,
+    81.89
+   ],
+   "size": 0.311,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 7,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    1.05,
+    -8.43,
+    81.93
+   ],
+   "size": 0.305,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 8,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    4.23,
+    -8.04,
+    83.37
+   ],
+   "size": 0.42,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 9,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -0.25,
+    -0.87,
+    72.41
+   ],
+   "size": 0.489,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 10,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -0.76,
+    -8.9,
+    81.85
+   ],
+   "size": 0.343,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 11,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    5.18,
+    1.16,
+    72.94
+   ],
+   "size": 0.357,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 12,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    9.45,
+    1.46,
+    84.88
+   ],
+   "size": 0.342,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 13,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    0.34,
+    -0.45,
+    71.28
+   ],
+   "size": 0.17,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 14,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -0.64,
+    -0.41,
+    71.17
+   ],
+   "size": 0.168,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 15,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    1.23,
+    -9.84,
+    84.81
+   ],
+   "size": 0.118,
+   "answer": "moustache top under the nose, black up to the nose crease"
+  },
+  {
+   "no": 16,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    6.22,
+    5.31,
+    81.41
+   ],
+   "size": 0.276,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 17,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -8.69,
+    1.31,
+    86.38
+   ],
+   "size": 0.14,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 18,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -0.89,
+    -10.15,
+    84.4
+   ],
+   "size": 0.15,
+   "answer": "moustache top under the nose, black up to the nose crease"
+  },
+  {
+   "no": 19,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -2.24,
+    -9.89,
+    84.86
+   ],
+   "size": 0.082,
+   "answer": "moustache top under the nose, black up to the nose crease"
+  },
+  {
+   "no": 20,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    2.0,
+    -0.4,
+    71.45
+   ],
+   "size": 0.166,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 21,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -2.47,
+    -0.48,
+    73.31
+   ],
+   "size": 0.188,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 22,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    11.09,
+    2.98,
+    73.81
+   ],
+   "size": 0.096,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 23,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -3.94,
+    0.19,
+    70.8
+   ],
+   "size": 0.109,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 24,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -5.86,
+    -7.1,
+    82.87
+   ],
+   "size": 0.062,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 25,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -6.47,
+    2.91,
+    74.59
+   ],
+   "size": 0.108,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 26,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    6.01,
+    2.67,
+    77.57
+   ],
+   "size": 0.107,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 27,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    0.04,
+    -10.27,
+    84.28
+   ],
+   "size": 0.073,
+   "answer": "moustache top under the nose, black up to the nose crease"
+  },
+  {
+   "no": 28,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -6.45,
+    3.45,
+    77.4
+   ],
+   "size": 0.124,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 29,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    9.02,
+    1.07,
+    84.17
+   ],
+   "size": 0.099,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 30,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -5.82,
+    -6.95,
+    89.93
+   ],
+   "size": 0.041,
+   "answer": "eye white, iris and lash clean, skin is the sculpted lid rim"
+  },
+  {
+   "no": 31,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    2.39,
+    -0.51,
+    73.52
+   ],
+   "size": 0.114,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 32,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -5.95,
+    1.6,
+    72.12
+   ],
+   "size": 0.114,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 33,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -2.14,
+    -0.38,
+    71.02
+   ],
+   "size": 0.092,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 34,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -2.49,
+    -8.5,
+    82.1
+   ],
+   "size": 0.061,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 35,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -1.35,
+    -9.84,
+    85.16
+   ],
+   "size": 0.034,
+   "answer": "moustache top under the nose, black up to the nose crease"
+  },
+  {
+   "no": 36,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    8.34,
+    0.18,
+    87.99
+   ],
+   "size": 0.088,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 37,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    3.19,
+    -0.19,
+    70.86
+   ],
+   "size": 0.068,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 38,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    8.49,
+    0.14,
+    88.9
+   ],
+   "size": 0.077,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 39,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    1.77,
+    -7.56,
+    89.24
+   ],
+   "size": 0.045,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 40,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    6.66,
+    6.66,
+    78.85
+   ],
+   "size": 0.074,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 41,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -2.5,
+    -7.56,
+    89.17
+   ],
+   "size": 0.05,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 42,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    10.76,
+    3.9,
+    89.1
+   ],
+   "size": 0.064,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 43,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    3.0,
+    -0.26,
+    71.86
+   ],
+   "size": 0.051,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 44,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    9.28,
+    1.4,
+    90.08
+   ],
+   "size": 0.056,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 45,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    4.76,
+    -7.35,
+    82.71
+   ],
+   "size": 0.055,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 46,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    6.88,
+    2.95,
+    83.13
+   ],
+   "size": 0.053,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 47,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -3.73,
+    -0.02,
+    74.0
+   ],
+   "size": 0.05,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 48,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -5.94,
+    2.24,
+    76.74
+   ],
+   "size": 0.05,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 49,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    4.99,
+    1.0,
+    75.82
+   ],
+   "size": 0.049,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 50,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    3.61,
+    -8.49,
+    84.08
+   ],
+   "size": 0.028,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 51,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -5.36,
+    1.27,
+    76.12
+   ],
+   "size": 0.043,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 52,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    10.26,
+    1.75,
+    91.05
+   ],
+   "size": 0.033,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 53,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    5.95,
+    -6.44,
+    83.33
+   ],
+   "size": 0.03,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 54,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    6.39,
+    3.18,
+    75.47
+   ],
+   "size": 0.029,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 55,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -4.66,
+    0.64,
+    71.58
+   ],
+   "size": 0.029,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 56,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    6.64,
+    5.19,
+    78.29
+   ],
+   "size": 0.029,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 57,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    5.45,
+    -7.15,
+    83.33
+   ],
+   "size": 0.028,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 58,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -6.57,
+    -6.48,
+    83.39
+   ],
+   "size": 0.028,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 59,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -9.33,
+    1.82,
+    86.6
+   ],
+   "size": 0.013,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 60,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -6.92,
+    5.38,
+    78.7
+   ],
+   "size": 0.023,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 61,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -0.22,
+    -9.56,
+    82.88
+   ],
+   "size": 0.018,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 62,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    2.18,
+    -8.13,
+    82.13
+   ],
+   "size": 0.017,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 63,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -3.12,
+    -7.61,
+    99.17
+   ],
+   "size": 0.019,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 64,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    8.43,
+    1.22,
+    86.7
+   ],
+   "size": 0.014,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 65,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -8.79,
+    1.44,
+    83.54
+   ],
+   "size": 0.017,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 66,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    10.76,
+    4.96,
+    74.92
+   ],
+   "size": 0.016,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 67,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    2.14,
+    -8.23,
+    91.16
+   ],
+   "size": 0.015,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 68,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    4.75,
+    -8.19,
+    91.06
+   ],
+   "size": 0.014,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 69,
+   "face": "saint",
+   "kind": "SLIT",
+   "at": [
+    -7.04,
+    6.27,
+    79.07
+   ],
+   "size": 0.014,
+   "answer": "skin strip of the neck between beard or hair and the snake, real skin, edges clean"
+  },
+  {
+   "no": 70,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -4.76,
+    -7.67,
+    90.37
+   ],
+   "size": 0.183,
+   "answer": "eye white, iris and lash clean, skin is the sculpted lid rim"
+  },
+  {
+   "no": 71,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    2.18,
+    -8.09,
+    90.5
+   ],
+   "size": 0.178,
+   "answer": "eye white, iris and lash clean, skin is the sculpted lid rim"
+  },
+  {
+   "no": 72,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -0.8,
+    -8.31,
+    98.82
+   ],
+   "size": 0.161,
+   "answer": "hairline over the tilak: smoothed today (p1), steps left about 0.05 mm"
+  },
+  {
+   "no": 73,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -7.29,
+    -4.6,
+    98.25
+   ],
+   "size": 0.175,
+   "answer": "hairline at the side: skin ends in the strand gap, about 0.15 mm, follows the clay"
+  },
+  {
+   "no": 74,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    3.98,
+    -7.75,
+    90.42
+   ],
+   "size": 0.156,
+   "answer": "eye white, iris and lash clean, skin is the sculpted lid rim"
+  },
+  {
+   "no": 75,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -0.0,
+    -8.46,
+    98.63
+   ],
+   "size": 0.143,
+   "answer": "hairline over the tilak: smoothed today (p1), steps left about 0.05 mm"
+  },
+  {
+   "no": 76,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -2.95,
+    -8.1,
+    90.45
+   ],
+   "size": 0.145,
+   "answer": "eye white, iris and lash clean, skin is the sculpted lid rim"
+  },
+  {
+   "no": 77,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -3.56,
+    -7.75,
+    89.61
+   ],
+   "size": 0.131,
+   "answer": "eye white, iris and lash clean, skin is the sculpted lid rim"
+  },
+  {
+   "no": 78,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -0.46,
+    -9.42,
+    83.1
+   ],
+   "size": 0.171,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 79,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    2.67,
+    -7.81,
+    89.79
+   ],
+   "size": 0.128,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 80,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    3.73,
+    -7.71,
+    89.66
+   ],
+   "size": 0.126,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 81,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -12.12,
+    -0.03,
+    73.0
+   ],
+   "size": 0.172,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 82,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -4.62,
+    -7.63,
+    89.58
+   ],
+   "size": 0.115,
+   "answer": "eye white, iris and lash clean, skin is the sculpted lid rim"
+  },
+  {
+   "no": 83,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    4.5,
+    -7.51,
+    89.82
+   ],
+   "size": 0.105,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 84,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    1.5,
+    -7.59,
+    89.95
+   ],
+   "size": 0.104,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 85,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -2.03,
+    -7.72,
+    89.77
+   ],
+   "size": 0.125,
+   "answer": "outer lash end: black tail past the corner taken off today (p1), white and lash meet the lid"
+  },
+  {
+   "no": 86,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -7.2,
+    6.95,
+    78.78
+   ],
+   "size": 0.174,
+   "answer": "neck behind the ear between hair and snake, tiny teeth about 0.1 mm at the bottom, hidden by the garland"
+  },
+  {
+   "no": 87,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -12.17,
+    1.65,
+    74.52
+   ],
+   "size": 0.186,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 88,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -1.81,
+    -8.08,
+    80.0
+   ],
+   "size": 0.114,
+   "answer": "beard edge under the lower lip, follows the strands, notch about 0.15 mm is the sculpted beard"
+  },
+  {
+   "no": 89,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -11.55,
+    -1.44,
+    71.35
+   ],
+   "size": 0.15,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 90,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    0.14,
+    -9.78,
+    82.7
+   ],
+   "size": 0.123,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 91,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -11.56,
+    3.34,
+    76.09
+   ],
+   "size": 0.167,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 92,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -11.58,
+    7.98,
+    76.63
+   ],
+   "size": 0.203,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 93,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    11.55,
+    2.19,
+    73.42
+   ],
+   "size": 0.18,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 94,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    12.58,
+    1.05,
+    72.62
+   ],
+   "size": 0.179,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 95,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -1.11,
+    -8.37,
+    80.3
+   ],
+   "size": 0.097,
+   "answer": "beard edge under the lower lip, follows the strands, notch about 0.15 mm is the sculpted beard"
+  },
+  {
+   "no": 96,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    1.23,
+    -8.12,
+    80.13
+   ],
+   "size": 0.118,
+   "answer": "beard edge under the lower lip, follows the strands, notch about 0.15 mm is the sculpted beard"
+  },
+  {
+   "no": 97,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -11.11,
+    3.84,
+    76.78
+   ],
+   "size": 0.115,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 98,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -10.46,
+    -2.64,
+    70.17
+   ],
+   "size": 0.091,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 99,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    7.64,
+    7.31,
+    78.06
+   ],
+   "size": 0.132,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 100,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -12.6,
+    5.74,
+    75.35
+   ],
+   "size": 0.131,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 101,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -12.06,
+    0.74,
+    74.28
+   ],
+   "size": 0.103,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 102,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -6.37,
+    -6.5,
+    82.97
+   ],
+   "size": 0.102,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 103,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -11.72,
+    -1.32,
+    72.35
+   ],
+   "size": 0.1,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 104,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -11.84,
+    1.95,
+    75.46
+   ],
+   "size": 0.099,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 105,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -8.37,
+    -2.17,
+    90.96
+   ],
+   "size": 0.098,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 106,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    4.77,
+    -8.82,
+    82.73
+   ],
+   "size": 0.095,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 107,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -10.6,
+    5.36,
+    77.23
+   ],
+   "size": 0.111,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 108,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -6.83,
+    4.77,
+    82.88
+   ],
+   "size": 0.107,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 109,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -7.19,
+    -5.6,
+    83.85
+   ],
+   "size": 0.087,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 110,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -8.96,
+    0.85,
+    83.87
+   ],
+   "size": 0.086,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  },
+  {
+   "no": 111,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    12.88,
+    5.97,
+    75.49
+   ],
+   "size": 0.096,
+   "answer": "beads against snake and garland, black up to the clay fold; row 98 is the bead where brown changes to black at the colour stop"
+  },
+  {
+   "no": 112,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    5.12,
+    -7.14,
+    82.84
+   ],
+   "size": 0.095,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 113,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    0.43,
+    -8.37,
+    80.3
+   ],
+   "size": 0.076,
+   "answer": "beard edge under the lower lip, follows the strands, notch about 0.15 mm is the sculpted beard"
+  },
+  {
+   "no": 114,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    8.4,
+    0.75,
+    83.91
+   ],
+   "size": 0.092,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 115,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    5.92,
+    -6.45,
+    83.26
+   ],
+   "size": 0.092,
+   "answer": "moustache tip and beard edge on the cheek, follows the strands"
+  },
+  {
+   "no": 116,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    1.79,
+    -7.96,
+    99.04
+   ],
+   "size": 0.087,
+   "answer": "hairline over the tilak: smoothed today (p1), steps left about 0.05 mm"
+  },
+  {
+   "no": 117,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    3.69,
+    -9.1,
+    93.89
+   ],
+   "size": 0.084,
+   "answer": "skin, hair and snake meeting behind the raised snake head, edges clean"
+  },
+  {
+   "no": 118,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    2.62,
+    -7.27,
+    81.57
+   ],
+   "size": 0.083,
+   "answer": "beard edge under the lower lip, follows the strands, notch about 0.15 mm is the sculpted beard"
+  },
+  {
+   "no": 119,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -0.36,
+    -9.98,
+    84.19
+   ],
+   "size": 0.082,
+   "answer": "moustache against the lips and the dip under the nose, follows the strands"
+  },
+  {
+   "no": 120,
+   "face": "saint",
+   "kind": "RAGGED",
+   "at": [
+    -3.01,
+    -7.47,
+    99.42
+   ],
+   "size": 0.076,
+   "answer": "hair or sideburn edge beside ear, cheek and forehead, clean"
+  }
+ ]
+}

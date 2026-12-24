@@ -1,0 +1,3152 @@
+{
+ "stamp": [
+  2186410,
+  922629926
+ ],
+ "rows": [
+  {
+   "no": 1,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    8.88,
+    -12.06,
+    108.35
+   ],
+   "size": 0.233,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 2,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    -1.83,
+    -7.57,
+    113.72
+   ],
+   "size": 0.128,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 3,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    -3.5,
+    -13.75,
+    113.18
+   ],
+   "size": 0.069,
+   "answer": "outer lash end: cut smooth today (p1); a nick of about 0.05 mm is left, smaller than a nozzle line"
+  },
+  {
+   "no": 4,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    -6.52,
+    -19.11,
+    113.87
+   ],
+   "size": 0.078,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 5,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    -11.48,
+    -24.11,
+    114.8
+   ],
+   "size": 0.054,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 6,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    5.48,
+    -14.85,
+    104.04
+   ],
+   "size": 0.103,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 7,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    -0.32,
+    -9.05,
+    114.2
+   ],
+   "size": 0.069,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 8,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    -1.3,
+    -8.18,
+    113.89
+   ],
+   "size": 0.055,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 9,
+   "face": "man",
+   "kind": "BARE",
+   "at": [
+    -5.85,
+    -19.28,
+    112.8
+   ],
+   "size": 0.047,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 10,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -6.89,
+    -20.23,
+    102.88
+   ],
+   "size": 0.815,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 11,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -5.96,
+    -19.35,
+    102.61
+   ],
+   "size": 0.516,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 12,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -12.14,
+    -25.19,
+    125.31
+   ],
+   "size": 0.666,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 13,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    6.87,
+    -3.95,
+    114.68
+   ],
+   "size": 0.74,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 14,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -5.74,
+    -21.07,
+    106.55
+   ],
+   "size": 0.319,
+   "answer": "moustache top under the nose: black flecks on the nose taken off today (p2)"
+  },
+  {
+   "no": 15,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -0.3,
+    -4.81,
+    123.16
+   ],
+   "size": 0.668,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 16,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -3.48,
+    -2.05,
+    111.81
+   ],
+   "size": 0.519,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 17,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    0.85,
+    -7.39,
+    98.57
+   ],
+   "size": 0.445,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 18,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -4.1,
+    -16.34,
+    102.27
+   ],
+   "size": 0.233,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 19,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    0.22,
+    -8.56,
+    115.25
+   ],
+   "size": 0.318,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 20,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -31.25,
+    -11.7,
+    96.23
+   ],
+   "size": 0.356,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 21,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -29.23,
+    -15.28,
+    93.71
+   ],
+   "size": 0.323,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 22,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -12.42,
+    8.2,
+    112.41
+   ],
+   "size": 0.295,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 23,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -0.97,
+    -12.73,
+    115.39
+   ],
+   "size": 0.199,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 24,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.4,
+    -8.23,
+    103.48
+   ],
+   "size": 0.253,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 25,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -0.11,
+    -10.71,
+    115.29
+   ],
+   "size": 0.117,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 26,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    0.29,
+    -17.37,
+    108.31
+   ],
+   "size": 0.222,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 27,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    1.65,
+    -8.9,
+    124.99
+   ],
+   "size": 0.147,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 28,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -10.44,
+    -25.33,
+    125.11
+   ],
+   "size": 0.173,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 29,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -3.54,
+    -14.16,
+    102.21
+   ],
+   "size": 0.116,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 30,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    1.45,
+    -7.83,
+    119.54
+   ],
+   "size": 0.194,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 31,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -11.85,
+    -22.97,
+    102.06
+   ],
+   "size": 0.1,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 32,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -0.6,
+    -8.31,
+    114.08
+   ],
+   "size": 0.155,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 33,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -4.34,
+    -8.33,
+    100.35
+   ],
+   "size": 0.14,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 34,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.54,
+    -3.58,
+    113.41
+   ],
+   "size": 0.171,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 35,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -10.99,
+    -25.46,
+    124.35
+   ],
+   "size": 0.17,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 36,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -26.41,
+    -22.24,
+    118.77
+   ],
+   "size": 0.071,
+   "answer": "hair edge round the ear, on the fold, waves under 0.1 mm"
+  },
+  {
+   "no": 37,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -1.67,
+    -4.73,
+    108.04
+   ],
+   "size": 0.165,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 38,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    0.42,
+    -5.82,
+    123.2
+   ],
+   "size": 0.152,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 39,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -11.95,
+    -24.2,
+    114.94
+   ],
+   "size": 0.052,
+   "answer": "outer lash end: cut smooth today (p1); a nick of about 0.05 mm is left, smaller than a nozzle line"
+  },
+  {
+   "no": 40,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -5.89,
+    -21.26,
+    115.98
+   ],
+   "size": 0.076,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 41,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -11.21,
+    -24.47,
+    115.85
+   ],
+   "size": 0.11,
+   "answer": "outer lash end: cut smooth today (p1); a nick of about 0.05 mm is left, smaller than a nozzle line"
+  },
+  {
+   "no": 42,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    6.36,
+    -16.04,
+    98.22
+   ],
+   "size": 0.134,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 43,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -13.06,
+    7.09,
+    108.44
+   ],
+   "size": 0.128,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 44,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -0.86,
+    -4.02,
+    119.52
+   ],
+   "size": 0.127,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 45,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    0.71,
+    -8.54,
+    115.97
+   ],
+   "size": 0.125,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 46,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -13.67,
+    -12.2,
+    92.73
+   ],
+   "size": 0.122,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 47,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -6.61,
+    -18.97,
+    113.74
+   ],
+   "size": 0.051,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 48,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    1.98,
+    -10.43,
+    103.66
+   ],
+   "size": 0.115,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 49,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -9.55,
+    -25.42,
+    124.52
+   ],
+   "size": 0.077,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 50,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.04,
+    -7.2,
+    113.59
+   ],
+   "size": 0.075,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 51,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    0.84,
+    -6.45,
+    118.54
+   ],
+   "size": 0.101,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 52,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -6.19,
+    -22.05,
+    116.12
+   ],
+   "size": 0.069,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 53,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -1.38,
+    -15.18,
+    115.62
+   ],
+   "size": 0.098,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 54,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -13.87,
+    -25.14,
+    124.24
+   ],
+   "size": 0.078,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 55,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -10.26,
+    -24.52,
+    116.04
+   ],
+   "size": 0.075,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 56,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.18,
+    -21.07,
+    124.58
+   ],
+   "size": 0.074,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 57,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -8.59,
+    -22.51,
+    106.86
+   ],
+   "size": 0.04,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 58,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -12.13,
+    -24.59,
+    115.7
+   ],
+   "size": 0.058,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 59,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    5.71,
+    -15.02,
+    104.46
+   ],
+   "size": 0.084,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 60,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -4.91,
+    -12.44,
+    98.22
+   ],
+   "size": 0.083,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 61,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -0.41,
+    -11.66,
+    115.35
+   ],
+   "size": 0.038,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 62,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -1.26,
+    -9.94,
+    111.48
+   ],
+   "size": 0.063,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 63,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -27.65,
+    -20.44,
+    111.12
+   ],
+   "size": 0.061,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 64,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -15.16,
+    -14.79,
+    94.13
+   ],
+   "size": 0.073,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 65,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -7.57,
+    -23.61,
+    116.2
+   ],
+   "size": 0.071,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 66,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -6.43,
+    -21.09,
+    107.13
+   ],
+   "size": 0.057,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 67,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -4.84,
+    -17.74,
+    102.29
+   ],
+   "size": 0.056,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 68,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -28.77,
+    -17.53,
+    108.41
+   ],
+   "size": 0.069,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 69,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.07,
+    -11.14,
+    105.59
+   ],
+   "size": 0.067,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 70,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.09,
+    -14.93,
+    105.84
+   ],
+   "size": 0.044,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 71,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    5.8,
+    -16.46,
+    100.84
+   ],
+   "size": 0.064,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 72,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    8.27,
+    -15.36,
+    106.09
+   ],
+   "size": 0.063,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 73,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -4.77,
+    -19.63,
+    115.52
+   ],
+   "size": 0.063,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 74,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    4.38,
+    -14.64,
+    95.62
+   ],
+   "size": 0.062,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 75,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    1.93,
+    -11.61,
+    124.86
+   ],
+   "size": 0.062,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 76,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -7.24,
+    -24.94,
+    124.51
+   ],
+   "size": 0.059,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 77,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -17.93,
+    3.1,
+    93.44
+   ],
+   "size": 0.059,
+   "answer": "shirt collar against beard and neck, clean"
+  },
+  {
+   "no": 78,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -25.82,
+    -22.01,
+    118.28
+   ],
+   "size": 0.024,
+   "answer": "hair edge round the ear, on the fold, waves under 0.1 mm"
+  },
+  {
+   "no": 79,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -13.54,
+    -13.06,
+    93.89
+   ],
+   "size": 0.045,
+   "answer": "shirt collar against beard and neck, clean"
+  },
+  {
+   "no": 80,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -5.56,
+    -19.52,
+    115.28
+   ],
+   "size": 0.05,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 81,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -0.03,
+    -16.86,
+    106.07
+   ],
+   "size": 0.049,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 82,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -1.46,
+    -6.45,
+    114.25
+   ],
+   "size": 0.048,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 83,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -4.78,
+    -20.35,
+    106.29
+   ],
+   "size": 0.028,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 84,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -9.45,
+    -24.42,
+    116.14
+   ],
+   "size": 0.041,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 85,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -13.82,
+    3.04,
+    92.18
+   ],
+   "size": 0.04,
+   "answer": "shirt collar against beard and neck, clean"
+  },
+  {
+   "no": 86,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -1.22,
+    -19.86,
+    124.44
+   ],
+   "size": 0.039,
+   "answer": "hair edge under the neckline behind the ear: tiny teeth about 0.05 mm, smaller than a nozzle line"
+  },
+  {
+   "no": 87,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -33.65,
+    -6.29,
+    97.79
+   ],
+   "size": 0.038,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 88,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -1.17,
+    -9.31,
+    112.32
+   ],
+   "size": 0.029,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 89,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -5.71,
+    -20.38,
+    115.8
+   ],
+   "size": 0.024,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 90,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -26.67,
+    -20.53,
+    107.39
+   ],
+   "size": 0.033,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 91,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -3.73,
+    -13.89,
+    113.26
+   ],
+   "size": 0.021,
+   "answer": "outer lash end: cut smooth today (p1); a nick of about 0.05 mm is left, smaller than a nozzle line"
+  },
+  {
+   "no": 92,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -5.3,
+    -18.5,
+    102.4
+   ],
+   "size": 0.021,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 93,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -28.37,
+    -17.03,
+    106.91
+   ],
+   "size": 0.028,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 94,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -13.01,
+    -25.1,
+    125.08
+   ],
+   "size": 0.028,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 95,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    0.49,
+    -16.96,
+    124.27
+   ],
+   "size": 0.025,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 96,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.14,
+    -18.05,
+    105.26
+   ],
+   "size": 0.025,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 97,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    5.76,
+    -15.48,
+    102.97
+   ],
+   "size": 0.023,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 98,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    0.59,
+    -6.21,
+    124.15
+   ],
+   "size": 0.023,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 99,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    3.36,
+    2.93,
+    103.6
+   ],
+   "size": 0.022,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 100,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -30.35,
+    -13.8,
+    106.22
+   ],
+   "size": 0.022,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 101,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -28.95,
+    -16.09,
+    106.51
+   ],
+   "size": 0.022,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 102,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -25.85,
+    -16.63,
+    99.66
+   ],
+   "size": 0.022,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 103,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -1.33,
+    -7.48,
+    113.82
+   ],
+   "size": 0.013,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 104,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -0.59,
+    -18.91,
+    124.43
+   ],
+   "size": 0.021,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 105,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    8.37,
+    -11.78,
+    112.17
+   ],
+   "size": 0.021,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 106,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -1.3,
+    -9.95,
+    110.68
+   ],
+   "size": 0.016,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 107,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    1.01,
+    -15.73,
+    124.33
+   ],
+   "size": 0.017,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 108,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    2.0,
+    -10.82,
+    121.21
+   ],
+   "size": 0.017,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 109,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -3.87,
+    -12.46,
+    102.05
+   ],
+   "size": 0.017,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 110,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    1.67,
+    -9.73,
+    101.96
+   ],
+   "size": 0.017,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 111,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.1,
+    -14.15,
+    115.12
+   ],
+   "size": 0.017,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 112,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -8.98,
+    -21.15,
+    103.5
+   ],
+   "size": 0.016,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 113,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -4.37,
+    -23.28,
+    124.69
+   ],
+   "size": 0.016,
+   "answer": "hair edge under the neckline behind the ear: tiny teeth about 0.05 mm, smaller than a nozzle line"
+  },
+  {
+   "no": 114,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -2.1,
+    -9.6,
+    104.51
+   ],
+   "size": 0.015,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 115,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -13.39,
+    -24.76,
+    114.96
+   ],
+   "size": 0.014,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 116,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -29.38,
+    -22.89,
+    119.46
+   ],
+   "size": 0.014,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 117,
+   "face": "man",
+   "kind": "SLIT",
+   "at": [
+    -3.67,
+    -20.48,
+    116.62
+   ],
+   "size": 0.013,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 118,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -7.46,
+    -22.93,
+    114.96
+   ],
+   "size": 0.297,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 119,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -6.18,
+    -19.93,
+    114.36
+   ],
+   "size": 0.214,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 120,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -11.53,
+    -24.01,
+    114.91
+   ],
+   "size": 0.184,
+   "answer": "outer lash end: cut smooth today (p1); a nick of about 0.05 mm is left, smaller than a nozzle line"
+  },
+  {
+   "no": 121,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -1.04,
+    -11.91,
+    114.46
+   ],
+   "size": 0.19,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 122,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -6.88,
+    -18.77,
+    98.59
+   ],
+   "size": 0.152,
+   "answer": "corner between sideburn and beard: crack closed and rounded today (p2, p3)"
+  },
+  {
+   "no": 123,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    7.22,
+    -11.63,
+    109.58
+   ],
+   "size": 0.142,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 124,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    6.22,
+    -9.46,
+    111.18
+   ],
+   "size": 0.176,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 125,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -11.09,
+    -22.52,
+    102.43
+   ],
+   "size": 0.141,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 126,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -7.74,
+    -22.89,
+    113.9
+   ],
+   "size": 0.092,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 127,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    7.96,
+    -11.83,
+    110.75
+   ],
+   "size": 0.118,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 128,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -6.27,
+    -20.67,
+    114.72
+   ],
+   "size": 0.094,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 129,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -13.22,
+    -12.6,
+    93.97
+   ],
+   "size": 0.178,
+   "answer": "collar end under the beard, blunt and 0.2 mm, seen only from below"
+  },
+  {
+   "no": 130,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    7.68,
+    -11.38,
+    111.41
+   ],
+   "size": 0.174,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 131,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -7.52,
+    -22.35,
+    113.33
+   ],
+   "size": 0.096,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 132,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -1.46,
+    -12.52,
+    113.71
+   ],
+   "size": 0.095,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 133,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    6.1,
+    -8.29,
+    111.16
+   ],
+   "size": 0.14,
+   "answer": "outer lash end: cut smooth today (p1); a nick of about 0.05 mm is left, smaller than a nozzle line"
+  },
+  {
+   "no": 134,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -6.57,
+    -20.18,
+    113.55
+   ],
+   "size": 0.104,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 135,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -3.56,
+    -18.22,
+    103.07
+   ],
+   "size": 0.135,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 136,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    6.69,
+    -10.11,
+    111.6
+   ],
+   "size": 0.105,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 137,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -0.76,
+    -9.68,
+    113.79
+   ],
+   "size": 0.121,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 138,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    6.33,
+    -9.2,
+    111.93
+   ],
+   "size": 0.088,
+   "answer": "eye seen from the side: skin beside the white is the sculpted lid rim or corner, lash covered, nothing bare"
+  },
+  {
+   "no": 139,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -3.96,
+    -10.59,
+    101.88
+   ],
+   "size": 0.106,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 140,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -4.97,
+    -12.54,
+    97.66
+   ],
+   "size": 0.126,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 141,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -1.49,
+    -11.49,
+    112.3
+   ],
+   "size": 0.085,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 142,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -1.59,
+    -12.23,
+    112.81
+   ],
+   "size": 0.084,
+   "answer": "eye white, iris, dot and lash edges clean; the skin strip above is the sculpted lid fold"
+  },
+  {
+   "no": 143,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -1.23,
+    -3.53,
+    119.79
+   ],
+   "size": 0.118,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 144,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -14.5,
+    -25.22,
+    123.28
+   ],
+   "size": 0.092,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 145,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    0.47,
+    -16.71,
+    117.99
+   ],
+   "size": 0.105,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 146,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -4.42,
+    -9.76,
+    100.41
+   ],
+   "size": 0.083,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 147,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -1.03,
+    -9.11,
+    113.27
+   ],
+   "size": 0.082,
+   "answer": "lash end at the eye corner: was torn, cut smooth today (p1, p4), looked at from the front, side and above"
+  },
+  {
+   "no": 148,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -19.84,
+    5.78,
+    92.68
+   ],
+   "size": 0.1,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 149,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    3.96,
+    7.32,
+    93.04
+   ],
+   "size": 0.096,
+   "answer": "hair, sideburn or beard edge on the neck or cheek, follows the sculpted fold"
+  },
+  {
+   "no": 150,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -6.8,
+    -11.37,
+    92.06
+   ],
+   "size": 0.094,
+   "answer": "shirt collar against beard and neck, clean"
+  },
+  {
+   "no": 151,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -7.43,
+    -19.36,
+    99.15
+   ],
+   "size": 0.077,
+   "answer": "corner between sideburn and beard: crack closed and rounded today (p2, p3)"
+  },
+  {
+   "no": 152,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -3.59,
+    -13.79,
+    113.27
+   ],
+   "size": 0.088,
+   "answer": "outer lash end: cut smooth today (p1); a nick of about 0.05 mm is left, smaller than a nozzle line"
+  },
+  {
+   "no": 153,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -14.45,
+    -25.01,
+    124.35
+   ],
+   "size": 0.088,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 154,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -27.15,
+    -15.18,
+    92.02
+   ],
+   "size": 0.088,
+   "answer": "shirt collar against beard and neck, clean"
+  },
+  {
+   "no": 155,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    6.1,
+    -2.33,
+    113.08
+   ],
+   "size": 0.087,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 156,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -19.17,
+    -0.46,
+    93.59
+   ],
+   "size": 0.085,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 157,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -12.0,
+    -25.87,
+    117.54
+   ],
+   "size": 0.084,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 158,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -12.0,
+    -22.78,
+    101.6
+   ],
+   "size": 0.084,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 159,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -18.4,
+    -0.62,
+    93.82
+   ],
+   "size": 0.08,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 160,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -5.28,
+    -15.67,
+    98.3
+   ],
+   "size": 0.08,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 161,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -4.77,
+    -15.17,
+    99.51
+   ],
+   "size": 0.079,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 162,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    1.13,
+    -8.92,
+    116.4
+   ],
+   "size": 0.079,
+   "answer": "beard, brow, nose or lip edge: colour ends on the sculpted step, no bare or leaking spot"
+  },
+  {
+   "no": 163,
+   "face": "man",
+   "kind": "RAGGED",
+   "at": [
+    -10.01,
+    -22.9,
+    103.99
+   ],
+   "size": 0.077,
+   "answer": "moustache or brow edge, follows the sculpted strands, under 0.15 mm"
+  },
+  {
+   "no": 164,
+   "face": "woman",
+   "kind": "BARE",
+   "at": [
+    8.92,
+    -12.06,
+    108.33
+   ],
+   "size": 0.229,
+   "answer": "outer eye corner: lash end cut smooth today (p1), white reaches the lash"
+  },
+  {
+   "no": 165,
+   "face": "woman",
+   "kind": "BARE",
+   "at": [
+    14.46,
+    -14.67,
+    104.92
+   ],
+   "size": 0.063,
+   "answer": "eye corner from the side: lash wraps the corner, white meets the skin at the sculpted lid"
+  },
+  {
+   "no": 166,
+   "face": "woman",
+   "kind": "BARE",
+   "at": [
+    7.07,
+    -11.54,
+    109.36
+   ],
+   "size": 0.086,
+   "answer": "outer eye corner: lash end cut smooth today (p1), white reaches the lash"
+  },
+  {
+   "no": 167,
+   "face": "woman",
+   "kind": "BARE",
+   "at": [
+    18.4,
+    -16.01,
+    102.58
+   ],
+   "size": 0.069,
+   "answer": "outer eye corner: lash end cut smooth today (p1), white reaches the lash"
+  },
+  {
+   "no": 168,
+   "face": "woman",
+   "kind": "BARE",
+   "at": [
+    16.95,
+    -16.27,
+    103.06
+   ],
+   "size": 0.049,
+   "answer": "outer eye corner: lash end cut smooth today (p1), white reaches the lash"
+  },
+  {
+   "no": 169,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    1.66,
+    -8.0,
+    95.25
+   ],
+   "size": 1.64,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 170,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    7.32,
+    -7.06,
+    115.72
+   ],
+   "size": 1.098,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 171,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    1.34,
+    -10.13,
+    97.67
+   ],
+   "size": 0.611,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 172,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    3.91,
+    -11.55,
+    107.47
+   ],
+   "size": 0.576,
+   "answer": "brow or hair lock over the skin, edge follows the strands, under 0.1 mm"
+  },
+  {
+   "no": 173,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    1.04,
+    -8.32,
+    102.55
+   ],
+   "size": 0.498,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 174,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    4.3,
+    -12.62,
+    100.91
+   ],
+   "size": 0.309,
+   "answer": "brow or hair lock over the skin, edge follows the strands, under 0.1 mm"
+  },
+  {
+   "no": 175,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    7.32,
+    -6.73,
+    90.11
+   ],
+   "size": 0.214,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 176,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    5.7,
+    -8.01,
+    110.95
+   ],
+   "size": 0.208,
+   "answer": "eye corner from the side: lash wraps the corner, white meets the skin at the sculpted lid"
+  },
+  {
+   "no": 177,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    4.89,
+    -4.2,
+    92.21
+   ],
+   "size": 0.181,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 178,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    14.69,
+    -9.99,
+    121.8
+   ],
+   "size": 0.151,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 179,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    1.65,
+    -8.9,
+    125.01
+   ],
+   "size": 0.144,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 180,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    7.3,
+    2.53,
+    98.61
+   ],
+   "size": 0.134,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 181,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    1.12,
+    -8.88,
+    100.78
+   ],
+   "size": 0.126,
+   "answer": "brow or hair lock over the skin, edge follows the strands, under 0.1 mm"
+  },
+  {
+   "no": 182,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    3.64,
+    -5.22,
+    110.06
+   ],
+   "size": 0.122,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 183,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    0.2,
+    -9.95,
+    114.52
+   ],
+   "size": 0.076,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 184,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    15.87,
+    -16.71,
+    112.29
+   ],
+   "size": 0.106,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 185,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    5.74,
+    -13.96,
+    103.43
+   ],
+   "size": 0.105,
+   "answer": "brow or hair lock over the skin, edge follows the strands, under 0.1 mm"
+  },
+  {
+   "no": 186,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    26.9,
+    -7.72,
+    98.21
+   ],
+   "size": 0.069,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 187,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    4.86,
+    7.9,
+    112.1
+   ],
+   "size": 0.097,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 188,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    4.34,
+    -14.11,
+    101.75
+   ],
+   "size": 0.089,
+   "answer": "brow or hair lock over the skin, edge follows the strands, under 0.1 mm"
+  },
+  {
+   "no": 189,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    15.98,
+    -15.77,
+    106.94
+   ],
+   "size": 0.06,
+   "answer": "white dot in the iris made round today (p1); lash, white and iris edges clean"
+  },
+  {
+   "no": 190,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    5.61,
+    -14.51,
+    104.1
+   ],
+   "size": 0.084,
+   "answer": "brow or hair lock over the skin, edge follows the strands, under 0.1 mm"
+  },
+  {
+   "no": 191,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    1.31,
+    -14.98,
+    123.99
+   ],
+   "size": 0.062,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 192,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    22.02,
+    -2.97,
+    93.8
+   ],
+   "size": 0.068,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 193,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    21.11,
+    -0.85,
+    93.34
+   ],
+   "size": 0.068,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 194,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    1.93,
+    -11.69,
+    124.87
+   ],
+   "size": 0.063,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 195,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    0.01,
+    -13.34,
+    116.1
+   ],
+   "size": 0.063,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 196,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    9.54,
+    -7.33,
+    119.0
+   ],
+   "size": 0.063,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 197,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    18.73,
+    -16.82,
+    113.05
+   ],
+   "size": 0.06,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 198,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    2.47,
+    -11.19,
+    103.89
+   ],
+   "size": 0.059,
+   "answer": "brow or hair lock over the skin, edge follows the strands, under 0.1 mm"
+  },
+  {
+   "no": 199,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    0.0,
+    -11.79,
+    114.81
+   ],
+   "size": 0.047,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 200,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    17.24,
+    -11.86,
+    121.22
+   ],
+   "size": 0.057,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 201,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    9.33,
+    -16.0,
+    97.21
+   ],
+   "size": 0.057,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 202,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    15.46,
+    -10.51,
+    121.74
+   ],
+   "size": 0.055,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 203,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    31.17,
+    -4.37,
+    96.03
+   ],
+   "size": 0.054,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 204,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    4.97,
+    1.38,
+    88.96
+   ],
+   "size": 0.051,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 205,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    8.53,
+    -9.74,
+    116.53
+   ],
+   "size": 0.05,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 206,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    6.68,
+    3.76,
+    89.0
+   ],
+   "size": 0.049,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 207,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    30.12,
+    -6.86,
+    97.93
+   ],
+   "size": 0.027,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 208,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    20.85,
+    -6.13,
+    92.46
+   ],
+   "size": 0.035,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 209,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    5.35,
+    -16.19,
+    101.01
+   ],
+   "size": 0.039,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 210,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    3.6,
+    -12.57,
+    99.88
+   ],
+   "size": 0.036,
+   "answer": "brow or hair lock over the skin, edge follows the strands, under 0.1 mm"
+  },
+  {
+   "no": 211,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    18.98,
+    -1.24,
+    91.74
+   ],
+   "size": 0.028,
+   "answer": "neck, hair and sleeve meeting under the ear, clean"
+  },
+  {
+   "no": 212,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    0.5,
+    -16.95,
+    124.28
+   ],
+   "size": 0.028,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 213,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    0.04,
+    -8.9,
+    114.39
+   ],
+   "size": 0.028,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 214,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    0.16,
+    -10.95,
+    114.67
+   ],
+   "size": 0.019,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 215,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    13.31,
+    -4.88,
+    89.13
+   ],
+   "size": 0.027,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 216,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    1.9,
+    -12.68,
+    123.47
+   ],
+   "size": 0.026,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 217,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    6.66,
+    -15.98,
+    96.34
+   ],
+   "size": 0.026,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 218,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    21.34,
+    -6.62,
+    91.56
+   ],
+   "size": 0.024,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 219,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    6.99,
+    -16.74,
+    100.96
+   ],
+   "size": 0.024,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 220,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    2.16,
+    -10.93,
+    104.59
+   ],
+   "size": 0.023,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 221,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    6.88,
+    0.9,
+    93.52
+   ],
+   "size": 0.022,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 222,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    7.33,
+    1.7,
+    93.72
+   ],
+   "size": 0.021,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 223,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    2.41,
+    -2.32,
+    99.77
+   ],
+   "size": 0.021,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 224,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    20.83,
+    -7.08,
+    92.5
+   ],
+   "size": 0.017,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 225,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    14.36,
+    -14.87,
+    106.33
+   ],
+   "size": 0.019,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 226,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    13.4,
+    -9.97,
+    121.31
+   ],
+   "size": 0.019,
+   "answer": "far eye from the side, clean"
+  },
+  {
+   "no": 227,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    2.42,
+    -6.6,
+    94.72
+   ],
+   "size": 0.017,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 228,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    14.43,
+    -14.58,
+    105.04
+   ],
+   "size": 0.014,
+   "answer": "inner lash end: square stub rounded today (p1)"
+  },
+  {
+   "no": 229,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    6.09,
+    -5.8,
+    113.01
+   ],
+   "size": 0.016,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 230,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    16.69,
+    -16.23,
+    106.75
+   ],
+   "size": 0.016,
+   "answer": "white dot in the iris made round today (p1); lash, white and iris edges clean"
+  },
+  {
+   "no": 231,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    11.19,
+    -16.32,
+    99.96
+   ],
+   "size": 0.016,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 232,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    3.77,
+    7.19,
+    107.71
+   ],
+   "size": 0.016,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 233,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    18.28,
+    -16.04,
+    102.6
+   ],
+   "size": 0.015,
+   "answer": "eye corner from the side: lash wraps the corner, white meets the skin at the sculpted lid"
+  },
+  {
+   "no": 234,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    6.36,
+    2.25,
+    90.23
+   ],
+   "size": 0.015,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 235,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    3.53,
+    6.22,
+    106.7
+   ],
+   "size": 0.014,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 236,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    2.55,
+    -5.45,
+    95.5
+   ],
+   "size": 0.013,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 237,
+   "face": "woman",
+   "kind": "SLIT",
+   "at": [
+    2.47,
+    -2.82,
+    98.87
+   ],
+   "size": 0.013,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 238,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    16.32,
+    -16.05,
+    105.61
+   ],
+   "size": 0.228,
+   "answer": "white dot in the iris made round today (p1); lash, white and iris edges clean"
+  },
+  {
+   "no": 239,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    14.91,
+    -15.16,
+    105.32
+   ],
+   "size": 0.166,
+   "answer": "inner lash end: square stub rounded today (p1)"
+  },
+  {
+   "no": 240,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    15.94,
+    -16.17,
+    103.91
+   ],
+   "size": 0.146,
+   "answer": "white dot in the iris made round today (p1); lash, white and iris edges clean"
+  },
+  {
+   "no": 241,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    16.55,
+    -16.36,
+    104.87
+   ],
+   "size": 0.128,
+   "answer": "white dot in the iris made round today (p1); lash, white and iris edges clean"
+  },
+  {
+   "no": 242,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    7.24,
+    -11.65,
+    109.6
+   ],
+   "size": 0.125,
+   "answer": "white dot in the iris made round today (p1); lash, white and iris edges clean"
+  },
+  {
+   "no": 243,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    7.96,
+    -11.83,
+    110.76
+   ],
+   "size": 0.122,
+   "answer": "white dot in the iris made round today (p1); lash, white and iris edges clean"
+  },
+  {
+   "no": 244,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    14.23,
+    -14.69,
+    105.27
+   ],
+   "size": 0.099,
+   "answer": "inner lash end: square stub rounded today (p1)"
+  },
+  {
+   "no": 245,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    6.22,
+    -9.43,
+    111.18
+   ],
+   "size": 0.164,
+   "answer": "eye corner from the side: lash wraps the corner, white meets the skin at the sculpted lid"
+  },
+  {
+   "no": 246,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    6.1,
+    -8.28,
+    111.16
+   ],
+   "size": 0.152,
+   "answer": "eye corner from the side: lash wraps the corner, white meets the skin at the sculpted lid"
+  },
+  {
+   "no": 247,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    15.64,
+    -16.96,
+    110.68
+   ],
+   "size": 0.107,
+   "answer": "brow ends, follow the sculpted brow"
+  },
+  {
+   "no": 248,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    0.06,
+    -5.35,
+    117.66
+   ],
+   "size": 0.142,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 249,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    14.1,
+    -9.6,
+    121.77
+   ],
+   "size": 0.123,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 250,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    7.66,
+    -11.36,
+    111.43
+   ],
+   "size": 0.096,
+   "answer": "white dot in the iris made round today (p1); lash, white and iris edges clean"
+  },
+  {
+   "no": 251,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    0.61,
+    10.56,
+    91.68
+   ],
+   "size": 0.113,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 252,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    0.46,
+    -16.72,
+    117.99
+   ],
+   "size": 0.105,
+   "answer": "brow ends, follow the sculpted brow"
+  },
+  {
+   "no": 253,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    22.25,
+    -15.86,
+    104.26
+   ],
+   "size": 0.085,
+   "answer": "brow ends, follow the sculpted brow"
+  },
+  {
+   "no": 254,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    0.54,
+    11.48,
+    91.48
+   ],
+   "size": 0.103,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 255,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    10.94,
+    -14.52,
+    111.73
+   ],
+   "size": 0.102,
+   "answer": "brow ends, follow the sculpted brow"
+  },
+  {
+   "no": 256,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    1.91,
+    11.85,
+    88.11
+   ],
+   "size": 0.1,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 257,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    7.29,
+    -9.92,
+    130.19
+   ],
+   "size": 0.085,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 258,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    16.94,
+    -1.52,
+    89.57
+   ],
+   "size": 0.082,
+   "answer": "hair, cloth or skin edge on the sculpted step, clean"
+  },
+  {
+   "no": 259,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    18.07,
+    -12.46,
+    120.84
+   ],
+   "size": 0.082,
+   "answer": "hair edge on the skin: waves of about 0.1 mm along the strands, smaller than a nozzle line"
+  },
+  {
+   "no": 260,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    1.8,
+    11.74,
+    96.45
+   ],
+   "size": 0.082,
+   "answer": "a fold inside one colour, nothing to colour"
+  },
+  {
+   "no": 261,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    22.94,
+    -9.81,
+    95.92
+   ],
+   "size": 0.081,
+   "answer": "brow ends, follow the sculpted brow"
+  },
+  {
+   "no": 262,
+   "face": "woman",
+   "kind": "RAGGED",
+   "at": [
+    9.69,
+    -12.04,
+    108.04
+   ],
+   "size": 0.076,
+   "answer": "outer eye corner: lash end cut smooth today (p1), white reaches the lash"
+  }
+ ]
+}

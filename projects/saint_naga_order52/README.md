@@ -25,3 +25,6 @@ Newest mesh `color_r1/work/h2.npz` (b7 -> 2 spots -> b8 -> edge_finish). 0 open 
 NO BASE (owner 2026-12-22 "Saints no base"): the plain one is in print_ready/old.
 ## Print file v2 (2026-12-23 ~21:40)
 Same paint as v1. `ready/v2/ready.sh`: his Orca settings (first layer 0.20), support blocker on the face. 11 h 54, pauses layer 234 (+3 h 28) Orange -> Dark Brown, 434 (+7 h 03) Dark Brown -> Black, 485 (+8 h 10) Red -> Pure White. Strength gate PASS (13 thin parts).
+## Print file v3 (2026-12-24 ~18:50): THE file, v2 in `old/`
+`ready/v3/p1.json` on `ready/w/n.npz` -> `n1.npz`: black tails past both outer eye corners off, hairline over the tilak smoothed, skin fleck in the hair filled (0.2 mm2 in all). Clay not moved. 120 face places looked at and answered (`ready/v3/face3.json`).
+`ready/v3/ready.sh`: 11 h 54, pauses layer 234 (+3 h 28) Orange -> Dark Brown, 434 (+7 h 03) Dark Brown -> Black, 485 (+8 h 11) Red -> Pure White; gold = Silk Molten Gold. check_ready PASS, parcel strength 1934 g, 13 thin parts PASS, 0 patches in the air, colours 0.78 mm2 off (the bead where brown changes to black at the stop). Not opened in Orca by hand.

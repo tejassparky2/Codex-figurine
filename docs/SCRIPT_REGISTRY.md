@@ -124,6 +124,7 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Settings his slicer puts back | `scripts/qa/unlisted_settings.py` (in check_ready; `--fix`) | all U1 files 2026-12-23 | |
 | Where would a mug / arm / neck snap, and how thick is it there | `scripts/qa/weakest_cut.py MESH "name:ax,ay,az,r:bx,by,bz,r:box"` | scarf lady 2026-12-22 | when fragile_gate flags a big feature |
 | Will the ankles survive the parcel (every standing figure) | `scripts/qa/ship_strength.py FILE --tilt-x -45` (also inside `check_ready.py`) | kurta boy (broke) + 14 others 2026-12-24 | limit 120 g |
+| All face tiles as pages; only the changed rows after a repair | `scripts/qa/face_pages.py pages\|changed` (sheet from `face_lines.py --top 200`) | saint, hugging couple 2026-12-24 | answers go on the NEW list |
 | Ankles too weak: solid inside + deeper at the back, front unchanged | `scripts/auto/strong_ankles.py FILE OUT.npz` | kurta boy 2026-12-24, not printed yet | flat_soles first |
 | Does a plug slide into its slot AS PRINTED (two slices, two printers) | `scripts/qa/printed_plug.py PIECES.gcode MAN.gcode` (order 55 names inside: copy the TABS table for another job) | order 55 2026-12-24 | want >= 0.13 mm |
 | Orca says "Potentially lost branch": does anything print on air? | `scripts/qa/float_check.py plate_1.gcode` | scarf lady + dog 2026-12-22 | whenever check_ready prints that WARN |
