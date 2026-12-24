@@ -47,3 +47,5 @@ tripo-fails-truncated-crops, fix-hands-add-finger.)
 - [ ] No raised dots where bindis/moles were; no hair strands as clay.
 - [ ] Face compared with the approved art (front clay render beside the art).
 - [ ] Back of the texture checked for colour bleed (e.g. one garment's colour on another's back).
+
+- **Hands from both sides (order 55, 2026-12-24: "it generated him with 9 fingers 5 front 4 behind").** Count each hand over the FRONT and the BACK picture together: 5 fingers in all. Fingers curled round in front = the back picture shows a plain palm. Check again on the Tripo model from behind; repair: `projects/coder_six_arms_order55/ready/v5/h1_palms.py` + `h2_smooth.py`.

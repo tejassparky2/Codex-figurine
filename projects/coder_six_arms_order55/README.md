@@ -89,3 +89,13 @@ Shoes on the floor 222 -> 526 mm2 (`pipeline/solecut.flat_soles` in `ready/m2_co
 
 ## v4 (2026-12-24 ~00:35): the seat is flat too. Man v4 + base v4 are THE files; v3 in `old/`
 Owner: "make sure all gluing botton are flat to perfectly glue". Flat on the floor now shoes 276 + 286 mm2, seat 345 mm2 (was hanging 1.1 mm over the base on a small pad); every one stands in its own place, 1 mm deep, 0.3 mm room. Man 15 h 15: layer 125 (+2 h 46), 237 (+5 h 14), 554 (+10 h 48), same spools as v3. Base 4 h 19, stops as before. All checks PASS, colours 0.00 mm2 wrong, overlap man / base 0.
+
+## v5 (2026-12-24 ~17:25): plain palms, connector pins, no black in the mouth (pictures sent, man's print file waits for his OK)
+Owner: "make sure all glues perfectly to hand if need use connectors"; two circles on the hands: "When front has fingers back should he plan palm proportions to fingers"; "that's chatgpt mistake it generated him with 9 fingers 5 fromt 4 behind".
+Cause: our back picture for Tripo (`art/back_v3_4k.png`) shows four fingers behind every hand, so Tripo made fingers on both sides. My `model_check.json` counted "thumb + 4" from the front only.
+Chain (about 2 min, `ready/v5/`): `h1_palms.py` (convex hull of the back half of each hand, rounded, added behind the piece only; the bag hand's torn little finger end cut away and capped) -> `h2_smooth.py` (points slide onto a smoothed surface; slot walls and floor never move) -> `h3_pins.py` -> `h4_mouth.py` = `n4.npz`.
+Pins = bits of 1.75 mm filament, holes 2.1 in the hand, 2.2 in the piece, straight down: console 1 x 10 mm; screen 2 x 7 mm; bag 2 x 7 mm. Plastic round every hole at least 0.58 mm. Fit: overlap 0, each piece drops straight down with its pins in (screen: 4 mm of room under the upper hand, comes from his right side).
+Before: hand touched the piece on 34 (console), 37 (screen), 75 mm2 (bag) within 0.35 mm.
+A1 file `Coder-Console-Screen-Bag-A1-v4.3mf` (2 h 50, same colours and stop as v3): Bambu warning empty, verify PASS, first layer ok, 0 patches in the air. v3 has no holes: in `old/`.
+Failed on the bag hand: closing alone (grooves are too shallow), the mirrored palm of the screen hand (too bulky), cutting only the flake (slivers).
+OPEN before the man's file: face_lines rows 25-129 (1-24 looked at: clean), then print_chain, base unchanged (v4).
