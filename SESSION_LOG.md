@@ -69,6 +69,7 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-25 ~04:15 A1 MUSIC v2 WORKS on the A1 (clip seen by the reels session: 19 s of moving notes, then the loud round). The reel says "we made the file", not "official from Bambu Lab". File for strangers: only after the owner's own yes; A1 only.
 - 2026-12-25 ~03:20 A1 MUSIC file 1 played (owner: "It's not moving but giving only sound"): notes work, the G1 jumps between M1006 blocks did not show. v2: round 1 = every note is a move (speed = pitch, 51 strokes, one per note, planned so no long note is split), round 2 = M1006 alone, same length, for the sound. U1: owner paused the lady by hand 03:12-03:15 at layer 673, runs again.
 - 2026-12-25 ~03:00 LADY on the U1: she waited at layer 601 from 20:22 to 01:25 (owner out), Black in, one 90 s refeed at 605, end ~06:15. FAULT on the website side: it marked that stop "continued" at 20:28 although the printer never ran, and dropped the print at 01:17 (its old finish time), so no finish alarm: a paused print must never be closed by the clock. A1 MUSIC (owner, reel): `scripts/a1_music.py`, Jingle Bells file + preview sent, not yet played. A1 address changed (saved in a1.env); live A1 status still needs its serial + access code from the owner.
 - 2026-12-24 ~02:00 CLOCK STAND v3 FAILED 3 TIMES on the A1 (owner photo). v4 sent + on the website (state back to ready). Order 55 hand pieces: v3 with a 3 mm brim. His A1 plate needs a wash with dish soap (boy arm failed on it on 22 Dec too).
