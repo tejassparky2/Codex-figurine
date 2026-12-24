@@ -23,3 +23,14 @@ Patch: silence for 45 s = connect again (20 s, not 5 min); time left at the prin
 look every minute and at every new layer. `sim_ring_time.py PATCHED.py` (400 made-up pauses, the app's own ring rules, phone reading the site every minute):
 old middle +1.0 min, up to 3.4 late; new middle 0.0, all within 0.9 min. `test_silent_connection.py FILE.py`: old does not notice, new does.
 Not covered: a phone that blocks the app in the background, a PC that is off, the A1 (no live data).
+
+## No alarm when Muffin finished (owner 2026-12-24 "why no alarm rang after muffin finish")
+
+Facts: the U1 finished 05:48:47, the bridge told the website 05:48:50 (piece marked printed). The bridge's last word before that, 05:48:36, said "finish = now".
+Hole: the slicer counts whole minutes, so for the last ~0-1 min of a print the bridge sends a finish time that is already past while the print still runs. If the
+phone looks in that moment, the app drops the finish alarm (its time is over) and looks again only 15 min later (30 min in battery saving); the website shows
+"finished" for 15 min only. `FinishSim.java` (the app's own classes, 2000 made-up ends): normal looks 1.1 % never ring + 14.6 % more than 5 min late; battery
+saving 12.3 % never ring. Pauses do not have this hole. What the phone itself did that night is NOT known (no log from it).
+Fix `finish_alarm.patch` (one line in the bridge: while it still prints, the finish is never sooner than now + 2 min): 0 % never, latest 2.0 min after the end; pause
+ring times unchanged (`sim_ring_time.py`). State: NOT live, waits for the owner's yes (needs a restart of the bridge).
+Run the simulation: javac with LinkParser, AlarmBook, Swap, Report, Json, FeedPlan from tools/print_alarm_app/src + FinishSim.java, then java app.yours3d.printalarm.FinishSim.

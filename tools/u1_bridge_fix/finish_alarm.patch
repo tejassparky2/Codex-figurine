@@ -1,0 +1,13 @@
+--- a/tools/u1-bridge/u1_bridge.py
++++ b/tools/u1-bridge/u1_bridge.py
+@@ -260,7 +260,9 @@
+                         e["nextPause"] = plan[0]
+                         e["pauses"] = plan
+                     if tot:
+-                        e["finishAt"] = clock(tot)
++                        # Never "over" while it still prints: the app drops a finish alarm whose time has passed and looks again
++                        # only 15 min later (Muffin, 24 Dec 2026: no alarm). The finish event itself rings at once.
++                        e["finishAt"] = max(clock(tot), int((now + 120) * 1000))
+                     cur["dueAt"] = [x["at"] / 1000 for x in plan[:1]] + ([e["finishAt"] / 1000] if tot else [])
+                     st["soon"] = any(-SOON < t - now < SOON for t in cur["dueAt"])
+                     if first:
