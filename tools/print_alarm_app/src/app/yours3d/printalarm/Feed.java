@@ -7,8 +7,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
 import android.os.BatteryManager;
 import android.os.PowerManager;
+import android.os.SystemClock;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -37,7 +39,8 @@ final class Feed {
     static final int LOW_BATTERY = 30; // owner 2026-12-18: "every 10 minute ... if battery is draining alot if battery is ok then 1 minute works"
     private static final int TIMEOUT_MS = 10_000, RING_TIMEOUT_MS = 4_000, MAX_RANG = 300;
     private static final String SITE = "site", KEY = "key", ON = "on", FOLLOWED = "followed", RANG = "rang", HAND = "hand",
-            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow", EARLY = "early", PLAN = "plan", MISS = "miss", LAST_OK = "last_ok";
+            CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow", EARLY = "early", PLAN = "plan", MISS = "miss", LAST_OK = "last_ok",
+            BAD_SINCE = "bad_since", FAILS = "fails", WARNED = "warned", WHY = "why", PLANNED = "planned", HELD_FROM = "held_from", HELD_TO = "held_to";
     /** v3.15: the status line turns amber, then red, this long after the last good answer. */
     static final long AMBER_MS = 35 * 60_000L, RED_MS = 60 * 60_000L;
 
@@ -177,25 +180,24 @@ final class Feed {
             if (site == null || key == null || !on(c) || !Report.SITES.contains(site)) return;
             started = System.currentTimeMillis();
         }
-        int[] code = {-1};
+        int[] code = {-1, 0};
         String body = get("https://" + site + "/api/print-live?key=" + key, code, timeout);
-        apply(c, site, started, body, code[0]);
+        apply(c, site, started, body, code);
     }
 
-    private static synchronized void apply(Context c, String site, long started, String body, int http) {
+    private static synchronized void apply(Context c, String site, long started, String body, int[] code) {
         SharedPreferences p = prefs(c);
         if (p.getLong(CHECKED, 0) > started) return; // a newer look already answered
         long now = System.currentTimeMillis();
-        int[] code = {http};
         if (body == null || code[0] != 200) {
-            p.edit().putInt(RESULT, code[0] == 403 || code[0] == 429 ? REFUSED : NO_NET).putLong(CHECKED, now).commit();
+            bad(c, code[0] == 403 || code[0] == 429 ? REFUSED : NO_NET, why(c, code), now);
             return;
         }
         List<FeedPlan.Print> prints;
         try {
             prints = FeedPlan.read(body);
         } catch (Json.Bad e) {
-            p.edit().putInt(RESULT, BROKEN).putLong(CHECKED, now).commit();
+            bad(c, BROKEN, c.getString(R.string.why_broken), now);
             return;
         }
         Set<String> rang = set(c, RANG), hand = set(c, HAND), miss = set(c, MISS);
@@ -205,6 +207,9 @@ final class Feed {
             seen.put(print.id, print);
             miss.remove(print.id);
             FeedPlan.Print before = last.get(print.id); // v3.15: when the layer last changed
+            if (before == null || !String.valueOf(before.status).equals(String.valueOf(print.status)))
+                Diary.add(c, (before == null ? "New from the website: " : "") + print.name + ", " + (print.status == null ? "printing" : print.status)
+                        + (print.layer > 0 ? " at layer " + print.layer : ""));
             print.movedAt = before != null && before.layer == print.layer && before.movedAt > 0 ? before.movedAt : now;
             Report.Target target = print.report == null ? null : Report.target(site, print.report);
             if (target != null) Reports.remember(c, print.id, target); // his taps go back, also for a print with no alarm yet
@@ -242,11 +247,75 @@ final class Feed {
             } catch (SecurityException notAllowed) { /* as above */ }
             byHand(c, gone.getKey(), false);
         }
-        p.edit().putString(PLAN, FeedPlan.save(prints)).putString(FOLLOWED, saveFollowed(seen.values())).putString(MISS, String.join("\n", miss))
+        long badSince = p.getLong(BAD_SINCE, 0);
+        if (badSince > 0) {
+            Diary.add(c, "Website reached again after " + When.about(now - badSince));
+            Notes.lostGone(c);
+        }
+        p.edit().putLong(BAD_SINCE, 0).putInt(FAILS, 0).putString(PLAN, FeedPlan.save(prints)).putString(FOLLOWED, saveFollowed(seen.values())).putString(MISS, String.join("\n", miss))
                 .putInt(RESULT, OK).putInt(COUNT, seen.size()).putLong(CHECKED, now).putLong(LAST_OK, now).commit();
     }
 
-    /** The answer (at most what Json takes), or null; code[0] = HTTP code or -1. */
+    /** v3.17: a look without a good answer: noted, tried again in 2 minutes, a loud warning after 15. */
+    private static void bad(Context c, int result, String why, long now) {
+        SharedPreferences p = prefs(c);
+        long since = p.getLong(BAD_SINCE, 0);
+        if (since == 0 || !why.equals(p.getString(WHY, ""))) Diary.add(c, "Website not reached: " + why);
+        if (since == 0) since = now;
+        boolean warn = FeedPlan.warn(since, p.getLong(WARNED, 0), now);
+        SharedPreferences.Editor e = p.edit().putInt(RESULT, result).putLong(CHECKED, now).putLong(BAD_SINCE, since)
+                .putInt(FAILS, p.getInt(FAILS, 0) + 1).putString(WHY, why);
+        if (warn) e.putLong(WARNED, now);
+        e.commit();
+        if (warn) {
+            Diary.add(c, "Warned you that the website is not reached");
+            Notes.lost(c, c.getString(R.string.lost_text, why));
+        }
+    }
+
+    /** In plain words, what stands between the app and the website. code = {HTTP code or -1, FeedPlan.WHY_...}. */
+    private static String why(Context c, int[] code) {
+        if (code[0] == 403 || code[0] == 429) return c.getString(R.string.why_refused);
+        if (code[0] > 0) return c.getString(R.string.why_http, code[0]);
+        ConnectivityManager net = c.getSystemService(ConnectivityManager.class);
+        PowerManager pm = c.getSystemService(PowerManager.class);
+        boolean none = net != null && net.getActiveNetwork() == null;
+        if (none && pm != null && pm.isPowerSaveMode()) return c.getString(R.string.why_saving);
+        if (net != null && net.isActiveNetworkMetered() && net.getRestrictBackgroundStatus() == ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED)
+            return c.getString(R.string.why_data_saver);
+        if (none) return c.getString(R.string.why_none);
+        switch (code[1]) {
+            case FeedPlan.WHY_NAME: return c.getString(R.string.why_name);
+            case FeedPlan.WHY_TIMEOUT: return c.getString(R.string.why_timeout);
+            case FeedPlan.WHY_SECURE: return c.getString(R.string.why_secure);
+            case FeedPlan.WHY_CONNECT: return c.getString(R.string.why_connect);
+            default: return c.getString(R.string.why_other);
+        }
+    }
+
+    /** v3.17: did this look come far later than planned? Then no alarm could have come through either. */
+    private static void heldBack(Context c) {
+        SharedPreferences p = prefs(c);
+        long now = System.currentTimeMillis(), planned = p.getLong(PLANNED, 0), booted = now - SystemClock.elapsedRealtime();
+        if (planned == 0 || now - planned < FeedPlan.HELD_MS) return;
+        SharedPreferences.Editor e = p.edit().putLong(PLANNED, 0);
+        if (FeedPlan.held(planned, now, booted)) {
+            e.putLong(HELD_FROM, planned).putLong(HELD_TO, now);
+            Diary.add(c, "The phone stopped this app from " + When.clock(c, planned) + " to " + When.clock(c, now) + ": nothing could ring");
+        } else Diary.add(c, "The phone was off or restarted after " + When.clock(c, planned));
+        e.commit();
+    }
+
+    /** {from, to} when the phone held the app back within the last day, else null. */
+    static long[] held(Context c) {
+        SharedPreferences p = prefs(c);
+        long to = p.getLong(HELD_TO, 0);
+        return to > 0 && System.currentTimeMillis() - to < 24 * 3_600_000L ? new long[] {p.getLong(HELD_FROM, 0), to} : null;
+    }
+
+    static void heldSeen(Context c) { prefs(c).edit().putLong(HELD_TO, 0).commit(); }
+
+    /** The answer (at most what Json takes), or null; code[0] = HTTP code or -1, code[1] = the kind of error. */
     private static String get(String url, int[] code, int timeout) {
         HttpURLConnection http = null;
         try {
@@ -269,6 +338,7 @@ final class Feed {
             }
             return b.toString();
         } catch (IOException | RuntimeException e) {
+            code[1] = FeedPlan.why(e);
             return null;
         } finally {
             if (http != null) http.disconnect();
@@ -315,11 +385,10 @@ final class Feed {
         if (checked == 0) return c.getString(R.string.feed_starting);
         String ago = When.about(Math.max(0, System.currentTimeMillis() - checked));
         long ok = p.getLong(LAST_OK, 0);
-        if (level(c) > 0) return c.getString(R.string.feed_lost, When.about(System.currentTimeMillis() - ok));
+        if (p.getLong(BAD_SINCE, 0) > 0) return ok == 0 ? c.getString(R.string.feed_never, p.getString(WHY, ""))
+                : c.getString(R.string.feed_lost, When.about(System.currentTimeMillis() - ok), p.getString(WHY, ""));
+        if (level(c) > 0) return c.getString(R.string.feed_old, When.about(System.currentTimeMillis() - ok));
         switch (p.getInt(RESULT, OK)) {
-            case REFUSED: return c.getString(R.string.feed_refused);
-            case NO_NET: return c.getString(R.string.feed_no_net, ago);
-            case BROKEN: return c.getString(R.string.feed_broken, ago);
             default:
                 int n = p.getInt(COUNT, 0);
                 if (n == 0) return c.getString(R.string.feed_none, ago);
@@ -328,13 +397,14 @@ final class Feed {
         }
     }
 
-    /** v3.15: 0 = fine, 1 = no good answer for 30 min (amber), 2 = for an hour (red). Only while it follows prints. */
+    /** v3.15: 0 = fine, 1 = amber, 2 = red. v3.17: also when it follows no print (a new one would be missed), amber from
+     *  the first look without a good answer, red after 15 min. */
     static int level(Context c) {
         SharedPreferences p = prefs(c);
         long ok = p.getLong(LAST_OK, 0);
-        if (!known(c) || !on(c) || ok == 0 || p.getInt(COUNT, 0) == 0) return 0;
-        long gone = System.currentTimeMillis() - ok;
-        return gone > RED_MS ? 2 : gone > AMBER_MS ? 1 : 0;
+        if (!known(c) || !on(c)) return 0;
+        long now = System.currentTimeMillis(), since = p.getLong(BAD_SINCE, 0), gone = ok == 0 ? 0 : now - ok;
+        return gone > RED_MS || (since > 0 && now - since > FeedPlan.WARN_MS) ? 2 : gone > AMBER_MS || since > 0 ? 1 : 0;
     }
 
     /** v3.15: he deleted this alarm: the feed does not set it again. */
@@ -344,9 +414,11 @@ final class Feed {
     static void schedule(Context c, long in) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         PendingIntent pi = PendingIntent.getBroadcast(c, 0, new Intent(c, Tick.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        if (in < 0 || !known(c) || !on(c)) { am.cancel(pi); return; }
+        if (in < 0 || !known(c) || !on(c)) { am.cancel(pi); prefs(c).edit().putLong(PLANNED, 0).commit(); return; }
         if (in == 0) in = nextLook(c);
         long at = System.currentTimeMillis() + in;
+        heldBack(c); // before the plan is written over
+        prefs(c).edit().putLong(PLANNED, at).commit();
         try {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi);
         } catch (SecurityException notAllowed) {
@@ -366,7 +438,17 @@ final class Feed {
             next = next == 0 ? e.due() : Math.min(next, e.due());
         }
         if (!set(c, MISS).isEmpty()) return 60_000L; // v3.15: a print went missing: make sure, in a minute
-        return FeedPlan.pace(!prints.isEmpty(), saving(c), waiting, next, System.currentTimeMillis());
+        long usual = FeedPlan.pace(!prints.isEmpty(), saving(c), waiting, next, System.currentTimeMillis());
+        int fails = prefs(c).getInt(FAILS, 0);
+        return fails > 0 ? Math.min(usual, FeedPlan.retry(fails, saving(c))) : usual; // v3.17
+    }
+
+    /** v3.17: Do not disturb is on and blocks alarm sounds: say so once each time (quiet, he may still be awake). */
+    private static void silentMode(Context c) {
+        boolean was = Checks.mutedSince(c) > 0;
+        if (!Checks.noteMuted(c) || was) return;
+        Diary.add(c, "Do not disturb is on and blocks alarm sounds");
+        Notes.lost(c, c.getString(R.string.muted_text));
     }
 
     /** Android calls this at each check time. */
@@ -376,7 +458,7 @@ final class Feed {
             PendingResult done = goAsync();
             Context app = c.getApplicationContext();
             new Thread(() -> {
-                try { check(app); }
+                try { silentMode(app); check(app); }
                 finally { schedule(app, 0); done.finish(); }
             }, "feed").start();
         }

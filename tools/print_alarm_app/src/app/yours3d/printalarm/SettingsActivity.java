@@ -153,6 +153,9 @@ public class SettingsActivity extends Activity {
     }
 
     private void showChecks() {
+        String diary = Diary.text(this);                  // v3.17
+        Ui.show(findViewById(R.id.diary_card), !diary.isEmpty());
+        ((TextView) findViewById(R.id.diary)).setText(diary);
         List<Checks.Problem> problems = Checks.problems(this);
         ViewGroup box = findViewById(R.id.checks);
         box.removeAllViews();
@@ -160,9 +163,9 @@ public class SettingsActivity extends Activity {
         for (Checks.Problem p : problems) {
             View row = getLayoutInflater().inflate(R.layout.row_check, box, false);
             Ui.text(row, R.id.title, getString(p.title));
-            Ui.text(row, R.id.why, getString(p.why));
+            Ui.text(row, R.id.why, p.why);
             Button fix = row.findViewById(R.id.fix);
-            if (p.title == R.string.p_two) fix.setText(R.string.open_app_info); // v3.15: not a permission
+            if (p.title == R.string.p_two || p.title == R.string.p_held) fix.setText(R.string.open_app_info); // v3.15: not a permission
             fix.setContentDescription(fix.getText() + ": " + getString(p.title));
             fix.setOnClickListener(v -> fix(p));
             box.addView(row);
@@ -175,6 +178,7 @@ public class SettingsActivity extends Activity {
             requestPermissions(new String[] {p.permission}, 1); // onResume() runs after the answer
             return;
         }
+        Checks.seen(this, p);
         try {
             startActivity(p.fix);
         } catch (ActivityNotFoundException | SecurityException e) {

@@ -6,6 +6,8 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.media.AudioAttributes;
+import android.net.Uri;
 
 import java.util.List;
 
@@ -17,6 +19,8 @@ final class Notes {
     private static final String MISSED = "missed_loud"; // v3.15: HIGH (the old "missed" was DEFAULT and could not be raised)
     private static final String SOON = "soon";      // heads-up 5 minutes before a pause
     private static final int SOON_NOTE = 3;
+    private static final String LOST = "lost";      // v3.17: the website is not reached: sounds once at alarm volume
+    private static final int LOST_NOTE = 4;
 
     private Notes() {}
 
@@ -35,6 +39,12 @@ final class Notes {
         NotificationChannel soon = new NotificationChannel(SOON, c.getString(R.string.channel_soon), NotificationManager.IMPORTANCE_HIGH);
         soon.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         m.createNotificationChannel(soon);
+        NotificationChannel lost = new NotificationChannel(LOST, c.getString(R.string.channel_lost), NotificationManager.IMPORTANCE_HIGH);
+        lost.setSound(Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.beacon), new AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+        lost.enableVibration(true);
+        lost.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        m.createNotificationChannel(lost);
         return m;
     }
 
@@ -91,6 +101,23 @@ final class Notes {
     static void soonGone(Context c, String id) {
         c.getSystemService(NotificationManager.class).cancel(id, SOON_NOTE);
     }
+
+    /** v3.17: pauses may be missed: the website is not reached, or Do not disturb blocks alarm sounds. */
+    static void lost(Context c, String text) {
+        PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        manager(c).notify(LOST_NOTE, new Notification.Builder(c, LOST)
+                .setSmallIcon(R.drawable.ic_note)
+                .setContentTitle(c.getString(R.string.lost_title))
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
+                .setCategory(Notification.CATEGORY_ALARM)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .build());
+    }
+
+    static void lostGone(Context c) { c.getSystemService(NotificationManager.class).cancel(LOST_NOTE); }
 
     static void missed(Context c, AlarmBook.Entry e) {
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);

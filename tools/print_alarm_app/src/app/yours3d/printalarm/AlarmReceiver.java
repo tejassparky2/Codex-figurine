@@ -47,6 +47,7 @@ public class AlarmReceiver extends BroadcastReceiver {
         try {
             c.startForegroundService(new Intent(c, RingService.class).setAction(RingService.RING).putExtra("id", e.id));
         } catch (RuntimeException refused) {
+            Diary.add(c, "Android refused the alarm sound: " + e.text);
             Notes.missed(c, e); // Android refused the sound: at least show it
         }
     }

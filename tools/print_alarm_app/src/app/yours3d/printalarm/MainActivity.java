@@ -76,6 +76,9 @@ public class MainActivity extends Activity {
         t.setText(s);
         int level = Feed.level(this);
         t.setTextColor(getColor(level == 2 ? R.color.danger : level == 1 ? R.color.warn : R.color.soft));
+        // v3.17: "No swaps coming" was wrong when the app simply could not ask (24 Dec 2026)
+        ((TextView) findViewById(R.id.empty_title)).setText(level > 0 ? R.string.empty_lost_title : R.string.empty_title);
+        ((TextView) findViewById(R.id.empty_text)).setText(level > 0 ? R.string.empty_lost : R.string.empty);
         t.setTypeface(null, level > 0 ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
     }
 

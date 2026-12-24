@@ -32,6 +32,11 @@
             </LinearLayout>
             <Button android:id="@+id/test" style="@style/Btn.Main" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:minHeight="64dp" android:text="@string/test" />
             <Button android:id="@+id/widget" style="@style/Btn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:minHeight="64dp" android:text="@string/widget_add" />
+            <LinearLayout android:id="@+id/diary_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:orientation="vertical" android:visibility="gone">
+                <TextView style="@style/Title" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="8dp" android:paddingEnd="8dp" android:text="@string/diary_title" />
+                <TextView style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:paddingHorizontal="8dp" android:text="@string/diary_about" />
+                <TextView android:id="@+id/diary" style="@style/Soft" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/card" android:padding="18dp" android:textColor="@color/ink" android:textIsSelectable="true" />
+            </LinearLayout>
         </LinearLayout>
         <FrameLayout android:id="@+id/end" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="32dp" />
     </LinearLayout>

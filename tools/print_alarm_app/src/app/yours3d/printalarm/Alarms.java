@@ -137,6 +137,8 @@ final class Alarms {
 
     /** He pressed Stop: swapped and printing again, so later pauses move. The website hears it too (v3.3). Returns the wait. */
     static long stop(Context c, String id) {
+        AlarmBook.Entry pressed = book(c).get(id);
+        if (pressed != null) Diary.add(c, "You pressed Stop: " + pressed.text);
         if (early(c, id)) return EARLY;
         boolean known;
         long waited;

@@ -249,6 +249,41 @@ final class FeedPlan {
 
     static final long WINDOW_MS = 10 * 60_000L;
 
+    // ---- v3.17 (24 Dec 2026: the phone lost the website between two prints; the lady's 4 pauses never came, no warning)
+
+    /** No good answer for this long: a loud warning, and once more every 3 hours while it lasts. */
+    static final long WARN_MS = 15 * 60_000L, WARN_AGAIN_MS = 3 * 3_600_000L;
+    /** A look that comes this much later than planned: the phone held the app back. */
+    static final long HELD_MS = 25 * 60_000L;
+
+    /** When to look again after `fails` looks in a row without a good answer (never later than the usual pace). */
+    static long retry(int fails, boolean saving) {
+        return (saving ? (fails <= 3 ? 3 : 10) : (fails <= 5 ? 2 : 5)) * 60_000L;
+    }
+
+    /** Warn now? badSince: the first bad look (0 = fine); warned: the last warning (0 = never). */
+    static boolean warn(long badSince, long warned, long now) {
+        return badSince > 0 && now - badSince >= WARN_MS && (warned < badSince || now - warned >= WARN_AGAIN_MS);
+    }
+
+    static final int WHY_HTTP = 0, WHY_NAME = 1, WHY_TIMEOUT = 2, WHY_SECURE = 3, WHY_CONNECT = 4, WHY_OTHER = 5;
+
+    /** The kind of network error, for the plain words on the screen. */
+    static int why(Throwable e) {
+        if (e == null) return WHY_HTTP;
+        String n = e.getClass().getName();
+        if (n.contains("UnknownHost")) return WHY_NAME;
+        if (n.contains("Timeout")) return WHY_TIMEOUT;
+        if (n.contains("ssl") || n.contains("Cert")) return WHY_SECURE;
+        if (n.contains("Connect") || n.contains("NoRoute") || n.contains("SocketException")) return WHY_CONNECT;
+        return WHY_OTHER;
+    }
+
+    /** From..to nobody looked. Up all that time = the phone held this app (or the whole work side) back; else it was off. */
+    static boolean held(long planned, long now, long bootedAt) {
+        return planned > 0 && now - planned >= HELD_MS && bootedAt < planned;
+    }
+
     /** v3.11: the website keeps a finished print 15 min with live.status "finished", a cancelled one with "cancelled". */
     static boolean finished(Print p) { return "finished".equals(p.status); }
 

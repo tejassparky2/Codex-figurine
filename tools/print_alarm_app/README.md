@@ -248,3 +248,19 @@ Tested on the pretend phone with a fake feed: U1 (old news) and A1 ringing toget
 one empty answer kept the alarm, the second a minute later removed it; Delete stayed deleted; 0 crashes.
 Not tested on a phone: the amber/red line (needs 35 min without the website).
 
+
+## v3.17 (owner 2026-12-24 "again no alaram rang on first pause i was sleeping"; "Yes" to the update)
+Cause: his phone did not reach the website from some time after 5:48 AM; the lady's 4 pauses never came, and the app showed only a grey
+line and "No swaps coming". Why the phone had no connection is NOT known (his status bar showed power saving on; on the pretend phone
+power saving alone did not block the app).
+- Website not reached: amber line at once with the reason in plain words, also when no print is followed; the empty screen says "Pauses not
+  known"; looks again after 2 min (5 times), then every 5 min (saving battery 3, then 10); after 15 min a warning that sounds once at ALARM
+  volume, again every 3 h; it goes away when the website is back.
+- Do not disturb that blocks alarms is noticed too when it is "priority" without alarms (a sleep mode can be), not only total silence: a
+  warning once, and "Allow" in Settings for a day after, with the time it was seen.
+- A look that comes 25 min or more late while the phone was on: "The phone stopped this app from X to Y" (Work apps switch off, app put to sleep).
+- Settings, bottom: "What the app did", 60 lines, on the phone only: each ring with the alarm volume, Stop, no answer, website lost / back.
+- Tested: 312 checks on the PC, lint clean, APK checks PASS; pretend phone: update over 3.16 kept following, internet off -> amber -> retry
+  after 2 min -> warning after 16 min -> none 5 min later -> gone when back; total silence noticed and shown after it was off; test alarm rang and was logged.
+- Not tested on a phone: "The phone stopped this app" (PC checks only), a "priority" Do not disturb without alarms (the pretend phone would not
+  take that rule), his Samsung.

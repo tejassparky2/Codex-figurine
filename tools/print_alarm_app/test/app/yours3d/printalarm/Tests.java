@@ -598,6 +598,26 @@ public class Tests {
         eq(3 * MIN, FeedPlan.pace(true, true, false, NOW + 5 * MIN, NOW), "saving battery near a pause: every 3 min");
         eq(30 * MIN, FeedPlan.pace(true, true, false, NOW + 3 * HOUR, NOW), "saving battery, far: every 30 min");
 
+        // v3.17: the website is lost
+        eq(2 * MIN, FeedPlan.retry(1, false), "first bad look: again in 2 min");
+        eq(5 * MIN, FeedPlan.retry(6, false), "still bad: every 5 min");
+        eq(3 * MIN, FeedPlan.retry(1, true), "saving battery: again in 3 min");
+        eq(10 * MIN, FeedPlan.retry(4, true), "saving battery, still bad: every 10 min");
+        ok(!FeedPlan.warn(0, 0, NOW), "website fine: no warning");
+        ok(!FeedPlan.warn(NOW - 14 * MIN, 0, NOW), "bad for 14 min: not yet");
+        ok(FeedPlan.warn(NOW - 15 * MIN, 0, NOW), "bad for 15 min: warn");
+        ok(!FeedPlan.warn(NOW - HOUR, NOW - 40 * MIN, NOW), "warned 40 min ago: quiet");
+        ok(FeedPlan.warn(NOW - 4 * HOUR, NOW - 3 * HOUR, NOW), "still bad 3 h later: once more");
+        ok(FeedPlan.warn(NOW - 20 * MIN, NOW - HOUR, NOW), "lost again after it came back: a new warning");
+        eq(FeedPlan.WHY_NAME, FeedPlan.why(new java.net.UnknownHostException("x")), "why: name");
+        eq(FeedPlan.WHY_TIMEOUT, FeedPlan.why(new java.net.SocketTimeoutException("x")), "why: timeout");
+        eq(FeedPlan.WHY_CONNECT, FeedPlan.why(new java.net.ConnectException("x")), "why: refused");
+        eq(FeedPlan.WHY_SECURE, FeedPlan.why(new javax.net.ssl.SSLHandshakeException("x")), "why: secure");
+        eq(FeedPlan.WHY_OTHER, FeedPlan.why(new java.io.IOException("x")), "why: other");
+        ok(FeedPlan.held(NOW - 6 * HOUR, NOW, NOW - 48 * HOUR), "phone up for 2 days, look 6 h late: the app was stopped");
+        ok(!FeedPlan.held(NOW - 6 * HOUR, NOW, NOW - MIN), "phone just restarted: it was off");
+        ok(!FeedPlan.held(NOW - 10 * MIN, NOW, NOW - 48 * HOUR), "10 min late: normal");
+
         // the live key from a link
         LinkParser.Link k = good("yours3dalarm://plan?id=saint/figure&p1=" + (NOW + HOUR) + "|Red|Black|10&site=yours3dindia.com&key=abcdefghijklmnop1234&live=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd");
         eq("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd", k.live, "live key kept");

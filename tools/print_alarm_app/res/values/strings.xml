@@ -133,11 +133,7 @@
     <string name="open_app_info">Open</string>
     <string name="p_two">Print alarm is on both sides</string>
     <string name="p_two_why">It is installed on the personal side and on the work side. Both copies follow the website, so every pause would ring twice and both would send Stop. Uninstall one of them.</string>
-    <string name="feed_lost">Lost the website %1$s: using the last times</string>
     <string name="feed_none">Website: nothing printing. Checked %1$s ago</string>
-    <string name="feed_no_net">Website not reached (no internet?). Last try %1$s ago; the alarms keep their times</string>
-    <string name="feed_broken">The website gave an answer the app does not understand (%1$s ago); the alarms keep their times</string>
-    <string name="feed_refused">The website refused the key: tap an alarm button on the website once more</string>
     <string name="channel_soon">5 minutes before a pause</string>
     <string name="pause_soon">Pause in %1$s, at %2$s</string>
 
@@ -151,6 +147,32 @@
     <string name="p_exact_why">Without this no alarm can be set.</string>
     <string name="p_battery">Battery: unrestricted</string>
     <string name="p_battery_why">Samsung puts apps to sleep. A sleeping app may not ring.</string>
-    <string name="p_silent">Do not disturb is on total silence</string>
-    <string name="p_silent_why">It blocks alarm sounds too. Turn it off, or let alarms through.</string>
+    <!-- v3.17 -->
+    <string name="feed_lost">Website not reached for %1$s: %2$s. New pauses will not ring until it works.</string>
+    <string name="feed_never">Website not reached yet: %1$s. Pauses will not ring by themselves until it works.</string>
+    <string name="feed_old">No news from the website for %1$s; asking now…</string>
+    <string name="empty_lost_title">Pauses not known</string>
+    <string name="empty_lost">The app cannot ask the website, so the pauses of a running print may be missing here.</string>
+    <string name="why_none">the phone gives this app no internet</string>
+    <string name="why_saving">power saving gives this app no internet</string>
+    <string name="why_data_saver">Data saver blocks this app</string>
+    <string name="why_name">the phone cannot find the website\'s address</string>
+    <string name="why_timeout">no answer in time</string>
+    <string name="why_secure">the secure connection failed (is the phone\'s clock right?)</string>
+    <string name="why_connect">the connection was refused or broke off</string>
+    <string name="why_other">the connection failed</string>
+    <string name="why_http">the website answered with error %1$d</string>
+    <string name="why_refused">the website refused the key; tap an alarm button on the website once more</string>
+    <string name="why_broken">the website gave an answer the app does not understand</string>
+    <string name="channel_lost">Pauses may be missed</string>
+    <string name="lost_title">Pause alarms may not ring</string>
+    <string name="lost_text">Print alarm cannot reach the website: %1$s. The pauses of a new print will not ring until it works.</string>
+    <string name="muted_text">Do not disturb is on and blocks alarm sounds. Let alarms through, or you will not hear a pause.</string>
+    <string name="p_silent">Do not disturb blocks alarms</string>
+    <string name="p_silent_why">It is on now and lets no alarm sound through. Open it and allow Alarms.</string>
+    <string name="p_silent_was">It let no alarm sound through, last seen %1$s. Open it and allow Alarms, for your sleep mode too.</string>
+    <string name="p_held">The phone stopped this app</string>
+    <string name="p_held_why">From %1$s to %2$s nothing could ring. This happens when the Work apps switch is off or the phone puts the app to sleep. Keep Work apps on, and set Battery to Unrestricted.</string>
+    <string name="diary_title">What the app did</string>
+    <string name="diary_about">The newest first. If an alarm was missed, send a screenshot of this.</string>
 </resources>

@@ -164,6 +164,10 @@ public class RingService extends Service {
                 v.vibrate(VibrationEffect.createWaveform(new long[] {0, 700, 500}, 0), ALARM_SOUND);
             }
         }
+        AudioManager am = getSystemService(AudioManager.class); // v3.17: so he can see later whether it could be heard
+        Diary.add(this, "Ringing: " + ringing.get(ringing.size() - 1).text + " Alarm volume " + am.getStreamVolume(AudioManager.STREAM_ALARM) + " of "
+                + am.getStreamMaxVolume(AudioManager.STREAM_ALARM) + (player == null ? ", NO SOUND" : "")
+                + (Checks.muted(this) ? ", but Do not disturb BLOCKS alarm sounds" : ""));
         volume();
         if (voice == null && Ui.voice(this)) voice = new Voice(this, ALARM_SOUND, this::volume);
         handler.removeCallbacksAndMessages(TALK);
@@ -217,6 +221,7 @@ public class RingService extends Service {
     }
 
     private void nobodyAnswered() {
+        Diary.add(this, "Rang 5 minutes, nobody answered");
         for (String id : ringingIds()) {
             AlarmBook.Entry missed = Alarms.ringEnded(this, id);
             if (missed != null) Notes.missed(this, missed);
