@@ -113,12 +113,12 @@
 - [Prime tower on the left, wide base](prime-tower-back-wide.md) — U1 tower LEFT (x 15 y 150), never front or back; brim 8 + cone 20; check it in the slice
 - [No lines on skin](no-lines-on-skin.md) — owner 2026-12-20: strength boxes never change walls (seam line on kick girl neck); check every slice for line causes on face/neck before sending
 - [Read all = READ_ALL.md A-Z](read-all-command.md) — owner 2026-12-21: on "Read all" read docs/READ_ALL.md fully + its must-read list (LESSONS_ALL, FACE_LESSONS, PROVEN_METHODS...) before any work; keep it current
-- [Check printed before suggesting](check-printed-before-suggesting.md) — owner 2026-12-21: read the website queue status (printed/printing) before suggesting next prints; bases for Krishna + beach were already printed
+- [Check printed before suggesting](check-printed-before-suggesting.md) — read the website queue status (printed/printing) before suggesting next prints (owner 2026-12-21)
 - [Spool swap list](spool-swap-list.md) — owner 2026-12-21: every print file = table head | loaded now | needed | change; fewest swaps; U1 reports no spool data
 - [Plate keep-out: front-right](plate-keepout-corner.md) — glue film on the U1 plate front-right corner (x>190, y<80); keep prints/towers out until cleaned or flipped (2026-12-21)
-- [Glue = super glue, never epoxy](glue-is-super-glue.md) — owner 2026-12-22: always super glue / gel; gaps 0.16-0.25 mm (0.30 over support marks), hidden glue pockets on thin parts; never suggest epoxy
+- [Glue = super glue, never epoxy](glue-is-super-glue.md) — super glue / gel only; gaps 0.16-0.25 mm (0.30 over support marks)
 - [New orders: pull from website](pull-new-orders-from-website.md) — owner 2026-12-22: scripts/pull_orders.py for size, base text and render of every new order; never ask him; flag ship date on or after the need date
-- [U1 "downloading" stuck](cloud-stuck-send-over-wifi.md) — Snapmaker cloud slow: restart, or copy the G-code over Wi-Fi (match_loaded.py, print=false); he starts it (2026-12-22)
+- [U1 "downloading" stuck](cloud-stuck-send-over-wifi.md) — cloud slow: restart, or copy the G-code over Wi-Fi (print=false); he starts it
 - [Opus 5.6 measured](opus-5-6-measured.md) — stricter reviewer, found 5 real bugs in our print scripts; marked spots: scripts/qa/spot_fix.py with named colours, never blind; new models: model_look.py first (docs/OPUS_5_6.md)
 - [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22 "arms not sticking": print small glued parts on their hidden side; scripts/qa/first_layer.py must show a drawn brim before sending
 - [Fast colour method](fast-colour-method.md) — DEFAULT for every new model (owner 2026-12-22 "quick and good save the method"): scripts/quick_start.py JOB + docs/FAST_COLOUR_METHOD.md; edge_finish.py is never skipped
@@ -128,3 +128,4 @@
 - [Face lines check](face-lines-check.md) — owner 2026-12-24 (8 circles, "make sure from next all get catch"): scripts/qa/face_lines.py on every face, every row looked at + answered, before pictures and files; check_ready.py --faces FAILS without it
 - [Ankles: parcel strength](ankles-parcel-strength.md) — owner 2026-12-24 (kurta boy arrived with a leg off): ship_strength.py >= 120 g on every standing figure (in check_ready), else strong_ankles.py; foam holds body + head
 - [U1 "runout" recovers itself](u1-runout-recovers-itself.md) — short filament-runout stops (~95 s) are the printer feeding again; tell him only if still stopped after 5 min (2026-12-24)
+- [Printed connectors](printed-connectors.md) — owner 2026-12-24: glued pieces get a printed flat key + slots on both sides, never filament bits

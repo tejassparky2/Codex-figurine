@@ -20,11 +20,12 @@ if __name__=='__main__':
         R,t=B.pose(k); t=t-[0,0,2.]; q=np.load(f'projects/coder_six_arms_order55/ready/p/{k}.npz')['v']; T=float(q[:,2].max()); fl=-float(np.ptp(q[:,1]))/2-.45; zb=-.2 if k!='tile' else -.35; loc=man.translate(tuple(-t)).transform(np.c_[R.T,np.zeros(3)])
         X=np.arange(x0-6,x1+6,h); Y=np.arange(fl+y0-4,fl+8,h); Z=np.arange(-11,3,h); G=grid(loc,X,Y,Z); A=G.copy(); A[:,:,Z>zb-.1]=False; A[X<x0]=A[X>x1]=False; A[:,Y<fl+y0]=False; A[:,Y>fl+5.2]=False
         lab,n=ndi.label(A); A=lab==1+np.argmax(np.bincount(lab.ravel())[1:]); s=A&~ndi.binary_erosion(A); i,j,l=np.nonzero(s); P=np.c_[X[i],Y[j],Z[l]]
-        if k=='bag': P=np.vstack([P,P+[0,.1,-.25],np.array([[xx,fl+yy,zz] for xx,yy,zz in ((4.5,-2.3,-1.9),(4.5,3.2,-2.4),(6.1,-1.8,-1.5),(6.1,2.8,-1.9),(6.9,-1.2,-.4),(6.9,2.2,-.4),(6.7,-.6,-1.5),(6.7,1.7,-1.6))])])      # thin behind the cushion: an even palm to the little finger
+        if k=='bag':          # thin behind the cushion (1.6 mm, the other hands 3.4-3.8): rounded sections x, top, bottom, back, as full as the other palms
+            an=np.radians(np.arange(0,181,15)); P=np.vstack([P]+[np.c_[np.full(13,x_),fl+(a_+b_)/2+(a_-b_)/2*np.cos(an),-.35+(c_+.35)*np.sin(an)] for x_,a_,b_,c_ in ((-3.6,3.9,-2.5,-2.3),(-1.5,4.4,-2.8,-3.3),(1.5,4.4,-2.8,-3.5),(4.,3.9,-2.5,-3.2),(5.8,3.2,-2.0,-2.7),(6.8,2.4,-1.3,-1.7))])
         hull=M.Manifold.hull_points(np.array(P,np.float32))
         # carried on 3 mm to the front, so that rounding does not eat the edge at the slot
         lay=P[P[:,2]>zb-.45]; hull=M.Manifold.hull_points(np.array(np.vstack([P,lay+[0,0,3.]]),np.float32)); U=grid(hull,X,Y,Z)
-        phi=ndi.gaussian_filter(sd(U),.7/h); c0=float(np.percentile(phi[s&(Z<-1.)[None,None,:]],98)); phi=phi-c0
+        phi=ndi.gaussian_filter(sd(U),.7/h); c0=float(np.percentile(phi[s&(Z<-1.)[None,None,:]],98)) if k!='bag' else .12; phi=phi-c0
         # runs out at the wrist side and under the hand: the new skin dives into the old one instead of ending in a step
         wx=(X-x1 if k in('console','tablet') else x0-X)[:,None,None]; phi=phi+1.2*sm((wx+2.6)/2.6)+1.0*sm((Z[None,None,:]+.9)/1.0)*(Y<fl)[None,:,None]
         phi[[0,-1]]=1; phi[:,[0,-1]]=1; phi[:,:,[0,-1]]=1; v,f,_,_=marching_cubes(phi,0,spacing=(h,)*3); m=mk(v+[X[0],Y[0],Z[0]],f[:,::-1]); m=m if m.volume()>0 else mk(v+[X[0],Y[0],Z[0]],f); m=max(m.decompose(),key=lambda p:p.volume())

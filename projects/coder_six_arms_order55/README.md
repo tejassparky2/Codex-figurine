@@ -99,3 +99,11 @@ Before: hand touched the piece on 34 (console), 37 (screen), 75 mm2 (bag) within
 A1 file `Coder-Console-Screen-Bag-A1-v4.3mf` (2 h 50, same colours and stop as v3): Bambu warning empty, verify PASS, first layer ok, 0 patches in the air. v3 has no holes: in `old/`.
 Failed on the bag hand: closing alone (grooves are too shallow), the mirrored palm of the screen hand (too bulky), cutting only the flake (slivers).
 OPEN before the man's file: face_lines rows 25-129 (1-24 looked at: clean), then print_chain, base unchanged (v4).
+
+### v5, second step (2026-12-24 ~18:15): ONE printed connector instead of filament bits; the bag's palm as full as the others
+Owner: "It's in right prorostion and plan has good support for glue?" -> measured (palm wide x high x thick, front fingers): console 13.2 x 9.6 x 3.4 / 11, screen 14.6 x 9.6 x 3.8 / 15, tile 14.2 x 10.2 x 3.8 / 12; the bag's palm was 1.6 thick -> now 2.8 (rounded sections in `h1_palms.py`).
+Owner (circle on the pin picture): "can't you print connector and right hole to fit in prints it self so it slides perfectly and glues both side in connector hole and hand palm so it stays strong" -> `h2b_floor.py` (the hidden notch under the piece filled) + `h3_keys.py` (replaces `h3_pins.py`).
+Key 6.0 x 2.0 x 7.0 mm, the same for all three, printed lying; slot 6.3 x 2.3 x 3.2 deep in the palm, 6.3 x 2.4 x 4.2 in the piece. Palm round the slot at least 1.08 mm; overlap 0; key + piece drop straight down free. Order now: h1 -> h2 -> h2b -> h3_keys -> h4 = `v5/n4.npz`.
+A tab printed ON the piece does not work: flat on the plate it would sit in the back skin of the palm (console 2.5 mm wide at most, bag none).
+A1 file `Coder-Console-Screen-Bag-A1-v5.3mf`: 3 pieces + 5 black keys (2 spare), 2 h 52, same colours and stop; warning empty, verify PASS, first layer ok, 0 patches in the air. v3 and v4 in `old/`: they do not fit this man.
+Load at a 120 g knock: bag 3.5 g = 51 N mm; the key alone takes about 200 N mm (4 mm3 x 50 MPa, calculated).
