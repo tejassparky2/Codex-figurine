@@ -107,3 +107,11 @@ Key 6.0 x 2.0 x 7.0 mm, the same for all three, printed lying; slot 6.3 x 2.3 x 
 A tab printed ON the piece does not work: flat on the plate it would sit in the back skin of the palm (console 2.5 mm wide at most, bag none).
 A1 file `Coder-Console-Screen-Bag-A1-v5.3mf`: 3 pieces + 5 black keys (2 spare), 2 h 52, same colours and stop; warning empty, verify PASS, first layer ok, 0 patches in the air. v3 and v4 in `old/`: they do not fit this man.
 Load at a 120 g knock: bag 3.5 g = 51 N mm; the key alone takes about 200 N mm (4 mm3 x 50 MPa, calculated).
+
+### v6 (2026-12-24 ~18:00): the connector is PART of each piece (THE files to print: A1 v6 + man v6)
+Owner (slicer photo of v5): "Why the connectors printing seperate i want them print together so i can glue slide in hand and it fits and stays perfectly please see how slicer connectors works" -> plug on the piece, hole in the palm: `ready/v5/h3_tabs.py` (replaces `h3_keys.py`).
+Tab about 6 mm wide, 3.0 mm deep in the palm, slot 0.15 mm bigger all round. Console and screen: 0-3.2 mm from the plate up. Bag: 45 degree underside, top 4.4 mm (its palm starts farther in). No support. It fits only because `h2b_floor.py` filled the notch under the pieces (before that: console 2.5 mm wide at most).
+Fit: overlap 0, straight down free; palm round the slots at least 0.98 / 1.15 / 1.04 mm. The screen comes in from the outer side of his hand, 3.4 mm high, then down.
+Back of the hand: a version with soft knuckles after a ChatGPT picture (`art/back_hand_ref_chatgpt.png`) was tried and dropped: "No chatgpt gave back reference leave back hand as it is now".
+A1 `Coder-Console-Screen-Bag-A1-v6.3mf` 2 h 50, stop layer 22 as before; the slicer shows slot 4 (Bright Blue, then Yellow) as blue, so the Lay's looks blue there: he asked three times. Say this with every file that uses a slot twice.
+Man `Coder-Man-150mm-U1-upright-READY-v6.3mf`: chain h1 -> h2 -> h2b -> h3_tabs -> h4 -> weld -> export -> `print_chain.sh`. Colour changed only at the two mouth corners (3.87 mm2) and new skin on the hands (1049 mm2). 129 face places looked at. No support and no plastic in the slots (read from the G-code). Thin parts: laptop lid flagged as before (measured strong), console palm flagged for support touches (thinnest cut 12 mm2 or more).

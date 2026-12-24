@@ -1,13 +1,13 @@
 ---
 name: printed-connectors
-description: "owner 2026-12-24: glued pieces (things held in a hand, small parts) get a PRINTED connector with matching slots on both sides, never bits of filament to cut"
+description: "owner 2026-12-24: glued pieces get a connector printed ON the piece (plug) and a matching slot in the other part, never loose connectors or filament bits"
 metadata:
   type: feedback
 ---
-Loose pieces that are glued get a printed flat key plus a slot in both parts. He glues with super glue.
+A loose piece that is glued (thing held in a hand, small part) has its connector as part of the piece, like the plug connector of the slicer's cut tool; the other part has the slot.
 
-Owner 2026-12-24 (order 55, hand pieces): "can't you print connector and right hole to fit in prints it self so it slides perfectly and glues both side in connector hole and hand palm so it stays strong".
+Owner 2026-12-24 (order 55), after filament pins and then separate printed keys: "Why the connectors printing seperate i want them print together so i can glue slide in hand and it fits and stays perfectly please see how slicer connectors works".
 
-**Why:** he does not want to cut or fit anything by hand; the flat key has more glue area and cannot turn.
+**Why:** nothing to cut, sort or lose; he puts glue in the slot and slides the piece in.
 
-**How to apply:** key 6 x 2 x 7 mm lying on the plate, 0.15 mm room each side, slot along the way the piece goes in, at least 1 mm of plastic round it, same size for all pieces, 2 spares on the plate (`projects/coder_six_arms_order55/ready/v5/h3_keys.py`). Hands: 5 fingers counted over front AND back; a plain palm behind when the fingers curl in front. Related: [[glue-is-super-glue]], [[glue-fit-before-ready]], [[fix-hands-add-finger]].
+**How to apply:** tab about 6 mm wide, 3 mm deep, printed flat with the piece or with a 45 degree underside (no support); slot 0.15 mm bigger all round, along the way the piece goes in, at least 1 mm of plastic round it (`projects/coder_six_arms_order55/ready/v5/h3_tabs.py`). Hands: count 5 fingers over front AND back. When one printer slot is used for two colours, say with the file that the slicer shows only the first colour. Related: [[glue-is-super-glue]], [[glue-fit-before-ready]], [[fix-hands-add-finger]].

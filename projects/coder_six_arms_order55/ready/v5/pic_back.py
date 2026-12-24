@@ -8,6 +8,10 @@ for k in ('console','tablet','bag'):
     R,t=B.pose(k); t=t-[0,0,3.]; q=np.load(J+f'v5/p/{k}.npz'); v=(q['v']@R.T+t)[q['f']].reshape(-1,3); put(v,np.arange(len(v)).reshape(-1,3),q['l'])
 for c in ('black','white','jeans','yellow','green','pink','red'): q=np.load(J+f'p/e_{c}.npz'); v=q['v'][q['f']].reshape(-1,3)-np.array([0,12.,14.]); put(v,np.arange(len(v)).reshape(-1,3),np.full(len(v)//3,COL.index(c)))
 S=Q.Studio(np.vstack(V_),np.vstack(F_),np.concatenate(L_),HEX,-1); ft=ImageFont.truetype('arialbd.ttf',38)
+if 'fb' in sys.argv:          # front and back side by side
+    A=[S.shot(y,None,1200,1300,elev=4) for y in (0,180)]; o=Image.new('RGB',(2420,1370),'white'); d=ImageDraw.Draw(o)
+    for i,(im,n_) in enumerate(zip(A,('Front','Back'))): o.paste(im,(i*1220,70)); d.text((i*1220+24,14),n_,fill='black',font=ft)
+    o.save('projects/coder_six_arms_order55/Order55-Coder-r6-front-back.jpg',quality=93); print(o.size); sys.exit()
 a=S.shot(180,None,1300,1400,elev=4); w,h=a.size; o=Image.new('RGB',(w+650,h+60),'white'); d=ImageDraw.Draw(o); o.paste(a,(0,60)); d.text((24,10),'Back, everything glued',fill='black',font=ft)
 for i,(y,n_) in enumerate(((135,'Back, one side'),(-135,'Back, other side'))): b=S.shot(y,None,640,700,elev=4); o.paste(b,(w+10,60+i*700)); d.text((w+24,64+i*700),n_,fill='black',font=ImageFont.truetype('arialbd.ttf',28))
 o.save('projects/coder_six_arms_order55/Order55-Coder-r5-back-glued.jpg',quality=92); print(o.size)

@@ -128,4 +128,4 @@
 - [Face lines check](face-lines-check.md) — owner 2026-12-24 (8 circles, "make sure from next all get catch"): scripts/qa/face_lines.py on every face, every row looked at + answered, before pictures and files; check_ready.py --faces FAILS without it
 - [Ankles: parcel strength](ankles-parcel-strength.md) — owner 2026-12-24 (kurta boy arrived with a leg off): ship_strength.py >= 120 g on every standing figure (in check_ready), else strong_ankles.py; foam holds body + head
 - [U1 "runout" recovers itself](u1-runout-recovers-itself.md) — short filament-runout stops (~95 s) are the printer feeding again; tell him only if still stopped after 5 min (2026-12-24)
-- [Printed connectors](printed-connectors.md) — owner 2026-12-24: glued pieces get a printed flat key + slots on both sides, never filament bits
+- [Printed connectors](printed-connectors.md) — owner 2026-12-24: connector printed ON the glued piece + slot in the other part; never loose keys or filament bits
