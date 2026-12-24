@@ -60,7 +60,11 @@ def load_painted(path: Path):
         v = np.asarray(m.vertices, dtype=np.float64)
         # projects keep meshes in 3D/Objects and place them through a component
         # in the build object, so a single build transform applies to the mesh
-        t = xf.get(m.object_id)
+        c = getattr(m, "component_transform", None)   # where the part sits inside the object (Orca centres it when a strength box is added)
+        if c is not None:
+            c = _transform(c)
+            v = v @ c[:3] + c[3]
+        t = xf.get(m.object_id if getattr(m, "parent_id", None) is None else m.parent_id)
         if t is None and len(tm.build_items) == 1:
             t = _transform(tm.build_items[0]["transform"])
         if t is not None:

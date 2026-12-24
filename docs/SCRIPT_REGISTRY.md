@@ -123,6 +123,8 @@ ssm = seated_sweatshirt_mala (r1 renders), + older P1/P2 jobs (barista, krishna,
 | Grams per spool when a head changes its spool at a pause | `scripts/qa/grams_by_colour.py` | same | |
 | Settings his slicer puts back | `scripts/qa/unlisted_settings.py` (in check_ready; `--fix`) | all U1 files 2026-12-23 | |
 | Where would a mug / arm / neck snap, and how thick is it there | `scripts/qa/weakest_cut.py MESH "name:ax,ay,az,r:bx,by,bz,r:box"` | scarf lady 2026-12-22 | when fragile_gate flags a big feature |
+| Will the ankles survive the parcel (every standing figure) | `scripts/qa/ship_strength.py FILE --tilt-x -45` (also inside `check_ready.py`) | kurta boy (broke) + 14 others 2026-12-24 | limit 120 g |
+| Ankles too weak: solid inside + deeper at the back, front unchanged | `scripts/auto/strong_ankles.py FILE OUT.npz` | kurta boy 2026-12-24, not printed yet | flat_soles first |
 | Orca says "Potentially lost branch": does anything print on air? | `scripts/qa/float_check.py plate_1.gcode` | scarf lady + dog 2026-12-22 | whenever check_ready prints that WARN |
 | Brows / moustache / beard sculpted as a fringe of hairs: solid black over every hair, one cut edge | `projects/coder_six_arms_order55/color_r1/tools/hair_pads.py` (+ `flatten_loose.py` for hairs left outside) | order 55, 2026-12-23 | black on smooth clay: raise `rough` or add `!` |
 | Logos / screens / packets in a hand | plain blocks in the Tripo picture, then `projects/coder_six_arms_order55/pieces/` frames.py -> trace.py -> build.py -> body.py (own flat pieces, logo traced from the approved picture, slot in the hand) | order 55, 2026-12-23 (not printed yet) | slot must follow the rounded corner and never reach the hand above |

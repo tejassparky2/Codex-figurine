@@ -210,6 +210,8 @@ def analyse(V, F, L, vx=0.2, core_r=1.75, stick=1.0, join=6.0, min_vol=1.5, log=
         vx = round(vx + 0.05, 2)
         log(f"  model too large for the voxel budget: voxel size raised to {vx} mm (use --box for full detail)")
     solid, org = voxelize(V, F, vx, box)
+    if not solid.any():             # 2026-12-24: files with a strength box were read twice, the solid came out empty and the gate had nothing to test
+        raise SystemExit("FAIL: the model came out empty (read twice, or not closed): nothing was tested")
     shp = solid.shape
     log(f"  voxels {shp[0]} x {shp[1]} x {shp[2]} at {vx} mm; solid {solid.sum() * vx ** 3 / 1000:.1f} cm3")
     vol = abs(np.einsum("ij,ij->i", V[F[:, 0]], np.cross(V[F[:, 1]], V[F[:, 2]])).sum()) / 6

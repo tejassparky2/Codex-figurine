@@ -28,10 +28,10 @@
 - [Keep improving colouring](keep-improving-coloring.md) — read docs/COLORING_PLAYBOOK.md before each job, retrospective after; merge ours + Codex + research
 - [Codex-figurine repo](codex-figurine-repo.md) — user's Codex A–Z workflow cloned + skill wedding-figurine-u1; e3d venv + Windows EGL shim
 - [Tilt breaks height swaps](tilt-breaks-height-swaps.md) — −34.5° tilt made red/black overlap 7.7 mm; ≤10° clean; Orca Pause swaps the mounted head
-- [Printed eye construction](printed-eye-construction.md) — PIXAR (owner prints in style_reference/pixar_printed_owner_*): white socket + BIG black iris + white dot on the ART's side (same both eyes) + thick upper lash; never brown irises; SEMI-REALISTIC: iris clipped by lids, no dot
+- [Printed eye construction](printed-eye-construction.md) — PIXAR: white socket + BIG black iris + white dot on the art's side + thick upper lash, never brown; SEMI-REAL: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Lit previews, not flat or shadow](previews-normal-not-shadow.md) — review renders = filament colours WITH light/shade (rv mode lit, r_lit.py); unlit flat looks 2D (owner 2026-12-14); no AO shadow
-- [Print tilted face-up](print-tilt-face-up.md) — 2026-12-11: UPRIGHT + set_support.py printed the bust clean (no face marks), Kylo upright on request: ask tilt or upright; tilt ~45° face up only if 0-2 stops, else STRAIGHT; count pauses with a minimising planner; multi-person: ONE PIECE as from Tripo, never split without asking; ALWAYS paint a support enforcer on the base of tilted files; 0.16 mm for the WHOLE print (owner 2026-12-05, replaces the 0.20 body / 0.16 face split); layer_height differing from the preset must be in different_settings_to_system (verify_3mf checks)
+- [Print tilted face-up](print-tilt-face-up.md) — ~45° face up only with 0-2 stops, else STRAIGHT; ask tilt or upright; support enforcer on the base of tilted files; 0.16 mm for the whole print; one piece as from Tripo
 - [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
 - [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
 - [Fit geometry per model](fit-geometry-per-model.md) — re-fit glass radius/head pose on every new mesh; decal_refine for irises and teeth
@@ -39,8 +39,8 @@
 - [Base: no heart unless asked](base-no-heart-unless-asked.md) — quote/name plaques text only; heart or ornaments only on request
 - [Learn from Gemini (neon)](learn-from-gemini-neon.md) — owner rates Gemini's colouring higher; study neon works/g_* scripts+3MFs and docs/GEMINI_METHOD.md before colouring
 - [Renders: no props](renders-no-props.md) — product renders on a plain light studio sweep, never a wooden desk (owner thinks props are product)
-- [Flat soles for gluing](flat-soles-for-gluing.md) — plane-cut feet flat AND one flat sole per shoe, arch filled, no heel step (owner 2026-12-19, again 2026-12-23: now in fig.py soles + check_ready FAILS uneven shoes; 2026-12-24 "all gluing botton": seats and knees too); curved soles print on supports and won't glue
-- [Fix hands by adding a finger](fix-hands-add-finger.md) — add the missing finger to the original Tripo hand; SDF hands and procedural arm re-poses (cut or bend) looked twisted/jagged; hand resting on a back = borrow one sculpted on a body (wrap_hand.py, 2026-12-22)
+- [Flat soles for gluing](flat-soles-for-gluing.md) — every glued bottom (shoes, seats, knees) ONE flat plane, arch filled, no heel step; fig.py soles, check_ready FAILS uneven ones
+- [Fix hands by adding a finger](fix-hands-add-finger.md) — add the missing finger to the Tripo hand; no SDF hands or re-posed arms; hand on a back = wrap_hand.py
 - [Shared session log](shared-session-log.md) — read SESSION_LOG.md first; update + commit it after every step (parallel sessions)
 - [No hand-painting (minimum)](minimize-hand-painting.md) — design for 0 mm² hand-paint: split parts, pause swaps, re-plan tilt; paint only leftovers, with area
 - [Measure colour rounds](measure-colour-rounds.md) — leak_score + re-render circled spots before sending; circles -> corrections.json; log experiments
@@ -48,7 +48,7 @@
 - [Auto-check before sending](auto-check-before-sending.md) — owner goal: no leaks out in 1-2 tries; ALWAYS scripts/colour_cleanup.py (what worked, job cleanup.json) + autocheck; fig.py gate fails without it; save what works as a shared tool
 - [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py, GMAX_ARM/LOW/UP joins where supports touch; no skin fins); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
 - [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file
-- [Push everything useful to GitHub](push-everything-to-github.md) — after EVERY step push code, what worked, findings, fixes, rules, gates, pipelines, owner chat decisions (docs/OWNER_REQUESTS.md) so another account can continue to tejassparky2/Codex-figurine (master -> branch `figurines`); NEVER models, Tripo files, meshes, renders, photos
+- [Push everything useful to GitHub](push-everything-to-github.md) — after EVERY step: code, findings, rules, owner decisions to branch `figurines`; NEVER models, meshes, renders, photos
 - [Sizes 130/150/180 (+200 semi-real)](sizes-130-150-180.md) — never 120; 200 mm for semi-realistic full body (face detail); ask which; export does not rescale
 - [Check the sides, not only the front](check-sides-not-only-front.md) — close-ups at yaw 0/±35/±60/±90 of every head + hand before sending; front-only missed side faults (RULES 4.8c)
 - [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap, crop/splice); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)
@@ -126,3 +126,4 @@
 - [Teeth same as the art](teeth-same-as-art.md) — owner 2026-12-23: open smiles = single teeth traced from the approved picture (`teeth_fill.py --art`), never a plain white band; check the mouth against the picture in round 1
 - [Face against the art](face-against-art.md) — owner 2026-12-23 (dog Muffin "so many leaks ... why not catched"): every face, animals too, through scripts/qa/art_face.py against the approved picture before sending
 - [Face lines check](face-lines-check.md) — owner 2026-12-24 (8 circles, "make sure from next all get catch"): scripts/qa/face_lines.py on every face, every row looked at + answered, before pictures and files; check_ready.py --faces FAILS without it
+- [Ankles: parcel strength](ankles-parcel-strength.md) — owner 2026-12-24 (kurta boy arrived with a leg off): ship_strength.py >= 120 g on every standing figure (in check_ready), else strong_ankles.py; foam holds body + head

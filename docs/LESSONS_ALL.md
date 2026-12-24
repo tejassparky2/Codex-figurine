@@ -148,6 +148,7 @@
 | S12 | Copy a jewel to the other side by fitting the MIRRORED other ear, not ear+cheek ICP (4 mm in front). | CB 12-19 | "please compare from opposite ear" | `projects/couple_bust_glasses_saree/ready/a8_copy_jhumka.py` | - |
 | S13 | Bangle/rim follows the cuff ring outline all round (5 versions). | CGS groom 12-19 | "Looks half cut just follow his cloths gold round" | `projects/couple_green_saree/color_v8/kada/build_rim2.py` | - |
 | S14 | Convex tips: one uniform 0.22 mm offset; thickness-driven growth folded the walls. Free hair locks fused only behind their front silhouette. Props: wand prints flat, no supports. | ELF 12-11, MB 12-11 | "It should print flat without support" | `projects/anime_elf_staff/work/tools/a20_strengthen.py`, `projects/seated_sweatshirt_mala/color_r1g/fuse/fuse_lock.py` | - |
+| S15 | Ankles of every standing figure: `scripts/qa/ship_strength.py` >= 120 g (in check_ready); below it `scripts/auto/strong_ankles.py` (solid inside + deeper at the back, front unchanged). Prefer the tilted print for thin legs. In the parcel foam must hold body and head, not only the base. | Kurta boy arrived with a leg off 12-24 | "It delivered broken make sure it won't happens again please" | `docs/FRAGILE_PARTS.md` last section |
 
 ## 7. Soles / bases / glue fit / splits
 | # | Rule | Taught by | Owner's words | Script | Proof |

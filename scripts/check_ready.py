@@ -42,6 +42,8 @@ def main(argv=None):
     ap.add_argument("--out", help="slice output folder (default: a temp folder)")
     ap.add_argument("--soles", help="why a foot may stay uneven (kneeling knee, paws): the sole FAIL becomes a note. Shoes: never, fill them with pipeline/solecut.py flat_soles()")
     ap.add_argument("--faces", help="REPORT.json of scripts/qa/face_lines.py with every row answered, or 'none: why there is no face on this part' (owner 2026-12-24, eight circles on a face that had passed every check)")
+    ap.add_argument("--tilt", type=float, help="tilt of the file about X, degrees (-45); default: read from the name (tilt45 = -45, else upright)")
+    ap.add_argument("--ship", help="'none: why' when the ankles need no parcel check (arm, mug, a figure glued between others); owner 2026-12-24: the kurta boy arrived with a leg off")
     a = ap.parse_args(argv)
     bad = []
     fp = file_pauses(a.ready)
@@ -136,6 +138,16 @@ def main(argv=None):
             else: print(f"  faces: {len(R['rows'])} places looked at and answered")
         except Exception as e: bad.append(f"face report not readable: {type(e).__name__} {e}")
     else: print("  faces:", a.faces)
+    if a.ship and a.ship.startswith("none"): print("  parcel strength:", a.ship)
+    else:
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import ship_strength as SH
+            m = re.search(r"tilt(\d+)", Path(a.ready).name); t = a.tilt if a.tilt is not None else (-float(m.group(1)) if m else 0.0); r = SH.weakest(a.ready, t)
+            if r is None: print("  parcel strength: part under 60 mm high, not a standing figure")
+            else:
+                s = f"ankles / legs snap at about {r['g']:.0f} g (weakest {r['z']} mm up, {r['area']} mm2; limit {SH.MIN_G:.0f}, the kurta boy broke at 61)"; print("  parcel strength:", s)
+                if r["g"] < SH.MIN_G: bad.append(s + ": run scripts/auto/strong_ankles.py")
+        except (Exception, SystemExit) as e: bad.append(f"parcel strength not checked: {type(e).__name__} {e}")
     try:                              # what his Orca puts back when it opens the file: our slice must be the slice he prints (2026-12-23, supports in the dog's mouth)
         sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import unlisted_settings as US
         for k, was, ours in US.unlisted(str(a.ready if hasattr(a, "ready") else a.file))[1] or []: bad.append(f"setting {k}: our file {ours}, but it is not listed as changed, so his slicer uses {was} (run scripts/qa/unlisted_settings.py --fix)")

@@ -288,3 +288,21 @@ fragile feature is strengthened, the change HIDDEN at yaw 0 and +-35).
 - Failed: a thin web arm -> temple (visible through the lens); untapered rim ends (lumps); skin paint on the deep part of the new fills
   down to the rim (shows as a skin patch at yaw -35: only the upward faces more than 2 mm deep may be skin).
 - A geometry fix makes new faces and new colour edges: run the leak check again (RULES 6.6b).
+
+## Ankles: the figure's own weight snaps them in the parcel (kurta boy, delivered broken, 2026-12-24)
+- Owner: "It delivered broken make sure it won't happens again please". One shoe stayed glued on the base, the leg came off at the ankle; the other foot
+  came off the base whole.
+- Why no check saw it: `fragile_gate.py` tests parts thinner than 3.5 mm. An ankle is 8-9 mm thick, so it counted as solid body. What breaks it is the weight
+  above on a long lever: 49 g, 89 mm up, on two ankles of 64 and 58 mm2, more than 40 % of that air (3 walls, 10 % gyroid), printed UPRIGHT, so the layers cross
+  the leg square (the weak direction).
+- NEW `scripts/qa/ship_strength.py FILE [--tilt-x -45]`: the shock in g that snaps the weakest height of the legs (strength 25 MPa between layers, x1.5 when printed
+  at 45 deg; both ASSUMED, so it is a ruler to compare models, not a promise). It points at 8.1 mm on the kurta boy = where he broke.
+  Limit 120 g = twice his 61.
+- Readings: kurta boy 61 BROKE | elf 58 (hand delivery, no report) | family-4 dad 79 alone (he is glued between the others) | saree groom 124 | kick girl 161 | camera man 221 |
+  hugging couple 259 | girl of 4 300 | three men 480 | beach couple 503 | order 55 man 1274 | scarf lady 1551 | saint 1934 | dog 10223.
+- NEW `scripts/auto/strong_ankles.py FILE OUT.npz`: solid inside the legs + the BACK of shoe, ankle and lower trouser pulled backwards until the limit is met. Only points move
+  (same triangles, same paint). Kurta boy: solid alone 61 -> 77, + 2.25 mm at the back -> 124; front pixels at yaw 0: 320 of 900 000 differ.
+- `check_ready.py` runs it on every file (tilt from the file name or `--tilt`) and FAILS under the limit; `--ship "none: why"` only for arms, props or a figure glued between others.
+- Not known: how he was packed. The base must not be the only thing held: foam has to hold the body and the head too, or the ankles carry every knock.
+- Found on the way: a print file with a strength box was read TWICE by `mesh3mf.read_3mf` (two components in one file), so `fragile_gate.py` on such a file had an empty model and
+  nothing to test. Fixed (read once, boxes left out, part placement used); the gate now stops when the model is empty. Files it concerned: kick girl, Krishna, family-4 mom v8/v9, scarf lady.

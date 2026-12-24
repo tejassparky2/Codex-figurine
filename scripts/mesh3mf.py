@@ -72,6 +72,8 @@ class Mesh3MF:
     face_color_index: np.ndarray | None = None   # (M,) int, into colorgroup
     paint_codes: list[str] | None = None         # (M,) Bambu codes, "" = slot 1
     name: str = ""
+    component_transform: str | None = None       # project files: where the part sits inside its object
+    parent_id: int | None = None                 # project files: the object (build item) it belongs to
 
 
 @dataclass
@@ -79,6 +81,7 @@ class ThreeMF:
     path: Path
     entries: list[str]                       # zip names, in stored order
     meshes: list[Mesh3MF] = field(default_factory=list)
+    modifiers: list[Mesh3MF] = field(default_factory=list)   # strength boxes and blockers: never part of the figure
     colorgroup: list[str] = field(default_factory=list)   # ["#RRGGBBAA", ...]
     basematerials: list[str] = field(default_factory=list)
     build_items: list[dict] = field(default_factory=list)  # {objectid, transform}
@@ -202,6 +205,17 @@ def _parse_mesh_block(obj_attrs: dict, body: bytes) -> Mesh3MF | None:
     )
 
 
+def _modifier_parts(z, entries) -> set[int]:
+    """Part ids that Orca / Bambu does not print as the model (modifier boxes, support blockers), from model_settings.config."""
+    n = next((e for e in entries if e.lower().endswith("model_settings.config")), None)
+    if n is None:
+        return set()
+    tags = re.findall(rb'<part\b([^>]*)>', z.read(n))
+    kinds = [(int(a["id"]), a.get("subtype", "normal_part")) for a in map(_attrs, tags) if "id" in a]
+    normal = {i for i, k in kinds if k == "normal_part"}
+    return {i for i, k in kinds if k != "normal_part"} - normal
+
+
 def read_3mf(path: str | Path) -> ThreeMF:
     path = Path(path)
     with zipfile.ZipFile(path) as z:
@@ -247,13 +261,17 @@ def read_3mf(path: str | Path) -> ThreeMF:
         if not tm.meshes:
             # production extension: mesh lives in 3D/Objects/object_N.model
             tm.is_project = True
-            refs = []
+            refs, place, extra = [], {}, _modifier_parts(z, entries)
             for m in _RE_OBJECT.finditer(root_xml):
+                parent = _attrs(m.group(1)).get("id")
                 for blob in _RE_COMPONENT.findall(m.group(2)):
                     a = _attrs(blob)
                     p = a.get("p:path") or a.get("path")
-                    if p:
+                    if p:           # a print file with a strength box has TWO components in ONE file: read it once
                         refs.append(p.lstrip("/"))
+                        if a.get("objectid"):
+                            place[(p.lstrip("/").lower(), int(a["objectid"]))] = (a.get("transform", _IDENTITY), int(parent) if parent else None)
+            refs = list(dict.fromkeys(refs))
             if not refs:
                 refs = [e for e in model_entries if e != root_entry]
             for ref in refs:
@@ -269,7 +287,12 @@ def read_3mf(path: str | Path) -> ThreeMF:
                         tm.colorgroup = [c.decode() for c in _RE_COLOR.findall(cg.group(2))]
                 for at, body in _objects(sub):
                     mesh = _parse_mesh_block(_attrs(at), body)
-                    if mesh is not None:
+                    if mesh is None:
+                        continue
+                    mesh.component_transform, mesh.parent_id = place.get((ref.lower(), mesh.object_id), (None, None))
+                    if mesh.object_id in extra:   # strength boxes, blockers: not part of the figure
+                        tm.modifiers.append(mesh)
+                    else:
                         tm.meshes.append(mesh)
 
         # Bambu filament palette ------------------------------------------
