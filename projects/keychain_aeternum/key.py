@@ -1,6 +1,7 @@
 """key.py : Aeternum keychain from the customer's picture (owner 2026-12-24 "Make this Keychain quick").  Medallion 40 x 4 mm, red loop, ring 32 / 38 mm.
 Logo traced from the picture: the medallion flattened by its ellipse, 1 unit = radius of the black circle line (16.3 mm).  Text a little taller and gaps at least 0.5 mm, so a 0.4 nozzle prints it.
-Two pieces, no glue: medallion with the loop (the loop's red foot sits like a dovetail INSIDE the silver), and the ring with a hook joint that clicks: twist the ends sideways to open."""
+v2 (owner: "Just make 1 piece ... just need to look same as Keychain in tbat photo"): ONE print, nothing to put together.  The ring is printed already THROUGH the loop and swings: it lies on the plate, only inside the loop
+its underside is 1.4 mm up and bridges over the loop's floor (0.6 mm air).  Hook joint in the ring: twist the ends sideways to open it for keys."""
 import numpy as np, manifold3d as m3, os
 from matplotlib.textpath import TextPath
 from matplotlib.font_manager import FontProperties
@@ -32,20 +33,24 @@ y0, y1 = -.622, -.472; small = [glyph(c, 700, a * U, b * U, y0 * U, y1 * U) for 
 ym = (y0 + y1) / 2; dash = [line((s * .555 * U, ym * U), (s * .68 * U, ym * U), .26) for s in (-1, 1)]
 circle = circ(16.6, n=360) - circ(16.0, n=360); ink = add([logo, *big, *small, *dash, circle])
 # ---- medallion + loop
-R, T, LW, YC, RO, RI = 20.0, 4.0, 9.0, 22.0, 4.0, 2.4                                        # loop: 9 mm wide, 8 mm thick, hole 4.8 mm; its underside is level with the back
+R, T, LW, YC = 20.0, 4.0, 9.0, 22.6                                                          # loop: 9 mm wide; ring centre line at YC inside it
+HY0, HY1, FLOOR, HTOP, WALL = -2.4, 2.6, .8, 5.6, 1.6                                         # hole in the loop: 5.1 x 4.8 mm
 def disc(r, z1, c0=.25, c1=.5): return M.revolve(poly([(0, 0), (r - c0, 0), (r, c0), (r, z1 - c1), (r - c1, z1), (0, z1)]), 360)
 sect = lambda ang, r0, r1, w: poly([(r * np.cos(t), r * np.sin(t)) for r, tt in ((r0, 1), (r1, -1)) for t in np.radians(ang) + tt * np.linspace(w / 2 / 19, -w / 2 / 19, 9)])
 notch = add([sect(a, 17.35, 23, 5.0) for a in (160, 20, -40, -90, -140)]); body = disc(R, T) - ext(notch, 2.4, 9)
-tube = circ(RO, YC, RO) + poly([(YC, 0), (YC + 1.6, 0), (YC + 3.2, 1.3), (YC + 2, 3), (YC, 3)]) + poly([(YC, 0), (17.8, 0), (17.8, 2.8), (YC - 3.2, 6.4), (YC, 6.4)])      # (y, z); flat under the tube, a root on the medallion
+ya, yb = YC + HY0, YC + HY1; ym_ = (ya + yb) / 2; ho = (yb - ya) / 2
+hol2 = (poly([(ya, FLOOR), (yb, FLOOR), (yb, 3.6), (ya, 3.6)]) + CS.circle(1, 96).scale((ho, HTOP - 3.6)).translate((ym_, 3.6))).offset(-.5, RJ).offset(.5, RJ)      # (y, z), arched roof
+tube = (hol2.offset(WALL, RJ) + poly([(ya, 0), (yb, 0), (yb, 2), (ya, 2)]) + poly([(17.6, 0), (ya + .5, 0), (ya + .5, 5.4), (ya - .9, 5.4), (17.6, 2.8)])) ^ poly([(10, 0), (40, 0), (40, 20), (10, 20)])
+tube = tube + poly([(yb, 0), (yb + 1.0, 0), (yb + WALL, .6), (yb + WALL, 3), (yb, 3)])
 X = lambda c, w: M.extrude(c, w).transform(np.array([[0, 0, 1, -w / 2], [1, 0, 0, 0], [0, 1, 0, 0]], float))
-hole = X(circ(RI, YC, RO), LW + 2); loop = X(tube, LW)
-for s_ in (-1, 1): hole += M.cylinder(.8, RI + .7, RI, 64).rotate((0, 90, 0)).translate((-LW / 2, YC, RO)) if s_ < 0 else M.cylinder(.8, RI, RI + .7, 64).rotate((0, 90, 0)).translate((LW / 2 - .8, YC, RO))
-foot = ext(poly([(-2.2, 18.5), (2.2, 18.5), (3.9, 13.6), (-3.9, 13.6)]), .8, 3.2); loopz = M.cube((LW, 14, 9)).translate((-LW / 2, 17.8, 0))
+hole = X(hol2, LW + 2); loop = X(tube, LW)
+foot = ext(poly([(-2.2, 18.5), (2.2, 18.5), (3.9, 13.6), (-3.9, 13.6)]), .8, 3.2); loopz = M.cube((LW, 14, 12)).translate((-LW / 2, 17.8, 0))
 red = ((loop ^ loopz) + foot) - hole; silver = body - red - hole; black = (ext(ink, T - .6, T) + (ext(notch ^ circ(R), 2.0, 2.4) ^ disc(R, T))) - red - hole; silver = silver - black
-# ---- ring: radial 16 .. 19, 2.8 high, hook joint at 62 deg (opens), the same hook without gap at -48 deg (black and red locked)
-R0, R1, HR = 16.0, 19.0, 2.8; RM = 17.5; PLAY = .16
+# ---- ring: radial 16 .. 19, 4.2 high, hook joint at 62 deg (opens), the same hook without gap at -48 deg (black and red locked)
+R0, R1, HR = 16.0, 19.0, 4.2; XB = 7.2; YB = (np.sqrt(R1 ** 2 - XB ** 2) + np.sqrt(R0 ** 2 - XB ** 2)) / 2; YR = YC + YB; ZUP, SUP = 1.4, 5.7;      # the ring is straight for 14 mm at the loop: a curved line sags in the air, a straight one bridges
+RM = 17.5; PLAY = .16
 def hook(z, gap, side):          # region belonging to the part on the +s side (side 1) or the -s side, near a joint; (r - R0, s) -> polygon
-    w = .45 * max(0, 1 - abs(z - HR / 2) / .7); P = [(4.5, -2.6), (.95 + w, -2.6), (.85 + w, -1.2), (1.3 + w, -1.3), (1.3 + w, 1.3), (1.75 + w, 1.2), (1.85 + w, 2.6), (-1.5, 2.6)]
+    w = .45 * max(0, 1 - abs(z - HR / 2) / .9); P = [(4.5, -2.6), (.95 + w, -2.6), (.85 + w, -1.2), (1.3 + w, -1.3), (1.3 + w, 1.3), (1.75 + w, 1.2), (1.85 + w, 2.6), (-1.5, 2.6)]
     far = 14.0; c = poly(P + [(-1.5, far), (4.5, far)]); return c.offset(-gap / 2, m3.JoinType.Miter)
 def bend(c, a0): return CS([np.c_[(R0 + p[:, 0]) * np.cos(np.radians(a0) + p[:, 1] / RM), (R0 + p[:, 0]) * np.sin(np.radians(a0) + p[:, 1] / RM)] for p in dense(c)], NZ)
 def dense(c):
@@ -58,19 +63,32 @@ def dense(c):
 def flip(c): return CS([p[::-1] * (1, -1) for p in c.to_polygons()], NZ)
 A_OPEN, A_FIX = 62.0, -48.0; ringR, ringB = [], []; prof = lambda z: (.25 - z if z < .25 else .45 - (HR - z) if z > HR - .45 else 0)
 for k in range(int(round(HR / .2))):
-    zc = (k + .5) * .2; ch = max(0, prof(zc)); g = .28 * max(0, 1 - abs(zc - HR / 2) / .35); an = circ(R1 - ch - g, n=360) - circ(R0 + ch, n=360)
+    zc = (k + .5) * .2; ch = max(0, prof(zc)); g = .28 * max(0, 1 - abs(zc - HR / 2) / .35); an = circ(R1 - ch - g, n=360) - circ(R0 + ch, n=360); bar = poly([(-XB, -YB - 1.5 + ch + g), (XB, -YB - 1.5 + ch + g), (XB, -YB + 1.5 - ch), (-XB, -YB + 1.5 - ch)])
+    an = ((an - poly([(-XB, -25), (XB, -25), (XB, -8), (-XB, -8)])) + bar.offset(.02)).offset(.6, RJ).offset(-1.2, RJ).offset(.6, RJ)
     mid = poly([(0, 0)] + [(30 * np.cos(t), 30 * np.sin(t)) for t in np.radians(np.linspace(A_FIX + 15, A_OPEN - 15, 40))])                      # plain red part between the joints
     fix = bend(hook(zc, 0, 1), A_FIX)                                                         # red grows from the fixed joint upward in angle
     opn = bend(flip(hook(zc, 0, 1)), A_OPEN)                                                 # and reaches the open joint from below
     redz = add([mid, fix, opn]) ^ an
     # the gap: a band of PLAY along the open joint only
     e = hook(zc, 0, 1); band = bend(flip(e.offset(PLAY / 2, m3.JoinType.Miter) - e.offset(-PLAY / 2, m3.JoinType.Miter)), A_OPEN) ^ bend(poly([(-1, -4), (4, -4), (4, 4), (-1, 4)]), A_OPEN)
-    ringR.append(ext(redz - band, k * .2, (k + 1) * .2)); ringB.append(ext(an - redz - band, k * .2, (k + 1) * .2))
-rr, rb = union(ringR), union(ringB)
+    lift = SUP + max(0, (ZUP - zc)) if zc < ZUP else 0                                            # inside the loop the ring starts at ZUP, 45 degree ends
+    if lift: an = an - poly([(-lift, -25), (lift, -25), (lift, -8), (-lift, -8)])
+    ringR.append(ext((redz ^ an) - band, k * .2, (k + 1) * .2)); ringB.append(ext(an - redz - band, k * .2, (k + 1) * .2))
+rr, rb = union(ringR).translate((0, YR, 0)), union(ringB).translate((0, YR, 0))
 def arr(x): q = x.to_mesh(); return np.array(q.vert_properties[:, :3], float), np.array(q.tri_verts, np.int32)
 if __name__ == "__main__":
     for n, p in (("silver", silver), ("black", black), ("red", red), ("ringred", rr), ("ringblack", rb)): v, f = arr(p); np.savez(f"{H}/w/k_{n}.npz", v=v, f=f); print(n, len(p.decompose()), "pieces", round(p.volume()), "mm3", np.ptp(v, 0).round(2))
-    print("overlap", [round((a ^ b).volume(), 3) for a, b in ((silver, black), (silver, red), (black, red), (rr, rb))], "| ring through the loop: section 3.0 x 2.8, corner to corner", round(np.hypot(3, 2.8) - .4, 1), "hole", 2 * RI)
+    print("overlap", [round((a ^ b).volume(), 3) for a, b in ((silver, black), (silver, red), (black, red), (rr, rb))]); rg = rr + rb; bd = silver + black + red
+    from scipy.spatial import cKDTree                                                         # min_gap() takes minutes on meshes like these
+    near = M.cube((26, 16, 9), False).translate((-13, 16, -.5)); rn, bn = rg ^ near, bd ^ near; pr, pb = (arr(q.refine_to_length(.25))[0] for q in (rn, bn)); pr = pr[abs(pr[:, 0]) < 11]; g_, k_ = cKDTree(pb).query(pr); i_ = g_.argmin()
+    print("ring against the rest: touch", round((rg ^ bd).volume(), 3), "| smallest air", round(float(g_[i_]), 2), "mm at", pr[i_].round(1))
+    ax = np.array([0, YC + .2, 2.9]); big_ = M.cylinder(11, 23, 23, 180); bd2 = bd                    # does the ring swing?  turned about the loop, moved a little if it needs to
+    for a in (15, 30, 45, 60, 90, 120, 150, 175):
+        q = rg.translate(tuple(-ax)).rotate((a, 0, 0)).translate(tuple(ax)); o = []
+        for dy, dz in ((0, 0), (0, .4), (.4, 0), (.4, .4), (-.4, 0), (.8, .4), (.8, 0), (0, .8), (.4, -.4), (-.4, .4), (0, -.4), (.8, .8)):
+            o.append((round((q.translate((0, dy, dz)) ^ bd2).volume(), 2), dy, dz))
+            if o[-1][0] < .02: break
+        print("swing", a, "deg: overlap", *min(o))
     from PIL import Image, ImageDraw
     S = 38; im = Image.new("RGB", (1640, 1640), "#8C979D"); d = ImageDraw.Draw(im)
     for p in sorted(ink.to_polygons(), key=lambda a: -abs(np.sum(a[:, 0] * np.roll(a[:, 1], 1) - a[:, 1] * np.roll(a[:, 0], 1)))): ar = np.sum(p[:, 0] * np.roll(p[:, 1], -1) - p[:, 1] * np.roll(p[:, 0], -1)); d.polygon([(820 + x * S, 820 - y * S) for x, y in p], fill="#0E0E10" if ar > 0 else "#8C979D")
