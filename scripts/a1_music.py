@@ -1,11 +1,12 @@
-"""a1_music.py : a Bambu A1 file that plays a tune with its motors while the head jumps on the long notes (owner 2026-12-25, a reel).
+"""a1_music.py : a Bambu A1 file that plays a tune with its motors while round 1 makes every note with a move of the head and bed (owner 2026-12-25, a reel).
 
     python scripts/a1_music.py jingle_bells OUT.gcode.3mf --shell sliced.gcode.3mf [--video preview.mp4]
 
 Notes use M1006, the command the A1's own start and end jingles use (copied from Bambu's A1 profile, 2026-05-13):
     M1006 A<note> B<time> L<loud>  C<note> D<time> M<loud>  E<note> F<time> N<loud>      time unit 10 ms, note 0 = rest
 Only values the stock jingles use: notes 37-49 on voices C and E, loudness up to 80, voice A off.  Nothing is heated, nothing is
-extruded, the head stays high over the plate.  Moves and notes take turns: no source says they can run together.
+extruded, the head stays high over the plate.  Round 1 = moves only, round 2 = M1006 only (louder, same length and beat: its sound fits
+under the picture of round 1).
 --shell: any file sliced for the A1 with the Bambu CLI (`--export-3mf x.gcode.3mf`); only its wrapper is kept.
 check() refuses the file when a line is not on the short list of allowed commands or a move leaves the safe box."""
 import argparse, hashlib, io, re, subprocess, sys, tempfile, wave, zipfile
@@ -20,9 +21,8 @@ A_ = [(E, 1), (E, 1), (E, 2, "x")] * 2 + [(E, 1), (G, 1), (C, 1.5), (D, .5), (E,
 B_ = [(F, 1), (F, 1), (F, 1.5), (F, .5), (F, 1), (E, 1), (E, 1), (E, .5), (E, .5)]
 SONGS = {"jingle_bells": ("Jingle Bells", A_ + B_ + [(E, 1), (D, 1), (D, 1), (E, 1), (D, 2, "x"), (G, 2, "x")]
                           + A_ + B_ + [(G, 1), (G, 1), (F, 1), (D, 1), (C, 4, "xxx")])}
-XS, YS = (75, 181), (108, 148)          # where the head jumps to (head = X, bed = Y)
-BOX = dict(X=(60, 196), Y=(95, 160))    # check() refuses anything outside
-VX, VY = 24000, 9000                    # mm/min; the stock file moves both at 30000
+V0, ACC = 110., 10000                  # head speed of the lowest note (mm/s) and acceleration; the stock file travels at 500 mm/s
+BOX = dict(X=(30, 226), Y=(78, 178))    # check() refuses anything outside
 
 
 def note(n, units, gap):
@@ -32,23 +32,46 @@ def note(n, units, gap):
     return s
 
 
-def build(song, dance):
-    """-> G-code lines + events [(t0, seconds, kind, value)] for the preview."""
-    out, ev, t, xi, yi = [], [], 0., 0, 0
-    block = []
-    def flush():
-        if block: out.extend(["M1006 S1"] + block + ["M1006 W"]); block.clear()
-    for n, beats, *mv in song:
-        u = round(beats * Q); mv = mv[0] if mv and dance else ""
-        if not mv:
-            block += note(n, u, 4 if beats <= .5 else 6); ev.append((t, (u - 5) / 100, "note", n)); t += u / 100; continue
-        play = u - Q * len(mv); block += note(n, play, 0); ev.append((t, play / 100, "note", n)); t += play / 100; flush()
-        for m in mv:
-            if m == "x": xi ^= 1; out.append(f"G1 X{XS[xi]} F{VX}"); ev.append((t, .24, "x", XS[xi]))
-            else: yi ^= 1; out.append(f"G1 Y{YS[yi]} F{VY}"); ev.append((t, .28, "y", YS[yi]))
-            out.append("M400"); t += Q / 100
-    flush()
-    return out, ev, t
+def tune(song):
+    """The song as one M1006 block, head still (like the stock jingles) -> G-code, events, seconds."""
+    out, ev, t = ["M1006 S1"], [], 0.
+    for n, beats, *_ in song:
+        u = round(beats * Q); out += note(n, u, 4 if beats <= .5 else 6); ev.append((t, (u - 5) / 100, "note", n)); t += u / 100
+    return out + ["M1006 W"], ev, t
+
+
+def dance(song):
+    """The song made by MOVING: a belt motor hums at a pitch that follows its speed, so speed = note (owner 2026-12-25 on file 1: "It's not
+    moving but giving only sound": jumps between M1006 blocks did not show).  Head = the note, bed = the same note an octave lower (half speed).
+    One stroke per note, turning at every note; time per stroke = way / speed + speed / acceleration."""
+    vx = lambda n: V0 * 2 ** (n / 12)
+    way = lambda n, dt: vx(n) * (dt - vx(n) * np.hypot(1, .5) / ACC)             # head travel of one stroke
+    lo, hi = BOX["X"][0] + 1, BOX["X"][1] - 1; notes = [(n, b * Q / 100) for n, b, *_ in song]
+    best = {(x, 0): (0, None, []) for x in range(int(lo) + 1, int(hi), 3)}      # (place, direction) -> cost, state before, strokes
+    steps = [best]
+    for i, (n, dur) in enumerate(notes):                                        # cheapest way through: no stroke split (a split long note sounds
+        nxt = {}                                                                # like two short ones), a turn at every repeated note
+        for (x, d0), (c0, *_r) in best.items():
+            for parts in (1, 2):
+                w = way(n, dur / parts)
+                for d in (-1, 1):
+                    path = [x + d * w, x][:parts]
+                    if not all(lo <= q <= hi for q in path): continue
+                    same = d == d0
+                    if same and i and notes[i - 1][0] == n: continue
+                    c = c0 + same + (parts - 1) * (30 if dur < 1 else 4); k = (round(path[-1], 1), d if parts == 1 else -d)
+                    if k not in nxt or c < nxt[k][0]: nxt[k] = (c, (x, d0), path)
+        if not nxt: sys.exit("the tune does not fit in the box")
+        best = nxt; steps.append(nxt)
+    k = min(best, key=lambda q: best[q][0]); paths = []
+    for st in steps[:0:-1]: paths.insert(0, st[k][2]); k = st[k][1]
+    y_of = lambda x: 128 + (x - 128) / 2                                        # the bed follows at half speed: one octave lower
+    out, ev, t = [f"G1 X{k[0]:.2f} Y{y_of(k[0]):.2f} F9000", "M400 S1"], [], 0.; ev.append((-1, .1, "x", k[0])); ev.append((-1, .1, "y", y_of(k[0])))
+    for (n, dur), path in zip(notes, paths):
+        for q in path:
+            dt = dur / len(path); out.append(f"G1 X{q:.2f} Y{y_of(q):.2f} F{vx(n) * np.hypot(1, .5) * 60:.0f}")
+            ev += [(t, dt * .93, "note", n), (t, dt, "x", q), (t, dt, "y", y_of(q))]; t += dt
+    return out + ["M400"], ev, t
 
 
 START = f"""M104 S0 ; nozzle heater off
@@ -62,20 +85,17 @@ G90
 G28 X ; home the head and the bed (stock command)
 G90
 M220 S100
-M204 S6000
-G1 X{XS[0]} F12000
-G1 Y{YS[0]} F6000
-M400 S1"""
-END = """G1 X128 F12000
+M204 S{ACC}
+G1 X128 F12000
 G1 Y128 F6000
-M400
-M104 S0
+M400 S1"""
+END = """M104 S0
 M140 S0
 M106 S0
 M18 X Y Z"""
 
 ALLOW = [r"M104 S0", r"M140 S0", r"M106 S0", r"M17 X0\.65 Y1\.2 Z0\.6", r"M960 S5 P1", r"G9[01]", r"G380 S2 Z40 F1200", r"G28 X", r"M220 S100",
-         r"M204 S6000", r"G1 X\d+ F\d+", r"G1 Y\d+ F\d+", r"M400( S1)?", r"M18 X Y Z", r"M73 (P\d+ R\d+|L1)", r"M1006 [SW]1?",
+         r"M204 S10000", r"G1( [XY][\d.]+){1,2} F\d+", r"M400( S1)?", r"M18 X Y Z", r"M73 (P\d+ R\d+|L1)", r"M1006 [SW]1?",
          r"M1006 A0 B\d+ L100 C\d+ D\d+ M[68]0 E\d+ F\d+ N[68]0"]
 
 
@@ -90,9 +110,9 @@ def check(lines):
         if s == "G28 X": homed = True
         if s == "M1006 S1": bad += [f"{i}: tune opened twice"] * mode; mode = True
         if s == "M1006 W": bad += [f"{i}: tune closed twice"] * (not mode); mode = False
-        for ax, v, f in re.findall(r"^G1 ([XY])(\d+) F(\d+)", s):
-            lo, hi = BOX[ax]
-            if rel or not homed or mode or not lo <= int(v) <= hi or int(f) > 24000: bad.append(f"{i}: unsafe move {s}")
+        if s.startswith("G1"):
+            ok = all(BOX[ax][0] <= float(v) <= BOX[ax][1] for ax, v in re.findall(r"([XY])([\d.]+)", s))
+            if rel or not homed or mode or not ok or int(s.split("F")[1]) > 24000: bad.append(f"{i}: unsafe move {s}")
         for b, c, d, e, f in re.findall(r"B(\d+) L100 C(\d+) D(\d+) M\d+ E(\d+) F(\d+)", s):
             if not mode or not (int(c) == int(e) and (int(c) == 0 or 37 <= int(c) <= 49) and b == d == f and int(b) >= 4): bad.append(f"{i}: note {s}")
     return bad + ["tune left open"] * mode
@@ -100,12 +120,11 @@ def check(lines):
 
 def sound(ev, total, sr=22050):
     """How it goes, two octaves above the note numbers so a phone speaker can play it: not the printer's own tone."""
-    y = np.zeros(int((total + .5) * sr), np.float32); rng = np.random.default_rng(0)
+    y = np.zeros(int((total + .5) * sr), np.float32)
     for t0, dur, k, v in ev:
-        n = int(dur * sr); t = np.arange(n) / sr; env = np.minimum(1, np.minimum(t / .006, (dur - t) / .012)).clip(0)
-        if k == "note": f = 440 * 2 ** ((TONIC + v + 24 - 69) / 12); w = sum(np.sin(2 * np.pi * f * h * t) / h for h in (1, 3, 5)) * .28
-        else: w = np.convolve(rng.standard_normal(n), np.ones(12) / 12, "same") * .22 * np.sin(np.pi * t / dur)
-        i = int(t0 * sr); y[i:i + n] += (w * env)[: len(y) - i]
+        if k != "note": continue
+        n = int(dur * sr); t = np.arange(n) / sr; env = np.minimum(1, np.minimum(t / .006, (dur - t) / .012)).clip(0); f = 440 * 2 ** ((TONIC + v + 24 - 69) / 12)
+        i = int(t0 * sr); y[i:i + n] += (sum(np.sin(2 * np.pi * f * h * t) / h for h in (1, 3, 5)) * .28 * env)[: len(y) - i]
     return y, sr
 
 
@@ -122,7 +141,7 @@ def video(ev, total, title, dst, W=540, H=960, fps=25):
             u = min(1, (t - t0) / d); v += (val - v) * (u * u * (3 - 2 * u))
         return v
     for i in range(int((total + .4) * fps)):
-        t = i / fps; x, yb = at("x", t, XS[0]), at("y", t, YS[0]); on = next((v for t0, d, k, v in ev if k == "note" and t0 <= t < t0 + d), None)
+        t = i / fps; x, yb = at("x", t, 128), at("y", t, 128); on = next((v for t0, d, k, v in ev if k == "note" and t0 <= t < t0 + d), None)
         im = Image.new("RGB", (W, H), (24, 28, 36)); dr = ImageDraw.Draw(im); X = 70 + x / 256 * 400; dy = (yb - 128) * 1.6
         dr.text((W / 2, 90), title, font=big, fill=(255, 255, 255), anchor="mm"); dr.text((W / 2, 135), "preview: the printer's own tone will differ", font=small, fill=(150, 160, 175), anchor="mm")
         dr.polygon([(90, 700 + dy), (450, 700 + dy), (500, 790 + dy), (40, 790 + dy)], fill=(70, 74, 84))
@@ -139,9 +158,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("song", choices=SONGS); ap.add_argument("out", type=Path); ap.add_argument("--shell", type=Path, required=True); ap.add_argument("--video", type=Path)
     a = ap.parse_args(); title, song = SONGS[a.song]
-    g1, e1, t1 = build(song, True); g2, e2, t2 = build(song, False); gap = 1.0; total = t1 + gap + t2; mins = 1
-    body = ["M73 P0 R1", "M73 L1", *START.splitlines(), "; round 1: the head jumps on the long notes", *g1, "M73 P50 R1", "M400 S1",
-            "; round 2: the tune alone, in one block", *g2, "M400", *END.splitlines(), "M73 P100 R0"]
+    g1, e1, t1 = dance(song); g2, e2, t2 = tune(song); gap = 1.0; total = t1 + gap + t2; mins = 1
+    body = ["M73 P0 R1", "M73 L1", *START.splitlines(), "; round 1: every note is a move of the head and the bed", *g1, "M73 P50 R1", "M400 S1",
+            "; round 2: the tune alone, head still", *g2, "M400 S1", *END.splitlines(), "M73 P100 R0"]
     bad = check(body)
     if bad: sys.exit("REFUSED:\n" + "\n".join(bad))
     zi = zipfile.ZipFile(a.shell); old = zi.read("Metadata/plate_1.gcode").decode("utf8")
@@ -171,7 +190,7 @@ def main():
                 s = re.sub(r'key="prediction" value="\d+"', f'key="prediction" value="{secs}"', s); s = re.sub(r'key="weight" value="[\d.]+"', 'key="weight" value="0.01"', s)
                 s = re.sub(r'used_m="[\d.]+" used_g="[\d.]+"', 'used_m="0.01" used_g="0.01"', s); s = re.sub(r"\s*<(warning|object) [^>]*/>", "", s); b = s.encode("utf8")
             zo.writestr(it, b)
-    print(f"{a.out.name}: {title}, tune {t1:.1f} s with jumps + {t2:.1f} s alone, about {secs} s with homing; {sum(l.startswith('G1') for l in body)} moves, {sum(' C' in l and 'M1006' in l and ' C0 ' not in l for l in body)} notes; check PASS")
+    print(f"{a.out.name}: {title}, tune {t1:.1f} s by moving + {t2:.1f} s alone, about {secs} s with homing; {sum(l.startswith('G1') for l in body)} moves, {sum(' C' in l and 'M1006' in l and ' C0 ' not in l for l in body)} notes; check PASS")
     if a.video: video(e1 + [(t + t1 + gap, *r) for t, *r in e2], total, title, a.video)
 
 
