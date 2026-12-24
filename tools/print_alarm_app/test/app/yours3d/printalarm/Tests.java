@@ -446,10 +446,11 @@ public class Tests {
         try { FeedPlan.read("{\"prints\":5}"); throw new AssertionError("FAILED: no print list accepted"); }
         catch (Json.Bad e) { passed++; }
 
-        // pause 1 continued, pause 2 sure, pause 3 only a guess, finish not sure: only pause 2
+        // pause 1 continued, pause 2 sure, pause 3 only a guess, finish not sure: v3.18 all are set, the guesses marked
         List<AlarmBook.Entry> a = feedAlarms(feedJson("printing", pause(1, NOW - HOUR, true, NOW - 50 * MIN) + "," + pause(2, NOW + HOUR, true, null)
                 + "," + pause(3, NOW + 3 * HOUR, false, null), "{\"at\":" + (NOW + 5 * HOUR) + ",\"sure\":false}"), none);
-        eq(1, a.size(), "only the sure pause gets an alarm");
+        eq(3, a.size(), "v3.18: every pause to come and the finish get an alarm");
+        ok(a.get(1).id.equals("saint/figure/3") && a.get(1).at == NOW + 3 * HOUR && a.get(2).isEnd() && a.get(2).at == NOW + 5 * HOUR, "at the website's times");
         eq("saint/figure/2", a.get(0).id, "pause keeps its number");
         eq(NOW + HOUR, a.get(0).at, "at the feed's time");
         ok(a.get(0).text.contains("Yellow") && a.get(0).text.contains("White") && a.get(0).text.contains("200"), "colours and layer: " + a.get(0).text);
@@ -468,7 +469,9 @@ public class Tests {
         eq(NOW + FeedPlan.RING_NOW_MS, a.get(0).at, "paused: rings now");
         eq(0, feedAlarms(early, Collections.singleton("saint/figure/2")).size(), "paused, already rang: not again");
         eq(NOW + FeedPlan.RING_NOW_MS, feedAlarms(feedJson("printing", pause(2, NOW - 30_000, true, null), "null"), none).get(0).at, "v3.8: its time just came and the printer is not behind: rings now");
-        eq(0, feedAlarms(feedJson(null, pause(1, NOW + HOUR, false, null), "null"), none).size(), "only guesses: nothing");
+        eq(NOW + HOUR, feedAlarms(feedJson(null, pause(1, NOW + HOUR, false, null), "null"), none).get(0).at, "v3.18: only a guess: set too");
+        eq(NOW + FeedPlan.GUESS_HOLD_MS, feedAlarms(feedJson("paused", pause(3, NOW - HOUR, false, null), "null"), none).get(0).at, "a guess in the past waits for the pause before it");
+        eq(0, feedAlarms(feedJson("printing", pause(3, NOW + HOUR, false, null), "null"), Collections.singleton("saint/figure/3")).size(), "a guess that rang: not again");
 
         // odd prints are left out, the rest kept
         eq(1, FeedPlan.read("{\"prints\":[{\"id\":\"../x\"},5," + feedJson("printing", "", "null").substring(feedJson("printing", "", "null").indexOf("[{") + 1)).size(), "bad ids skipped");
@@ -603,12 +606,12 @@ public class Tests {
         eq(5 * MIN, FeedPlan.retry(6, false), "still bad: every 5 min");
         eq(3 * MIN, FeedPlan.retry(1, true), "saving battery: again in 3 min");
         eq(10 * MIN, FeedPlan.retry(4, true), "saving battery, still bad: every 10 min");
-        ok(!FeedPlan.warn(0, 0, NOW), "website fine: no warning");
-        ok(!FeedPlan.warn(NOW - 14 * MIN, 0, NOW), "bad for 14 min: not yet");
-        ok(FeedPlan.warn(NOW - 15 * MIN, 0, NOW), "bad for 15 min: warn");
-        ok(!FeedPlan.warn(NOW - HOUR, NOW - 40 * MIN, NOW), "warned 40 min ago: quiet");
-        ok(FeedPlan.warn(NOW - 4 * HOUR, NOW - 3 * HOUR, NOW), "still bad 3 h later: once more");
-        ok(FeedPlan.warn(NOW - 20 * MIN, NOW - HOUR, NOW), "lost again after it came back: a new warning");
+        ok(!FeedPlan.warn(0, 0, NOW, false), "website fine: no warning");
+        ok(!FeedPlan.warn(NOW - 14 * MIN, 0, NOW, false), "bad for 14 min: not yet");
+        ok(FeedPlan.warn(NOW - 15 * MIN, 0, NOW, false), "bad for 15 min: warn");
+        ok(!FeedPlan.warn(NOW - HOUR, NOW - 40 * MIN, NOW, false), "warned 40 min ago: quiet");
+        ok(FeedPlan.warn(NOW - 4 * HOUR, NOW - 3 * HOUR, NOW, false), "still bad 3 h later: once more");
+        ok(FeedPlan.warn(NOW - 20 * MIN, NOW - HOUR, NOW, false), "lost again after it came back: a new warning");
         eq(FeedPlan.WHY_NAME, FeedPlan.why(new java.net.UnknownHostException("x")), "why: name");
         eq(FeedPlan.WHY_TIMEOUT, FeedPlan.why(new java.net.SocketTimeoutException("x")), "why: timeout");
         eq(FeedPlan.WHY_CONNECT, FeedPlan.why(new java.net.ConnectException("x")), "why: refused");
@@ -617,6 +620,55 @@ public class Tests {
         ok(FeedPlan.held(NOW - 6 * HOUR, NOW, NOW - 48 * HOUR), "phone up for 2 days, look 6 h late: the app was stopped");
         ok(!FeedPlan.held(NOW - 6 * HOUR, NOW, NOW - MIN), "phone just restarted: it was off");
         ok(!FeedPlan.held(NOW - 10 * MIN, NOW, NOW - 48 * HOUR), "10 min late: normal");
+
+        ok(FeedPlan.warn(NOW - MIN, 0, NOW, true), "v3.18: internet off: told at once");
+        ok(!FeedPlan.warn(NOW - 9 * HOUR, NOW - 8 * HOUR, NOW, true), "internet off all night: told only once");
+
+        // v3.18: a night with the internet off: everything was set before, the app never hears from the website again
+        java.util.function.Supplier<AlarmBook> evening = () -> {
+            AlarmBook n = new AlarmBook();
+            try {
+                String j = feedJson("printing", pause(1, NOW + HOUR, true, null) + "," + pause(2, NOW + 3 * HOUR, false, null)
+                        + "," + pause(3, NOW + 5 * HOUR, false, null), "{\"at\":" + (NOW + 8 * HOUR) + ",\"sure\":false}");
+                List<AlarmBook.Entry> all = feedAlarms(j, Collections.<String>emptySet());
+                FeedPlan.guesses(FeedPlan.read(j).get(0), all);
+                n.follow("saint/figure", all, Collections.<String>emptySet(), true, NOW);
+            } catch (Json.Bad e) { throw new AssertionError(e); }
+            return AlarmBook.load(n.save()); // as after a restart
+        };
+        String S = "saint/figure/";
+        AlarmBook n = evening.get();
+        ok(n.coming().size() == 4 && !n.get(S + 1).guess && n.get(S + 2).guess && n.get(S + "done").guess, "4 alarms set, the guesses kept as guesses");
+        ok(n.fired(S + 1, NOW + HOUR) == n.get(S + 1), "offline: pause 1 rings");
+        n.swapped(S + 1, NOW + HOUR + 20 * MIN);
+        eq(NOW + 3 * HOUR + 20 * MIN, n.get(S + 2).at, "offline: Stop after 20 min moves pause 2 by 20 min");
+        eq(NOW + 8 * HOUR + 20 * MIN, n.get(S + "done").at, "and the finish");
+        ok(n.fired(S + 2, NOW + 3 * HOUR + 20 * MIN) == n.get(S + 2), "offline: pause 2 rings");
+        n.swapped(S + 2, NOW + 3 * HOUR + 25 * MIN);
+        ok(n.fired(S + 3, NOW + 5 * HOUR + 25 * MIN) == n.get(S + 3), "offline: pause 3 rings");
+        n.swapped(S + 3, NOW + 5 * HOUR + 30 * MIN);
+        ok(n.fired(S + "done", n.get(S + "done").at) == n.get(S + "done"), "offline: the finish rings");
+        // he sleeps through pause 1: pause 2's colours must not ring while the printer still waits at pause 1
+        n = evening.get();
+        long t = NOW + HOUR;
+        for (int i = 0; i < AlarmBook.MAX_RINGS; i++) { ok(n.fired(S + 1, t) != null, "pause 1 ring " + (i + 1)); n.ringEnded(S + 1); t += 10 * MIN; }
+        ok(n.get(S + 1).waiting, "nobody answered: missed");
+        AlarmBook.Entry again = n.fired(S + 2, NOW + 3 * HOUR);
+        ok(again == n.get(S + 1) && !again.waiting && again.next > NOW + 3 * HOUR, "at pause 2's time pause 1 rings again");
+        eq(NOW + 3 * HOUR + AlarmBook.ASK_AGAIN_MS, n.get(S + 2).next, "pause 2 waits");
+        n.swapped(S + 1, NOW + 3 * HOUR + 5 * MIN);
+        eq(NOW + 5 * HOUR + 5 * MIN, n.get(S + 2).at, "his Stop moves pause 2 by the whole wait");
+        eq(NOW + 5 * HOUR + 5 * MIN, n.get(S + 2).next, "and it rings then");
+        n = evening.get();
+        n.fired(S + 1, NOW + HOUR); n.snooze(S + 1, NOW + 3 * HOUR - MIN);
+        ok(n.fired(S + 2, NOW + 3 * HOUR) == null && n.get(S + 1).next > 0, "pause 1 snoozed: only pause 1 rings on");
+        // online: a moved guess does not close the pause that waits
+        n = evening.get();
+        n.fired(S + 1, NOW + HOUR); n.later(S + 1);
+        AlarmBook.Entry g = alarm(S + 2, NOW + 4 * HOUR, "Yellow to White"); g.guess = true;
+        n.follow("saint/figure", Collections.singletonList(g), Collections.singleton(S + 1), true, NOW + 2 * HOUR);
+        ok(n.get(S + 1) != null && n.get(S + 1).waiting && n.get(S + 2).at == NOW + 4 * HOUR, "the waiting pause stays when a guess moves");
+        ok(AlarmBook.load("A\tx/y/1\t5\t5\t0\t0\t1\ttext\tjob\tRed\t1\tBlue\t2\t3\t0\n").get("x/y/1") != null, "alarms saved by 3.17 are read");
 
         // the live key from a link
         LinkParser.Link k = good("yours3dalarm://plan?id=saint/figure&p1=" + (NOW + HOUR) + "|Red|Black|10&site=yours3dindia.com&key=abcdefghijklmnop1234&live=ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcd");

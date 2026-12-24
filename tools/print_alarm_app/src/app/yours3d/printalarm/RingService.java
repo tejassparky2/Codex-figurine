@@ -45,6 +45,7 @@ public class RingService extends Service {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private MediaPlayer player;
+    private Through through; // v3.18: rings through Do not disturb
     private Voice voice;
     private PowerManager.WakeLock awake;
     private AudioFocusRequest focus;
@@ -167,7 +168,7 @@ public class RingService extends Service {
         AudioManager am = getSystemService(AudioManager.class); // v3.17: so he can see later whether it could be heard
         Diary.add(this, "Ringing: " + ringing.get(ringing.size() - 1).text + " Alarm volume " + am.getStreamVolume(AudioManager.STREAM_ALARM) + " of "
                 + am.getStreamMaxVolume(AudioManager.STREAM_ALARM) + (player == null ? ", NO SOUND" : "")
-                + (Checks.muted(this) ? ", but Do not disturb BLOCKS alarm sounds" : ""));
+                + (Checks.muted(this) ? ". Do not disturb blocks alarm sounds" : ""));
         volume();
         if (voice == null && Ui.voice(this)) voice = new Voice(this, ALARM_SOUND, this::volume);
         handler.removeCallbacksAndMessages(TALK);
@@ -189,7 +190,8 @@ public class RingService extends Service {
     private void talk() {
         if (voice == null || ringing.isEmpty()) return;
         Swap s = ringing.get(0).swap;
-        if (!inCall()) voice.say(s.hasColours() ? s.spoken() : ringing.get(0).text);
+        // through Do not disturb: no voice, it would be muted and only turn the ring down
+        if (!inCall() && (through == null || !through.on())) voice.say(s.hasColours() ? s.spoken() : ringing.get(0).text);
         handler.postAtTime(this::talk, TALK, SystemClock.uptimeMillis() + TALK_EVERY_MS);
     }
 
@@ -202,17 +204,28 @@ public class RingService extends Service {
             volumeBefore = now;
             volumeSet = loud;
         } catch (SecurityException doNotDisturb) {
-            // "total silence" is on; the app screen warns about it
+            // "total silence" is on: Through rings it anyway
         }
     }
 
     /** Quiet in a phone call (it is at his ear) and while the voice speaks. */
     private void volume() {
         if (player == null) return;
+        through();
         float v = inCall() ? 0.1f : voice != null && voice.speaking() ? 0.12f : 1f;
         player.setVolume(v, v);
         handler.removeCallbacksAndMessages(VOLUME);
         handler.postAtTime(this::volume, VOLUME, SystemClock.uptimeMillis() + 1_000);
+    }
+
+    /** v3.18: looked at every second, so it also helps when Do not disturb starts while it rings. */
+    private void through() {
+        boolean need = Through.needed(this);
+        if (through == null) through = new Through(this);
+        if (need && !through.on()) {
+            boolean ok = through.start(Ui.sound(this), true, null);
+            Diary.add(this, ok ? "Rings through Do not disturb as call sound, volume " + through.volume() : "NO SOUND: Android gave no way through Do not disturb");
+        } else if (!need && through.on()) through.stop();
     }
 
     private boolean inCall() {
@@ -242,6 +255,7 @@ public class RingService extends Service {
         handler.removeCallbacksAndMessages(null);
         if (voice != null) { voice.close(); voice = null; }
         if (player != null) { player.release(); player = null; }
+        if (through != null) through.stop();
         Vibrator v = getSystemService(Vibrator.class);
         if (v != null) v.cancel();
         AudioManager audio = getSystemService(AudioManager.class);

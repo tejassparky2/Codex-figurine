@@ -167,12 +167,20 @@
     <string name="channel_lost">Pauses may be missed</string>
     <string name="lost_title">Pause alarms may not ring</string>
     <string name="lost_text">Print alarm cannot reach the website: %1$s. The pauses of a new print will not ring until it works.</string>
-    <string name="muted_text">Do not disturb is on and blocks alarm sounds. Let alarms through, or you will not hear a pause.</string>
     <string name="p_silent">Do not disturb blocks alarms</string>
-    <string name="p_silent_why">It is on now and lets no alarm sound through. Open it and allow Alarms.</string>
-    <string name="p_silent_was">It let no alarm sound through, last seen %1$s. Open it and allow Alarms, for your sleep mode too.</string>
+    <string name="p_silent_why">It is on now and lets no alarm sound through. Print alarm rings through it as call sound, but the full-screen alarm may not open. To get that too, open it and allow Alarms.</string>
+    <string name="p_silent_was">It let no alarm sound through, last seen %1$s. Print alarm rings through it as call sound, but the full-screen alarm may not open. To get that too, open it and allow Alarms.</string>
     <string name="p_held">The phone stopped this app</string>
     <string name="p_held_why">From %1$s to %2$s nothing could ring. This happens when the Work apps switch is off or the phone puts the app to sleep. Keep Work apps on, and set Battery to Unrestricted.</string>
     <string name="diary_title">What the app did</string>
     <string name="diary_about">The newest first. If an alarm was missed, send a screenshot of this.</string>
+    <!-- v3.18 -->
+    <string name="feed_set">Website not reached: %1$s. The %2$d alarms below are set and ring anyway.</string>
+    <string name="off_text">The internet is off and no print alarm is set. If something is printing, turn it on once and open Print alarm, so its pauses get set.</string>
+    <string name="channel_ready">A new print\'s alarms are set</string>
+    <plurals name="ready_title">
+        <item quantity="one">%1$d alarm is set</item>
+        <item quantity="other">%1$d alarms are set</item>
+    </plurals>
+    <string name="ready_text">%1$s. They ring with the internet off too.</string>
 </resources>

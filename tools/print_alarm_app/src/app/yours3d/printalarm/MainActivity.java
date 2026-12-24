@@ -160,7 +160,7 @@ public class MainActivity extends Activity {
         for (AlarmBook.Entry e : coming) {
             View row = getLayoutInflater().inflate(R.layout.row_alarm, box, false);
             ((ThreadView) row.findViewById(R.id.thread)).swap(e.swap, e.isEnd());
-            Ui.text(row, R.id.time, When.clock(this, e.at));
+            Ui.text(row, R.id.time, (e.guess ? "~" : "") + When.clock(this, e.at)); // v3.18: ~ = moves with the pause before it
             Ui.text(row, R.id.text, what(e.swap, e.text));
             row.setOnClickListener(v -> sheet(e.id));
             box.addView(row);
@@ -202,12 +202,13 @@ public class MainActivity extends Activity {
         }
         info.setText(where.isEmpty() ? p.name : getString(R.string.info_join, p.name, where));
         List<String> lines = new java.util.ArrayList<>();
+        AlarmBook set = Alarms.book(this); // v3.18: what has its own alarm is in the list above
         for (FeedPlan.Pause a : p.pauses) {
-            if (a.continued || (p.id + "/" + a.n).equals(next.id) || a.at < next.at - 60_000) continue;
+            if (a.continued || set.get(p.id + "/" + a.n) != null || a.at < next.at - 60_000) continue;
             String t = (a.sure ? "" : "~") + When.clock(this, a.at);
             lines.add(a.layer > 0 ? getString(R.string.then_pause_layer, t, a.out, a.in, a.layer) : getString(R.string.then_pause, t, a.out, a.in));
         }
-        if (p.finishAt > 0 && !next.isEnd()) lines.add(getString(R.string.then_end, (p.finishSure ? "" : "~") + When.clock(this, p.finishAt)));
+        if (p.finishAt > 0 && set.get(p.id + AlarmBook.END) == null) lines.add(getString(R.string.then_end, (p.finishSure ? "" : "~") + When.clock(this, p.finishAt)));
         if (lines.isEmpty()) return;
         Ui.show(then, true);
         TextView title = new TextView(this, null, 0, R.style.Strong);

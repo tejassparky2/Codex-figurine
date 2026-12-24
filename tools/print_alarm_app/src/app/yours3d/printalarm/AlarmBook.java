@@ -24,6 +24,7 @@ final class AlarmBook {
     static final long RING_MS = 5 * 60_000L;
     static final long SNOOZE_MS = 5 * 60_000L;
     static final int MAX_RINGS = 6;
+    static final long ASK_AGAIN_MS = 2 * 60 * 60_000L; // v3.18: a pause he slept through rings again after this
     static final long LATE_LIMIT_MS = 12 * 60 * 60_000L;
     static final long LATE_DELAY_MS = 3_000L;
     static final long EARLY_OK_MS = 5_000L;
@@ -43,6 +44,7 @@ final class AlarmBook {
         int rings;
         boolean waiting;    // stopped or missed: the printer stands still until he says it prints again
         boolean later;      // he pressed Later: out, swaps (or takes the print off) when he is back
+        boolean guess;      // v3.18: from the live feed, before the pause in front of it is over: the time moves with that wait
 
         Entry(String id, long at, String text, Swap swap, long since) {
             this.id = id; this.at = at; this.text = Swap.plain(text); this.swap = swap; this.since = since; this.next = at;
@@ -104,8 +106,8 @@ final class AlarmBook {
 
     /** New alarm; the same id replaces the old one. Returns the old one if it was still to come, else null. */
     Entry set(Entry e, long now) {
-        // a new time for this print means that it prints again
-        for (Entry w : waiting()) if (w.group().equals(e.group()) && w.at < e.at) close(w, now);
+        // a new time for this print means that it prints again (not when it is only a guess)
+        if (!e.guess) for (Entry w : waiting()) if (w.group().equals(e.group()) && w.at < e.at) close(w, now);
         Entry old = entries.put(e.id, e);
         if (old != null && old.waiting) return null;
         if (old != null) e.since = Math.min(old.since, e.since);
@@ -146,7 +148,7 @@ final class AlarmBook {
             boolean ringNow = e.at <= now + FeedPlan.RING_NOW_MS + 1_000;
             if (old != null && ringNow && old.at <= e.at) continue; // already due: "ring now" must not push it on
             if (old != null && !moveExisting && !ringNow) continue;
-            if (old != null && old.at == e.at && old.text.equals(e.text)) continue;
+            if (old != null && old.at == e.at && old.guess == e.guess && old.text.equals(e.text)) continue;
             set(e, now);
             ch.set.add(e);
         }
@@ -191,11 +193,34 @@ final class AlarmBook {
     Entry fired(String id, long now) {
         Entry e = entries.get(id);
         if (e == null || e.next == 0 || e.next - now > EARLY_OK_MS) return null;
+        if (e.guess && e.rings == 0) { // v3.18: the pause in front of it was never answered: that swap comes first
+            Entry open = before(e);
+            if (open != null) {
+                e.next = now + ASK_AGAIN_MS;
+                if (!open.waiting) return null; // it still rings, or is snoozed
+                open.waiting = open.later = false;
+                open.rings = 1;
+                open.next = now + RING_MS + SNOOZE_MS;
+                return open;
+            }
+        }
         if (e.rings == 0) for (Entry w : waiting()) if (w.group().equals(e.group()) && w.at < e.at) close(w, w.at); // it ran on
         e.rings++;
         e.next = e.rings < MAX_RINGS ? now + RING_MS + SNOOZE_MS : 0;
         return e;
     }
+
+    /** The first pause of this print before e that is not over, or null. */
+    private Entry before(Entry e) {
+        Entry first = null;
+        for (Entry x : entries.values()) {
+            if (x != e && !x.isEnd() && x.group().equals(e.group()) && x.at < e.at && (first == null || x.at < first.at)) first = x;
+        }
+        return first;
+    }
+
+    /** v3.18: does a pause before this one still wait for him? Then its own time cannot be right yet. */
+    boolean blocked(Entry e) { return e.guess && before(e) != null; }
 
     /** The owner pressed Snooze: he is there, so the count starts again. */
     Entry snooze(String id, long now) {
@@ -330,7 +355,7 @@ final class AlarmBook {
     String save() {
         StringBuilder b = new StringBuilder();
         for (Entry e : entries.values()) {
-            line(b, "A", e.id, e.at, e.next, e.rings, e.waiting ? 1 : 0, e.since, e.text, e.swap, e.later ? 1 : 0);
+            line(b, "A", e.id, e.at, e.next, e.rings, e.waiting ? 1 : 0, e.since, e.text, e.swap, e.later ? 1 : 0, e.guess ? 1 : 0);
         }
         for (Done d : history) line(b, "H", d.at, d.resumed, d.text, d.swap);
         return b.toString();
@@ -355,12 +380,13 @@ final class AlarmBook {
         for (String line : saved.split("\n")) {
             String[] f = line.split("\t", -1);
             try {
-                if ((f.length == 14 || f.length == 15) && f[0].equals("A")) { // 15: v3.3 and later, with "later"
+                if (f.length >= 14 && f.length <= 16 && f[0].equals("A")) { // 15: v3.3 and later, with "later"; 16: v3.18, with "guess"
                     Entry e = new Entry(f[1], Long.parseLong(f[2]), f[7], swap(f, 8), Long.parseLong(f[6]));
                     e.next = Long.parseLong(f[3]);
                     e.rings = Integer.parseInt(f[4]);
                     e.waiting = f[5].equals("1");
-                    e.later = f.length == 15 && f[14].equals("1");
+                    e.later = f.length >= 15 && f[14].equals("1");
+                    e.guess = f.length == 16 && f[15].equals("1");
                     book.entries.put(e.id, e);
                 } else if (f.length == 10 && f[0].equals("H")) {
                     book.history.add(new Done(Long.parseLong(f[1]), Long.parseLong(f[2]), f[3], swap(f, 4)));

@@ -264,3 +264,17 @@ power saving alone did not block the app).
   after 2 min -> warning after 16 min -> none 5 min later -> gone when back; total silence noticed and shown after it was off; test alarm rang and was logged.
 - Not tested on a phone: "The phone stopped this app" (PC checks only), a "priority" Do not disturb without alarms (the pretend phone would not
   take that rule), his Samsung.
+
+## v3.18 (owner 2026-12-24: "Dnd should be bypassed" by this app; "if I [sleep] by turning internet off on night atlest it should run already set alarm rather then deleting them")
+- He turns the internet OFF to sleep. No version deleted set alarms then, but up to 3.17 only the NEXT pause was set (later pauses and the finish
+  waited for the website). Now a print's pauses and finish are ALL set at the first look. "~" = moves with the wait at the pause before it (`Entry.guess`).
+- Internet off: they ring by their time; his Stop moves the later ones by the wait. A pause he slept through (6 rings) rings AGAIN at the next pause's
+  time (never the next colours while the printer still waits at the old pause), then every 2 h until he answers.
+- Quiet note "4 alarms are set ... with the internet off too" when a new print is set. Internet off with none set: told once, normal notification
+  sound, not at alarm volume. A website that fails while the phone HAS internet: loud after 15 min as in 3.17.
+- Do not disturb (`Through.java`): blocked alarm sound -> the same alarm also plays as CALL sound (Android never mutes that usage) on the
+  loudspeaker, call volume at full and put back after; vibration too. Not during a real call. The work side cannot get Android's own "Do not disturb access".
+- Tested: 350 checks on the PC, lint clean, APK checks PASS. Pretend phone, total silence: `dumpsys audio` shows the alarm player muted
+  (opPlayAudio) and the call-sound player started, not muted, on the speaker; stops with Stop, call volume back. Internet off + total silence + clock
+  moved to pause 2: it rang. Limit: with the screen off the full-screen alarm did NOT open in total silence; he opens Print alarm to press Stop.
+- Not tested: his Samsung (its sleep mode, the loudness of the call sound).

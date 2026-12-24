@@ -231,11 +231,10 @@ final class Alarms {
 
     static synchronized AlarmBook.Entry fired(Context c, String id) {
         AlarmBook b = book(c);
-        AlarmBook.Entry e = b.fired(id, System.currentTimeMillis());
-        if (e != null) {
-            if (e.next > 0) clock(c, e);
-            save(c, b);
-        }
+        AlarmBook.Entry e = b.fired(id, System.currentTimeMillis()), due = b.get(id);
+        if (e != null && e.next > 0) clock(c, e);
+        if (due != null && due != e && due.next > System.currentTimeMillis()) clock(c, due); // v3.18: put off
+        save(c, b);
         return e;
     }
 
@@ -293,8 +292,9 @@ final class Alarms {
 
     /** At the heads-up time: the pause still comes in about 5 minutes? (moved, stopped or removed: nothing) */
     static synchronized AlarmBook.Entry soonDue(Context c, String id) {
-        AlarmBook.Entry e = book(c).get(id);
-        if (e == null || e.isEnd() || e.ringsAgain() || e.waiting || e.later) return null;
+        AlarmBook b = book(c);
+        AlarmBook.Entry e = b.get(id);
+        if (e == null || e.isEnd() || e.ringsAgain() || e.waiting || e.later || b.blocked(e)) return null;
         long left = e.next - System.currentTimeMillis();
         return left > 0 && left <= SOON + 60_000 ? e : null;
     }

@@ -16,10 +16,11 @@ import java.util.regex.Pattern;
  *
  * Each print becomes the same plan link the website's button gives, so every time, name and number goes
  * through LinkParser's checks. Rules:
- *  - a pause that was continued, or whose time is only a guess (sure=false: an earlier pause still waits),
- *    gets no alarm: it must never ring before the real pause (owner: "rang 9 min early");
+ *  - a pause that was continued gets no alarm;
  *  - the printer stopped (live.status paused) at its next pause before the alarm: ring now, once;
- *  - the finish only when its time is sure.
+ *  - v3.18 (owner 2026-12-24, internet off at night: "atlest it should run already set alarm"): the later pauses and
+ *    the finish are set too, marked as a guess, so they ring with no internet; with internet the feed moves them, and
+ *    a guess never rings while the pause before it is open (AlarmBook.fired).
  */
 final class FeedPlan {
     static final int MAX_PRINTS = 30;
@@ -29,6 +30,8 @@ final class FeedPlan {
     static final int LAYERS_BEHIND = 3;
     /** A pause the printer has not reached although its time has come: look again this much later. */
     static final long HOLD_MS = 2 * 60_000;
+    /** v3.18: a guess is never closer than this: the pause before it is still open. */
+    static final long GUESS_HOLD_MS = 15 * 60_000;
     /** A print that leaves the feed this close to its last layer finished; further away it was cancelled. */
     static final int END_LAYERS = 10;
     /** A pause whose time passed this long ago, with no word that the printer stopped, is not rung any more. */
@@ -209,9 +212,15 @@ final class FeedPlan {
         String status = fresh ? p.status : null;   // v3.15: old printer news: ring by time
         int layer = fresh ? p.layer : 0;
         for (Pause a : p.pauses) {
-            if (a.continued || !a.sure) continue;
+            if (a.continued) continue;
             long at = a.at;
             boolean rang = rung.contains(p.id + "/" + a.n);
+            if (!a.sure) {
+                if (rang) continue;
+                b.append("&p").append(a.n).append('=').append(enc(Math.max(at, now + GUESS_HOLD_MS) + "|" + a.out + "|" + a.in + "|" + (a.layer > 0 ? a.layer : "")));
+                any = true;
+                continue;
+            }
             if (notThereYet(status, layer, a.layer) || (early.contains(p.id + "/" + a.n) && !stopCounts(status, layer, a.layer))) {
                 if (at <= now + HOLD_MS) at = now + HOLD_MS;          // never before the printer gets there
             } else if (a == open && !rang && (atPause(status, layer, a.layer) || (at <= now + RING_NOW_MS && (at > now - LATE_MS || !fresh)))) {
@@ -221,12 +230,20 @@ final class FeedPlan {
             b.append("&p").append(a.n).append('=').append(enc(at + "|" + a.out + "|" + a.in + "|" + (a.layer > 0 ? a.layer : "")));
             any = true;
         }
-        if (p.finishAt > now && p.finishSure) {
+        if (p.finishAt > now) {
             String text = (p.name.isEmpty() ? "Print" : p.name) + " finished.";
             b.append("&end=").append(enc(p.finishAt + "|" + text));
             any = true;
         }
         return any ? b.toString() : null;
+    }
+
+    /** v3.18: marks the alarms from link() whose time still depends on an earlier pause. */
+    static void guesses(Print p, List<AlarmBook.Entry> alarms) {
+        for (AlarmBook.Entry e : alarms) {
+            if (e.isEnd()) e.guess = !p.finishSure;
+            else for (Pause a : p.pauses) if (e.id.equals(p.id + "/" + a.n)) e.guess = !a.sure;
+        }
     }
 
     /**
@@ -261,9 +278,14 @@ final class FeedPlan {
         return (saving ? (fails <= 3 ? 3 : 10) : (fails <= 5 ? 2 : 5)) * 60_000L;
     }
 
-    /** Warn now? badSince: the first bad look (0 = fine); warned: the last warning (0 = never). */
-    static boolean warn(long badSince, long warned, long now) {
-        return badSince > 0 && now - badSince >= WARN_MS && (warned < badSince || now - warned >= WARN_AGAIN_MS);
+    /**
+     * Warn now? badSince: the first bad look (0 = fine); warned: the last warning (0 = never). off: the phone has no
+     * internet at all (v3.18: he turns it off to sleep): no waiting, and only once.
+     */
+    static boolean warn(long badSince, long warned, long now, boolean off) {
+        if (badSince <= 0) return false;
+        if (off) return warned < badSince;
+        return now - badSince >= WARN_MS && (warned < badSince || now - warned >= WARN_AGAIN_MS);
     }
 
     static final int WHY_HTTP = 0, WHY_NAME = 1, WHY_TIMEOUT = 2, WHY_SECURE = 3, WHY_CONNECT = 4, WHY_OTHER = 5;

@@ -226,6 +226,7 @@ final class Feed {
                 try {
                     LinkParser.Link l = LinkParser.parse(link, now);
                     want = l.alarms;
+                    FeedPlan.guesses(print, want); // v3.18
                     if (l.report != null) Reports.remember(c, l.print(), l.report);
                 } catch (LinkParser.BadLink bad) {
                     continue; // this print's times do not pass the link checks: leave its alarms as they are
@@ -233,6 +234,11 @@ final class Feed {
             }
             try {
                 Alarms.follow(c, print.id, want, rang, !hand.contains(print.id));
+                if (before == null) {
+                    int n = 0;
+                    for (AlarmBook.Entry e : Alarms.book(c).coming()) if (e.group().equals(print.id)) n++;
+                    if (n > 0) Notes.ready(c, print.name, n); // v3.18: now the internet may go off
+                }
             } catch (SecurityException notAllowed) { /* "Alarms & reminders" off: the app's checks say so */ }
         }
         for (Map.Entry<String, FeedPlan.Print> gone : last.entrySet()) {
@@ -262,15 +268,36 @@ final class Feed {
         long since = p.getLong(BAD_SINCE, 0);
         if (since == 0 || !why.equals(p.getString(WHY, ""))) Diary.add(c, "Website not reached: " + why);
         if (since == 0) since = now;
-        boolean warn = FeedPlan.warn(since, p.getLong(WARNED, 0), now);
+        boolean off = offline(c);
+        boolean warn = FeedPlan.warn(since, p.getLong(WARNED, 0), now, off);
+        int set = setAlarms(c);
         SharedPreferences.Editor e = p.edit().putInt(RESULT, result).putLong(CHECKED, now).putLong(BAD_SINCE, since)
                 .putInt(FAILS, p.getInt(FAILS, 0) + 1).putString(WHY, why);
         if (warn) e.putLong(WARNED, now);
         e.commit();
         if (warn) {
-            Diary.add(c, "Warned you that the website is not reached");
-            Notes.lost(c, c.getString(R.string.lost_text, why));
+            if (off && set > 0) Diary.add(c, "No internet: " + set + " alarms are set and ring anyway");
+            else {
+                Diary.add(c, off ? "Told you: no internet and no print alarm set" : "Warned you that the website is not reached");
+                if (off) Notes.lost(c, c.getString(R.string.off_text), false); // he may have turned it off to sleep: no alarm sound
+                else Notes.lostLoud(c, c.getString(R.string.lost_text, why));
+            }
         }
+    }
+
+    /** No internet at all for this app: turned off, or no signal. Power saving is a fault to tell, not his choice. */
+    private static boolean offline(Context c) {
+        ConnectivityManager net = c.getSystemService(ConnectivityManager.class);
+        PowerManager pm = c.getSystemService(PowerManager.class);
+        return net != null && net.getActiveNetwork() == null && (pm == null || !pm.isPowerSaveMode());
+    }
+
+    /** How many alarms of followed prints are set: they ring by their time, with or without the internet. */
+    private static int setAlarms(Context c) {
+        Set<String> prints = loadFollowed(prefs(c).getString(FOLLOWED, "")).keySet();
+        int n = 0;
+        for (AlarmBook.Entry e : Alarms.book(c).coming()) if (prints.contains(e.group())) n++;
+        return n;
     }
 
     /** In plain words, what stands between the app and the website. code = {HTTP code or -1, FeedPlan.WHY_...}. */
@@ -385,6 +412,8 @@ final class Feed {
         if (checked == 0) return c.getString(R.string.feed_starting);
         String ago = When.about(Math.max(0, System.currentTimeMillis() - checked));
         long ok = p.getLong(LAST_OK, 0);
+        int set = setAlarms(c);
+        if (p.getLong(BAD_SINCE, 0) > 0 && set > 0) return c.getString(R.string.feed_set, p.getString(WHY, ""), set);
         if (p.getLong(BAD_SINCE, 0) > 0) return ok == 0 ? c.getString(R.string.feed_never, p.getString(WHY, ""))
                 : c.getString(R.string.feed_lost, When.about(System.currentTimeMillis() - ok), p.getString(WHY, ""));
         if (level(c) > 0) return c.getString(R.string.feed_old, When.about(System.currentTimeMillis() - ok));
@@ -403,6 +432,7 @@ final class Feed {
         SharedPreferences p = prefs(c);
         long ok = p.getLong(LAST_OK, 0);
         if (!known(c) || !on(c)) return 0;
+        if (p.getLong(BAD_SINCE, 0) > 0 && setAlarms(c) > 0) return 1; // v3.18: they are set and ring anyway
         long now = System.currentTimeMillis(), since = p.getLong(BAD_SINCE, 0), gone = ok == 0 ? 0 : now - ok;
         return gone > RED_MS || (since > 0 && now - since > FeedPlan.WARN_MS) ? 2 : gone > AMBER_MS || since > 0 ? 1 : 0;
     }
@@ -443,12 +473,11 @@ final class Feed {
         return fails > 0 ? Math.min(usual, FeedPlan.retry(fails, saving(c))) : usual; // v3.17
     }
 
-    /** v3.17: Do not disturb is on and blocks alarm sounds: say so once each time (quiet, he may still be awake). */
+    /** v3.17: Do not disturb is on and blocks alarm sounds: noted once each time (v3.18: it rings through it, so no warning). */
     private static void silentMode(Context c) {
         boolean was = Checks.mutedSince(c) > 0;
         if (!Checks.noteMuted(c) || was) return;
-        Diary.add(c, "Do not disturb is on and blocks alarm sounds");
-        Notes.lost(c, c.getString(R.string.muted_text));
+        Diary.add(c, "Do not disturb is on and blocks alarm sounds; Print alarm rings through it");
     }
 
     /** Android calls this at each check time. */
