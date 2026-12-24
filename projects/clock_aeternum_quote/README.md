@@ -84,3 +84,4 @@ Calculated for a 2 kg pull outward on one ball (not tested): hinge rings 1.0 MPa
 
 ### Folding stand v4 (2026-12-24 ~02:00, v3 failed 3 times on the A1: the back frame tore off): THE STAND TO PRINT
 `models/print_ready/AeternumClock-FoldingStand-A1-v4.3mf`: black, 2 h 53, 83.5 g + brim. Same stand, hinge and pin (`print/fold4.py` = fold2.py with a 0.25 mm instead of 1.2 mm chamfer on the plate side), parts turned to the middle of the plate (`print/plate4.py`), settings in `print/slice4.sh`. Folds free, pin free, stops open: simulated again. v3 in `old/`.
+v4 PRINTED (2026-12-24, his photo): complete, brim rests on the edges. He stood it with the hinge ON TOP and asked "How this stand holds clock?": the file was sent without a picture of how to stand it. Sent `print/pics/Clock-stand-how-to.jpg` (hinge upright at the back, balls in front). Lesson: a folding or assembled part always goes out with a how-to picture. Clock on the printed stand: not seen yet.
