@@ -34,3 +34,11 @@ saving 12.3 % never ring. Pauses do not have this hole. What the phone itself di
 Fix `finish_alarm.patch` (one line in the bridge: while it still prints, the finish is never sooner than now + 2 min): 0 % never, latest 2.0 min after the end; pause
 ring times unchanged (`sim_ring_time.py`). State: LIVE since 2026-12-24 08:38 (owner "Yes"), not yet seen on a real print end.
 Run the simulation: javac with LinkParser, AlarmBook, Swap, Report, Json, FeedPlan from tools/print_alarm_app/src + FinishSim.java, then java app.yours3d.printalarm.FinishSim.
+
+## No alarm at the scarf lady's first pause (24 Dec 2026, 12:16) + a correction about Muffin
+
+- U1 paused 12:16:33 at layer 177; the website had it at 12:16:34 (feed: pause 1, sure, not continued; checked 12:31 and from the PC with the app's own request: 200 in 0.45 s).
+- The owner's phone at ~12:32: "Website not reached (no internet?)", "No swaps coming". So the app had no good answer after 09:07 (one would have set pause 1). The phone's work side did not reach the site; WHY is not known yet.
+- Hole in the app (3.16): `Feed.level()` returns 0 when it follows no print (COUNT = 0), so losing the website between two prints gives no warning at all, only a grey line; and it looks again only every 15 min.
+- CORRECTION, Muffin: the phone's Done list shows "Dog finished, 5:48 am". An alarm goes to Done only after Stop, after 6 unanswered rings, or as missed: so the app HAD that alarm and tried it. The "dropped finish alarm" above is a real hole in the simulation but was NOT what happened that morning; more likely the sound was not heard or was blocked by the phone (sleep / do not disturb: `Checks.java` only warns for total silence, not for a mode that blocks alarms).
+- To build (3.17, not built): loud warning when the website is not reached, also with no print followed; retry every 2-3 min after a failure; show the real network error; warn when Do not disturb blocks alarms.
