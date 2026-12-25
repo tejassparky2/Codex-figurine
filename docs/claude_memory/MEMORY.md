@@ -1,6 +1,6 @@
-- [u1-per-toolhead-zoffset](u1-per-toolhead-zoffset.md) — Snapmaker U1 prints with gaps after a firmware update — the fix is per-toolhead z_offset…
+- [u1-per-toolhead-zoffset](u1-per-toolhead-zoffset.md) — gaps after a U1 firmware update: per-toolhead z_offset
 - [figurines-stage-specific-paths](figurines-stage-specific-paths.md) — In the figurines repo, stage specific paths — never `git add -A`, the user…
-- [figurines-live-api-status](figurines-live-api-status.md) — Tripo API key 403; Studio web account (Chrome auto-downloads; pane shows Save dialog); keep ORIGINAL downloads (re-export = new sha1); Tripo Studio MCP added (same credits, no free retries)
+- [figurines-live-api-status](figurines-live-api-status.md) — Tripo API key 403; Studio web account (Chrome auto-downloads; pane shows Save dialog); keep ORIGINAL downloads; Studio MCP = same credits
 - [printer-snapmaker-u1](printer-snapmaker-u1.md) — Target printer is a Snapmaker U1 (4 toolheads, up to 5 colours), not a Bambu — but the whole…
 - [tripo-fails-truncated-crops](tripo-fails-truncated-crops.md) — Tripo cannot rebuild a figure the art cuts off; flat relief keychains are built from the image, not Tripo
 - [glb-often-printable-skip-convert](glb-often-printable-skip-convert.md) — Weld Tripo's GLB and count open edges before paying for convert_model; it is often already watertight
@@ -52,12 +52,12 @@
 - [Sizes 130/150/180 (+200 semi-real)](sizes-130-150-180.md) — never 120; 200 mm for semi-realistic full body (face detail); ask which; export does not rescale
 - [Check the sides, not only the front](check-sides-not-only-front.md) — close-ups at yaw 0/±35/±60/±90 of every head + hand before sending; front-only missed side faults (RULES 4.8c)
 - [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap, crop/splice); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)
-- [Printproof 3MF decoder](printproof-3mf-decoder.md) — installed C:\Users\tejas\tools\printproof: independent 3MF paint -> GLB check (matched our labels exactly) + G-code as-printed GLB; DitherForge rejected (dithers)
+- [Printproof 3MF decoder](printproof-3mf-decoder.md) — C:\Users\tejas\tools\printproof: independent 3MF paint -> GLB check + G-code as-printed GLB
 - [PC memory + parallel](pc-memory-crashes.md) — big swap now (2026-12-08): one team = use ALL CPU/GPU/RAM in parallel; several teams = waitfor --ram 3, one heavy job each; gates in background, read logs before re-running
 - [Quality first, then speed](quality-first-then-speed.md) — owner 2026-12-05: never trade a fixture/leak/edge for seconds; quality items first in every prompt
-- [Never split; one piece](pause-before-split.md) — owner 2026-12-05: NEVER split without asking; couples/families print as ONE PIECE as Tripo made it (no separate objects, no moving people); find the plan by turn+tilt scan (orient_scan.py); 2026-12-23: always the MINIMUM split, items stay on the figure or the base when a spool is free at that height
+- [Never split; one piece](pause-before-split.md) — NEVER split without asking; couples/families = ONE PIECE as Tripo made it; plan by turn+tilt scan (orient_scan.py); if split, the MINIMUM (2026-12-23)
 - [Glue joints behind](glue-joints-behind.md) — split/glued models: every glue seam at the BACK, never visible from the front (owner 2026-12-06); family 70th stays as printed
-- [Bases + few-colour parts on A1, figurines on U1](bases-on-a1.md) — every base/plaque AND any part with little or no colour change = Bambu A1 project 3MF; figurines = U1; figurines on the A1 ONLY in a rush (many orders, shipping close), fewest colour changes first (A1 = U1 + 1.3 min per change; owner 2026-12-18)
+- [Bases + few-colour parts on A1, figurines on U1](bases-on-a1.md) — bases, plaques, few-colour parts = A1 project 3MF; figurines = U1, on the A1 only in a rush, fewest colour changes first (2026-12-18)
 - [Bases: smallest, then smallest box](bases-smallest.md) — owner 2026-12-11 + 2026-12-25: base never wider or deeper than the body (shoes + 3 mm at least), 15 mm tall; box from projects/packaging/box_size.py, couriers charge by box size
 - [Apply proven methods by default](apply-proven-methods-by-default.md) — docs/PROVEN_METHODS.md in every brief; workers apply every row unasked + report a row table; never downgrade a known fix to "just report" (owner 2026-12-08)
 - [Slice only after approval](slice-only-after-approval.md) — fix rounds = renders only; ALWAYS ASK before building a READY file; export + gate + ONE slice (check_ready) only after the owner's OK (2026-12-08)
@@ -76,7 +76,7 @@
 - [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before changing anything else (owner 2026-12-14, earrings changed with the nath)
 - [Clay is the target](clay-is-the-target.md) — ART decides WHICH colour each sculpted part gets, CLAY decides every edge (owner 2026-12-14 twice); score vs clay, art IoU info only
 - [Print resolution is the bar](print-resolution-is-the-bar.md) — fix only faults a 0.4 mm nozzle / 0.16 mm layer will print; list sub-resolution ones, don't chase them (owner 2026-12-14)
-- [Glue fit before READY](glue-fit-before-ready.md) — split models: scripts/qa/glue_fit.py must PASS (no ~1 mm Tripo overlap at contacts) AND scripts/qa/joint_path.py (a free way in + 0.12 mm gap; saree couple print could not close, 2026-12-18) before any READY; owner paints READY at once (2026-12-14)
+- [Glue fit before READY](glue-fit-before-ready.md) — split models: scripts/qa/glue_fit.py AND joint_path.py must PASS (free way in, 0.12 mm gap) before any READY
 - [Simple 3-step default](simple-3-step-default.md) — owner 2026-12-14 "Yes": docs/SIMPLE_DEFAULT.md: body 1 pass, face 1 pass with fixed proven scripts, 1 render round, READY; ~3-4 h
 - [Spool = measured match to photo](spool-match-photo-measured.md) — pick spools by ΔE to the customer photo + show the table before approval; never by name (Grass Green cost a 2 h groom print, 2026-12-14)
 - [Reusable scripts first](reusable-scripts-first.md) — owner 2026-12-14: no new per-model scripts unless strong need; extend wrong_colour/auto_colour/glue_fit/pin_holes; every owner circle -> detector class
