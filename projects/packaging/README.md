@@ -67,3 +67,8 @@ Rule: the box = figurine with base + 3 to 5 cm in all per direction (15-25 mm a 
 - 8x6x5 would fit couples best (39-46 mm) but is not sold in small packs (nextinpack.com: 1,000).
 - Our own orders: hugging couple on its base 105 x 81 x 164 -> 9x6x4.5 ok; saint 58 x 92 x 130, no base -> 9x6x4.5; coder man: round base 142 mm -> 8x8x8 (secureship.in 25 for Rs 599).
 - With 15-20 mm a side the wrap must be tight: two layers of bubble wrap, extra round ankles and head, nothing may move when the box is shaken. Not drop-tested.
+
+### "Need space upto 4-5 bubble rap on all side" (owner 2026-12-26 ~00:40): two readings, asked him which
+- 4-5 CM on every side: solo 13 + 15 = 10x6x6 (4.5-5.5 cm, 1.5 kg), couple + family = 10x8x6 (3.5-5.5 cm, 2 kg). Upack, 25 least, about Rs 36 / Rs 46 each GST in, delivery free from Rs 1,500 (10x8x7 = 4.2-5.6 cm but 2.5 kg).
+- 0.5 kg cheaper a parcel with 3-4.5 cm (13 cm: up to 5.5) a side: solo 10x5x5 (1 kg, Pethiyan 25 for Rs 275 + GST), couple + family 9x7x6 (1.5 kg, Upack 25 for Rs 972).
+- 4-5 LAYERS of small-bubble wrap (about 4 mm each) = about 2 cm: the TIGHT list above stays (8x4x4, 9x6x4.5).
