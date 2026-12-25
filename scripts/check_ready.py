@@ -119,12 +119,16 @@ def main(argv=None):
         print(f"  WARN {lost} 'Potentially lost branch' tree-support warning(s): look at the supports in Orca")
     try:        # every shoe ONE flat sole (owner 2026-12-19 and, after mom of the family of 4 was printed with a hollow heel, again 2026-12-23)
         sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import sole_flat as SF
-        feet = SF.measure(*SF.load(str(a.ready)))[0]; off = [(f, w) for f in feet for w in [SF.uneven(f)] if w]
+        VF = SF.load(str(a.ready)); feet = SF.measure(*VF)[0]; up = SF.lifted(*VF, feet); off = [(f, w) for f in feet for w in [SF.uneven(f)] if w]
         for f, w in off:
             t = f"the bottom at {[round(q) for q in f['bounds']]} is not one flat plane: {w}"
             if a.soles: print("  note", t, "| allowed:", a.soles)
             else: bad.append(t)
-        if feet and not off: print("  gluing bottoms: flat")
+        for ar, h, b in up:        # a shoe that does not reach the base (owner 2026-12-25)
+            t = f"{ar} mm2 of flat underside at {b} hangs {h} mm over the floor: a shoe that will not touch the base"
+            if a.soles: print("  note", t, "| allowed:", a.soles)
+            else: bad.append(t + " (pose really like that, e.g. crossed legs: --soles 'why')")
+        if feet and not off and not up: print(f"  gluing bottoms: {sum(f['on'].area() >= 8 for f in feet)} on one level, flat")
     except Exception as e:  # noqa: BLE001
         (print if a.soles else bad.append)(f"soles not checked: {type(e).__name__} {e}")
     if not a.faces: bad.append("faces not looked at: run scripts/qa/face_lines.py on every face (--report R.json --sheet S.jpg), look at each row, answer it, then --faces R.json; no face on this part: --faces 'none: why'")

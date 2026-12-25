@@ -23,6 +23,18 @@ def measure(V, F, h=4.):
             a0 = c.area(); hi = next((zs[i] for i in range(1, len(S)) if (c - S[i].offset(.15, M.JoinType.Round, 2, 32)).area() < .1 * a0), h); G.append((round(a0, 1), hi, [round(x, 1) for x in c.bounds()]))
         feet.append(dict(outline=foot, on=S[0] ^ foot, inner=inner.area(), flat=100 * on.area() / max(inner.area(), 1e-6), gaps=G, bounds=foot.bounds(), low=next((zs[i] for i in range(len(S)) if (S[i] ^ foot).area() > 2), h)))
     return feet, float(lo)
+def lifted(V, F, feet, hmax=14., amin=30.):
+    """[(mm2, height, box)] flat undersides that hang 0.3-14 mm over the floor beside the feet that stand on it: a shoe that does not touch the base (owner 2026-12-25 "always i want both shoes
+    and everything should be same level which touches and glues base unless the design don't support it").  Only what is seen from below counts (nothing of the model under it)."""
+    P = V[F]; z = P[:, :, 2] - V[:, 2].min(); n = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]); A = np.linalg.norm(n, axis=1) / 2; k = (z.min(1) > .3) & (z.max(1) < hmax) & (n[:, 2] < -.85 * 2 * A)
+    if not k.any(): return []
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    T = F[k]; a, zz = A[k], z[k]; i = np.r_[T[:, 0], T[:, 1]]; j = np.r_[T[:, 1], T[:, 2]]; lab = connected_components(coo_matrix((np.ones(len(i)), (i, j)), shape=(len(V),) * 2), directed=False)[1][T[:, 0]]; w = np.bincount(lab, a); out = []
+    floor = CS.batch_boolean([f["outline"].offset(1., M.JoinType.Round, 2, 32) for f in feet if f["on"].area() >= 8] or [CS()], M.OpType.Add).to_polygons(); import matplotlib.path as mp; paths = [mp.Path(p) for p in floor]
+    for q in np.flatnonzero(w >= amin):
+        m = lab == q; c = V[T[m]].mean(1)[:, :2]; free = ~np.logical_or.reduce([p.contains_points(c) for p in paths] or [np.zeros(len(c), bool)]); ar = a[m][free].sum()
+        if ar >= amin: out.append((round(float(ar)), round(float(np.average(zz[m][free].mean(1), weights=a[m][free])), 1), [round(float(x)) for x in (*c[free].min(0), *c[free].max(0))]))
+    return sorted(out, reverse=True)
 def uneven(f):
     """why this part will not glue flat, or None"""
     if f["on"].area() < 8: return f"hangs {f['low']:.1f} mm over the floor ({f['outline'].area():.0f} mm2): fill it down (flat_soles(hang=100))" if f["outline"].area() >= 100 and f["low"] <= 3.2 else None
@@ -34,6 +46,7 @@ def main():
         V, F = load(p); feet, lo = measure(V, F, a.h); print(Path(p).name)
         for i, f in enumerate(feet):
             air = f["on"].area() < 8; ok = not uneven(f); bad += not ok; print(f"  foot {i + 1} at {[round(x) for x in f['bounds']]}: {f['on'].area():.0f} of {f['outline'].area():.0f} mm2 on the floor, inner outline {f['flat']:.0f} % flat; " + ("no hollow" if not f["gaps"] else "hollows " + "; ".join(f"{g[0]} mm2 up to {g[1]} mm" for g in f["gaps"][:3])) + ("  ok" if ok and not air else "  (small, hangs over the floor)" if ok else "  NOT FLAT" + (" (hangs over the floor: fill it down)" if air else "")))
+        up = lifted(V, F, feet); bad += len(up); print(f"  {sum(f['on'].area() >= 8 for f in feet)} bottom(s) on the floor" + "".join(f"; HANGS {h} mm over it: {ar} mm2 at {b}" for ar, h, b in up))
         if a.png and feet:
             import cv2; B = np.array([f["bounds"] for f in feet]); x0, y0 = B[:, :2].min(0) - 2; x1, y1 = B[:, 2:].max(0) + 2; s = 700 / max(x1 - x0, y1 - y0); I = np.full((int((y1 - y0) * s), int((x1 - x0) * s), 3), 255, np.uint8); q = lambda c: [np.round((w - [x0, y0]) * s).astype(np.int32) for w in c.to_polygons()]
             for f in feet: cv2.fillPoly(I, q(f["outline"]), (60, 60, 230)); cv2.fillPoly(I, q(f["on"]), (120, 200, 120))
