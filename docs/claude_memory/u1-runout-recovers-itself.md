@@ -1,6 +1,6 @@
 ---
 name: u1-runout-recovers-itself
-description: "U1 'filament runout' stops of about 95 s are fed again by the printer itself; never tell the owner to go to the printer unless it still stands after 5 min"
+description: "After a swap the U1 loads the new spool only when that head is picked next, and calls it 'filament runout' (~95 s, goes on by itself); never tell the owner to push the new colour through, nor to go to the printer unless it still stands after 5 min"
 metadata:
   type: feedback
 ---
@@ -11,3 +11,7 @@ Owner 2026-12-24, after I told him the printer was waiting for him: "Run out?? U
 **Why:** I reported a stop within a minute, called it a runout, and earlier said he had continued it. Both were guesses.
 
 **How to apply:** report such a stop only when it still stands after 5 min; look at the printer again right before writing. Who continued a print is in moonraker.log: "Requesting job resume" = a person pressed it, only "auto replenish" = the printer. Related: [[check-facts-before-stating]], [[pause-alarm-at-pause-time]].
+
+**Cause, found in the printer's log on 2026-12-25 (the owner said it first):** in a swap stop the U1 only pushes the OLD spool out. "Continue" loads only the head that was printing when it stopped, so the new spool waits in the feeder ("preload_finish"). When that head is picked next, 0.5 mm of missing filament makes the message "eN_filament runout", the printer loads and flushes the new spool (~95 s) and prints on. 25 Dec: swap 12:31, first use 12:41:00, printing 12:42:33.
+
+**At a swap tell him:** old out, new into the feeder until it grips, press continue; then name the layer and time of the FIRST use of the new colour (count the tool in the G-code) as the moment the message comes, "leave it, it goes on by itself". Never "wait until the new colour comes out clean".

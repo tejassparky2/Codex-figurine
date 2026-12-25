@@ -192,6 +192,7 @@
 | P6r | **RETIRED**: "alarm 10 min before the pause" (12-17 20:00) -> at the pause (12-17 20:35). | | | | |
 | P7 | Pause swaps: black over red is easy; choose close Lab pairs. Check spools before night prints (a tangled spool fooled the run-out sensor: grandpa head missing). | EXP-068; F70 12-03 | - | - | - |
 | P8 | Put the direct answer first when he asks about pauses/alarms. | KFS 12-16 | "Didn't got answers for pause alaram plan" | - | - |
+- **After a swap the U1 loads the new spool only at the FIRST USE of that head** (owner 2026-12-25: "it pushes old and loades auto when it pick that head again thats why we get print error after color swap"; his printer's log agrees): "continue" loads only the head that was printing at the stop. At the first use it says "eN_filament runout", loads and flushes for ~95 s and goes on by itself. Tell him the layer and time of that message with every swap; never tell him to push the new colour clean.
 
 ## 10. Print settings
 | # | Rule | Taught by | Owner's words | Script | Proof |
