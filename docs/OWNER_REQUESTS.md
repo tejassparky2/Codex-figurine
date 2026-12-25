@@ -953,3 +953,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-26 00:10 owner: "See who gives boxes in most affordable rate good quality and minimum moq", "Also look for mailer boxes" -> shops compared, `projects/packaging/README.md`.
 - 2026-12-26 00:25 owner: "Why we need so much big boxes for 13 amd 15 cm please boxes should be almost fit with figurine with only 3-5cm space fod bubble rap" -> tight box list, `projects/packaging/README.md`.
 - 2026-12-26 ~00:40 owner: "Need space upto 4-5 bubble rap on all side" -> 4-5 cm or 4-5 layers? asked; both box sets in `projects/packaging/README.md`.
+- 2026-12-26 ~00:45 owner: "4-5 layers of bubble rap also give me best one to order link and how we make it black anything to wrap?", "I want most affordable one also see your previous recommendations and searches" -> 9x6x4.5 from secureship.in + black paper roll, `projects/packaging/README.md`.
