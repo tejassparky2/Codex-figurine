@@ -15,6 +15,7 @@ SVG = open('C:/Users/tejas/website/yourideas3d/public/brand/header-logo-gold.svg
 MARK_H, WORD_W, RIM, BACK, BRO, GOL, LIT = 330., 500., 5., 6.8, 8., 11.8, 13.2          # mark height, word width, black rim round everything, backer thickness
 WORD_BACK = False       # owner 2026-12-25: "For yours3d i don't want white background let the wall be it's background" -> loose gold letters straight on the wall (True = the first version on a black plate)
 LT = 12.                # thickness of a loose letter
+EDGE = 2.               # black edge round every loose letter, for a light wall (owner 2026-12-25: "No i don't want to paint"); 0 = all gold, for a dark wall
 TAB, SLOT, GAP, TW, TL = 3.0, 3.4, .2, 28., 15.         # tab thickness, slot height, room round the tab, tab width, tab length
 HEAD, NECK, LIP, CAV, RISE = 10.5, 5.2, 2.0, 5.4, 11.   # keyhole: hole for the screw head, slot for its neck, lip, top of the pocket, way up
 # ---- the drawing -----------------------------------------------------------------------------------------------------------
@@ -90,7 +91,9 @@ for n, g in PIECE.items():
     s = unary_union([g, host]).bounds; print(f"{n:10s} {s[2] - s[0]:.0f} x {s[3] - s[1]:.0f} mm", 'screw', info[n]['screw'], {q: len(ms) for q, ms in M.items() if ms})
 if not WORD_BACK:
     for i, g in enumerate(letters):                 # one gold solid per letter, flat back, small bevel in front; x0 = its left edge from the middle of the word, y0 = its foot from the line the letters stand on
-        g = clean(g, .2); bb = g.bounds; c = np.array([(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 0]); ms = top(g, 0, LT); assert all(m.is_watertight for m in ms); m = trimesh.util.concatenate(ms); np.savez(D / f'letter{i}_gold.npz', v=(m.vertices - c), f=m.faces)
+        g = clean(g, .2); bb = g.bounds; c = np.array([(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 0]); (D / f'letter{i}_black.npz').unlink(missing_ok=True)
+        for col, ms in (('gold', top(g, BACK if EDGE else 0, LT)), ('black', slab(g.buffer(EDGE, join_style=2, mitre_limit=2), 0, BACK) if EDGE else [])):
+            if ms: assert all(m.is_watertight for m in ms); m = trimesh.util.concatenate(ms); np.savez(D / f'letter{i}_{col}.npz', v=(m.vertices - c), f=m.faces)
         thin = g.difference(g.buffer(-.8).buffer(.85)); info[f'letter{i}'] = dict(bounds=[round(x, 2) for x in bb], centre=[round(x, 3) for x in c[:2]], screw=None, area=round(g.area)); print('letter', 'Yours3D'[i], 'left %.1f right %.1f foot %.1f top %.1f' % (bb[0], bb[2], bb[1], bb[3]), 'area', round(g.area), 'thinner than 1.6 mm:', round(thin.area, 1), 'mm2')
 tube = Point(0, 0).buffer(8, 48).difference(Point(0, 0).buffer(2.4, 32)); foot = {c: trimesh.util.concatenate(slab(tube, *z)) for c, z in (('black', (0, BACK)), ('brown', (BACK, BRO)), ('gold', (BRO, 20)))}
 for c, m in foot.items(): np.savez(D / f'tube_{c}.npz', v=m.vertices, f=m.faces)

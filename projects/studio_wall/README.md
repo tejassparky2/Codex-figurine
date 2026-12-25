@@ -28,3 +28,4 @@
 | 3 Y right arm | 2 h 06 | black 33, dark brown 5, gold 17, white 4 g |
 | 4 letters + 3 wall tubes | 3 h 37 | gold 93 g, no colour change |
 - 7 h 56 -> 8 h 08 in all instead of 10 h 15 for the three old plates (in `old/`). Hanging: 3 screws (only the Y). LED strip only behind the Y (117 cm).
+- **THE WALL STAYS CREAM** (owner 2026-12-25 "No i don't want to paint"): all-gold letters are weak on cream, so every letter has a 2 mm black edge like the big Y, still no plate behind (`EDGE = 2` in `sign.py`; 0 = all gold for a dark wall). Plate 4 = `Y3D-Sign-4-Yours3D-letters-A1.3mf`, 4 h 05, black 68 g + gold 44 g, one colour change. Picture of the three kinds: `w/choice.py` -> `Y3D-Sign-cream-wall-3-choices.jpg` (local). My pick = 2, his OK is open.
