@@ -16,7 +16,7 @@ def changed(store):
 def store(): return json.load(urllib.request.urlopen(S.url()+'/server/gcode_store?count=1000',timeout=10))['result']['gcode_store']
 
 def main():
-    a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('--swaps',type=int,nargs='*',default=[]); a=a.parse_args()
+    a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('--swaps',type=int,nargs='*',default=[]); a.add_argument('--stop-min',type=float,default=12,help='minutes a planned stop may last; longer when the owner was already told'); a=a.parse_args()
     last=None; bad=0; since=time.time(); stop=0; ran_out=False; told=lambda *x: print(time.strftime('%H:%M:%S'),*x,flush=True)
     while True:
         try: p=S.status()['print_stats']; bad=0
@@ -32,6 +32,6 @@ def main():
                 c=changed(store()); told('spool changed in this stop:',c)
                 if c is False: return told('STOPPED: RAN ON WITHOUT A SPOOL CHANGE at layer',stop)
         last=s
-        if s!='printing' and not (s=='paused' and time.time()-since<(300 if 'runout' in m else 0 if m else 720)): return told('STOPPED:',s,'at layer',L,m or 'no error message')
+        if s!='printing' and not (s=='paused' and time.time()-since<(300 if 'runout' in m else 0 if m else a.stop_min*60)): return told('STOPPED:',s,'at layer',L,m or 'no error message')
         time.sleep(20)
 if __name__=='__main__': main()
