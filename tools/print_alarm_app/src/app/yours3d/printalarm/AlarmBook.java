@@ -44,6 +44,7 @@ final class AlarmBook {
         int rings;
         boolean waiting;    // stopped or missed: the printer stands still until he says it prints again
         boolean later;      // he pressed Later: out, swaps (or takes the print off) when he is back
+        boolean heard;      // v3.20: he pressed Stop while the printer stood there: this swap never rings again
         boolean guess;      // v3.18: from the live feed, before the pause in front of it is over: the time moves with that wait
 
         Entry(String id, long at, String text, Swap swap, long since) {
@@ -196,6 +197,10 @@ final class AlarmBook {
         if (e.guess && e.rings == 0) { // v3.18: the pause in front of it was never answered: that swap comes first
             Entry open = before(e);
             if (open != null) {
+                if (open.heard) { // v3.20: he answered it, and with no internet nobody could say that it runs on: this one is next
+                    close(open, open.at);
+                    return fired(id, now);
+                }
                 e.next = now + ASK_AGAIN_MS;
                 if (!open.waiting) return null; // it still rings, or is snoozed
                 open.waiting = open.later = false;
@@ -237,6 +242,13 @@ final class AlarmBook {
         e.next = 0;
         if (e.isEnd()) close(e, e.at);
         else e.waiting = true;
+    }
+
+    /** v3.20: Stop while the printer stands at the pause: quiet for good. The feed closes it when the printer runs on. */
+    void heard(String id) {
+        stop(id);
+        Entry e = entries.get(id);
+        if (e != null) e.heard = true;
     }
 
     /**
@@ -366,7 +378,7 @@ final class AlarmBook {
     String save() {
         StringBuilder b = new StringBuilder();
         for (Entry e : entries.values()) {
-            line(b, "A", e.id, e.at, e.next, e.rings, e.waiting ? 1 : 0, e.since, e.text, e.swap, e.later ? 1 : 0, e.guess ? 1 : 0);
+            line(b, "A", e.id, e.at, e.next, e.rings, e.waiting ? 1 : 0, e.since, e.text, e.swap, e.later ? 1 : 0, e.guess ? 1 : 0, e.heard ? 1 : 0);
         }
         for (Done d : history) line(b, "H", d.at, d.resumed, d.text, d.swap);
         return b.toString();
@@ -391,13 +403,14 @@ final class AlarmBook {
         for (String line : saved.split("\n")) {
             String[] f = line.split("\t", -1);
             try {
-                if (f.length >= 14 && f.length <= 16 && f[0].equals("A")) { // 15: v3.3 and later, with "later"; 16: v3.18, with "guess"
+                if (f.length >= 14 && f.length <= 17 && f[0].equals("A")) { // 15: v3.3 and later, with "later"; 16: v3.18, with "guess"; 17: v3.20, with "heard"
                     Entry e = new Entry(f[1], Long.parseLong(f[2]), f[7], swap(f, 8), Long.parseLong(f[6]));
                     e.next = Long.parseLong(f[3]);
                     e.rings = Integer.parseInt(f[4]);
                     e.waiting = f[5].equals("1");
                     e.later = f.length >= 15 && f[14].equals("1");
-                    e.guess = f.length == 16 && f[15].equals("1");
+                    e.guess = f.length >= 16 && f[15].equals("1");
+                    e.heard = f.length == 17 && f[16].equals("1");
                     book.entries.put(e.id, e);
                 } else if (f.length == 10 && f[0].equals("H")) {
                     book.history.add(new Done(Long.parseLong(f[1]), Long.parseLong(f[2]), f[3], swap(f, 4)));

@@ -164,7 +164,7 @@ final class Alarms {
         if (means == FeedPlan.HEARD) { // v3.20: quiet for good; the feed closes it when the printer runs on (ranOn)
             synchronized (Alarms.class) {
                 AlarmBook b = book(c);
-                b.stop(id);
+                b.heard(id);
                 unclock(c, id);
                 save(c, b);
             }

@@ -300,5 +300,8 @@ power saving alone did not block the app).
 - The end of a print is never set closer than 15 minutes while a pause is open.
 - `Tests.oneRing`: 4000 made-up evenings (website a minute early or late, news every layer or every 5 min, battery saving, internet off, filament stops, Stop at any moment or never): one ring per swap
   in all of them. The same test without the end rule: 1705 evenings with more than one ring.
+- `Entry.heard`: his Stop is kept over a restart, and with the internet off right after it the next pause rings at its time, this one never again.
+- Pretend phone with a test feed: nobody touches it, the printer runs on 4 and 7 min later: one ring each, quiet by itself, nothing 10 min later; Stop in the notification while the printer waits: quiet,
+  nothing sent, no more ring; 0 crashes. Not tested on his Samsung.
+- Website (commit 7d959f0, website session): a Stop while the U1 stands only notes the tap, a finish tap never closes a waiting print.
 - Still on purpose: phone never touched AND swap not done -> it rings again after 10 minutes (he sleeps, the printer waits). Stop or Later ends it.
-

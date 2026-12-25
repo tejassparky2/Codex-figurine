@@ -722,6 +722,11 @@ public class Tests {
         AlarmBook.Entry g = alarm(S + 2, NOW + 4 * HOUR, "Yellow to White"); g.guess = true;
         n.follow("saint/figure", Collections.singletonList(g), Collections.singleton(S + 1), true, NOW + 2 * HOUR);
         ok(n.get(S + 1) != null && n.get(S + 1).waiting && n.get(S + 2).at == NOW + 4 * HOUR, "the waiting pause stays when a guess moves");
+        n = evening.get(); // v3.20
+        n.fired(S + 1, NOW + HOUR); n.heard(S + 1);
+        AlarmBook stays = AlarmBook.load(n.save());
+        ok(stays.get(S + 1).waiting && stays.get(S + 1).heard && !stays.get(S + 2).heard, "his Stop is kept over a restart");
+        ok(stays.fired(S + 2, NOW + 3 * HOUR) == stays.get(S + 2) && stays.get(S + 1) == null, "no internet after his Stop: pause 2 rings, pause 1 never again");
         ok(AlarmBook.load("A\tx/y/1\t5\t5\t0\t0\t1\ttext\tjob\tRed\t1\tBlue\t2\t3\t0\n").get("x/y/1") != null, "alarms saved by 3.17 are read");
 
         // the live key from a link
@@ -752,17 +757,17 @@ public class Tests {
         for (int k = 0; k < 4000; k++) {
             long real = NOW + 20 * MIN + r.nextInt(60) * 1000L, web = real + (r.nextInt(121) - 60) * 1000L, layerMs = (20 + r.nextInt(70)) * 1000L;
             long every = r.nextBoolean() ? layerMs : 5 * MIN, slowNews = r.nextInt(21) * 1000L, run = real + MIN + r.nextInt(39) * MIN + r.nextInt(60) * 1000L;
-            boolean taps = r.nextInt(3) > 0, saving = r.nextInt(4) == 0, off = r.nextInt(5) == 0, siteMisses = r.nextInt(6) == 0;
+            boolean taps = r.nextInt(3) > 0, offAfter = r.nextInt(5) == 0, saving = r.nextInt(4) == 0, off = r.nextInt(5) == 0, siteMisses = r.nextInt(6) == 0;
             long tapAfter = (5 + r.nextInt(280)) * 1000L, runout = run + (1 + r.nextInt(5)) * layerMs, phase = r.nextInt((int) every);
             AlarmBook b = new AlarmBook();
             java.util.Set<String> rang = new java.util.HashSet<>(), early = new java.util.HashSet<>();
             FeedPlan.Print last = null;
-            long look = NOW, stopAt = 0, told = 0, first = 0, ends = 0, moved = 0;
+            long look = NOW, stopAt = 0, told = 0, answered = 0, first = 0, ends = 0, moved = 0;
             int rings = 0;
             for (long t = NOW; t < run + 45 * MIN; t += 5_000) {
                 AlarmBook.Entry x = b.get(id);
                 boolean due = x != null && x.next > 0 && x.next <= t && (!old || x.rings == 0);
-                boolean net = !off || t < NOW + 5 * MIN;             // he turns the internet off 5 minutes in
+                boolean net = (!off || t < NOW + 5 * MIN) && !(offAfter && answered > 0 && t >= answered + 10_000); // he turns the internet off 5 minutes in, or right after his Stop
                 if (net && (due || t >= look)) {
                     long n = t - slowNews;                            // what the website knows
                     boolean stands = n >= real && n < run, fills = n >= runout && n < runout + 95_000;
@@ -797,14 +802,14 @@ public class Tests {
                     if (e.id.equals(id) || e.next == 0 || e.next > t) continue;
                     AlarmBook.Entry again = b.fired(e.id, t);
                     if (again == null) continue;
-                    if (again.id.equals(id)) rings++; else if (!off) wrong++;
+                    if (again.id.equals(id)) rings++; else if (net) wrong++;
                 }
                 if (ends > 0 && t >= ends) { ends = 0; stopAt = 0; b.ringEnded(id); }
                 if (stopAt > 0 && t >= stopAt) {
-                    stopAt = 0; ends = 0;
+                    stopAt = 0; ends = 0; answered = t;
                     x = b.get(id);
                     int means = !old ? FeedPlan.stopMeans(last, x.swap.layer, !net, t) : FeedPlan.stale(last, t) || FeedPlan.stopCounts(last.status, last.layer, x.swap.layer) ? FeedPlan.SWAPPED : FeedPlan.AGAIN;
-                    if (means == FeedPlan.HEARD) b.stop(id);
+                    if (means == FeedPlan.HEARD) b.heard(id);
                     else if (means == FeedPlan.SWAPPED) { b.swapped(id, t); if (net) told = t; }
                     else { b.remove(id); b.set(new AlarmBook.Entry(id, t + 3 * MIN, x.text, x.swap, x.since), t); rang.remove(id); early.add(id); look = t; }
                 }

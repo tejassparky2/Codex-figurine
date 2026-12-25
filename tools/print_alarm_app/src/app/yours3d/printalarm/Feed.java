@@ -463,7 +463,11 @@ final class Feed {
         Set<String> prints = loadFollowed(prefs(c).getString(FOLLOWED, "")).keySet();
         AlarmBook b = Alarms.book(c);
         boolean waiting = false;
-        for (AlarmBook.Entry e : b.waiting()) waiting |= prints.contains(e.group());
+        for (AlarmBook.Entry e : b.waiting()) {
+            if (!prints.contains(e.group())) continue;
+            waiting = true;
+            if (e.heard && System.currentTimeMillis() - e.at < 20 * 60_000L) return saving(c) ? 3 * 60_000L : 60_000L; // v3.20: he swaps now: see soon that it runs on
+        }
         long next = 0;
         for (AlarmBook.Entry e : b.coming()) {
             if (!prints.contains(e.group())) continue;

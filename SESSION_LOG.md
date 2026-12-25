@@ -69,6 +69,7 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-25 ~07:25 PRINT ALARM 3.20 (owner: "alarm ran 3 times for single swap twice make sure it won't happen"): one ring per swap, details in the app's README; website side fixed by the website session (live 06:58). He must install the APK; the swap at ~11:59 may still run on his old version.
 - 2026-12-25 ~06:30 BOTH PRINTING (owner): U1 hugging couple v4 since 06:21 (swaps 11:58 Pure White -> Apricot, 18:58 Royal Blue -> Pure White, end ~21:45); A1 wall sign plate 1 (4 h 15, no stops), then plates 2-4. After the couple: saint (due 27th) or coder man v7 (28th), then coder base. Owner sleeps until about noon.
 - 2026-12-25 ~06:05 SLEEP ORDER (owner "Swap after 2 hours but am gonna sleep"): every stop has a WINDOW (plan.json `window_mm`), the planner puts it at the early end. Moved inside it: hugging couple v4 first stop layer 187 -> 299 (+3 h 00 -> +5 h 37), coder man v7 layer 97 -> 176 (+2 h 18 -> +3 h 41); `ready/move_pause.py`, check_ready + verify PASS, on the website, v3/v6 in old/. U1 order now: couple (start ~06:30, only Apricot -> Rust Copper) -> coder man or saint. Rule: before a night start look at the windows of ALL waiting files and pick the longest first run.
 - 2026-12-25 ~05:30 STUDIO WALL (owner: revamp the wall for reels, "Dark"): Y3D sign = 4 A1 plates, 14 h 30, sent + in PRINT NOW (`projects/studio_wall/README.md`). A1 had no order pieces left. Shelves: buy or print later. U1: lady ends ~06:15, then coder man.
