@@ -1,19 +1,20 @@
-"""box_size.py WIDTH DEPTH HEIGHT (mm, figurine WITH its base) [--pad 25] : the smallest brown box that is sold with room for foam on every side, and the weight the courier will charge.
-Owner 2026-12-25: "Why give box accordingly to figurine size not same box for all size big boxes increases courier cost drastically".  Without numbers: the table of our usual pieces.
-Couriers charge the bigger of real weight and L x B x H (cm) / 5000 (most Indian couriers; 4000-4750 at some), in 0.5 kg steps.  The box may lie on any side: the figurine still stands, so its height goes along one box edge."""
+"""box_size.py [WIDTH DEPTH HEIGHT] [--foam 25] : the brown box for an order.  mm, figurine WITH its base.  Without numbers: our table solo / couple / family, one box for 13 + 15 cm and one for 18 + 20 cm (owner 2026-12-25).
+Owner: "Why give box accordingly to figurine size not same box for all size big boxes increases courier cost drastically" / "I want seperate for solo 13,15 and solo 18,20 Same for couples family all and we reduce base as much as possible and we need to save on courier".
+Couriers charge the bigger of real weight and L x B x H (cm, outside) / 5000 (some 4000-4750), in 0.5 kg steps: first the lowest step, then the price, then the most foam.
+Body sizes = our printed figurines standing upright, at 150 mm: solo 47 x 47 to 58 x 59, couples 93 x 63 and 106 x 83, family of 3-4 120 x 77.  Base = never wider or deeper than the body, 14 mm under the shoes."""
 import argparse, itertools, math
-STOCK = [((8, 6, 6), 32), ((9, 7, 6), 39), ((8, 7, 7), 42), ((9, 7, 7), 42), ((8, 8, 8), 47), ((10, 7, 7), 47), ((8, 8, 9), 53), ((9, 8, 8), 53), ((10, 8, 8), 52), ((9, 9, 9), 60), ((10, 10, 10), 77)]      # inches inside, Rs a piece with GST (upack.in, 3 ply brown, 2026-12-25)
-OURS = {"One person, 130 mm": (75, 75, 144), "Saint, 130 mm, no base": (93, 58, 130), "One person, 150 mm": (75, 75, 164), "Hugging couple, 150 mm": (105, 81, 164), "Family of 4, 150 mm": (120, 77, 164), "Krishna, 130 mm": (117, 106, 144), "Bust, 130 mm": (130, 130, 144), "Coder man, 150 mm": (142, 142, 163), "Scarf lady with dog, 150 mm": (185, 134, 164), "Kick girl, 180 mm": (191, 181, 194)}
-def best(item, pad):
-    for box, rs in sorted(STOCK, key=lambda b: (b[0][0] * b[0][1] * b[0][2], b[1])):
-        for p in set(itertools.permutations(box)):
-            room = [(b * 25.4 - i) / 2 for b, i in zip(p, item)]
-            if min(room) >= pad: return box, rs, min(room)
-def charge(box, div=5000): v = math.prod(b * 2.54 + .7 for b in box) / div; return v, math.ceil(v * 2 - 1e-9) / 2      # outside = inside + 2 walls
-if __name__ == "__main__":
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("size", nargs="*", type=float); a.add_argument("--pad", type=float, default=25); a = a.parse_args()
-    for n, s in ({"yours": tuple(a.size)} if a.size else OURS).items():
-        r = best(s, a.pad)
-        if not r: print(f"{n:30} {s}: none in stock, ask for a custom size"); continue
-        v, c = charge(r[0]); print(f"{n:30} {str(s):16} box {'x'.join(map(str, r[0])):9} Rs {r[1]:3}  foam {r[2]:4.0f} mm+  volume weight {v:.2f} -> {c} kg")
-    for b in ((9, 9, 9), (10, 10, 10)): print("for comparison", b, "%.2f -> %.1f kg" % charge(b))
+STOCK = {(8, 5, 4): 25, (8, 5, 5): 26, (9, 5, 4): 27, (9, 5, 5): 30, (10, 5, 5): 29, (12, 5, 5): 36, (8, 6, 6): 32, (9, 6, 5): 32, (9, 6, 6): 34, (10, 6, 5): 36, (10, 6, 6): 36, (11, 6, 6): 41, (12, 6, 5): 41, (12, 6, 6): 40, (9, 7, 5): 39, (9, 7, 6): 39, (10, 7, 5): 41, (8, 7, 7): 42, (9, 7, 7): 42, (10, 7, 7): 47, (11, 7, 7): 50, (12, 7, 7): 53,
+         (10, 8, 6): 46, (11, 8, 6): 53, (12, 8, 6): 55, (8, 8, 8): 47, (8, 8, 9): 53, (9, 8, 8): 53, (10, 8, 7): 53, (10, 8, 8): 52, (12, 8, 7): 59, (11, 9, 6): 59, (9, 9, 9): 60, (10, 10, 10): 77}      # inches inside : Rs a piece, GST in (upack.in, 3 ply brown, looked up 2026-12-25)
+BODY = {"Solo": (58, 59), "Couple": (106, 83), "Family of 3-4": (120, 77)}
+def item(kind, cm): w, d = BODY[kind]; k = cm / 15; return round(w * k), round(d * k), cm * 10 + 14
+def step(box, div=5000): v = math.prod(b * 2.54 + .7 for b in box) / div; return v, math.ceil(v * 2 - 1e-9) / 2
+def fit(box, it): return max(min((b * 25.4 - i) / 2 for b, i in zip(p, it)) for p in itertools.permutations(box))
+def best(it, foam, div=5000):
+    ok = [(step(b, div)[1], step(b, 4500)[1], rs, -fit(b, it), b) for b, rs in STOCK.items() if fit(b, it) >= foam]; return min(ok) if ok else None
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("size", nargs="*", type=float); a.add_argument("--foam", type=float, default=24.); a = a.parse_args(); say = lambda n, it: (lambda r: print(f"{n:24} {str(it):16}" + (f" box {"x".join(map(str, r[4])):9} Rs {r[2]:3} foam {-r[3]:.0f} mm  {step(r[4])[0]:.2f} -> {r[0]} kg  (/4500: {r[1]} kg)" if r else " no stock box")))(best(it, a.foam))
+    if a.size: return say("yours", tuple(a.size))
+    for k in BODY:
+        for cms in ((13, 15), (18, 20)):
+            say(f"{k} {cms[0]} + {cms[1]} cm", item(k, cms[1])); say(f"   only {cms[0]} cm", item(k, cms[0]))
+if __name__ == "__main__": main()

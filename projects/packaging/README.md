@@ -35,3 +35,12 @@ Best: a BAND 12 cm wide round the box from the same roll = 100 bands, Rs 5 each 
 ### Box by figurine size, not one box for all (owner ~22:14: "big boxes increases courier cost drastically")
 `box_size.py` (or `box_size.py W D H` with the base, mm) picks the smallest brown box sold with 25 mm+ foam on every side and gives the courier weight (L x B x H cm / 5000, 0.5 kg steps; some couriers use 4000-4750). Replaces the 9 x 9 x 9 pick above.
 Three sizes cover our orders (upack.in, 3 ply, GST in): 9x7x6 = 25 for Rs 972 (singles, couples, family of 4: 1.5 kg) | 8x8x9 = 10 for Rs 531 (busts, wide bases: 2.5 kg) | 10x10x10 = 10 for Rs 765 (180 mm, long bases: 4 kg). A 9x9x9 for everything is charged as 3 kg.
+
+### Solo / couple / family, one box for 13 + 15 cm and one for 18 + 20 cm (owner ~22:17) = THE LIST, replaces the three sizes above
+Base as small as the body (docs/RULES.md 5.8c), 24 mm+ foam, brown 3 ply, upack.in, GST in:
+| | 13 + 15 cm | 18 + 20 cm |
+|---|---|---|
+| Solo | 9x5x5, 25 for Rs 740, 1 kg | 12x5x5, 25 for Rs 888, 1.5 kg (18 cm alone: 10x5x5, 1 kg) |
+| Couple | 9x7x6, 25 for Rs 972, 1.5 kg | 12x8x7, 10 for Rs 587, 2.5 kg (18 cm alone: 10x8x6, 2 kg) |
+| Family of 3-4 | 9x7x6 (same box) | 11x9x6, 10 for Rs 587, 2.5 kg (18 cm alone: 10x8x6, 2 kg) |
+Body sizes are measured on our print files standing upright (`box_size.py` BODY). Wide poses (kick girl, lady with dog, big round bases): run the script with the real size.
