@@ -44,3 +44,14 @@ Base as small as the body (docs/RULES.md 5.8c), 24 mm+ foam, brown 3 ply, upack.
 | Couple | 9x7x6, 25 for Rs 972, 1.5 kg | 12x8x7, 10 for Rs 587, 2.5 kg (18 cm alone: 10x8x6, 2 kg) |
 | Family of 3-4 | 9x7x6 (same box) | 11x9x6, 10 for Rs 587, 2.5 kg (18 cm alone: 10x8x6, 2 kg) |
 Body sizes are measured on our print files standing upright (`box_size.py` BODY). Wide poses (kick girl, lady with dog, big round bases): run the script with the real size.
+
+## Who sells boxes cheapest in small numbers (owner 2026-12-26 00:10: "See who gives boxes in most affordable rate good quality and minimum moq" / "Also look for mailer boxes"), looked up on their own pages that night
+| Shop | Least | Price | Good / bad |
+|---|---|---|---|
+| **pethiyan.com** (UP) | 25 a size | 10x5x5 Rs 10.99, 8.5x7x6 Rs 13.99, 11x8x7 Rs 16.99, + 5 % GST (seen in the cart) | cheapest; free shipping from Rs 999 on the policy page but from Rs 4,999 in the banner, else Rs 49; cash on delivery + Rs 50; 5-7 working days; NO reviews found outside their own site, board grade not given |
+| Flipkart, Grow Packing Solution | 25 | 9x6x4.5 Rs 489, 8x6x6 Rs 489 (Rs 19.6 each) | 4.5 of 4 ratings / 3.9 of 13; 7-day return, cash on delivery; seller 3.9 |
+| packaging.shiprocket.in | 100 (10x8x6), 500 (10x6x6, 8x6x6, 12x8x8) | 10x8x6 Rs 24.46, tax in, free over Rs 499 | 4.1 of 890 ratings on their site; code SALE20 shown, not tried |
+| upack.in | 10-25 | Rs 29-59 for our sizes | many sizes, black; shipping Rs 149 under Rs 1,500; complaints from 2020 and 2023 on consumercomplaints.in |
+- **The three sizes from Pethiyan replace the Upack list:** solo 13-20 cm 10x5x5 (20 mm+ foam, 1 kg) | couple and family 13/15 cm 8.5x7x6 (26 mm+, 1.5 kg) | couple and family 18/20 cm 11x8x7 (22 mm+, 2.5 kg). 25 of each = Rs 1,049 + GST = Rs 1,102 for 75. Advice: first order cash on delivery.
+- **Mailer boxes (self-locking):** most are 1-4 inch deep; a couple needs 5 inch. Kraftix (kraftixdigital.in) plain kraft 10x8x5: 100 for Rs 3,746 GST in (Rs 37 each) = solo 13-20 cm, couple and family 13/15 cm (20 mm+ foam, 1.5 kg); with one-colour logo 50 for Rs 3,409, OUT OF STOCK that night. Upack black 10x4x4: 50 at Rs 78.51, solo 13/15 cm only; their 8x8x6 all black Rs 175.
+- Prices of the smallest order, not of bulk. Nothing ordered. Listed sizes may be outside sizes: ask before ordering.
