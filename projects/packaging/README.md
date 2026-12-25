@@ -19,3 +19,11 @@
 - `tag.py "NAME"` -> `orders/NameTag-NAME-A1.3mf`: 90 x 34 x 2.2 mm, black plate, gold 0.6 mm on top = one colour change by height; slots 1 Black, 3 gold (as the wall sign). "Arjun": 23 min, 6.1 g black + 1.3 g gold, Bambu warning empty, first layer ok, drawn from its own print lines (`w/_pv.py` = `scripts/qa/printed_view.py` with these colours): the j dot was lost at 4.7 mm letters, prints at 5.4. The three faces of the Y stand apart (0.4 mm black between), so one gold still reads as the 3D logo.
 - `mock_tag.py` (Blender) = the tag close up / on the box. Not printed yet; stick it on with double-sided tape.
 - Home printers looked up: Canon SELPHY CP1500 Rs 11,995, Rs 1,645 for 108 cards (Canon India); Epson L3250 Rs 14,708 (Flipkart), thick card not confirmed.
+
+## Affordable box (owner 2026-12-25 ~22:04: "i want affordable box"), upack.in, 9 x 9 x 9 inch, GST in the price
+| Box | Pack | Each | Note |
+|---|---|---|---|
+| Brown 3 ply | 10 for Rs 601.34 | Rs 60 | least money now; shipping not named as free |
+| Brown 5 ply "EconoFlex" | 75 for Rs 5,243.18, free shipping | Rs 70 | strong enough to go by courier on its own |
+| Black 3 ply (2.1 mm) | 25 for Rs 2,356.99, free shipping | Rs 94 | by courier it needs a brown box round it (10 inch 5 ply Rs 85): about Rs 180 an order |
+Pick told to him: brown box + our black and gold sticker + name tag (`Brown-box-with-sticker-and-tag.jpg`).
