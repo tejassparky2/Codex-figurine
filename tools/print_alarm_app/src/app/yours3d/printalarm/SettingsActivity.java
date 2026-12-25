@@ -153,6 +153,17 @@ public class SettingsActivity extends Activity {
     }
 
     private void showChecks() {
+        boolean hears = PrinterNews.allowed(this);        // v3.21
+        ((TextView) findViewById(R.id.news_about)).setText(hears ? R.string.news_on : R.string.news_off);
+        Button news = findViewById(R.id.news);
+        news.setText(hears ? R.string.news_change : R.string.news_open);
+        news.setOnClickListener(v -> {
+            try {
+                startActivity(PrinterNews.page(this));
+            } catch (ActivityNotFoundException | SecurityException e) {
+                startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+            }
+        });
         String diary = Diary.text(this);                  // v3.17
         Ui.show(findViewById(R.id.diary_card), !diary.isEmpty());
         ((TextView) findViewById(R.id.diary)).setText(diary);

@@ -828,6 +828,41 @@ public class Tests {
         return many;
     }
 
+    /** v3.21: the Snapmaker and Bambu apps' own notifications. */
+    static void heard() throws Json.Bad {
+        eq("U1", Heard.printer("com.snapmaker.app"), "Snapmaker app"); eq("A1", Heard.printer("bbl.intl.bambulab.com"), "Bambu app");
+        eq("A1", Heard.printer("Bambu Handy"), "by its name"); ok(Heard.printer("com.whatsapp") == null, "no other app");
+        for (String s : new String[] {"Print paused. Your U1 has paused", "Printer paused", "Paused. Layer 176/925", "Filament runout. Please load", "The filament has run out"}) eq(Heard.PAUSED, Heard.kind(s), s);
+        for (String s : new String[] {"Print completed. Coder-150mm", "Your print has finished", "Printing finished", "Print job complete", "A1. The print was successful", "Print is done"}) eq(Heard.FINISHED, Heard.kind(s), s);
+        for (String s : new String[] {"", "Printing 45%. 2h left", "Print resumed", "Printing continued after pause: resumed", "Print failed", "Print cancelled", "Firmware update completed for your printer", "Print will be finished at 14:12",
+                "Print not completed", "Christmas sale: complete your workshop", "Upload finished, ready to print", "Slicing completed. Print now", "Estimated time to print: 3 h"}) ok(Heard.kind(s) == null, s);
+        java.util.Set<String> none = Collections.emptySet();
+        // the printer pauses 4 minutes before the plan, the website still says "printing", 10 layers before it: the app's word rings now
+        for (int early = 0; early <= 7; early++) {
+            List<FeedPlan.Print> l = FeedPlan.read(feedJson("printing", pause(2, NOW + early * MIN, true, null), "null"));
+            eq(1, l.size(), "one print"); l.get(0).liveAt = NOW - 3 * MIN; l.get(0).layer = 190;
+            eq(1, Heard.apply(l, new Heard.News("U1", Heard.PAUSED, NOW), NOW).size(), "the plan takes it, " + early + " min early");
+            List<AlarmBook.Entry> a = good(FeedPlan.link(l.get(0), "yours3dindia.com", none, NOW)).alarms;
+            eq(NOW + FeedPlan.RING_NOW_MS, a.get(0).at, "rings now");
+            ok(FeedPlan.link(l.get(0), "yours3dindia.com", Collections.singleton("saint/figure/2"), NOW) == null, "it rang already: not again");
+        }
+        List<FeedPlan.Print> l = FeedPlan.read(feedJson("printing", pause(2, NOW + 40 * MIN, true, null), "null"));
+        l.get(0).printer = "U1"; l.get(0).liveAt = NOW - 2 * MIN; l.get(0).layer = 150;
+        eq(0, Heard.apply(l, new Heard.News("U1", Heard.PAUSED, NOW), NOW).size(), "40 min before the next pause: the U1 loads the new spool by itself, no ring");
+        l.get(0).liveAt = NOW - HOUR; l.get(0).pauses.get(0).at = NOW + 20 * MIN;
+        eq(1, Heard.apply(l, new Heard.News("U1", Heard.PAUSED, NOW), NOW).size(), "PC off for an hour: 20 min early still counts");
+        l = FeedPlan.read(feedJson("printing", pause(2, NOW, true, null), "null")); l.get(0).layer = 199; l.get(0).liveAt = NOW - MIN;
+        eq(0, Heard.apply(l, new Heard.News("A1", Heard.PAUSED, NOW), NOW).size(), "the other printer");
+        eq(0, Heard.apply(l, new Heard.News("U1", Heard.PAUSED, NOW - 11 * MIN), NOW).size(), "old news");
+        eq(0, Heard.apply(l, new Heard.News("U1", Heard.PAUSED, NOW - 5 * MIN), NOW).size(), "the website saw it print again after that");
+        eq(0, Heard.apply(l, new Heard.News("U1", Heard.FINISHED, NOW), NOW).size(), "not finished while a pause is open");
+        l = FeedPlan.read(feedJson("printing", pause(1, NOW - HOUR, true, NOW - 50 * MIN), "{\"at\":" + (NOW + 2 * MIN) + ",\"sure\":true}")); l.get(0).printer = "U1"; l.get(0).liveAt = NOW - MIN; l.get(0).layers = 300; l.get(0).layer = 296;
+        eq(1, Heard.apply(l, new Heard.News("U1", Heard.FINISHED, NOW), NOW).size(), "finished"); ok(FeedPlan.finished(l.get(0)), "and rings as finished");
+        ok(Heard.nobody(l, "A1") && !Heard.nobody(FeedPlan.read(feedJson("printing", pause(2, NOW, true, null), "null")), "U1"), "a print nobody follows");
+        Heard.News n = new Heard.News("U1", Heard.PAUSED, NOW);
+        ok(Heard.same(n, Heard.PAUSED, NOW + MIN) && !Heard.same(n, Heard.PAUSED, NOW + 11 * MIN) && !Heard.same(n, Heard.FINISHED, NOW + MIN) && !Heard.same(null, Heard.PAUSED, NOW), "the same stop told twice");
+    }
+
     public static void main(String[] args) throws Json.Bad {
         int before = oneRing(true);
         ok(before > 0, "the test sees the fault of 3.19: " + before);
@@ -841,6 +876,7 @@ public class Tests {
         finish();
         reports();
         feed();
+        heard();
         System.out.println(passed + " checks passed");
     }
 }

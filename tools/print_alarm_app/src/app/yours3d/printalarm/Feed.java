@@ -40,7 +40,7 @@ final class Feed {
     private static final int TIMEOUT_MS = 10_000, RING_TIMEOUT_MS = 4_000, MAX_RANG = 300;
     private static final String SITE = "site", KEY = "key", ON = "on", FOLLOWED = "followed", RANG = "rang", HAND = "hand",
             CHECKED = "checked", RESULT = "result", COUNT = "count", SLOW = "slow", EARLY = "early", PLAN = "plan", MISS = "miss", LAST_OK = "last_ok",
-            BAD_SINCE = "bad_since", FAILS = "fails", WARNED = "warned", WHY = "why", PLANNED = "planned", HELD_FROM = "held_from", HELD_TO = "held_to";
+            BAD_SINCE = "bad_since", FAILS = "fails", WARNED = "warned", WHY = "why", PLANNED = "planned", HELD_FROM = "held_from", HELD_TO = "held_to", NEWS = "news";
     /** v3.15: the status line turns amber, then red, this long after the last good answer. */
     static final long AMBER_MS = 35 * 60_000L, RED_MS = 60 * 60_000L;
 
@@ -191,6 +191,13 @@ final class Feed {
         long now = System.currentTimeMillis();
         if (body == null || code[0] != 200) {
             bad(c, code[0] == 403 || code[0] == 429 ? REFUSED : NO_NET, why(c, code), now);
+            List<FeedPlan.Print> kept = FeedPlan.load(p.getString(PLAN, "")); // v3.21: the website is silent, the printer's app is not
+            for (FeedPlan.Print print : hear(c, kept, now)) {
+                try {
+                    if (FeedPlan.finished(print)) Alarms.finished(c, print.id, print.name, set(c, RANG));
+                    else alarms(c, site, print, set(c, RANG), set(c, HAND), false, now);
+                } catch (SecurityException notAllowed) { /* the app's checks say what to switch on */ }
+            }
             return;
         }
         List<FeedPlan.Print> prints;
@@ -200,6 +207,8 @@ final class Feed {
             bad(c, BROKEN, c.getString(R.string.why_broken), now);
             return;
         }
+        String plan = FeedPlan.save(prints); // as the website gave it
+        hear(c, prints, now);                // v3.21
         Set<String> rang = set(c, RANG), hand = set(c, HAND), miss = set(c, MISS);
         Map<String, FeedPlan.Print> last = loadFollowed(p.getString(FOLLOWED, ""));
         Map<String, FeedPlan.Print> seen = new HashMap<>();
@@ -222,26 +231,7 @@ final class Feed {
             }
             for (FeedPlan.Pause a : print.pauses) // v3.19; v3.20: or its layer says so
                 if (a.continued || FeedPlan.over(print, a, rang, now)) Alarms.ranOn(c, print.id + "/" + a.n, a.continued ? a.continuedAt : now);
-            String link = FeedPlan.link(print, site, rang, set(c, EARLY), now);
-            List<AlarmBook.Entry> want = Collections.emptyList();
-            if (link != null) {
-                try {
-                    LinkParser.Link l = LinkParser.parse(link, now);
-                    want = l.alarms;
-                    FeedPlan.guesses(print, want); // v3.18
-                    if (l.report != null) Reports.remember(c, l.print(), l.report);
-                } catch (LinkParser.BadLink bad) {
-                    continue; // this print's times do not pass the link checks: leave its alarms as they are
-                }
-            }
-            try {
-                Alarms.follow(c, print.id, want, rang, !hand.contains(print.id));
-                if (before == null) {
-                    int n = 0;
-                    for (AlarmBook.Entry e : Alarms.book(c).coming()) if (e.group().equals(print.id)) n++;
-                    if (n > 0) Notes.ready(c, print.name, n); // v3.18: now the internet may go off
-                }
-            } catch (SecurityException notAllowed) { /* "Alarms & reminders" off: the app's checks say so */ }
+            alarms(c, site, print, rang, hand, before == null, now);
         }
         for (Map.Entry<String, FeedPlan.Print> gone : last.entrySet()) {
             if (seen.containsKey(gone.getKey())) continue;
@@ -260,8 +250,79 @@ final class Feed {
             Diary.add(c, "Website reached again after " + When.about(now - badSince));
             Notes.lostGone(c);
         }
-        p.edit().putLong(BAD_SINCE, 0).putInt(FAILS, 0).putString(PLAN, FeedPlan.save(prints)).putString(FOLLOWED, saveFollowed(seen.values())).putString(MISS, String.join("\n", miss))
+        p.edit().putLong(BAD_SINCE, 0).putInt(FAILS, 0).putString(PLAN, plan).putString(FOLLOWED, saveFollowed(seen.values())).putString(MISS, String.join("\n", miss))
                 .putInt(RESULT, OK).putInt(COUNT, seen.size()).putLong(CHECKED, now).putLong(LAST_OK, now).commit();
+    }
+
+    /** The alarms of one print as the plan says now. */
+    private static void alarms(Context c, String site, FeedPlan.Print print, Set<String> rang, Set<String> hand, boolean first, long now) {
+        String link = FeedPlan.link(print, site, rang, set(c, EARLY), now);
+        List<AlarmBook.Entry> want = Collections.emptyList();
+        if (link != null) {
+            try {
+                LinkParser.Link l = LinkParser.parse(link, now);
+                want = l.alarms;
+                FeedPlan.guesses(print, want); // v3.18
+                if (l.report != null) Reports.remember(c, l.print(), l.report);
+            } catch (LinkParser.BadLink bad) {
+                return; // this print's times do not pass the link checks: leave its alarms as they are
+            }
+        }
+        try {
+            Alarms.follow(c, print.id, want, rang, !hand.contains(print.id));
+            if (first) {
+                int n = 0;
+                for (AlarmBook.Entry e : Alarms.book(c).coming()) if (e.group().equals(print.id)) n++;
+                if (n > 0) Notes.ready(c, print.name, n); // v3.18: now the internet may go off
+            }
+        } catch (SecurityException notAllowed) { /* "Alarms & reminders" off: the app's checks say so */ }
+    }
+
+    // ---- v3.21: the printer maker's own app told it
+
+    private static Heard.News news(Context c, String printer) {
+        for (String line : prefs(c).getString(NEWS, "").split("\n")) {
+            String[] f = line.split("\t", -1);
+            if (f.length == 3 && f[0].equals(printer) && f[2].matches("[0-9]{1,15}")) return new Heard.News(f[0], f[1], Long.parseLong(f[2]));
+        }
+        return null;
+    }
+
+    private static final String[] PRINTERS = {"U1", "A1"};
+
+    /** A pause or an end from the Snapmaker or Bambu app. Not on the main thread. */
+    static void heard(Context c, String printer, String kind) {
+        long now = System.currentTimeMillis();
+        synchronized (Feed.class) {
+            if (Heard.same(news(c, printer), kind, now)) return;
+            StringBuilder b = new StringBuilder(printer + "\t" + kind + "\t" + now);
+            for (String other : PRINTERS) {
+                Heard.News n = other.equals(printer) ? null : news(c, other);
+                if (n != null) b.append('\n').append(n.printer).append('\t').append(n.kind).append('\t').append(n.at);
+            }
+            prefs(c).edit().putString(NEWS, b.toString()).commit();
+        }
+        if (known(c) && on(c)) check(c, RING_TIMEOUT_MS); // the website's newest plan with this news in it; no answer: the plan it gave last
+        synchronized (Feed.class) {
+            List<FeedPlan.Print> plan = known(c) && on(c) ? FeedPlan.load(prefs(c).getString(PLAN, "")) : new ArrayList<FeedPlan.Print>();
+            if (!Heard.nobody(plan, printer)) return;
+            boolean end = kind.equals(Heard.FINISHED);
+            try { // a print the website does not know
+                LinkParser.Link l = LinkParser.parse(LinkParser.PREFIX + "set?id=heard/" + printer.toLowerCase(java.util.Locale.ROOT) + (end ? "/done" : "/1")
+                        + "&at=" + (now + 3_000 > System.currentTimeMillis() ? now + 3_000 : System.currentTimeMillis() + 3_000)
+                        + "&job=" + printer + "&text=" + printer + (end ? "%20print%20finished." : "%20paused."), System.currentTimeMillis());
+                for (AlarmBook.Entry e : l.alarms) Alarms.set(c, e);
+            } catch (LinkParser.BadLink | SecurityException bad) {
+                Diary.add(c, printer + ": could not ring (" + bad.getMessage() + ")");
+            }
+        }
+    }
+
+    /** Puts what the printers' own apps said into the plan. Returns the prints that changed. */
+    private static List<FeedPlan.Print> hear(Context c, List<FeedPlan.Print> prints, long now) {
+        List<FeedPlan.Print> changed = new ArrayList<>();
+        for (String printer : PRINTERS) changed.addAll(Heard.apply(prints, news(c, printer), now));
+        return changed;
     }
 
     /** v3.17: a look without a good answer: noted, tried again in 2 minutes, a loud warning after 15. */

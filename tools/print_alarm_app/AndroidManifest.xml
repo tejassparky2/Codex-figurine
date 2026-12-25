@@ -87,6 +87,17 @@
             android:exported="false"
             android:foregroundServiceType="systemExempted" />
 
+        <!-- v3.21: hears the Snapmaker and Bambu apps say "paused" or "finished"; only he can switch it on (Notification access) -->
+        <service
+            android:name=".PrinterNews"
+            android:exported="true"
+            android:label="@string/news_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <!-- v3.6: asks the website's live print feed every minute while something prints -->
         <receiver
             android:name=".Feed$Tick"

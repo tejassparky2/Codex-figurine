@@ -305,3 +305,12 @@ power saving alone did not block the app).
   nothing sent, no more ring; 0 crashes. Not tested on his Samsung.
 - Website (commit 7d959f0, website session): a Stop while the U1 stands only notes the tap, a finish tap never closes a waiting print.
 - Still on purpose: phone never touched AND swap not done -> it rings again after 10 minutes (he sleeps, the printer waits). Stop or Later ends it.
+
+## v3.21 (owner 2026-12-26 02:46 "Can't it check with printer instead of fixed time just as we get notifications from snapmaker or bambu app when it pause or finish")
+- New: `PrinterNews.java` (Android notification listener) hears the notifications of the Snapmaker app (= U1) and the Bambu app (= A1), only these two; `Heard.java` (plain Java, tested) decides what they mean.
+  "paused" / "filament runout" near the next planned pause, or "finished" with no pause open, is put into the website's plan as the printer's own word: the ring, Stop, one ring per swap and the later pauses work as before.
+  It needs neither the PC nor the website; the set times stay as a backup (phone without internet).
+- A "runout" more than 8 min before the next pause is the U1 loading the new spool after a swap: no ring (25 min when the website has had no word of the printer for 10 min). A print the website does not know: rings "A1 print finished." / "U1 paused.".
+- He switches it on: Settings of the app > "Ring when the printer app says it". A phone that says "Restricted setting": App info > three dots > Allow restricted settings. Android does not let an app on the WORK side listen: Print alarm must be on the personal side.
+- Every message of the two apps is written into "What the app did" with what it was taken for: the exact words of the real apps are NOT known yet, the word lists are guesses (`Heard.kind`).
+- Tested: 444 checks on the PC, lint clean, APK checks PASS; pretend phone with pretend printer apps: "Print paused" 80 min before the next pause = no ring; A1 "Print finished" = rings; U1 "Printer paused" at 04:11 = rings Royal Blue to Pure White, layer 237. NOT tested on his phone or with the real apps.

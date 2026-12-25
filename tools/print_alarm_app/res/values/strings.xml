@@ -127,6 +127,12 @@
     <string name="then_pause">%1$s   %2$s to %3$s</string>
     <string name="then_end">%1$s   finished</string>
     <string name="feed_saving">, saving battery</string>
+    <string name="news_label">Print alarm: hear the printer apps</string>
+    <string name="news">Ring when the printer app says it</string>
+    <string name="news_on">On. A pause or the end rings the moment the Snapmaker or Bambu app tells it, also when the PC is off. The set times stay as a backup.</string>
+    <string name="news_off">Off. Switch on Print alarm on the next page. If the phone says "Restricted setting": open App info of Print alarm, tap the three dots at the top, tap "Allow restricted settings", then try again. Leave the notifications of the Snapmaker and Bambu apps on.</string>
+    <string name="news_open">Switch it on</string>
+    <string name="news_change">Change</string>
     <string name="follow_unknown">Tap one alarm button on the website once; after that the alarms follow the printer by themselves.</string>
     <string name="feed_off">Following the website is off (Settings)</string>
     <string name="feed_starting">Asking the website what is printing…</string>
