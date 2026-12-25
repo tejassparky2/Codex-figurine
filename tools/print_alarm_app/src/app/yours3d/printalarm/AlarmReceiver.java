@@ -22,7 +22,8 @@ public class AlarmReceiver extends BroadcastReceiver {
                 .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "printalarm:start").acquire(25_000);
         String id = intent.getData().getSchemeSpecificPart();
         AlarmBook.Entry due = Alarms.book(c).get(id);
-        if (due != null && due.rings == 0 && !id.endsWith(AlarmBook.END) && Feed.last(c, AlarmBook.group(id)) != null) {
+        if (due != null && !id.endsWith(AlarmBook.END) && Feed.last(c, AlarmBook.group(id)) != null) {
+            // v3.20: before EVERY ring, also when it comes back: he may have swapped without touching the phone.
             // v3.8: a pause of a followed print: ask the printer first (at most ~10 s); if it is not there yet the
             // feed moves this alarm later and fired() below says "not yet". No answer: it rings as set.
             PendingResult result = goAsync();

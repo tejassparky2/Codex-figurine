@@ -68,7 +68,7 @@ public class RingService extends Service {
         return ringing.isEmpty() ? null : ringing.get(0).id;
     }
 
-    /** Stop: swapped and printing again. Returns the wait by which later pauses moved, or Alarms.EARLY. */
+    /** Stop. Returns the wait by which later pauses moved, or Alarms.EARLY / Alarms.HEARD. */
     static long stop(Context c, String id) {
         id = first(id);
         return id == null ? 0 : Alarms.stop(c, id); // stop() also calls drop()

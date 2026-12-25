@@ -731,7 +731,102 @@ public class Tests {
         ok(good("yours3dalarm://plan?id=saint/figure&p1=" + (NOW + HOUR) + "|Red|Black|10&site=yours3dindia.com&key=abcdefghijklmnop1234&live=bad!key").live == null, "a bad live key is ignored");
     }
 
+    /** v3.20: what the website says at t. The pause is number 2 of 3; run 0 = it still stands. */
+    private static FeedPlan.Print evening(long t, String status, int layer, long spoke, long at, long continued) throws Json.Bad {
+        return FeedPlan.read("{\"now\":" + t + ",\"prints\":[{\"id\":\"fam/boy\",\"name\":\"Boy\",\"startedAt\":" + (NOW - 5 * HOUR) + ",\"live\":{\"status\":\"" + status
+                + "\",\"layer\":" + layer + ",\"layers\":900,\"at\":" + spoke + "},\"pauses\":[{\"n\":1,\"at\":" + (NOW - 2 * HOUR) + ",\"sure\":true,\"continued\":" + (NOW - 2 * HOUR + MIN)
+                + ",\"layer\":200,\"out\":\"R\",\"in\":\"G\"},{\"n\":2,\"at\":" + at + ",\"sure\":true,\"continued\":" + (continued > 0 ? "" + continued : "null")
+                + ",\"layer\":456,\"out\":\"S\",\"in\":\"W\"},{\"n\":3,\"at\":" + (Math.max(at, continued) + 5 * HOUR) + ",\"sure\":" + (continued > 0)
+                + ",\"continued\":null,\"layer\":700,\"out\":\"Y\",\"in\":\"B\"}],\"finish\":{\"at\":" + (Math.max(at, continued) + 12 * MIN) + ",\"sure\":false},\"report\":\"abcdefghijklmnop1234\"}]}").get(0);
+    }
+
+    /**
+     * v3.20 (owner 2026-12-25 "Today alarm ran 3 times for single swap twice make sure it won't happen"): 4000 made-up evenings with the
+     * phone's own rules (Alarms.stop, AlarmReceiver, Feed.apply): the website up to a minute early or late, the printer's news every layer or
+     * only every 5 min, battery saving, no internet, a filament stop right after the swap, Stop pressed at any moment or never.
+     */
+    private static int oneRing(boolean old) throws Json.Bad {   // old = the rules of 3.19, to show that this test sees the fault
+        java.util.Random r = new java.util.Random(20261225);
+        String id = "fam/boy/2";
+        int many = 0, none = 0, lateMost = 0, wrong = 0;
+        for (int k = 0; k < 4000; k++) {
+            long real = NOW + 20 * MIN + r.nextInt(60) * 1000L, web = real + (r.nextInt(121) - 60) * 1000L, layerMs = (20 + r.nextInt(70)) * 1000L;
+            long every = r.nextBoolean() ? layerMs : 5 * MIN, slowNews = r.nextInt(21) * 1000L, run = real + MIN + r.nextInt(39) * MIN + r.nextInt(60) * 1000L;
+            boolean taps = r.nextInt(3) > 0, saving = r.nextInt(4) == 0, off = r.nextInt(5) == 0, siteMisses = r.nextInt(6) == 0;
+            long tapAfter = (5 + r.nextInt(280)) * 1000L, runout = run + (1 + r.nextInt(5)) * layerMs, phase = r.nextInt((int) every);
+            AlarmBook b = new AlarmBook();
+            java.util.Set<String> rang = new java.util.HashSet<>(), early = new java.util.HashSet<>();
+            FeedPlan.Print last = null;
+            long look = NOW, stopAt = 0, told = 0, first = 0, ends = 0, moved = 0;
+            int rings = 0;
+            for (long t = NOW; t < run + 45 * MIN; t += 5_000) {
+                AlarmBook.Entry x = b.get(id);
+                boolean due = x != null && x.next > 0 && x.next <= t && (!old || x.rings == 0);
+                boolean net = !off || t < NOW + 5 * MIN;             // he turns the internet off 5 minutes in
+                if (net && (due || t >= look)) {
+                    long n = t - slowNews;                            // what the website knows
+                    boolean stands = n >= real && n < run, fills = n >= runout && n < runout + 95_000;
+                    long spoke = stands ? real : fills ? runout : n - (n + phase) % every;
+                    int layer = stands ? 456 : spoke < real ? (int) (456 - (real - spoke + layerMs - 1) / layerMs) : (int) (456 + Math.max(0, spoke - run) / layerMs);
+                    long cont = told > 0 ? told : n >= run && !siteMisses ? run : 0;
+                    FeedPlan.Print q = evening(t, stands || fills ? "paused" : "printing", layer, spoke, n >= real ? real : web, cont);
+                    q.movedAt = last != null && last.layer == q.layer && moved > 0 ? moved : t;
+                    moved = q.movedAt;
+                    last = q;
+                    for (FeedPlan.Pause a : q.pauses) if (a.continued || (!old && FeedPlan.over(q, a, rang, t))) b.ranOn("fam/boy/" + a.n, a.continued ? a.continuedAt : t);
+                    String l = FeedPlan.link(q, "yours3dindia.com", rang, early, t);
+                    List<AlarmBook.Entry> want = l == null ? Collections.<AlarmBook.Entry>emptyList() : goodAt(l, t).alarms;
+                    FeedPlan.guesses(q, want);
+                    b.follow("fam/boy", want, rang, true, t);
+                    x = b.get(id);
+                    long next = 0;
+                    boolean back = false;
+                    for (AlarmBook.Entry e : b.coming()) { next = next == 0 ? e.due() : Math.min(next, e.due()); back |= !old && e.rings > 0; }
+                    look = t + (back ? MIN : FeedPlan.pace(true, saving, !b.waiting().isEmpty(), next, t));
+                    if (x == null || x.next == 0) { if (ends > 0) ends = 0; if (stopAt > 0) stopAt = 0; } // it went quiet by itself
+                }
+                x = b.get(id);
+                if (x != null && x.next > 0 && x.next <= t && b.fired(id, t) != null) {
+                    rings++;
+                    rang.add(id);
+                    if (first == 0) first = t;
+                    ends = t + AlarmBook.RING_MS;
+                    if (taps) stopAt = t + tapAfter;
+                }
+                for (AlarmBook.Entry e : new java.util.ArrayList<>(b.coming())) { // the end of the print, set as a guess 12 minutes later: it must not ring, nor bring the pause back
+                    if (e.id.equals(id) || e.next == 0 || e.next > t) continue;
+                    AlarmBook.Entry again = b.fired(e.id, t);
+                    if (again == null) continue;
+                    if (again.id.equals(id)) rings++; else if (!off) wrong++;
+                }
+                if (ends > 0 && t >= ends) { ends = 0; stopAt = 0; b.ringEnded(id); }
+                if (stopAt > 0 && t >= stopAt) {
+                    stopAt = 0; ends = 0;
+                    x = b.get(id);
+                    int means = !old ? FeedPlan.stopMeans(last, x.swap.layer, !net, t) : FeedPlan.stale(last, t) || FeedPlan.stopCounts(last.status, last.layer, x.swap.layer) ? FeedPlan.SWAPPED : FeedPlan.AGAIN;
+                    if (means == FeedPlan.HEARD) b.stop(id);
+                    else if (means == FeedPlan.SWAPPED) { b.swapped(id, t); if (net) told = t; }
+                    else { b.remove(id); b.set(new AlarmBook.Entry(id, t + 3 * MIN, x.text, x.swap, x.since), t); rang.remove(id); early.add(id); look = t; }
+                }
+            }
+            if (rings == 0) { if (run - real > 2 * MIN) none++; } // swapped within 2 minutes: nothing to ring for
+            else lateMost = (int) Math.max(lateMost, (first - real) / 1000);
+            // he answered it, or the printer ran on (and the phone could know) before it would come back
+            boolean over = taps || (!off && run + slowNews <= first + AlarmBook.RING_MS + AlarmBook.SNOOZE_MS - 5_000 && !siteMisses);
+            if (over && rings > 1) { many++; if (!old && many < 4) System.out.println("  evening " + k + ": " + rings + " rings, taps " + taps + " off " + off + " news every " + every / 1000 + " s, website " + (web - real) / 1000 + " s, Stop after " + tapAfter / 1000 + " s, first " + (first - real) / 1000 + " s, ran on " + (run - real) / 1000 + " s"); }
+        }
+        if (old) return many;
+        eq(0, many, "one ring for one swap in every evening");
+        eq(0, none, "and no evening without a ring");
+        eq(0, wrong, "no \"finished\" while a pause is open");
+        ok(lateMost <= 180, "rings at most 3 minutes after the real stop, latest " + lateMost + " s");
+        return many;
+    }
+
     public static void main(String[] args) throws Json.Bad {
+        int before = oneRing(true);
+        ok(before > 0, "the test sees the fault of 3.19: " + before);
+        System.out.println("evenings of 4000 with more than one ring: 3.19 " + before + ", now " + oneRing(false));
         links();
         colours();
         plans();

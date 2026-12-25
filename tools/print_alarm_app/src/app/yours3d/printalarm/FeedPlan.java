@@ -215,12 +215,13 @@ final class FeedPlan {
         if (!p.name.isEmpty()) b.append("&job=").append(enc(p.name.replace('|', ' ').replace('#', ' ')));
         if (p.startedAt > 0 && p.startedAt <= now) b.append("&start=").append(p.startedAt);
         if (site != null && p.report != null) b.append("&site=").append(enc(site)).append("&key=").append(p.report);
-        Pause open = p.open();
+        Pause open = null;
+        for (Pause a : p.pauses) if (!a.continued && !over(p, a, rung, now)) { open = a; break; }
         boolean any = false, fresh = !stale(p, now);
         String status = fresh ? p.status : null;   // v3.15: old printer news: ring by time
         int layer = fresh ? p.layer : 0;
         for (Pause a : p.pauses) {
-            if (a.continued) continue;
+            if (a.continued || over(p, a, rung, now)) continue;
             long at = a.at;
             boolean rang = rung.contains(p.id + "/" + a.n);
             if (!a.sure) {
@@ -240,9 +241,11 @@ final class FeedPlan {
             b.append("&p").append(a.n).append('=').append(enc(at + "|" + a.out + "|" + a.in + "|" + (a.layer > 0 ? a.layer : "")));
             any = true;
         }
-        if (p.finishAt > now) {
+        // v3.20: a pause is still open: the end moves on with it, or "finished" rang at 01:17 while the lady stood at her pause since 20:22
+        long end = p.finishAt > 0 && !p.finishSure && open != null ? Math.max(p.finishAt, now + GUESS_HOLD_MS) : p.finishAt;
+        if (end > now) {
             String text = (p.name.isEmpty() ? "Print" : p.name) + " finished.";
-            b.append("&end=").append(enc(p.finishAt + "|" + text));
+            b.append("&end=").append(enc(end + "|" + text));
             any = true;
         }
         return any ? b.toString() : null;
@@ -347,6 +350,29 @@ final class FeedPlan {
      *  pause's layer. Before that Stop only quiets it; it rings again at the real pause. Unknown layers: it counts. */
     static boolean stopCounts(String status, int liveLayer, int pauseLayer) {
         return atPause(status, liveLayer, pauseLayer) || liveLayer <= 0 || pauseLayer <= 0 || liveLayer >= pauseLayer;
+    }
+
+    /**
+     * v3.20 (owner 2026-12-25 "Today alarm ran 3 times for single swap twice make sure it won't happen"): what his Stop on a pause
+     * means. SWAPPED: as before, swapped and printing again (the printer is past it, or nobody can tell: no news, old news, no
+     * internet). HEARD: the printer stands at the pause, or is 1 to LAYERS_BEHIND layers before it: quiet, never rung again for this
+     * pause; the printer itself tells when it runs on. AGAIN: it rang long before the pause (v3.8): it comes back at the real one.
+     */
+    static final int SWAPPED = 0, HEARD = 1, AGAIN = 2;
+
+    static int stopMeans(Print last, int pauseLayer, boolean offline, long now) {
+        if (last == null || last.status == null || offline || stale(last, now)) return SWAPPED;
+        if (atPause(last.status, last.layer, pauseLayer)) return HEARD;
+        if (stopCounts(last.status, last.layer, pauseLayer)) return SWAPPED;
+        return last.layer >= pauseLayer - LAYERS_BEHIND ? HEARD : AGAIN;
+    }
+
+    /**
+     * v3.20: this pause RANG, and the printer prints again past it: over, also when the website missed that it ran on. Never for a
+     * pause that did not ring yet: the website may hold the layers of another file.
+     */
+    static boolean over(Print p, Pause a, Set<String> rung, long now) {
+        return rung.contains(p.id + "/" + a.n) && "printing".equals(p.status) && p.layer > 0 && a.layer > 0 && p.layer > a.layer + 1 && !stale(p, now);
     }
 
     /** A print that left the feed: its finish rings now only if the printer was on its last layers (finished);

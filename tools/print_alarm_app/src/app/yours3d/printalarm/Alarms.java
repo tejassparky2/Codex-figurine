@@ -151,12 +151,28 @@ final class Alarms {
 
     /** v3.8: Stop before the printer got to the pause. -1 from stop(). */
     static final long EARLY = -1;
+    /** v3.20: the printer still stands at the pause: quiet, not reported as swapped (the website closed a waiting print on 25 Dec). */
+    static final long HEARD = -2;
 
     /** He pressed Stop: swapped and printing again, so later pauses move. The website hears it too (v3.3). Returns the wait. */
     static long stop(Context c, String id) {
         AlarmBook.Entry pressed = book(c).get(id);
         if (pressed != null) Diary.add(c, "You pressed Stop: " + pressed.text);
-        if (early(c, id)) return EARLY;
+        FeedPlan.Print last = id.endsWith(AlarmBook.END) ? null : Feed.last(c, AlarmBook.group(id));
+        int means = pressed == null ? FeedPlan.SWAPPED : FeedPlan.stopMeans(last, pressed.swap.layer, Feed.offline(c), System.currentTimeMillis());
+        if (means == FeedPlan.AGAIN && early(c, id)) return EARLY;
+        if (means == FeedPlan.HEARD) { // v3.20: quiet for good; the feed closes it when the printer runs on (ranOn)
+            synchronized (Alarms.class) {
+                AlarmBook b = book(c);
+                b.stop(id);
+                unclock(c, id);
+                save(c, b);
+            }
+            Diary.add(c, "Quiet: it does not ring again for this swap. The printer tells when it prints again");
+            RingService.drop(id);
+            Feed.schedule(c, 60_000);
+            return HEARD;
+        }
         boolean known;
         long waited;
         synchronized (Alarms.class) {
@@ -184,8 +200,7 @@ final class Alarms {
         synchronized (Alarms.class) {
             AlarmBook b = book(c);
             AlarmBook.Entry e = b.get(id);
-            if (e == null || last == null || FeedPlan.stale(last, System.currentTimeMillis()) // v3.15: old news: his Stop counts
-                    || FeedPlan.stopCounts(last.status, last.layer, e.swap.layer)) return false;
+            if (e == null || last == null) return false;
             b.remove(id);
             unclock(c, id);
             again = new AlarmBook.Entry(id, System.currentTimeMillis() + 3 * 60_000, e.text, e.swap, e.since);

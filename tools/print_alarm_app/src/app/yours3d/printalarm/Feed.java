@@ -220,7 +220,8 @@ final class Feed {
                 } catch (SecurityException notAllowed) { /* the app's checks say what to switch on */ }
                 continue;
             }
-            for (FeedPlan.Pause a : print.pauses) if (a.continued) Alarms.ranOn(c, print.id + "/" + a.n, a.continuedAt); // v3.19
+            for (FeedPlan.Pause a : print.pauses) // v3.19; v3.20: or its layer says so
+                if (a.continued || FeedPlan.over(print, a, rang, now)) Alarms.ranOn(c, print.id + "/" + a.n, a.continued ? a.continuedAt : now);
             String link = FeedPlan.link(print, site, rang, set(c, EARLY), now);
             List<AlarmBook.Entry> want = Collections.emptyList();
             if (link != null) {
@@ -287,7 +288,7 @@ final class Feed {
     }
 
     /** No internet at all for this app: turned off, or no signal. Power saving is a fault to tell, not his choice. */
-    private static boolean offline(Context c) {
+    static boolean offline(Context c) {
         ConnectivityManager net = c.getSystemService(ConnectivityManager.class);
         PowerManager pm = c.getSystemService(PowerManager.class);
         return net != null && net.getActiveNetwork() == null && (pm == null || !pm.isPowerSaveMode());
@@ -466,6 +467,7 @@ final class Feed {
         long next = 0;
         for (AlarmBook.Entry e : b.coming()) {
             if (!prints.contains(e.group())) continue;
+            if (e.rings > 0) return 60_000L; // v3.20: it rang and may come back: see within a minute that the printer runs again
             next = next == 0 ? e.due() : Math.min(next, e.due());
         }
         if (!set(c, MISS).isEmpty()) return 60_000L; // v3.15: a print went missing: make sure, in a minute

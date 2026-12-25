@@ -290,3 +290,15 @@ power saving alone did not block the app).
 - Tested: 365 checks on the PC, lint clean, APK checks PASS. Pretend phone with a test feed (website a minute early, printer stops, runs again 70 s later): silent before
   the stop, rang once 42 s after it, went quiet by itself at the next look after the printer ran on, next pause set, 0 crashes. Not tested on his Samsung.
 - Old against new, same evening (website 0 / 20 / 50 s early): with his Stop 1 / 2 / 2 rings -> 1 / 1 / 1; without his Stop 2 / 3 / 3 -> 1 / 1 / 1.
+
+## v3.20 (owner 2026-12-25 06:33 "Today alarm ran 3 times for single swap twice make sure it won't happen")
+- Causes found: (1) his Stop while the printer still stood was sent as "swapped": the website closed the pause, got a sure end 4 h too early, and "finished" rang at 01:17
+  while the lady stood at layer 601. (2) A pause he had quieted or missed came back when the guessed end of the print was reached. (3) A ring that comes back after 10 minutes
+  did not ask the printer first, so it could ring after he had swapped. (4) Stop one layer early, with news 3 to 5 minutes old, still came back (left over from 3.19).
+- `FeedPlan.stopMeans`: SWAPPED (past the pause, or no news / no internet), HEARD (stands at it, or 1 to 3 layers before: quiet for good, nothing sent, the printer closes it), AGAIN (rang long before).
+- Before EVERY ring the app asks the printer (`AlarmReceiver`); after a ring it looks every minute until the pause is over; `FeedPlan.over`: it rang and the printer is past the layer.
+- The end of a print is never set closer than 15 minutes while a pause is open.
+- `Tests.oneRing`: 4000 made-up evenings (website a minute early or late, news every layer or every 5 min, battery saving, internet off, filament stops, Stop at any moment or never): one ring per swap
+  in all of them. The same test without the end rule: 1705 evenings with more than one ring.
+- Still on purpose: phone never touched AND swap not done -> it rings again after 10 minutes (he sleeps, the printer waits). Stop or Later ends it.
+
