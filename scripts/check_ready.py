@@ -43,6 +43,7 @@ def main(argv=None):
     ap.add_argument("--soles", help="why a foot may stay uneven (kneeling knee, paws): the sole FAIL becomes a note. Shoes: never, fill them with pipeline/solecut.py flat_soles()")
     ap.add_argument("--faces", help="REPORT.json of scripts/qa/face_lines.py with every row answered, or 'none: why there is no face on this part' (owner 2026-12-24, eight circles on a face that had passed every check)")
     ap.add_argument("--tilt", type=float, help="tilt of the file about X, degrees (-45); default: read from the name (tilt45 = -45, else upright)")
+    ap.add_argument("--late", help="the owner's own reason why a swap may come later than the colours need (a clock time he chose)")
     ap.add_argument("--ship", help="'none: why' when the ankles need no parcel check (arm, mug, a figure glued between others); owner 2026-12-24: the kurta boy arrived with a leg off")
     a = ap.parse_args(argv)
     bad = []
@@ -114,6 +115,13 @@ def main(argv=None):
         for s in stops:
             v = PT.from_start(*lay[s])    # never earlier than the slicer + start-up (alarm rang early, 2026-12-18)
             print(f"  pause at layer {s}: REAL TIME {int(v[0] // 60)} h {int(v[0] % 60):02d} min after the start = h {v[0] / 60:.2f} (tell the owner and the website this one)")
+        try:        # as early as the colours allow (owner 2026-12-26: white ended at layer 92, the swap stood at 176 = 1 h 25 of his night)
+            sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import swap_window as SW
+            for ok, t in SW.judge(str(g), [(l, h - 1) for l, (z, h) in zip(sorted(stops), sorted(fp))]):
+                if ok: print("  swap", t)
+                elif a.late: print("  note swap", t, "| allowed:", a.late)
+                else: bad.append(f"swap too late or not free: {t} (move the pause up; only when the owner chose the later clock time: --late 'why')")
+        except Exception as e: bad.append(f"swap layers not checked: {type(e).__name__} {e}")  # noqa: BLE001
     lost = log.count("Potentially lost branch")
     if lost:
         print(f"  WARN {lost} 'Potentially lost branch' tree-support warning(s): look at the supports in Orca")

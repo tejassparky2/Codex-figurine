@@ -1,10 +1,12 @@
 ---
 name: pause-in-wake-hours
-description: Pick each pause layer so its real clock time falls in the owner's awake hours (owner 2026-12-18); earliest layer only when that time is awake
+description: "Every swap right after the old colour ends (owner 2026-12-26, coder: 83 layers = 1 h 25 too late at night); later only when he himself picks a clock time; check_ready.py FAILS a late swap"
 metadata:
   type: feedback
 ---
-Owner 2026-12-18 (three men, after I suggested always pausing right after the colour ends): "We will plan pause according to my wake and sleep cycle".
+**NEWEST, 2026-12-26 02:42** (photo of the coder's white shoe, swap at layer 176, white ended at 92): "See again you waited so many layers after white finished also to swap please don't do this atlest at night for sleep". Default = the EARLIEST layer: last use of the old colour + 1 to 4 layers. `scripts/qa/swap_window.py` + `check_ready.py` (FAIL over 6 layers, `--late 'why'` only for a time he chose). He told the same on the scarf lady's shoes. Say with every file when each swap comes and until when it can wait.
+
+Older: owner 2026-12-18 (three men, after I suggested always pausing right after the colour ends): "We will plan pause according to my wake and sleep cycle".
 
 **Why:** a pause while he sleeps stops the printer for hours; where in the colour's window the pause sits is free to choose.
 

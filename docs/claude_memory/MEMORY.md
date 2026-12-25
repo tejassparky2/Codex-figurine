@@ -64,7 +64,7 @@
 - [Designed objects: beautiful first](designed-objects-beautiful.md) — keychains/name boards/signs: ChatGPT flat-vector design first, then image_relief; never plain box+text (owner 2026-12-09)
 - [Time-box workers](time-box-workers.md) — owner 2026-12-09: rounds took hours; briefs need a ~45 min time box, reuse precedent scripts as-is, checkpoint at 20 min
 - [Reduce a little, not literal](reduce-a-little-not-literal.md) — "reduce so it matches art" = keep ~60-75 %, never the art's raw proportions (bust r1g "Very bad", r1h OK)
-- [Keep tools latest](keep-tools-latest.md) — owner 2026-12-10: update every tool to latest; winget apps + e3d pip with freeze backup + 7 selftests; never mid-run
+- [Keep tools latest](keep-tools-latest.md) — owner 2026-12-10: latest tools; winget apps + e3d pip with freeze backup + 7 selftests; never mid-run
 - [Anime sculpted eyes A-Z](anime-sculpted-eyes-method.md) — docs/ANIME_METHOD.md: eyeball sphere white, lash clay all black, 6 checks, never undo accepted regions (owner "workable" 2026-12-10)
 - [READY files fast](ready-files-fast.md) — print-ready on an accepted model = me: export + tilt_project + ONE check_ready slice, minutes; name the job back first (owner 2026-12-10)
 - [Fragile check once](fragile-check-once.md) — fragile-parts check on EVERY job, once, only after the owner approves the colouring, before READY; report each thin feature with numbers (owner 2026-12-11)
@@ -83,7 +83,7 @@
 - [Printed jobs may be deleted](keep-all-rounds-for-training.md) — owner 2026-12-23: no ML training; scripts/clean_printed.py lists, delete only after his yes; keep tools, lessons, last print files, Tripo originals
 - [vast.ai GPU rental](vast-ai-gpu-rental.md) — owner account, $8.33 credit (2026-12-14); stages 2/4 only, estimate + OK first, Secure Cloud for customer data, destroy after
 - [Regions + edges are the goal](regions-and-edges-are-the-goal.md) — owner 2026-12-15: colour identity/spool does not matter; colours stay in their region, clean non-jagged edges, face first (lashes, brows, hairline, teeth)
-- [Pack meshes after rounds](pack-meshes-after-rounds.md) — run scripts/npz_store.py pack on the job after every round (lossless dedup, np.load auto-restores); disk hit 99 % on 2026-12-15
+- [Pack meshes after rounds](pack-meshes-after-rounds.md) — run scripts/npz_store.py pack on the job after every round (lossless, np.load auto-restores)
 - [Strong, hidden from the front](strong-hidden-from-front.md) — every fragile FAIL is strengthened by default on every model (ribs/webs/fills from behind), front at yaw 0/±35 unchanged (owner 2026-12-15)
 - [Realistic couples: 6.5 heads](semi-real-couple-6-5-heads.md) — standing semi-real couples of ANY size drawn 6.5 heads tall, body slightly wider, still realistic, beside a natural version (owner 2026-12-16)
 - [Tripo COLOUR mode = first body pass](tripo-colour-mode-first-pass.md) — Segment > Custom > palette icon, 40 cr (ask first): 7 % off ours on the bust; then our edge + face tools; never parts mode for colour
@@ -103,7 +103,7 @@
 - [Base text = website, never ask](base-text-from-website.md) — website orders tab base texts are always correct; build bases straight away (owner 2026-12-18); no text on the order = NO base (saint, 2026-12-22)
 - [Profile before speed work](profile-before-speedup.md) — time the WHOLE chain + cProfile first; the real slowness was 100 MB mesh text I/O, not maths (2026-12-18, 260 s -> 114 s)
 - [Website = newest file](website-latest-files.md) — every sent file: scripts/publish_file.py set KEY FILE (list + website in one step), then check; old versions to old/ (owner 2026-12-18)
-- [Pauses in his awake hours](pause-in-wake-hours.md) — choose the pause layer inside the colour window so the clock time is when he is awake; tell start time if none fits (owner 2026-12-18)
+- [Swaps as early as possible](pause-in-wake-hours.md) — owner 2026-12-26: swap right after the old colour ends, never layers later (coder: 1 h 25 lost at night); check_ready FAILS it; later only for a clock time he picks
 - [Log every circle](log-every-circle.md) — owner 2026-12-18: every circle picture + his words + the fix -> owner_circles_*.jpg + docs/CIRCLE_LOG.md + circle-recall harness, same turn
 - [Gemini pose, ChatGPT flat](multiview-gemini-pose-chatgpt-flat.md) — next order trial (owner 2026-12-18): Gemini side/back views (pose holds), ChatGPT flattens colours; owner approves set before Tripo
 - [Split = family-of-6 way](split-family6-way.md) — seams behind + shown first, glue_ready/ready_checks PASS, slide-in side told; never tiny curved covers or another printer's spool (saree 2026-12-19)

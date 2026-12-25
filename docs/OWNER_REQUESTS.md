@@ -957,3 +957,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-26 ~01:00 owner: "What about your previous ones" (Pethiyan boxes: compared), "Where to print logo and thankyou card?" -> tagsen.in for both, files ready, `projects/packaging/README.md`.
 - 2026-12-26 01:20 owner: "Please make a .bat file which i can run when this wifi goes it just gone now or make it auto run fix and all stopped claude session should continue" -> `scripts/wifi_fix/README.md`.
 - 2026-12-26 01:50 owner: "The gold was got over so i used molten gold on left layers let's see how it comes out" -> `projects/studio_wall/README.md`, `docs/filament_seed.json`.
+- 2026-12-26 02:42 owner: "See again you waited so many layers after white finished also to swap please don't do this atlest at night for sleep"; "Alarm also ran 2 times" -> swaps right after the old colour ends (LESSONS_ALL P2, check_ready).
