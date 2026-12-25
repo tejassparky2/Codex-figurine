@@ -153,3 +153,8 @@ checks PASS; NOT yet run on a phone.
 - Pretend phone (Android 16): before, "Blocked by your admin: Accessing Work data from a Personal app is not
   permitted"; after the update (rules re-applied on MY_PACKAGE_REPLACED) both pickers switch sides both ways.
 
+
+## Notification access on the work side: not possible (owner 2026-12-26 03:08 "It says notification access not available for apps in your work profile so add that feature to yours3d work")
+- Android's own rule (NotificationListenerService page, read 2026-12-26): "The system also ignores notification listeners running in a work profile." No profile owner right changes it, so Yours3D Work cannot open it.
+- Ways round, looked at and not built: a listener in the PERSONAL copy of Yours3D Work that wakes Print alarm on the work side. The two sides can only reach each other in the background with "connected apps" consent (profile owners are left out, from memory, not tested) or by opening a screen from the background (needs "display over other apps"). More permissions and less sure than an alarm should be.
+- Answer: Print alarm belongs on the personal side. It then also rings while "Work apps" is paused.
