@@ -17,3 +17,4 @@
 - Hanging: 5 screws (4 x 50 mm, head up to 9.5 mm wide and 3.2 mm thick) through 20 mm tubes, keyholes in the back; `Y3D-Sign-drill-plan.png`. LED strip on the back, 14 mm inside the edge: Y 117 cm, word 111 cm.
 - Checks: Bambu warning empty, verify PASS, first layer ok (163-341 cm2 on the plate), no supports. Not printed yet.
 - Shapely + svgpathtools are not in the e3d venv: `pip install --target DIR shapely svgpathtools svgwrite mapbox-earcut` and PYTHONPATH=DIR.
+- 2026-12-25 13:45 owner: white in place of Light Beige (the two top faces of the Y arms, plates 2 and 3, 4 g each). No change to the files: every change flushes 900 mm3. Same white on both plates.
