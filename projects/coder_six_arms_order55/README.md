@@ -132,3 +132,7 @@ Light dots moved in (`ready/v9/dots.py`): black to the white 0.97 mm (was 0.46-0
 ## v10 (2026-12-25 22:57): THE man file; v9 in `old/`
 Owner (circle on the right cheek, 22:43): "Make both side bear connecting correctly as proportional". `ready/v10/beard.py`: one outline in the side view for both cheeks, about 6 mm wide like the sideburn above it, cut in with a smooth edge: jaw band -> in front of the ear -> sideburn (94 + 82 mm2 skin -> black). From the front only a thin line at the outline of the face is new. The approved picture shows the front only, there the beard fades out at the jaw.
 15 h 24; stops 176 (+3 h 39) Pure White -> Black, 237 (+5 h 16) Royal Blue -> Pure White, 554 (+10 h 51) Light Blue -> Dark Green. check_ready PASS (160 face places, 13 new ones looked at), colours 0.00 mm2 wrong, verify 1/1, 0 patches in the air.
+
+## v10 AS THE OWNER REPAIRED IT = THE FILE (2026-12-25 23:05), PRINTING on the U1 since 23:06
+"there were leaks in here i fixed them": in Orca he took 9.27 mm2 of black off the smooth lip under the moustache (8.55 middle and right, 0.73 at the left end); nothing else changed (read triangle by triangle). Saved over `models/print_ready/...-v10.3mf`; safe copy `ready/v10/...-OWNER-PAINTED.3mf`, mesh with his colours `ready/v10/owner.npz`. NEVER rebuild over it. His slice: 15 h 31, stops 176 (+3 h 43), 237 (+5 h 21), 554 (+10 h 58).
+`bare_edge.py` had found 6.19 of the 9.27 mm2; I had answered it away as "one joined line".

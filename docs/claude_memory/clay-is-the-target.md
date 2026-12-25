@@ -32,3 +32,5 @@ Related: [[apply-proven-methods-by-default]], [[anime-sculpted-eyes-method]], [[
 - the CLAY decides every edge.
 
 On the saint I briefed "lids skin" from a misreading. The art shows the lid rims white, so the fix was to give the rim the art's colour (white) and to trace the clay rim for the edge, not to fit the art's outline.
+
+**2026-12-25, coder man:** the owner took 9.3 mm2 of black off the smooth lip under the moustache in Orca himself ("there were leaks in here i fixed them"). bare_edge.py had listed it and I had called it "one joined line". A listed spill on a face is repaired, never explained away.
