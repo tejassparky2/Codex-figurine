@@ -31,3 +31,7 @@ Pick told to him: brown box + our black and gold sticker + name tag (`Brown-box-
 ### Black paper on a brown box (owner ~22:15: "any block paper or self stick paper to wrap and make it black box?")
 A 9 inch cube needs a piece 97 x 47 cm. Black paper roll 24 inch x 20 m, 100 gsm, Rs 495 (Flipkart, Malani Stores) = 20 boxes, Rs 25 each. Self-adhesive film 60 x 400 cm at Rs 881 = 4 boxes, Rs 220 each: no.
 Best: a BAND 12 cm wide round the box from the same roll = 100 bands, Rs 5 each (`Brown-box-black-band.jpg`); sticker and tag sit on it, courier label on the brown side. Not tried on a real box yet.
+
+### Box by figurine size, not one box for all (owner ~22:14: "big boxes increases courier cost drastically")
+`box_size.py` (or `box_size.py W D H` with the base, mm) picks the smallest brown box sold with 25 mm+ foam on every side and gives the courier weight (L x B x H cm / 5000, 0.5 kg steps; some couriers use 4000-4750). Replaces the 9 x 9 x 9 pick above.
+Three sizes cover our orders (upack.in, 3 ply, GST in): 9x7x6 = 25 for Rs 972 (singles, couples, family of 4: 1.5 kg) | 8x8x9 = 10 for Rs 531 (busts, wide bases: 2.5 kg) | 10x10x10 = 10 for Rs 765 (180 mm, long bases: 4 kg). A 9x9x9 for everything is charged as 3 kg.
