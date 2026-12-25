@@ -13,6 +13,8 @@ from svgpathtools import parse_path
 D = Path('projects/studio_wall/w/s'); D.mkdir(parents=True, exist_ok=True)
 SVG = open('C:/Users/tejas/website/yourideas3d/public/brand/header-logo-gold.svg', encoding='utf8').read()
 MARK_H, WORD_W, RIM, BACK, BRO, GOL, LIT = 330., 500., 5., 6.8, 8., 11.8, 13.2          # mark height, word width, black rim round everything, backer thickness
+WORD_BACK = False       # owner 2026-12-25: "For yours3d i don't want white background let the wall be it's background" -> loose gold letters straight on the wall (True = the first version on a black plate)
+LT = 12.                # thickness of a loose letter
 TAB, SLOT, GAP, TW, TL = 3.0, 3.4, .2, 28., 15.         # tab thickness, slot height, room round the tab, tab width, tab length
 HEAD, NECK, LIP, CAV, RISE = 10.5, 5.2, 2.0, 5.4, 11.   # keyhole: hole for the screw head, slot for its neck, lip, top of the pocket, way up
 # ---- the drawing -----------------------------------------------------------------------------------------------------------
@@ -45,7 +47,8 @@ cuts = []
 for i in (2, 4):                                    # after "You" .. : letters 0-2 | 3-4 | 5-6   (Yo u r s 3 D)
     cuts.append((letters[i].bounds[2] + letters[i + 1].bounds[0]) / 2)
 B = [-999] + cuts + [999]
-for i in range(3): PIECE[f'word{i + 1}'] = wb.intersection(box(B[i], -999, B[i + 1], 999)); tabs[f'word{i + 1}'] = []
+if not WORD_BACK: cuts = []
+for i in range(3 if WORD_BACK else 0): PIECE[f'word{i + 1}'] = wb.intersection(box(B[i], -999, B[i + 1], 999)); tabs[f'word{i + 1}'] = []
 for i, x in enumerate(cuts):
     s = wb.intersection(LineString([(x, -999), (x, 999)])).bounds; seam_tabs(f'word{i + 1}', f'word{i + 2}', LineString([(x, s[1] + 6), (x, s[3] - 6)]), 1, min(TW, s[3] - s[1] - 14))
 # ---- keyholes: (x, y) = where the screw sits when the sign hangs -------------------------------------------------------------
@@ -67,7 +70,7 @@ def top(g, z0, z1, bev=.6):                         # last 0.6 mm steps back 0.2
     r = slab(g, z0, z1 - bev)
     for i in range(3): r += slab(g.buffer(-.2 * (i + 1), join_style=2), z1 - bev + .2 * i, z1 - bev + .2 * (i + 1))
     return r
-info = {}
+info = {}; HANG = {n: h for n, h in HANG.items() if n in PIECE}
 for n, g in PIECE.items():
     is_w = n.startswith('word'); own = unary_union([t for _, t in tabs[n]]) if tabs[n] else Polygon(); host = own.intersection(back if not is_w else wb).difference(g) if tabs[n] else Polygon()
     take = unary_union([t for h in tabs for gst, t in tabs[h] if gst == n]); cut = take.buffer(GAP, join_style=2) if not take.is_empty else Polygon()
@@ -85,10 +88,14 @@ for n, g in PIECE.items():
     for col, ms in M.items():
         if ms: m = trimesh.util.concatenate(ms); assert all(x.is_watertight for x in ms), (n, col); np.savez(D / f'{n}_{col}.npz', v=(m.vertices - c), f=m.faces)
     s = unary_union([g, host]).bounds; print(f"{n:10s} {s[2] - s[0]:.0f} x {s[3] - s[1]:.0f} mm", 'screw', info[n]['screw'], {q: len(ms) for q, ms in M.items() if ms})
+if not WORD_BACK:
+    for i, g in enumerate(letters):                 # one gold solid per letter, flat back, small bevel in front; x0 = its left edge from the middle of the word, y0 = its foot from the line the letters stand on
+        g = clean(g, .2); bb = g.bounds; c = np.array([(bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, 0]); ms = top(g, 0, LT); assert all(m.is_watertight for m in ms); m = trimesh.util.concatenate(ms); np.savez(D / f'letter{i}_gold.npz', v=(m.vertices - c), f=m.faces)
+        thin = g.difference(g.buffer(-.8).buffer(.85)); info[f'letter{i}'] = dict(bounds=[round(x, 2) for x in bb], centre=[round(x, 3) for x in c[:2]], screw=None, area=round(g.area)); print('letter', 'Yours3D'[i], 'left %.1f right %.1f foot %.1f top %.1f' % (bb[0], bb[2], bb[1], bb[3]), 'area', round(g.area), 'thinner than 1.6 mm:', round(thin.area, 1), 'mm2')
 tube = Point(0, 0).buffer(8, 48).difference(Point(0, 0).buffer(2.4, 32)); foot = {c: trimesh.util.concatenate(slab(tube, *z)) for c, z in (('black', (0, BACK)), ('brown', (BACK, BRO)), ('gold', (BRO, 20)))}
 for c, m in foot.items(): np.savez(D / f'tube_{c}.npz', v=m.vertices, f=m.faces)
 led = {'Y': back.buffer(-14), 'word': wb.buffer(-14)}; print('LED strip on the back, 14 mm inside the edge:', {q: round(sum(x.exterior.length for x in (g.geoms if hasattr(g, 'geoms') else [g])) / 10) for q, g in led.items()}, 'cm')
-json.dump(dict(pieces=info, back=[list(map(list, back.exterior.coords))], word=[list(map(list, wb.exterior.coords))], cuts=cuts, yc=yc), open(D / 'sign.json', 'w'))
+json.dump(dict(letters=[[list(map(list, clean(g, .2).exterior.coords))] + [list(map(list, h.coords)) for h in clean(g, .2).interiors] for g in letters], pieces=info, back=[list(map(list, back.exterior.coords))], word=[list(map(list, wb.exterior.coords))], cuts=cuts, yc=yc), open(D / 'sign.json', 'w'))
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 fig, ax = plt.subplots(1, 2, figsize=(17, 8))
 def fill(a, g, c, z=1, dy=0):

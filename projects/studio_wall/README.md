@@ -18,3 +18,13 @@
 - Checks: Bambu warning empty, verify PASS, first layer ok (163-341 cm2 on the plate), no supports. Not printed yet.
 - Shapely + svgpathtools are not in the e3d venv: `pip install --target DIR shapely svgpathtools svgwrite mapbox-earcut` and PYTHONPATH=DIR.
 - 2026-12-25 13:45 owner: white in place of Light Beige (the two top faces of the Y arms, plates 2 and 3, 4 g each). No change to the files: every change flushes 900 mm3. Same white on both plates.
+
+## LETTERS WITHOUT A BACKING (owner 2026-12-25 13:43: "For yours3d i don't want white background let the wall be it's background" / "Don't want black bg i mean")
+- "Yours3D" = 7 loose letters, all Silk Molten Gold, 12 mm thick, flat backs, taped or glued straight on the wall. `sign.py` (`WORD_BACK = False`), `plates.py`, `w/show2.py` (picture, hanging plan, paper guide 1:1 on 2 x A4), `w/thumb.py` (the right small picture in the file).
+- The Y keeps its black rim (plate 1 is printed); its two arms are byte-for-byte the same as before, so they fit plate 1.
+| Plate | Time | Spools |
+|---|---|---|
+| 2 Y left arm | 2 h 25 | black 39, dark brown 10, gold 17, white 4 g |
+| 3 Y right arm | 2 h 06 | black 33, dark brown 5, gold 17, white 4 g |
+| 4 letters + 3 wall tubes | 3 h 37 | gold 93 g, no colour change |
+- 7 h 56 -> 8 h 08 in all instead of 10 h 15 for the three old plates (in `old/`). Hanging: 3 screws (only the Y). LED strip only behind the Y (117 cm).
