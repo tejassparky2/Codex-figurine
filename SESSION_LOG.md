@@ -69,6 +69,7 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-25 22:57 CODER MAN v10 (beard joined to the sideburns, owner's circle) replaces v9 everywhere, U1 waits for it. A1 next: Mama tag (23 min) if he wants it, then the gold letters (3 h 37).
 - 2026-12-25 22:45 COUPLE PRINTED (22:31), pupils jagged (owner's photo): light dots too near the iris edge. CODER MAN v9 replaces v8 (dots moved in), waiting to be started on the U1; new check DOT + `scripts/qa/printed_eye.py`. Packaging: `projects/packaging/README.md` (box list, card, sticker, name tag).
 - 2026-12-25 ~21:45 CODER MAN v8 replaces v7 everywhere (website, PRINT NOW, chat): black under the nose taken off, all checks PASS (`projects/coder_six_arms_order55/README.md`). Same spools, stops and time.
 - 2026-12-25 ~21:20 OWNER: "Let's go coder man first": U1 after the couple (~22:30) = coder man v7 (15 h 22; swaps ~2:20 AM, ~4 AM, ~9:30 AM; end ~2 PM on the 26th), then the saint (end ~2-4 AM on the 27th, his need-by day), then the coder base.

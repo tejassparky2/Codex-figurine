@@ -128,3 +128,7 @@ Stops unchanged: 176 (+3 h 42) Pure White -> Black, 237 (+5 h 19) Royal Blue -> 
 
 ## v9 (2026-12-25 22:41): THE man file; v8 in `old/`
 Light dots moved in (`ready/v9/dots.py`): black to the white 0.97 mm (was 0.46-0.53), dot 0.9 mm. Same paint elsewhere (234 triangles), shape, supports, spools and stops as v8. check_ready PASS (164 face places), colours 0.00 mm2 wrong, eyes looked at from the print lines: round pupil, dot alone.
+
+## v10 (2026-12-25 22:57): THE man file; v9 in `old/`
+Owner (circle on the right cheek, 22:43): "Make both side bear connecting correctly as proportional". `ready/v10/beard.py`: one outline in the side view for both cheeks, about 6 mm wide like the sideburn above it, cut in with a smooth edge: jaw band -> in front of the ear -> sideburn (94 + 82 mm2 skin -> black). From the front only a thin line at the outline of the face is new. The approved picture shows the front only, there the beard fades out at the jaw.
+15 h 24; stops 176 (+3 h 39) Pure White -> Black, 237 (+5 h 16) Royal Blue -> Pure White, 554 (+10 h 51) Light Blue -> Dark Green. check_ready PASS (160 face places, 13 new ones looked at), colours 0.00 mm2 wrong, verify 1/1, 0 patches in the air.
