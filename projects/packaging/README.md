@@ -36,7 +36,7 @@ Best: a BAND 12 cm wide round the box from the same roll = 100 bands, Rs 5 each 
 `box_size.py` (or `box_size.py W D H` with the base, mm) picks the smallest brown box sold with 25 mm+ foam on every side and gives the courier weight (L x B x H cm / 5000, 0.5 kg steps; some couriers use 4000-4750). Replaces the 9 x 9 x 9 pick above.
 Three sizes cover our orders (upack.in, 3 ply, GST in): 9x7x6 = 25 for Rs 972 (singles, couples, family of 4: 1.5 kg) | 8x8x9 = 10 for Rs 531 (busts, wide bases: 2.5 kg) | 10x10x10 = 10 for Rs 765 (180 mm, long bases: 4 kg). A 9x9x9 for everything is charged as 3 kg.
 
-### Solo / couple / family, one box for 13 + 15 cm and one for 18 + 20 cm (owner ~22:17) = THE LIST, replaces the three sizes above
+### Solo / couple / family, one box for 13 + 15 cm and one for 18 + 20 cm (owner ~22:17) = THE LIST, replaces the three sizes above (13 + 15 cm: replaced by TIGHT BOXES below)
 Base as small as the body (docs/RULES.md 5.8c), 24 mm+ foam, brown 3 ply, upack.in, GST in:
 | | 13 + 15 cm | 18 + 20 cm |
 |---|---|---|
@@ -55,3 +55,15 @@ Body sizes are measured on our print files standing upright (`box_size.py` BODY)
 - **The three sizes from Pethiyan replace the Upack list:** solo 13-20 cm 10x5x5 (20 mm+ foam, 1 kg) | couple and family 13/15 cm 8.5x7x6 (26 mm+, 1.5 kg) | couple and family 18/20 cm 11x8x7 (22 mm+, 2.5 kg). 25 of each = Rs 1,049 + GST = Rs 1,102 for 75. Advice: first order cash on delivery.
 - **Mailer boxes (self-locking):** most are 1-4 inch deep; a couple needs 5 inch. Kraftix (kraftixdigital.in) plain kraft 10x8x5: 100 for Rs 3,746 GST in (Rs 37 each) = solo 13-20 cm, couple and family 13/15 cm (20 mm+ foam, 1.5 kg); with one-colour logo 50 for Rs 3,409, OUT OF STOCK that night. Upack black 10x4x4: 50 at Rs 78.51, solo 13/15 cm only; their 8x8x6 all black Rs 175.
 - Prices of the smallest order, not of bulk. Nothing ordered. Listed sizes may be outside sizes: ask before ordering.
+
+## TIGHT BOXES = THE LIST for 13 and 15 cm (owner 2026-12-26 00:25: "Why we need so much big boxes for 13 amd 15 cm please boxes should be almost fit with figurine with only 3-5cm space fod bubble rap")
+Rule: the box = figurine with base + 3 to 5 cm in all per direction (15-25 mm a side) for bubble wrap. `box_size.py` now works with it (`--foam 15`).
+| | Box | Room (in all) | Courier | Where |
+|---|---|---|---|---|
+| Solo 13 + 15 cm | 8x4x4 | 15 cm: 39-44 mm; 13 cm: 50-59 mm | 0.5 kg (0.495 at /5000, parcel under 500 g) | Flipkart "Unique Packaging Solutions" 25 for Rs 339; Upack Rs 18.84 |
+| Couple, family of 3-4, wide solo, 13 + 15 cm | 9x6x4.5 | couple 31-65 mm, family 32-65 mm | 1 kg (0.91) | **secureship.in 10 for Rs 169 + 5 % GST**, 25 for Rs 399, free delivery, 5-7 days, cash on delivery to Rs 2,000 |
+| 18 + 20 cm | solo 10x5x5, couple and family 10x8x6 | 40 mm+ | 1 / 2 kg | Pethiyan / Shiprocket (100) or Upack |
+- SecureShip (AA Thread Company, Karnal): 10 pieces least, delivery in the price, 4.8 of 195 Google reviews by their own page, 5.0 of 2 on this box; mailers only up to 3 inch deep; bubble wrap 1 m wide, 5 m from Rs 160. = the best shop found, better than Pethiyan (no reviews).
+- 8x6x5 would fit couples best (39-46 mm) but is not sold in small packs (nextinpack.com: 1,000).
+- Our own orders: hugging couple on its base 105 x 81 x 164 -> 9x6x4.5 ok; saint 58 x 92 x 130, no base -> 9x6x4.5; coder man: round base 142 mm -> 8x8x8 (secureship.in 25 for Rs 599).
+- With 15-20 mm a side the wrap must be tight: two layers of bubble wrap, extra round ankles and head, nothing may move when the box is shaken. Not drop-tested.

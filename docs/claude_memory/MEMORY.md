@@ -130,3 +130,4 @@
 - [U1 loads the new spool late](u1-runout-recovers-itself.md) — after a swap the "runout" message at the FIRST use of that head is the printer loading the new spool (~95 s, by itself); say the layer + time beforehand, never "push it clean"
 - [Printed connectors](printed-connectors.md) — owner 2026-12-24: connector printed ON the glued piece + slot in the other part; never loose keys or filament bits
 - [PC Wi-Fi card drops](pc-wifi-card-drops.md) — "printer not reached" is often the PC: its Wi-Fi card crashes and vanishes until power is cut (hibernate `shutdown /h` or LAN cable); the prints go on (2026-12-25)
+- [Boxes: tight fit](boxes-tight-fit.md) — owner 2026-12-26: figurine + 3-5 cm in all for bubble wrap; 13/15 cm solo 8x4x4, couple/family 9x6x4.5 inch; box_size.py; secureship.in from 10 pieces
