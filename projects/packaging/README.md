@@ -27,3 +27,7 @@
 | Brown 5 ply "EconoFlex" | 75 for Rs 5,243.18, free shipping | Rs 70 | strong enough to go by courier on its own |
 | Black 3 ply (2.1 mm) | 25 for Rs 2,356.99, free shipping | Rs 94 | by courier it needs a brown box round it (10 inch 5 ply Rs 85): about Rs 180 an order |
 Pick told to him: brown box + our black and gold sticker + name tag (`Brown-box-with-sticker-and-tag.jpg`).
+
+### Black paper on a brown box (owner ~22:15: "any block paper or self stick paper to wrap and make it black box?")
+A 9 inch cube needs a piece 97 x 47 cm. Black paper roll 24 inch x 20 m, 100 gsm, Rs 495 (Flipkart, Malani Stores) = 20 boxes, Rs 25 each. Self-adhesive film 60 x 400 cm at Rs 881 = 4 boxes, Rs 220 each: no.
+Best: a BAND 12 cm wide round the box from the same roll = 100 bands, Rs 5 each (`Brown-box-black-band.jpg`); sticker and tag sit on it, courier label on the brown side. Not tried on a real box yet.
