@@ -69,6 +69,7 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-25 ~21:20 OWNER: "Let's go coder man first": U1 after the couple (~22:30) = coder man v7 (15 h 22; swaps ~2:20 AM, ~4 AM, ~9:30 AM; end ~2 PM on the 26th), then the saint (end ~2-4 AM on the 27th, his need-by day), then the coder base.
 - 2026-12-25 ~20:45 A1: sign stem + LEFT arm printed (photo); next = right arm (2 h 06), then letters (3 h 37, old gold), keychain v2 waits for the owner's OK (its Snapmaker Red is in the U1 with the saint until ~7 AM on the 26th). U1 after the couple (~22:30): saint, then coder man, then coder base.
 - 2026-12-25 ~19:55 COUPLE, LAST SWAP DONE 19:46-19:48 (Royal Blue -> Pure White, layer 550; first white at layer ~569, ~20:07, there the U1 says "runout" and loads it itself). End ~22:30. Cause of the message after every swap found in the log: docs/LESSONS_ALL.md section 9. Next on the U1: the saint.
 - 2026-12-25 ~07:25 PRINT ALARM 3.20 (owner: "alarm ran 3 times for single swap twice make sure it won't happen"): one ring per swap, details in the app's README; website side fixed by the website session (live 06:58). He must install the APK; the swap at ~11:59 may still run on his old version.
