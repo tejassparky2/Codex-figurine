@@ -111,6 +111,20 @@
    "file": "",
    "date": "2026-12-23",
    "status": "printed"
+  },
+  {
+   "job": "dog-muffin",
+   "hours": 8.6,
+   "file": "sl-dog",
+   "date": "2026-12-24",
+   "status": "printed"
+  },
+  {
+   "job": "scarf-lady",
+   "hours": 15.5,
+   "file": "ScarfLady-Lady-150mm-U1-upright-READY-v9.3mf",
+   "date": "2026-12-25",
+   "status": "printed"
   }
  ],
  "maintenance": [
