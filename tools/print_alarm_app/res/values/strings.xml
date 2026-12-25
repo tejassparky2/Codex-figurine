@@ -129,7 +129,7 @@
     <string name="feed_saving">, saving battery</string>
     <string name="news_label">Print alarm: hear the printer apps</string>
     <string name="news">Ring when the printer app says it</string>
-    <string name="news_on">On. A pause or the end rings the moment the Snapmaker or Bambu app tells it, also when the PC is off. The set times stay as a backup.</string>
+    <string name="news_on">On. A planned swap or the end of a print rings the moment the Snapmaker or Bambu app tells it, also when the PC is off. Print errors and "filament runout" stay quiet. The set times stay as a backup.</string>
     <string name="news_off">Off. Switch on Print alarm on the next page. If the phone says "Restricted setting": open App info of Print alarm, tap the three dots at the top, tap "Allow restricted settings", then try again. Leave the notifications of the Snapmaker and Bambu apps on.</string>
     <string name="news_open">Switch it on</string>
     <string name="news_change">Change</string>
@@ -170,7 +170,6 @@
     <string name="why_http">the website answered with error %1$d</string>
     <string name="why_refused">the website refused the key; tap an alarm button on the website once more</string>
     <string name="why_broken">the website gave an answer the app does not understand</string>
-    <string name="channel_lost">Pauses may be missed</string>
     <string name="lost_title">Pause alarms may not ring</string>
     <string name="lost_text">Print alarm cannot reach the website: %1$s. The pauses of a new print will not ring until it works.</string>
     <string name="p_silent">Do not disturb blocks alarms</string>

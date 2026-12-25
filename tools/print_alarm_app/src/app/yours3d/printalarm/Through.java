@@ -5,7 +5,6 @@ import android.media.AudioAttributes;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
-import android.os.PowerManager;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 
@@ -82,15 +81,5 @@ final class Through {
     /** "Volume 5 of 5", for the diary. */
     String volume() {
         return audio.getStreamVolume(AudioManager.STREAM_VOICE_CALL) + " of " + audio.getStreamMaxVolume(AudioManager.STREAM_VOICE_CALL);
-    }
-
-    /** Once, for a warning whose own sound is blocked. On the main thread. */
-    static void once(Context context) {
-        Context c = context.getApplicationContext();
-        if (!needed(c)) return;
-        PowerManager.WakeLock awake = c.getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "printalarm:warning");
-        awake.acquire(8_000);
-        Runnable end = () -> { if (awake.isHeld()) awake.release(); };
-        if (!new Through(c).start(0, false, end)) end.run();
     }
 }

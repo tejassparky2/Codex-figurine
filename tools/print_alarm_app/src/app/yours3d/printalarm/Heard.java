@@ -17,12 +17,14 @@ final class Heard {
     /** The same word again within this time is the same stop. */
     static final long SAME_MS = 10 * 60_000, SAME_END_MS = 30 * 60_000;
     /** A pause may come this much before its planned time. Wider when the website has no fresh word of the printer (PC off).
-     *  Anything earlier is the U1 loading the new spool by itself after a swap ("filament runout"): no ring. */
+     *  Anything earlier is not a swap: no ring. */
     static final long EARLY_MS = 8 * 60_000, EARLY_BLIND_MS = 25 * 60_000;
     /** "Finished" while the printer said a moment ago that this many layers are left: another print. */
     static final int LAYERS_LEFT = 40;
 
-    private static final Pattern PAUSE = Pattern.compile("\\bpaus(e|ed|ing)\\b|\\bfilament (has )?(run|ran) ?out\\b|\\brun-?out\\b");
+    private static final Pattern PAUSE = Pattern.compile("\\bpaus(e|ed|ing)\\b");
+    /** v3.22 (owner 2026-12-26 "I want it to just run on swap pause finish not on print error or anything"): a stop with one of these words is a fault. */
+    private static final Pattern FAULT = Pattern.compile("\\brun-?out\\b|\\b(run|ran|running) out\\b|\\bempty\\b|error|fail|fault|abnormal|warning|\\bjam|clog|tangl|detach|spaghetti|detected|collision|stuck|broken|overheat|\\bhms\\b|power (loss|outage|failure)|offline|disconnect");
     private static final Pattern NO_PAUSE = Pattern.compile("resum|\\bun-?paus|\\bcontinu(e|ed|ing) printing|no longer|will pause|to pause\\b");
     private static final Pattern END = Pattern.compile("\\b(completed|finished|succeeded|successful|successfully)\\b|\\bprint(ing)? (job |task )?(is |has been )?(complete|done)\\b");
     private static final Pattern ABOUT_PRINT = Pattern.compile("\\bprint(s|ing|ed)?\\b|\\bjob\\b|\\btask\\b");
@@ -46,6 +48,7 @@ final class Heard {
     static String kind(String text) {
         String s = text == null ? "" : text.toLowerCase(Locale.ROOT).replaceAll("\\s+", " ").trim();
         if (s.isEmpty() || s.length() > 400) return null;
+        if (FAULT.matcher(s).find()) return null;
         if (PAUSE.matcher(s).find() && !NO_PAUSE.matcher(s).find()) return PAUSED;
         if (END.matcher(s).find() && ABOUT_PRINT.matcher(s).find() && !NO_END.matcher(s).find()) return FINISHED;
         return null;
@@ -80,7 +83,7 @@ final class Heard {
         return changed;
     }
 
-    /** No print of this printer is followed: the app rings with the plain words instead. */
+    /** No print of this printer is followed: its end rings with the plain words (a pause does not: it may be a fault). */
     static boolean nobody(List<FeedPlan.Print> prints, String printer) {
         for (FeedPlan.Print p : prints) if (printer.equalsIgnoreCase(p.printer) && !FeedPlan.ended(p)) return false;
         return true;
@@ -96,7 +99,8 @@ final class Heard {
         boolean fresh = p.liveAt > 0 && now - p.liveAt <= FeedPlan.STALE_MS;
         FeedPlan.Pause open = p.open();
         if (n.kind.equals(FINISHED)) return open == null && !(fresh && p.layers > 0 && p.layer > 0 && p.layer < p.layers - LAYERS_LEFT);
-        if (open == null || "paused".equals(p.status)) return false;                 // no pause left, or the website says it already
+        if (open == null || FeedPlan.atPause(p.status, p.layer, open.layer)) return false; // no swap left, or the website says it already
+        if ("paused".equals(p.status) && fresh) return false;                        // it stands somewhere else a moment ago: not a swap (3.21 stopped here for good, however old that news was)
         if ("printing".equals(p.status) && p.liveAt > n.at + 30_000) return false;    // it runs again
         if (p.layer > 0 && open.layer > 0 && p.layer > open.layer) return false;
         return n.at >= open.at - (fresh ? EARLY_MS : EARLY_BLIND_MS);

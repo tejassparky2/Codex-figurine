@@ -832,10 +832,20 @@ public class Tests {
     static void heard() throws Json.Bad {
         eq("U1", Heard.printer("com.snapmaker.app"), "Snapmaker app"); eq("A1", Heard.printer("bbl.intl.bambulab.com"), "Bambu app");
         eq("A1", Heard.printer("Bambu Handy"), "by its name"); ok(Heard.printer("com.whatsapp") == null, "no other app");
-        for (String s : new String[] {"Print paused. Your U1 has paused", "Printer paused", "Paused. Layer 176/925", "Filament runout. Please load", "The filament has run out"}) eq(Heard.PAUSED, Heard.kind(s), s);
+        for (String s : new String[] {"Print paused. Your U1 has paused", "Printer paused", "Paused. Layer 176/925", "Print paused. Please change the filament"}) eq(Heard.PAUSED, Heard.kind(s), s);
         for (String s : new String[] {"Print completed. Coder-150mm", "Your print has finished", "Printing finished", "Print job complete", "A1. The print was successful", "Print is done"}) eq(Heard.FINISHED, Heard.kind(s), s);
         for (String s : new String[] {"", "Printing 45%. 2h left", "Print resumed", "Printing continued after pause: resumed", "Print failed", "Print cancelled", "Firmware update completed for your printer", "Print will be finished at 14:12",
                 "Print not completed", "Christmas sale: complete your workshop", "Upload finished, ready to print", "Slicing completed. Print now", "Estimated time to print: 3 h"}) ok(Heard.kind(s) == null, s);
+        // v3.22: "just run on swap pause finish not on print error or anything"
+        for (String s : new String[] {"Filament runout. Please load", "The filament has run out", "Print paused. Filament runout", "Print paused: AMS filament ran out", "Printing paused due to an error", "Print paused. Nozzle clog detected",
+                "Paused: spaghetti detected", "HMS 0700. Print paused", "Print finished with errors", "Print failed", "Paused after a power outage"}) ok(Heard.kind(s) == null, "a fault does not ring: " + s);
+        {   // the website stood still at "paused" at another layer (the U1 loading a spool when the PC went off): the next real swap still counts
+            List<FeedPlan.Print> l = FeedPlan.read(feedJson("printing", pause(2, NOW + 5 * MIN, true, null), "null"));
+            FeedPlan.Print p = l.get(0); p.printer = "U1"; p.status = "paused"; p.layer = p.open().layer - 55; p.liveAt = NOW - 80 * MIN;
+            eq(1, Heard.apply(l, new Heard.News("U1", Heard.PAUSED, NOW), NOW).size(), "old 'paused' somewhere else: the swap rings");
+            l = FeedPlan.read(feedJson("printing", pause(2, NOW + 5 * MIN, true, null), "null")); p = l.get(0); p.printer = "U1"; p.status = "paused"; p.layer = p.open().layer - 55; p.liveAt = NOW - MIN;
+            eq(0, Heard.apply(l, new Heard.News("U1", Heard.PAUSED, NOW), NOW).size(), "it stands somewhere else now: not a swap");
+        }
         java.util.Set<String> none = Collections.emptySet();
         // the printer pauses 4 minutes before the plan, the website still says "printing", 10 layers before it: the app's word rings now
         for (int early = 0; early <= 7; early++) {

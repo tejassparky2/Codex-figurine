@@ -306,7 +306,7 @@ power saving alone did not block the app).
 - Website (commit 7d959f0, website session): a Stop while the U1 stands only notes the tap, a finish tap never closes a waiting print.
 - Still on purpose: phone never touched AND swap not done -> it rings again after 10 minutes (he sleeps, the printer waits). Stop or Later ends it.
 
-## v3.21 (owner 2026-12-26 02:46 "Can't it check with printer instead of fixed time just as we get notifications from snapmaker or bambu app when it pause or finish")
+## v3.21 (REPLACED by 3.22 below) (owner 2026-12-26 02:46 "Can't it check with printer instead of fixed time just as we get notifications from snapmaker or bambu app when it pause or finish")
 - New: `PrinterNews.java` (Android notification listener) hears the notifications of the Snapmaker app (= U1) and the Bambu app (= A1), only these two; `Heard.java` (plain Java, tested) decides what they mean.
   "paused" / "filament runout" near the next planned pause, or "finished" with no pause open, is put into the website's plan as the printer's own word: the ring, Stop, one ring per swap and the later pauses work as before.
   It needs neither the PC nor the website; the set times stay as a backup (phone without internet).
@@ -314,3 +314,11 @@ power saving alone did not block the app).
 - He switches it on: Settings of the app > "Ring when the printer app says it". A phone that says "Restricted setting": App info > three dots > Allow restricted settings. Android does not let an app on the WORK side listen: Print alarm must be on the personal side.
 - Every message of the two apps is written into "What the app did" with what it was taken for: the exact words of the real apps are NOT known yet, the word lists are guesses (`Heard.kind`).
 - Tested: 444 checks on the PC, lint clean, APK checks PASS; pretend phone with pretend printer apps: "Print paused" 80 min before the next pause = no ring; A1 "Print finished" = rings; U1 "Printer paused" at 04:11 = rings Royal Blue to Pure White, layer 237. NOT tested on his phone or with the real apps.
+
+## v3.22 (owner 2026-12-26 03:40 "I want it to just run on swap pause finish not on print error or anything")
+- Only two things ring: a PLANNED swap, and the end of a print. Fault words in a printer app's message (`Heard.FAULT`: runout, error, failed, clog, jam, HMS ...) never ring, also not close to a swap (then the website or the set time rings it).
+- A pause of a print the website does not follow no longer rings ("A1 paused, no swap planned: no ring" in the diary). Its end still rings.
+- "Website not reached for 15 min" is a normal notification now, never the alarm sound (3.17 to 3.21: alarm volume). Its channel and `Through.once` are gone.
+- Fault of 3.21 fixed: when the website stood still at "paused" somewhere else (the U1 loading a spool as the PC went off), the printer app's word for the next real swap was ignored; the set time still rang.
+- Price, told to the owner: a spool that really runs out in the middle of a print does not ring.
+- Tested: 456 checks on the PC, lint clean, APK checks PASS. Pretend phone: runout, AMS runout, a pause with no swap = quiet; A1 finished = rings after 8 s; U1 "Print paused. Filament runout" near the swap = quiet, U1 "Printer paused" = rings Royal Blue to Pure White after 7 s. NOT tested with the real apps.

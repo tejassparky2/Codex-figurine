@@ -306,11 +306,14 @@ final class Feed {
         synchronized (Feed.class) {
             List<FeedPlan.Print> plan = known(c) && on(c) ? FeedPlan.load(prefs(c).getString(PLAN, "")) : new ArrayList<FeedPlan.Print>();
             if (!Heard.nobody(plan, printer)) return;
-            boolean end = kind.equals(Heard.FINISHED);
+            if (!kind.equals(Heard.FINISHED)) { // v3.22: only planned swaps ring
+                Diary.add(c, printer + " paused, no swap planned: no ring");
+                return;
+            }
             try { // a print the website does not know
-                LinkParser.Link l = LinkParser.parse(LinkParser.PREFIX + "set?id=heard/" + printer.toLowerCase(java.util.Locale.ROOT) + (end ? "/done" : "/1")
+                LinkParser.Link l = LinkParser.parse(LinkParser.PREFIX + "set?id=heard/" + printer.toLowerCase(java.util.Locale.ROOT) + "/done"
                         + "&at=" + (now + 3_000 > System.currentTimeMillis() ? now + 3_000 : System.currentTimeMillis() + 3_000)
-                        + "&job=" + printer + "&text=" + printer + (end ? "%20print%20finished." : "%20paused."), System.currentTimeMillis());
+                        + "&job=" + printer + "&text=" + printer + "%20print%20finished.", System.currentTimeMillis());
                 for (AlarmBook.Entry e : l.alarms) Alarms.set(c, e);
             } catch (LinkParser.BadLink | SecurityException bad) {
                 Diary.add(c, printer + ": could not ring (" + bad.getMessage() + ")");
@@ -325,7 +328,7 @@ final class Feed {
         return changed;
     }
 
-    /** v3.17: a look without a good answer: noted, tried again in 2 minutes, a loud warning after 15. */
+    /** v3.17: a look without a good answer: noted, tried again in 2 minutes, a normal notification after 15 (v3.22: no alarm sound). */
     private static void bad(Context c, int result, String why, long now) {
         SharedPreferences p = prefs(c);
         long since = p.getLong(BAD_SINCE, 0);
@@ -342,8 +345,7 @@ final class Feed {
             if (off && set > 0) Diary.add(c, "No internet: " + set + " alarms are set and ring anyway");
             else {
                 Diary.add(c, off ? "Told you: no internet and no print alarm set" : "Warned you that the website is not reached");
-                if (off) Notes.lost(c, c.getString(R.string.off_text), false); // he may have turned it off to sleep: no alarm sound
-                else Notes.lostLoud(c, c.getString(R.string.lost_text, why));
+                Notes.lost(c, off ? c.getString(R.string.off_text) : c.getString(R.string.lost_text, why)); // v3.22: never the alarm sound
             }
         }
     }

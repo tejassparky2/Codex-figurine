@@ -6,8 +6,6 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.media.AudioAttributes;
-import android.net.Uri;
 
 import java.util.List;
 
@@ -19,7 +17,6 @@ final class Notes {
     private static final String MISSED = "missed_loud"; // v3.15: HIGH (the old "missed" was DEFAULT and could not be raised)
     private static final String SOON = "soon";      // heads-up 5 minutes before a pause
     private static final int SOON_NOTE = 3;
-    private static final String LOST = "lost";      // v3.17: the website is not reached: sounds once at alarm volume
     private static final int LOST_NOTE = 4, READY_NOTE = 5;
     private static final String READY = "ready";    // v3.18: the alarms of a new print are set: quiet
 
@@ -40,12 +37,7 @@ final class Notes {
         NotificationChannel soon = new NotificationChannel(SOON, c.getString(R.string.channel_soon), NotificationManager.IMPORTANCE_HIGH);
         soon.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         m.createNotificationChannel(soon);
-        NotificationChannel lost = new NotificationChannel(LOST, c.getString(R.string.channel_lost), NotificationManager.IMPORTANCE_HIGH);
-        lost.setSound(Uri.parse("android.resource://" + c.getPackageName() + "/" + R.raw.beacon), new AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
-        lost.enableVibration(true);
-        lost.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
-        m.createNotificationChannel(lost);
+        m.deleteNotificationChannel("lost"); // up to v3.21: the website warning at alarm volume
         m.createNotificationChannel(new NotificationChannel(READY, c.getString(R.string.channel_ready), NotificationManager.IMPORTANCE_LOW));
         return m;
     }
@@ -105,9 +97,9 @@ final class Notes {
     }
 
     /** v3.17: pauses may be missed: the website is not reached. */
-    static void lost(Context c, String text, boolean loud) {
+    static void lost(Context c, String text) {
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
-        manager(c).notify(LOST_NOTE, new Notification.Builder(c, loud ? LOST : MISSED)
+        manager(c).notify(LOST_NOTE, new Notification.Builder(c, MISSED)
                 .setSmallIcon(R.drawable.ic_note)
                 .setContentTitle(c.getString(R.string.lost_title))
                 .setContentText(text)
@@ -130,11 +122,6 @@ final class Notes {
                 .setContentIntent(open)
                 .setAutoCancel(true)
                 .build());
-    }
-
-    static void lostLoud(Context c, String text) {
-        lost(c, text, true);
-        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> Through.once(c)); // v3.18: also through Do not disturb
     }
 
     static void lostGone(Context c) { c.getSystemService(NotificationManager.class).cancel(LOST_NOTE); }

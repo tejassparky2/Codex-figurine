@@ -6,3 +6,5 @@ The MediaTek MT7921 card of the PC crashes (System log: mtkwlex 5002, NDIS 10317
 - It never uninstalls the device (saved Wi-Fi passwords could be lost). It sets the 2-minute "unattended sleep" to never (put back by Auto fix OFF) and wake timers only for the time of the power cut.
 - Checked: syntax, dry runs with the Wi-Fi up and "gone", the trigger finds all crashes, the quoting in a folder with a space. Wake test by the owner 2026-12-26 01:36: slept 01:36:46, woke by the timer 01:38:50, Wi-Fi up 5 s later, the programs went on behind the PIN screen, print watch still running. Auto fix ON since 01:31. NOT checked yet: the steps on a really crashed card.
 - Claude sessions: `~/.claude/settings.json` env `CLAUDE_CODE_RETRY_WATCHDOG=1` (300 network retries in place of 10), `..._MAX_USAGE_LIMIT_WAIT_MS=60000` (a used-up limit still stops), `..._MAX_WAIT_MS=1800000`; backup `settings.json.bak-2026-12-26`; for sessions started after the next start of the app.
+
+**First real crash with the auto fix on (2026-12-26 03:44:52):** card restart and off/on did not help, "restart the slot of the card" did: fixed 03:45:40, 48 s, nobody touched the PC.

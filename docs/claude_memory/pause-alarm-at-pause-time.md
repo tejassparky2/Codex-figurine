@@ -23,3 +23,5 @@ before the pause), or `--start HH:MM`; website `h` = its corrected hours (check_
 Polling (owner 2026-12-19, his choice to save battery): the app checks the website every ~15 min, and every minute only in the 15 min before a pause or the finish. So "nothing printing" right after a start is normal for up to 15 min; not a bug.
 
 **2026-12-24:** the owner turns the phone's internet OFF to sleep, so every pause and the finish must already be on the phone and ring without it; the alarm app must also ring through Do Not Disturb (owner: "Dnd should be bypassed"). Print alarm 3.18 does both (`tools/print_alarm_app/README.md`). Before he sleeps: tell him to open Print alarm once after the print starts, until the pauses show.
+
+**Owner 2026-12-26 03:40: "I want it to just run on swap pause finish not on print error or anything".** Print alarm 3.22+: only planned swaps and the end of a print ring; no errors, no runout, no website warning at alarm volume. Do not add other rings.

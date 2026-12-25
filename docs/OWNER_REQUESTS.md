@@ -964,3 +964,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-26 ~03:30 owner: "Name tag not now i will say once I implement them" -> name tags on hold, not to be offered until he says so. A1: nothing waiting after the tagline.
 - 2026-12-26 ~03:35 owner: "A1 black filament over and another 1 left is in u1 will order 2 black tomorrow". Black still needed (from the G-code): coder man about 37 g, saint 13 g, coder base 73 g = about 125 g, all from the U1 spool. Tagline: black only in layers 1-8 (first 49 min, 14 g), gold after that.
 - 2026-12-26 ~03:40 owner: "Yeah have snapmaker spool thanks for reminder anyways will order 2 more balck because they use up in base" -> SnapSpeed Black (500 g) finishes the tagline and covers the coder base (73 g); 2 more black on order.
+- 2026-12-26 03:40 owner, on the alarm: "I want it to just run on swap pause finish not on print error or anything" -> Print alarm 3.22.
