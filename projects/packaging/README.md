@@ -76,3 +76,13 @@ Rule: the box = figurine with base + 3 to 5 cm in all per direction (15-25 mm a 
 ### DECIDED (owner 2026-12-26 ~00:45): "4-5 layers of bubble rap also give me best one to order link and how we make it black anything to wrap?" / "I want most affordable one"
 - 4-5 layers of thin bubble wrap (about 4 mm each) = about 2 cm a side = the TIGHT list. ONE box to start: **9x6x4.5, secureship.in, 10 for Rs 177, 25 for Rs 419, GST and delivery in**; takes couples, families AND solos of 13 + 15 cm (1.6-4.7 cm a side at 15 cm, 1 kg). Checked against Flipkart: POWERLON 10 for Rs 241, 25 for Rs 408; Grow 25 for Rs 489; CorruCraft 20 for Rs 376. The 8x4x4 (Rs 339 for 25) saves solos 0.5 kg of courier weight.
 - Black: Malani black paper 24 inch x 20 m, 100 gsm, Rs 495 (flipkart itm98eb675bb53fa, 4.0 of 6). Whole box like a gift = a 40 cm piece of the roll (56 x 38 cm needed) = 50 boxes = Rs 10 each; only a 10 cm band round it = about 200 = Rs 2.50 each. Ready-made black 9x6x4 at Upack Rs 43 each (25 least). Paper scuffs by courier: a 12 x 16 inch courier bag over it (Flipkart eCare, 100 for Rs 500), the label goes on the bag. Box + paper + bag = about Rs 32 an order. Not tried on a real box.
+
+## Where to print the logo sticker and the card (owner 2026-12-26 ~01:00: "Where to print logo and thankyou card?"; before: "I want most affordable one")
+| Shop | Sticker 3 inch round | Card 139 x 107 mm |
+|---|---|---|
+| **tagsen.in** (Palanpur, Gujarat), GST in | paper 50 for Rs 197, plastic 50 for Rs 337 | 350 gsm, matt lamination, envelope: 20 for Rs 100, **50 for Rs 225**, 100 for Rs 400 |
+| kraftixdigital.in | real gold foil, 100 for Rs 865 | 3.5 x 5 inch, 50 for Rs 594 |
+| printo.in (Bengaluru) | gold foil Rs 19 each for 50 | Rs 34 each for 10 |
+| vistaprint.in | - | Rs 9.50 each for 20 |
+- Pick: Tagsen, plastic stickers + 50 cards = Rs 562 (product page: delivery Rs 50, free over Rs 499; banner: over Rs 999), 3-6 working days after dispatch, free proof. Reviews outside their own site: only 4.5 of 6 found. Open: the price for BOTH sides of the card is asked in their second step, not seen.
+- Files: `print/Yours3D-sticker-round-3inch.pdf` (new, `pack.py brand`; 76.2 mm + 3 mm bleed, everything 3 mm inside the cut) and `print/Yours3D-thank-you-card-blank-name.pdf` (their exact size, 2 pages). Printed gold = flat gold colour, not shiny. The laminated card needs a fine permanent marker for the name.

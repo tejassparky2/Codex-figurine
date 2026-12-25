@@ -101,6 +101,8 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = a.add_subparsers(dest="c", required=True); s.add_parser("brand"); o = s.add_parser("order"); o.add_argument("name"); o.add_argument("picture"); o.add_argument("--note"); o.add_argument("--out"); a = a.parse_args(); (D / "w").mkdir(exist_ok=True)
     if a.c == "brand":
         out = D / "print"; out.mkdir(exist_ok=True); pdf("Yours3D-sticker-round-80mm", 80, 80, [(INK, sticker())], out); pdf("Yours3D-sticker-round-80mm-foil", 80, 80, [("#fff", sticker(True))], out)
+        S = lambda x: f'<div class="a" style="left:0;top:0;width:80mm;height:80mm;transform:scale({76.2 / 80});transform-origin:0 0">{x}</div>'          # 3 inch = the size the online shops sell
+        pdf("Yours3D-sticker-round-3inch", 76.2, 76.2, [(INK, S(sticker()))], out); pdf("Yours3D-sticker-round-3inch-foil", 76.2, 76.2, [("#fff", S(sticker(True)))], out)
         pdf("Yours3D-thank-you-card-blank-name", 139, 107, [(INK, front()), (IVORY, back())], out); pdf("Yours3D-thank-you-card-front-foil", 139, 107, [("#fff", front(True))], out)
     else:
         n = re.sub(r"[^A-Za-z0-9]+", "-", a.name).strip("-") or "order"; out = Path(a.out) if a.out else D / "orders"; out.mkdir(parents=True, exist_ok=True)
