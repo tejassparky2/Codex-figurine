@@ -125,3 +125,6 @@ Found: black ran 0.4-0.9 mm past the moustache onto the UNDERSIDE of the nose (7
 Checks on v8: colours read back 0.00 mm2 wrong, check_ready PASS with 164 face places looked at, verify 1/1, 0 patches start in the air, no support on the face, hand pieces A1 v6 slide in with 0.17 / 0.17 / 0.13 mm room (G-code of both), man into base v4: 0.3 mm room, stands on 908 mm2, overlap 0; the test does fail at 0.35 mm sideways or 0.02 mm deeper.
 Known and left: the lowest 2 mm of the T-shirt behind the laptop are shirt blue (no white spool loaded there).
 Stops unchanged: 176 (+3 h 42) Pure White -> Black, 237 (+5 h 19) Royal Blue -> Pure White, 554 (+10 h 55) Light Blue -> Dark Green; 15 h 22. First use of the new spool: about 10, 5 and 41 min after continue.
+
+## v9 (2026-12-25 22:41): THE man file; v8 in `old/`
+Light dots moved in (`ready/v9/dots.py`): black to the white 0.97 mm (was 0.46-0.53), dot 0.9 mm. Same paint elsewhere (234 triangles), shape, supports, spools and stops as v8. check_ready PASS (164 face places), colours 0.00 mm2 wrong, eyes looked at from the print lines: round pupil, dot alone.

@@ -2,6 +2,7 @@
 Looks at the head from 10 sides round the way the face looks (--yaw as in quick_render) at 0.03 mm a pixel and lists
   RAGGED  a colour line that jumps more than --rag mm off its own smooth course (torn hairline, notched lash, white tab on the lip), where both colours lie on the same surface
   BARE    skin in a hollow beside white: mouth corner, inner eye corner, a gap at the teeth (tooth clay = white, lip = skin, NEVER black: RULES 4.3)
+  DOT     a light dot in the eye with less than 0.85 mm of black to the next white: it prints as a bite out of the pupil.  Cannot be answered away: move it to the middle or leave it out
   SLIT    a narrow slit in the skin beside the hair (stubs of hair strands left skin)
 Every row is looked at (--sheet draws them, biggest first), then repaired with scripts/auto/poly_paint.py or answered in writing:  --report R.json keeps the list, then  face_lines.py say R.json "1-6=inside the tooth crease, under 0.1 mm" "7=fixed" ...  check_ready.py --faces R.json FAILS while a row has no answer or the paint has changed since.  --known: how many of these places are found (test on his circles)."""
 import argparse, json, sys, zlib, numpy as np, cv2; from pathlib import Path; from scipy import ndimage as ndi; from scipy.spatial import cKDTree
@@ -32,8 +33,20 @@ def say(f, items):
     R = json.loads(Path(f).read_text(encoding="utf-8"))
     for q in items:
         a, w = q.split("=", 1); ks = [k for p in a.split(",") for k in (range(int(p.split("-")[0]), int(p.split("-")[-1]) + 1))]
-        for r in R["rows"]: r["answer"] = w if r["no"] in ks else r.get("answer")
+        for r in R["rows"]: r["answer"] = w if r["no"] in ks and r["kind"] != "DOT" else r.get("answer")      # a DOT is repaired, never answered away
     Path(f).write_text(json.dumps(R, indent=1), encoding="utf-8"); print(len(R["rows"]), "rows, still open:", open_rows(R) or "none")
+def dots(V, F, L, wh, bk, least=.85):
+    """light dots whose black rim to the next white is thinner than two nozzle lines: painted round, printed as a bite out of the pupil (owner's photo 2026-12-25, hugging couple: gaps 0.03-0.1 mm; coder v8 0.65 leaked too, v9 0.97 printed clean)"""
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as CC
+    w = F[L == wh]; out = []
+    if not len(w): return out
+    c = CC(coo_matrix((np.ones(2 * len(w)), (np.r_[w[:, 0], w[:, 1]], np.r_[w[:, 1], w[:, 2]])), shape=(len(V),) * 2), directed=False)[1][w[:, 0]]; ar = np.linalg.norm(np.cross(V[w[:, 1]] - V[w[:, 0]], V[w[:, 2]] - V[w[:, 0]]), axis=1) / 2; K = V[F[L == bk]].mean(1); T = cKDTree(K) if len(K) else None
+    for k in np.unique(c):
+        m = c == k; area = ar[m].sum(); p = V[np.unique(w[m])]
+        if not .1 < area < 1.6 or T is None or np.ptp(p, axis=0).max() > 1.4 or np.mean(T.query(p)[0] < .3) < .5 or not (~m).any(): continue      # a dot = small, round, black round it
+        d = cKDTree(V[np.unique(w[~m])]).query(p)[0].min()
+        if d < least: out.append((*p.mean(0), float(d)))
+    return out
 def main():
     if sys.argv[1:2] == ["say"]: return say(sys.argv[2], sys.argv[3:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("mesh"); [ap.add_argument(k, required=True) for k in ("--pal", "--head")]; ap.add_argument("--yaw", type=float, default=0); ap.add_argument("--rag", type=float, default=.075); ap.add_argument("--ppm", type=float, default=33); ap.add_argument("--sheet"); ap.add_argument("--report"); ap.add_argument("--name", default="face"); ap.add_argument("--known", default=""); ap.add_argument("--top", type=int, default=24); a = ap.parse_args()
@@ -55,8 +68,9 @@ def main():
             if used[i]: continue
             k = np.linalg.norm(X - X[i], axis=1) < .8; used |= k; out.append((*R[i], int(k.sum()), len({r[5:] for r, q in zip(R, k) if q})))
     out.sort(key=lambda r: ({"BARE": 0, "SLIT": 1, "RAGGED": 2}[r[0]], -r[4] * (1 + .3 * r[8])))
-    for i, r in enumerate(out, 1): print(f"{i:3d} {r[0]:7s} at {r[1]:.2f},{r[2]:.2f},{r[3]:.2f}  {r[4]:.3f} {'mm off' if r[0] == 'RAGGED' else 'mm2'}  seen from {r[8]} sides, best {r[5]:.0f},{r[6]:.0f}")
-    cnt = {k: sum(r[0] == k for r in out) for k in ("BARE", "SLIT", "RAGGED")}; print("TOTAL", cnt)
+    out = [("DOT", *q, a.yaw, 0, 1, 9) for q in dots(V, F2, L2, wh, bk) if ((np.array(q[:3]) >= b[:, 0]) & (np.array(q[:3]) <= b[:, 1])).all()] + out
+    for i, r in enumerate(out, 1): print(f"{i:3d} {r[0]:7s} at {r[1]:.2f},{r[2]:.2f},{r[3]:.2f}  {r[4]:.3f} {'mm black between the light dot and the white: under 0.85 prints as one, REPAIR' if r[0] == 'DOT' else 'mm off' if r[0] == 'RAGGED' else 'mm2'}  seen from {r[8]} sides, best {r[5]:.0f},{r[6]:.0f}")
+    cnt = {k: sum(r[0] == k for r in out) for k in ("DOT", "BARE", "SLIT", "RAGGED")}; print("TOTAL", cnt)
     if a.known: Q = np.array([[float(v) for v in q.split(",")] for q in a.known.split(";")]); X = np.array([r[1:4] for r in out]).reshape(-1, 3); D = [np.linalg.norm(X - q, axis=1).min() if len(X) else 99 for q in Q]; print("known places found (within 2.5 mm):", sum(d < 2.5 for d in D), "of", len(Q), [round(d, 1) for d in D])
     if a.report:      # several faces in one file: each face adds its rows
         f = Path(a.report); R = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}; R = R if R.get("stamp") == stamp(L) else {"stamp": stamp(L), "rows": []}; keep = [r for r in R["rows"] if r["face"] != a.name]; old = {(r["kind"], *np.round(r["at"], 1)): r.get("answer") for r in R["rows"] if r["face"] == a.name}

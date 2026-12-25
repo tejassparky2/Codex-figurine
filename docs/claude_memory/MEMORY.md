@@ -28,7 +28,7 @@
 - [Keep improving colouring](keep-improving-coloring.md) — read docs/COLORING_PLAYBOOK.md before each job, retrospective after; merge ours + Codex + research
 - [Codex-figurine repo](codex-figurine-repo.md) — user's Codex A–Z workflow cloned + skill wedding-figurine-u1; e3d venv + Windows EGL shim
 - [Tilt breaks height swaps](tilt-breaks-height-swaps.md) — −34.5° tilt made red/black overlap 7.7 mm; ≤10° clean; Orca Pause swaps the mounted head
-- [Printed eye construction](printed-eye-construction.md) — PIXAR: white socket + BIG black iris + white dot on the art's side + thick upper lash, never brown; SEMI-REAL: iris clipped by lids, no dot
+- [Printed eye construction](printed-eye-construction.md) — PIXAR: white socket + BIG black iris + white dot on the art's side + thick upper lash, never brown; SEMI-REAL: iris clipped by lids, no dot; light dot needs 0.95 mm black round it, iris < 2.9 mm no dot (2026-12-25)
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Lit previews, not flat or shadow](previews-normal-not-shadow.md) — review renders = filament colours WITH light/shade (rv mode lit, r_lit.py); unlit flat looks 2D (owner 2026-12-14); no AO shadow
 - [Print tilted face-up](print-tilt-face-up.md) — ~45° face up only with 0-2 stops, else STRAIGHT; ask tilt or upright; support enforcer on the base of tilted files; 0.16 mm for the whole print; one piece as from Tripo
