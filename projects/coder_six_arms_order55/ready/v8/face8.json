@@ -1,0 +1,1976 @@
+{
+ "stamp": [
+  2069918,
+  3723683382
+ ],
+ "rows": [
+  {
+   "no": 1,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    12.29,
+    -8.07,
+    115.14
+   ],
+   "size": 0.314,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 2,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    -10.43,
+    -7.58,
+    114.84
+   ],
+   "size": 0.242,
+   "answer": "eye seen from the side: white and iris meet, skin is the inner lid corner"
+  },
+  {
+   "no": 3,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    13.07,
+    -7.32,
+    115.37
+   ],
+   "size": 0.145,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 4,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    -4.79,
+    -8.32,
+    115.11
+   ],
+   "size": 0.19,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 5,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    -11.02,
+    -6.76,
+    115.3
+   ],
+   "size": 0.107,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 6,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    11.58,
+    -8.49,
+    114.98
+   ],
+   "size": 0.126,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 7,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    6.11,
+    -7.84,
+    115.4
+   ],
+   "size": 0.087,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 8,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    -4.07,
+    -7.72,
+    115.37
+   ],
+   "size": 0.106,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 9,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    -5.53,
+    -8.88,
+    114.82
+   ],
+   "size": 0.067,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 10,
+   "face": "face",
+   "kind": "BARE",
+   "at": [
+    -8.95,
+    -8.84,
+    114.44
+   ],
+   "size": 0.04,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 11,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    9.62,
+    -9.1,
+    118.28
+   ],
+   "size": 0.779,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 12,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -7.38,
+    -9.25,
+    118.16
+   ],
+   "size": 0.773,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 13,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    10.83,
+    -8.97,
+    118.21
+   ],
+   "size": 0.181,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 14,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -6.66,
+    -8.68,
+    101.84
+   ],
+   "size": 0.189,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 15,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    4.49,
+    -10.41,
+    128.84
+   ],
+   "size": 0.334,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 16,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -6.45,
+    -9.08,
+    118.15
+   ],
+   "size": 0.145,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 17,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -11.33,
+    -6.71,
+    115.21
+   ],
+   "size": 0.101,
+   "answer": "eye seen from the side: white and iris meet, skin is the inner lid corner"
+  },
+  {
+   "no": 18,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    1.01,
+    -10.86,
+    128.53
+   ],
+   "size": 0.122,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 19,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    18.44,
+    3.59,
+    98.71
+   ],
+   "size": 0.259,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 20,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    13.6,
+    -6.96,
+    115.46
+   ],
+   "size": 0.084,
+   "answer": "eye seen from the side: white and iris meet, skin is the inner lid corner"
+  },
+  {
+   "no": 21,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    5.68,
+    -7.71,
+    115.5
+   ],
+   "size": 0.079,
+   "answer": "eye seen from the side: white and iris meet, skin is the inner lid corner"
+  },
+  {
+   "no": 22,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -16.11,
+    4.07,
+    99.01
+   ],
+   "size": 0.203,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 23,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -0.56,
+    -14.87,
+    106.14
+   ],
+   "size": 0.093,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 24,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    2.28,
+    -14.98,
+    106.08
+   ],
+   "size": 0.111,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 25,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -3.45,
+    -7.59,
+    115.44
+   ],
+   "size": 0.072,
+   "answer": "eye seen from the side: white and iris meet, skin is the inner lid corner"
+  },
+  {
+   "no": 26,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    8.44,
+    -8.58,
+    102.03
+   ],
+   "size": 0.086,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 27,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    2.85,
+    -14.34,
+    106.47
+   ],
+   "size": 0.096,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 28,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    5.21,
+    -13.47,
+    106.46
+   ],
+   "size": 0.069,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 29,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -9.56,
+    -8.87,
+    117.93
+   ],
+   "size": 0.14,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 30,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    5.68,
+    -10.43,
+    128.13
+   ],
+   "size": 0.156,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 31,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    5.68,
+    -9.91,
+    129.16
+   ],
+   "size": 0.085,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 32,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -2.3,
+    3.95,
+    86.62
+   ],
+   "size": 0.106,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 33,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    19.82,
+    3.69,
+    110.45
+   ],
+   "size": 0.103,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 34,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    18.33,
+    6.89,
+    100.11
+   ],
+   "size": 0.102,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 35,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -16.25,
+    7.05,
+    100.9
+   ],
+   "size": 0.102,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 36,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -1.5,
+    -11.18,
+    127.54
+   ],
+   "size": 0.101,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 37,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -17.5,
+    4.37,
+    109.83
+   ],
+   "size": 0.101,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 38,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -17.31,
+    2.36,
+    111.75
+   ],
+   "size": 0.1,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 39,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    8.59,
+    -8.98,
+    118.27
+   ],
+   "size": 0.068,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 40,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -7.2,
+    7.57,
+    92.24
+   ],
+   "size": 0.099,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 41,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    9.59,
+    7.58,
+    92.25
+   ],
+   "size": 0.099,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 42,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    7.26,
+    -9.36,
+    129.17
+   ],
+   "size": 0.051,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 43,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    4.93,
+    4.11,
+    86.56
+   ],
+   "size": 0.089,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 44,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    19.53,
+    2.04,
+    112.87
+   ],
+   "size": 0.087,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 45,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    13.12,
+    6.82,
+    93.99
+   ],
+   "size": 0.086,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 46,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -3.35,
+    -13.44,
+    106.2
+   ],
+   "size": 0.049,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 47,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    8.16,
+    -9.42,
+    101.48
+   ],
+   "size": 0.069,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 48,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -8.18,
+    -9.25,
+    118.2
+   ],
+   "size": 0.04,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 49,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -2.82,
+    -10.83,
+    127.67
+   ],
+   "size": 0.045,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 50,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    12.07,
+    -8.49,
+    114.94
+   ],
+   "size": 0.028,
+   "answer": "iris from the side: white speck under the lid about 0.1 mm, smaller than a nozzle line"
+  },
+  {
+   "no": 51,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    2.74,
+    0.48,
+    88.47
+   ],
+   "size": 0.059,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 52,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -8.07,
+    -9.62,
+    101.61
+   ],
+   "size": 0.058,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 53,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -3.8,
+    -10.69,
+    127.38
+   ],
+   "size": 0.054,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 54,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    4.38,
+    1.01,
+    88.75
+   ],
+   "size": 0.046,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 55,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -11.43,
+    -8.01,
+    117.3
+   ],
+   "size": 0.043,
+   "answer": "iris from the side: white speck under the lid about 0.1 mm, smaller than a nozzle line"
+  },
+  {
+   "no": 56,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -11.05,
+    -8.97,
+    101.28
+   ],
+   "size": 0.042,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 57,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    0.92,
+    -14.7,
+    105.55
+   ],
+   "size": 0.023,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 58,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    20.26,
+    9.55,
+    111.47
+   ],
+   "size": 0.039,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 59,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -4.93,
+    -8.57,
+    115.01
+   ],
+   "size": 0.039,
+   "answer": "eye seen from the side: white and iris meet, skin is the inner lid corner"
+  },
+  {
+   "no": 60,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -18.24,
+    9.61,
+    111.98
+   ],
+   "size": 0.038,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 61,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -10.26,
+    -8.83,
+    100.8
+   ],
+   "size": 0.028,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 62,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -9.87,
+    -8.36,
+    114.55
+   ],
+   "size": 0.035,
+   "answer": "eye seen from the side: white and iris meet, skin is the inner lid corner"
+  },
+  {
+   "no": 63,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    3.73,
+    -14.01,
+    106.65
+   ],
+   "size": 0.03,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 64,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    6.84,
+    -10.0,
+    102.62
+   ],
+   "size": 0.029,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 65,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -5.53,
+    7.07,
+    86.27
+   ],
+   "size": 0.028,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 66,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    7.94,
+    7.1,
+    86.29
+   ],
+   "size": 0.028,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 67,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -1.08,
+    -14.23,
+    106.32
+   ],
+   "size": 0.015,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 68,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -11.57,
+    -7.41,
+    115.63
+   ],
+   "size": 0.027,
+   "answer": "iris from the side: white speck under the lid about 0.1 mm, smaller than a nozzle line"
+  },
+  {
+   "no": 69,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    11.48,
+    -9.21,
+    101.31
+   ],
+   "size": 0.027,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 70,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -16.68,
+    9.74,
+    102.86
+   ],
+   "size": 0.027,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 71,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    1.79,
+    -10.77,
+    128.72
+   ],
+   "size": 0.017,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 72,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    19.73,
+    11.5,
+    110.09
+   ],
+   "size": 0.022,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 73,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -5.8,
+    -11.58,
+    102.79
+   ],
+   "size": 0.017,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 74,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    7.1,
+    -11.44,
+    118.6
+   ],
+   "size": 0.02,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 75,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    19.05,
+    10.11,
+    103.13
+   ],
+   "size": 0.02,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 76,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    8.59,
+    8.67,
+    87.69
+   ],
+   "size": 0.019,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 77,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    5.5,
+    1.72,
+    89.09
+   ],
+   "size": 0.017,
+   "answer": "beard edge under the jaw against the neck, clean line"
+  },
+  {
+   "no": 78,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -10.35,
+    -8.47,
+    117.68
+   ],
+   "size": 0.017,
+   "answer": "upper lid fold and lid between lash and brow, sculpted skin, nothing bare"
+  },
+  {
+   "no": 79,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    18.09,
+    3.98,
+    97.9
+   ],
+   "size": 0.016,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 80,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -8.6,
+    -9.19,
+    100.97
+   ],
+   "size": 0.016,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 81,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    6.02,
+    -12.93,
+    103.41
+   ],
+   "size": 0.015,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 82,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    -4.81,
+    -10.43,
+    127.32
+   ],
+   "size": 0.015,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 83,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    13.18,
+    -7.81,
+    116.12
+   ],
+   "size": 0.015,
+   "answer": "iris from the side: white speck under the lid about 0.1 mm, smaller than a nozzle line"
+  },
+  {
+   "no": 84,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    13.29,
+    -9.71,
+    102.7
+   ],
+   "size": 0.015,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 85,
+   "face": "face",
+   "kind": "SLIT",
+   "at": [
+    10.42,
+    -9.34,
+    100.79
+   ],
+   "size": 0.014,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 86,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -2.09,
+    -13.06,
+    120.8
+   ],
+   "size": 0.135,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 87,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    9.89,
+    -10.46,
+    104.7
+   ],
+   "size": 0.128,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 88,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    10.72,
+    -10.38,
+    104.71
+   ],
+   "size": 0.121,
+   "answer": "moustache top on the cheek beside the nose, follows the strands, under 0.13 mm"
+  },
+  {
+   "no": 89,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    4.03,
+    -13.06,
+    120.82
+   ],
+   "size": 0.111,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 90,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    13.87,
+    -6.15,
+    128.88
+   ],
+   "size": 0.154,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 91,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    11.26,
+    -8.91,
+    115.15
+   ],
+   "size": 0.124,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 92,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -15.11,
+    -6.23,
+    118.05
+   ],
+   "size": 0.144,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 93,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -14.74,
+    -4.95,
+    123.52
+   ],
+   "size": 0.128,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 94,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    5.55,
+    -12.97,
+    106.43
+   ],
+   "size": 0.127,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 95,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -11.09,
+    -10.09,
+    121.59
+   ],
+   "size": 0.139,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 96,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    0.89,
+    -14.68,
+    105.49
+   ],
+   "size": 0.156,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 97,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -3.85,
+    -12.91,
+    106.25
+   ],
+   "size": 0.117,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 98,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    6.12,
+    -12.58,
+    106.01
+   ],
+   "size": 0.116,
+   "answer": "moustache top on the cheek beside the nose, follows the strands, under 0.13 mm"
+  },
+  {
+   "no": 99,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -16.71,
+    1.42,
+    100.94
+   ],
+   "size": 0.157,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 100,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -1.29,
+    -12.4,
+    102.32
+   ],
+   "size": 0.152,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 101,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    0.8,
+    -12.76,
+    102.12
+   ],
+   "size": 0.149,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 102,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    11.46,
+    -8.79,
+    115.93
+   ],
+   "size": 0.099,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 103,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -9.29,
+    -8.96,
+    100.96
+   ],
+   "size": 0.125,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 104,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    8.05,
+    -11.48,
+    105.68
+   ],
+   "size": 0.096,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 105,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -1.79,
+    -13.07,
+    119.8
+   ],
+   "size": 0.095,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 106,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    8.2,
+    -9.02,
+    115.03
+   ],
+   "size": 0.091,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 107,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    7.89,
+    -8.72,
+    115.85
+   ],
+   "size": 0.101,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 108,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    3.63,
+    -13.06,
+    119.97
+   ],
+   "size": 0.082,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 109,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    4.47,
+    -11.75,
+    102.45
+   ],
+   "size": 0.128,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 110,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    11.38,
+    -9.92,
+    103.68
+   ],
+   "size": 0.097,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 111,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -11.07,
+    -10.02,
+    119.16
+   ],
+   "size": 0.108,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 112,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -6.65,
+    -8.71,
+    92.99
+   ],
+   "size": 0.12,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 113,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    3.14,
+    -12.39,
+    102.38
+   ],
+   "size": 0.119,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 114,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -3.32,
+    -12.4,
+    118.67
+   ],
+   "size": 0.115,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 115,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -2.56,
+    -12.01,
+    102.38
+   ],
+   "size": 0.114,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 116,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -8.38,
+    -9.9,
+    101.96
+   ],
+   "size": 0.114,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 117,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -3.18,
+    -13.45,
+    106.05
+   ],
+   "size": 0.077,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 118,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    12.82,
+    -5.46,
+    94.37
+   ],
+   "size": 0.097,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 119,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    13.16,
+    -6.54,
+    128.98
+   ],
+   "size": 0.076,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 120,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    10.58,
+    -7.63,
+    129.59
+   ],
+   "size": 0.096,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 121,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -1.98,
+    -12.17,
+    118.27
+   ],
+   "size": 0.11,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 122,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    18.92,
+    1.93,
+    100.28
+   ],
+   "size": 0.109,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 123,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    3.7,
+    -12.34,
+    118.22
+   ],
+   "size": 0.105,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 124,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    1.83,
+    -14.98,
+    105.72
+   ],
+   "size": 0.081,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 125,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -2.24,
+    -14.19,
+    103.43
+   ],
+   "size": 0.091,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 126,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    9.59,
+    -9.63,
+    101.04
+   ],
+   "size": 0.089,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 127,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -4.89,
+    -9.44,
+    102.48
+   ],
+   "size": 0.128,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 128,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -8.48,
+    -10.42,
+    105.01
+   ],
+   "size": 0.104,
+   "answer": "moustache top on the cheek beside the nose, follows the strands, under 0.13 mm"
+  },
+  {
+   "no": 129,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -2.05,
+    -12.66,
+    102.38
+   ],
+   "size": 0.084,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 130,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    11.05,
+    -6.55,
+    93.51
+   ],
+   "size": 0.1,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 131,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    7.08,
+    -8.95,
+    102.5
+   ],
+   "size": 0.122,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 132,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -4.56,
+    -11.05,
+    102.52
+   ],
+   "size": 0.122,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 133,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -5.68,
+    -8.9,
+    115.09
+   ],
+   "size": 0.083,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 134,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    3.92,
+    -12.5,
+    102.47
+   ],
+   "size": 0.082,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 135,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    18.28,
+    -0.68,
+    99.53
+   ],
+   "size": 0.096,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 136,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -8.83,
+    -8.83,
+    114.82
+   ],
+   "size": 0.095,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 137,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -5.57,
+    -8.76,
+    116.11
+   ],
+   "size": 0.094,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 138,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    9.22,
+    -10.13,
+    101.97
+   ],
+   "size": 0.094,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 139,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -8.61,
+    -9.39,
+    101.35
+   ],
+   "size": 0.089,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 140,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    6.59,
+    -10.76,
+    102.67
+   ],
+   "size": 0.108,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 141,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    18.59,
+    2.51,
+    99.02
+   ],
+   "size": 0.104,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 142,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    18.43,
+    3.23,
+    98.5
+   ],
+   "size": 0.099,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 143,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    11.61,
+    -7.31,
+    129.22
+   ],
+   "size": 0.08,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 144,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -11.31,
+    -7.13,
+    115.56
+   ],
+   "size": 0.08,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 145,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    0.83,
+    -15.09,
+    103.83
+   ],
+   "size": 0.079,
+   "answer": "moustache top on the cheek beside the nose, follows the strands, under 0.13 mm"
+  },
+  {
+   "no": 146,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -1.06,
+    -14.22,
+    106.29
+   ],
+   "size": 0.091,
+   "answer": "REPAIRED in v8: black taken off the underside of the nose, the line is now the clay fold; teeth of 0.1 to 0.16 mm are smaller than a nozzle line"
+  },
+  {
+   "no": 147,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    5.89,
+    -7.54,
+    115.56
+   ],
+   "size": 0.089,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 148,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -17.39,
+    3.23,
+    111.18
+   ],
+   "size": 0.086,
+   "answer": "hair edge on forehead, temple or nape, clean line on the sculpted edge"
+  },
+  {
+   "no": 149,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    10.55,
+    -9.38,
+    101.8
+   ],
+   "size": 0.083,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 150,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    7.0,
+    -8.08,
+    116.25
+   ],
+   "size": 0.082,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 151,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    15.32,
+    -3.96,
+    96.06
+   ],
+   "size": 0.082,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 152,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -4.87,
+    -8.29,
+    115.14
+   ],
+   "size": 0.082,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 153,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    7.89,
+    -9.3,
+    91.98
+   ],
+   "size": 0.081,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 154,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -5.41,
+    -9.45,
+    91.84
+   ],
+   "size": 0.08,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 155,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    11.03,
+    14.24,
+    95.23
+   ],
+   "size": 0.08,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 156,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    16.11,
+    -7.7,
+    119.02
+   ],
+   "size": 0.08,
+   "answer": "skin strip between beard or sideburn and ear or hair, as sculpted"
+  },
+  {
+   "no": 157,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -15.78,
+    2.2,
+    97.89
+   ],
+   "size": 0.079,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 158,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -6.49,
+    -8.02,
+    102.35
+   ],
+   "size": 0.079,
+   "answer": "teeth tops are the drawn scallops, lip is skin, corner pocket white, no black in the mouth"
+  },
+  {
+   "no": 159,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    14.75,
+    -8.75,
+    121.77
+   ],
+   "size": 0.079,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 160,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -1.45,
+    -14.71,
+    103.91
+   ],
+   "size": 0.078,
+   "answer": "moustache lower edge and end strands against lip and cheek, follows the clay"
+  },
+  {
+   "no": 161,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -9.02,
+    -8.63,
+    116.36
+   ],
+   "size": 0.078,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 162,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    -3.8,
+    -7.43,
+    115.49
+   ],
+   "size": 0.077,
+   "answer": "eye white against iris, lash and lower lid: white fills to the lid, skin beside it is the sculpted lid rim, clean"
+  },
+  {
+   "no": 163,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    13.34,
+    -9.87,
+    122.26
+   ],
+   "size": 0.076,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  },
+  {
+   "no": 164,
+   "face": "face",
+   "kind": "RAGGED",
+   "at": [
+    8.86,
+    -8.65,
+    92.84
+   ],
+   "size": 0.075,
+   "answer": "brow, moustache or beard strand edge, follows the sculpted strands, under 0.16 mm"
+  }
+ ]
+}
