@@ -956,3 +956,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-26 ~00:45 owner: "4-5 layers of bubble rap also give me best one to order link and how we make it black anything to wrap?", "I want most affordable one also see your previous recommendations and searches" -> 9x6x4.5 from secureship.in + black paper roll, `projects/packaging/README.md`.
 - 2026-12-26 ~01:00 owner: "What about your previous ones" (Pethiyan boxes: compared), "Where to print logo and thankyou card?" -> tagsen.in for both, files ready, `projects/packaging/README.md`.
 - 2026-12-26 01:20 owner: "Please make a .bat file which i can run when this wifi goes it just gone now or make it auto run fix and all stopped claude session should continue" -> `scripts/wifi_fix/README.md`.
+- 2026-12-26 01:50 owner: "The gold was got over so i used molten gold on left layers let's see how it comes out" -> `projects/studio_wall/README.md`, `docs/filament_seed.json`.

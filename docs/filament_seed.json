@@ -1,446 +1,441 @@
 {
- "asOf": "2026-12-17 ~20:25",
- "note": "Spools read from the owner's 8 photos of 2026-12-17. Open-spool grams are ROUGH ESTIMATES from how thick the winding looks (+-150 g), not weighed. Sealed = label weight. gramsUsed comes from the slicer (supports, purge and tower included), per spool; tool scripts/grams_by_spool.py. Family of 4 and Krishna files may still change a little.",
- "spools": [
-  {
-   "name": "Pure White",
-   "hex": "#FFFFFF",
-   "maker": "Numakers PLA+",
-   "open": [
+  "asOf": "2026-12-17 ~20:25",
+  "note": "Spools read from the owner's 8 photos of 2026-12-17. Open-spool grams are ROUGH ESTIMATES from how thick the winding looks (+-150 g), not weighed. Sealed = label weight. gramsUsed comes from the slicer (supports, purge and tower included), per spool; tool scripts/grams_by_spool.py. Family of 4 and Krishna files may still change a little.",
+  "spools": [
     {
-     "where": "U1",
-     "gramsEstimated": 150
-    }
-   ],
-   "sealedGrams": [
-    1000,
-    1000
-   ],
-   "note": "open spool on the U1 is low; name of the open spool not readable"
-  },
-  {
-   "name": "Cool White",
-   "hex": "#EEF3F8",
-   "maker": "Numakers PLA+",
-   "open": [
-    {
-     "where": "A1",
-     "gramsEstimated": 400
-    }
-   ],
-   "sealedGrams": [],
-   "note": "label read on the A1 spool"
-  },
-  {
-   "name": "White SnapSpeed",
-   "hex": "#FFFFFF",
-   "maker": "Snapmaker SnapSpeed PLA",
-   "open": [],
-   "sealedGrams": [
-    500
-   ],
-   "note": "500 g spool in its bag"
-  },
-  {
-   "name": "Black",
-   "hex": "#0E0E10",
-   "maker": "Numakers PLA+",
-   "open": [
-    {
-     "where": "A1",
-     "gramsEstimated": 700
+      "name": "Pure White",
+      "hex": "#FFFFFF",
+      "maker": "Numakers PLA+",
+      "open": [
+        {
+          "where": "U1",
+          "gramsEstimated": 150
+        }
+      ],
+      "sealedGrams": [
+        1000,
+        1000
+      ],
+      "note": "open spool on the U1 is low; name of the open spool not readable"
     },
     {
-     "where": "table",
-     "gramsEstimated": 550
-    }
-   ],
-   "sealedGrams": [
-    1000
-   ],
-   "note": "sealed box = Pitch Black"
-  },
-  {
-   "name": "Black SnapSpeed",
-   "hex": "#0E0E10",
-   "maker": "Snapmaker SnapSpeed PLA",
-   "open": [],
-   "sealedGrams": [
-    500
-   ],
-   "note": "500 g spool in its bag"
-  },
-  {
-   "name": "Apricot",
-   "hex": "#E6BAA8",
-   "maker": "Numakers PLA+",
-   "open": [
-    {
-     "where": "table",
-     "gramsEstimated": 700
+      "name": "Cool White",
+      "hex": "#EEF3F8",
+      "maker": "Numakers PLA+",
+      "open": [
+        {
+          "where": "A1",
+          "gramsEstimated": 400
+        }
+      ],
+      "sealedGrams": [],
+      "note": "label read on the A1 spool"
     },
     {
-     "where": "table",
-     "gramsEstimated": 300
-    }
-   ],
-   "sealedGrams": [
-    1000
-   ],
-   "note": "2 open spools (owner 2026-12-17: the small one beside the pink is Apricot)"
-  },
-  {
-   "name": "Matte Beige",
-   "hex": "#B79A77",
-   "maker": "Numakers PLA Matte",
-   "open": [
+      "name": "White SnapSpeed",
+      "hex": "#FFFFFF",
+      "maker": "Snapmaker SnapSpeed PLA",
+      "open": [],
+      "sealedGrams": [
+        500
+      ],
+      "note": "500 g spool in its bag"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 650
-    }
-   ],
-   "sealedGrams": [
-    1000
-   ],
-   "note": "sealed box = PLA Matte, Beige"
-  },
-  {
-   "name": "Light Beige",
-   "hex": "#D7CAAB",
-   "maker": "Numakers PLA+",
-   "open": [],
-   "sealedGrams": [
-    1000
-   ],
-   "note": "new"
-  },
-  {
-   "name": "Beige Brown",
-   "hex": null,
-   "maker": "Numakers PLA+",
-   "open": [],
-   "sealedGrams": [
-    1000
-   ],
-   "note": "new; swatch not measured yet"
-  },
-  {
-   "name": "Dark Brown",
-   "hex": "#4C2C21",
-   "maker": "Numakers PLA+",
-   "open": [
+      "name": "Black",
+      "hex": "#0E0E10",
+      "maker": "Numakers PLA+",
+      "open": [
+        {
+          "where": "A1",
+          "gramsEstimated": 700
+        },
+        {
+          "where": "table",
+          "gramsEstimated": 550
+        }
+      ],
+      "sealedGrams": [
+        1000
+      ],
+      "note": "sealed box = Pitch Black"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 350
-    }
-   ],
-   "sealedGrams": [],
-   "note": "no sealed spare"
-  },
-  {
-   "name": "Rust Copper",
-   "hex": "#8D4931",
-   "maker": "Numakers PLA+",
-   "open": [
+      "name": "Black SnapSpeed",
+      "hex": "#0E0E10",
+      "maker": "Snapmaker SnapSpeed PLA",
+      "open": [],
+      "sealedGrams": [
+        500
+      ],
+      "note": "500 g spool in its bag"
+    },
     {
-     "where": "U1",
-     "gramsEstimated": 950
-    }
-   ],
-   "sealedGrams": [],
-   "note": ""
-  },
-  {
-   "name": "Simply Silver",
-   "hex": "#8C979D",
-   "maker": "Numakers PLA+",
-   "open": [
+      "name": "Apricot",
+      "hex": "#E6BAA8",
+      "maker": "Numakers PLA+",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 700
+        },
+        {
+          "where": "table",
+          "gramsEstimated": 300
+        }
+      ],
+      "sealedGrams": [
+        1000
+      ],
+      "note": "2 open spools (owner 2026-12-17: the small one beside the pink is Apricot)"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 800
-    }
-   ],
-   "sealedGrams": [
-    1000
-   ],
-   "note": ""
-  },
-  {
-   "name": "Silk Gold",
-   "hex": "#EFC13A",
-   "maker": "Haiteng silk PLA",
-   "open": [
+      "name": "Matte Beige",
+      "hex": "#B79A77",
+      "maker": "Numakers PLA Matte",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 650
+        }
+      ],
+      "sealedGrams": [
+        1000
+      ],
+      "note": "sealed box = PLA Matte, Beige"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 200
-    }
-   ],
-   "sealedGrams": [],
-   "note": "old gold; on the A1 for the wall sign since 2026-12-25 (stem took about 40 g), what is left is a guess: 50-170 g by a photo"
-  },
-  {
-   "name": "Silk Molten Gold",
-   "hex": null,
-   "maker": "Numakers PLA Silk",
-   "open": [
+      "name": "Light Beige",
+      "hex": "#D7CAAB",
+      "maker": "Numakers PLA+",
+      "open": [],
+      "sealedGrams": [
+        1000
+      ],
+      "note": "new"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 920
-    }
-   ],
-   "sealedGrams": [],
-   "note": "opened for Krishna v9 (80 g); owner 2026-12-24: \"Silk Molten gold came out good\". The gold for new files; swatch not measured, shop photo about #EFC304"
-  },
-  {
-   "name": "Yellow",
-   "hex": "#FFCC33",
-   "maker": "cardboard spool",
-   "open": [
+      "name": "Beige Brown",
+      "hex": null,
+      "maker": "Numakers PLA+",
+      "open": [],
+      "sealedGrams": [
+        1000
+      ],
+      "note": "new; swatch not measured yet"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 650
-    }
-   ],
-   "sealedGrams": [],
-   "note": ""
-  },
-  {
-   "name": "Orange",
-   "hex": "#F07A1E",
-   "hex_note": "owner 2026-12-19: \"Normal orange not yellow\" (was #F9A800); print alarm draws #F07A1E; not measured",
-   "maker": "?",
-   "open": [
+      "name": "Dark Brown",
+      "hex": "#4C2C21",
+      "maker": "Numakers PLA+",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 350
+        }
+      ],
+      "sealedGrams": [],
+      "note": "no sealed spare"
+    },
     {
-     "where": "U1",
-     "gramsEstimated": 550
-    }
-   ],
-   "sealedGrams": [],
-   "note": ""
-  },
-  {
-   "name": "Red",
-   "hex": "#BB1D11",
-   "maker": "Snapmaker SnapSpeed PLA",
-   "open": [
+      "name": "Rust Copper",
+      "hex": "#8D4931",
+      "maker": "Numakers PLA+",
+      "open": [
+        {
+          "where": "U1",
+          "gramsEstimated": 950
+        }
+      ],
+      "sealedGrams": [],
+      "note": ""
+    },
     {
-     "where": "U1",
-     "gramsEstimated": 300
-    }
-   ],
-   "sealedGrams": [],
-   "note": "500 g spool (owner 2026-12-17: the red on the U1 is the Snapmaker one)"
-  },
-  {
-   "name": "Traffic Red",
-   "hex": null,
-   "maker": "Dream Polymers PLA PRO",
-   "open": [
+      "name": "Simply Silver",
+      "hex": "#8C979D",
+      "maker": "Numakers PLA+",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 800
+        }
+      ],
+      "sealedGrams": [
+        1000
+      ],
+      "note": ""
+    },
     {
-     "where": "A1",
-     "gramsEstimated": 950
-    }
-   ],
-   "sealedGrams": [],
-   "note": "opened by 2026-12-23 (owner's photos, black plastic reel; 1 kg reel, only a few grams used); looks brown when thin (0.84 mm) on black"
-  },
-  {
-   "name": "Imperial Red (maroon)",
-   "hex": "#6E0B05",
-   "maker": "?",
-   "open": [
+      "name": "Silk Gold",
+      "hex": "#EFC13A",
+      "maker": "Haiteng silk PLA",
+      "open": [],
+      "sealedGrams": [],
+      "note": "old gold; on the A1 for the wall sign since 2026-12-25 (stem took about 40 g), EMPTY since 2026-12-26 ~01:50: ran out during the Yours3D letters, the rest of them prints in Silk Molten Gold"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 900
-    }
-   ],
-   "sealedGrams": [],
-   "note": ""
-  },
-  {
-   "name": "Pink",
-   "hex": "#F1B3C0",
-   "maker": "?",
-   "open": [
+      "name": "Silk Molten Gold",
+      "hex": null,
+      "maker": "Numakers PLA Silk",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 920
+        }
+      ],
+      "sealedGrams": [],
+      "note": "opened for Krishna v9 (80 g); owner 2026-12-24: \"Silk Molten gold came out good\". The gold for new files; swatch not measured, shop photo about #EFC304"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 950
-    }
-   ],
-   "sealedGrams": [],
-   "note": "spool looks stronger pink than our swatch"
-  },
-  {
-   "name": "Purple",
-   "hex": "#854C83",
-   "maker": "?",
-   "open": [
+      "name": "Yellow",
+      "hex": "#FFCC33",
+      "maker": "cardboard spool",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 650
+        }
+      ],
+      "sealedGrams": [],
+      "note": ""
+    },
     {
-     "where": "table",
-     "gramsEstimated": 900
-    }
-   ],
-   "sealedGrams": [],
-   "note": "spool looks deeper violet than our swatch"
-  },
-  {
-   "name": "Bright Blue",
-   "hex": null,
-   "maker": "WOL3D",
-   "open": [
+      "name": "Orange",
+      "hex": "#F07A1E",
+      "hex_note": "owner 2026-12-19: \"Normal orange not yellow\" (was #F9A800); print alarm draws #F07A1E; not measured",
+      "maker": "?",
+      "open": [
+        {
+          "where": "U1",
+          "gramsEstimated": 550
+        }
+      ],
+      "sealedGrams": [],
+      "note": ""
+    },
     {
-     "where": "table",
-     "gramsEstimated": 600
-    }
-   ],
-   "sealedGrams": [],
-   "note": "the brighter of the two WOL3D blues; owner does not remember the maker's name; swatch not measured"
-  },
-  {
-   "name": "Royal Blue",
-   "hex": "#01387B",
-   "maker": "WOL3D",
-   "open": [
+      "name": "Red",
+      "hex": "#BB1D11",
+      "maker": "Snapmaker SnapSpeed PLA",
+      "open": [
+        {
+          "where": "U1",
+          "gramsEstimated": 300
+        }
+      ],
+      "sealedGrams": [],
+      "note": "500 g spool (owner 2026-12-17: the red on the U1 is the Snapmaker one)"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 850
-    }
-   ],
-   "sealedGrams": [],
-   "note": "the darker of the two WOL3D blues; owner does not remember the maker's name; swatch not measured"
-  },
-  {
-   "name": "Light Blue",
-   "hex": "#7FB2E5",
-   "maker": "?",
-   "open": [
+      "name": "Traffic Red",
+      "hex": null,
+      "maker": "Dream Polymers PLA PRO",
+      "open": [
+        {
+          "where": "A1",
+          "gramsEstimated": 950
+        }
+      ],
+      "sealedGrams": [],
+      "note": "opened by 2026-12-23 (owner's photos, black plastic reel; 1 kg reel, only a few grams used); looks brown when thin (0.84 mm) on black"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 600
-    }
-   ],
-   "sealedGrams": [],
-   "note": ""
-  },
-  {
-   "name": "Grass Green",
-   "hex": "#00B51B",
-   "maker": "?",
-   "open": [
+      "name": "Imperial Red (maroon)",
+      "hex": "#6E0B05",
+      "maker": "?",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 900
+        }
+      ],
+      "sealedGrams": [],
+      "note": ""
+    },
     {
-     "where": "table",
-     "gramsEstimated": 1000
-    }
-   ],
-   "sealedGrams": [],
-   "note": "spool looks lighter / more lime than our swatch"
-  },
-  {
-   "name": "Dark Green",
-   "hex": null,
-   "maker": "WOL3D",
-   "open": [
+      "name": "Pink",
+      "hex": "#F1B3C0",
+      "maker": "?",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 950
+        }
+      ],
+      "sealedGrams": [],
+      "note": "spool looks stronger pink than our swatch"
+    },
     {
-     "where": "table",
-     "gramsEstimated": 800
+      "name": "Purple",
+      "hex": "#854C83",
+      "maker": "?",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 900
+        }
+      ],
+      "sealedGrams": [],
+      "note": "spool looks deeper violet than our swatch"
+    },
+    {
+      "name": "Bright Blue",
+      "hex": null,
+      "maker": "WOL3D",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 600
+        }
+      ],
+      "sealedGrams": [],
+      "note": "the brighter of the two WOL3D blues; owner does not remember the maker's name; swatch not measured"
+    },
+    {
+      "name": "Royal Blue",
+      "hex": "#01387B",
+      "maker": "WOL3D",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 850
+        }
+      ],
+      "sealedGrams": [],
+      "note": "the darker of the two WOL3D blues; owner does not remember the maker's name; swatch not measured"
+    },
+    {
+      "name": "Light Blue",
+      "hex": "#7FB2E5",
+      "maker": "?",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 600
+        }
+      ],
+      "sealedGrams": [],
+      "note": ""
+    },
+    {
+      "name": "Grass Green",
+      "hex": "#00B51B",
+      "maker": "?",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 1000
+        }
+      ],
+      "sealedGrams": [],
+      "note": "spool looks lighter / more lime than our swatch"
+    },
+    {
+      "name": "Dark Green",
+      "hex": null,
+      "maker": "WOL3D",
+      "open": [
+        {
+          "where": "table",
+          "gramsEstimated": 800
+        }
+      ],
+      "sealedGrams": [],
+      "note": "bottle green; swatch not measured"
     }
-   ],
-   "sealedGrams": [],
-   "note": "bottle green; swatch not measured"
+  ],
+  "gramsUsed": {
+    "family-4/boy": {
+      "Apricot": 25.4,
+      "Pure White": 15.8,
+      "Orange": 14.4,
+      "Black": 12.0,
+      "Simply Silver": 6.3,
+      "Royal Blue": 3.8
+    },
+    "family-4/dad": {
+      "Apricot": 30.9,
+      "Black": 25.6,
+      "Pure White": 21.9,
+      "Dark Brown": 21.5,
+      "Simply Silver": 6.2
+    },
+    "family-4/girl": {
+      "Apricot": 20.6,
+      "Black": 12.3,
+      "Pure White": 9.8,
+      "Pink": 6.8,
+      "Light Blue": 5.9
+    },
+    "family-4/mom": {
+      "Black": 39.8,
+      "Apricot": 32.0,
+      "Red": 13.5,
+      "Pure White": 11.3,
+      "Matte Beige": 4.4
+    },
+    "kick-girl/figure": {
+      "Matte Beige": 117.3,
+      "Dark Brown": 109.8,
+      "Pure White": 92.2,
+      "Yellow": 10.8,
+      "Black": 10.4
+    },
+    "krishna/figure": {
+      "Apricot": 51.1,
+      "Yellow": 51.0,
+      "Black": 39.3,
+      "Grass Green": 35.7,
+      "Silk Gold": 34.8,
+      "Pure White": 1.1
+    },
+    "saint/pot": {
+      "Silk Gold": 1.6
+    },
+    "saint/saint": {
+      "Orange": 52.2,
+      "Rust Copper": 40.7,
+      "Red": 23.7,
+      "Pure White": 10.7,
+      "Black": 0.2
+    },
+    "saint/serpent-seat": {
+      "Black": 104.8,
+      "Dark Brown": 42.5,
+      "Pure White": 24.0,
+      "Orange": 15.2
+    },
+    "three-men/figure": {
+      "Black": 80.8,
+      "Simply Silver": 42.4,
+      "Apricot": 40.6,
+      "Pure White": 38.4,
+      "Rust Copper": 11.8
+    },
+    "three-men/base": {
+      "Black": 40.5,
+      "Pure White": 0.6
+    },
+    "family-4/base": {
+      "Black": 46.4,
+      "Red": 0.4
+    }
+  },
+  "neededForQueue": {
+    "Black": 307.1,
+    "Apricot": 200.6,
+    "Pure White": 191.1,
+    "Dark Brown": 131.3,
+    "Matte Beige": 121.7,
+    "Yellow": 61.8,
+    "Simply Silver": 54.9,
+    "Silk Gold": 36.4,
+    "Grass Green": 35.7,
+    "Orange": 14.4,
+    "Red": 13.9,
+    "Rust Copper": 11.8,
+    "Pink": 6.8,
+    "Light Blue": 5.9,
+    "Royal Blue": 3.8
   }
- ],
- "gramsUsed": {
-  "family-4/boy": {
-   "Apricot": 25.4,
-   "Pure White": 15.8,
-   "Orange": 14.4,
-   "Black": 12.0,
-   "Simply Silver": 6.3,
-   "Royal Blue": 3.8
-  },
-  "family-4/dad": {
-   "Apricot": 30.9,
-   "Black": 25.6,
-   "Pure White": 21.9,
-   "Dark Brown": 21.5,
-   "Simply Silver": 6.2
-  },
-  "family-4/girl": {
-   "Apricot": 20.6,
-   "Black": 12.3,
-   "Pure White": 9.8,
-   "Pink": 6.8,
-   "Light Blue": 5.9
-  },
-  "family-4/mom": {
-   "Black": 39.8,
-   "Apricot": 32.0,
-   "Red": 13.5,
-   "Pure White": 11.3,
-   "Matte Beige": 4.4
-  },
-  "kick-girl/figure": {
-   "Matte Beige": 117.3,
-   "Dark Brown": 109.8,
-   "Pure White": 92.2,
-   "Yellow": 10.8,
-   "Black": 10.4
-  },
-  "krishna/figure": {
-   "Apricot": 51.1,
-   "Yellow": 51.0,
-   "Black": 39.3,
-   "Grass Green": 35.7,
-   "Silk Gold": 34.8,
-   "Pure White": 1.1
-  },
-  "saint/pot": {
-   "Silk Gold": 1.6
-  },
-  "saint/saint": {
-   "Orange": 52.2,
-   "Rust Copper": 40.7,
-   "Red": 23.7,
-   "Pure White": 10.7,
-   "Black": 0.2
-  },
-  "saint/serpent-seat": {
-   "Black": 104.8,
-   "Dark Brown": 42.5,
-   "Pure White": 24.0,
-   "Orange": 15.2
-  },
-  "three-men/figure": {
-   "Black": 80.8,
-   "Simply Silver": 42.4,
-   "Apricot": 40.6,
-   "Pure White": 38.4,
-   "Rust Copper": 11.8
-  },
-  "three-men/base": {
-   "Black": 40.5,
-   "Pure White": 0.6
-  },
-  "family-4/base": {
-   "Black": 46.4,
-   "Red": 0.4
-  }
- },
- "neededForQueue": {
-  "Black": 307.1,
-  "Apricot": 200.6,
-  "Pure White": 191.1,
-  "Dark Brown": 131.3,
-  "Matte Beige": 121.7,
-  "Yellow": 61.8,
-  "Simply Silver": 54.9,
-  "Silk Gold": 36.4,
-  "Grass Green": 35.7,
-  "Orange": 14.4,
-  "Red": 13.9,
-  "Rust Copper": 11.8,
-  "Pink": 6.8,
-  "Light Blue": 5.9,
-  "Royal Blue": 3.8
- }
 }
