@@ -7,7 +7,7 @@
 - [Tripo crumpled cheek bands](tripo-crumpled-cheek-bands.md) — crumpled face bands that smoothing cannot repair; regenerate instead
 - [Figurine faces need scale](figurine-faces-need-scale.md) — 20 mm heads cannot carry a face in 6 filaments; print busts large
 - [Verify before declaring done](verify-before-declaring-done.md) — show a large flat-shaded face close-up before calling a figurine finished
-- [Filament stock](filament-stock.md) — FULL list from owner photos 2026-12-17 (docs/filament_seed.json: 22 open, 12 sealed); skin Apricot #E6BAA8 / Matte Beige #C1A084 renders; gold for new files = Numakers Silk Molten Gold (open, owner 2026-12-24 "came out good")
+- [Filament stock](filament-stock.md) — FULL list from owner photos 2026-12-17 (docs/filament_seed.json: 22 open, 12 sealed); skin Apricot #E6BAA8 / Matte Beige #C1A084; gold for new files = Numakers Silk Molten Gold (2026-12-24)
 - [Always ship a 4-side turnaround](always-four-side-turnaround.md) — front/right/back/left on every figurine, one locked lens across all four
 - [Hero render = FRONT](hero-render-recipe.md) — "hero render" always means the straight-front full figure, never 3/4; Blender mm scenes need clip_end raised
 - [Blender GPU needs driver 580](blender-gpu-driver.md) — Cycles fell back to CPU on driver 577; fixed with 621.24 on 2026-11-17
@@ -73,7 +73,7 @@
 - [U1 maintenance by print hours](u1-maintenance-by-print-hours.md) — log every print in scripts/print_hours.py; remind at 300/1000/1500 h
 - [No open rows before sending](no-open-rows-before-sending.md) — never READY/send while the report has OPEN faults; every round ends with the whole-body B4 sweep (owner 2026-12-14, couple collar/stole leaks shipped); 2026-12-23: also scripts/qa/off_fold.py on every figure, never pass a seen spot as too small
 - [One GPU job at a time](one-gpu-job-at-a-time.md) — ONE AI upscale at a time (two 4x runs froze the PC 2026-12-14); scripts/upscale_art.py is tiled + locked
-- [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before changing anything else (owner 2026-12-14, earrings changed with the nath)
+- [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before anything else (2026-12-14)
 - [Clay is the target](clay-is-the-target.md) — ART decides WHICH colour each sculpted part gets, CLAY decides every edge (owner 2026-12-14 twice); score vs clay, art IoU info only
 - [Print resolution is the bar](print-resolution-is-the-bar.md) — fix only faults a 0.4 mm nozzle / 0.16 mm layer will print; list sub-resolution ones, don't chase them (owner 2026-12-14)
 - [Glue fit before READY](glue-fit-before-ready.md) — split models: scripts/qa/glue_fit.py AND joint_path.py must PASS (free way in, 0.12 mm gap) before any READY
