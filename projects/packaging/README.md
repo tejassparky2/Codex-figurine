@@ -16,6 +16,7 @@
 
 ## No shop visit per order (owner 2026-12-25 ~21:58: "This way I need to go to card printing shop on every order any work around or anything affordable which prints?")
 - Cards once in bulk with an empty name line (Vistaprint), the name by hand, and a 3D-PRINTED NAME TAG from the A1 in place of the paper label (owner: "Show me how option 2 comes").
+- **NAME TAGS ON HOLD (owner 2026-12-26 03:30 "Name tag not now i will say once I implement them"): do not offer or list one until he brings it up.**
 - `tag.py "NAME"` -> `orders/NameTag-NAME-A1.3mf`: 90 x 34 x 2.2 mm, black plate, gold 0.6 mm on top = one colour change by height; slots 1 Black, 3 gold (as the wall sign). "Arjun": 23 min, 6.1 g black + 1.3 g gold, Bambu warning empty, first layer ok, drawn from its own print lines (`w/_pv.py` = `scripts/qa/printed_view.py` with these colours): the j dot was lost at 4.7 mm letters, prints at 5.4. The three faces of the Y stand apart (0.4 mm black between), so one gold still reads as the 3D logo.
 - `mock_tag.py` (Blender) = the tag close up / on the box. Not printed yet; stick it on with double-sided tape.
 - Home printers looked up: Canon SELPHY CP1500 Rs 11,995, Rs 1,645 for 108 cards (Canon India); Epson L3250 Rs 14,708 (Flipkart), thick card not confirmed.
