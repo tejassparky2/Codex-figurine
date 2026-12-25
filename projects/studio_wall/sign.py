@@ -13,7 +13,7 @@ from svgpathtools import parse_path
 D = Path('projects/studio_wall/w/s'); D.mkdir(parents=True, exist_ok=True)
 SVG = open('C:/Users/tejas/website/yourideas3d/public/brand/header-logo-gold.svg', encoding='utf8').read()
 MARK_H, WORD_W, RIM, BACK, BRO, GOL, LIT = 330., 500., 5., 6.8, 8., 11.8, 13.2          # mark height, word width, black rim round everything, backer thickness
-WORD_BACK = False       # owner 2026-12-25: "For yours3d i don't want white background let the wall be it's background" -> loose gold letters straight on the wall (True = the first version on a black plate)
+WORD_BACK = True        # owner 2026-12-25: "For yours3d i don't want white background let the wall be it's background" -> loose gold letters straight on the wall (True = the first version on a black plate)
 LT = 12.                # thickness of a loose letter
 EDGE = 0.               # black edge round every loose letter, for a light wall (owner 2026-12-25: "No i don't want to paint"); 0 = all gold, for a dark wall
 TAB, SLOT, GAP, TW, TL = 3.0, 3.4, .2, 28., 15.         # tab thickness, slot height, room round the tab, tab width, tab length

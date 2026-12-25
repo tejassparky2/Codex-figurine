@@ -7,9 +7,10 @@ def put(v,f,k):
 for p in I:
     for k,c in enumerate(('black','brown','gold','light')):
         f=f'{D}{p}_{c}.npz'
-        if os.path.exists(f): z=np.load(f); w=p.startswith('letter'); put(z['v']+np.r_[I[p]['centre'],0]+[0,DY if w else 0,0 if w else 20],z['f'],k)
+        if os.path.exists(f): z=np.load(f); w=p.startswith('letter'); wb=p.startswith('word'); put(z['v']+np.r_[I[p]['centre'],0]+[0,DY if w or wb else 0,0 if w else 20],z['f'],k)
 b=trimesh.creation.box((760,640,4)); put(b.vertices+[0,-65,-2],b.faces,4)
 np.savez(D+'whole2.npz',v=np.vstack(V),f=np.vstack(F),l=np.concatenate(L))
+if any(p.startswith('word') for p in I): raise SystemExit   # black plate version: hanging plan = show.py
 mm=lambda q,dy=0:np.array(q).T+np.array([[0],[dy]]); base=I['letter0']['bounds'][1]; x0=I['letter0']['bounds'][0]; B='#1f4e79'
 def letters(a,dy,**k):
     for g in J['letters']:
