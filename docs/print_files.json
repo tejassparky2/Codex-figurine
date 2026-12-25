@@ -159,7 +159,7 @@
   },
   "hug-couple/figure": {
    "printer": "U1",
-   "file": "projects/couple_hug_brown_blue/models/print_ready/HugCouple-150mm-U1-tilt45-READY-v3.3mf"
+   "file": "projects/couple_hug_brown_blue/models/print_ready/HugCouple-150mm-U1-tilt45-READY-v4.3mf"
   },
   "hug-couple/base": {
    "printer": "A1",
@@ -175,7 +175,7 @@
   },
   "coder-six-arms/figure": {
    "printer": "U1",
-   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Man-150mm-U1-upright-READY-v6.3mf"
+   "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Man-150mm-U1-upright-READY-v7.3mf"
   },
   "coder-six-arms/base": {
    "printer": "U1",

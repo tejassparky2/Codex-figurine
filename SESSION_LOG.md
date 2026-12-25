@@ -69,6 +69,7 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- 2026-12-25 ~06:05 SLEEP ORDER (owner "Swap after 2 hours but am gonna sleep"): every stop has a WINDOW (plan.json `window_mm`), the planner puts it at the early end. Moved inside it: hugging couple v4 first stop layer 187 -> 299 (+3 h 00 -> +5 h 37), coder man v7 layer 97 -> 176 (+2 h 18 -> +3 h 41); `ready/move_pause.py`, check_ready + verify PASS, on the website, v3/v6 in old/. U1 order now: couple (start ~06:30, only Apricot -> Rust Copper) -> coder man or saint. Rule: before a night start look at the windows of ALL waiting files and pick the longest first run.
 - 2026-12-25 ~05:30 STUDIO WALL (owner: revamp the wall for reels, "Dark"): Y3D sign = 4 A1 plates, 14 h 30, sent + in PRINT NOW (`projects/studio_wall/README.md`). A1 had no order pieces left. Shelves: buy or print later. U1: lady ends ~06:15, then coder man.
 - 2026-12-25 ~04:15 A1 MUSIC v2 WORKS on the A1 (clip seen by the reels session: 19 s of moving notes, then the loud round). The reel says "we made the file", not "official from Bambu Lab". File for strangers: only after the owner's own yes; A1 only.
 - 2026-12-25 ~03:20 A1 MUSIC file 1 played (owner: "It's not moving but giving only sound"): notes work, the G1 jumps between M1006 blocks did not show. v2: round 1 = every note is a move (speed = pitch, 51 strokes, one per note, planned so no long note is split), round 2 = M1006 alone, same length, for the sound. U1: owner paused the lady by hand 03:12-03:15 at layer 673, runs again.
