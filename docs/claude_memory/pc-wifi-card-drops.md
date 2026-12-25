@@ -1,0 +1,17 @@
+---
+name: pc-wifi-card-drops
+description: "The PC's Wi-Fi card (MediaTek MT7921) crashes and vanishes until its power is cut; then both printers look unreachable though they print on. Fix now: hibernate (shutdown /h); for good: LAN cable or another Wi-Fi card"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 5fae27c3-ba11-4497-b57c-ccb48bc875c2
+  modified: 2026-12-25T18:22:16.610Z
+---
+
+Owner 2026-12-25 23:50: "the wifi getiing vanshed from my pc completly the wifi option will not be there and pc go ouffline and it fixes after i restart pc this is old problem".
+
+Windows log: `mtkwlex 5002` + `NDIS 10317` "the miniport has detected an internal error" = the card's driver gives up. On 25 Dec 2026 at 22:47, 22:52 and 23:27, before that on 21 Dec. No setting is left to change: PCIe link power saving off, Wi-Fi at maximum performance, U-APSD off were already set, driver 3.0.1.1338. The same laptop family is reported with the same fault; only cutting the card's power brings it back (hibernate or a full shut-down), a new card is the real repair (Intel AX210, not AX201 / AX211).
+
+**Why:** while it is gone the U1 watch, the website bridge (alarm updates) and this chat are blind; the prints go on.
+
+**How to apply:** `watch_u1.py` says "printer not reached" -> first look at the Wi-Fi events of the PC, never tell him the printer has stopped. Advice given: `shutdown /h` + power button (30 s, programs stay open), a LAN cable for the nights, USB Wi-Fi adapter (from Rs 595) or a new card. Change no Windows setting without his yes. Related: [[pause-alarm-at-pause-time]].

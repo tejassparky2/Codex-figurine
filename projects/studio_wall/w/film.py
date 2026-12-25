@@ -7,7 +7,7 @@ def px(X,Y): return np.array([ux(X),YH-S*Y/(1+C*X)])*K                          
 Yu=lambda u,v:(YH-v)*(1+C*Xu(u))/S
 if __name__=='__main__':
     print('window frame - corner %.0f mm'%(Xu(1311)-Xu(330)),'| end of the curtain rod - corner %.0f mm'%(Xu(1307)-Xu(412)),'| under the socket - table top %.0f mm'%(Yu(609,520)-Yu(700,1700)),'| beam - table %.0f mm'%(Yu(609,372)-Yu(700,1700)))
-    n,wid,hei,ov=int(sys.argv[1]),300,1520,5; xr=Xu(1307)-2; xl=xr-(n*wid-(n-1)*ov); yt=Yu(609,524); yb=yt-hei; print('film: %d rolls = %.0f mm wide'%(n,xr-xl),'left edge px',round(ux(xl)),'bottom px',(px(0,yb)/K).round())
+    n,wid,hei,ov=int(sys.argv[1]),int(sys.argv[3]) if len(sys.argv)>3 else 300,1520,5; xr=Xu(1307)-2; xl=xr-(n*wid-(n-1)*ov); yt=Yu(609,524); yb=yt-hei; print('film: %d rolls = %.0f mm wide'%(n,xr-xl),'left edge px',round(ux(xl)),'bottom px',(px(0,yb)/K).round())
     lin=lambda a:np.where(a<=.04045,a/12.92,((a+.055)/1.055)**2.4); L=lin(im.astype(np.float32)/255)
     q=np.array([px(xl,yt),px(xr,yt),px(xr,yb),px(xl,yb)],np.float32); film=np.zeros((H,WW),np.uint8); cv2.fillPoly(film,[np.int32((q*16).round())],255,cv2.LINE_AA,4)
     # wall light: a smooth surface through clean wall pixels

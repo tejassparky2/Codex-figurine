@@ -129,3 +129,4 @@
 - [Ankles: parcel strength](ankles-parcel-strength.md) — owner 2026-12-24 (kurta boy arrived with a leg off): ship_strength.py >= 120 g on every standing figure (in check_ready), else strong_ankles.py; foam holds body + head
 - [U1 loads the new spool late](u1-runout-recovers-itself.md) — after a swap the "runout" message at the FIRST use of that head is the printer loading the new spool (~95 s, by itself); say the layer + time beforehand, never "push it clean"
 - [Printed connectors](printed-connectors.md) — owner 2026-12-24: connector printed ON the glued piece + slot in the other part; never loose keys or filament bits
+- [PC Wi-Fi card drops](pc-wifi-card-drops.md) — "printer not reached" is often the PC: its Wi-Fi card crashes and vanishes until power is cut (hibernate `shutdown /h` or LAN cable); the prints go on (2026-12-25)
