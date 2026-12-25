@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 D = Path('projects/studio_wall/w/s'); info = json.load(open(D / 'sign.json'))['pieces']; TPL = 'projects/coder_six_arms_order55/models/print_ready/Coder-Console-Screen-Bag-A1-v6.3mf'
 size = lambda n: (info[n]['bounds'][2] - info[n]['bounds'][0], info[n]['bounds'][3] - info[n]['bounds'][1])
-PL = {'1-Y-stem': ['stem'], '2-Y-left-arm': ['arm_left'], '3-Y-right-arm': ['arm_right'], '4-Yours3D-letters': []}      # first version with a black plate behind the word: git 21f42031
+PL = {'1-Y-stem': ['stem'], '2-Y-left-arm': ['arm_left'], '3-Y-right-arm': ['arm_right'], '4-Yours3D-letters-gold': []}      # first version with a black plate behind the word: git 21f42031
 ROWS = [[0, 1, 6], [5, 2, 3, 4]]                    # the loose letters Y o D / 3 u r s, gold on a 2 mm black edge (sign.py EDGE), never turned: silk gold shines along its lines, so every letter keeps the same direction
 COL = dict(black=1, brown=2, gold=3, light=4); GAPY = 7
 def plate(n):
