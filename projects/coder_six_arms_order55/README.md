@@ -150,3 +150,4 @@ One piece (v4) on the A1 instead: 13 h 05, 243 g, 280 changes. `ready/v11/letter
 - The lowest book stands 0.64 mm back, so its yellow is done before red, green, pink are needed: 7 colours with 4 heads and three quick stops at the very end.
 - Books 34.7 mm wide (was 33), 1.0 mm from the shoe, 1.3 mm from the rim, stand 0.8 mm deep on 394 mm2. Overlap man / base / books / strip 0. verify 2/2, check_ready PASS, Bambu warning empty, 0 patches in the air on the books; base: 2 inside the closed body.
 - Not printed yet.
+- One printer instead of two (sliced 2026-12-26 14:01, owner asked): both on the A1 = 5 h 14 + 4 h 48 (books: 127 changes, 70 g for a 14 g part); both on the U1 = 1 h 10 + 2 h 57 (base 78 g, no stops). One plate is not possible: the books swap black for green at 12.2-12.5 mm while the base still needs black to 14 mm and the mug to 33 mm.
