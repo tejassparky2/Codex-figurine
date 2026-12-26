@@ -29,7 +29,7 @@ Limits: one judge, small numbers, and some "fixed" meshes still had real faults 
 | `patch3mf.py` | a repainted spot got the head that prints MOST of that colour; colours change heads at pauses (lady: black low = one head, hair = another) | the head of that colour at that height; a colour without a head is refused |
 | `check_ready.py`, `slice_cli.py` | if the slicer failed, an old slice in the folder could pass | old slices are removed first, the slicer's exit code counts |
 | `publish_file.py` | leaving out `--pauses` wiped them on the website = silent alarm; exit 1 for unrelated problems | refuses unless the pauses match the file; reads back from the website; atomic list |
-| `set_tower_back.py` | default place was still behind the figure | left, x 15 y 150 |
+| `set_tower_back.py` | default place was still behind the figure | left, x 15 y 150 (since 2026-12-27: behind, x 119 y 188) |
 | gate slicing (`fig.py gate --slice`, fragile gate `--slice`) | broken since Orca 2.5.3 (11 Dec) | slices with the owner's own Snapmaker Orca, placement worked out from the G-code |
 Tests: `scripts/selftest_ready.py` 17 / 17 (the old scripts fail 8 of 14), `selftest_gate.py` 19 / 19 (was 15 of 16, then a crash), `selftest_fragile.py` 32 / 32.
 

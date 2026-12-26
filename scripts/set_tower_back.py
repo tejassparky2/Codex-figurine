@@ -1,16 +1,17 @@
-"""set_tower_back.py IN.3mf OUT.3mf [--x 15] [--y 150] [--brim 8] [--cone 20]
-Owner rule 2026-12-21 ("Yes move tower left on all three"): U1 prime tower on the LEFT side, x 15 y 150, clear of the tool docks (a tower at the back
-came with 2 failed head parks), never at the front (kick girl tower fell), wide base (brim 8 mm, cone angle 20). The name is from the older rule. Copies the project, sets
-wipe_tower_x / wipe_tower_y / prime_tower_brim_width / wipe_tower_cone_angle and lists them in
-different_settings_to_system[0] so Orca keeps them. Nothing else changes.
-Then: python scripts/check_ready.py OUT --expect ... and python scripts/set_tower_back.py --check OUT.gcode to see
-the tower box vs the model box in the slice (they must not overlap; scripts/qa/plate_map.py draws it)."""
+"""set_tower_back.py IN.3mf OUT.3mf [--x 119] [--y 188] [--brim 10] [--cone 20] [--wall N]
+Owner rule 2026-12-27 ("I said to keep tower behind", also 2026-12-20): U1 prime tower BEHIND the figure, never at the front, never on the left again.
+Default place: tower X 108-164, Y 177-231 with its brim: 17 mm further from the tool docks than the beach couple's tower (Y up to 248.8) that came with 2 failed head
+parks.  The left place (x 15 y 150) was used for every print from 21 to 26 Dec; there the saint's tower came off the plate and slid ~25 mm.
+--wall N = the spool that prints the tower's thin outside wall on ALL layers (take the one used on nearly every layer, mostly skin; see scripts/qa/tower_wall.py).
+A deep (tilted) figure may reach into Y > 170: look at scripts/qa/plate_map.py (overlap must be 0) and move the FIGURE forward, not the tower.
+Then: python scripts/check_ready.py OUT --expect ... and scripts/qa/plate_map.py on the slice."""
 import sys, json, zipfile, argparse, re
 
 ap = argparse.ArgumentParser()
 ap.add_argument("inp", nargs="?"); ap.add_argument("out", nargs="?")
-ap.add_argument("--x", type=float, default=15.0); ap.add_argument("--y", type=float, default=150.0)
-ap.add_argument("--brim", type=float, default=8.0); ap.add_argument("--cone", type=float, default=20.0)
+ap.add_argument("--x", type=float, default=119.0); ap.add_argument("--y", type=float, default=188.0)
+ap.add_argument("--brim", type=float, default=10.0); ap.add_argument("--cone", type=float, default=20.0)
+ap.add_argument("--wall", type=int, default=0, help="spool number (1-4) for the whole outside wall of the tower")
 ap.add_argument("--check", help="sliced G-code: print tower box vs model box")
 a = ap.parse_args()
 
@@ -39,7 +40,8 @@ cfg["wipe_tower_x"] = [f"{x:g}"]; cfg["wipe_tower_y"] = [f"{a.y:g}"]
 cfg["prime_tower_brim_width"] = f"{a.brim:g}"; cfg["wipe_tower_cone_angle"] = f"{a.cone:g}"
 d = cfg.get("different_settings_to_system", [""])
 keys = [k for k in d[0].split(";") if k]
-for k in ("wipe_tower_x", "wipe_tower_y", "prime_tower_brim_width", "wipe_tower_cone_angle"):
+if a.wall: cfg["wipe_tower_filament"] = str(a.wall)
+for k in ("wipe_tower_x", "wipe_tower_y", "prime_tower_brim_width", "wipe_tower_cone_angle") + (("wipe_tower_filament",) if a.wall else ()):
     if k not in keys: keys.append(k)
 d[0] = ";".join(keys); cfg["different_settings_to_system"] = d
 with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED) as zo:
