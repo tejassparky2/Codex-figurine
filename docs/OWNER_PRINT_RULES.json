@@ -1,0 +1,256 @@
+{
+ "_": "Everything the owner said a PRINT FILE must obey, in his words. scripts/owner_rules.py tests every row; a new row blocks every file from the same minute (check 'look' until a tool exists). His newest words win: change the row, keep the old date in 'was'. Add: python scripts/owner_rules.py add ID ON 'his words' 'rule in short'",
+ "rules": [
+  {
+   "id": "tower-behind",
+   "on": "u1",
+   "date": "2026-12-27",
+   "words": "I said to keep tower behind / keep tower always there behind figurine not on front side (20 Dec)",
+   "rule": "prime tower behind the figure, back edge Y <= 235 (tool docks at 250)",
+   "check": "auto:tower_behind"
+  },
+  {
+   "id": "tower-wall",
+   "on": "u1",
+   "date": "2026-12-27",
+   "words": "It gone spugati tower wall / Tower moved ... it's fail again",
+   "rule": "one spool prints the tower's whole outside wall; foot (brim) at least 8 mm",
+   "check": "auto:tower_wall"
+  },
+  {
+   "id": "plate-corner",
+   "on": "u1",
+   "date": "2026-12-21",
+   "words": "(photo of the glue film, front-right corner of the U1 plate)",
+   "rule": "nothing printed at X > 190 and Y < 80 until the plate is cleaned or flipped",
+   "check": "auto:plate_corner"
+  },
+  {
+   "id": "layer-016",
+   "on": "u1",
+   "date": "2026-12-05",
+   "words": "from now let all print in 0.16 only",
+   "rule": "every layer 0.16 mm",
+   "check": "ready"
+  },
+  {
+   "id": "swap-early",
+   "on": "any",
+   "date": "2026-12-26",
+   "words": "you waited so many layers after white finished also to swap please don't do this",
+   "rule": "every swap right after the old colour ends",
+   "check": "ready"
+  },
+  {
+   "id": "pauses-all",
+   "on": "any",
+   "date": "2026-12-05",
+   "words": "(Dot's pauses vanished silently)",
+   "rule": "every planned stop is in the G-code, none extra",
+   "check": "ready"
+  },
+  {
+   "id": "flat-shoes",
+   "on": "any",
+   "date": "2026-12-25",
+   "words": "always i want both shoes and everything should be same level which touches and glues base",
+   "rule": "all shoes, seats and knees flat on one level",
+   "check": "ready"
+  },
+  {
+   "id": "faces-looked",
+   "on": "u1fig",
+   "date": "2026-12-24",
+   "words": "Now fix them quickly and make sure from next all get catch",
+   "rule": "every place of the face check looked at and answered",
+   "check": "ready"
+  },
+  {
+   "id": "parcel-ankles",
+   "on": "u1fig",
+   "date": "2026-12-24",
+   "words": "It delivered broken make sure it won't happens again please",
+   "rule": "ankles hold 120 g",
+   "check": "ready"
+  },
+  {
+   "id": "his-slicer-same",
+   "on": "any",
+   "date": "2026-12-23",
+   "words": "or any seetings to avoid those stubborn support marks?",
+   "rule": "no setting that his slicer would put back",
+   "check": "ready"
+  },
+  {
+   "id": "infill-walls",
+   "on": "u1fig",
+   "date": "2026-12-07",
+   "words": "Go for gyroid / 10",
+   "rule": "gyroid 10 %, 3 walls",
+   "check": "auto:infill"
+  },
+  {
+   "id": "base-walls",
+   "on": "base",
+   "date": "2026-12-07",
+   "words": "settings for base from next walls 3 and this 2 in screenshot",
+   "rule": "base: 3 walls, Cross Hatch 10 %",
+   "check": "auto:infill"
+  },
+  {
+   "id": "easy-supports",
+   "on": "u1fig",
+   "date": "2026-12-16",
+   "words": "make support easy to remove which dont leaves subbron marks",
+   "rule": "tree supports with a 0.2 mm gap on top",
+   "check": "auto:supports"
+  },
+  {
+   "id": "tilt-rule",
+   "on": "tilt",
+   "date": "2026-12-04",
+   "words": "for tilted models always paint support like this so it prints right being tilted / 2 stops: tilt",
+   "rule": "tilted file: at most 2 stops, support painted under its bottom",
+   "check": "auto:tilt"
+  },
+  {
+   "id": "size",
+   "on": "u1fig",
+   "date": "2026-12-04",
+   "words": "We don't do 120mm our options are 130 150 180",
+   "rule": "130, 150, 180 mm (200 mm semi-realistic)",
+   "check": "auto:size"
+  },
+  {
+   "id": "right-printer",
+   "on": "any",
+   "date": "2026-12-06",
+   "words": "bases always goes to bmabu lab A1 and figurine U1",
+   "rule": "bases on the A1, figurines on the U1",
+   "check": "auto:printer"
+  },
+  {
+   "id": "shelf-spools",
+   "on": "any",
+   "date": "2026-12-20",
+   "words": "who siaid i dont have rust copper i dont knwo why you keep forgting",
+   "rule": "every spool in the file is on the shelf list and not empty",
+   "check": "auto:spools"
+  },
+  {
+   "id": "no-air-start",
+   "on": "any",
+   "date": "2026-12-21",
+   "words": "Arms getting failed and not sticking",
+   "rule": "no line starts in the air",
+   "check": "auto:islands"
+  },
+  {
+   "id": "holds-plate",
+   "on": "a1",
+   "date": "2026-12-22",
+   "words": "Arms getting failed and not sticking / This failed 3 times",
+   "rule": "enough of the part and its brim on the plate",
+   "check": "auto:first_layer"
+  },
+  {
+   "id": "no-lines",
+   "on": "u1fig",
+   "date": "2026-12-20",
+   "words": "Please don't do lines like this check everything before giving to me",
+   "rule": "nothing in the file that draws a line on skin",
+   "check": "auto:lines"
+  },
+  {
+   "id": "not-started",
+   "on": "any",
+   "date": "2026-12-05",
+   "words": "(a file he already started was rebuilt)",
+   "rule": "never replace a file that is printing, unless that print failed",
+   "check": "auto:not_started"
+  },
+  {
+   "id": "approved",
+   "on": "any",
+   "date": "2026-12-08",
+   "words": "Always ask me before going for print ready file",
+   "rule": "he approved this look: his words and the date",
+   "check": "look"
+  },
+  {
+   "id": "leaks",
+   "on": "u1fig",
+   "date": "2026-12-17",
+   "words": "Please always check for uncolored edges and color leak before giving print file",
+   "rule": "leak pictures of every head, hand and the body from all sides looked at",
+   "check": "look",
+   "where": "picture"
+  },
+  {
+   "id": "no-black-mouth",
+   "on": "u1fig",
+   "date": "2026-12-24",
+   "words": "I said you never black on face it was our rule why you break it?",
+   "rule": "no black in the mouth or on the skin of the face; teeth white like the art",
+   "check": "look",
+   "where": "picture"
+  },
+  {
+   "id": "up-or-tilt",
+   "on": "u1fig",
+   "date": "2026-12-18",
+   "words": "Always check upstairs or tilted and report me",
+   "rule": "both ways sliced, hours and supports on the face told to him",
+   "check": "look"
+  },
+  {
+   "id": "strong",
+   "on": "u1fig",
+   "date": "2026-12-23",
+   "words": "all parts strong to remove support and shipping",
+   "rule": "thin parts (glasses, fingers, jewels, neck) measured once and strong",
+   "check": "look"
+  },
+  {
+   "id": "one-piece",
+   "on": "split",
+   "date": "2026-12-05",
+   "words": "Never split before asking me",
+   "rule": "he said yes to this split; the fewest pieces",
+   "check": "look"
+  },
+  {
+   "id": "glue-fit",
+   "on": "split",
+   "date": "2026-12-18",
+   "words": "make sure it glues perfectly without sanding",
+   "rule": "way in, gap 0.16-0.25 mm, connector printed on the part, seams behind: glue_ready.py PASS",
+   "check": "look"
+  },
+  {
+   "id": "letters",
+   "on": "text",
+   "date": "2026-12-26",
+   "words": "make letters print correctly and stand out",
+   "rule": "letters flat, raised 0.6 mm, strokes 0.7 mm or more; drawn from the G-code (wall_print.py) and read",
+   "check": "look",
+   "where": "picture"
+  },
+  {
+   "id": "base-text",
+   "on": "base",
+   "date": "2026-12-18",
+   "words": "All base text from website are always correct",
+   "rule": "text copied from the website order, no heart unless asked",
+   "check": "look"
+  },
+  {
+   "id": "base-small",
+   "on": "base",
+   "date": "2026-12-25",
+   "words": "we reduce base as much as possible and we need to save on courier",
+   "rule": "not wider or deeper than the body, 15 mm high",
+   "check": "look"
+  }
+ ]
+}

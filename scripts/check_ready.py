@@ -45,6 +45,9 @@ def main(argv=None):
     ap.add_argument("--tilt", type=float, help="tilt of the file about X, degrees (-45); default: read from the name (tilt45 = -45, else upright)")
     ap.add_argument("--late", help="the owner's own reason why a swap may come later than the colours need (a clock time he chose)")
     ap.add_argument("--ship", help="'none: why' when the ankles need no parcel check (arm, mug, a figure glued between others); owner 2026-12-24: the kurta boy arrived with a leg off")
+    ap.add_argument("--rules", help="ANSWERS.json for docs/OWNER_PRINT_RULES.json (scripts/owner_rules.py say ...): the rows a program cannot see (owner 2026-12-27: add everything I say to your checker)")
+    ap.add_argument("--kind", default="", help="extra kinds for the owner rules: split (glued parts), text (letters on it)")
+    ap.add_argument("--failed-print", help="his words that the running print failed: only then may a file marked printing be replaced")
     a = ap.parse_args(argv)
     bad = []
     fp = file_pauses(a.ready)
@@ -164,6 +167,12 @@ def main(argv=None):
         sys.path.insert(0, str(Path(__file__).resolve().parent / "qa")); import unlisted_settings as US
         for k, was, ours in US.unlisted(str(a.ready if hasattr(a, "ready") else a.file))[1] or []: bad.append(f"setting {k}: our file {ours}, but it is not listed as changed, so his slicer uses {was} (run scripts/qa/unlisted_settings.py --fix)")
     except Exception as e: print("  settings check not run:", e)
+    try:        # every rule he gave for a print file, one row each; a PASS leaves the file's fingerprint, without it publish_file.py sends nothing (owner 2026-12-27)
+        import owner_rules as OR
+        f, rows = OR.judge(a.ready, g, a.rules, [k for k in a.kind.split(",") if k], a.failed_print, ready=not bad)
+        bad += [f"owner rule {i}: {t}" for i, s_, t in OR.show(rows) if not (s_ == "FAIL" and t == "tested by check_ready")]
+        if not bad: OR.stamp(a.ready, f)
+    except Exception as e: bad.append(f"owner rules not tested: {type(e).__name__} {e}")  # noqa: BLE001
     for b in bad:
         print("FAIL:", b)
     print("RESULT:", "FAIL" if bad else "PASS")

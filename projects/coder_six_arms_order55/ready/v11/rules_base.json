@@ -1,0 +1,23 @@
+{
+ "approved": {
+  "text": "customer approved this picture with this base (24 Dec: this is good to go), owner sent it to me",
+  "paint": "cfcd208495d5",
+  "at": "2026-12-27 00:36"
+ },
+ "letters": {
+  "text": "drawn from the G-code and read: front text flat and clean; the mug's Build Better stands upright, readable but its edges are stepped (weakest place)",
+  "paint": "cfcd208495d5",
+  "at": "2026-12-27 00:36",
+  "picture": "projects/coder_six_arms_order55/ready/v11/w/look.jpg"
+ },
+ "base-text": {
+  "text": "website has no base text for this order; text is letter for letter the one in the approved picture",
+  "paint": "cfcd208495d5",
+  "at": "2026-12-27 00:36"
+ },
+ "base-small": {
+  "text": "142 mm wide against 110 mm for the man: wider only because books and mug stand beside him in the approved picture",
+  "paint": "cfcd208495d5",
+  "at": "2026-12-27 00:36"
+ }
+}

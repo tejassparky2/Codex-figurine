@@ -1,5 +1,9 @@
 # figurines — project context
 
+> **HIS RULES ARE TESTED, NOT REMEMBERED (owner 2026-12-27 "add everything i say to you checker ... can't trust you anymore"):** every rule he says about a print file goes into
+> `docs/OWNER_PRINT_RULES.json` in the SAME turn: `python scripts/owner_rules.py add ID ON "his words" "rule"`. `check_ready.py` tests every row, `publish_file.py` sends nothing without its PASS
+> (A1 files: `owner_rules.py check FILE --gcode G --answers A.json`). An answer about one job never changes a standing rule. Rows marked "look" are answered only after really looking.
+
 > **"Read all" (owner command): read `docs/READ_ALL.md` fully, then every file in its must-read list, before doing anything else.**
 
 > **ALL LESSONS (owner 2026-12-20 "don't keep forgetting"): `docs/LESSONS_ALL.md`** (every non-face lesson by stage + the

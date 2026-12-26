@@ -10,7 +10,7 @@
         every link: the file exists, no newer print file sits next to it (a v2 that never got linked), every website 'ready' piece
         has a file, every linked key is on the website.  Exit 1 on any problem.
 The key and address of the website list stay in the user folder (.config/yours3d/print-queue.env), never in the repo."""
-import argparse, json, os, re, sys, time, zipfile, urllib.request as U
+import argparse, json, os, re, shutil, sys, time, zipfile, urllib.request as U
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); ROOT = Path(__file__).resolve().parents[1]; LIST = ROOT / "docs" / "print_files.json"
 
@@ -107,9 +107,14 @@ def main():
         job, piece = a.key.split("/", 1); r = web({"jobs": [{"key": job, "pieces": [{"key": piece, "state": a.state, "ownerSaid": True}]}]}); print("website:", r)
         return 1 if r.get("kept") else 0
     f = Path(a.file).resolve(); rel = f.relative_to(ROOT).as_posix(); assert f.is_file() and f.suffix == ".3mf", f
+    import owner_rules as OR
+    if why := OR.passed(f): raise SystemExit(f"NOT PUBLISHED: {why}. Every rule of docs/OWNER_PRINT_RULES.json must be OK first (owner 2026-12-27).")
     pauses = json.loads(a.pauses) if a.pauses else []; pause_guard(f, pauses, a.no_pauses_known)
     D = json.loads(LIST.read_text(encoding="utf8")); old = (D["files"].get(a.key) or {}).get("file"); D["files"][a.key] = {"printer": a.printer, "file": rel}
     save_list(D); print(f"{a.key}: {old} -> {rel}")
+    N = Path.home() / "Desktop/PRINT NOW"
+    if N.is_dir():        # his folder: this file in, older versions of the same file to old/
+        (N / "old").mkdir(exist_ok=True); [os.replace(q, N / "old" / q.name) for q in N.glob("*.3mf") if family(q.name) == family(f.name) and q.name != f.name]; shutil.copy2(f, N / f.name); print("PRINT NOW:", f.name)
     job, piece = a.key.split("/", 1); pc = {"key": piece, "printer": a.printer, "state": "ready", "why": "", "fileKey": a.key}
     if a.name: pc["name"] = a.name
     if a.hours is not None: pc["hours"] = a.hours

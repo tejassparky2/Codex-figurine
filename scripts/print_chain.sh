@@ -7,7 +7,7 @@ $P projects/seated_sweatshirt_mala/color_r1g/fuse/set_support.py $W/t1.3mf $W/t2
 if [ -f $W/paint.py ]; then $P $W/paint.py $W/t2.3mf $W/t3.3mf; else cp $W/t2.3mf $W/t3.3mf; fi
 $P scripts/set_tower_back.py $W/t3.3mf $OUT --x ${TX:-119} --y ${TY:-188} --brim ${TB:-10} ${TW:+--wall $TW}
 $P scripts/verify_3mf.py $OUT | tail -2
-rm -rf $W/slice; $P scripts/check_ready.py $OUT ${PA:+--expect $PA} ${SOLES:+--soles "$SOLES"} ${FACES:+--faces "$FACES"} --out $W/slice | tail -18
+rm -rf $W/slice; $P scripts/check_ready.py $OUT ${PA:+--expect $PA} ${SOLES:+--soles "$SOLES"} ${FACES:+--faces "$FACES"} ${RULES:+--rules $RULES} ${KIND:+--kind $KIND} ${FAILED:+--failed-print "$FAILED"} ${LATE:+--late "$LATE"} --out $W/slice | tail -60
 cp $OUT $W/slice/sliced.3mf; $P scripts/qa/plate_map.py $W/slice/plate_1.gcode $W/plate.png | tail -2; $P scripts/qa/line_check.py $W/slice/plate_1.gcode --3mf $OUT | tail -4
 $P scripts/qa/support_touch.py $W/n.npz $W/slice/plate_1.gcode $T --png $W/touch.png | cut -c1-400
 echo CHAIN_DONE $OUT
