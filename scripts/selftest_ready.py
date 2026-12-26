@@ -10,6 +10,7 @@ H = Path(os.environ.get("SELFTEST_SCRIPTS") or Path(__file__).resolve().parent);
 def check(name, ok, detail=""): R.append(bool(ok)); print(f"  {'ok  ' if ok else 'FAIL'}  {name:<78} {detail}")
 
 
+BARE = f"import sys; sys.path.insert(0, {str(H)!r}); import owner_rules as O, check_ready as C; O.judge = lambda *a, **k: (None, []); O.stamp = lambda *a: None; sys.exit(C.main(sys.argv[1:]))"     # check_ready without the owner rules: a test cube has no spools and no tower
 def run(*c, **k):
     r = subprocess.run([PY, *map(str, c)], capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8", **k}); return r.returncode, r.stdout + r.stderr
 
@@ -46,13 +47,13 @@ def test_slice(t):
     print("check_ready: only THIS slice counts")
     V, F, L = tower(4); project(t / "r.3mf", V, F, [""] * len(F)); g = "".join(f";LAYER_CHANGE\n;Z:{.16 * (k + 1):.2f}\n" + "G1 X1 Y1 E0.1\n" * 60 for k in range(30)); out = t / "s"; out.mkdir(); (out / "plate_1.gcode").write_text(g)
     fake = t / ("orca.bat" if os.name == "nt" else "orca.sh"); fake.write_text("@exit /b 1\r\n" if os.name == "nt" else "#!/bin/sh\nexit 1\n"); fake.chmod(0o755); rc, o = run(H / "check_ready.py", t / "r.3mf", "--out", out, ORCA_EXE=str(fake)); check("the slicer failed, an old slice lies in the folder: FAIL", rc != 0 and "PASS" not in o, o.strip()[-50:])
-    (t / "g.gcode").write_text(g); rc, o = run(H / "check_ready.py", t / "r.3mf", "--gcode", t / "g.gcode", "--faces", "none: test cube"); check("a good slice passes", rc == 0, o.strip()[-20:]); rc, o = run(H / "check_ready.py", t / "r.3mf", "--gcode", t / "g.gcode"); check("nobody looked at the faces: FAIL", rc != 0 and "faces not looked at" in o); (t / "f.json").write_text(json.dumps(dict(stamp=[len(F), 0], rows=[dict(no=1, answer=None)]))); rc, o = run(H / "check_ready.py", t / "r.3mf", "--gcode", t / "g.gcode", "--faces", t / "f.json"); check("a face row without an answer: FAIL", rc != 0 and "not answered" in o); (t / "f.json").write_text(json.dumps(dict(stamp=[len(F), 0], rows=[dict(no=1, answer="ok")]))); rc, o = run(H / "check_ready.py", t / "r.3mf", "--gcode", t / "g.gcode", "--faces", t / "f.json"); check("every face row answered: pass", rc == 0, o.strip()[-20:]); project(t / "p.3mf", V, F, [""] * len(F), [(2, 1)]); rc, o = run(H / "check_ready.py", t / "p.3mf", "--gcode", t / "g.gcode"); check("a pause that is missing in the G-code: FAIL", rc != 0)
-    rc, o = run(H / "check_ready.py", t / "p.3mf", "--gcode", t / "g.gcode", "--expect"); check("--expect with nothing = this file must not stop: FAIL", rc != 0 and "!= expected []" in o)
+    (t / "g.gcode").write_text(g); rc, o = run("-c", BARE, t / "r.3mf", "--gcode", t / "g.gcode", "--faces", "none: test cube"); check("a good slice passes", rc == 0, o.strip()[-20:]); rc, o = run("-c", BARE, t / "r.3mf", "--gcode", t / "g.gcode"); check("nobody looked at the faces: FAIL", rc != 0 and "faces not looked at" in o); (t / "f.json").write_text(json.dumps(dict(stamp=[len(F), 0], rows=[dict(no=1, answer=None)]))); rc, o = run("-c", BARE, t / "r.3mf", "--gcode", t / "g.gcode", "--faces", t / "f.json"); check("a face row without an answer: FAIL", rc != 0 and "not answered" in o); (t / "f.json").write_text(json.dumps(dict(stamp=[len(F), 0], rows=[dict(no=1, answer="ok")]))); rc, o = run("-c", BARE, t / "r.3mf", "--gcode", t / "g.gcode", "--faces", t / "f.json"); check("every face row answered: pass", rc == 0, o.strip()[-20:]); project(t / "p.3mf", V, F, [""] * len(F), [(2, 1)]); rc, o = run("-c", BARE, t / "p.3mf", "--gcode", t / "g.gcode"); check("a pause that is missing in the G-code: FAIL", rc != 0)
+    rc, o = run("-c", BARE, t / "p.3mf", "--gcode", t / "g.gcode", "--expect"); check("--expect with nothing = this file must not stop: FAIL", rc != 0 and "!= expected []" in o)
 
 
 def test_publish(t):
     print("publish_file: the owner's alarm gets the pauses that are in the file")
-    import publish_file as P
+    import publish_file as P, owner_rules as OR; OR.passed = lambda f: None; P.PRINT_NOW = t / "PRINT NOW"; P.PRINT_NOW.mkdir()     # the owner rules have their own test (selftest_owner_rules.py); never his real folder
     P.ROOT = t; P.LIST = t / "list.json"; P.LIST.write_text(json.dumps(dict(note="n", files={"a/b": {"printer": "U1", "file": "old.3mf"}}))); V, F, L = tower(4); project(t / "stop.3mf", V, F, [""] * len(F), [(2, 1)]); project(t / "free.3mf", V, F, [""] * len(F)); sent = []; site = {}
     def web(d=None):
         if d: sent.append(d); site.update(d["jobs"][0]["pieces"][0]); return {"ok": True, "kept": []}
@@ -71,7 +72,7 @@ def test_publish(t):
 
 
 def test_tower(t):
-    print("prime tower: the left side is the default (owner 2026-12-21)")
+    print("prime tower: behind the figure is the default (owner 2026-12-27)")
     with zipfile.ZipFile(t / "a.3mf", "w") as w: w.writestr("Metadata/project_settings.config", json.dumps(dict(wipe_tower_x=["200"], wipe_tower_y=["205"], prime_tower_brim_width="3", wipe_tower_cone_angle="0", different_settings_to_system=["wall_loops"])))
     rc, o = run(H / "set_tower_back.py", t / "a.3mf", t / "b.3mf"); c = json.loads(zipfile.ZipFile(t / "b.3mf").read("Metadata/project_settings.config")); check("x 119 y 188, brim 10, cone 20, all listed as changes", (c["wipe_tower_x"], c["wipe_tower_y"], c["prime_tower_brim_width"], c["wipe_tower_cone_angle"]) == (["119"], ["188"], "10", "20") and all(k in c["different_settings_to_system"][0] for k in ("wipe_tower_x", "wipe_tower_y")))
 

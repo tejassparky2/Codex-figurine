@@ -12,7 +12,7 @@
 The key and address of the website list stay in the user folder (.config/yours3d/print-queue.env), never in the repo."""
 import argparse, json, os, re, shutil, sys, time, zipfile, urllib.request as U
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent)); ROOT = Path(__file__).resolve().parents[1]; LIST = ROOT / "docs" / "print_files.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent)); ROOT = Path(__file__).resolve().parents[1]; LIST = ROOT / "docs" / "print_files.json"; PRINT_NOW = Path.home() / "Desktop/PRINT NOW"
 
 
 def env():
@@ -112,7 +112,7 @@ def main():
     pauses = json.loads(a.pauses) if a.pauses else []; pause_guard(f, pauses, a.no_pauses_known)
     D = json.loads(LIST.read_text(encoding="utf8")); old = (D["files"].get(a.key) or {}).get("file"); D["files"][a.key] = {"printer": a.printer, "file": rel}
     save_list(D); print(f"{a.key}: {old} -> {rel}")
-    N = Path.home() / "Desktop/PRINT NOW"
+    N = PRINT_NOW
     if N.is_dir():        # his folder: this file in, older versions of the same file to old/
         (N / "old").mkdir(exist_ok=True); [os.replace(q, N / "old" / q.name) for q in N.glob("*.3mf") if family(q.name) == family(f.name) and q.name != f.name]; shutil.copy2(f, N / f.name); print("PRINT NOW:", f.name)
     job, piece = a.key.split("/", 1); pc = {"key": piece, "printer": a.printer, "state": "ready", "why": "", "fileKey": a.key}
