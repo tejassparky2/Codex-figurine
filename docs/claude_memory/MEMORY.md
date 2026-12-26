@@ -120,7 +120,7 @@
 - [New orders: pull from website](pull-new-orders-from-website.md) — owner 2026-12-22: scripts/pull_orders.py for size, base text and render of every new order; never ask him; flag ship date on or after the need date
 - [U1 "downloading" stuck](cloud-stuck-send-over-wifi.md) — cloud slow: restart, or copy the G-code over Wi-Fi (print=false); he starts it
 - [Opus 5.6 measured](opus-5-6-measured.md) — stricter reviewer, found 5 real bugs in our print scripts; marked spots: scripts/qa/spot_fix.py with named colours, never blind; new models: model_look.py first (docs/OPUS_5_6.md)
-- [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22 "arms not sticking": print small glued parts on their hidden side; scripts/qa/first_layer.py must show a drawn brim before sending
+- [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22 "arms not sticking": print small glued parts on their hidden side, letters flat + raised (2026-12-26); scripts/qa/first_layer.py must show a drawn brim before sending
 - [Fast colour method](fast-colour-method.md) — DEFAULT for every new model (owner 2026-12-22 "quick and good save the method"): scripts/quick_start.py JOB + docs/FAST_COLOUR_METHOD.md; edge_finish.py is never skipped
 - [Check back + hands in Tripo first](check-back-and-hands-in-tripo.md) — owner 2026-12-23: back, arms, every hand checked in Tripo before accepting; missing = new run with FRONT + BACK pictures, never a repaired arm; glued groups get a FLAT base
 - [Teeth same as the art](teeth-same-as-art.md) — owner 2026-12-23: open smiles = single teeth traced from the approved picture (`teeth_fill.py --art`), never a plain white band; check the mouth against the picture in round 1

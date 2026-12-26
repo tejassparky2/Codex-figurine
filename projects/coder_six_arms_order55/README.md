@@ -136,3 +136,17 @@ Owner (circle on the right cheek, 22:43): "Make both side bear connecting correc
 ## v10 AS THE OWNER REPAIRED IT = THE FILE (2026-12-25 23:05), PRINTING on the U1 since 23:06
 "there were leaks in here i fixed them": in Orca he took 9.27 mm2 of black off the smooth lip under the moustache (8.55 middle and right, 0.73 at the left end); nothing else changed (read triangle by triangle). Saved over `models/print_ready/...-v10.3mf`; safe copy `ready/v10/...-OWNER-PAINTED.3mf`, mesh with his colours `ready/v10/owner.npz`. NEVER rebuild over it. His slice: 15 h 31, stops 176 (+3 h 43), 237 (+5 h 21), 554 (+10 h 58).
 `bare_edge.py` had found 6.19 of the 9.27 mm2; I had answered it away as "one joined line".
+
+## v5 LETTERS LIE FLAT (2026-12-26 ~14:00): base = `Coder-Base-Mug-Plaque-A1-v5` (A1) + `Coder-Books-U1-v5` (U1); base v4 in `old/`
+Owner: "Can't base be printed in a1?", "letters not printing good muffin words come no good so make letters print correctly and stand out", photo of the printed MUFFIN harness (ragged), "See that's why I print base plaque seperate".
+Cause: MUFFIN = 0.5 mm strokes printed STANDING; the flat plaque ("Happy Birthday ...") came out clean. Base v4 had the same fault coming: flush standing letters, "BIM & Construction" squeezed to 54 %.
+| File | Time | Spools | Stops |
+|---|---|---|---|
+| A1: base + mug (one piece) + front text as a flat strip | 5 h 14, 74 colour changes | Black 83 g, Pure White 41 g | none |
+| U1: books lying on their backs, titles up | 1 h 08 (+ real 1 h 10) | Royal Blue, Black, Pure White, Yellow | layers 76 / 77 / 78, one after the other: Royal Blue -> Red, Black -> Dark Green, Yellow -> Pink |
+One piece (v4) on the A1 instead: 13 h 05, 243 g, 280 changes. `ready/v11/letters.py` (geometry) + `go.sh` (slices, letter picture) + `sheet.py`.
+- Font = Bahnschrift bold, narrow (DIN): every stroke equally wide. Impact and Segoe Black failed: thin cross strokes vanish, holes close (seen with `scripts/qa/wall_print.py --top`, now reads Bambu files too).
+- Titles 3.6 mm high, 0.64 mm proud, strokes about 0.7 mm; plaque 6 mm letters, 0.6 mm proud, strip 0.8 mm thick, bends round the rim into a 0.9 mm deep place; mug letters 4.4 mm, 0.4 mm proud, still printed standing (the weakest spot).
+- The lowest book stands 0.64 mm back, so its yellow is done before red, green, pink are needed: 7 colours with 4 heads and three quick stops at the very end.
+- Books 34.7 mm wide (was 33), 1.0 mm from the shoe, 1.3 mm from the rim, stand 0.8 mm deep on 394 mm2. Overlap man / base / books / strip 0. verify 2/2, check_ready PASS, Bambu warning empty, 0 patches in the air on the books; base: 2 inside the closed body.
+- Not printed yet.
