@@ -967,3 +967,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-26 03:40 owner, on the alarm: "I want it to just run on swap pause finish not on print error or anything" -> Print alarm 3.22.
 - 2026-12-26 ~04:00 owner: "Also say it how it can speed up animation and render and also say for all voice video everything quality first then speed keep speed change if quality ma5ches" -> sent to the video session (rule in his words + ideas from its code; nothing changed there).
 - 2026-12-26 13:00 owner: "Show me how everything looks on wall after done" -> two pictures (whole wall, close-up) with matte black film 2 x 60 cm, big Y, Yours3D, tagline: `projects/studio_wall/w/film.py`.
+- 2026-12-26 13:46 owner: "Ok let's print base first" -> U1 next = coder base v4 (start ~14:30), then the saint ~19:10. Coder man at layer 808, ends ~14:15.
