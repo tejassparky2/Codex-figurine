@@ -69,6 +69,8 @@ the shared board.
 
 ## Active jobs (state as of the last update)
 
+- **2026-12-26 19:30, U1, saint (order 52): stopped by itself at layer 356, "detected noodle" (the camera spaghetti check, code 0532).** 6 sightings since 19:07 at the SAME place in the picture (0.83-0.91), none in ~840 pictures of the prints before; the picture itself cannot be read over the network. Owner told to look; not known yet whether it is real. Tool: `scripts/qa/u1_spaghetti.py`. First swap (layer 364) comes ~8 min after he continues.
+
 - 2026-12-25 23:10 A1 prints the gold letters (3 h 37, old silk gold, end ~2:50 AM).
 - 2026-12-25 23:06 U1 PRINTS THE CODER MAN: his own repaired v10 (black off the lip), 15 h 31; swaps ~2:45, ~4:20, ~9:50 AM, end ~2:30 PM. Then the saint, then the coder base.
 - 2026-12-25 22:57 CODER MAN v10 (beard joined to the sideburns, owner's circle) replaces v9 everywhere, U1 waits for it. A1 next: Mama tag (23 min) if he wants it, then the gold letters (3 h 37).
