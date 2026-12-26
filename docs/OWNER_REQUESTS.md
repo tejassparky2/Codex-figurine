@@ -966,3 +966,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-26 ~03:40 owner: "Yeah have snapmaker spool thanks for reminder anyways will order 2 more balck because they use up in base" -> SnapSpeed Black (500 g) finishes the tagline and covers the coder base (73 g); 2 more black on order.
 - 2026-12-26 03:40 owner, on the alarm: "I want it to just run on swap pause finish not on print error or anything" -> Print alarm 3.22.
 - 2026-12-26 ~04:00 owner: "Also say it how it can speed up animation and render and also say for all voice video everything quality first then speed keep speed change if quality ma5ches" -> sent to the video session (rule in his words + ideas from its code; nothing changed there).
+- 2026-12-26 13:00 owner: "Show me how everything looks on wall after done" -> two pictures (whole wall, close-up) with matte black film 2 x 60 cm, big Y, Yours3D, tagline: `projects/studio_wall/w/film.py`.
