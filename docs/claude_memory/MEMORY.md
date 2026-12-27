@@ -133,3 +133,4 @@
 - [Boxes: tight fit](boxes-tight-fit.md) — owner 2026-12-26: figurine + 3-5 cm in all for bubble wrap; 13/15 cm solo 8x4x4, couple/family 9x6x4.5 inch; box_size.py; secureship.in from 10 pieces
 - [Rules checker](owner-rules-checker.md) — his every rule: `scripts/owner_rules.py add` the SAME turn; no PASS = not sent (2026-12-27)
 - [Render like the real print](render-like-real-print.md) — owner 2026-12-27: "as real printed figurine" = flat filament colours, no lip colour, solid black beard, thick glasses, 6.5 heads; recipe docs/REAL_FIGURINE_RENDER.md
+- [Owner figure: young, cool](owner-face-young.md) — 2026-12-28 "looks like uncle": use the approved website mini as the face, thin moustache, open smile; stylised faces never older than the person
