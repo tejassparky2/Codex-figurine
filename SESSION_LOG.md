@@ -4592,3 +4592,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-27 21:09 CODER BASE v5 re-checked (rules 13/13) and re-sent for the A1: Black 83 g + Pure White 41 g, 5 h 14, start ~21:15 -> ~02:30; must ship on the 28th; the silica tube waits. U1 version sliced too (`ready/v12`, 2 h 57, 78 g) but NOT sent: his rule is bases on the A1; it still needs brim 6 mm further left and the base infill/walls before it could go.
 - 2026-12-27 ~21:20 owner: buys 2 more Aristo 403, rare colours in zip bags with gel, no blue box.
 - 2026-12-27 21:42 owner wants one bag per rare spool: zip lock 30 x 40 cm (15 for Rs 226) offered instead of the big vacuum bags.
+- 2026-12-27 22:06 owner asked again for the black paper for the boxes: Malani roll still Rs 495 (3 left, 3 Jan), link re-sent. Not known whether the brown boxes (secureship.in 9x6x4.5) are ordered.
