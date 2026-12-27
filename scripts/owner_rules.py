@@ -97,6 +97,25 @@ def spools(f):
     return not bad, ("NOT on the shelf list or empty: " + ", ".join(bad)) if bad else ", ".join(q.split(" = ")[1] for q in ok)
 
 
+def loaded():
+    """[(name on the shelf list, hex) or None] of the 4 places as set on the U1's own screen, and its state; read only"""
+    import urllib.request, printer_status as S
+    q = json.load(urllib.request.urlopen(S.url() + "/printer/objects/query?print_task_config&print_stats", timeout=8))["result"]["status"]; c = q["print_task_config"]
+    return [(shelf_name("#" + h[:6]), "#" + h[:6]) if e else None for h, e in zip(c["filament_color_rgba"], c["filament_exist"])], q["print_stats"]["state"]
+
+
+def shelf_name(h):
+    S = json.loads(SHELF.read_text(encoding="utf8"))["spools"]; r = lambda v: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)]); q = [(abs(r(h[:7]) - r(s["hex"])).max(), s["name"]) for s in S if s.get("hex")]; return min(q)[1]
+
+
+def places(f):       # 27 Dec: "Why saying to remove balck when it's already there": Black was loaded in place 4, the file wanted it in 2
+    try: now, st = loaded()
+    except Exception as e: return True, f"U1 not reached ({type(e).__name__}); compare the places by hand before sending"  # noqa: BLE001
+    need = [shelf_name(h) for h in f.c.get("filament_colour") or []]; have = [q[0] if q else "-" for q in now]; bad = [f"{n} is in place {have.index(n) + 1}, the file wants it in {i + 1}" for i, n in enumerate(need) if n in have and have[i] != n]
+    ch = [f"{i + 1}: {have[i]} -> {n}" for i, n in enumerate(need) if have[i] != n]; t = f"{len(ch)} places to change ({'; '.join(ch)})" + (f" - U1 is {st}, check again when it is free" if st in ("printing", "paused") else "")
+    return not bad or st in ("printing", "paused"), ("; ".join(bad) + " - scripts/swap_places.py" if bad else t)
+
+
 def islands(f): c, t = run(H / "qa/new_islands.py", f.g); return c == 0, t[-1] if t else "no answer"
 
 

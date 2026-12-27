@@ -251,6 +251,14 @@
    "words": "we reduce base as much as possible and we need to save on courier",
    "rule": "not wider or deeper than the body, 15 mm high",
    "check": "look"
+  },
+  {
+   "id": "places-as-loaded",
+   "on": "u1",
+   "date": "2026-12-27",
+   "words": "Why saying to remove balck when it's already there",
+   "rule": "a colour that is already loaded stays in its place",
+   "check": "auto:places"
   }
  ]
 }

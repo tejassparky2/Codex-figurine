@@ -4567,3 +4567,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-27 18:12 SITTING FIGURES idea for the wall (owner): preview with maker on the Y, couple and boy on ledges sent; asked whether to start with the man on the Y made to look like him (needs his photo; Tripo only after his OK). Honeycomb file on hold.
 - 2026-12-27 18:20 front view of the wall with the sitting figures sent.
 - 2026-12-27 18:30 two more wall ideas sent (builders, fun); coder books file sent again with the spool changes from the saint; U1 idle at 18:23.
+- 2026-12-27 18:37 CODER BOOKS v7 (Black stays in place 4: 1 Royal Blue, 2 Yellow, 3 Pure White, 4 Black; swaps 76 Royal Blue -> Red, 77 Black -> Dark Green, 78 Yellow -> Pink; check_ready PASS, 15/15) sent, website, PRINT NOW; v6 in old/. Owner had unloaded 1, 2, 4 at 18:26-18:30. New tool `scripts/swap_places.py`, new rule `places-as-loaded`.
