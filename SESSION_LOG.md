@@ -4595,3 +4595,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-27 21:42 owner wants one bag per rare spool: zip lock 30 x 40 cm (15 for Rs 226) offered instead of the big vacuum bags.
 - 2026-12-27 22:06 owner asked again for the black paper for the boxes: Malani roll still Rs 495 (3 left, 3 Jan), link re-sent. Not known whether the brown boxes (secureship.in 9x6x4.5) are ordered.
 - 2026-12-27 22:14 honeycomb paper compared (`projects/packaging/README.md`), band explained.
+- 2026-12-27 22:24 owner: "Sanith and coder ships tomorrow" -> orders 52 and 55 both leave on 28 Dec.
