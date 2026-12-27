@@ -4579,3 +4579,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-27 19:15 Flipkart searched for silica gel + airtight box (allowed site): Spartan and Aristo 403 stay the picks; owner photo from the side: 3 spools stand clear of the lid, front clips shut.
 - 2026-12-27 19:33 owner photo: he also has a big Aristo Modern multipurpose box (blue lid, 2 handle clips, no seal seen) -> not airtight; foam weather strip + silica makes it usable for the rarely used spools.
 - 2026-12-27 20:07 CODER BOOKS wait at layer 76 since 19:51 (Royal Blue -> Red), no spool changed yet; watch on (`--stop-min 180`).
+- 2026-12-27 20:20 owner: "Why not all 3 in one go?" -> he is right: in the books file old Black and old Yellow are last used at z 12.04, so all three spools can be changed at the first stop (z 12.2); stops 77 and 78 = only Resume. New rule row `one-stop` (look row until the test in check_ready exists: OPEN).
