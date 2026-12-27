@@ -4603,3 +4603,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-28 00:56 WALL round 4: 4 ideas under the tagline, 4 over the old plate, 3 parts for the printers sent (`Wall-ideas-A/B/C.jpg`); my picks A3, B2, C1 + C2; waits for his choice.
 - 2026-12-28 01:03 WALL: big spool caps dropped (he changes colours all the time), small Y caps on the holders instead, picture sent; needs the width of the holder faces.
 - 2026-12-28 01:15 WALL / PRINTERS: number caps, roof letters, tool holder, scrap bin shown (`Wall-ideas-D.jpg`); still waits for his choice of A, B and the printer parts.
+- 2026-12-28 01:18 owner: "Na don't add number they already have 1" -> D1 dropped: the printers' spool holders already carry numbers, nothing goes on them (no caps, no Y, no numbers). Left for the printers: C2 name plates, C3 trim, D2 roof letters, D3 tool holder, D4 scrap bin.
