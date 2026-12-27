@@ -49,3 +49,7 @@
 - `hc/Honeycomb-20.3mf` (A1, 0.2 mm): 4 h 51, black 154 g + Molten Gold 13 g, one colour change; warning empty, first layer ok (brim to 2.6 mm from the plate edge). 0.28 mm saves only 26 min. NOT sent: waits for his choice 1 or 3.
 - Pictures: `w/hc_cam.py` (camera of `done_local.jpg`, the big Y as ruler) + `w/hc_scene.py` (Blender, 1 min) + `w/hc_comp.py` -> `Wall-honeycomb-3.jpg`, `Wall-honeycomb-1.jpg` (local). LEARNT: with the Y as ruler the wall is 7.6 % bigger than taken so far: film about 142 cm wide.
 - Places (mm from the left film edge / under the beam, middle of the shelf): 520/330 above the Y, 1190/330 right, 760/1025 under the sign. The left one stands right of the socket, its screw 8 cm beside the plate (his circle was round the socket).
+## SITTING FIGURES (owner 2026-12-27 ~18:05: "Other better idea something like sitting on wall with legs down") - instead of the honeycomb
+- Art `sitters/art_v1.png` (ChatGPT, one try, green background: maker with Y shirt + gold spool, couple, waving boy; all sitting, legs straight down). `w/sit.py` puts them on `done_local.jpg` -> `Wall-sitting-figures.jpg` + close-up (local).
+- Man 180 mm on the left arm of the big Y, couple 180 mm on a slim ledge under the sign (middle 760 / seat 1000 mm), boy 150 mm on a small ledge top right (1190 / 330). Ledge = 60 deep, 12 high, black with gold edge, to be modelled.
+- Not made yet: 3D models (Tripo about 55 credits each, his OK first), ledges, hidden bracket behind the man (the Y itself is only hooked on two screws: nothing may rest on it).
