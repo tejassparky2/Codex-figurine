@@ -175,7 +175,7 @@
     },
     {
       "name": "Silk Molten Gold",
-      "hex": null,
+      "hex": "#EFC304",
       "maker": "Numakers PLA Silk",
       "open": [
         {
@@ -184,7 +184,7 @@
         }
       ],
       "sealedGrams": [],
-      "note": "opened for Krishna v9 (80 g); owner 2026-12-24: \"Silk Molten gold came out good\". The gold for new files; swatch not measured, shop photo about #EFC304"
+      "note": "opened for Krishna v9 (80 g); owner 2026-12-24: \"Silk Molten gold came out good\". The gold for new files; swatch not measured, shop photo about #EFC304; hex = the code our files use (28 Dec 2026)"
     },
     {
       "name": "Yellow",
