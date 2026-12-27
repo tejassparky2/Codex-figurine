@@ -106,3 +106,9 @@ Listings only, may not hold when called: Spark Adhesives Hyderabad Rs 30 a roll 
 - Sticker Mule paper tape: the only page where 1 roll in black with a gold-coloured logo is sure (full colour): 90 m US$29, ~17 days, no tracking, customs possible, wet it to stick.
 - Indu Enterprises, Ahmedabad: black base, Rs 2,014 a box, from 30 boxes. Parcelry: black from 72 rolls, US prices, 3-4 weeks. Kraftix, Printo: no black base.
 - Today's way: plain black tape + round logo sticker over the seam.
+
+### Honeycomb packing paper (owner 2026-12-27 22:08: "Search for honeycomb on best price") and the band ("Band? Give link")
+- Brown, 15 inch x 100 m: **Nirdura Protexxa, Flipkart, Rs 595** (itmf0e4d19f82639, no ratings, 5 Jan) = Rs 6 a metre; Pack8 with dispenser Rs 845; FoxGold Rs 839; SecureShip Rs 1,099 + GST. Try-out: Dev Craft 15 inch x 10 m Rs 157 (4.4 of 90, itm37c0dffc1be6c).
+- Black, 15 inch: Vibhu Packaging (Karnal) 20 m Rs 276, 100 m Rs 943 on their page, tax and delivery not shown; Flipkart JPPL / PackSmith 100 m with dispenser Rs 1,185; JPPL 10 m Rs 568 (no).
+- About 1 m a parcel (guess, not tried). It cushions less than bubble wrap round thin parts: bubble wrap first, honeycomb as the outer layers.
+- BAND = a strip cut from the Malani black roll: 10 cm wide, 61 cm long (the roll's width); goes the short way round the 9x6x4.5 box (53 cm) with 7 cm overlap: 200 bands a roll. Nothing extra to buy.
