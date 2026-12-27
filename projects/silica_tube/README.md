@@ -1,4 +1,5 @@
 # Silica gel tube (owner 2026-12-27 ~20:31: "give me 3d print like this to storge and keep silica gel or any better you can make" + a reel)
+Use (owner 20:42): LOOSE orange beads that turn green, reheated outside the tube; not packets.
 Reel: round screw jar about 6 cm wide, ring slots in the lid, loose orange beads, lying in the corner of an Aristo Lock & Fresh box.
 **Ours:** 46 x 56.8 mm tube that sits in the HOLE of the spool, so it takes no room in the box; one per spool; screw lid (2-start, 45 deg, 0.4 mm play), slits 1.2 mm (packets or loose beads), Y3D cut through as vents.
 Room 69 cm3 = about 50 g loose beads or (guess) 5-6 paper packets of 5 g. Hole of his spools: about 49-50 mm or more, read off his U1 photo of 23 Dec (the holder's cap passes through it), NOT measured.
