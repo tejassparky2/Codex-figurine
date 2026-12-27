@@ -108,12 +108,12 @@ def shelf_name(h):
     S = json.loads(SHELF.read_text(encoding="utf8"))["spools"]; r = lambda v: np.array([int(v[i:i + 2], 16) for i in (1, 3, 5)]); q = [(abs(r(h[:7]) - r(s["hex"])).max(), s["name"]) for s in S if s.get("hex")]; return min(q)[1]
 
 
-def places(f):       # 27 Dec: "Why saying to remove balck when it's already there": Black was loaded in place 4, the file wanted it in 2
+def colours(f):       # 17 Dec: "I don't want tool head to be in pause ... i will map colors to right toolhead when sending print in slicer"; 27 Dec: "Why giving another file really"
+    """Never fails: gives the words for the message.  Colours only, no place or head number, and never another file because of the places: he maps them in the print window."""
+    need = [shelf_name(h) for h in f.c.get("filament_colour") or []]
     try: now, st = loaded()
-    except Exception as e: return True, f"U1 not reached ({type(e).__name__}); compare the places by hand before sending"  # noqa: BLE001
-    need = [shelf_name(h) for h in f.c.get("filament_colour") or []]; have = [q[0] if q else "-" for q in now]; bad = [f"{n} is in place {have.index(n) + 1}, the file wants it in {i + 1}" for i, n in enumerate(need) if n in have and have[i] != n]
-    ch = [f"{i + 1}: {have[i]} -> {n}" for i, n in enumerate(need) if have[i] != n]; t = f"{len(ch)} places to change ({'; '.join(ch)})" + (f" - U1 is {st}, check again when it is free" if st in ("printing", "paused") else "")
-    return not bad or st in ("printing", "paused"), ("; ".join(bad) + " - scripts/swap_places.py" if bad else t)
+    except Exception as e: return True, f"U1 not reached ({type(e).__name__}); needed at the start: {', '.join(need)}"  # noqa: BLE001
+    have = [q[0] for q in now if q]; return True, f"take OUT {', '.join(h for h in have if h not in need) or 'nothing'} | put IN {', '.join(n for n in need if n not in have) or 'nothing'} | stays {', '.join(n for n in need if n in have) or '-'}" + (f" (U1 is {st})" if st in ("printing", "paused") else "")
 
 
 def islands(f): c, t = run(H / "qa/new_islands.py", f.g); return c == 0, t[-1] if t else "no answer"

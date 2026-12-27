@@ -253,12 +253,12 @@
    "check": "look"
   },
   {
-   "id": "places-as-loaded",
+   "id": "colours-not-places",
    "on": "u1",
-   "date": "2026-12-27",
-   "words": "Why saying to remove balck when it's already there",
-   "rule": "a colour that is already loaded stays in its place",
-   "check": "auto:places"
+   "date": "2026-12-17",
+   "words": "I don't want tool head to be in pause ... i will map colors to right toolhead when sending print in slicer (again 2026-12-27: \"Why giving another file really\")",
+   "rule": "say only which colours go out, come in and stay; no place or head number; never another file because of the places",
+   "check": "auto:colours"
   }
  ]
 }
