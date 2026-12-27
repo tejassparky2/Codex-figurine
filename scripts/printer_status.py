@@ -15,9 +15,33 @@ def url():
     raise SystemExit("no U1_URL in ~/.config/yours3d/printer.env")
 
 
+ENV = Path.home() / ".config/yours3d/printer.env"; LOOKED = [0.0]
+
+
+def find(old, port=7125, name="lava"):
+    """After a power cut the router can hand the U1 another address (20 Dec .2 -> .3, 27 Dec .3 -> .2: the watch ended with "not
+    reached" while the saint printed on).  Look on this home network (reading only), take the printer called `name`, save it."""
+    import re
+    from concurrent.futures import ThreadPoolExecutor
+    net = re.search(r"(\d+\.\d+\.\d+)\.\d+", old)
+    if not net: return None
+    def probe(i):
+        b = f"http://{net.group(1)}.{i}:{port}"
+        try: return b if json.load(urllib.request.urlopen(b + "/printer/info", timeout=2))["result"].get("hostname") == name else None
+        except Exception: return None
+    with ThreadPoolExecutor(64) as ex: hit = next((b for b in ex.map(probe, range(1, 255)) if b), None)
+    if hit and hit != old: ENV.write_text(re.sub(r"(?m)^U1_URL=.*$", "U1_URL=" + hit, ENV.read_text(encoding="utf8")), encoding="utf8"); print("the U1 has a new network address, saved", file=sys.stderr)
+    return hit
+
+
 def status():
-    q = url() + "/printer/objects/query?print_stats&virtual_sdcard&pause_resume"
-    return json.load(urllib.request.urlopen(q, timeout=8))["result"]["status"]
+    q = "/printer/objects/query?print_stats&virtual_sdcard&pause_resume"
+    try: return json.load(urllib.request.urlopen(url() + q, timeout=8))["result"]["status"]
+    except OSError:
+        if time.time() - LOOKED[0] < 60: raise
+        LOOKED[0] = time.time()
+        if not find(url()): raise
+        return json.load(urllib.request.urlopen(url() + q, timeout=8))["result"]["status"]
 
 
 def toolchange_health(n=1000):
