@@ -4576,3 +4576,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-27 19:10 silica gel + airtight box compared (web search, IKEA India page; Amazon blocked): Spartan packets Rs 159; IKEA 365+ 10.6 l with lid Rs 899 = best box (made-for designs on MakerWorld), Aristo 403 = cheap one.
 - 2026-12-27 19:12 owner wants both from AMAZON: Spartan packets Rs 159 (CILICAnT orange 200 x 5 g Rs 699 if he wants colour change), box = Aristo 403 Rs 369 (test the lid); LocknLock 10 l Rs 1,659 and INABOX 30 l Rs 3,282 seal better, dearer; the IKEA box is not sold on Amazon in this size.
 - 2026-12-27 evening owner photo: Aristo 403 arrived, 3 spools stand in it, lid on ("3 fits").
+- 2026-12-27 19:15 Flipkart searched for silica gel + airtight box (allowed site): Spartan and Aristo 403 stay the picks; owner photo from the side: 3 spools stand clear of the lid, front clips shut.
