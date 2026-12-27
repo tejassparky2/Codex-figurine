@@ -4596,3 +4596,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-27 22:06 owner asked again for the black paper for the boxes: Malani roll still Rs 495 (3 left, 3 Jan), link re-sent. Not known whether the brown boxes (secureship.in 9x6x4.5) are ordered.
 - 2026-12-27 22:14 honeycomb paper compared (`projects/packaging/README.md`), band explained.
 - 2026-12-27 22:24 owner: "Sanith and coder ships tomorrow" -> orders 52 and 55 both leave on 28 Dec.
+- 2026-12-27 23:15 SCHOOL COUPLE reference render (semi-realistic, as our print) made in ChatGPT and sent: `docs/REAL_FIGURINE_RENDER.md`; no order yet, no 3D. Filament boxes: 3 Aristo + 45 zip bags are there, plan told.
