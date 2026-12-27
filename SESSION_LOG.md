@@ -4557,3 +4557,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-27 16:05 BLACK logo tape for the owner: Printmytape / Kabsons (Daman) list a black base with white or yellow logo from 36 rolls or 1 box, price for black must be asked; Sticker Mule = 1 roll black + gold colour, ~17 days. U1: owner resumed 15:52, layer 617 at 16:01.
 - 2026-12-27 16:57 owner asked what the 3 round gold pieces are: the wall spacers of the big Y (20 mm tubes on screws A, B, C of the drill plan). Saint at layer 702 at 16:56.
 - 2026-12-27 ~17:05 owner: "Send me finish wall photo how it looks" -> the two pictures of 26 Dec again (`Wall-black-film-and-sign.jpg`, `Wall-sign-close-up.jpg`, local).
+- 2026-12-27 17:10 WALL side by side for the owner ("Place y left and your3d next to y"): picture + plan sent, see `projects/studio_wall/README.md`.
