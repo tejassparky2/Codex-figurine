@@ -4608,3 +4608,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-28 03:20 owner: "Give next a1 file" -> no order piece is open for the A1 (website: coder base printed 02:26, no new orders); re-sent the same number discs file (21 min, Black + Silk Molten Gold), after it the silica tube test (1 h 28). U1 not reached from the PC.
 - 2026-12-28 03:45 owner: "Numbers print done" -> the 8 discs are printed on the A1; waits: does each size fit. Next on the A1: silica tube test (1 h 28).
 - 2026-12-28 03:46 owner: "Yes send silica one but I will not be able to test it until silica gel from flip kart gets delivered" -> Silica-Tube-1-A1.3mf re-sent; without gel he can test only the spool hole and the cap; the gel test waits for the Flipkart delivery (~5 Jan).
+- 2026-12-28 03:54 owner: "Started in purple" -> silica tube test piece printing on the A1 (1 h 28), my pick Purple (beads orange/green show on it, ~900 g, rarely used).
