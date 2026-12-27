@@ -87,3 +87,17 @@ Rule: the box = figurine with base + 3 to 5 cm in all per direction (15-25 mm a 
 | vistaprint.in | - | Rs 9.50 each for 20 |
 - Pick: Tagsen, plastic stickers + 50 cards = Rs 562 (product page: delivery Rs 50, free over Rs 499; banner: over Rs 999), 3-6 working days after dispatch, free proof. Reviews outside their own site: only 4.5 of 6 found. Open: the price for BOTH sides of the card is asked in their second step, not seen.
 - Files: `print/Yours3D-sticker-round-3inch.pdf` (new, `pack.py brand`; 76.2 mm + 3 mm bleed, everything 3 mm inside the cut) and `print/Yours3D-thank-you-card-blank-name.pdf` (their exact size, 2 pages). Printed gold = flat gold colour, not shiny. The laminated card needs a fine permanent marker for the name.
+
+## Printed logo tape (owner 2026-12-27 ~15:10: "Look for custom printed tape so we can print our logo on it ... affordable and low mqu fast deliv")
+Pages read 2026-12-27; nothing ordered, no seller called. One box needs about 1 m of tape.
+| Shop | Least | Price | When | Print |
+|---|---|---|---|---|
+| **tagsen.in strip STICKER 3 x 8 inch, plastic** (not tape: goes over plain tape) | 50 | 50 = Rs 792, 100 = Rs 1,560 GST in (2 x 6 inch: Rs 396 / 780; paper 3 x 8: Rs 420 / 815) | 1 working day + 3-6 working days | full colour, black + gold ok |
+| stickermule.com paper tape 71 mm, wet to stick | 1 roll | 30 m US$19, 90 m US$29 (~Rs 2,700, "over 100 packages") + maybe Indian customs | its own estimate for India: 17 days, no tracking, free | full colour |
+| kraftixdigital.in clear 60 m | 48 rolls (text says 36) | Rs 7,935.50 GST in | 7-10 business days after proof + courier | black, blue, green or red only |
+| printmytape.com 2 inch 65 m | 72 rolls | from Rs 7,000 + GST + courier | dispatch 14-15 days | one colour on clear, white, brown |
+| printo.in 3 inch 65 m | 24 rolls | Rs 558 each = Rs 13,395 | not shown | one or two colours |
+| snapstick.in (Bengaluru) | 10 boxes | not shown | 10 business days first time | - |
+| aviakaprints.store | 36 rolls | on request | - | - |
+Listings only, may not hold when called: Spark Adhesives Hyderabad Rs 30 a roll from 5, Parag Traders Mumbai Rs 25 from 10. No Indian page shows black tape with gold print.
+48 rolls of 60 m = ~2,900 boxes. Pick told to him: the strip sticker (same shop as the round sticker).
