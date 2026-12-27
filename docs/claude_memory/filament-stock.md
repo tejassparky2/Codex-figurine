@@ -149,3 +149,5 @@ Open: Apricot x2, Matte Beige, dark brown (~1/3, no spare), black x2, Haiteng si
 Grams of open spools are eye estimates (+-150 g). Grams per print: scripts/grams_by_spool.py.
 
 **2026-12-24:** Numakers Silk Molten Gold is open (about 920 g left after Krishna) and the owner likes the print: "Silk Molten gold came out good". Use it as THE gold for new files; the old Haiteng Silk Gold (about 200 g) only to finish. Never mix both golds on one order.
+
+**Storing open spools (plan from a website-folder chat, 21 Dec 2026 ~00:50; owner pointed to it 27 Dec):** daily colours in Aristo Lock & Fresh 403 boxes (Rs 369, 2-3 spools each) with ~100 g silica gel, rare colours in vacuum bags. Later found: the 403's lid seal has many bad reviews, so buy ONE, test the lid and a spool, then the second. Before saying "I never said that", search the website sessions' chat logs too (`mcp__ccd_session_mgmt__search_session_transcripts`).
