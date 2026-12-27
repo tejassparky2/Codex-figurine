@@ -53,3 +53,4 @@
 - Art `sitters/art_v1.png` (ChatGPT, one try, green background: maker with Y shirt + gold spool, couple, waving boy; all sitting, legs straight down). `w/sit.py` puts them on `done_local.jpg` -> `Wall-sitting-figures.jpg` + close-up (local).
 - Man 180 mm on the left arm of the big Y, couple 180 mm on a slim ledge under the sign (middle 760 / seat 1000 mm), boy 150 mm on a small ledge top right (1190 / 330). Ledge = 60 deep, 12 high, black with gold edge, to be modelled.
 - Not made yet: 3D models (Tripo about 55 credits each, his OK first), ledges, hidden bracket behind the man (the Y itself is only hooked on two screws: nothing may rest on it).
+- 2026-12-27 18:20 owner "Show from front view" -> `w/front6cam.py` (camera of his sharp photo) + `w/front6.py` (his red circles painted out) + local upscale + `w/sit_front.py` = `Wall-sitting-front-view.jpg` (local), 1401 x 1070 mm of the wall seen straight on, all sizes true.
