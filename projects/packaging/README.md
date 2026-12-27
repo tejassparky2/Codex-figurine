@@ -101,3 +101,8 @@ Pages read 2026-12-27; nothing ordered, no seller called. One box needs about 1 
 | aviakaprints.store | 36 rolls | on request | - | - |
 Listings only, may not hold when called: Spark Adhesives Hyderabad Rs 30 a roll from 5, Parag Traders Mumbai Rs 25 from 10. No Indian page shows black tape with gold print.
 48 rolls of 60 m = ~2,900 boxes. Pick told to him: the strip sticker (same shop as the round sticker).
+**BLACK tape with the logo (owner 2026-12-27 ~15:55: "I need black tape with my logo on"):** pages read, nobody called, nothing ordered.
+- Printmytape = Rajshree Packaging, Daman (IndiaMART 23261881755, and the same text by Kabsons Marketing, Daman, 23218763548): BASE black, logo white / yellow (fixed colours, no gold), 12-96 mm. Listed Rs 50 a roll from 36 rolls (Kabsons) or Rs 2,000 a box (Rajshree), GST + courier extra; their own web shop shows only clear / white / brown, from Rs 7,000 a box (72 rolls of 2 inch), sent 14-15 days after the proof. So the price for black has to be asked.
+- Sticker Mule paper tape: the only page where 1 roll in black with a gold-coloured logo is sure (full colour): 90 m US$29, ~17 days, no tracking, customs possible, wet it to stick.
+- Indu Enterprises, Ahmedabad: black base, Rs 2,014 a box, from 30 boxes. Parcelry: black from 72 rolls, US prices, 3-4 weeks. Kraftix, Printo: no black base.
+- Today's way: plain black tape + round logo sticker over the seam.
