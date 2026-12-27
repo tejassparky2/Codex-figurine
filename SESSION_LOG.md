@@ -4597,3 +4597,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-27 22:14 honeycomb paper compared (`projects/packaging/README.md`), band explained.
 - 2026-12-27 22:24 owner: "Sanith and coder ships tomorrow" -> orders 52 and 55 both leave on 28 Dec.
 - 2026-12-27 23:15 SCHOOL COUPLE reference render (semi-realistic, as our print) made in ChatGPT and sent: `docs/REAL_FIGURINE_RENDER.md`; no order yet, no 3D. Filament boxes: 3 Aristo + 45 zip bags are there, plan told.
+- 2026-12-28 00:35 WALL: pictures with the real people, two printer figures and a printed hot end over the old plate sent (`projects/studio_wall/README.md`). Waits: his OK for 4 Tripo models (~220 credits), the size of the plate, a photo of his mother.
