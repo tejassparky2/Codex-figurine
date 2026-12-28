@@ -5,7 +5,7 @@ import numpy as np, manifold3d as mf, sys, time, math
 from scipy.ndimage import gaussian_filter, distance_transform_edt as edt
 from skimage.measure import marching_cubes
 K=0.1345; D='projects/man_on_white_suv/car/w/'; M=mf.Manifold; CS=mf.CrossSection; mf.set_circular_segments(72); t0=time.time()
-BACK=308.0; H=.48; YS=BACK/252.; SC=float(sys.argv[1]) if len(sys.argv)>1 else 150/180.      # true proportions of the 4-view sheet (308 mm at the 18 cm size); SC scales the finished car: 150/180 = the 15 cm size, car 257 mm long
+BACK=308.0; H=.48; YS=BACK/252.; SC=float(sys.argv[1]) if len(sys.argv)>1 else 0.9229      # true proportions of the 4-view sheet (308 mm at the 18 cm size); SC scales the finished car: 0.9229 = 170 mm with the man on it, car 285 mm long (owner 29 Dec: "atlest 170mm"); 150/180 = 153.5 mm
 X=lambda x:(np.asarray(x,float)-512)*K; Z=lambda y:(1455-np.asarray(y,float))*K
 # ---- outline of the body seen from the front (left half, px)
 OUT=[(512,564),(400,565),(320,567),(290,571),(265,575),(250,583),(235,597),(225,612),(215,635),(200,672),(190,705),(180,735),(170,765),(165,785),(160,806),(152,832),(140,843),(120,857),(100,877),(85,900),(74,920),(60,946),(48,975),(39,1002),(34,1040),(31,1090),(30,1150),(32,1200),(36,1225),(42,1250),(50,1275),(62,1297),(75,1310),(90,1320),(110,1326),(150,1334),(190,1339),(240,1342),(265,1337),(290,1332),(512,1331)]

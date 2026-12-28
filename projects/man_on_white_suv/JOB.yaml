@@ -1,0 +1,36 @@
+# JOB.yaml - one spec per job.  No customer names here: job ids only.
+job: man_on_white_suv
+product: figure_group
+style: pixar
+height_mm: 170.0            # man + car, tyres to hair, without the base (owner 2026-12-29: 180 order, "atlest 170mm")
+approved: approved/
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
+palette:                    # order = label number
+  skin: Apricot
+  black: Black
+  white: Pure White
+  blue: Royal Blue
+  gold: Silk Gold
+people:
+  - id: man
+    objects:
+      skin: skin
+      hair: black
+      brows: black
+      eyes: {style: pixar}
+      mouth: {teeth: false}
+      garments:
+        - {name: T-shirt, colour: white}
+        - {name: jeans, colour: blue}
+        - {name: shoes, colour: white}
+      accessories:
+        - {name: sunglasses, colour: gold, note: black lenses}
+        - {name: watch, colour: black}
+        - {name: tattoo, colour: black}
+base: {text: [], heart: false, flat_top: false}   # text is on the website order, not here
+soles: {max_cut_mm: 1.5}
+parts: {island_share: 0.05}
+measured: {}
+files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
+decisions:
+  - "2026-12-29 owner: man + car scaled together to 170 mm"
