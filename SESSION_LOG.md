@@ -4637,3 +4637,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-29 02:25 HOLDER NUMBERS: big discs fit both printers (his word), new plate with only 1-4 big sent (A1, 16 min).
 - 2026-12-29 02:45 SUV ORDER: car + man back to 153.5 mm, base 27.5 mm high -> 180 mm; pictures with the base sent; times U1 ~20.6 h, A1 22 h 42. NAME PLATES + numbers for both printers sent (A1, 38 min).
 - 2026-12-29 02:48 SUV ORDER: base with round ends (`scripts/pill_base.py`), man 12 mm further back, 180 mm in all, new customer pictures. Name plate file resent with ONE set of numbers.
+- 2026-12-29 03:05 SUV ORDER print time: U1 20.6 -> ~15 h, A1 22.8 -> 14 h with glued-in glass and lights, plain supports in hidden places, lighter inside (test slices). Waits for his yes to the extra parts, then the print files.

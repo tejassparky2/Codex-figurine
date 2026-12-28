@@ -1,35 +1,19 @@
-"""gcode_time.py plate_1.gcode : where a print's time goes, per feature (moves only, no acceleration, so under the slicer total) + tool-change count.
-Boy 2026-12-18 (slicer 7 h 15): prime tower 104 min of 252 move-min, 873 tool changes x 5 s = 73 min."""
-import sys, re, math, collections
-f=sys.argv[1]; x=y=z=0.0; F=3000.0; feat='start'; T=collections.Counter(); D=collections.Counter(); dwell=0; tc=0; layers_tc=collections.Counter(); L=0
-rel=False
-rx=re.compile(r'([XYZEF])(-?[\d.]+)')
-for ln in open(f,encoding='utf8',errors='ignore'):
-    if ln.startswith(';'):
-        if ln.startswith(';TYPE:'): feat=ln[6:].strip()
-        elif ln.startswith('; CP TOOLCHANGE START'): feat='TOOLCHANGE'
-        elif ln.startswith('; CP TOOLCHANGE END'): feat='Prime tower'
-        elif ln.startswith(';LAYER_CHANGE'): L+=1
-        continue
-    c=ln.split(';')[0].strip()
-    if not c: continue
-    w=c.split()[0]
-    if w=='G91': rel=True; continue
-    if w=='G90': rel=False; continue
-    if w in('G0','G1','G2','G3'):
-        d=dict((k,float(v)) for k,v in rx.findall(c))
-        if 'F' in d: F=d['F']
-        nx,ny,nz=((x+d.get('X',0),y+d.get('Y',0),z+d.get('Z',0)) if rel else (d.get('X',x),d.get('Y',y),d.get('Z',z)))
-        dist=math.dist((x,y,z),(nx,ny,nz))
-        if dist==0 and 'E' in d: dist=abs(d['E'])
-        key=feat if 'E' in d and d.get('E',0)>0 else ('travel' if feat!='TOOLCHANGE' else 'TOOLCHANGE')
-        if F>0: T[key]+=dist/F*60
-        x,y,z=nx,ny,nz
-    elif w=='G4':
-        m=re.search(r'[PS]([\d.]+)',c)
-        if m: s=float(m.group(1)); s=s/1000 if 'P' in c else s; T['dwell']+=s
-    elif re.fullmatch(r'T\d',w): tc+=1
-tot=sum(T.values())
-print('tool changes (T commands):',tc,' layers:',L)
-for k,v in T.most_common(): print(f'{k:28s} {v/60:7.1f} min  {100*v/tot:5.1f}%')
-print('sum (no accel, so under the slicer)',round(tot/60),'min')
+"""gcode_time.py plate_1.gcode : where the hours of a plate go: retractions per feature, hours per feature, travel, priming.  2026-12-29: tree supports made 137 000 of 152 000 retractions on a car half = 2-3 h."""
+import re,sys,math,collections
+t='';F=3000.;x=y=z=0.;N=collections.Counter();TT=collections.Counter();EX=collections.Counter();ET=collections.Counter();last='';pend=0;ds=[];d0=0
+for l in open(sys.argv[1],errors='ignore'):
+    if l.startswith((';TYPE:','; FEATURE:')): t=l.split(':',1)[1].strip(); continue
+    if l[:3] not in('G0 ','G1 ','G2 ','G3 '): continue
+    p=dict(re.findall(r'([XYZEFIJ])(-?[\d.]+)',l)); F=float(p.get('F',F)); nx,ny=float(p.get('X',x)),float(p.get('Y',y)); d=math.hypot(nx-x,ny-y); e=float(p.get('E',0))
+    if l[1] in '23':
+        cx,cy=x+float(p.get('I',0)),y+float(p.get('J',0)); r=math.hypot(x-cx,y-cy); a0,a1=math.atan2(y-cy,x-cx),math.atan2(ny-cy,nx-cx); a=(a1-a0)%(2*math.pi) if l[1]=='3' else (a0-a1)%(2*math.pi); d=r*(a or 2*math.pi)
+    dt=d/F*60 if d else abs(e)/F*60
+    if e<0: N[t]+=1; TT['retract s']+=dt
+    elif e>0 and not d: ET['load/deretract s']+=dt; EX['mm e without move']+=e
+    elif e>0: ET[t]+=dt; EX[t]+=e
+    else: TT['travel s']+=dt; d0+=d
+    x,y=nx,ny
+print(sys.argv[1].split('/')[0],'retractions',sum(N.values()),N.most_common(9)); print('hours',{k:round(v/3600,2) for k,v in (TT+ET).most_common(18)},'travel m',round(d0/1000)); print('E without move, m',round(EX['mm e without move']/1000,1))
+for k in ('reduce_infill_retraction','z_hop','z_hop_types','retraction_length','reduce_crossing_wall','infill_wall_overlap','wall_sequence','only_one_wall_top','resolution','sparse_infill_pattern','sparse_infill_density','filament_retraction_length','ensure_vertical_shell_thickness','skeleton_infill_density','top_shell_layers','bottom_shell_layers','top_shell_thickness'):
+    pass
+g=open(sys.argv[1],errors='ignore').read(); print({k:(re.search(r'^; '+k+r' = (.*)$',g,re.M) or [0,'-'])[1][:40] for k in ('reduce_infill_retraction','z_hop','z_hop_types','retraction_length','reduce_crossing_wall','sparse_infill_pattern','sparse_infill_density','ensure_vertical_shell_thickness','top_shell_layers','top_shell_thickness','bottom_shell_layers','minimum_sparse_infill_area','support_on_build_plate_only','support_type')})

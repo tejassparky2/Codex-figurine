@@ -1001,3 +1001,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~02:25 owner: "give me that filament number one for printers the big numbers are good for u1 and a1 the small one dont look good so i will print big one only give big one 1-4" -> `Holder-Numbers-Big-1-4-A1.3mf`.
 - 2026-12-29 ~02:29 owner: "make car smaller both in height and length as before we will match height with base"; ~02:35 "give numbers together with name plate for both printers nameplate be Sparky's U1 for A1 same with A1".
 - 2026-12-29 ~02:38 owner: "Make round base or base which fits this figurine well"; ~02:40 "And he seems sitting in very edge"; ~02:43 "why gave 2 set of 1-4 already 1 have 1 set of before right".
+- 2026-12-29 ~02:42 owner: "Well see how we can reduce print time with split or anything for both printers" (SUV order).

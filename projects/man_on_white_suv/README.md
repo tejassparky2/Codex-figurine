@@ -42,3 +42,13 @@
 - Times now (slicer): U1 front half 10 h 25, small parts 3 h 46, man tilted 7 h 18 (real 7 h 04, one stop at layer 255 after 3 h 19: blue out, gold in) = about 20.6 h real; A1 rear half 18 h 31 + base with plaque 4 h 11 (149 g black, 3 g white, no supports) = 22 h 42. Box 13 x 7 x 9 inch.
 - 29 Dec ~02:38 owner: "Make round base or base which fits this figurine well" -> `scripts/pill_base.py` (new): two half circles joined, 130 x 242.7 mm, ends 1.7 mm (front) and 12.9 mm (back) under the car, wheels 1 mm deep in pockets; name = flat strip 78 x 17 x 1.0 mm, bends round the front (0.8 % strain). A full circle would be 212 mm wide. A1 test: 4 h 18, black 145 g, white 2.4 g, warning empty.
 - ~02:40 owner: "And he seems sitting in very edge" -> `sit_back.py 12 21 4`: 12 mm further back, shins 21 deg forward at the knee, soles level again (`color_r1/work/f2.npz`, places in `seat.json`); 4 mm into the bonnet, glue surface 720 instead of 340 mm2. Height tyres to hair 157.7 -> base 23.3 mm = 180.0 in all, 281 mm long. 7 mm / 14 deg looked still near the edge.
+- 29 Dec ~02:42 owner: "Well see how we can reduce print time with split or anything for both printers". MEASURED (`scripts/qa/gcode_time.py`, test slices, slicer hours):
+  | plate | before | now | why |
+  |---|---|---|---|
+  | A1 rear half | 18 h 31 (4 colours, 292 changes) | **4 h 39** white only | side glass, rear glass, lamps, bar, emblem, reflectors, brake light = glued-in one-colour parts (`car.py --split`), plain (snug) supports, lightning inside; 5 h 55 with 6 % crosshatch; 7 h 56 with tree supports |
+  | U1 front half | 10 h 25 | **8 h 16** (7 h 32 with lightning) | snug supports instead of tree (-2.5 h), side glass apart, windscreen printed in (as an insert: 7 h 43) |
+  | A1 base | 4 h 18 | **3 h 26** | lightning inside |
+  | A1 black plate (4 wheels, floor, rails, bumper, 3 glass) | 3 h 46 on the U1 without glass | 5 h 36 | moved from the U1 to the A1 |
+  | A1 red bits | in the half | 16 min | |
+  | U1 man | 7 h 18 | the same | |
+  Sum: U1 20.6 -> ~15 h real, A1 22.8 -> 14 h. Price: 9 more small parts to glue. Layout of the plates: `car/plates.py`, picture of the parts `car/explode.py`. NOT approved yet, no print file made.
