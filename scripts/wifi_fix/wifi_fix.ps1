@@ -112,13 +112,7 @@ function Run-Fix([bool]$byHand) {
     }
     Say 'NOT fixed. Shut the PC down (not Restart), wait 10 s, start it again.'; if (-not $DryRun) { Show-Box "The Wi-Fi is still not working. Shut the PC down (not Restart), wait 10 seconds and start it again.`n`nIs the router on? The printers go on printing." }
 }
-if ($Load) { return }
-switch ($Mode) {
-    'auto' { Run-Fix $false; if (-not $DryRun) { Start-Sleep -Seconds 6 } }
-    'now' { Run-Fix $true; if (-not $DryRun) { Write-Host ''; Write-Host '  This window closes in 20 s.'; [void](Read-Key 20) } }
-    'testwake' { if (-not (Is-Admin)) { Say 'needs administrator rights'; break }; if ((Wait-Real 14) -eq 'dead') { Say 'The Wi-Fi does not work now: use Fix WiFi.bat, not the test.'; Read-Host 'Enter closes this window'; break }; Say 'TEST of the power cut'; if (Cut-Power 10) { Say 'TEST OK: the PC slept, woke and the Wi-Fi works' } else { Say 'TEST ended without Wi-Fi or was cancelled' }; Read-Host 'Enter closes this window' }
-    'install' {
-        if (-not (Is-Admin)) { Say 'needs administrator rights'; break }
+function Install-Fix {
         New-Item -ItemType Directory -Path $Dir -Force | Out-Null; Copy-Item $PSCommandPath (Join-Path $Dir 'wifi_fix.ps1') -Force       # Program Files: only an administrator can change what the task runs
         $u = [Security.Principal.WindowsIdentity]::GetCurrent().Name; $f = Join-Path $Dir 'wifi_fix.ps1'
         $q = '<QueryList><Query Id="0" Path="System"><Select Path="System">*[System[Provider[@Name="mtkwlex"] and EventID=5002]]</Select><Select Path="System">*[System[Provider[@Name="Microsoft-Windows-NDIS"] and EventID=10317]]</Select></Query></QueryList>'
@@ -128,7 +122,26 @@ switch ($Mode) {
         $act = { param($m) New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File `"$f`" -Mode $m" }
         Register-ScheduledTask -TaskName $Task -Action (& $act 'auto') -Trigger $t -Principal $p -Settings $s -Description 'Brings the Wi-Fi card back when it crashes' -Force -ErrorAction Stop | Out-Null
         Register-ScheduledTask -TaskName $NowTask -Action (& $act 'now') -Principal $p -Settings $s -Description 'Fix WiFi.bat: the same by hand' -Force -ErrorAction Stop | Out-Null
-        Say "auto fix is ON, version 2026-12-28 (tasks $Task + $NowTask, script $f)"; Say "check now: $(Wait-Real 14)"; Read-Host 'Done. Enter closes this window' }
+        Say "auto fix is ON, version 2026-12-28b (tasks $Task + $NowTask, script $f)"
+}
+# the card's Bluetooth half: newest driver of ASUS for FX506HCB (22 Jun 2026), the file lies next to this script; only the exact file ASUS publishes is started. The Wi-Fi half has nothing newer than 3.0.1.1338 (ASUS, Microsoft catalogue and Windows Update, 28 Dec 2026).
+$BtFile = 'BT-driver-ASUS-1.3.17.169.exe'; $BtSha = '1A06CDACF8F350723AA9923530CC0268B59400E5CFE11ED8E8B5BEF9E144FF87'; $BtVer = [version]'1.3.17.169'
+function Get-DriverVer([string]$like) { $d = Get-CimInstance Win32_PnPSignedDriver -Filter "DeviceName like '%$like%'" -ErrorAction SilentlyContinue | Select-Object -First 1; if ($d) { [version]$d.DriverVersion } }
+function Test-BtFile([string]$f) { (Test-Path $f) -and (Get-FileHash $f -Algorithm SHA256).Hash -eq $BtSha -and (Get-AuthenticodeSignature $f).Status -eq 'Valid' }
+function Update-Bt([string]$folder) {
+    $v = Get-DriverVer 'MediaTek Bluetooth Adapter'; if (-not $v) { Say 'Bluetooth half of the card not found: driver left alone'; return }
+    if ($v -ge $BtVer) { Say "Bluetooth driver is already the newest ($v)"; return }
+    $f = Join-Path $folder $BtFile; if (-not (Test-BtFile $f)) { Say 'Bluetooth driver file is missing or not the one from ASUS: nothing started'; return }
+    Say "Bluetooth driver $v -> ${BtVer}: the ASUS window opens, follow it. If it asks for a restart you can choose later."; if ($DryRun) { return }
+    $p = Start-Process -FilePath $f -PassThru; if (-not $p.WaitForExit(600000)) { Say 'the ASUS window is still open, go on there'; return }
+    Say "Bluetooth driver now: $(Get-DriverVer 'MediaTek Bluetooth Adapter')"
+}
+if ($Load) { return }
+switch ($Mode) {
+    'auto' { Run-Fix $false; if (-not $DryRun) { Start-Sleep -Seconds 6 } }
+    'now' { Run-Fix $true; if (-not $DryRun) { Write-Host ''; Write-Host '  This window closes in 20 s.'; [void](Read-Key 20) } }
+    'testwake' { if (-not (Is-Admin)) { Say 'needs administrator rights'; break }; if ((Wait-Real 14) -eq 'dead') { Say 'The Wi-Fi does not work now: use Fix WiFi.bat, not the test.'; Read-Host 'Enter closes this window'; break }; Say 'TEST of the power cut'; if (Cut-Power 10) { Say 'TEST OK: the PC slept, woke and the Wi-Fi works' } else { Say 'TEST ended without Wi-Fi or was cancelled' }; Read-Host 'Enter closes this window' }
+    'install' { if (-not (Is-Admin)) { Say 'needs administrator rights'; break }; Install-Fix; Update-Bt $PSScriptRoot; Say "Wi-Fi driver: $(Get-DriverVer 'MT7921'), the newest there is for this laptop"; Say "check now: $(Wait-Real 20)"; Read-Host 'Done. Enter closes this window' }
     'remove' { if (-not (Is-Admin)) { Say 'needs administrator rights'; break }; foreach ($n in $Task, $NowTask, $WakeTask) { Unregister-ScheduledTask -TaskName $n -Confirm:$false -ErrorAction SilentlyContinue }; if (Test-Path $Una) { $v = @((Get-Content $Una -TotalCount 1) -split ' ' | ForEach-Object { [int]$_ }); if ($v.Count -eq 2) { Set-Power $UnaGuid $v }; Remove-Item $Una -Force }; Remove-Item (Join-Path $Dir 'wifi_fix.ps1') -Force -ErrorAction SilentlyContinue; Say 'auto fix is OFF'; Read-Host 'Enter closes this window' }
     'status' { $k = Get-ScheduledTask -TaskName $Task -ErrorAction SilentlyContinue; $c = Get-Card; "real check: $(Wait-Real 14)   cable or stick: $(Test-Cable)   card: $($c.Status), present $($c.Present)   auto fix: $(if ($k) { $k.State } else { 'not installed' })"; if (Test-Path $Log) { Get-Content $Log -Tail 12 } }
 }

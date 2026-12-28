@@ -20,3 +20,5 @@ Windows log: `mtkwlex 5002` + `NDIS 10317` "the miniport has detected an interna
 
 **2026-12-28 owner: "The wifi script failed it kept saying wifi is good even when it's not".** The script believed the adapter status of Windows ("Up") while the driver hung; the wake test then froze the PC (blue screen 19:34). Rewritten: good = the router or the internet answered twice; a hung step = restart box, no hibernation. New copy on the Desktop, he must run "Auto fix ON (run once).bat" once more. 14 of 20 crashes came in the last 24 h: the card is dying, push the USB stick / LAN cable.
 **Lesson:** a check must test the thing itself (does it answer?), never a status flag, and every step needs a time limit.
+
+**Measured 2026-12-28:** since 7 Dec 19 crashes in 167 h on the 2.4 GHz network, 1 in 353 h on 5 GHz (clue, not proof). Keep the PC on 5 GHz; next steps driver roll back, USB stick (he buys a Zebronics 2.4 GHz stick 29 Dec), Intel AX210. 5 GHz network put first on his yes (28 Dec 20:15); Wi-Fi driver 3.0.1.1338 is already the newest for this card; Bluetooth 1.3.17.169 and the new auto fix installed 28 Dec 20:14.

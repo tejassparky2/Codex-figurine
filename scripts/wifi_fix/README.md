@@ -16,3 +16,14 @@ The MediaTek MT7921 card of the PC crashes (System log: mtkwlex 5002, NDIS 10317
 - `test_wifi_fix.ps1`: 23 checks, real sockets + every crash of 26-28 Dec replayed on a made-up card, all pass. NOT tried yet on a really crashed card.
 - 20 crashes since 21 Dec, 14 of them in the last 24 h: the card is dying. USB stick TL-WN725N (ordered 27 Dec?) was never seen by the PC until now; the check also counts a stick or a LAN cable as online.
 - The installed copy in Program Files is still the old one until he runs `Auto fix ON (run once).bat` again (administrator).
+
+**Why it crashes, measured 2026-12-28 20:00 (owner: "Why the card is acting like that how to fix it"):** the card's own firmware stops answering, the driver asks for a slot reset (live dump 0x15E `mtkwl6ex.sys`), the card leaves the list until its power is cut. No PCIe error in the log, power saving of the link off, Bluetooth on the same chip logs nothing.
+- **By network since 7 Dec: 2.4 GHz network 19 crashes in 167 h, 5 GHz network 1 crash in 353 h.** Not proof: nearly all 5 GHz hours were before 25 Dec, and in November the 2.4 GHz network ran a month without a crash. Windows had the 2.4 GHz network first in its list; since the restart 19:35 the PC is on 5 GHz.
+- Driver: 3.0.1.1338 (Apr 2026) since 11 Nov, before it 3.4.0.1268 (May 2025, still stored = "Roll Back Driver"); Microsoft catalog lists 3.5.0.1380. First crash 21 Dec, so 40 days after the new driver.
+- Order to try: 5 GHz first (free) -> driver roll back or newer ASUS driver -> USB stick (Zebronics ZEB-USB150WF1, he buys it 29 Dec, 2.4 GHz only) -> new card Intel AX210 at a laptop shop (fit reported for the family, not confirmed for FX506HCB).
+
+**2026-12-28 20:20 owner: "Yes also update driver to latest stable":** the 5 GHz network is first in the Wi-Fi list now (the 2.4 GHz one second, both automatic).
+- Wi-Fi driver: 3.0.1.1338 IS the newest for this card (`DEV_7961&SUBSYS_46801A3B`): ASUS page of FX506HCB (22 Jun 2026), Microsoft catalogue, Windows Update offers 0. The 3.5.0.1380 in the catalogue: the entries looked at are for the MT7920 / MT7922, not ours. The other choice is BACK to 3.4.0.1268 (names our card, on this PC 30 Oct 2025 - 11 Nov 2026): only if it crashes on 5 GHz too, and only on his yes.
+- Bluetooth half of the card: 1.3.17.162 -> 1.3.17.169 (ASUS, 22 Jun 2026; hash = the one on the ASUS page, signature valid). `Auto fix ON (run once).bat` installs the new auto fix AND starts that installer (file on his Desktop, not in git). 28 tests pass. Not run yet: needs his administrator click.
+- BIOS 313 (2023), newest 316 (3 Dec 2025): not touched.
+- 2026-12-28 20:14 he ran it and restarted ("Restarted", 20:27): installed copy = this version, both tasks ready, Bluetooth 1.3.17.169, Wi-Fi on 5 GHz, real check online, no crash since 18:23. A real crash with the new script: not seen yet.
