@@ -1,0 +1,13 @@
+# Man on a white SUV, BOBBLEHEAD (urgent order, 2026-12-28)
+- Owner 28 Dec ~20:40: "Make 3d model it's an urgent order need to be shipped in express and should reach by Saturday" (2 Jan 2027). ~23:15: "the urgent order on now in website he tried payment had bank server down he will do tomorrow and he want booblehead".
+- Website: 18 cm, base text on the order, date there says 1 Jan (the owner says Saturday). Customer's note: "Please make it look as it is". Long way north: express hand-over Wed 30 Dec evening at the latest.
+- Not paid yet = no Tripo credits before the owner's go.
+- Picture: `approved/front_from_owner.jpg` (normal proportions, not a bobblehead). New bobblehead picture made in ChatGPT, needs the customer's OK.
+- Real person: pictures stay local.
+- 28 Dec 23:35: bobblehead picture sent (`art/bobble_front3.png`; ChatGPT, 2 rounds: big head + toy car, then lips in skin colour and clean beard edge). Waits: customer OK, owner go for Tripo. Next, free: man alone and car alone, front + back, for two separate models.
+- 28 Dec 23:40 owner: "Na he wants man and car height propostional only make head for wobble head and where to bring spring and plastic spring?" -> the big-head picture is DROPPED; the customer's own proportions stay, only the head is a separate piece that wobbles on a spring.
+- Sizes at 18 cm (1175 px tyre to hair): car 147 mm wide, roof 132 mm, head 39 x 24 mm, neck 16 mm; the full car would be 368 mm long -> asked: front part up to behind the windscreen, flat back, about 12 cm deep.
+- Spring (calculated, not tried): head 6-12 g; steel 8 mm outside, 0.6-0.7 mm wire, 18-20 mm long = 3-7 wobbles a second; pen spring (0.4 wire) falls over; printed PLA 1.8 mm wire, 12 mm wide, 4 turns = 4-6 a second, brittle. Hide it inside the head: neck post on the body, hole up into the head, 1-1.5 mm air all round.
+- 28 Dec 23:50: picture in his own proportions sent (`art/suv_whole_flat1.png`), car alone front ready (`art/suv_car_flat1.png`). Next: man alone front + back. Waits: customer OK, flat back of the car, Tripo go.
+- 28 Dec ~23:58 pictures for Tripo ready: man front `art/suv_man_front1.png`, man back `art/suv_man_back1.png`, car front `art/suv_car_flat1.png` (4 fingers + tucked hand, clean neckline, gold temples).
+- Owner: "For booble head find any spring i can order or any toy? And can we make it perfect good this is first time am trying it". Flipkart dashboard bobblehead Rs 273 = 4 Jan, too late. Told: spring of a hand-wash pump (free, usually about 8-9 mm wide steel), or a dashboard bobblehead from a car accessory shop / Blinkit. Plan: dummy neck + dummy head of the same weight on the A1 first, the real head only after that wobble test; fallback = head glued fixed.
