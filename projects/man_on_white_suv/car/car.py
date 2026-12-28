@@ -35,6 +35,13 @@ def L(h):                                        # the body grown (+) or shrunk 
         if m.volume()<0 or m.is_empty(): m=M(mf.Mesh(v.astype(np.float32),fc.astype(np.uint32)))
         CACHE[h]=m.simplify(.006)
     return CACHE[h]
+def Lc(h,a,b):                                   # the same skin, only the slice a < y < b of the car: several times faster
+    h=round(h,2); k=(h,a,b)
+    if k not in CACHE:
+        i0,i1=max(int((a-ys[0])/H),0),min(int((b-ys[0])/H)+1,len(ys)); g=np.pad(sd[:,i0:i1],1,constant_values=9.); v,fc,_,_=marching_cubes(g,h); v=(v-1)*H+np.array([xs[0],ys[i0],zs[0]]); m=M(mf.Mesh(v.astype(np.float32),fc[:,::-1].astype(np.uint32)))
+        if m.volume()<0 or m.is_empty(): m=M(mf.Mesh(v.astype(np.float32),fc.astype(np.uint32)))
+        CACHE[k]=m.simplify(.006)
+    return CACHE[k]
 def poly(pts,mirror=True,grow=0.):               # px outline of the left half -> outline in mm on both sides
     c=CS([np.stack([X([p[0] for p in pts]),Z([p[1] for p in pts])],1)],mf.FillRule.NonZero)
     if grow: c=c.offset(grow*K,mf.JoinType.Round)
@@ -46,6 +53,20 @@ def along_x(pts,u0,u1,rnd=0):                          # (y,z) outline on both f
 WHITE,BLACK,SILVER,ORANGE,RED=0,1,2,3,4
 parts=[[WHITE,L(0.)]]
 TAG={}                                          # name -> the lists of the parts that can be glued in instead of printed in (fewer colour changes)
+SPLIT='--split' in sys.argv; INS={}; PLAY=.145; BGAP=.12      # model mm: 0.12 mm all round and 0.1 mm behind every glued-in part at the real size
+LF=lambda h:Lc(-(.1+.4*np.ceil((-h-.1)/.4-1e-6)),-40.,60.); FBOX=M.cube((200,100,200)).translate((-100,-40,-20))
+def shelf(C,hc,floor,region,hang=True,st=.4):          # black 45 deg fillet under a ledge in a black recess: black on black = not seen, but the ledge prints without support
+    w=[]; k=1
+    while hc-st*k>floor+.05: w.append(along_y((C.translate((0,-st*k)) if hang else region-region.translate((0,-st*k)))^region,F0,F1)^LF(hc-st*k)); k+=1
+    m=M.batch_boolean(w,mf.OpType.Add)-LF(floor-.3)-M.batch_boolean([q[1]^FBOX for q in parts],mf.OpType.Add); parts.append([BLACK,m])
+def alongx(c,u0,u1): m=M.extrude(c,u1-u0).rotate((90,0,90)).translate((u0,0,0)); return m+m.mirror((1,0,0))
+def insert(name,C,prism,hout,col,depth,step=.44,back=True):       # pocket + part from ONE outline.  Pocket ceiling and part top slope 45 deg inwards in small steps: no support inside a pocket, the part slides straight in and stops flush
+    n=int(np.ceil(depth/step)); d=np.round(np.linspace(0,depth,n+1),2); L=(lambda h:Lc(h,BACK-70*YS,BACK+30)) if name!='glass_side' else globals()['L']; Cs=C.offset(-PLAY,mf.JoinType.Round); tool,me=[],[]
+    for k in range(n):
+        a,b=C^C.translate((0,-d[k])),Cs^Cs.translate((0,-d[k])); tool.append(prism(a)-L(-d[k+1])); me.append((prism(b)^L(hout))-L(-(d[k+1]-BGAP)))
+    tool=M.batch_boolean(tool,mf.OpType.Add)
+    for q in parts: q[1]=q[1]-tool
+    INS[name]=[col,M.batch_boolean(me,mf.OpType.Add)]; print('pocket',name,'%.0f s'%(time.time()-t0),flush=True)
 def tag(name,k0): TAG.setdefault(name,[]).extend(q for q in parts[k0:] if q[0]!=WHITE)
 def put(P,hin,hout,col):                         # inside the prism P: everything above depth hin goes, a layer hin..hout of the new colour comes
     cut=P-L(hin)
@@ -65,13 +86,14 @@ crease=[(109,918),(110,900),(115,881),(130,860),(150,842),(166,827),(182,814)]
 def line(pts,w): c=CS.circle(w/2); p=np.stack([X([a for a,_ in pts]),Z([b for _,b in pts])],1); g=CS.batch_boolean([CS.batch_hull([c.translate(p[i]),c.translate(p[i+1])]) for i in range(len(p)-1)],mf.OpType.Add); return g+g.mirror((1,0))
 y=along_y; g=4.5
 put(y(line(crease,.9),F0,72*YS),-.7,None,None)
-k_=len(parts); put(y(poly(wind),64.3*YS,64.3*YS+48),-2.5,-.4,BLACK); tag('windscreen',k_)
+k_=len(parts); put(y(poly(wind),64.3*YS,64.3*YS+48),-1.8,-.4,BLACK)
 clip_=lambda q: along_x(np.stack([SY([a for a,_ in q]),SZ([b for _,b in q])],1),-1,70)
 lampclip=clip_([(-150,380),(188,380),(187,425),(170,490),(-150,490)]); orclip=clip_([(-150,440),(182,440),(172,490),(160,520),(140,548),(-150,560)])
 bk=poly(frame,grow=g)+poly(grille,grow=1.5)+poly(strip,grow=g)
 put(y(bk,F0,F1),-2.4,-.7,BLACK); put((y(poly(hl,grow=g),F0,F1)^lampclip.translate((0,.5,0)))+(y(poly(under,grow=1)+poly(orange,grow=3.5),F0,F1)^orclip.translate((0,.5,0))),-2.4,-.7,BLACK)
 put(y(poly(grille),F0,F1),-3.8,-2.2,BLACK)
-for b in ([(260,973),(512,974),(512,1009),(250,1008),(243,1002),(254,978)],[(249,1046),(512,1052),(512,1083),(263,1080),(256,1074),(246,1050)],[(272,1112),(512,1116),(512,1146),(286,1145),(280,1139),(270,1116)]): put(y(poly(b),F0,F1),-3.8,-.6,SILVER)
+BARS=([(260,973),(512,974),(512,1009),(250,1008),(243,1002),(254,978)],[(249,1046),(512,1052),(512,1083),(263,1080),(256,1074),(246,1050)],[(272,1112),(512,1116),(512,1146),(286,1145),(280,1139),(270,1116)])
+for b in BARS: put(y(poly(b),F0,F1),-3.8,-.6,SILVER)
 put(y(poly(frame),F0,F1),-2.4,.35,SILVER); put(y(poly(strip),F0,F1),-2.4,.25,SILVER)
 put(y(poly(hl),F0,F1)^lampclip,-2.4,.0,SILVER); put(y(poly(orange),F0,F1)^orclip,-2.4,.0,ORANGE)
 for cx,cy in ((106,970),(172,980)): put(y(ell(cx,cy,28,28),F0,F1),-2.4,-.5,BLACK); put(y(ell(cx,cy,22,22),F0,F1),-2.4,.45,SILVER)
@@ -79,6 +101,7 @@ put(y(ell(512,1016,75,55,False),F0,F1),-3.8,.1,BLACK)
 ring=lambda cx,cy,rx,ry,w: ell(cx,cy,rx,ry,False)-ell(cx,cy,rx-w,ry-w,False)
 put(y(ring(512,1016,67,47,11)+ring(512,1016,17,39,8)+ring(512,997,43,20,8),F0,F1),-3.8,.8,SILVER)
 put(y(poly(fogb),F0,F1),-3.,-1.5,BLACK); put(y(poly(fogs),F0,F1),-3.,-.3,SILVER); put(y(ell(115,1200,26,26),F0,F1),-3.,-.9,BLACK); put(y(ell(115,1200,20.5,20.5),F0,F1),-3.,.2,SILVER)
+gr=poly(grille); shelf(poly(frame)+poly(strip),.3,-2.2,gr); [shelf(poly(b),-.6,-2.2,gr) for b in BARS]; shelf(ell(512,1016,75,55,False),.1,-2.2,gr); fb=poly(fogb); shelf(fb,0.,-1.5,fb,False); shelf(poly(fogs),-.3,-1.5,fb)
 pl=CS.square((224*K-2.4,110*K-2.4),True).offset(1.2,mf.JoinType.Round).translate((0,float(Z(1229)))); put(y(pl,F0,F1),-3.,1.,WHITE)
 # ---- flanks: window, door gap, wheel arch
 A2=float(SY(1375)); R2=25.5
@@ -87,8 +110,13 @@ side=lambda pts,u0=30,u1=70,win=False,rnd=0: along_x(np.stack([SY([p[0] for p in
 def sline(pts,w,u0=30,u1=70):
     c=CS.circle(w/2); q=np.stack([SY([p[0] for p in pts]),SZ([p[1] for p in pts])],1); g=CS.batch_boolean([CS.batch_hull([c.translate(q[i]),c.translate(q[i+1])]) for i in range(len(q)-1)],mf.OpType.Add); m=M.extrude(g,u1-u0).rotate((90,0,90)).translate((u0,0,0)); return m+m.mirror((1,0,0))
 band=[(527,385),(545,350),(570,315),(600,285),(640,245),(680,212),(720,195),(780,184),(900,178),(1100,173),(1250,172),(1400,174),(1490,177),(1520,185),(1540,205),(1560,250),(1578,300),(1575,318),(1550,345),(1520,360),(1480,364),(1250,370),(900,378),(530,387)]
-k_=len(parts); put(side(band,25,70,True,1.5),-2.6,-.15,BLACK)
-for g_ in ([(548,378),(600,300),(650,250),(700,214),(780,196),(888,190),(872,376)],[(946,376),(958,188),(1194,184),(1190,370)],[(1212,370),(1214,184),(1245,184),(1268,369)],[(1292,368),(1272,180),(1480,182),(1515,192),(1535,222),(1565,300),(1560,318),(1535,342),(1510,355),(1470,359)]): put(side(g_,25,70,True,1.),-2.6,-.75,BLACK)
+PANES=([(548,378),(600,300),(650,250),(700,214),(780,196),(888,190),(872,376)],[(946,376),(958,188),(1194,184),(1190,370)],[(1212,370),(1214,184),(1245,184),(1268,369)],[(1292,368),(1272,180),(1480,182),(1515,192),(1535,222),(1565,300),(1560,318),(1535,342),(1510,355),(1470,359)])
+if SPLIT:
+    c_=lambda q,r:CS([np.stack([SY([p[0] for p in q]),WZ([p[1] for p in q])],1)],mf.FillRule.NonZero).offset(-r,mf.JoinType.Round).offset(r,mf.JoinType.Round)
+    insert('glass_side',c_(band,1.5),lambda c:alongx(c,22,70),-.15,BLACK,2.64); INS['glass_side'][1]=INS['glass_side'][1]-M.batch_boolean([side(g_,22,70,True,1.) for g_ in PANES],mf.OpType.Add)+(INS['glass_side'][1]^L(-.75))
+else:
+    k_=len(parts); put(side(band,25,70,True,1.5),-1.8,-.15,BLACK)
+    for g_ in PANES: put(side(g_,25,70,True,1.),-1.8,-.75,BLACK)
 put(sline([(540,392),(525,430),(514,480),(512,530),(515,580),(525,630),(535,655),(550,668),(900,669),(1140,669),(1155,660),(1165,640),(1180,595),(1200,555),(1225,522),(1260,500),(1300,487),(1308,470),(1308,440),(1305,410),(1298,392)],.75),-.6,None,None)
 put(sline([(908,392),(906,500),(908,600),(915,668)],.75),-.6,None,None); put(sline([(1490,526),(1630,517),(1650,500),(1660,480)],.75),-.6,None,None)
 for x0,y0 in ((795,420),(1184,410)): put(side([(x0,y0),(x0+98,y0),(x0+98,y0+24),(x0,y0+24)]),-1.,1.,WHITE)
@@ -96,17 +124,29 @@ for x0,y0 in ((795,420),(1184,410)): put(side([(x0,y0),(x0+98,y0),(x0+98,y0+24),
 B0,B1=BACK-34*YS,BACK+15      # car/ref/back2.png: the real 2016-2021 rear, its own scale -> px of the front picture
 ZR=lambda z:np.interp(z,[0,24.2,30,36.9,53.6,60,76.8,81.4,110,122],[0,30.9,36,42.8,57.9,63.5,80.4,84,110,122])
 b2=lambda pts:[(512+(a-510)*.974,1455-float(ZR((1464-b)*.974*K))/K) for a,b in pts]
-tag('glass_side',k_); k_=len(parts)
-put(y(poly(b2([(510,622),(430,622),(415,617),(330,617),(262,620),(235,628),(213,632),(205,660),(185,730),(165,800),(157,835),(158,843),(510,843)])),BACK-45*YS,B1),-2.4,-.4,BLACK); tag('glass_rear',k_)
+rearg=poly(b2([(510,622),(430,622),(415,617),(330,617),(262,620),(235,628),(213,632),(205,660),(185,730),(165,800),(157,835),(158,843),(510,843)]))
+if SPLIT: insert('glass_rear',rearg,lambda c:y(c,BACK-45*YS,B1),-.4,BLACK,2.2)
+else: put(y(rearg,BACK-45*YS,B1),-1.6,-.4,BLACK)
 put(y(line(b2([(160,846),(153,880),(152,1018),(149,1040),(150,1080),(157,1130),(165,1165),(175,1178),(185,1181),(300,1182),(510,1182)]),.8),B0,B1),-.6,None,None)
 put(y(poly(b2([(325,1000),(335,1080),(345,1112),(362,1126),(510,1126),(510,1000)])),B0,B1),-.8,None,None)
 red=[(90,878),(150,879),(258,886),(275,892),(285,903),(305,963),(290,966),(265,972),(250,977),(62,975),(60,965),(68,920),(76,890),(82,881)]; bar=[(60,978),(258,980),(275,973),(510,972),(510,1002),(285,1002),(262,1004),(240,1014),(225,1018),(70,1017),(60,1010)]
 L0=float(SY(1664))
-put(y(poly(b2(red),grow=4)+poly(b2(bar),grow=4),L0-.6,B1),-.8,None,None); k_=len(parts); put(y(poly(b2(red)),L0,B1),-2.6,.3,RED); tag('lamps',k_); k_=len(parts); put(y(poly(b2(bar)),L0,B1),-2.6,.3,SILVER); tag('bar',k_); put(y(poly(b2([(70,984),(246,986),(228,1003),(74,1003)])),L0,B1),-2.6,.3,WHITE)
-put(y(poly(b2([(81,1219),(165,1221),(170,1228),(168,1248),(163,1253),(92,1250),(86,1243)])),B0,B1),-2.,.2,RED); tag('reflectors',len(parts)-1)
-put(y(poly(b2([(150,1322),(160,1302),(172,1285),(185,1279),(510,1279),(510,1360),(150,1360)])),B0,B1),-2.2,-.2,BLACK); apron=parts.pop()[1]      # black rear bumper = own part (58 colour changes fewer on the A1)
+lens=[(70,984),(246,986),(228,1003),(74,1003)]; refl=poly(b2([(81,1219),(165,1221),(170,1228),(168,1248),(163,1253),(92,1250),(86,1243)]))
+if SPLIT:                                        # the white strip under the red lamp belongs to the body, the bar runs below it
+    lens2=poly(b2([(40,970),(246,970),(246,986),(228,1003),(74,1003),(40,1003)])); cb=poly(b2(bar))-lens2; cb=CS.compose([q for q in cb.decompose() if q.area()>3])
+    insert('lamps',poly(b2(red)),lambda c:y(c,L0,B1),.3,RED,2.2); INS['lamps'][1]=INS['lamps'][1]-M.cube((200,L0+.16+50,200)).translate((-100,-50,0)); insert('bar',cb,lambda c:y(c,L0,B1),.3,SILVER,1.32); insert('reflectors',refl,lambda c:y(c,B0,B1),.2,RED,1.32)
+else:
+    put(y(poly(b2(red),grow=4)+poly(b2(bar),grow=4),L0-.6,B1),-.8,None,None); put(y(poly(b2(red)),L0,B1),-2.6,.3,RED); put(y(poly(b2(bar)),L0,B1),-2.6,.3,SILVER); put(y(poly(b2(lens)),L0,B1),-2.6,.3,WHITE)
+    put(y(refl,B0,B1),-2.,.2,RED)
+apo=poly(b2([(150,1322),(160,1302),(172,1285),(185,1279),(510,1279),(510,1360),(150,1360)]))
+if SPLIT: insert('apron',apo,lambda c:y(c,B0,B1),-.2,BLACK,2.2); apron=INS.pop('apron')[1]
+else: put(y(apo,B0,B1),-2.2,-.2,BLACK); apron=parts.pop()[1]      # black rear bumper = own part (58 colour changes fewer on the A1)
 pl2=CS.square((262*.974*K-2.4,80*.974*K-2.4),True).offset(1.2,mf.JoinType.Round).translate((0,57.9)); put(y(pl2,B0,B1),-2.2,.3,WHITE)
-em=lambda q: q.scale((.62,.62)).translate((0,74.8-.62*float(Z(1016)))); put(y(em(ring(512,1016,67,47,11)+ring(512,1016,17,39,8)+ring(512,997,43,20,8)),B0,B1),-1.2,.7,SILVER); tag('emblem',len(parts)-1)
+em=lambda q: q.scale((.62,.62)).translate((0,74.8-.62*float(Z(1016))))
+EMB=em(ring(512,1016,67,47,11)+ring(512,1016,17,39,8)+ring(512,997,43,20,8))
+if SPLIT:                                        # one solid silver oval with the sign raised on it (single rings would be 0.5 mm thin)
+    ov=em(ell(512,1016,67,47,False)); insert('emblem',ov,lambda c:y(c,B0,B1),.15,SILVER,1.32); INS['emblem'][1]=INS['emblem'][1]+((y(EMB.offset(-.08,mf.JoinType.Round),B0,B1)^L(.75))-L(-.3))
+else: put(y(EMB,B0,B1),-1.2,.7,SILVER)
 fd=CS.square((12.4*YS-3,11.6-3),True).offset(1.5,mf.JoinType.Round); put(M.extrude(fd-fd.offset(-.75,mf.JoinType.Round),45).rotate((90,0,90)).translate((-75,215.*YS,68.)),-.6,None,None)      # fuel door, right side only
 AX,AZ,R=float(SY(323)),25.5,25.5; tu0,tu1=(512-207)*K,(512-36)*K
 def cyl(r,u0,u1,y=AX,z=AZ): m=M.cylinder(u1-u0,r,r).rotate((0,90,0)).translate((u0,y,z)); return m+m.mirror((1,0,0))
@@ -120,11 +160,15 @@ for q in parts:
     if q[0]==WHITE: q[1]=q[1]-belly
 def shell(ar):                                   # black inside of the wheel arch, 1.1 mm: one part with the wheel, slides into the arch
     c=CS([np.stack([SY([p[0] for p in ar]),SZ([p[1] for p in ar])],1)],mf.FillRule.NonZero).offset(-11,mf.JoinType.Round).offset(11,mf.JoinType.Round)
-    m=M.extrude(c.offset(-.18,mf.JoinType.Round)-c.offset(-1.5,mf.JoinType.Round),26).rotate((90,0,90)).translate((tu0-1.5,0,0)); return m+m.mirror((1,0,0))
+    m=M.extrude(c.offset(-.18,mf.JoinType.Round)-c.offset(-1.5,mf.JoinType.Round),26).rotate((90,0,90)).translate((tu0-1.5,0,0))+M.extrude(c.offset(-.18,mf.JoinType.Round),2.5).rotate((90,0,90)).translate((tu0-4,0,0)); return m+m.mirror((1,0,0))
 play=lambda m,g,ax: M.batch_boolean([m]+[m.translate(tuple(s*g if i==k else 0 for i in range(3))) for k in ax for s in (1,-1)],mf.OpType.Intersect)
-apron=play(apron-arch-liner,.15,(0,2))
-lin=((liner+shell(ar1)+shell(ar2))^L(-1.2))-belly-M.cube((300,400,200)).translate((-150,-50,-200+12))
+apron=(apron-arch-liner) if SPLIT else play(apron-arch-liner,.15,(0,2))
+lin=((shell(ar1)+shell(ar2))^L(-1.2))-belly-M.cube((300,400,200)).translate((-150,-50,-200+12))
 step=M.hull(M.cube((13,y1_-y0_-3,5)).translate((49.5,y0_+1.5,20.5))+M.cube((14.2,y1_-y0_-6,3)).translate((48,y0_+3,21.5))); step=step+step.mirror((1,0,0)); floor=(step+M.cube((101,y1_-y0_-3,9.6)).translate((-50.5,y0_+1.5,17.3)))-M.cube((94.3,400,60)).translate((-47.15,-20,23.4))
+rib=lambda g:M.batch_boolean([M.cube((60+2*g,3+2*g,1.7+g+.6)).translate((-30-g,float(SY(908))+s*30-1.5-g,22.8)) for s in (-1,1)],mf.OpType.Add)      # 1.7 mm into the front and the rear half: the floor holds the joint closed
+floor=floor+rib(0)
+for q in parts:
+    if q[0]==WHITE: q[1]=q[1]-rib(.16)
 prof=lambda rr,w,c:[(0,0),(rr-c,0),(rr-.3*c,.3*c),(rr,c),(rr,w-c),(rr-.3*c,w-.3*c),(rr-c,w),(0,w)]
 RR=14.8; wd=tu1-tu0; tyre=M.revolve(CS([np.array(prof(R,wd,4.2))]),120)
 for q in (.27,.42,.57,.72): tyre-=M.cylinder(.9,R+1,R+1).translate((0,0,q*wd-.45))-M.cylinder(3,R-.9,R-.9).translate((0,0,q*wd-1.5))
@@ -142,7 +186,7 @@ horn=[(262,600),(262,580),(268,564),(280,552),(298,547),(314,549),(324,557),(327
 rm=(sidr(rp)-sidr(hole[0])-sidr(hole[1]))^along_y(poly(horn),90,300)
 for q in parts:
     if q[0]==WHITE: q[1]=q[1]-M.batch_boolean([rm.translate(d) for d in ((0,0,0),(.18,0,0),(-.18,0,0),(0,.18,0),(0,-.18,0),(0,0,-.1))],mf.OpType.Add)      # rails: own black parts, they lie in a groove of the roof and bridge the joint
-sp_=[(a*YS,b) for a,b in ((226.,119.4),(233.,119.),(238.8,116.8),(238.8,115.6),(233.6,112.4),(224.,115.))]; spm=along_x(sp_,-1,33)-L(0.); hb=along_y(CS.square((22,1.9),True).offset(.4,mf.JoinType.Round).translate((0,115.9)),237.2*YS,BACK+5); parts.append([WHITE,spm-hb]); parts.append([RED,spm^hb]); tag('brake',len(parts)-1)
+sp_=[(a*YS,b) for a,b in ((226.,119.4),(233.,119.),(238.8,116.8),(238.8,115.6),(233.6,112.4),(224.,115.))]; spm=along_x(sp_,-1,33)-L(0.); hb=along_y(CS.square((22,1.9),True).offset(.4,mf.JoinType.Round).translate((0,115.9)),237.2*YS,BACK+5); HB=M.batch_boolean([hb.translate(d) for d in ((0,0,0),(PLAY,0,0),(-PLAY,0,0),(0,0,PLAY),(0,0,-PLAY),(0,-BGAP,0))],mf.OpType.Add) if SPLIT else hb; parts.append([WHITE,spm-HB]); parts.append([RED,spm^hb]) if not SPLIT else INS.update(brake=[RED,spm^hb])
 # ---- mirrors
 def slab(pts,y0,y1,r):                           # convex cap, edges rounded to the front: hull of thin slices
     n=10; one=CS([np.stack([X([p[0] for p in pts]),Z([p[1] for p in pts])],1)],mf.FillRule.NonZero).offset(1.2*r*.5,mf.JoinType.Round).offset(-1.2*r*.5,mf.JoinType.Round)
@@ -150,20 +194,19 @@ def slab(pts,y0,y1,r):                           # convex cap, edges rounded to 
 mw=[(50,785),(51,768),(59,743),(75,731),(100,728),(135,729),(148,735),(154,746),(156,790),(152,803),(140,808),(100,806),(56,800),(51,795)]
 mb=[(51,794),(100,790),(150,742),(158,748),(162,775),(180,796),(180,834),(150,834),(100,827),(70,822),(56,812)]
 MV=(0,25.5,-2.); wm=slab(mw,69,82.5,4.5).translate(MV); bm=slab(mb,71.5,81.5,2.).translate(MV)-wm-L(0.); sg=along_y(poly([(46,770),(82,775),(87,783),(84,787),(46,783)]),60,76).translate(MV)
-parts+= [[BLACK,bm],[WHITE,wm-sg],[SILVER,wm^sg]]
+if SPLIT:                                        # mirrors = own small parts: the side glass has to slide in from the side; their foot goes 1.1 mm deep into the glass
+    foot=slab(mb,71.5,81.5,2.).translate(MV)-wm; bm=(foot-L(-1.3)); hole=(foot^L(.2))-L(-1.45); hole=M.batch_boolean([hole.translate(d) for d in ((0,PLAY,0),(0,-PLAY,0),(0,0,PLAY),(0,0,-PLAY),(PLAY,0,0),(-PLAY,0,0))],mf.OpType.Add)
+    for q in parts: q[1]=q[1]-hole
+    INS['glass_side'][1]=INS['glass_side'][1]-hole; MIR=[[BLACK,bm],[WHITE,wm-sg],[SILVER,wm^sg]]
+else: parts+= [[BLACK,bm],[WHITE,wm-sg],[SILVER,wm^sg]]
 # print pieces: body without wheels, cut in two at the line behind the front door (front half / rear half); wheels apart
 CUT=float(SY(908))
-SPLIT='--split' in sys.argv; ALL=list(parts)
-if SPLIT:                                        # glass, rear lights, bar, emblem = own one-colour parts, 0.12 mm play in their pockets, 0.1 at the back
-    colour=dict(windscreen=1,glass_side=1,glass_rear=1,lamps=4,bar=2,reflectors=4,emblem=2,brake=4); ax=dict(glass_side=(1,2)); go=[id(q) for n in TAG for q in TAG[n]]
-    def small(m,g=.12):                          # 0.12 mm play all round: scaled about its own middle (intersecting shifted copies took minutes)
-        b=m.bounding_box(); c=[(b[i]+b[i+3])/2 for i in range(3)]; s=[1-2*g/max(b[i+3]-b[i],1.) for i in range(3)]; return m.translate(tuple(-x for x in c)).scale(tuple(s)).translate(tuple(c))
-    for n,L_ in TAG.items():
-        P_=[q for q in M.batch_boolean([q[1] for q in L_],mf.OpType.Add).decompose() if q.volume()>.4]
-        if n=='windscreen': rest=[q for q in P_ if q.bounding_box()[1]>150]; P_=[q for q in P_ if q.bounding_box()[1]<=150]; print('black strip over the rear window',[round(q.volume(),1) for q in rest])      # the same outline also marks the top of the rear window: goes with it
-        if n=='glass_rear': P_=M.batch_boolean(P_+rest,mf.OpType.Add).decompose()
-        m=M.compose([small(q) for q in P_ if q.volume()>.4]); u=m.to_mesh(); b=np.asarray(u.tri_verts).astype(np.int64); np.savez(D+f'i_{n}.npz',v=SC*np.asarray(u.vert_properties)[:,:3].astype(np.float64),f=b,l=np.full(len(b),colour[n])); print('insert',n,'pieces',len(P_),'%.2f cm3'%(SC**3*m.volume()/1000),'%.0f s'%(time.time()-t0),flush=True)
-    parts=[q for q in parts if id(q) not in go]
+ALL=list(parts)
+def save(n,m,c): u=m.to_mesh(); b=np.asarray(u.tri_verts).astype(np.int64); np.savez(D+n+'.npz',v=SC*np.asarray(u.vert_properties)[:,:3].astype(np.float64),f=b,l=np.full(len(b),c))
+if SPLIT:
+    for n,(c,m) in INS.items(): m=M.compose([q for q in m.decompose() if q.volume()>.4]); INS[n][1]=m; save('i_'+n,m,c); print('insert',n,'pieces',len(m.decompose()),'%.2f cm3'%(SC**3*m.volume()/1000),flush=True)
+    for c,m in MIR: save(f'm_{c}',m,c)
+    ALL=ALL+[[c,m] for c,m in INS.values()]+MIR
 def tongue(g,d): m=M.extrude(CS([np.array([(-1.-g,57-g),(0,58-g),(d,58+d-g),(d,96-d+g),(0,96+g),(-1.-g,97+g)],float)],mf.FillRule.NonZero),56+2*g).rotate((90,0,90)); return m.translate((-28-g,CUT,0))
 box=lambda a,b: M.cube((300,b-a,300)).translate((-150,a,-50))
 for nm,bx in (('front',box(-60,CUT)),('rear',box(CUT,400))):

@@ -267,6 +267,14 @@
    "words": "Why not all 3 in one go?",
    "rule": "swaps whose windows overlap share ONE stop; only as many stops as the colours really need",
    "check": "look"
+  },
+  {
+   "id": "keep-infill",
+   "on": "ON",
+   "date": "2026-12-29",
+   "words": "Well don't change infill",
+   "rule": "Infill stays at our normal 10 percent (bases and flat signs as they were); never lower it or use lightning to save time",
+   "check": "look"
   }
  ]
 }
