@@ -127,6 +127,10 @@ def first_layer(f): c, t = run(H / "qa/first_layer.py", f.g); return c == 0, nex
 def lines(f): c, t = run(H / "qa/line_check.py", f.g, "--3mf", f.path); return c == 0, t[-1] if t else "no answer"
 
 
+def infill(f):                                     # owner 2026-12-29 "don't change infill": our normal 10 % or more, never lightning
+    d, p = str(f.c.get("sparse_infill_density")), str(f.c.get("sparse_infill_pattern")); return float(d.strip("%[]' ")) >= 10 and "lightning" not in p, f"infill {d} {p}"
+
+
 def not_started(f, failed=None):
     D = json.loads((ROOT / "docs/print_files.json").read_text(encoding="utf8"))["files"]; import publish_file as P
     key = [k for k, v in D.items() if v.get("file") and P.family(Path(v["file"]).name) == P.family(f.name)]
