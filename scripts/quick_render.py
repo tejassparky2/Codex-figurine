@@ -51,7 +51,7 @@ class Studio:
         s.lo, s.hi = V.min(0), V.max(0); s.c = np.r_[(s.lo + s.hi)[:2] / 2, s.lo[2]].astype("f4"); s.rad = float(np.linalg.norm(V - np.r_[s.c[:2], (s.lo[2] + s.hi[2]) / 2], axis=1).max()) * 1.02; s.h = float(s.hi[2] - s.lo[2])
     def shot(s, *a, **k):
         with s.ctx: return s._shot(*a, **k)                     # several Studios may live at once
-    def _shot(s, yaw=0, box=None, W=1600, H=2000, ss=2, elev=7, margin=.10, lock=None, flat=False, fast=False):
+    def _shot(s, yaw=0, box=None, W=1600, H=2000, ss=2, elev=7, margin=.10, lock=None, flat=False, fast=False, cam=None):
         c = s.ctx; a = math.radians(yaw); R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]); V = s.V
         if box is not None: b = np.array(box).reshape(3, 2); V = V[((V >= b[:, 0]) & (V <= b[:, 1])).all(1)]
         P = (V[::max(1, len(V) // 200000)] - s.c) @ R.T; e = math.radians(elev); d = np.array([0, math.cos(e), -math.sin(e)]); tgt = (P.min(0) + P.max(0)) / 2; D = 1400.; 
@@ -59,11 +59,13 @@ class Studio:
             m = look(tgt - d * D, d); Q = np.c_[P, np.ones(len(P))] @ m.T; x, y = Q[:, 0] / -Q[:, 2], Q[:, 1] / -Q[:, 2]; tgt = tgt + m[0, :3] * (x.min() + x.max()) / 2 * D + m[1, :3] * (y.min() + y.max()) / 2 * D
         t = max(np.ptp(y) / 2, np.ptp(x) / 2 * H / W) * (1 + margin * 2)
         if lock: t, tgt = lock
-        s.last = (t, tgt); eye = tgt - d * D; m = look(eye, d); n, f = D - 600, D + 3000; pr = np.zeros((4, 4)); pr[0, 0], pr[1, 1], pr[2, 2], pr[2, 3], pr[3, 2] = H / W / t, 1 / t, -(f + n) / (f - n), -2 * f * n / (f - n), -1; M = pr @ m; mat = lambda A: A.T.astype("f4").tobytes()
+        s.last = (t, tgt); eye = tgt - d * D; m = look(eye, d); n, f = D - 600, D + 3000; pr = np.zeros((4, 4)); pr[0, 0], pr[1, 1], pr[2, 2], pr[2, 3], pr[3, 2] = H / W / t, 1 / t, -(f + n) / (f - n), -2 * f * n / (f - n), -1; M = pr @ m
+        if cam is not None: M, eye = cam(s.c)                    # cam(c) -> (4x4 clip matrix for points p - c, eye): a photo's own camera, to put the model into the photo; returns (image, filament number + 1 per pixel, 0 = nothing)
+        mat = lambda A: A.T.astype("f4").tobytes()
         w, h = W * ss, H * ss; g0, g1, ac = c.texture((w, h), 4, dtype="f4"), c.texture((w, h), 4, dtype="f2"), c.texture((w, h), 4, dtype="f4"); dp = c.depth_renderbuffer((w, h)); fb = c.framebuffer([g0, g1], dp); fa = c.framebuffer([ac]); o = c.texture((W, H), 4); fo = c.framebuffer([o])
         # floor plane z = 0 (under the model), written into the geometry buffer as label 99
         fb.use(); c.viewport = (0, 0, w, h); fb.clear(); floor = c.program(vertex_shader="#version 430\nin vec2 q; uniform mat4 M; uniform float r; out vec3 P; void main(){P=vec3(q*r,-.02); gl_Position=M*vec4(P,1);}", fragment_shader="#version 430\nin vec3 P; layout(location=0) out vec4 a; layout(location=1) out vec4 b; void main(){a=vec4(P,100); b=vec4(0,0,1,1);}")
-        fv = c.vertex_array(floor, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "q")]); c.enable(moderngl.DEPTH_TEST); floor["M"].write(mat(M)); floor["r"] = s.rad * 6; elev > -5 and fv.render(moderngl.TRIANGLE_STRIP)         # looking from below: no floor, or it hides the model
+        fv = c.vertex_array(floor, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "q")]); c.enable(moderngl.DEPTH_TEST); floor["M"].write(mat(M)); floor["r"] = s.rad * 6; elev > -5 and cam is None and fv.render(moderngl.TRIANGLE_STRIP)         # looking from below: no floor, or it hides the model
         for p in (s.pg, s.ps): p["R"].write(mat(R)); p["c"].write(s.c.tobytes())
         s.lb.bind_to_storage_buffer(0); s.pg["M"].write(mat(M)); s.vg.render(); fa.use(); fa.clear(); mid = np.array([0, 0, s.h / 2]); full = 0; s.pl["eye"] = tuple(eye); s.pl["px"] = 2 * s.rad / s.sm; s.pl["g0"], s.pl["g1"], s.pl["sh"] = 0, 1, 2
         if flat:                                               # filament number + 1 per pixel (0 nothing, 100 floor), for the self test
@@ -73,8 +75,9 @@ class Studio:
             s.df.use(); c.viewport = (0, 0, s.sm, s.sm); s.df.clear(); c.enable(moderngl.DEPTH_TEST); s.ps["M"].write(mat(S)); fast or s.vs.render()
             fa.use(); c.viewport = (0, 0, w, h); c.disable(moderngl.DEPTH_TEST); c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE; g0.use(0); g1.use(1); s.dt.use(2); s.pl["S"].write(mat(S)); s.pl["ld"] = tuple(ld); s.pl["w"] = float(we); s.ql.render(); c.disable(moderngl.BLEND); full += we * max(ld[2], 0)
         fo.use(); c.viewport = (0, 0, W, H); g0.use(0); ac.use(1); s.po["g0"], s.po["acc"], s.po["gold"], s.po["ss"], s.po["full"], s.po["bg"] = 0, 1, s.gold, ss, float(full), (H, s.rad * 1.7, 0, 0); s.qo.render(); im = Image.frombytes("RGBA", (W, H), o.read()).transpose(Image.FLIP_TOP_BOTTOM).convert("RGB")
+        if cam is not None: k = np.flipud(np.frombuffer(g0.read(), 'f4').reshape(h, w, 4)[..., 3]).copy()
         for x in (g0, g1, ac, dp, fb, fa, o, fo): x.release()
-        return im
+        return im if cam is None else (im, k)
 
 def palette(x):
     """"#hex,#hex,..." or the path of a JOB.yaml"""

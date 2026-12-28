@@ -4619,3 +4619,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-28 ~15:15 WALL COUPLE: ChatGPT drew 2 clean pictures (Chrome tab open), next: pick one, Tripo 55 cr.
 - 2026-12-28 15:13 WALL COUPLE: Tripo task ad5e12b1-fe47-4393-812c-05d7a66bd86e running (55 cr, 1860 left), `projects/wall_couple/README.md`.
 - 2026-12-28 WALL COUPLE coloured and checked, 2 pictures sent (`projects/wall_couple/README.md`); waits for his OK, then holes for the cord + U1 file. Skin Apricot.
+- 2026-12-28 WALL COUPLE + HEAD fit simulated (flat back, cord holes, beam 42 mm, `projects/wall_couple/README.md`); pictures sent, waits for his OK for the U1 file (lean 15-20, 4 stops).
