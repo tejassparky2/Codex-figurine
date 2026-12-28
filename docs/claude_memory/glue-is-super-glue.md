@@ -14,3 +14,5 @@ The owner glues every split model with **super glue or super glue gel, never epo
 **His glue (photo + Amazon page, 2026-12-23/24):** Polyfix instant glue LV on the table = the thin, runny one (only for tight hairline joints); one Loctite Super Glue Power Gel 4 g bought 23 Dec 2026 (gel, no drip, flexible) = for feet, bases and glued parts. Asked about a Polyfix activator: advised the 100 ml glass bottle.
 
 **Checked 2026-12-24:** Loctite XXL 20 g = LIQUID (I first called it a gel, wrong); Polyfix HV = thick liquid, 800-1200 cps, still flows; true gels = Loctite Power Gel (rubber, shock proof, no drip) and Loctite 454 (20 g industrial gel). Check "gel" on the maker page before recommending a glue.
+
+**Checked 2026-12-28 (he asked Loctite 406 or Sicomet, Amazon Now):** 406 = very thin (Henkel: 20 mPa.s, gap fill 0.12 mm, for plastic + rubber): too thin for our 0.16-0.25 mm gaps, good only for tight joints or run in from behind. Sicomet 20 g: liquid, no data found. Pick stays a GEL: Loctite 454 or Super Glue Power Gel.
