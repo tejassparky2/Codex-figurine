@@ -1,7 +1,7 @@
 """on_wall.py : both wall figures, true size and true place, through the camera of the owner's own photo (w/done_local.jpg, w/s/cam5.json): head on the Y, couple on the swing with its cords up to the beam.  -> renders/On-the-wall.jpg + crops (local, his room)."""
-import sys, json, numpy as np, cv2, trimesh; sys.path.insert(0, 'scripts'); import quick_render as Q; from PIL import Image, ImageOps
-J, S = 'projects/wall_couple/', 'projects/studio_wall/w/s/'; q = np.array(json.load(open(S + 'cam5.json'))['q']); way = json.load(open(J + 'way.json')); hx, hy, lean = q[7], q[8], np.radians(q[10])
-XC, SEAT, TAPE, HOOK = 1262., 455., 1., 25.          # middle of the couple and top of the seat (mm from the left film edge / under the beam), foam tape, hook this far from the wall under the beam
+import os, sys, json, numpy as np, cv2, trimesh; sys.path.insert(0, 'scripts'); import quick_render as Q; from PIL import Image, ImageOps
+J, S = 'projects/wall_couple/', 'projects/studio_wall/w/s/'; CAM = os.environ.get('WALLCAM', 'cam5'); q = np.array(json.load(open(S + CAM + '.json'))['q']); way = json.load(open(J + 'way.json')); hx, hy, lean = q[7], q[8], np.radians(q[-1])
+XC, SEAT, TAPE, HOOK = float(os.environ.get('WALLX', 1262)), 455., 1., 25.          # middle of the couple and top of the seat (mm from the left film edge / under the beam), foam tape, hook this far from the wall under the beam
 PAL = ['#E6BAA8', '#141414', '#FFFFFF', '#01387B', '#1E6FD8', '#4C2C21', '#EFC304', '#C8102E']; V, F, L, n = [], [], [], 0
 def add(v, f, l):
     global n; V.append(np.asarray(v, float)); F.append(np.asarray(f) + n); L.append(np.broadcast_to(l, len(f)).astype(int)); n += len(v)
@@ -20,11 +20,11 @@ for w in way['way'].values():
 print({k: {j: np.round(w[j], 1) for j in ('lean', 'free', 'wall')} for k, w in way['way'].items()})
 V, F, L = np.vstack(V), np.vstack(F), np.concatenate(L); np.savez(J + 'color_r1/work/scene.npz', v=V, f=F, l=L)
 if __name__ == '__main__':
-    im = np.array(ImageOps.exif_transpose(Image.open('projects/studio_wall/w/done_local.jpg')).convert('RGB')); H, W = im.shape[:2]; St = Q.Studio(V, F, L, PAL + ['#000000'] * 22 + ['#FF00FF'], 6, sm=8192); R = cv2.Rodrigues(q[:3])[0]
+    im = np.array(ImageOps.exif_transpose(Image.open('projects/studio_wall/w/' + dict(cam5='done_local.jpg', cam7='photo7_local.jpg')[CAM])).convert('RGB').resize((3318, 4424) if CAM == 'cam7' else (1659, 2212), 3)); H, W = im.shape[:2]; St = Q.Studio(V, F, L, PAL + ['#000000'] * 22 + ['#FF00FF'], 6, sm=12288); R = cv2.Rodrigues(q[:3])[0]
     def cam(c):          # p = scene point - c ; photo camera: R (X-650, Y-600, -o) + t with X = x, Y = -z, o = -y
         A = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0.]]); K = R @ A; t = R @ (A @ np.asarray(c, float) - [650, 600, 0]) + q[3:6]; E = np.c_[K, t]; f = q[6]; ne, fa = 200., 6000.
         M = np.array([f / 750 * E[0], -f / 1000 * E[1], (fa + ne) / (fa - ne) * E[2], E[2]]); M[2, 3] -= 2 * fa * ne / (fa - ne); return M, -K.T @ t
-    a, k = St.shot(0, None, W, H, ss=2, cam=cam); m = ((k > .5) & (k < 30)).astype(np.float32); m = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA); a = np.asarray(a).astype(np.float32) / 255
-    lin = lambda x: np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4); enc = lambda o: np.where(o <= .0031308, o * 12.92, 1.055 * np.clip(o, 1e-6, None) ** (1 / 2.4) - .055); B = lin(im / 255.); fg = lin(a); e = cv2.erode((m > .999).astype(np.uint8), np.ones((3, 3))) > 0
-    mm = cv2.GaussianBlur(m, (0, 0), .8)[..., None]; pre = cv2.GaussianBlur((np.where(m[..., None] > .5, fg, 0) * m[..., None]).astype(np.float32), (0, 0), .8); sh = cv2.GaussianBlur(cv2.warpAffine(m, np.float32([[1, 0, 9], [0, 1, 12]]), (W, H)), (0, 0), 7)[..., None]; o = B * (1 - .6 * sh * (1 - mm)) * (1 - mm) + pre * .82
-    P = Image.fromarray((enc(o).clip(0, 1) * 255 + .5).astype(np.uint8)); P.save(J + 'renders/On-the-wall.jpg', quality=93); P.crop((430, 0, W, 900)).save(J + 'renders/On-the-wall-close.jpg', quality=94)
+    a, k = St.shot(0, None, W, H, ss=2, cam=cam); m = cv2.erode(((k > .5) & (k < 30)).astype(np.float32), np.ones((3, 3))); m = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA); a = np.asarray(a).astype(np.float32) / 255
+    lin = lambda x: np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4); enc = lambda o: np.where(o <= .0031308, o * 12.92, 1.055 * np.clip(o, 1e-6, None) ** (1 / 2.4) - .055); B = lin(im / 255.); fg = lin(a); e = cv2.erode((m > .999).astype(np.uint8), np.ones((3, 3))) > 0; z_ = W / 1659
+    mm = cv2.GaussianBlur(m, (0, 0), .6 * z_)[..., None]; pre = cv2.GaussianBlur((np.where(m[..., None] > .5, fg, 0) * m[..., None]).astype(np.float32), (0, 0), .6 * z_); sh = cv2.GaussianBlur(cv2.warpAffine(m, np.float32([[1, 0, 9 * z_], [0, 1, 12 * z_]]), (W, H)), (0, 0), 7 * z_)[..., None]; o = B * (1 - .6 * sh * (1 - mm)) * (1 - mm) + pre * dict(cam5=.82, cam7=.86)[CAM]
+    P = Image.fromarray((enc(o).clip(0, 1) * 255 + .5).astype(np.uint8)); n = '' if CAM == 'cam5' else '-front'; P.save(J + f'renders/On-the-wall{n}.jpg', quality=92); P.crop((430, 0, W, 900) if CAM == 'cam5' else (420, 660, 2960, 2240)).save(J + f'renders/On-the-wall{n}-close.jpg', quality=93)
