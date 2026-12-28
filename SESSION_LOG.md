@@ -4636,3 +4636,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-29 02:18 BOBBLEHEAD ORDER now 170 mm without base (~184 with), all plates timed: U1 12 h 37 + 4 h 17 + man 8 h 36, A1 21 h 27 + base. Customer pictures redone. Waits for the customer. Next: print files (supports on the A1 half, rules, checks), base with the order text.
 - 2026-12-29 02:25 HOLDER NUMBERS: big discs fit both printers (his word), new plate with only 1-4 big sent (A1, 16 min).
 - 2026-12-29 02:45 SUV ORDER: car + man back to 153.5 mm, base 27.5 mm high -> 180 mm; pictures with the base sent; times U1 ~20.6 h, A1 22 h 42. NAME PLATES + numbers for both printers sent (A1, 38 min).
+- 2026-12-29 02:48 SUV ORDER: base with round ends (`scripts/pill_base.py`), man 12 mm further back, 180 mm in all, new customer pictures. Name plate file resent with ONE set of numbers.

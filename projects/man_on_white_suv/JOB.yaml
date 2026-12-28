@@ -33,4 +33,4 @@ parts: {island_share: 0.05}
 measured: {}
 files: {circles: circles.json, objects: objects.json, contacts: contacts.json, corrections: corrections.json}
 decisions:
-  - "2026-12-29 owner: man + car back to 153.5 mm, a higher base brings it to 180 mm"
+  - "2026-12-29 owner: man + car back to the smaller size (157.7 mm), round-end base 23.3 mm brings it to 180 mm"

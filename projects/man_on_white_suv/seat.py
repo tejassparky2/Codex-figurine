@@ -1,7 +1,7 @@
 """seat.py [PLAY=0.1] : the man at the size of car.py's SC with his seat cut to the shape of the bonnet (car/w/c_*.npz), colours kept -> color_r1/work/man_seat.npz, own coordinates (soles on z = 0)."""
 import sys,numpy as np,manifold3d as mf,time; sys.path.insert(0,'scripts'); import npz_store
 J='projects/man_on_white_suv/'; K=0.8333/(150/180.); t0=time.time(); play=float(sys.argv[1]) if len(sys.argv)>1 else .1
-z=np.load(J+'color_r1/work/f1.npz'); v=z['v'].astype(np.float64)*K; f=z['f']; T=np.array([0,-1.5,26.5])*K
+z=np.load(J+'color_r1/work/f2.npz'); v=z['v'].astype(np.float64)*K; f=z['f']; import json; Q=json.load(open(J+'seat.json')); T=np.array([0,Q['ty'],Q['tz']])*K
 def M(v,f,ids=None): return mf.Manifold(mf.Mesh(v.astype(np.float32),f.astype(np.uint32),face_id=ids) if ids is not None else mf.Mesh(v.astype(np.float32),f.astype(np.uint32)))
 m=M(v,f,np.arange(len(f),dtype=np.uint32)); print('man',m.status(),'%.1f cm3'%(m.volume()/1000)); oid=m.original_id() if hasattr(m,'original_id') else None
 car=[]
