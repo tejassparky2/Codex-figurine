@@ -8,3 +8,4 @@ Owner 2026-12-28 14:20: "Wall one let's print y one first then couples". Real pe
 - Looked at: 15 zoom sheets from nine sides, closed, one body. Model: hands 5 fingers each, backs complete.
 - Cord: straight line x -66.5 and +67, y -6.5 through fist, forearm and seat, hole 3.6 mm for a 3 mm cord, knot under the seat (holes not cut yet). The middle of the weight lies 14 mm BEHIND the cords, so it would lean about 14 degrees: two foam tape pads at the back (shirt y 46, seat y 34) hold it to the wall.
 - Pictures sent, waits for his OK. Then: holes, flat tape spots, U1 file with the swaps.
+- First count of the colours by height (22 cm, 2 mm steps): upright 5 at one height only at 156-162 mm (the top of his collar against the eyes), about 5 stops; leaning back 45 up to 6 at one height = no plan. So upright; find a small lean that frees the collar before the file.
