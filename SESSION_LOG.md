@@ -4610,3 +4610,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-28 03:46 owner: "Yes send silica one but I will not be able to test it until silica gel from flip kart gets delivered" -> Silica-Tube-1-A1.3mf re-sent; without gel he can test only the spool hole and the cap; the gel test waits for the Flipkart delivery (~5 Jan).
 - 2026-12-28 03:54 owner: "Started in purple" -> silica tube test piece printing on the A1 (1 h 28), my pick Purple (beads orange/green show on it, ~900 g, rarely used).
 - 2026-12-28 12:35 owner: "Which super glue to buy?" (Loctite 406 Rs 398 in 8 min / Sicomet Rs 294 tomorrow) -> a gel (Loctite 454 or Power Gel); 406 only if no gel comes today (0.12 mm gap fill, runs).
+- 2026-12-28 12:42 owner: has gel, needs a glue for BASES (Polyfix lid stuck, photo) -> Polyfix HV 20 g x 5; how to free the lid.
