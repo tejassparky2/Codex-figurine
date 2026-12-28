@@ -983,3 +983,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-28 ~13:00 owner: "I need to buy courier box and tape they went out of stock few left and currently have no order so it's time to book better ones" -> 9x6x4.5 x 25 (secureship.in, Rs 419) + plain black tape 6 rolls (Flipkart, Rs 355), `projects/packaging/README.md`.
 - 2026-12-28 ~14:00 owner: "Let's print wall one on u1 when it's free"; 14:13 "which figurine it holds?" (box 9x6x4.5).
 - 2026-12-28 14:14 owner: "Why please read all i said about boxes on our previous conversation" -> four separate boxes again. 14:20 "Wall one let's print y one first then couples".
+- 2026-12-28 ~14:45 owner on the coloured wall head (skin 1 or 2 asked): "Yes do" -> U1 file made with Matte Beige.

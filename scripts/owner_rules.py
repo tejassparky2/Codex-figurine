@@ -26,7 +26,7 @@ class F:       # the file and its slice, each read once
         p = re.findall(rb'paint_color="([^"]*)"', x); s.sup = set(re.findall(rb'paint_supports="([^"]*)"', x)); s.paint = hashlib.md5(b"|".join(p) + str(len(p)).encode()).hexdigest()[:12]
         s.tilt = bool(re.search(r"tilt\d", n)); s.kinds |= {"a1" if s.a1 else "u1"} | ({"base"} if s.base else set()) | ({"tilt"} if s.tilt else set())
         s.pauses = len(re.findall(r'type="1"', z.read("Metadata/custom_gcode_per_layer.xml").decode())) if "Metadata/custom_gcode_per_layer.xml" in z.namelist() else 0
-        if not s.a1 and not s.base and re.search(r"\d{3}mm", n): s.kinds.add("u1fig")
+        if not s.a1 and not s.base and (re.search(r"\d{3}mm", n) or n.startswith("wall")): s.kinds.add("u1fig")      # Wall... = a figure for his own studio wall: every figure rule holds
         if re.search(r"glue|split", n): s.kinds.add("split")
         s._t = None
         q = Path(s.g).read_bytes(); h = lambda k: (re.findall(rb"\n; " + k + rb" = ([^\r\n]*)", q) or [b""])[-1].decode(errors="replace").replace('"', "")        # the slice must be the slice of THIS file (27 Dec: the books' G-code was handed in for the base)
@@ -82,7 +82,9 @@ def supports(f):
 def tilt(f): return f.pauses <= 2 and b"4" in f.sup, f"{f.pauses} stops, support painted under the bottom: {'yes' if b'4' in f.sup else 'NO'}"
 
 
-def size(f): n = int(re.search(r"(\d{3})mm", f.name)[1]); return n in (130, 150, 180, 200), f"{n} mm"
+def size(f):
+    if f.name.lower().startswith("wall"): return True, "his own wall piece: its size comes from the wall, not from the shop's list"
+    n = int(re.search(r"(\d{3})mm", f.name)[1]); return n in (130, 150, 180, 200), f"{n} mm"
 
 
 def printer(f): return f.a1 if f.base else (True if f.a1 else "u1" in f.kinds), f"{f.c.get('printer_model')}, {'base' if f.base else 'figure or part'}"

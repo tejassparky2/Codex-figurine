@@ -10,3 +10,16 @@ Owner 2026-12-28 14:20: "Wall one let's print y one first then couples". U1. Pic
 - Checks: `art_face.py` 30 rows, all 0.1-0.3 mm edge shifts or shadow in the picture; `face_lines.py` DOT 0, the rest wanted overlap or under 0.2 mm; `off_fold.py` the rest lies on the hidden underside; 11 zoom sheets looked at. Watertight, one body.
 - 4 colours, no swaps: black, skin, white, red. Skin asked: Matte Beige (nearest to the shaded face of his own printed mini, my pick) or Apricot.
 - NEXT after his OK: slice upright / tilted (the flat back may carry all supports), fragile check, file for the U1. Then the couple for the swing (55 credits, OK given in the same message).
+
+## Print file (owner 2026-12-28 ~14:45 "Yes do"; skin not named = my pick Matte Beige)
+`ready/r2/WallHead-U1-tilt45-READY-v1.3mf` (also in PRINT NOW): 9 h 47 by the slicer (about 9 h 15 real), 606 layers of 0.16, Matte Beige 50 g, Black 90 g, White 4 g, Red 3 g, NO stops.
+| Position | Time | Supports on the face | Wide layer steps on the skin of the face |
+|---|---|---|---|
+| Upright | 10 h 14 | 669 mm2 (eyes, nose, mouth) | 1 % |
+| **Leaning back 45** | 9 h 47 | none on the face (one hair lock from below) | 3 % |
+| Leaning 60 | 12 h 49 | mouth | 5 % |
+| Flat on its back | 7 h 34 | mouth | 6 %, right in the middle of forehead and nose |
+- `teeth_back.py`: the row of teeth hung free, the slicer put 62 mm2 of support on the teeth and tongue. A red wedge (373 mm3) from the back lower edge of the teeth into the tongue = 0 support in the mouth, not seen from the front. LEARNT: do this on every open smile with free teeth before slicing a leaning file. The seam needs the new faces found by distance > 0.0008 mm (0.02 left white saw teeth).
+- `shift.py`: figure 24 mm forward, else it ran into the tower (tower stays behind, Y 178-232; figure Y 60-164).
+- Checks: check_ready PASS, 26 of 26 owner rules, 240 face places looked at, 0 starts in the air, fragile gate PASS, verify 1/1, print lines of the face looked at (`print_top.png`): round pupils, dots alone.
+- `scripts/owner_rules.py`: a U1 file whose name starts with "Wall" now runs through every figure rule; only the 130/150/180 size row is answered by itself.
