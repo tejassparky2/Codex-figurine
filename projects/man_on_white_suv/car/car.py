@@ -5,7 +5,7 @@ import numpy as np, manifold3d as mf, sys, time, math
 from scipy.ndimage import gaussian_filter, distance_transform_edt as edt
 from skimage.measure import marching_cubes
 K=0.1345; D='projects/man_on_white_suv/car/w/'; M=mf.Manifold; CS=mf.CrossSection; mf.set_circular_segments(72); t0=time.time()
-BACK=125.0; H=.42
+BACK=195.0; H=.45
 X=lambda x:(np.asarray(x,float)-512)*K; Z=lambda y:(1455-np.asarray(y,float))*K
 # ---- outline of the body seen from the front (left half, px)
 OUT=[(512,564),(400,565),(320,567),(290,571),(265,575),(250,583),(235,597),(225,612),(215,635),(200,672),(190,705),(180,735),(170,765),(165,785),(160,806),(152,832),(140,843),(120,857),(100,877),(85,900),(74,920),(60,946),(48,975),(39,1002),(34,1040),(31,1090),(30,1150),(32,1200),(36,1225),(42,1250),(50,1275),(62,1297),(75,1310),(90,1320),(110,1326),(150,1334),(190,1339),(240,1342),(265,1337),(290,1332),(512,1331)]
@@ -15,12 +15,14 @@ def halfw(z):                                   # half width at height z, mm
 # ---- side profile: depth of the front in the middle, by height
 PZ=np.array([12,16.5,19,24,30,36,40,44,56,66,70,72.5,74.2,76.4,78.8,81.0,83.2,85.4,86.8,89,96,104,112,114.6,116.4,118,119.2,119.9,120.2])
 PY=np.array([6.,3.6,2.,.4,0.,.4,1.4,2.2,3.2,4.4,5.2,7.,11.,18.,28.,39.,51.,62.,67.,70.,78.5,88.,97.5,101,106,113,120,127,135])
+# ---- the back (picture art/suv_car_back1.png): how far the skin lies in front of the last millimetre, by height
+QZ=np.array([12,17,24,30,34,40,45,60,76,83.5,90,112,114.4,116.4,118,119.2,119.9,120.2]); QY=np.array([5.,3.,1.,0.,0.,1.5,4.,4.5,5.,7.,9.2,17.,19.,23.,29.,36.,43.,52.])
 def bulge(q): return np.interp(q,[0,.35,.55,.7,.8,.88,.94,.98,1.0],[0,.5,1.7,4.0,7.2,11.5,16.,20.5,26.])
 xs=np.arange(-68,68+H,H); ys=np.arange(-4,BACK+6,H); zs=np.arange(8,124,H)
 W=np.maximum(halfw(zs),1e-3); P=np.interp(zs,PZ,PY)
 xx=np.abs(xs)[:,None,None]; yy=ys[None,:,None]; ww=W[None,None,:]; s=np.interp(zs,[0,34,50,66,86,92,115],[.7,.7,1,1.05,.8,.45,.45])[None,None,:]
 q=np.clip(xx/ww,0,1.2); low=np.interp(np.abs(xs),(512-np.array([p[0] for p in OUT[-9:]])[::-1])*K,(1455-np.array([p[1] for p in OUT[-9:]])[::-1])*K)[:,None,None]
-f=np.maximum(np.maximum(xx-ww,(P[None,None,:]+bulge(q)*s-yy)*.8),low-zs[None,None,:]).astype(np.float32)
+Q=np.interp(zs,QZ,QY)[None,None,:]; f=np.maximum(np.maximum(np.maximum(xx-ww,(yy-(BACK-Q-bulge(q)*s*.8))*.8),(P[None,None,:]+bulge(q)*s-yy)*.8),low-zs[None,None,:]).astype(np.float32)
 # smooth field, no steps of the grid: blur the outline functions (rounds the edges about 1.5 mm), then divide by the slope = distance to the skin
 f=gaussian_filter(np.clip(f,-9,9),2.4/H*.5); g3=np.gradient(f,H); gm=np.sqrt(sum(q*q for q in g3)); del g3; sd=f/np.maximum(gaussian_filter(gm,1.5),.35); sd=gaussian_filter(np.clip(sd,-9,9),1.2).astype(np.float32); del f,gm; print('body field',sd.shape,'%.0f s'%(time.time()-t0))
 CACHE={}
@@ -28,7 +30,7 @@ def L(h):                                        # the body grown (+) or shrunk 
     if h not in CACHE:
         g=np.pad(sd,1,constant_values=9.); v,fc,_,_=marching_cubes(g,h); v=(v-1)*H+np.array([xs[0],ys[0],zs[0]]); m=M(mf.Mesh(v.astype(np.float32),fc[:,::-1].astype(np.uint32)))
         if m.volume()<0 or m.is_empty(): m=M(mf.Mesh(v.astype(np.float32),fc.astype(np.uint32)))
-        CACHE[h]=m.simplify(.006)^M.cube((200,BACK+100,200)).translate((-100,-100,0))
+        CACHE[h]=m.simplify(.006)
     return CACHE[h]
 def poly(pts,mirror=True,grow=0.):               # px outline of the left half -> outline in mm on both sides
     c=CS([np.stack([X([p[0] for p in pts]),Z([p[1] for p in pts])],1)],mf.FillRule.NonZero)
@@ -72,11 +74,26 @@ put(y(ring(512,1016,67,47,11)+ring(512,1016,17,39,8)+ring(512,997,43,20,8),F0,F1
 put(y(poly(fogb),F0,F1),-3.,-1.5,BLACK); put(y(poly(fogs),F0,F1),-3.,-.3,SILVER); put(y(ell(115,1200,26,26),F0,F1),-3.,-.9,BLACK); put(y(ell(115,1200,20.5,20.5),F0,F1),-3.,.2,SILVER)
 pl=CS.square((224*K-2.4,110*K-2.4),True).offset(1.2,mf.JoinType.Round).translate((0,float(Z(1229)))); put(y(pl,F0,F1),-3.,1.,WHITE)
 # ---- flanks: window, door gap, wheel arch
-put(along_x([(80,89),(BACK+2,89),(BACK+2,110.5),(104.5,110.5)],25,70),-1.6,-.4,BLACK)
-put(along_x([(74.6,28),(75.3,28),(79.3,87),(78.6,87)],30,70)+along_x([(75,27.6),(BACK+2,27.6),(BACK+2,28.3),(75,28.3)],30,70),-.5,None,None)
+A2=150.; WL,WH=89,110.5
+for w in ([(80,WL),(112.5,WL),(112.5,WH),(104.5,WH)],[(116.5,WL),(150,WL),(150,WH),(116.5,WH)],[(154,WL),(177,WL),(170,WH),(154,WH)]): put(along_x(w,25,70),-1.6,-.4,BLACK)
+gr=lambda y0,z0,y1,z1,w=.75: along_x([(y0-w/2,z0-(w/2 if z0==z1 else 0)),(y1-w/2 if z0!=z1 else y1,z1-(w/2 if z0==z1 else 0)),(y1+w/2 if z0!=z1 else y1,z1+(w/2 if z0==z1 else 0)),(y0+w/2 if z0!=z1 else y0,z0+(w/2 if z0==z1 else 0))],30,70)
+for q in (gr(77,28,79,87.5),gr(114.5,28,114.5,87.5),gr(152,56,152,87.5),gr(77,28,121,28)): put(q,-.6,None,None)
+for y0 in (100,137): put(along_x([(y0,77),(y0+11,77),(y0+11,80),(y0,80)],30,70),-1.,.9,WHITE)
+put(along_x([(68,8),(130,8),(130,23),(68,23)],30,70),-1.6,-.2,BLACK)
+# ---- the back
+B0,B1=BACK-30,BACK+15
+tl=[(118,884),(185,888),(191,895),(191,1085),(130,1081),(100,1077),(84,1065),(76,1045),(75,1010),(78,970),(84,935),(92,905),(102,890)]
+rw=[(512,623),(260,626),(240,632),(230,645),(215,680),(198,735),(183,790),(178,810),(180,822),(190,829),(215,833),(512,834)]
+rb_=[(512,1203),(125,1203),(108,1210),(98,1222),(88,1242),(75,1247),(50,1245),(50,1360),(512,1360)]
+put(y(poly(rw),BACK-45,B1),-1.6,-.4,BLACK); put(y(line([(191,1085),(193,1100),(203,1115),(225,1127),(300,1130),(512,1130)],.75),B0,B1),-.6,None,None)
+pn=CS.square((514*K-6,155*K-6),True).offset(3,mf.JoinType.Round).translate((0,float(Z(1000)))); put(y(pn,B0,B1),-.6,None,None)
+put(y(poly(tl),B0,B1),-2.4,-.5,BLACK)
+for c,q in ((SILVER,[(105,900),(118,894),(180,896),(184,901),(184,952),(180,956),(95,954),(88,948),(92,925)]),(SILVER,[(92,962),(180,964),(184,969),(184,1015),(180,1019),(88,1015),(81,1005),(84,975)]),(ORANGE,[(84,1023),(180,1025),(184,1030),(184,1074),(180,1078),(120,1075),(100,1070),(86,1058),(81,1040)])): put(y(poly(q),B0,B1),-2.4,.25,c)
+put(y(poly(rb_),B0,B1),-2.2,-.2,BLACK); put(y(poly([(130,1225),(225,1224),(228,1228),(222,1258),(215,1263),(120,1263),(117,1258),(124,1230)]),B0,B1),-2.2,.2,SILVER)
+pl2=CS.square((308*K-2.4,92*K-2.4),True).offset(1.2,mf.JoinType.Round).translate((0,float(Z(1258)))); put(y(pl2,B0,B1),-2.2,.9,WHITE)
 AX,AZ,R=48.,25.,25.; tu0,tu1=(512-207)*K,(512-36)*K
 def cyl(r,u0,u1,y=AX,z=AZ): m=M.cylinder(u1-u0,r,r).rotate((0,90,0)).translate((u0,y,z)); return m+m.mirror((1,0,0))
-arch=cyl(R+2.6,tu0-1.5,90)+along_x([(AX-R-2.6,-5),(AX+R+2.6,-5),(AX+R+2.6,AZ),(AX-R-2.6,AZ)],tu0-1.5,90)
+arch=sum((cyl(R+2.6,tu0-1.5,90,a)+along_x([(a-R-2.6,-5),(a+R+2.6,-5),(a+R+2.6,AZ),(a-R-2.6,AZ)],tu0-1.5,90) for a in (AX,A2)),M())
 for q in parts: q[1]=q[1]-arch
 prof=lambda rr,w,c:[(0,0),(rr-c,0),(rr-.3*c,.3*c),(rr,c),(rr,w-c),(rr-.3*c,w-.3*c),(rr-c,w),(0,w)]
 wd=tu1-tu0; tyre=M.revolve(CS([np.array(prof(R,wd,4.2))]),120)
@@ -84,13 +101,13 @@ for q in (.27,.42,.57,.72): tyre-=M.cylinder(.9,R+1,R+1).translate((0,0,q*wd-.45
 rim=M.cylinder(1.4,16.5,16.5); sp=M.cylinder(3,16.5,16.5)-M.cylinder(3,14.6,14.6)+M.cylinder(3,4.2,4.2)
 for i in range(5): sp+=M.cube((13,3.6,3)).translate((2.5,-1.8,0)).rotate((0,0,72*i+18))
 tyre-=M.cylinder(4,16.5,16.5).translate((0,0,wd-3.)); rb=rim.translate((0,0,wd-3.)); rs=sp.translate((0,0,wd-3.)); rs=rs^M.cylinder(3-.5,16.5,16.5).translate((0,0,wd-3.)); rb=rb-rs
-def wheel(m): m=m.rotate((0,90,0)).translate((tu0,AX,AZ)); return m+m.mirror((1,0,0))
+def wheel(m): m=m.rotate((0,90,0)).translate((tu0,0,AZ)); m=m+m.mirror((1,0,0)); return m.translate((0,AX,0))+m.translate((0,A2,0))
 parts+= [[BLACK,wheel(tyre+rb)],[SILVER,wheel(rs)]]
-axle=cyl(9,tu0-6,tu0+3); parts.append([BLACK,axle-L(0.)-wheel(tyre)])
+axle=cyl(9,tu0-6,tu0+3)+cyl(9,tu0-6,tu0+3,A2); parts.append([BLACK,axle-L(0.)-wheel(tyre)])
 skid=[(195,1330),(512,1326),(512,1362),(385,1365),(375,1360),(360,1360),(345,1365),(212,1363),(200,1350)]
-parts.append([BLACK,along_y(poly(skid),7,60)-L(0.)-arch]); parts.append([BLACK,along_y(CS([np.array([(tu0+1,0),(tu1-2.5,0),(tu1-2.5,24),(tu0+1,24)])])+CS([np.array([(-tu1+2.5,0),(-tu0-1,0),(-tu0-1,24),(-tu1+2.5,24)])]),111,BACK)-L(0.)])
+parts.append([BLACK,along_y(poly(skid),7,60)-L(0.)-arch]); parts.append([BLACK,along_y(poly([(215,1330),(512,1326),(512,1342),(215,1342)]),BACK-40,BACK-5)-L(0.)-arch])
 rail=[(265,583),(272,566),(285,555),(305,549),(318,551),(325,560),(326,572),(300,590),(270,590)]
-rm=along_y(poly(rail),103,BACK); rm=rm-M.cube((200,60,60),True).translate((0,-30,30)).rotate((-50,0,0)).translate((0,103,float(Z(585)))); 
+rm=along_y(poly(rail),103,BACK-17); rm=rm-M.cube((200,60,60),True).translate((0,30,30)).rotate((50,0,0)).translate((0,BACK-17,float(Z(585)))); rm=rm-M.cube((200,60,60),True).translate((0,-30,30)).rotate((-50,0,0)).translate((0,103,float(Z(585)))); 
 for q in parts: q[1]=q[1]-rm if q[0]==WHITE else q[1]
 parts.append([BLACK,rm])
 # ---- mirrors
