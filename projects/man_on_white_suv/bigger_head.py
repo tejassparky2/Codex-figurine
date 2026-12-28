@@ -24,7 +24,7 @@ def frame(deg,dx=0.,dy=0.):
     A=np.array([[f,0,TX-px*f+dx],[0,f,TY-py*f+dy]],np.float64); r=math.radians(deg); c,s=math.cos(r),math.sin(r); R=np.array([[c,-s,PIV[0]-c*PIV[0]+s*PIV[1]],[s,c,PIV[1]-s*PIV[0]-c*PIV[1]]]); Q=R@np.vstack([A,[0,0,1]])
     H=cv2.warpAffine(g*a[...,None],Q,(1024,1536),flags=cv2.INTER_AREA if f<1 else cv2.INTER_CUBIC); al=np.clip(cv2.warpAffine(a,Q,(1024,1536),flags=cv2.INTER_AREA),0,1)[...,None]
     s2=cv2.GaussianBlur(cv2.warpAffine(a,Q+np.array([[0,0,0],[0,0,9.]]),(1024,1536)),(0,0),7)[...,None]*(np.mgrid[0:1536,0:1024][0]>470)[...,None]*0.30; base=B*(1-s2*(B.min(2,keepdims=True)<250)); return np.clip(base*(1-al)+H,0,255).astype(np.uint8)
-P=frame(0); cv2.imwrite('renders/Bobblehead-preview.png',P); cv2.imwrite('art/look_prev.jpg',np.hstack([P[130:620,250:760],frame(9)[130:620,250:760],frame(-9)[130:620,250:760]]),[1,93])
+OUT=next((x[6:] for x in sys.argv if x.startswith('--out=')),'renders/Bobblehead-preview.png'); P=frame(0); cv2.imwrite(OUT,P); cv2.imwrite('art/look_prev.jpg',np.hstack([P[130:620,250:760],frame(9)[130:620,250:760],frame(-9)[130:620,250:760]]),[1,93])
 if '--video' in sys.argv:
     p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','720x1080','-r','30','-i','-','-c:v','libx264','-pix_fmt','yuv420p','-crf','18','-movflags','+faststart','renders/Bobblehead-wobble.mp4'],stdin=subprocess.PIPE)
     for k in range(150):
