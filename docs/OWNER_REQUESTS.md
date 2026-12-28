@@ -995,3 +995,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~00:38 owner on the short car: "It's seo car not nano"; "please look for that car real photo or generate ftom chatgpt".
 - 2026-12-29 ~00:58 owner: "Please generate all 4 side from chatgpt and check for 4 four side of real car so our model matches".
 - 2026-12-29 ~01:12 owner: "Let a1 print half with colors"; "So if we want to reduce length reduce height so it will be proposnal and print time reduces"; ~01:20 60 % bigger head with Tripo, solid or wobble decided before the print; ~01:32 "It looks wrong from back".
+- 2026-12-29 ~01:45 owner: "Should the beard be visible from back? Please use only front image in chatgpt and say it to make back".
