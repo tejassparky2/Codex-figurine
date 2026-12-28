@@ -18,3 +18,4 @@ Owner 2026-12-28 14:20: "Wall one let's print y one first then couples". Real pe
 - Head: printed lines 0.67 mm in front of the Y without tape, 1.67 with 1 mm tape; 160 mm under the old plate; way in free (lower it 1 cm away from the wall, then push back). Y leans 0.45 degrees = 0.7 mm over the head's width: turn the head with it. NOT measured on the real wall: Y front 33 mm (fits up to 34.8 with 1 mm tape).
 - Swaps (4 heads): upright no plan, leaning back 15-20 degrees 4 stops / 5 swaps. Next after his OK: slice that, U1 file.
 - `quick_render.py`: new `cam=` in `shot()` = a photo's own camera, returns the picture + mask: real models straight into a room photo.
+- 2026-12-28 owner "Show me from front": `front_wall.py` -> `Front-wall.jpg`, `Front-close-ups.jpg` (real models on his flattened wall photo, local).

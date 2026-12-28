@@ -1,0 +1,14 @@
+"""front_wall.py : both wall figures (the real models, true size) on the owner's own wall seen straight from the front (photo of studio_wall/w/front6cam.py) -> renders/Front-wall.jpg + Front-close-ups.jpg (local)."""
+import sys, numpy as np, cv2; sys.path[:0] = ['scripts', 'projects/studio_wall/w', 'projects/wall_couple']; import front6cam as C, on_wall as O, quick_render as Q; from PIL import Image, ImageDraw, ImageFont
+lin = lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4); enc = lambda o: np.where(o <= .0031308, o * 12.92, 1.055 * np.clip(o, 1e-6, None) ** (1 / 2.4) - .055); a = cv2.imread('projects/studio_wall/w/s/p6x4.png'); k = a.shape[1] / 1160.
+pic = lambda p: (np.asarray(C.pr(C.q, *np.atleast_2d(p).T[:2], *([np.atleast_2d(p)[:, 2]] if np.shape(p)[-1] > 2 else []))) - [0, 220]) * k
+# the photo is flattened on the wall; the front of the Y (33 mm out) lands a little higher: move the head + Y by the same
+c0 = np.array([[8, 14], [1409, 14], [1409, 1108], [8, 1108.]]); back = cv2.getPerspectiveTransform(pic(c0).astype(np.float32), c0.astype(np.float32)); at = np.array([[O.hx - 99, O.hy - 170, 33.2]]); sh = cv2.perspectiveTransform(pic(at)[None].astype(np.float32), back)[0, 0] - at[0, :2]; print('head moved by', sh.round(1), 'mm like the Y in the photo')
+V, F, L = O.V.copy(), O.F, O.L; m = V[:, 0] < 800; V[m] += [sh[0], 0, -sh[1]]; St = Q.Studio(V, F, L, O.PAL + ['#000000'] * 22 + ['#FF00FF'], 6, sm=8192)
+def view(X0, X1, Y0, Y1, s, light=.95):
+    W, H = int((X1 - X0) * s), int((Y1 - Y0) * s); T = cv2.getPerspectiveTransform(pic(np.array([[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]], float)).astype(np.float32), np.float32([[0, 0], [W, 0], [W, H], [0, H]])); B = lin(cv2.warpPerspective(a, T, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)[..., ::-1].astype(np.float32) / 255)
+    def cam(c): A = np.array([[2 / (X1 - X0), 0, 0], [0, 0, 2 / (Y1 - Y0)], [0, 1 / 2000, 0]]); M = np.eye(4); mid = np.array([(X0 + X1) / 2, 0, -(Y0 + Y1) / 2]); M[:3, :3] = A; M[:3, 3] = A @ (np.asarray(c, float) - mid); return M, mid - np.asarray(c, float) - [0, 1500, 0]
+    i, q = St.shot(0, None, W, H, cam=cam); q = cv2.resize(cv2.erode(((q > .5) & (q < 30)).astype(np.float32), np.ones((3, 3))), (W, H), interpolation=cv2.INTER_AREA)[..., None]; i = lin(np.asarray(i).astype(np.float32) / 255); d = cv2.GaussianBlur(cv2.warpAffine(q[..., 0], np.float32([[1, 0, 10 * s], [0, 1, 9 * s]]), (W, H)), (0, 0), 7 * s)[..., None]
+    o = B * (1 - .6 * d * (1 - q)) * (1 - q) + i * q * light; return Image.fromarray((enc(o).clip(0, 1) * 255 + .5).astype(np.uint8))
+view(8, 1409, 15, 1000, 2.4).save('projects/wall_couple/renders/Front-wall.jpg', quality=92)
+A, B = view(290, 540, 340, 590, 6), view(1137, 1387, 285, 535, 6); S = Image.new('RGB', (3020, 1500), 'white'); S.paste(A, (0, 0)); S.paste(B, (1520, 0)); S.save('projects/wall_couple/renders/Front-close-ups.jpg', quality=92)
