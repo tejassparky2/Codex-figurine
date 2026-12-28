@@ -119,3 +119,15 @@ Listings only, may not hold when called: Spark Adhesives Hyderabad Rs 30 a roll 
 - Black paper (Malani) still Rs 495, 3 left, 4 Jan. Kraftix 10x8x5 mailer with logo: still OUT OF STOCK (50 = Rs 3,408.82).
 - SecureShip has no 5 ply in this size; its only small 5 ply is 4x4x12 (5 for Rs 149 + GST; solo only, would have to be cut shorter).
 - **What the 9x6x4.5 holds** (owner 2026-12-28 14:13, "which figurine it holds?"; room a side from `box_size.py`, 15 mm or more = ok): solo 13 / 15 / 18 cm (18: 17 mm at head and foot), couple 13 / 15, family of 3-4 13 / 15. NOT: solo 20, couple or family 18 / 20, round bases (coder 142 mm), couple bust (base 120 x 107 mm).
+
+## THE FOUR BOXES (owner 2026-12-25 "I want seperate for solo 13,15 and solo 18,20 / Same for couples family all"; 2026-12-28 ~14:14 "Why please read all i said about boxes on our previous conversation") = the list to give, ALWAYS all four
+My fault on 28 Dec: offered one 9x6x4.5 for everything. Prices read on the shops' pages 2026-12-28, 25 pieces each, GST in, nothing ordered by me.
+| For | Box | Where, 25 pieces | Courier (outside L x B x H / 5000) |
+|---|---|---|---|
+| Solo 13 + 15 | 8x4x4 **BLACK** (inside 19.9 x 9.8 x 9.8 cm) | upack.in/8x4x4-black-cardboard-box.html Rs 750 (+ Rs 149 delivery under Rs 1,500) | 0.44 -> **0.5 kg** |
+| Solo 18 + 20 | 10x5x5 brown | pethiyan.com Rs 274.75 + 5 % | 0.97 -> 1 kg |
+| Couple, family of 3-4, 13 + 15 | 9x6x4.5 brown | secureship.in Rs 419, delivery in | 0.95 -> 1 kg |
+| Couple, family of 3-4, 18 + 20 | 11x8x7 brown | pethiyan.com Rs 424.75 + 5 % | 2.28 -> 2.5 kg; cut 1 inch lower 1.98 -> 2 kg |
+- Brown 8x4x4 (Flipkart Rs 339): outside 21.0 x 10.8 x 11.4 cm = 0.52, just OVER 0.5 kg, so it can be billed as 1 kg. The black one has a 2.1 mm board instead of 3.2.
+- Upack 10x8x6: brown Rs 1,157, black Rs 2,085. Black 10x5x5 only as a mailer, Rs 125 each. EconoFlex is cheaper a piece but packs of 250-500.
+- `box_size.py` now counts the folded outside (2 walls in length and width, 4 in height).

@@ -4613,3 +4613,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-28 12:42 owner: has gel, needs a glue for BASES (Polyfix lid stuck, photo) -> Polyfix HV 20 g x 5; how to free the lid.
 - 2026-12-28 ~13:00 BOXES + TAPE to order: list with prices in `projects/packaging/README.md`; the owner orders himself. Glue for bases: he was told Polyfix Rapid HV 5-pack, Rs 262.35.
 - 2026-12-28 ~14:15 WALL FIGURINES: owner wants them on the U1 next; waits for his OK on 2 Tripo models (about 110 credits), `projects/studio_wall/README.md`. No open orders on the website.
+- 2026-12-28 14:36 WALL HEAD: Tripo task 898a550b-55bc-4a59-9160-f1aa9e0a3c77 running (55 cr, 1915 left); next: download GLB, model_look, colour (`projects/wall_head`). Then the couple. BOXES: four-box table in `projects/packaging/README.md` replaces the one-box answer.
