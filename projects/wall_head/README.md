@@ -12,7 +12,7 @@ Owner 2026-12-28 14:20: "Wall one let's print y one first then couples". U1. Pic
 - NEXT after his OK: slice upright / tilted (the flat back may carry all supports), fragile check, file for the U1. Then the couple for the swing (55 credits, OK given in the same message).
 
 ## Print file (owner 2026-12-28 ~14:45 "Yes do"; skin not named = my pick Matte Beige)
-`ready/r2/WallHead-U1-tilt45-READY-v1.3mf` (also in PRINT NOW): 9 h 47 by the slicer (about 9 h 15 real), 606 layers of 0.16, Matte Beige 50 g, Black 90 g, White 4 g, Red 3 g, NO stops.
+`ready/r2/WallHead-U1-tilt45-READY-v1.3mf` (also in PRINT NOW): 9 h 47 by the slicer (about 9 h 15 real), 606 layers of 0.16, skin 50 g (owner 15:1x: "i will be using apricote not matte beige" = APRICOT in the same file, nothing rebuilt), Black 90 g, White 4 g, Red 3 g, NO stops.
 | Position | Time | Supports on the face | Wide layer steps on the skin of the face |
 |---|---|---|---|
 | Upright | 10 h 14 | 669 mm2 (eyes, nose, mouth) | 1 % |
