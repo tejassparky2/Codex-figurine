@@ -14,8 +14,9 @@ def disc(c,d,h):
     r=d/2; b=C(r).extrude(B)-C(4.5).extrude(.2); b=b^mf.Manifold.cylinder(B+1,r-.25,r+B+.75,180); g=(digit(c,h)+(C(r-.5)-C(r-1.6))).extrude(G).translate((0,0,B)); return b,g
 def T(m): u=m.to_mesh(); return trimesh.Trimesh(u.vert_properties[:,:3],u.tri_verts,process=True)
 if __name__=='__main__':
+    import sys; big='--big' in sys.argv      # --big: only the four 26 mm discs (owner 2026-12-29: the big ones look good on the U1 too)
     K,A=[],[]
-    for row,(d,h) in enumerate(((26.,14.5),(23.4,12.8))):
-        for n in range(4): b,g=disc('1234'[n],d,h); k=row*4+n; t=((k%3-1)*27,(1-k//3)*27,0); K.append(T(b.translate(t))); A.append(T(g.translate(t)))
-    for n,L in(('black',K),('gold',A)): m=trimesh.util.concatenate(L); print(n,'closed',all(x.is_watertight for x in L),'bodies',sum(x.body_count for x in L),'cm3 %.2f'%(m.volume/1000),m.bounds.round(2).tolist()); np.savez(D+n+'.npz',v=m.vertices.astype(np.float64),f=m.faces.astype(np.int64),l=np.zeros(len(m.faces),int))
+    for row,(d,h) in enumerate(((26.,14.5),) if big else ((26.,14.5),(23.4,12.8))):
+        for n in range(4): b,g=disc('1234'[n],d,h); k=row*4+n; t=((k%2-.5)*29,(.5-k//2)*29,0) if big else ((k%3-1)*27,(1-k//3)*27,0); K.append(T(b.translate(t))); A.append(T(g.translate(t)))
+    for n,L in(('black',K),('gold',A)): m=trimesh.util.concatenate(L); print(n,'closed',all(x.is_watertight for x in L),'bodies',sum(x.body_count for x in L),'cm3 %.2f'%(m.volume/1000),m.bounds.round(2).tolist()); np.savez(D+n+('_big' if big else '')+'.npz',v=m.vertices.astype(np.float64),f=m.faces.astype(np.int64),l=np.zeros(len(m.faces),int))
     for c in '1234': q=digit(c,12.8); w=[t for t in np.arange(.3,1.6,.05) if q.offset(-t/2,mf.JoinType.Round,2,32).area()>0 and q.offset(-t/2,mf.JoinType.Round,2,32).offset(t/2,mf.JoinType.Round,2,32).area()>.97*q.area()]; print('digit',c,'thinnest stroke about %.2f mm'%max(w,default=0))

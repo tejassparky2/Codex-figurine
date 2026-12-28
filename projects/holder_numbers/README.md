@@ -5,3 +5,4 @@
 - `Holder-Numbers-U1-A1-8discs-A1.3mf`: A1, 21 min, Black 2.8 g + Silk Molten Gold 1.7 g, one colour change, no supports, no stops. Rules 11/11, verify PASS. 4 big = A1, 4 small = U1. Fix with thin double-sided tape.
 - `picture.py` -> `Holder-numbers-picture.jpg` (local). Printed 2026-12-28 (owner: "Numbers print done"); fit on the holders not reported yet.
 - Also proves the silica tube (46 mm) goes into the Numakers spool hole.
+- 2026-12-29 owner after printing both sizes: "the big numbers are good for u1 and a1 the small one dont look good so i will print big one only give big one 1-4" -> the 26 mm disc fits BOTH printers, the 23.4 mm one is out. `discs.py --big` -> `Holder-Numbers-Big-1-4-A1.3mf` (4 discs, 16 min, black 1.7 g + gold 1.4 g, rules 10/10).

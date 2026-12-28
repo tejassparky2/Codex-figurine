@@ -998,3 +998,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~01:45 owner: "Should the beard be visible from back? Please use only front image in chatgpt and say it to make back".
 - 2026-12-29 ~01:48 "Yes" to 55 Tripo credits for the man; ~01:54 "If bubble head was sure then what would be your plan how you would proceed"; ~02:00 "Well let's first send him 3d model after fully colored then wait for his input on wobble head then we go".
 - 2026-12-29 ~02:09 owner: "Na it's 180mm order not 150 increase both figurine and car size a little to match atlest 170mm" (white SUV order: 180 is the ordered size, never go below 170).
+- 2026-12-29 ~02:25 owner: "give me that filament number one for printers the big numbers are good for u1 and a1 the small one dont look good so i will print big one only give big one 1-4" -> `Holder-Numbers-Big-1-4-A1.3mf`.
