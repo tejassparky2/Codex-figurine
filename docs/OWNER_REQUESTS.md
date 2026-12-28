@@ -986,3 +986,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-28 ~14:45 owner on the coloured wall head (skin 1 or 2 asked): "Yes do" -> U1 file made with Matte Beige.
 - 2026-12-28 ~15:15 owner: "will it fit perfecly i will be using apricote not matte beige" -> same file, Apricot loaded as the skin; fit checked on the sign parts only, he measures wall to Y front (33 mm) before taping.
 - 2026-12-28 ~16:15 owner: "Please delete old unwanted or already printed and clear storage"; asked about three groups: "What i do with old already printed models just keep learning and how we solved made coloring not models", then "Keeps tools leaning finding improvement methods solutions" -> models deleted, every tool, note, lesson and method kept.
+- 2026-12-28 ~19:40 owner: "The wifi script failed it kept saying wifi is good even when it's not" -> real check (router / internet must answer), time limits, no freeze.
