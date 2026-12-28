@@ -992,3 +992,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-28 23:47-23:55 owner (bobblehead): "Also send me reference render for customer for bubble head we show him before the head need to be printed atlest little big for wobble head"; "Is that much big enough for wooble head? See those figurine listed has more big heads"; "Plastic spring won't work?"; "Now say me where to buy metal spring"; then the link of a printed zig-zag bobblehead spring (Printables 282561) and three Amazon pages of spring kits.
 - 2026-12-29 ~00:27 owner: "For now model the car it says same on anyways"; "Can you make car in blender or our engine rather then tripo?" -> car in our own code.
 - 2026-12-29 ~00:33 owner with a red circle on the car's flat back: "Car need to be full not half".
+- 2026-12-29 ~00:38 owner on the short car: "It's seo car not nano"; "please look for that car real photo or generate ftom chatgpt".
+- 2026-12-29 ~00:58 owner: "Please generate all 4 side from chatgpt and check for 4 four side of real car so our model matches".
