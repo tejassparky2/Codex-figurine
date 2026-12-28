@@ -4611,3 +4611,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-28 03:54 owner: "Started in purple" -> silica tube test piece printing on the A1 (1 h 28), my pick Purple (beads orange/green show on it, ~900 g, rarely used).
 - 2026-12-28 12:35 owner: "Which super glue to buy?" (Loctite 406 Rs 398 in 8 min / Sicomet Rs 294 tomorrow) -> a gel (Loctite 454 or Power Gel); 406 only if no gel comes today (0.12 mm gap fill, runs).
 - 2026-12-28 12:42 owner: has gel, needs a glue for BASES (Polyfix lid stuck, photo) -> Polyfix HV 20 g x 5; how to free the lid.
+- 2026-12-28 ~13:00 BOXES + TAPE to order: list with prices in `projects/packaging/README.md`; the owner orders himself. Glue for bases: he was told Polyfix Rapid HV 5-pack, Rs 262.35.

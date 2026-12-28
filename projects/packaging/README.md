@@ -112,3 +112,9 @@ Listings only, may not hold when called: Spark Adhesives Hyderabad Rs 30 a roll 
 - Black, 15 inch: Vibhu Packaging (Karnal) 20 m Rs 276, 100 m Rs 943 on their page, tax and delivery not shown; Flipkart JPPL / PackSmith 100 m with dispenser Rs 1,185; JPPL 10 m Rs 568 (no).
 - About 1 m a parcel (guess, not tried). It cushions less than bubble wrap round thin parts: bubble wrap first, honeycomb as the outer layers.
 - BAND = a strip cut from the Malani black roll: 10 cm wide, 61 cm long (the roll's width); goes the short way round the 9x6x4.5 box (53 cm) with 7 cm overlap: 200 bands a roll. Nothing extra to buy.
+
+## Order list, boxes + tape (owner 2026-12-28 ~13:00: "I need to buy courier box and tape they went out of stock few left and currently have no order so it's time to book better ones"), pages read that day, nothing ordered by me
+- **Boxes: 9x6x4.5 inch, secureship.in, 25 for Rs 418.95** (10 = Rs 177.45, 50 = Rs 817.95), GST and delivery in, in stock, 5-7 days, cash on delivery. Not for 18/20 cm or a wide round base (8x8x8 there: 25 for Rs 599 + GST).
+- **Tape: plain black, BlackDreams 48 mm x 40 m, 6 rolls Rs 355** (Flipkart itmef9d2bf4452c9, 4.2 of 13, Flipkart Assured, 31 Dec without a pin code set) = Rs 1.50 a metre, about 1 m a box. Next: RollWell 2 x 50 m Rs 178 (4.3 of 16). NOT the cheap "Set of 6, Black" by JPPL / PackSmith: those are Nykaa / Myntra printed tapes.
+- Black paper (Malani) still Rs 495, 3 left, 4 Jan. Kraftix 10x8x5 mailer with logo: still OUT OF STOCK (50 = Rs 3,408.82).
+- SecureShip has no 5 ply in this size; its only small 5 ply is 4x4x12 (5 for Rs 149 + GST; solo only, would have to be cut shorter).
