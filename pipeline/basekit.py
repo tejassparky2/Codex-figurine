@@ -34,7 +34,7 @@ OPENSCAD = [r"C:\Program Files\OpenSCAD\openscad.exe", r"C:\Program Files\OpenSC
             r"C:\Program Files (x86)\OpenSCAD\openscad.exe", "/usr/bin/openscad", "/usr/local/bin/openscad"]
 
 DEFAULTS = dict(
-    text=[], heart=False, flat_top=False, width_mm=None, height_mm=15.0, setback_mm=10.0, corner_r_mm=6.0,
+    text=[], heart=False, flat_top=False, width_mm=None, height_mm=15.0, front_extra_mm=0.0, setback_mm=10.0, corner_r_mm=6.0,
     top_margin_mm=4.0, pocket_depth_mm=1.0, pocket_clear_mm=0.4, raise_mm=0.85, plaque_t_mm=1.5,
     ink_height_mm=7.5, font=None, shaped_font="Nirmala UI:style=Bold", ordinal_superscript=True,
     colours=["Black", "Pure White", "Red"], width_step_mm=1.0, bed=[270.0, 270.0])
@@ -275,12 +275,13 @@ def build(fit, spec=None, log=print):
     BW = float(p["width_mm"]) if p["width_mm"] else float(np.ceil(max(need_text, need_fig) / step) * step)
     if smax[0] - smin[0] + 6 > BW:
         raise BaseError(f"figure outline {smax[0] - smin[0]:.1f} mm is wider than the base {BW:.0f} mm")
-    top_depth = (smax[1] - smin[1]) + 2 * float(p["top_margin_mm"])
+    fe = float(p.get("front_extra_mm") or 0.0)          # more base in front of the feet: a car whose nose reaches past its wheels (order with the SUV, 2026-12-29)
+    top_depth = (smax[1] - smin[1]) + 2 * float(p["top_margin_mm"]) + fe
     BD = top_depth + SB
     bed = p["bed"]
     y_top_front, y_back = -BD / 2 + SB, BD / 2
     fig_dx = -(smin[0] + smax[0]) / 2
-    fig_dy = (y_top_front + y_back) / 2 - (smin[1] + smax[1]) / 2
+    fig_dy = (y_top_front + y_back + fe) / 2 - (smin[1] + smax[1]) / 2
 
     base = m3.Manifold.batch_hull([slab(rrect(BW, BD, CR), 0, 0.01),
                                    slab(rrect(BW, top_depth, CR).translate([0, SB / 2]), Hh - 0.01, Hh)])
