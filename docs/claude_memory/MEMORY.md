@@ -45,7 +45,7 @@
 - [No hand-painting (minimum)](minimize-hand-painting.md) — design for 0 mm² hand-paint: split parts, pause swaps, re-plan tilt; paint only leftovers, with area
 - [Measure colour rounds](measure-colour-rounds.md) — leak_score + re-render circled spots before sending; circles -> corrections.json; log experiments
 - [The session does the work](fable-improves-opus-runs.md) — owner 2026-12-20/22: this session works itself on Opus 5.6, no agents; Fable only if he asks
-- [Auto-check before sending](auto-check-before-sending.md) — owner goal: no leaks out in 1-2 tries; ALWAYS scripts/colour_cleanup.py (what worked, job cleanup.json) + autocheck; fig.py gate fails without it; save what works as a shared tool
+- [Auto-check before sending](auto-check-before-sending.md) — owner goal: no leaks out in 1-2 tries; ALWAYS scripts/colour_cleanup.py + autocheck; fig.py gate fails without it
 - [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py, GMAX_ARM/LOW/UP joins where supports touch; no skin fins); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
 - [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file
 - [Push everything useful to GitHub](push-everything-to-github.md) — after EVERY step: code, findings, rules, owner decisions to branch `figurines`; NEVER models, meshes, renders, photos
@@ -58,7 +58,7 @@
 - [Never split; one piece](pause-before-split.md) — NEVER split without asking; couples/families = ONE PIECE as Tripo made it; plan by turn+tilt scan (orient_scan.py); if split, the MINIMUM (2026-12-23)
 - [Glue joints behind](glue-joints-behind.md) — split/glued models: every glue seam at the BACK, never visible from the front (owner 2026-12-06); family 70th stays as printed
 - [Bases + few-colour parts on A1, figurines on U1](bases-on-a1.md) — bases, plaques, few-colour parts = A1 project 3MF; figurines = U1, on the A1 only in a rush, fewest colour changes first (2026-12-18)
-- [Bases: smallest, then smallest box](bases-smallest.md) — owner 2026-12-11 + 2026-12-25: base never wider or deeper than the body (shoes + 3 mm at least), 15 mm tall; box from projects/packaging/box_size.py, couriers charge by box size
+- [Bases: smallest, then smallest box](bases-smallest.md) — base never wider or deeper than the body (shoes + 3 mm at least), 15 mm tall; box from projects/packaging/box_size.py
 - [Apply proven methods by default](apply-proven-methods-by-default.md) — docs/PROVEN_METHODS.md in every brief; workers apply every row unasked + report a row table; never downgrade a known fix to "just report" (owner 2026-12-08)
 - [Slice only after approval](slice-only-after-approval.md) — fix rounds = renders only; ALWAYS ASK before building a READY file; export + gate + ONE slice (check_ready) only after the owner's OK (2026-12-08)
 - [Designed objects: beautiful first](designed-objects-beautiful.md) — keychains/name boards/signs: ChatGPT flat-vector design first, then image_relief; never plain box+text (owner 2026-12-09)
@@ -80,7 +80,7 @@
 - [Simple 3-step default](simple-3-step-default.md) — owner 2026-12-14 "Yes": docs/SIMPLE_DEFAULT.md: body 1 pass, face 1 pass with fixed proven scripts, 1 render round, READY; ~3-4 h
 - [Spool = measured match to photo](spool-match-photo-measured.md) — pick spools by ΔE to the customer photo + show the table before approval; never by name (Grass Green cost a 2 h groom print, 2026-12-14)
 - [Reusable scripts first](reusable-scripts-first.md) — owner 2026-12-14: no new per-model scripts unless strong need; extend wrong_colour/auto_colour/glue_fit/pin_holes; every owner circle -> detector class
-- [Printed jobs may be deleted](keep-all-rounds-for-training.md) — owner 2026-12-23: no ML training; scripts/clean_printed.py lists, delete only after his yes; keep tools, lessons, last print files, Tripo originals
+- [Printed models may go](keep-all-rounds-for-training.md) — owner 2026-12-28: keep learning, tools, methods, solutions, not models; scripts/clean_printed.py; last print file + Tripo original stay
 - [vast.ai GPU rental](vast-ai-gpu-rental.md) — owner account, $8.33 credit (2026-12-14); stages 2/4 only, estimate + OK first, Secure Cloud for customer data, destroy after
 - [Regions + edges are the goal](regions-and-edges-are-the-goal.md) — owner 2026-12-15: colour identity/spool does not matter; colours stay in their region, clean non-jagged edges, face first (lashes, brows, hairline, teeth)
 - [Pack meshes after rounds](pack-meshes-after-rounds.md) — run scripts/npz_store.py pack on the job after every round (lossless, np.load auto-restores)
@@ -88,15 +88,15 @@
 - [Realistic couples: 6.5 heads](semi-real-couple-6-5-heads.md) — standing semi-real couples of ANY size drawn 6.5 heads tall, body slightly wider, still realistic, beside a natural version (owner 2026-12-16)
 - [Tripo COLOUR mode = first body pass](tripo-colour-mode-first-pass.md) — Segment > Custom > palette icon, 40 cr (ask first): 7 % off ours on the bust; then our edge + face tools; never parts mode for colour
 - [Own part map = first body pass](own-partmap-first-body-pass.md) — scripts/auto/partmap.py, free, 6 min, 5-7 % wrong; run first on the next order, faces stay ours; no more tuning (2026-12-17)
-- [Leak check before every print file](leak-check-every-print-file.md) — owner 2026-12-17: scripts/qa/leak_sheet.py (clay | paint, every head, above + below) on the final mesh BEFORE any print file; approved colours can still have bare edges
+- [Leak check before every print file](leak-check-every-print-file.md) — scripts/qa/leak_sheet.py (clay | paint, every head, above + below) on the final mesh BEFORE any print file
 - [Customer renders: white, 4 sides](customer-renders-white-no-files.md) — plain white + all 4 sides, never their photo background; "send 3D model" = pictures, not files (owner 2026-12-17)
-- [Open print file from website](open-print-file-from-website.md) — send/list/link a print file ONLY when finished AND owner-approved, never one still being fixed (2026-12-17); tracker in website admin; list = docs/print_files.json
-- [Quick Pixar recipe](quick-pixar-recipe.md) — OLDER (face lessons, hiding places; new default = fast-colour-method): scripts/quick_start.py + docs/QUICK_PIXAR_RECIPE.md (owner 2026-12-17: "quick and good"; first pictures in 22-37 min)
+- [Open print file from website](open-print-file-from-website.md) — send/list/link a print file ONLY when finished AND owner-approved; list = docs/print_files.json
+- [Quick Pixar recipe](quick-pixar-recipe.md) — OLDER (face lessons, hiding places): docs/QUICK_PIXAR_RECIPE.md; the default is fast-colour-method
 - ["Make print file" = the whole chain](make-print-file-means.md) — owner 2026-12-17: leak + bare-edge fixes, fragile fixes, strong to ship, our settings, support paint, checks; pictures first, file after his OK
 - [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in, never a toolhead number; his alarm app sets itself from the website at print start, re-checks from 15 min before, rings only AT the pause (owner 2026-12-19); website pause data must be right at send
 - [Upright or tilted: always report](upright-or-tilted-report.md) — owner 2026-12-18: slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; pause while he is awake (up till ~4 AM); default: full figures TILTED, busts UPRIGHT
 - [Printed lessons 2026-12-18](printed-lessons-2026-12-18.md) — bindi min 2.2 mm, hanging earrings must be fused or glued separately, support top gap 0.2 = one layer in places (0.28 + spacing 0.5 to test)
-- [Clay follows paint](clay-follows-paint.md) — owner rule 2026-12-18: paint drawn to match the art but off the clay line = smooth the leftover clay (scripts/auto/clay_smooth.py), check past both ends and the side facing the partner
+- [Clay follows paint](clay-follows-paint.md) — owner 2026-12-18: paint matches the art but is off the clay line = smooth the leftover clay (scripts/auto/clay_smooth.py), check past both ends
 - [Quick render engine](quick-render-engine.md) — pictures = scripts/quick_render.py (ours, 1-2 s), not Blender (1-3.5 min) nor Forma (200k-face limit)
 - [Tripo 2-year plan](tripo-plan-2-year.md) — Starter, 750 credits a month until ~Dec 2028 (~13 models at 55 cr; 2190 on 2026-12-18 + $20 referral), Studio + MCP, 3 at once; still ask before each spend
 - [Strong jewel, hidden](strong-jewel-hidden.md) — hanging earrings: strength only behind (a6_keel.py), never a visible block, never lean it back; front exactly like the art (owner 2026-12-18)
@@ -120,14 +120,14 @@
 - [New orders: pull from website](pull-new-orders-from-website.md) — owner 2026-12-22: scripts/pull_orders.py for size, base text and render of every new order; never ask him; flag ship date on or after the need date
 - [U1 "downloading" stuck](cloud-stuck-send-over-wifi.md) — cloud slow: restart, or copy the G-code over Wi-Fi (print=false); he starts it
 - [Opus 5.6 measured](opus-5-6-measured.md) — stricter reviewer, found 5 real bugs in our print scripts; marked spots: scripts/qa/spot_fix.py with named colours, never blind; new models: model_look.py first (docs/OPUS_5_6.md)
-- [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22 "arms not sticking": print small glued parts on their hidden side, letters flat + raised (2026-12-26); scripts/qa/first_layer.py must show a drawn brim before sending
+- [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22: print small glued parts on their hidden side, letters flat + raised; scripts/qa/first_layer.py must show a drawn brim
 - [Fast colour method](fast-colour-method.md) — DEFAULT for every new model (owner 2026-12-22 "quick and good save the method"): scripts/quick_start.py JOB + docs/FAST_COLOUR_METHOD.md; edge_finish.py is never skipped
-- [Check back + hands in Tripo first](check-back-and-hands-in-tripo.md) — owner 2026-12-23: back, arms, every hand checked in Tripo before accepting; missing = new run with FRONT + BACK pictures, never a repaired arm; glued groups get a FLAT base
+- [Check back + hands in Tripo first](check-back-and-hands-in-tripo.md) — owner 2026-12-23: check back, arms, hands in Tripo; missing = new run with FRONT + BACK pictures; glued groups get a FLAT base
 - [Teeth same as the art](teeth-same-as-art.md) — owner 2026-12-23: open smiles = single teeth traced from the approved picture (`teeth_fill.py --art`), never a plain white band; check the mouth against the picture in round 1
 - [Face against the art](face-against-art.md) — owner 2026-12-23 (dog Muffin "so many leaks ... why not catched"): every face, animals too, through scripts/qa/art_face.py against the approved picture before sending
-- [Face lines check](face-lines-check.md) — owner 2026-12-24 (8 circles, "make sure from next all get catch"): scripts/qa/face_lines.py on every face, every row looked at + answered, before pictures and files; check_ready.py --faces FAILS without it
+- [Face lines check](face-lines-check.md) — owner 2026-12-24: scripts/qa/face_lines.py on every face, every row answered, before pictures and files; check_ready.py --faces FAILS without it
 - [Ankles: parcel strength](ankles-parcel-strength.md) — owner 2026-12-24 (kurta boy arrived with a leg off): ship_strength.py >= 120 g on every standing figure (in check_ready), else strong_ankles.py; foam holds body + head
-- [U1 loads the new spool late](u1-runout-recovers-itself.md) — after a swap the "runout" message at the FIRST use of that head is the printer loading the new spool (~95 s, by itself); say the layer + time beforehand, never "push it clean"
+- [U1 loads the new spool late](u1-runout-recovers-itself.md) — "runout" at the FIRST use after a swap = the printer loading the new spool (~95 s, by itself); tell the layer + time beforehand
 - [Printed connectors](printed-connectors.md) — owner 2026-12-24: connector printed ON the glued piece + slot in the other part; never loose keys or filament bits
 - [PC Wi-Fi card drops](pc-wifi-card-drops.md) — "printer not reached" is often the PC: its Wi-Fi card crashes and vanishes until power is cut (hibernate `shutdown /h` or LAN cable); the prints go on (2026-12-25)
 - [Boxes: tight fit](boxes-tight-fit.md) — owner 2026-12-26: figurine + 3-5 cm in all for bubble wrap; 13/15 cm solo 8x4x4, couple/family 9x6x4.5 inch; box_size.py; secureship.in from 10 pieces
