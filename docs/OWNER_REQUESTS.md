@@ -1003,3 +1003,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~02:38 owner: "Make round base or base which fits this figurine well"; ~02:40 "And he seems sitting in very edge"; ~02:43 "why gave 2 set of 1-4 already 1 have 1 set of before right".
 - 2026-12-29 ~02:42 owner: "Well see how we can reduce print time with split or anything for both printers" (SUV order).
 - 2026-12-29 ~03:03 owner: "Well don't change infill and will normal support gives good support and it gets removed easily? And even with split it want all to fit perfectly and glue like peoples do multi color 3d printing in multiple parts in makerworld no ams ones".
+- 2026-12-29 ~03:45 owner (photos of the silica tube in the spool): "The inner is more hallow", then "Well let's not make that big and keep in that hole let's keep just next to it" -> tube unchanged, lies beside the spools.
