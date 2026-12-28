@@ -32,6 +32,10 @@ void main(){ ivec2 b=ivec2(gl_FragCoord.xy)*ss; vec3 s=vec3(0); for(int j=0;j<ss
   else { int l=int(a.w+.5)-1; vec3 c=pal[l]; float e=k.x*(1+.10*(1-k.x)); if(l==gold) s+=enc(c*(e*.62+k.z*.55)+vec3(1,.93,.7)*k.y*.30); else s+=enc(c*e+vec3(.030)*k.z+vec3(.035)*k.y); } }
  o=vec4(s/float(ss*ss),1); }"""
 
+def whiten():                                    # plain white behind the figurine, only its own soft shadow stays
+    g = globals()
+    for k, x in list(g.items()):
+        if isinstance(x, str) and "vec3(mix(.80,.985,smoothstep(0.,.45,y)))" in x: g[k] = x.replace("vec3(mix(.80,.985,smoothstep(0.,.45,y)))", "vec3(1.)")
 def lin(h): x = np.array([int(h.strip().lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]); return np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055)**2.4)
 def look(eye, d, up=(0, 0, 1)):
     s = np.cross(d, up); s /= np.linalg.norm(s); u = np.cross(s, d); m = np.eye(4); m[0, :3], m[1, :3], m[2, :3] = s, u, -d; m[:3, 3] = -m[:3, :3] @ eye; return m
@@ -93,7 +97,8 @@ def load(paths, gold=6):
     return np.vstack(V), np.vstack(F), np.concatenate(L)
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("out"); a.add_argument("mesh", nargs="+"); a.add_argument("--pal", required=True); a.add_argument("--shot", action="append"); a.add_argument("--size", default="1600x2000"); a.add_argument("--gold", type=int, default=6); a.add_argument("--clay", action="store_true"); a.add_argument("--fast", action="store_true"); a = a.parse_args()
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("out"); a.add_argument("mesh", nargs="+"); a.add_argument("--pal", required=True); a.add_argument("--shot", action="append"); a.add_argument("--size", default="1600x2000"); a.add_argument("--gold", type=int, default=6); a.add_argument("--clay", action="store_true"); a.add_argument("--fast", action="store_true"); a.add_argument("--white", action="store_true", help="plain white background (customer pictures, owner 2026-12-17)"); a = a.parse_args()
+    if a.white: whiten()
     t = time.time(); V, F, L = load(a.mesh, a.gold); W, H = map(int, a.size.split("x")); pal = ["#C9C9C6"] * 32 if a.clay else palette(a.pal); S = Studio(V, F, L, pal, -1 if a.clay else a.gold); print(f"{len(F)} faces, {S.gpu}, loaded in {time.time()-t:.1f} s")
     if a.shot:
         for q in a.shot:
