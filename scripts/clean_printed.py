@@ -4,7 +4,7 @@ Goes: working meshes, packed meshes, slices, old print files.   Stays: scripts, 
 import argparse, collections, json, os, re, sys, time
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]; os.chdir(R)
-PRINTED = "martial_girl_kick beach_couple_wave saint_serpent_throne birthday_dad_three_men couple_bust_glasses_saree couple_green_saree kurta_boy_pixar pet_kylo_poodle anime_elf_staff football_dad_son seated_sweatshirt_mala teal_shirt_bust white_tee_jeans family_70th_birthday camera_man_150 couple_army_doctor couple_gown_sherwani family_portrait_compare krishna".split()
+PRINTED = "martial_girl_kick beach_couple_wave saint_serpent_throne birthday_dad_three_men couple_bust_glasses_saree couple_green_saree pet_kylo_poodle anime_elf_staff football_dad_son seated_sweatshirt_mala teal_shirt_bust white_tee_jeans family_70th_birthday camera_man_150 couple_army_doctor couple_gown_sherwani family_portrait_compare krishna scarf_lady_labrador family_four_heart couple_hug_brown_blue coder_six_arms_order55 saint_naga_order52 krishna_flute_seated clock_aeternum_quote".split()
 HEAVY = {".npz", ".npy", ".gcode", ".3mf", ".stl", ".obj", ".ply", ".blend", ".blend1", ".model", ".bak", ".pack", ".pkl", ".bin", ".zip"}
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("--jobs"); ap.add_argument("--delete"); ap.add_argument("--yes", action="store_true"); a = ap.parse_args()
 norm = lambda s: re.sub(r"/+", "/", str(s).replace("\\", "/")); store = Path("projects/.npzstore")
@@ -42,13 +42,16 @@ files, keep, per = [], collections.Counter(), {}
 for j in jobs:
     d = Path("projects") / j; S = collections.Counter()
     if not d.is_dir(): continue
+    ver, newest = {}, set()                                        # the newest version of every piece stays, printed or not (2026-12-28: lady v10 and his own painted coder file were on the list)
+    for p in d.rglob("*READY*.3mf"): m = re.match(r"(.*READY)-v(\d+)", p.name); k = m.group(1) if m else p.name; ver[k] = max(ver.get(k, (0, 0, "")), (int(m.group(2)) if m else 0, p.stat().st_mtime, norm(p)))
+    newest = {x[2] for x in ver.values()}
     for p in d.rglob("*"):
         if not p.is_file(): continue
         n = norm(p); s = p.stat().st_size; packed = n.endswith(".packed.json"); ext = p.suffix.lower()
         if not packed and ext not in HEAVY: S["stay"] += s; continue
         base = n[:-len(".packed.json")] if packed else n
         if n in listed or base in ref or any(base.startswith(r + "/") for r in ref if r.count("/") >= 3 and not Path(r).suffix and Path(r).is_dir()): keep["named by a tool or the print list"] += s; S["stay"] += s; continue
-        if ext == ".3mf" and (p.parent.name.startswith("print_ready") or (s < 6e6 and (p.name.endswith("-A1.3mf") or "READY" in p.name.upper())) or "owner_painted" in n): keep["last print files"] += s; S["stay"] += s; continue     # small glued parts and bases too (2026-12-23: 69 of them were still on the first list)
+        if ext == ".3mf" and (p.parent.name.startswith("print_ready") or (s < 6e6 and (p.name.endswith("-A1.3mf") or "READY" in p.name.upper())) or "owner_painted" in n.lower().replace("-", "_") or n in newest): keep["last print files"] += s; S["stay"] += s; continue     # small glued parts and bases too (2026-12-23: 69 of them were still on the first list)
         files.append({"p": n, "s": s}); S["go"] += s
         if packed: S["packed"] += 1
     per[j] = S
