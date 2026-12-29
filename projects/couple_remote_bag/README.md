@@ -84,3 +84,4 @@
   - STILL OPEN: the spring lock + pull test (steps 3-7).
 - 30 Dec ~00:30: spring glued on the spare holder with activator; owner photo from above: "Now this glues there?" -> NO, test piece: pull test first, no gluing into the block. From above the lock cannot be judged, side photo asked.
   - ORDER FOR THE REAL ONE (`heads/where_goes.py` -> `renders/Where-it-goes-later.jpg`): 1 spring + disc into the NECK first (the seat lies 5 mm deep in the neck: the disc is pressed down with a pencil end through the open spring), 2 holder + disc on the other end (open from the side), 3 holder into the head, 4 neck into the body.
+- 30 Dec ~00:40 owner photo: one spring and one disc LOOSE beside the block, "Pull the spring ?". Not clear: a new set, or the glued one came off. Asked him; picture `renders/Test-pull-by-hand.jpg` (`heads/pull_pic.py`): pull the glued one 5 times to ~4 cm. If it came off = lock design fails, change it before any head is printed.
