@@ -1024,3 +1024,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~21:20 owner: "Send new reference render" (order 61).
 - 2026-12-29 ~21:50 owner (order 61): "Let's print lips in red or pink with real filament colors give both renders to show"; "For numakers red you have hex code right" -> yes, Nuclear Red #BB1E10.
 - 2026-12-29 ~22:15 owner (order 61): "He chooses red" -> lips red, same red spool as the dress.
+- 2026-12-29 ~23:15 owner sent a reel (3D Printing Bali, large multi-part anime figure, PLA, one colour per part): "How it fits perfectly? Will it hold they don't glue?" -> answer: designed split at clothing edges, deep sockets, plugs that are not round (only one way in), friction. No glue is shown. Good on a shelf, not trusted in a parcel: ours = same deep shaped sockets AND super glue.
