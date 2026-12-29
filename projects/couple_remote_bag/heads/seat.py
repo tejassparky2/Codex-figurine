@@ -12,7 +12,12 @@ GO, GI, DEEP, FREE, RECESS, NECK, POCK, GAP, PLUG, PD = 10.0, 7.6, 3.5, 15.0, 11
 cyl = lambda d, h, z=0, d2=None: M.cylinder(h, d / 2, (d if d2 is None else d2) / 2).translate((0, 0, z))
 
 
-def groove(z, up):                                     # ring groove opening at z, small lead-in
+def groove(z, up):                                     # ring groove opening at z, small lead-in; its bottom 1.1 mm is wider than its mouth (10.8 / 6.8): glue and melted plastic set there like a foot, the spring cannot be pulled out
+    b = z + DEEP - 1.1 if up else z - DEEP; f = cyl(GO + .8, 1.1, b) - cyl(GI - .8, 3, b - 1)
+    return f + _ring(z, up)
+
+
+def _ring(z, up):
     if up: return cyl(GO, DEEP, z - .01) - cyl(GI, DEEP + 1, z - .5) + (cyl(GO + .8, .4, z - .01, GO) - cyl(GI, .6, z - .1))
     return cyl(GO, DEEP + .01, z - DEEP) - cyl(GI, DEEP + 1, z - DEEP - .5) + (cyl(GO, .41, z - .4, GO + .8) - cyl(GI, .6, z - .5))
 
@@ -35,7 +40,7 @@ def collar(x, y, zt, sink):                            # thin black ring inside 
     c = zt + FREE; k = (POCK - PD - 2 * GAP) / 2; z = zt + sink - .8; return (cyl(19.2, c - k - z, z) - cyl(16.8, 40, z - 5)).translate((x, y, 0))
 
 
-FOOT = {'w': (70.0, 8.0, -1.5), 'm': (84.0, 10.0, -1.0)}        # shoulder height, stem diameter, stem moved to the front (fits only one way round); 4.2 mm cone, 5 mm stem
+FOOT = {'w': (70.0, 8.0, -1.5), 'm': (84.0, 12.0, -.7)}        # shoulder height, stem diameter, stem moved to the front (fits only one way round); 4.2 mm cone, 5 mm stem
 
 
 def neck_shape(k, g=0., up=0.):                        # g = gap for the hole in the body
