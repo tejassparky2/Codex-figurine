@@ -4650,3 +4650,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 29 Dec ~20:55 order 61: spring holders on both sides (plug + separate neck), springs invisible from all sides, picture sent. OPEN: 50 % infill for his head? A1 file for the 4 holder parts first?
 - 29 Dec ~21:25 order 61: `Wobble-Holders-A1.3mf` sent (62 min, Apricot): real necks + plugs + fit block. WAIT for his result (fit, pull, wobble), then heads and bodies for the U1; his head 50 % infill.
 - 29 Dec ~22:00 order 61: spring measured from his photos + label: 9.5 mm wide, 21.3 long, wire about 0.55; heads rebuilt for 14.3 mm free length; the A1 holder file stays valid.
+- 29 Dec ~22:40 order 61: spring LOCK DISC (heat did not hold), `Wobble-Holders-v3-A1.3mf` sent, old one withdrawn; shoes flat, her ankles strong. NEXT: his pull test, then heads + bodies files for the U1.

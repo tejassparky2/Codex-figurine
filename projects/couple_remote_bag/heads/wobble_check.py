@@ -1,10 +1,10 @@
 """wobble_check.py : will the heads wobble like the test head the owner liked ("It's wobbles good", 29 Dec 2026), how far do they lean before they touch, and what force pulls on the spring in a parcel.
-Spring 9.5 mm wide, 14.3 mm free, 3 free coils; bending AND sideways give (Timoshenko beam of the coil), gravity pulls on both.  Two motions: slow sway and fast nod."""
+Spring 9.5 mm wide, 18.3 mm free above the lock discs, 3.8 free coils; bending AND sideways give (Timoshenko beam of the coil), gravity pulls on both.  Two motions: slow sway and fast nod."""
 import sys; sys.path[:0] = ['projects/couple_remote_bag/heads']
 import numpy as np, trimesh, math, manifold3d as mf, seat
 from scipy.linalg import eigh
 W, FILL, RHO = 1.15, float(sys.argv[1]) if len(sys.argv) > 1 else .10, 1.24e-6                                         # wall mm, infill, kg/mm3
-E, G, L, D0 = 206e9, 79e9, .0143, 9.5e-3; N = 14.3 / 4.8     # his photos beside the tape, 29 Dec 21:50: 9.5 mm wide, 21.3 long, one ring every 4.8 mm, wire 0.55 +- 0.05                                                    # SI
+E, G, L, D0 = 206e9, 79e9, .0183, 9.5e-3; N = 18.3 / 4.8     # his photos beside the tape, 29 Dec 21:50: 9.5 mm wide, 21.3 long, one ring every 4.8 mm, wire 0.55 +- 0.05                                                    # SI
 def spring(d):
     D = D0 - d; I = math.pi * d**4 / 64; EI = 2 * E * I * L / (math.pi * N * D * (1 + E / (2 * G))); GA = 8 * E * I * L / (math.pi * N * D**3); C = np.array([[L**3 / 3 / EI + L / GA, L * L / 2 / EI], [L * L / 2 / EI, L / EI]]); return np.linalg.inv(C)
 def body(ms):

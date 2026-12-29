@@ -280,8 +280,8 @@
    "id": "wobble-spring",
    "on": "any",
    "date": "2026-12-29",
-   "words": "And make sure the spring goes in perfectly and it wobbles and it won't come out",
-   "rule": "Wobble heads only (others: answer 'no spring'): spring groove 10.0 / 7.6 mm printed lying up, measured in the G-code; head as slow as the liked test head (about 7-9 wobbles a second); leans 8 degrees or more before touching anything; both spring ends pressed in warm + super glue",
+   "words": "And make sure the spring goes in perfectly and it wobbles and it won't come out | The previous one didn't hold correctly through i heated spring and put in it",
+   "rule": "Wobble heads only (others: answer 'no spring'): the last ring of the spring is LOCKED under a glued plastic disc, never held by heat or by glue on the wire alone; track 7.8 - 10.2 mm measured in the G-code; about 7-9 wobbles a second like the test head; leans 8 degrees or more before touching anything",
    "check": "look"
   }
  ]

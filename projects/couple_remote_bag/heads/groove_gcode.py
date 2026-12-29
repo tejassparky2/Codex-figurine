@@ -17,4 +17,4 @@ for l in t:
 def rings(cx, cy, h):
     k = min(S, key=lambda q: abs(q - h)); A = np.array(S[k]); r = np.hypot(A[:, 0] - cx, A[:, 1] - cy); m = r < 7.2; r, ww = r[m], A[m, 2]; pin = r[r < 4.35]; out = r[(r > 4.35)]; wi, wo = ww[r < 4.35], ww[r > 4.35]; i, o = pin.argmax(), out.argmin(); return 2 * (pin[i] + wi[i] / 2), 2 * (out[o] - wo[o] / 2), 2 * (out.max() + wo[out.argmax()] / 2)
 for n, (cx, cy, h) in W.items():
-    a, b = rings(cx, cy, h - 1.4), rings(cx, cy, h - 3.0); print(f'{n}: mouth {a[0]:.2f} - {a[1]:.2f} mm (wanted 7.60 - 10.00) | foot {b[0]:.2f} - {b[1]:.2f} (6.80 - 10.80) | outside {a[2]:.2f}')
+    a = rings(cx, cy, h - .3); print(f'{n}: track for the last ring {a[0]:.2f} - {a[1]:.2f} mm (wanted 7.80 - 10.20, spring 8.4 - 9.5) | outside {a[2]:.2f}')
