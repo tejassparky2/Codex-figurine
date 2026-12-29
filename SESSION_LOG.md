@@ -4658,3 +4658,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 29 Dec ~21:51 order 61: holder parts printed. Test steps sent (dry fit, lock on the spare plug, 500 ml bottle). WAIT: result, then the heads file.
 - 29 Dec ~22:00 order 61: dry fit good, only the head holder loose (short, needs glue); hole in both heads 0.15 mm now, all checks again fine. WAIT: spring lock + pull test.
 - 29 Dec ~22:30 order 61: spring lock passed ("Stays"); HEADS file for the U1 sent (4 h 19, no stop). NEXT: bodies file (owner yes + red spool), base A1. Ship by 5 Jan.
+- 29 Dec ~22:50 order 61: spare holders + discs for the A1 sent (12 min). WAIT: owner on the bodies file + red spool, customer OK on the whole look.
