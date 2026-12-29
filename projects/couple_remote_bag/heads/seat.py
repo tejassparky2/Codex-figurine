@@ -44,7 +44,7 @@ def collar(x, y, zt, sink):                            # thin black ring inside 
     c = zt + FREE; k = (POCK - PD - 2 * GAP) / 2; z = zt + sink - .8; return (cyl(19.2, c - k - z, z) - cyl(16.8, 40, z - 5)).translate((x, y, 0))
 
 
-FOOT = {'w': (70.0, 8.0, -1.5), 'm': (84.0, 12.0, -.7)}        # shoulder height, stem diameter, stem moved to the front (fits only one way round); 4.2 mm cone, 5 mm stem
+FOOT = {'w': (70.0, 9.5, -1.5), 'm': (84.0, 12.0, -.7)}        # shoulder height, stem diameter, stem moved to the front (fits only one way round); 4.2 mm cone, 5 mm stem
 
 
 def neck_shape(k, g=0., up=0.):                        # g = gap for the hole in the body
