@@ -1016,3 +1016,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~19:20 owner: "Send before and after"; "Stay with current pupil and look for any colors leaks in all angles"; "And make sure the spring goes in perfectly and it wobbles and it won't come out".
 - 2026-12-29 ~20:40 owner: "Would be make holder for spring on both side glue spring to it then glue that to part to head or which is better?" -> holders on both sides, built.
 - 2026-12-29 ~21:15 owner: "Do which is better and has high success rate use deep intelligent do deep research" (spring holders, infill of his head) -> holders tested first on the A1, his head 50 % infill.
+- 2026-12-29 ~21:50 owner: "How can I measure extact spring size for you", then 5 photos with the tape.
