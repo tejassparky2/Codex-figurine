@@ -1023,3 +1023,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~20:40 owner sent the customer chat of order 61: "This looks very off", "The girl looks nothing like the pictures".
 - 2026-12-29 ~21:20 owner: "Send new reference render" (order 61).
 - 2026-12-29 ~21:50 owner (order 61): "Let's print lips in red or pink with real filament colors give both renders to show"; "For numakers red you have hex code right" -> yes, Nuclear Red #BB1E10.
+- 2026-12-29 ~22:15 owner (order 61): "He chooses red" -> lips red, same red spool as the dress.

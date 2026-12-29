@@ -3,7 +3,7 @@ import sys; sys.path[:0]=['scripts','projects/couple_remote_bag/heads']
 import numpy as np, quick_render as Q, pics, scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components
 from PIL import Image
-LIP=sys.argv[1] if len(sys.argv)>1 else '#8D4931'; TAG=sys.argv[2] if len(sys.argv)>2 else 'new'; pics.pal=['#E6BAA8','#0E0E10','#FFFFFF','#01387B','#BB1E10',LIP,'#B9BDC4']; O='projects/couple_remote_bag/renders/'; B='projects/couple_remote_bag/base/w/'
+LIP=sys.argv[1] if len(sys.argv)>1 else '#BB1E10'; TAG=sys.argv[2] if len(sys.argv)>2 else 'new'; pics.pal=['#E6BAA8','#0E0E10','#FFFFFF','#01387B','#BB1E10',LIP,'#B9BDC4']; O='projects/couple_remote_bag/renders/'; B='projects/couple_remote_bag/base/w/'
 P=[]
 for k in 'wm':
     x,y,zt=pics.S[k]; h=pics.L(k+'_head')
