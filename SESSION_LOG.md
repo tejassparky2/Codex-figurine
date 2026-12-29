@@ -4660,3 +4660,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 29 Dec ~22:30 order 61: spring lock passed ("Stays"); HEADS file for the U1 sent (4 h 19, no stop). NEXT: bodies file (owner yes + red spool), base A1. Ship by 5 Jan.
 - 29 Dec ~22:50 order 61: spare holders + discs for the A1 sent (12 min). WAIT: owner on the bodies file + red spool, customer OK on the whole look.
 - 29 Dec ~22:50 order 61: BODIES file for the U1 sent (10 h 27, one stop at 6 h 44 blue -> black). NEXT: base A1 with the two text lines, box. Owner also sent a Google Vids clip (AI selfie ad): waiting what it is for.
+- 29 Dec ~23:20 order 61: base file for the A1 sent (55 min). All four files of the order are out. WAIT: his prints; then gluing help, box (heads must not swing in the parcel), ship by 5 Jan.
