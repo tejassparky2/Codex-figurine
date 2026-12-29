@@ -5,7 +5,7 @@ src,out=sys.argv[1:3]; top=float(sys.argv[3]) if len(sys.argv)>3 else 832
 im=cv2.imread(src); h,w=im.shape[:2]; k=w/683; g=im.min(2).astype(int); c=im.max(2).astype(int)-g
 def parts(m,a):
     n,L,S,_=cv2.connectedComponentsWithStats(m.astype('u1')); return np.isin(L,[i for i in range(1,n) if S[i,4]>a*k*k])
-bg=parts(cv2.morphologyEx(((g>247)&(c<8)).astype('u1'),cv2.MORPH_OPEN,np.ones((3,3),'u1')),144)
+bg=parts(cv2.morphologyEx(((g>247)&(c<8)).astype('u1'),cv2.MORPH_OPEN,np.ones((3,3),'u1')),40)
 # JPEG halo: neutral near-white joined to the background within 3 px (the shirt and shoes are warmer / darker)
 for _ in range(int(5*k)):
     bg|=(cv2.dilate(bg.astype('u1'),np.ones((3,3),'u1'))>0)&(g>234)&(c<9)
