@@ -4653,3 +4653,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 29 Dec ~22:40 order 61: spring LOCK DISC (heat did not hold), `Wobble-Holders-v3-A1.3mf` sent, old one withdrawn; shoes flat, her ankles strong. NEXT: his pull test, then heads + bodies files for the U1.
 - 29 Dec ~21:15 order 61: customer rejected the look of the woman. New softer face `color_r1/work/h2.npz` + pictures with / without lip colour sent to the owner. WAIT: his choice, then the customer OK. No head or body print file before that.
 - 29 Dec ~21:40 order 61: new reference render sent (front + sides, new face with lip colour, base with text). WAIT: customer OK. Open before the head file: her lean 7 deg -> 8.
+- 29 Dec ~22:05 order 61: red-lips and pink-lips pictures sent (`heads/reference.py HEX TAG`). Real pink spool measured: #E08391. WAIT: red or pink + customer OK.

@@ -3,7 +3,7 @@ import sys; sys.path[:0]=['scripts','projects/couple_remote_bag/heads']
 import numpy as np, quick_render as Q, pics, scipy.sparse as sp
 from scipy.sparse.csgraph import connected_components
 from PIL import Image
-LIP='#8D4931'; pics.pal=['#E6BAA8','#0E0E10','#FFFFFF','#01387B','#BB1D11',LIP,'#B9BDC4']; O='projects/couple_remote_bag/renders/'; B='projects/couple_remote_bag/base/w/'
+LIP=sys.argv[1] if len(sys.argv)>1 else '#8D4931'; TAG=sys.argv[2] if len(sys.argv)>2 else 'new'; pics.pal=['#E6BAA8','#0E0E10','#FFFFFF','#01387B','#BB1E10',LIP,'#B9BDC4']; O='projects/couple_remote_bag/renders/'; B='projects/couple_remote_bag/base/w/'
 P=[]
 for k in 'wm':
     x,y,zt=pics.S[k]; h=pics.L(k+'_head')
@@ -13,5 +13,9 @@ for k in 'wm':
 def nosole(M): v,f,l=M; k=v[f][:,:,2].max(1)>.36; return v,f[k],l[k]                    # the flat soles stand on the base: not drawn, else their edge looks frayed
 P=[nosole(q) for q in P]
 for n in ('base_black','base_white'): z=np.load(B+n+'.npz'); f=z['f']; P.append((z['v'][f].reshape(-1,3),np.arange(3*len(f)).reshape(-1,3),z['l'].astype(int)))      # every face its own corners: crisp letters
-s=pics.studio(pics.join(P)); s.shot(0,None,1800,2300,margin=.03,elev=6).save(O+'Reference-new-front.jpg',quality=95)
-W,H=900,1150; o=Image.new('RGB',(3*W,H),'white'); [o.paste(s.shot(y,None,W,H,margin=.03,elev=6),(i*W,0)) for i,y in enumerate((35,-35,180))]; o.save(O+'Reference-new-sides.jpg',quality=94); print(o.size)
+s=pics.studio(pics.join(P)); full=s.shot(0,None,1800,2300,margin=.03,elev=6)
+if TAG!='new':                                          # one picture for the customer: the couple and her face big
+    face=s.shot(0,(-40,0,-21,-2,62,117),1500,2060,margin=.03,elev=4); a=np.asarray(full).astype(float); g=np.clip((1800-np.arange(1800))/160,0,1)[None,:,None]; full=Image.fromarray((255-(255-a)*g).astype('u1'))      # soft right edge, no line between the two pictures
+    o=Image.new('RGB',(3360,2300),'white'); o.paste(full,(0,0)); o.paste(face,(1830,120)); o.save(O+f'Couple-{TAG}.jpg',quality=95); print(o.size); sys.exit()
+full.save(O+f'Reference-{TAG}-front.jpg',quality=95)
+W,H=900,1150; o=Image.new('RGB',(3*W,H),'white'); [o.paste(s.shot(y,None,W,H,margin=.03,elev=6),(i*W,0)) for i,y in enumerate((35,-35,180))]; o.save(O+f'Reference-{TAG}-sides.jpg',quality=94); print(o.size)
