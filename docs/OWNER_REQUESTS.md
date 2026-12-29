@@ -1045,4 +1045,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~23:59 owner: "dont move in head file because its already printing" -> heads file untouched.
 - 2026-12-30 ~00:08 owner: "What was height of previous base?" / "Make little smaller" -> order 61 base v3, 104 x 40 x 20 mm.
 - 2026-12-30 ~03:32 owner: "Give next u1 and a1 print" -> U1 bodies v2, A1 spare spring holders (order 61).
-- 2026-12-30 ~03:40 owner: "spring holder spare you already gave and printed" -> marked printed; A1 has nothing waiting.
+- 2026-12-30 03:34 owner: "spring holder spare you already gave and printed" -> marked printed; A1 has nothing waiting.
