@@ -6,7 +6,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "qa")]
 import npz_store, quick_render as Q, review_crops as RC  # noqa: F401,E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
-ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("mesh"); ap.add_argument("out"); ap.add_argument("--pal", required=True); ap.add_argument("--art"); ap.add_argument("--face", action="append", default=[]); ap.add_argument("--sides", default="Front,Left side,Back,Right side"); a = ap.parse_args()
+ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("mesh"); ap.add_argument("out"); ap.add_argument("--pal", required=True); ap.add_argument("--art"); ap.add_argument("--face", action="append", default=[]); ap.add_argument("--sides", default="Front,Left side,Back,Right side"); ap.add_argument("--shine", type=float, default=1.); a = ap.parse_args(); Q.shine(a.shine)
 z = np.load(a.mesh); n, h = RC.hexes(a.pal); S = Q.Studio(z["v"].astype("f4"), z["f"].astype("i8"), z["l"].astype(int), h, n.index("gold") if "gold" in n else -1); f = ImageFont.truetype("arial.ttf", 34)
 
 
