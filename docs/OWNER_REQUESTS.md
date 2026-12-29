@@ -1046,3 +1046,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~00:08 owner: "What was height of previous base?" / "Make little smaller" -> order 61 base v3, 104 x 40 x 20 mm.
 - 2026-12-30 ~03:32 owner: "Give next u1 and a1 print" -> U1 bodies v2, A1 spare spring holders (order 61).
 - 2026-12-30 03:34 owner: "spring holder spare you already gave and printed" -> marked printed; A1 has nothing waiting.
+- 2026-12-30 03:47 owner: "colors to change for body after head"; 04:12 "stRTED NOW WHEN SWAP" -> Black out, Royal Blue in; swap ~10:55 AM, end ~2:45 PM.
