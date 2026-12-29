@@ -17,7 +17,7 @@ def near(m):
     q = np.floor((c[m] - lo) / R).astype(int); q = q[((q >= 0) & (q < [nx, ny, nz])).all(1)]; g = np.ones(W.shape, bool); g[q[:, 2], q[:, 1], q[:, 0]] = False; return edt(g).astype(np.float32) * R
 dH, dO = near(hair), near(~hair); cls = dH < dO
 ok = np.isfinite(jun[:, 0]) & (zs > 51.2) & (zs < 75.5); J = np.stack([np.interp(zs, zs[ok], median_filter(jun[ok, k], 9)) for k in range(4)], 1); J = gaussian_filter1d(J, 2, axis=0)
-yb = np.interp(zs, [50, 51.5, 54, 58, 62, 66, 68, 70, 72, 74, 75.2], [12.3, 11.2, 8.8, 5.6, 5.5, 7.4, 9.0, 10.0, 10.3, 10.1, 9.2]); B = np.zeros(W.shape, bool)
+yb = np.interp(zs, [50, 51.5, 54, 58, 62, 66, 68, 70, 72, 74, 75.2], [12.3, 11.4, 9.2, 6.6, 6.7, 8.0, 9.2, 10.0, 10.3, 10.1, 9.2]); B = np.zeros(W.shape, bool)
 for i, h in enumerate(zs):
     xl, yl, xr, yr = J[i]; out = ~cls[i]
     if h < 51.2: B[i] = out | (YY < yb[i]); continue

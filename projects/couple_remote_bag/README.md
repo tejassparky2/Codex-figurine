@@ -63,3 +63,4 @@
   - Plan for the U1: heads plate = 3 colours (skin, black, white), no stop; bodies plate = 5 colours, ONE stop (blue -> black at about 62-64 mm).
 - 29 Dec evening owner (circle on the lock disc picture): "So the plastic stays above holds spring and glues to platic? It seems good" -> yes, lock disc design OK by the owner; not printed yet.
 - 29 Dec evening owner: "Give file" (sent), "Off the brim" -> `heads/a1/Wobble-Holders-v3-no-brim-A1.3mf`: no brim, her neck stem 8 -> 9.5 mm (more grip on the plate), parts closer together, walls at 80 mm/s; 59 min, 13 g, rules PASS. The file with brim is in old/ (its thinner neck stem no longer matches her body). Her body is rebuilt with the wider hole.
+- Her body rebuilt for the 9.5 mm neck stem: wall round the hole 2 mm or more (was 0.7 behind). OPEN before the print file: back-left lean is 7 degrees, rule wants 8 -> widen the air behind her hair (`gap` 4.8 -> 5.4 in cut_woman.py) and test again.
