@@ -1030,3 +1030,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~00:05 owner (photos of the dry fit): "But 1 comes out easily maybe it needs glue or you didn't made right fit?" -> the head holder: short, made for glue; hole in the real heads tightened 0.20 -> 0.15 mm.
 - 2026-12-30 ~00:25 owner (order 61): "Now glued next", "Na i used activator not to worry", photo "Now this glues there?" -> no, pull test first; picture of the final gluing order sent.
 - 2026-12-30 ~00:40 owner (photo, spring and disc loose): "Pull the spring ?" -> yes, the glued one; asked whether this is the glued one that came off.
+- 2026-12-30 ~00:50 owner: "Can't understand i have sent photo of current state" -> instructions must start from the state in HIS photo, one picture, no either/or questions.
