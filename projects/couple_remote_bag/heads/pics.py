@@ -13,7 +13,7 @@ def join(P):
 def couple(aw=0, am=0, axw=(0, 1, 0), axm=(0, 1, 0), lift=0, spring=True):
     P = []
     for k, a, ax in (('w', aw, axw), ('m', am, axm)):
-        x, y, zt = S[k]; R = trimesh.transformations.rotation_matrix(math.radians(a), ax)[:3, :3]; pv = np.array([x, y, zt + 7.5]); P.append(L(k + '_body'))
+        x, y, zt = S[k]; R = trimesh.transformations.rotation_matrix(math.radians(a), ax)[:3, :3]; pv = np.array([x, y, zt + 7.5]); P.append(L(k + '_body')); P.append(L(k + '_neck'))
         for v, f, l in (L(k + '_head'), plug(x, y, zt)): P.append(((v - pv) @ R.T + pv + [0, 0, lift], f, l))
         if spring: P.append(coil(x, y, zt, R))
     return join(P)

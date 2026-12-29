@@ -1014,3 +1014,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~18:55 owner: "Yes heated the spring end and it worked" -> spring seat stays 10.0 mm, set in warm.
 - 2026-12-29 ~19:00 owner: "It's wobbles good" (spring test). ~19:05: "For couples use Apricot and try to match then close to art and save this current version too seems need work on pupils it seems good for me but try to match pupil with art".
 - 2026-12-29 ~19:20 owner: "Send before and after"; "Stay with current pupil and look for any colors leaks in all angles"; "And make sure the spring goes in perfectly and it wobbles and it won't come out".
+- 2026-12-29 ~20:40 owner: "Would be make holder for spring on both side glue spring to it then glue that to part to head or which is better?" -> holders on both sides, built.

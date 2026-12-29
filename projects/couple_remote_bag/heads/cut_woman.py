@@ -17,7 +17,7 @@ def near(m):
     q = np.floor((c[m] - lo) / R).astype(int); q = q[((q >= 0) & (q < [nx, ny, nz])).all(1)]; g = np.ones(W.shape, bool); g[q[:, 2], q[:, 1], q[:, 0]] = False; return edt(g).astype(np.float32) * R
 dH, dO = near(hair), near(~hair); cls = dH < dO
 ok = np.isfinite(jun[:, 0]) & (zs > 51.2) & (zs < 75.5); J = np.stack([np.interp(zs, zs[ok], median_filter(jun[ok, k], 9)) for k in range(4)], 1); J = gaussian_filter1d(J, 2, axis=0)
-yb = np.interp(zs, [50, 51.5, 54, 58, 62, 68, 72, 74, 75.2], [12.3, 11.2, 8.8, 5.6, 5.4, 7.8, 9.0, 9.0, 7.8]); B = np.zeros(W.shape, bool)
+yb = np.interp(zs, [50, 51.5, 54, 58, 62, 66, 68, 70, 72, 74, 75.2], [12.3, 11.2, 8.8, 5.6, 5.5, 7.4, 9.0, 10.0, 10.3, 10.1, 9.2]); B = np.zeros(W.shape, bool)
 for i, h in enumerate(zs):
     xl, yl, xr, yr = J[i]; out = ~cls[i]
     if h < 51.2: B[i] = out | (YY < yb[i]); continue
@@ -28,7 +28,7 @@ def outline(S): s = np.arange(2, 26, .1); q = np.stack([S[np.clip(((YC + s * np.
 ia, ib = int((ZA - lo[2]) / R), int((ZB - lo[2]) / R); ra, rb = outline(W[ia]), outline(B[ib] & W[ib])
 for i in range(ia, ib): u = (zs[i] - ZA) / (ZB - ZA); B[i] = (~cls[i] & (dO[i] < 3)) | ((RR < np.interp(TT, ta, ra + (rb - ra) * u)) & (TT > ta[0]) & (TT < ta[-1]))
 col = (np.hypot(XX - CX, YY - CY) < 6.3) | (np.hypot(XX + 20.35, YY + .2) < 5.6)
-for i, h in enumerate(zs): B[i] |= col & (h > 73.5) & (h < 77.4)
+for i, h in enumerate(zs): B[i] |= col & (h > 73.5) & (h < 75.6)
 sd = gaussian_filter((edt(B) - edt(~B)).astype(np.float32) * R, 1.5)                                 # + inside the body
 BW = W & B; gap = np.interp(zs, [66, 73], [4.8, 3.3])[:, None, None]; T = np.interp(zs, [66, 73, 83], [3.8, 4.4, 22.])[:, None, None] + np.maximum(0, 2 - YY)[None] * 4; keep = gaussian_filter(np.minimum(edt(~BW).astype(np.float32) * R - gap, T - dH), 1.2); keep = np.minimum(keep, zs[:, None, None] - 52.6)
 E = edt(W & (keep > 0)) * R > .75; op = edt(~E) * R < 1.05; bad = (W & (keep > 0)) & ~op & (edt(~BW) * R < 7) & (zs[:, None, None] < 79); q, nq = cn.label(cp.asarray(W & (keep > 0) & ~bad)); s = cp.asnumpy(cp.bincount(q.ravel())); s[0] = 0; bad |= (W & (keep > 0)) & (cp.asnumpy(q) != s.argmax()); print('thin hair taken off', round(bad.sum() * R**3, 1), 'mm3'); keep = np.minimum(keep, gaussian_filter(np.where(bad, -1., 1.), 1.0))
@@ -43,8 +43,8 @@ def smooth(m, reach=2.4, n=140):
     for k in range(n): v = v + (w * (.5 if k % 2 == 0 else -.51 if k < n * .5 else 0))[:, None] * (A @ v / d[:, None] - v)
     print('   dress back smoothed, largest move', round(np.linalg.norm(v - a, axis=1).max(), 2), 'mm'); return P.add(v, f, l)
 def fb(c, l, new): l = l.copy(); l[(l == 1) & (c[:, 1] > -6) & (c[:, 0] > -41.5)] = 4; return l
-P = Paint(); m = P.add(v, f, l); n, g = seat.neck(CX, CY, 71.0, ZT, (66.0, 6.0), SINK); body = smooth(biggest(m - P.solid(hairzone, 4))) + P.solid(n, 0) - P.solid(g, 0); head = biggest((m ^ P.solid(keepzone, 1)) - P.solid(seat.pocket(CX, CY, 76.5, ZT), 1)); print('cut', round(time.time() - t0), 's')
+P = Paint(); m = P.add(v, f, l); body = smooth(biggest(m - P.solid(hairzone, 4))) - P.solid(seat.neck_shape('w', .15, 12), 4); head = biggest((m ^ P.solid(keepzone, 1)) - P.solid(seat.pocket(CX, CY, 76.5, ZT), 1)) + P.solid(seat.collar(CX, CY, ZT, SINK), 1); print('cut', round(time.time() - t0), 's')
 def save(name, m, fix):
     v, f, l, new = P.out(m); l = fix(v[f].mean(1), l, new); np.savez(D + name, v=v, f=f, l=l, new=new); print(name, len(f), 'faces', round(m.volume() / 1000, 2), 'cm3', [round(x, 1) for x in m.bounding_box()])
-def fh(c, l, new): l = l.copy(); l[(l == 4)] = 1; l[~new & (l == 0) & (c[:, 1] > -1) & (c[:, 2] < 79)] = 1; l[new & (c[:, 1] < -1.5) & (c[:, 2] < 79.5) & (np.hypot(c[:, 0] - CX, c[:, 1] - CY) < 10.35)] = 0; return l
-save('w_body.npz', body, fb); save('w_head.npz', head, fh); print('air between head and body', round(head.simplify(.05).min_gap(body.simplify(.05), 6), 2), 'mm', round(time.time() - t0), 's')
+def fh(c, l, new): l = l.copy(); l[(l == 4)] = 1; l[~new & (l == 0) & (c[:, 1] > -1) & (c[:, 2] < 79)] = 1; l[new & (c[:, 1] < -3.2) & (c[:, 2] < 79.5) & (np.hypot(c[:, 0] - CX, c[:, 1] - CY) < 10.35)] = 0; return l
+save('w_body.npz', body, fb); save('w_neck.npz', P.solid(seat.neck_part('w'), 0), lambda c, l, n: l); save('w_head.npz', head, fh); print('air between head and body', round(head.simplify(.05).min_gap(body.simplify(.05), 6), 2), 'mm', round(time.time() - t0), 's')

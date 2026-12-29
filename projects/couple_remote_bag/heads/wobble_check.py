@@ -24,7 +24,7 @@ H = {n: (k, *seat.SEATS[k][:3]) for n, k in (('HER', 'w'), ('HIM', 'm'))}
 for nm, (k, x, y, zt) in H.items(): modes(nm, [T(Q + f'heads/w/{k}_head.npz'), P(x, y, zt)], np.array([x, y, zt + 15]))
 def man(p): z = np.load(p); return mf.Manifold(mf.Mesh(z['v'].astype(np.float32), z['f'].astype(np.uint32)))
 if 'lean' in sys.argv:
-    B = {k: man(Q + f'heads/w/{k}_body.npz') for k in 'wm'}; HD = {k: man(Q + f'heads/w/{k}_head.npz') for k in 'wm'}; R = {k: m.simplify(.03) for k, m in {**{'b' + k: v for k, v in B.items()}, **{'h' + k: v for k, v in HD.items()}}.items()}
+    B = {k: man(Q + f'heads/w/{k}_body.npz') + man(Q + f'heads/w/{k}_neck.npz') for k in 'wm'}; HD = {k: man(Q + f'heads/w/{k}_head.npz') for k in 'wm'}; R = {k: m.simplify(.03) for k, m in {**{'b' + k: v for k, v in B.items()}, **{'h' + k: v for k, v in HD.items()}}.items()}
     for nm, (k, x, y, zt) in H.items():
         o = 'm' if k == 'w' else 'w'; rest = [('own body', R['b' + k]), ('partner body', R['b' + o]), ('partner head', R['h' + o])]; pv = (x, y, zt + 7.5); h0 = R['h' + k].translate([-q for q in pv])
         for dn, ax in (('front', (1, 0, 0)), ('back', (-1, 0, 0)), ('image left', (0, -1, 0)), ('image right', (0, 1, 0)), ('front-left', (.7, -.7, 0)), ('front-right', (.7, .7, 0)), ('back-left', (-.7, -.7, 0)), ('back-right', (-.7, .7, 0)), ('turn left', (0, 0, 1)), ('turn right', (0, 0, -1))):
