@@ -1018,3 +1018,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~21:15 owner: "Do which is better and has high success rate use deep intelligent do deep research" (spring holders, infill of his head) -> holders tested first on the A1, his head 50 % infill.
 - 2026-12-29 ~21:50 owner: "How can I measure extact spring size for you", then 5 photos with the tape.
 - 2026-12-29 ~22:20 owner: "The previous one didn't hold correctly through i heated spring and put in it"; "Super glue holds this srping well?" -> lock disc, holder file v3.
+- 29 Dec evening owner (circle on the lock disc picture): "So the plastic stays above holds spring and glues to platic? It seems good" -> yes, lock disc design OK by the owner; not printed yet.

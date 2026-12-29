@@ -61,3 +61,4 @@
   - Bug found: `seat.pocket` was two pieces that only touched -> the plug hole was closed by a skin; now overlapped + asserted.
   - Shoes: `fig.py soles --cut 0.3` on the whole couple -> `work/e9.npz`, all four soles flat on one level (90 / 90 / 184 / 183 mm2). Her ankles 73 g -> 160 g (`strong_ankles.py --target 140`, 2.2 mm deeper at the back, 100 % infill from 3 to 24 mm height needed in the print file); his 351 g.
   - Plan for the U1: heads plate = 3 colours (skin, black, white), no stop; bodies plate = 5 colours, ONE stop (blue -> black at about 62-64 mm).
+- 29 Dec evening owner (circle on the lock disc picture): "So the plastic stays above holds spring and glues to platic? It seems good" -> yes, lock disc design OK by the owner; not printed yet.
