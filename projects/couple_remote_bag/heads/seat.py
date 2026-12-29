@@ -10,7 +10,7 @@ import math
 import manifold3d as mf
 SEATS = {'w': (-21.0, 1.2, 75.0, 5.0), 'm': (27.3, 5.0, 97.0, 6.0)}          # x, y, seat height, well depth (her, him)
 M = mf.Manifold; mf.set_circular_segments(128)
-GO, GI, DEEP, FREE, RECESS, NECK, POCK, GAP, PLUG, PD = 10.2, 7.8, .65, 20.3, 11.6, 13.4, 17.0, .20, 3.4, 13.0; DISC, DTH = 11.2, 1.0
+GO, GI, DEEP, FREE, RECESS, NECK, POCK, GAP, PLUG, PD = 10.2, 7.8, .65, 20.3, 11.6, 13.4, 17.0, .15, 3.4, 13.0; DISC, DTH = 11.2, 1.0
 cyl = lambda d, h, z=0, d2=None: M.cylinder(h, d / 2, (d if d2 is None else d2) / 2).translate((0, 0, z))
 
 
