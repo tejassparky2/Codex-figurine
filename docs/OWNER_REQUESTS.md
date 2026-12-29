@@ -1039,3 +1039,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~22:40 owner: "Wrong link" + Drive video of the heated spring wobbling (the Google Vids clip was sent by mistake) -> measured 11.7 swings a second for ~3 s.
 - 2026-12-29 ~22:50 owner: "Why not be doing mechanical way how toys do with spring like tighten them through" -> explained with a picture; twist-on thread offered as a test with the longer 9 x 35 spring.
 - 2026-12-29 ~22:55 owner: 3 YouTube bobblehead videos; "This bigger one for toy way?" (photo did not arrive, asked again).
+- 2026-12-29 ~23:12 owner: photo of the bigger spring; Themisto TH-M61 steel digital caliper Rs 1503, 18 minutes (asked before: steel Rs 945 / Themisto Rs 1,104 on Amazon) -> fine tool, not needed tonight, cheaper one is enough.
