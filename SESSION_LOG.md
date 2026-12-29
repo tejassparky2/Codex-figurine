@@ -4655,3 +4655,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 29 Dec ~21:40 order 61: new reference render sent (front + sides, new face with lip colour, base with text). WAIT: customer OK. Open before the head file: her lean 7 deg -> 8.
 - 29 Dec ~22:05 order 61: red-lips and pink-lips pictures sent (`heads/reference.py HEX TAG`). Real pink spool measured: #E08391. WAIT: red or pink + customer OK.
 - 29 Dec ~22:50 order 61: customer chose RED lips; built in, head recut (lean 8 deg all round), neck-hole wall cleaned, all checks fine, final picture sent. WAIT: owner yes for the bodies print file + which red spool; heads after his holder test.
+- 29 Dec ~23:35 order 61: holder parts printed. Test steps sent (dry fit, lock on the spare plug, 500 ml bottle). WAIT: result, then the heads file.
