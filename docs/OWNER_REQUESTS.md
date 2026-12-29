@@ -1011,3 +1011,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~18:00 owner (order 61, customer said "Yes this looks fine"): "Make sure all is perfect"; "First see whether photo zoom all parts make sure all is perfect then go for tripo"; "There seems shadow?" -> repaired, then Tripo 55 credits.
 - 2026-12-29 ~18:13-18:25 owner (order 61): "Should his 1 side hair be visible from front?" -> back hair 5 mm shorter in 3D; "Go for Apricot only" -> skin spool Apricot, colouring started.
 - 2026-12-29 ~18:45 owner: "It won't fit" (spring in the printed test) -> test v2 with wider groove and size gauge.
+- 2026-12-29 ~18:55 owner: "Yes heated the spring end and it worked" -> spring seat stays 10.0 mm, set in warm.
