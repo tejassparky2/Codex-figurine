@@ -134,3 +134,4 @@
 - [Rules checker](owner-rules-checker.md) — his every rule: `scripts/owner_rules.py add` the SAME turn; no PASS = not sent (2026-12-27)
 - [Render like the real print](render-like-real-print.md) — owner 2026-12-27: "as real printed figurine" = flat filament colours, no lip colour, solid black beard, thick glasses, 6.5 heads; recipe docs/REAL_FIGURINE_RENDER.md
 - [Owner figure: young, cool](owner-face-young.md) — 2026-12-28 "looks like uncle": use the approved website mini as the face, thin moustache, open smile; stylised faces never older than the person
+- [Visual instructions](visual-instructions.md) — owner 2026-12-29: gluing / fitting / test steps = numbered pictures with arrows, few words (template heads/test_steps.py)

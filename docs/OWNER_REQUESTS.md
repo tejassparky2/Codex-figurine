@@ -1026,3 +1026,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~22:15 owner (order 61): "He chooses red" -> lips red, same red spool as the dress.
 - 2026-12-29 ~23:15 owner sent a reel (3D Printing Bali, large multi-part anime figure, PLA, one colour per part): "How it fits perfectly? Will it hold they don't glue?" -> answer: designed split at clothing edges, deep sockets, plugs that are not round (only one way in), friction. No glue is shown. Good on a shelf, not trusted in a parcel: ours = same deep shaped sockets AND super glue.
 - 2026-12-29 ~23:30 owner: photo of the printed holder parts, "All printed what to do now" -> which part is which + 3 test steps sent.
+- 2026-12-29 ~23:45 owner: "Give me right visiual instructions" -> instructions for hands-on work are PICTURES with numbers, arrows and few words, not a text list (template: `projects/couple_remote_bag/heads/test_steps.py`).
