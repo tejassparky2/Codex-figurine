@@ -1028,3 +1028,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~23:30 owner: photo of the printed holder parts, "All printed what to do now" -> which part is which + 3 test steps sent.
 - 2026-12-29 ~23:45 owner: "Give me right visiual instructions" -> instructions for hands-on work are PICTURES with numbers, arrows and few words, not a text list (template: `projects/couple_remote_bag/heads/test_steps.py`).
 - 2026-12-30 ~00:05 owner (photos of the dry fit): "But 1 comes out easily maybe it needs glue or you didn't made right fit?" -> the head holder: short, made for glue; hole in the real heads tightened 0.20 -> 0.15 mm.
+- 2026-12-30 ~00:25 owner (order 61): "Now glued next", "Na i used activator not to worry", photo "Now this glues there?" -> no, pull test first; picture of the final gluing order sent.
