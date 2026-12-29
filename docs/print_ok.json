@@ -46,5 +46,71 @@
   "at": "2026-12-28 15:07",
   "rules": "6feeb94518f4",
   "n": 33
+ },
+ "ce2445858db1e6f999fe76e557a6fda2436f458c": {
+  "file": "Wobble-Test-A1.3mf",
+  "at": "2026-12-28 23:57",
+  "rules": "6feeb94518f4",
+  "n": 33
+ },
+ "024e84c156cc04c035a3f741f9396d53af15e406": {
+  "file": "Holder-Numbers-Big-1-4-A1.3mf",
+  "at": "2026-12-29 02:28",
+  "rules": "6feeb94518f4",
+  "n": 33
+ },
+ "c390e4b682d645ca6dddf53b52e02271cb33a027": {
+  "file": "Sparky-NamePlates-Numbers-A1.3mf",
+  "at": "2026-12-29 02:33",
+  "rules": "6feeb94518f4",
+  "n": 33
+ },
+ "b150ce3dd7ef5d4d0d0115b45a95017cb9b6c702": {
+  "file": "Sparky-NamePlates-Numbers-A1.3mf",
+  "at": "2026-12-29 02:39",
+  "rules": "6feeb94518f4",
+  "n": 33
+ },
+ "e675687859d71087f193baabba37e04fcbd242df": {
+  "file": "Fit-Test-SUV-A1.3mf",
+  "at": "2026-12-29 03:32",
+  "rules": "96bd163ca5b4",
+  "n": 34
+ },
+ "78774768c9039e58635b752432fb66fb5ab089c0": {
+  "file": "Wobble-Metal-Test-A1.3mf",
+  "at": "2026-12-29 17:32",
+  "rules": "96bd163ca5b4",
+  "n": 34
+ },
+ "64d103f9ff6a9fcdef881ea69f1a754a4cd46f10": {
+  "file": "Wobble-Metal-Test-v2-A1.3mf",
+  "at": "2026-12-29 18:28",
+  "rules": "96bd163ca5b4",
+  "n": 34
+ },
+ "3251728ad172feea9aba374ecacdc02777c9cdc3": {
+  "file": "Wobble-Holders-A1.3mf",
+  "at": "2026-12-29 19:48",
+  "rules": "a0ec86430c22",
+  "n": 35
+ },
+ "ab05420989a59f7d938a28a8d2fef987767411a6": {
+  "file": "Wobble-Holders-v3-A1.3mf",
+  "at": "2026-12-29 20:07",
+  "rules": "00e6c595caf5",
+  "n": 35
+ },
+ "c0627771d5e24a838db9c1791f519d69031a6e54": {
+  "file": "Wobble-Holders-v3-no-brim-A1.3mf",
+  "at": "2026-12-29 20:21",
+  "rules": "00e6c595caf5",
+  "n": 35
+ },
+ "c09f139da1c1865902ac3b6d88eff75b516bc8b8": {
+  "file": "Wobble-Heads-150mm-split-U1-upright-READY-v1.3mf",
+  "at": "2026-12-29 22:24",
+  "rules": "00e6c595caf5",
+  "n": 35
  }
 }

@@ -9,4 +9,4 @@ For any hands-on work (gluing, fitting, spring test, assembly) send numbered pic
 
 **Why:** owner 2026-12-29, after a text list with two pictures: "Give me right visiual instructions".
 
-**How to apply:** copy `projects/couple_remote_bag/heads/test_steps.py` (3 s, uses quick_render). Send the pictures FIRST with the steps, keep the message short. Start from the state in HIS latest photo (draw the parts as they lie there), one picture for the next 3-4 moves only, no "if this ... if that" (2026-12-30: "Can't understand i have sent photo of current state"). See [[quick-render-engine]].
+**How to apply:** copy `projects/couple_remote_bag/heads/test_steps.py` (3 s, uses quick_render). Send the pictures FIRST with the steps, keep the message short. Start from the state in HIS latest photo (draw the parts as they lie there), one picture for the next 3-4 moves only, no "if this ... if that" (2026-12-29: "Can't understand i have sent photo of current state"). See [[quick-render-engine]].

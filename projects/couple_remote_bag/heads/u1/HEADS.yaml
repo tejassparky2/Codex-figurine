@@ -1,0 +1,40 @@
+# JOB.yaml - one spec per job.  No customer names here: job ids only.
+job: couple_remote_bag
+product: figure_group
+style: pixar
+height_mm: 150.0            # soles to the top of the remote; base comes under it
+approved: approved/
+printer: {heads: 4, nozzle: 0.4, layer: 0.16, tilt_deg: -45, allow_upright: true}
+palette:                    # order = label number; owner 2026-12-29: "Go for Apricot only"
+  skin: Apricot
+  black: Black
+  white: Pure White
+  red: Red                  # nearest measured spool (dE 6.1); the Dream Polymers Traffic Red is not measured, ask before the print file
+people:
+  - id: woman
+    objects:
+      skin: skin
+      hair: black
+      brows: black
+      eyes: {style: pixar}
+      mouth: {teeth: true}
+      garments:
+        - {name: dress, colour: red}
+        - {name: shoes, colour: white}
+      accessories:
+        - {name: phone, colour: black}
+        - {name: bag, colour: black}
+  - id: man
+    objects:
+      skin: skin
+      hair: black
+      brows: black
+      eyes: {style: pixar}
+      mouth: {teeth: false}
+      garments:
+        - {name: T-shirt, colour: white}
+        - {name: jeans, colour: black}
+        - {name: shoes, colour: white}
+      accessories:
+        - {name: remote, colour: black, note: one red button}
+base: {text: [], heart: false}   # text is on the customer's picture (two lines, no full stop), local only

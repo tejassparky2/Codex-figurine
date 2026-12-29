@@ -1023,12 +1023,13 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~20:40 owner sent the customer chat of order 61: "This looks very off", "The girl looks nothing like the pictures".
 - 2026-12-29 ~21:20 owner: "Send new reference render" (order 61).
 - 2026-12-29 ~21:50 owner (order 61): "Let's print lips in red or pink with real filament colors give both renders to show"; "For numakers red you have hex code right" -> yes, Nuclear Red #BB1E10.
-- 2026-12-29 ~22:15 owner (order 61): "He chooses red" -> lips red, same red spool as the dress.
-- 2026-12-29 ~23:15 owner sent a reel (3D Printing Bali, large multi-part anime figure, PLA, one colour per part): "How it fits perfectly? Will it hold they don't glue?" -> answer: designed split at clothing edges, deep sockets, plugs that are not round (only one way in), friction. No glue is shown. Good on a shelf, not trusted in a parcel: ours = same deep shaped sockets AND super glue.
-- 2026-12-29 ~23:30 owner: photo of the printed holder parts, "All printed what to do now" -> which part is which + 3 test steps sent.
-- 2026-12-29 ~23:45 owner: "Give me right visiual instructions" -> instructions for hands-on work are PICTURES with numbers, arrows and few words, not a text list (template: `projects/couple_remote_bag/heads/test_steps.py`).
-- 2026-12-30 ~00:05 owner (photos of the dry fit): "But 1 comes out easily maybe it needs glue or you didn't made right fit?" -> the head holder: short, made for glue; hole in the real heads tightened 0.20 -> 0.15 mm.
-- 2026-12-30 ~00:25 owner (order 61): "Now glued next", "Na i used activator not to worry", photo "Now this glues there?" -> no, pull test first; picture of the final gluing order sent.
-- 2026-12-30 ~00:40 owner (photo, spring and disc loose): "Pull the spring ?" -> yes, the glued one; asked whether this is the glued one that came off.
-- 2026-12-30 ~00:50 owner: "Can't understand i have sent photo of current state" -> instructions must start from the state in HIS photo, one picture, no either/or questions.
-- 2026-12-30 ~01:00 owner: "No necks are fit and real necks are same size as this?" -> yes, the printed necks are the real ones, same size.
+- 2026-12-29 ~21:20 owner (order 61): "He chooses red" -> lips red, same red spool as the dress.
+- 2026-12-29 ~21:42 owner sent a reel (3D Printing Bali, large multi-part anime figure, PLA, one colour per part): "How it fits perfectly? Will it hold they don't glue?" -> answer: designed split at clothing edges, deep sockets, plugs that are not round (only one way in), friction. No glue is shown. Good on a shelf, not trusted in a parcel: ours = same deep shaped sockets AND super glue.
+- 2026-12-29 ~21:49 owner: photo of the printed holder parts, "All printed what to do now" -> which part is which + 3 test steps sent.
+- 2026-12-29 ~21:54 owner: "Give me right visiual instructions" -> instructions for hands-on work are PICTURES with numbers, arrows and few words, not a text list (template: `projects/couple_remote_bag/heads/test_steps.py`).
+- 2026-12-29 ~21:58 owner (photos of the dry fit): "But 1 comes out easily maybe it needs glue or you didn't made right fit?" -> the head holder: short, made for glue; hole in the real heads tightened 0.20 -> 0.15 mm.
+- 2026-12-29 ~22:02 owner (order 61): "Now glued next", "Na i used activator not to worry", photo "Now this glues there?" -> no, pull test first; picture of the final gluing order sent.
+- 2026-12-29 ~22:06 owner (photo, spring and disc loose): "Pull the spring ?" -> yes, the glued one; asked whether this is the glued one that came off.
+- 2026-12-29 ~22:07 owner: "Can't understand i have sent photo of current state" -> instructions must start from the state in HIS photo, one picture, no either/or questions.
+- 2026-12-29 ~22:11 owner: "No necks are fit and real necks are same size as this?" -> yes, the printed necks are the real ones, same size.
+- 2026-12-29 ~22:15 owner: "Stays" (spring under the lock disc, pulled with pliers) -> lock passed, heads file started. ~22:16: "The heated head also holding solid not coming off i applied force and removed from it" (3 photos).

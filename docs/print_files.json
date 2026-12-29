@@ -188,6 +188,10 @@
   "coder-six-arms/books": {
    "printer": "U1",
    "file": "projects/coder_six_arms_order55/models/print_ready/Coder-Books-U1-v6.3mf"
+  },
+  "couple-remote/heads": {
+   "printer": "U1",
+   "file": "projects/couple_remote_bag/heads/u1/upright/Wobble-Heads-150mm-split-U1-upright-READY-v1.3mf"
   }
  }
 }
