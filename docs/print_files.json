@@ -196,6 +196,10 @@
   "couple-remote/spare-holders": {
    "printer": "A1",
    "file": "projects/couple_remote_bag/heads/a1/Wobble-Spare-Holders-Discs-A1.3mf"
+  },
+  "couple-remote/bodies": {
+   "printer": "U1",
+   "file": "projects/couple_remote_bag/heads/u2/upright/Wobble-Bodies-150mm-split-U1-upright-READY-v1.3mf"
   }
  }
 }

@@ -1033,4 +1033,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~22:07 owner: "Can't understand i have sent photo of current state" -> instructions must start from the state in HIS photo, one picture, no either/or questions.
 - 2026-12-29 ~22:11 owner: "No necks are fit and real necks are same size as this?" -> yes, the printed necks are the real ones, same size.
 - 2026-12-29 ~22:15 owner: "Stays" (spring under the lock disc, pulled with pliers) -> lock passed, heads file started. ~22:16: "The heated head also holding solid not coming off i applied force and removed from it" (3 photos).
-- 2026-12-29 ~22:40 owner (2 photos of a spring melted into a holder): "Full heated one" -> not for the figurine (steel turned dark = soft, holder melted, leans); 3 spare holders + 4 discs sent for the A1.
+- 2026-12-29 ~22:24 owner (2 photos of a spring melted into a holder): "Full heated one" -> not for the figurine (steel turned dark = soft, holder melted, leans); 3 spare holders + 4 discs sent for the A1.
+- 2026-12-29 ~22:29 owner (order 61): "1 yes" (customer happy with the whole look, her face too), "2 well traffic red worked good for clock ok will use snapmaker red" -> bodies file in Snapmaker red.
+- 2026-12-29 ~22:33 owner: photo of both springs from the side (disc lock straight, heated one leaning, no words). ~22:36: link to a Google Vids clip, no words: ~10 s selfie clip of a woman in a 3D printing room, AI made (Gemini mark in the corner); watched without sound, asked what he wants with it.
