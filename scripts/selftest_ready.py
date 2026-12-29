@@ -74,7 +74,7 @@ def test_publish(t):
 def test_tower(t):
     print("prime tower: behind the figure is the default (owner 2026-12-27)")
     with zipfile.ZipFile(t / "a.3mf", "w") as w: w.writestr("Metadata/project_settings.config", json.dumps(dict(wipe_tower_x=["200"], wipe_tower_y=["205"], prime_tower_brim_width="3", wipe_tower_cone_angle="0", different_settings_to_system=["wall_loops"])))
-    rc, o = run(H / "set_tower_back.py", t / "a.3mf", t / "b.3mf"); c = json.loads(zipfile.ZipFile(t / "b.3mf").read("Metadata/project_settings.config")); check("x 119 y 188, brim 10, cone 20, all listed as changes", (c["wipe_tower_x"], c["wipe_tower_y"], c["prime_tower_brim_width"], c["wipe_tower_cone_angle"]) == (["119"], ["188"], "10", "20") and all(k in c["different_settings_to_system"][0] for k in ("wipe_tower_x", "wipe_tower_y")))
+    rc, o = run(H / "set_tower_back.py", t / "a.3mf", t / "b.3mf"); c = json.loads(zipfile.ZipFile(t / "b.3mf").read("Metadata/project_settings.config")); check("x 28 y 188, brim 10, cone 20, all listed as changes", (c["wipe_tower_x"], c["wipe_tower_y"], c["prime_tower_brim_width"], c["wipe_tower_cone_angle"]) == (["28"], ["188"], "10", "20") and all(k in c["different_settings_to_system"][0] for k in ("wipe_tower_x", "wipe_tower_y")))
 
 
 def test_fix(t):

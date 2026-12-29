@@ -1,6 +1,6 @@
-"""set_tower_back.py IN.3mf OUT.3mf [--x 119] [--y 188] [--brim 10] [--cone 20] [--wall N]
-Owner rule 2026-12-27 ("I said to keep tower behind", also 2026-12-20): U1 prime tower BEHIND the figure, never at the front, never on the left again.
-Default place: tower X 108-164, Y 177-231 with its brim: 17 mm further from the tool docks than the beach couple's tower (Y up to 248.8) that came with 2 failed head
+"""set_tower_back.py IN.3mf OUT.3mf [--x 28] [--y 188] [--brim 10] [--cone 20] [--wall N]
+Owner rule 2026-12-27 ("I said to keep tower behind", also 2026-12-20): U1 prime tower BEHIND the figure, never at the front. Owner 2026-12-30 (photo, back LEFT corner circled, "put in there i marked"): in the back left corner.
+Default place: tower X 18-74, Y 178-232 with its brim: 17 mm further from the tool docks than the beach couple's tower (Y up to 248.8) that came with 2 failed head
 parks.  The left place (x 15 y 150) was used for every print from 21 to 26 Dec; there the saint's tower came off the plate and slid ~25 mm.
 --wall N = the spool that prints the tower's thin outside wall on ALL layers (take the one used on nearly every layer, mostly skin; see scripts/qa/tower_wall.py).
 A deep (tilted) figure may reach into Y > 170: look at scripts/qa/plate_map.py (overlap must be 0) and move the FIGURE forward, not the tower.
@@ -9,7 +9,7 @@ import sys, json, zipfile, argparse, re
 
 ap = argparse.ArgumentParser()
 ap.add_argument("inp", nargs="?"); ap.add_argument("out", nargs="?")
-ap.add_argument("--x", type=float, default=119.0); ap.add_argument("--y", type=float, default=188.0)
+ap.add_argument("--x", type=float, default=28.0); ap.add_argument("--y", type=float, default=188.0)
 ap.add_argument("--brim", type=float, default=10.0); ap.add_argument("--cone", type=float, default=20.0)
 ap.add_argument("--wall", type=int, default=0, help="spool number (1-4) for the whole outside wall of the tower")
 ap.add_argument("--check", help="sliced G-code: print tower box vs model box")

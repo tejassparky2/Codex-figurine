@@ -1,10 +1,10 @@
-"""Which spool prints the thin OUTSIDE WALL of the prime tower at each height:  python scripts/qa/tower_wall.py plate_1.gcode [X Y]   (tower place, default x 119 y 188; 30 wide; the old left place: 15 150)
+"""Which spool prints the thin OUTSIDE WALL of the prime tower at each height:  python scripts/qa/tower_wall.py plate_1.gcode [X Y]   (tower place, default x 28 y 188; 30 wide; the old left place: 15 150)
 Saint v4, 26 Dec 2026: Dark Brown printed the whole wall from layer 239 on, the wall came loose (camera saw it from layer ~334), print lost at 356.  wipe_tower_filament N = one spool prints it all."""
 import re,sys,math
 pat=re.compile(r'([XYEF])(-?\d*\.?\d+)');typ='';x=y=0.;tool='?';L=0;len_={};R=[];x0=[9e9,-9e9]
 def flush():
     if L and len_: t=max(len_,key=len_.get); R.append((L,t,round(len_[t]),''.join(sorted(tools))))
-tools=set(); TX,TY=(float(sys.argv[2]),float(sys.argv[3])) if len(sys.argv)>3 else (119.,188.)
+tools=set(); TX,TY=(float(sys.argv[2]),float(sys.argv[3])) if len(sys.argv)>3 else (28.,188.)
 for ln in open(sys.argv[1],encoding='utf8',errors='replace'):
     if ln[0]==';':
         if ln.startswith(';LAYER_CHANGE'): flush(); L+=1; len_={}; tools={tool}

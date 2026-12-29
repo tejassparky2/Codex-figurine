@@ -201,7 +201,7 @@
 | L1r | **RETIRED**: 0.20 body / 0.16 face (12-04 -> 12-05). `--fine-from` refused unless `--mixed-layers`. | | | | |
 | L2 | Infill gyroid 10 %, 3 walls (U1). Bases: 0.20 mm, 3 walls, 10 % Cross Hatch (A1). [CONFLICT: CGS and ELF files used 15 %] | 12-07 | "Go for gyroid"; "10"; "Yes, 0.20 for bases" | `tilt_project.py --infill gyroid` | slice settings |
 | L2r | **RETIRED**: Adaptive Cubic (12-07 morning, same day). | | | | |
-| L3 | Prime tower BEHIND the figure (owner 2026-12-20 + 2026-12-27 "I said to keep tower behind"): x 119 y 188, brim 10 (tower Y 177-231, docks at Y 250), never at the front, never left again; `--wall N` = skin prints its whole outside wall; overlap 0 in `scripts/qa/plate_map.py`; deep figure: move the figure forward. | KG 12-20 front fell; beach 12-21 at Y 248.8 two failed parks (not proven); saint 12-26/27 left: came off and slid | - | `scripts/set_tower_back.py` | plate_map + tower_wall |
+| L3 | Prime tower BEHIND the figure (owner 2026-12-20 + 2026-12-27 "I said to keep tower behind"): in the BACK LEFT corner (owner 2026-12-30, photo with the corner circled: "Please don't put tower there too lose put in there i marked"): x 28 y 188, brim 10 (tower X 18-74, Y 178-232, docks at Y 250), never at the front, never in the middle of the back edge; `--wall N` = skin prints its whole outside wall; overlap 0 in `scripts/qa/plate_map.py`; deep figure: move the figure forward. | KG 12-20 front fell; beach 12-21 at Y 248.8 two failed parks (not proven); saint 12-26/27 left: came off and slid | - | `scripts/set_tower_back.py` | plate_map + tower_wall |
 | L4 | Prime tower volume/off: OPEN owner decision (prime_volume 20 -> 10 = -33 min on KFS; off = -4 h 47, untested). Template unchanged until he says. | KFS 12-15/16 | (never answered) | - | RULES 10 row 9 |
 | L5 | Bambu names: organic supports = "tree_organic" ("organic" silently became default); Bambu rejects 100 % gyroid (zig-zag). A1 with > 3 colours: move the tower inside the plate. | groom A1 12-18, glasses 12-02 | - | `scripts/a1_base_project.py` | Bambu warning empty |
 | L6 | Paint depth: no owner rule found in any doc. Paint is surface `paint_color` only; deliver paint_color, never colorgroup/basematerials (Snapmaker Orca imports them blank). | EXP-036, barista | - | `scripts/export_paint.py` | `scripts/verify_3mf.py` |
@@ -328,7 +328,7 @@ owner 12-08 "This 3d model shows both well"; RULES 9.10 #DEA485 and the #B79A77 
 | Mesh density | ~0.95 M (PROVEN P3) vs "never below 1.4 M" (RULES 8.7, F1.md) | I4 |
 | Bambu CLI | "warning_message empty" required (PROVEN F4, memory check-in-bambu) vs the CLI crashes since 12-07 | G8: say when the Bambu check did not run |
 | Infill | gyroid 10 % (RULES 5.16) vs 15 % in CGS / ELF files | L2 10 % |
-| Prime tower | KG (222,40) front-right; behind at Y 248 (12-20); left (12-21..26) | L3 BEHIND, x 119 y 188 (12-27) |
+| Prime tower | KG (222,40) front-right; behind at Y 248 (12-20); left (12-21..26) | behind, middle x 119 y 188 (12-27) | L3 BACK LEFT corner, x 28 y 188 (12-30) |
 | Edge sweeps | "stop 8-angle sweeps every round" (SIMPLE_DEFAULT) vs whole-body sweep every round (memory no-open-rows, PROVEN B4) | E8 sweep every round (newer complaints: 12-14, 12-20) |
 | Hand paint | "owner brushes small leftovers in Orca" (SIMPLE_DEFAULT, QUICK_PIXAR_RECIPE) vs zero hand-painting (RULES 4.1) | sub-0.5 mm2 / sub-nozzle only; never leaks or bare edges |
 | Colour delivery | "Use colorgroup" (README trap 18), colorgroup default (old colorize skill) | L6 paint_color only |

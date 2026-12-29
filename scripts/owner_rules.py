@@ -54,7 +54,7 @@ def run(*a):
 def tower_behind(f):
     b = f.boxes; t, p = b["tower"], b["part"]
     if not t: return None
-    return t[2] >= p[3] and t[3] <= 235, f"tower Y {t[2]:.0f}-{t[3]:.0f}, figure Y {p[2]:.0f}-{p[3]:.0f}, tower X {t[0]:.0f}-{t[1]:.0f}"
+    return t[2] >= p[3] and t[3] <= 235 and (t[0] + t[1]) / 2 <= 80, f"back left corner (centre X at most 80): tower Y {t[2]:.0f}-{t[3]:.0f}, figure Y {p[2]:.0f}-{p[3]:.0f}, tower X {t[0]:.0f}-{t[1]:.0f}"
 
 
 def tower_wall(f):
@@ -127,7 +127,7 @@ def first_layer(f): c, t = run(H / "qa/first_layer.py", f.g); return c == 0, nex
 def lines(f): c, t = run(H / "qa/line_check.py", f.g, "--3mf", f.path); return c == 0, t[-1] if t else "no answer"
 
 
-def infill(f):                                     # owner 2026-12-29 "don't change infill": our normal 10 % or more, never lightning
+def keep_infill(f):                                     # owner 2026-12-29 "don't change infill": our normal 10 % or more, never lightning
     d, p = str(f.c.get("sparse_infill_density")), str(f.c.get("sparse_infill_pattern")); return float(d.strip("%[]' ")) >= 10 and "lightning" not in p, f"infill {d} {p}"
 
 

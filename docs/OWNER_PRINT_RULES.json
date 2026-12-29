@@ -4,10 +4,11 @@
   {
    "id": "tower-behind",
    "on": "u1",
-   "date": "2026-12-27",
-   "words": "I said to keep tower behind / keep tower always there behind figurine not on front side (20 Dec)",
-   "rule": "prime tower behind the figure, back edge Y <= 235 (tool docks at 250)",
-   "check": "auto:tower_behind"
+   "date": "2026-12-30",
+   "words": "Please don't put tower there too lose put in there i marked why you keep forgetting (30 Dec, photo: back left corner circled) / I said to keep tower behind (27 Dec) / keep tower always there behind figurine not on front side (20 Dec)",
+   "rule": "prime tower in the BACK LEFT corner he circled: box X 18-74, Y 178-232 (x 28 y 188), behind the figure, never in the middle of the back edge, never at the front",
+   "check": "auto:tower_behind",
+   "was": "27 Dec: behind, middle of the back edge (x 119 y 188)"
   },
   {
    "id": "tower-wall",
@@ -274,7 +275,7 @@
    "date": "2026-12-29",
    "words": "Well don't change infill",
    "rule": "Infill stays at our normal 10 percent (bases and flat signs as they were); never lower it or use lightning to save time",
-   "check": "auto:infill"
+   "check": "auto:keep_infill"
   },
   {
    "id": "wobble-spring",

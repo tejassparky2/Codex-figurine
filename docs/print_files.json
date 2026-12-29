@@ -199,11 +199,11 @@
   },
   "couple-remote/bodies": {
    "printer": "U1",
-   "file": "projects/couple_remote_bag/heads/u2/upright/Wobble-Bodies-150mm-split-U1-upright-READY-v1.3mf"
+   "file": "projects/couple_remote_bag/heads/u2/upright/Wobble-Bodies-150mm-split-U1-upright-READY-v2.3mf"
   },
   "couple-remote/base": {
    "printer": "A1",
-   "file": "projects/couple_remote_bag/base/a1/Wobble-Couple-Base-A1.3mf"
+   "file": "projects/couple_remote_bag/base/a1/Wobble-Couple-Base-A1-v2.3mf"
   }
  }
 }

@@ -12,12 +12,13 @@ def mf(name, paint="8", **c):
     z.writestr("3D/Objects/a.model", f'<triangles><triangle v1="0" v2="1" v3="2" paint_color="{paint}"/></triangles>'); z.close(); return p
 A = [r for r in R0["rules"] if r["check"].startswith("auto:") and r["id"] in ("tower-behind", "tower-wall", "plate-corner", "infill-walls", "easy-supports", "size", "shelf-spools", "right-printer")]; rules(A)
 st = lambda f, g, **k: {i: s for i, s, _ in O.judge(f, g, **k)[1]}
-good = gcode("good.gcode", 120, 185, lambda i: 0); f = mf("X-130mm-U1.3mf")
+good = gcode("good.gcode", 30, 185, lambda i: 0); f = mf("X-130mm-U1.3mf")
 check("a right file passes all 8 rules", set(st(f, good).values()) == {"OK"} and len(st(f, good)) == 8)
 check("tower on the left is refused (saint v4)", st(f, gcode("left.gcode", 15, 150, lambda i: 0))["tower-behind"] == "FAIL" or st(f, gcode("l2.gcode", 15, 110, lambda i: 0))["tower-behind"] == "FAIL")
+check("tower in the middle of the back edge is refused (wobble heads, 2026-12-30)", st(f, gcode("mid.gcode", 120, 185, lambda i: 0))["tower-behind"] == "FAIL")
 check("tower in front is refused (kick girl)", st(f, gcode("front.gcode", 222, 40, lambda i: 0))["tower-behind"] == "FAIL")
-check("tower at the tool docks is refused (beach couple)", st(f, gcode("dock.gcode", 120, 215, lambda i: 0))["tower-behind"] == "FAIL")
-check("tower wall changing its spool is refused (saint v4)", st(f, gcode("wall.gcode", 120, 185, lambda i: 0 if i < 170 else 3))["tower-wall"] == "FAIL")
+check("tower at the tool docks is refused (beach couple)", st(f, gcode("dock.gcode", 30, 215, lambda i: 0))["tower-behind"] == "FAIL")
+check("tower wall changing its spool is refused (saint v4)", st(f, gcode("wall.gcode", 30, 185, lambda i: 0 if i < 170 else 3))["tower-wall"] == "FAIL")
 check("the glue-film corner is refused", st(f, gcode("corner.gcode", 200, 20, lambda i: 0))["plate-corner"] == "FAIL")
 check("120 mm, 2 walls, an unknown spool and a tight support are refused", all(st(mf("X-120mm-U1.3mf", wall_loops="2", filament_colour=["#00FFC8"], support_top_z_distance="0.1"), good)[k] == "FAIL" for k in ("size", "infill-walls", "shelf-spools", "easy-supports")))
 check("a base on the U1 is refused", st(mf("X-Base-U1.3mf"), good)["right-printer"] == "FAIL")

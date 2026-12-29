@@ -1041,3 +1041,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~22:55 owner: 3 YouTube bobblehead videos; "This bigger one for toy way?" (photo did not arrive, asked again).
 - 2026-12-29 ~23:12 owner: photo of the bigger spring; Themisto TH-M61 steel digital caliper Rs 1503, 18 minutes (asked before: steel Rs 945 / Themisto Rs 1,104 on Amazon) -> fine tool, not needed tonight, cheaper one is enough.
 - 2026-12-29 ~23:28 owner: "all fits perfetly? similuated? make sure everything is perfect starting head" -> all joints checked on the final files, yes.
+- 2026-12-29 ~23:55 owner (photo of the wobble heads first layers, back left corner circled; picture shown to the customer): "Please don't put tower there too lose put in there i marked why you keep forgetting i already said it before and we did it for previous few figurine and Make base as same as we showed them" -> tower rule = back left corner in the checker; bodies v2; base v2 like the picture.
+- 2026-12-29 ~23:59 owner: "dont move in head file because its already printing" -> heads file untouched.
