@@ -275,6 +275,14 @@
    "words": "Well don't change infill",
    "rule": "Infill stays at our normal 10 percent (bases and flat signs as they were); never lower it or use lightning to save time",
    "check": "auto:infill"
+  },
+  {
+   "id": "wobble-spring",
+   "on": "any",
+   "date": "2026-12-29",
+   "words": "And make sure the spring goes in perfectly and it wobbles and it won't come out",
+   "rule": "Wobble heads only (others: answer 'no spring'): spring groove 10.0 / 7.6 mm printed lying up, measured in the G-code; head as slow as the liked test head (about 7-9 wobbles a second); leans 8 degrees or more before touching anything; both spring ends pressed in warm + super glue",
+   "check": "look"
   }
  ]
 }
