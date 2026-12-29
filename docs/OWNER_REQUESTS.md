@@ -1020,3 +1020,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~22:20 owner: "The previous one didn't hold correctly through i heated spring and put in it"; "Super glue holds this srping well?" -> lock disc, holder file v3.
 - 29 Dec evening owner (circle on the lock disc picture): "So the plastic stays above holds spring and glues to platic? It seems good" -> yes, lock disc design OK by the owner; not printed yet.
 - 29 Dec evening owner: "Give file" (sent), "Off the brim" -> `heads/a1/Wobble-Holders-v3-no-brim-A1.3mf`: no brim, her neck stem 8 -> 9.5 mm (more grip on the plate), parts closer together, walls at 80 mm/s; 59 min, 13 g, rules PASS. The file with brim is in old/ (its thinner neck stem no longer matches her body). Her body is rebuilt with the wider hole.
+- 2026-12-29 ~20:40 owner sent the customer chat of order 61: "This looks very off", "The girl looks nothing like the pictures".
