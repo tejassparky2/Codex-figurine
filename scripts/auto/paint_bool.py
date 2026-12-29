@@ -8,8 +8,8 @@ class Paint:
     def __init__(s): s.t = {}
 
     def add(s, v, f, l, tool=False):
-        i = mf.Manifold.reserve_ids(1); f = np.asarray(f, np.uint32)
-        m = mf.Manifold(mf.Mesh(np.asarray(v, np.float32), f, run_index=np.array([0, f.size], np.uint32), run_original_id=np.array([i], np.uint32), face_id=np.arange(len(f), dtype=np.uint32)))
+        i = mf.Manifold.reserve_ids(1); f = np.array(f, np.uint32, order='C')
+        m = mf.Manifold(mf.Mesh(np.array(v, np.float32, order='C'), f, run_index=np.array([0, f.size], np.uint32), run_original_id=np.array([i], np.uint32), face_id=np.arange(len(f), dtype=np.uint32)))
         assert str(m.status()).endswith("NoError"), m.status(); s.t[i] = (np.asarray(l, np.int16), tool); return m
 
     def solid(s, m, colour): u = m.to_mesh(); f = np.asarray(u.tri_verts); return s.add(np.asarray(u.vert_properties)[:, :3], f, np.full(len(f), colour), True)

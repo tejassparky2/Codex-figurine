@@ -76,7 +76,7 @@ class Studio:
         s.lb.bind_to_storage_buffer(0); s.pg["M"].write(mat(M)); s.vg.render(); fa.use(); fa.clear(); mid = np.array([0, 0, s.h / 2]); full = 0; s.pl["eye"] = tuple(eye); s.pl["px"] = 2 * s.rad / s.sm; s.pl["g0"], s.pl["g1"], s.pl["sh"] = 0, 1, 2
         if flat:                                               # filament number + 1 per pixel (0 nothing, 100 floor), for the self test
             q = np.frombuffer(g0.read(), 'f4').reshape(h, w, 4)[ss // 2::ss, ss // 2::ss, 3]; [x.release() for x in (g0, g1, ac, dp, fb, fa, o, fo)]; return Image.fromarray(np.repeat(np.flipud(q + .5).astype(np.uint8)[..., None], 3, 2))
-        for ld, we in (zip(np.array([[-.45, -.75, .48], [.75, -.6, .28], [0, -.2, .98]]), (.62, .34, .22)) if fast else zip(*lights())):   # fast = 3 plain lamps, no shadows (working checks)
+        for ld, we in (zip(np.array([[-.45, -.75, .48], [.75, -.6, .28], [0, -.2, .98]]) * [1, 1, -1 if elev < -5 else 1], (.62, .34, .22)) if fast else zip(*lights())):   # fast = 3 plain lamps, no shadows (working checks)
             lm = look(mid + ld * 2 * s.rad, -ld, (0, 0, 1) if abs(ld[2]) < .95 else (0, 1, 0)); om = np.diag([1 / s.rad, 1 / s.rad, -1 / (2 * s.rad), 1.]); om[2, 3] = -1; S = om @ lm
             s.df.use(); c.viewport = (0, 0, s.sm, s.sm); s.df.clear(); c.enable(moderngl.DEPTH_TEST); s.ps["M"].write(mat(S)); fast or s.vs.render()
             fa.use(); c.viewport = (0, 0, w, h); c.disable(moderngl.DEPTH_TEST); c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE; g0.use(0); g1.use(1); s.dt.use(2); s.pl["S"].write(mat(S)); s.pl["ld"] = tuple(ld); s.pl["w"] = float(we); s.ql.render(); c.disable(moderngl.BLEND); full += we * max(ld[2], 0)

@@ -1,0 +1,8 @@
+"""balance.py HEAD.npz x y zt [fill box] : weight, balance point, wobbles a second and how far the head hangs over at rest on the kit spring (9.95 mm wide, wire 0.6, 4.3 coils)."""
+import sys, math, numpy as np, trimesh
+sys.path.insert(0, 'projects/couple_remote_bag/heads'); import seat; z = np.load(sys.argv[1]); x, y, zt = map(float, sys.argv[2:5]); u = seat.plug(x, y, zt).to_mesh(); m = trimesh.util.concatenate([trimesh.Trimesh(z['v'], z['f'], process=False), trimesh.Trimesh(u.vert_properties[:, :3], u.tri_verts, process=False)]); a = m.area_faces; c = m.triangles_center; n = m.face_normals; WALL, FILL, RHO, g = 1.15, .10, 1.24e-3, 9.81e-3
+sh = c - n * WALL / 2; ws = a.sum() * WALL; V = m.volume; cs = (sh * a[:, None]).sum(0) / a.sum(); inner = V - ws; ci = (m.center_mass * V - cs * ws) / inner; w = (ws + inner * FILL) * RHO; cm = (cs * ws + ci * inner * FILL) / (ws + inner * FILL)
+piv = np.array([x, y, zt + 7.5]); d = cm - piv; print(f'{w:.1f} g, balance point {np.round(cm, 1)}: {d[0]:+.1f} mm sideways, {d[1]:+.1f} mm to the back, {d[2]:.1f} mm above the middle of the spring')
+I = m.moment_inertia / V * 1.15; E = 206000.; G = E / 2.6; k0 = lambda wire: 2 * E * math.pi * wire**4 / 64 * G / (math.pi * 4.3 * (9.95 - wire) / 2 * (E + 2 * G))
+for wire in (.55, .6, .65):
+    k = k0(wire) - w * g * d[2]; J = w * 1e-3 * (I[0, 0] + d[1]**2 + d[2]**2) * 1e-6; print(f'  wire {wire}: ' + (f'{math.sqrt(k * 1e-3 / J) / 2 / math.pi:.1f} wobbles a second, hangs {math.degrees(w * g * d[1] / k):+.1f} deg to the back, {math.degrees(w * g * d[0] / k):+.1f} deg sideways' if k > 0 else 'falls over'))
