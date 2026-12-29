@@ -1,0 +1,11 @@
+# Couple with a remote, a phone and a blue bag (website order 61, 15 cm, WOBBLE HEAD)
+- 29 Dec 2026 ~17:10 owner sent the customer's picture: "Make 3d model", right after it: "Wobble head". Taken as: this couple gets wobble heads (told the owner so).
+- Website: couple, 15 cm, paid 29 Dec 17:07 through a payment link, ship by 5 Jan, needed by 11 Jan. The base text field on the order is EMPTY: the text is only on the picture (names: local only, never in a pushed file).
+- Real people: pictures stay local. Two separate statues, nothing touches between them (cut-out = 2 pieces).
+- Front for Tripo = the approved picture itself, no redraw: `upscale_art.py` x3.3, then `cutout.py` (base, background and JPEG halo away) -> `approved/couple_front.png`. Faces untouched.
+- Back = ChatGPT from the front alone, camera walk described arm by arm, left/right swapped in words: right on the first try -> `approved/couple_back.png`.
+- Second small edit: his thumb shows on the back of the shirt (front: 4 fingers on the hip, thumb was missing behind); 2.7 % of the picture changed, used whole (`art/back_gpt2.png`).
+- Colours: skin, black, white, red, blue (5). Lips stay skin, no lipstick.
+- Sizes at 150 mm soles to remote: man 131 mm to the hair, heads 39 and 40 mm high, her hair 62 mm long.
+- Wobble (measured on the picture): his ear to the raised arm 2.4 mm = about 8 degrees of wobble, arm to be turned a little outwards; her hair is one mass with the head and needs about 3 mm of air to back, shoulders and phone; both necks are cut under the chin / beard. Springs not tested yet (`man_on_white_suv/spring/Wobble-Test-A1.3mf`, 97 min, never printed).
+- Waits: the owner's yes for 55 Tripo credits (balance 1805).
