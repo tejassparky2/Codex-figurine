@@ -1044,3 +1044,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-29 ~23:55 owner (photo of the wobble heads first layers, back left corner circled; picture shown to the customer): "Please don't put tower there too lose put in there i marked why you keep forgetting i already said it before and we did it for previous few figurine and Make base as same as we showed them" -> tower rule = back left corner in the checker; bodies v2; base v2 like the picture.
 - 2026-12-29 ~23:59 owner: "dont move in head file because its already printing" -> heads file untouched.
 - 2026-12-30 ~00:08 owner: "What was height of previous base?" / "Make little smaller" -> order 61 base v3, 104 x 40 x 20 mm.
+- 2026-12-30 ~03:32 owner: "Give next u1 and a1 print" -> U1 bodies v2, A1 spare spring holders (order 61).
