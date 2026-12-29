@@ -1031,3 +1031,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~00:25 owner (order 61): "Now glued next", "Na i used activator not to worry", photo "Now this glues there?" -> no, pull test first; picture of the final gluing order sent.
 - 2026-12-30 ~00:40 owner (photo, spring and disc loose): "Pull the spring ?" -> yes, the glued one; asked whether this is the glued one that came off.
 - 2026-12-30 ~00:50 owner: "Can't understand i have sent photo of current state" -> instructions must start from the state in HIS photo, one picture, no either/or questions.
+- 2026-12-30 ~01:00 owner: "No necks are fit and real necks are same size as this?" -> yes, the printed necks are the real ones, same size.
