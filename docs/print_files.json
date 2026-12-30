@@ -243,11 +243,15 @@
   },
   "couple-remote/test-him": {
    "printer": "A1",
-   "file": "projects/couple_remote_bag/wob2/Wobble-Test-1-Him-Necks-Springs-A1-v2.3mf"
+   "file": "projects/couple_remote_bag/wob2/Wobble-Test-Him-A1-v3.3mf"
   },
   "couple-remote/test-her": {
    "printer": "A1",
-   "file": "projects/couple_remote_bag/wob2/Wobble-Test-2-Her-A1.3mf"
+   "file": "projects/couple_remote_bag/wob2/Wobble-Test-Her-A1-v2.3mf"
+  },
+  "couple-remote/her-body": {
+   "printer": "U1",
+   "file": "projects/couple_remote_bag/wob2/u3/upright/Her-Body-one-piece-U1-upright-READY-v1.3mf"
   }
  }
 }

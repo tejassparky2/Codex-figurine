@@ -1,0 +1,5 @@
+"""test3.py : the test plate as small as it can be (owner 31 Dec 02:20 "First give test print, i want all assembly to be the simple and easy possible"): his neck, his head, 6 printed springs, ONE pair of holders for his kit spring.  Her neck is not on it: her body is printed new with the neck in one piece."""
+import sys; sys.path[:0]=['projects/couple_remote_bag/wob2']; import numpy as np,manifold3d as mf,wob2 as q
+M=mf.Manifold; ld=lambda n:(lambda z:M(mf.Mesh(z['v'].astype(np.float32),z['f'].astype(np.uint32))))(np.load(q.O+n+'.npz'))
+def save(n,m): u=m.to_mesh(); f=np.asarray(u.tri_verts).astype(np.int64); np.savez(q.O+n+'.npz',v=np.asarray(u.vert_properties)[:,:3].astype(float),f=f,l=np.zeros(len(f),int))
+n=ld('m_neck'); b=n.bounding_box(); save('t_neck',n.translate((12-(b[0]+b[3])/2,14-(b[1]+b[4])/2,-b[2]))); d=sorted(ld('p_metal').decompose(),key=lambda u:(-u.bounding_box()[1],u.bounding_box()[0])); save('t_hold',M.compose([d[0].translate((-48+32,-22+20,0)),d[3].translate((-48+32,-9+7,0))])); a=[ld('t_neck'),ld('t_hold'),ld('p_springs'),ld('p_mhead')]; print('gaps',[round(a[i].min_gap(a[j],20),1) for i in range(4) for j in range(i)])
