@@ -4673,3 +4673,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec ~16:55 order 61: twist lock v2 (three springs of his kit, his head socket under the balance point) replaces v1. WAIT: print on the A1 after the tail lights, try on HIM.
 - 30 Dec ~17:00 order 61: his spring measured (7.5 mm wide, wire 0.46), lock file v3, 10 rings pulled to 13 mm. WAIT: new spring piece + print after the tail lights.
 - 30 Dec ~17:15 order 61: two thin springs cut (10 + 9 rings). WAIT: he opens one to 13 mm and tries it with two coins; lock v3 prints after the tail lights.
+- 30 Dec ~17:20 order 61: her head is off (photo). ASK: is the small plate still in her neck; photos into neck and head. Her new head (room for the hair, lock printed in) now has to be made.

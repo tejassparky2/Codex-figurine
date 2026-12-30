@@ -1071,3 +1071,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~17:08 owner (order 61): photo "Cuttes" -> last two cuts marked.
 - 2026-12-30 ~17:15 owner (order 61): "This much small springs wobbles like that video?" -> coin test for the table sent.
 - 2026-12-30 ~17:15 owner (order 61): photo of the spring pulled to 5 cm -> small steps picture, use the tight piece that is left.
+- 2026-12-30 ~17:18 owner (order 61): photo: spring still 5 cm, her head taken off.
