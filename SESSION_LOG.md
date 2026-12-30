@@ -4674,3 +4674,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec ~17:00 order 61: his spring measured (7.5 mm wide, wire 0.46), lock file v3, 10 rings pulled to 13 mm. WAIT: new spring piece + print after the tail lights.
 - 30 Dec ~17:15 order 61: two thin springs cut (10 + 9 rings). WAIT: he opens one to 13 mm and tries it with two coins; lock v3 prints after the tail lights.
 - 30 Dec ~17:20 order 61: her head is off (photo). ASK: is the small plate still in her neck; photos into neck and head. Her new head (room for the hair, lock printed in) now has to be made.
+- 30 Dec ~17:25 order 61: thin 13 mm spring confirmed by a second calculation; how long it swings compared with the owner's Shorts. WAIT: coin test, photos of her neck and head hole, print of lock v3.
