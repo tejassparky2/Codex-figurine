@@ -4666,3 +4666,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec ~16:00 order 61: wobble videos measured (test 2.3 s, him 0.7 s, her 0.4 s to half). Her head touches the neck: lump + bent spring, 3 steps sent. WAIT: his next flick test on the base. Order 60: U1 idle, front half v2 waits for the start.
 - 30 Dec 15:58 order 60: front half v2 printing on the U1, ends ~03:50 on 31 Dec, no stop. NEXT A1: back half v1 (9 h 13), then tail lights, base v2, black parts v2; man after the wobble decision.
 - 30 Dec 16:00 order 60: back half printing on the A1, ends ~01:15. Then tail lights, black parts, base. Man on the U1 from ~03:50, waits for the owner on solid or wobble head.
+- 30 Dec ~16:10 order 61: cut marked on his photo (white dot at the chin). WAIT: his next flick test.
