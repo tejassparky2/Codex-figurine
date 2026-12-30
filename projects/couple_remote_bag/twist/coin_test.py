@@ -4,3 +4,6 @@ for d in(.44e-3,.46e-3,.48e-3):
     for N in(7,8): print(f'wire {d*1e3:.2f}, {N} rings move: '+', '.join(f'{n} {a[0]:.1f}/s lean {a[3]:+.1f}{"" if a[4] else " FALLS"}' for n in('HIM','HER') for a in[run(*H[n][0],H[n][1]-[-1.2 if n=="HIM" else 1.2,0,s],H[n][2],d,N,t.FREE*1e-3,OD=7.55e-3)]))
 for c in(1,2):
     M=c*7.71e-3; h=c*1.77; I=np.diag([M*(3*13.5**2+h*h)/12]*2+[M*13.5**2/2]); print(c,'coin(s):',[(f'wire {d*1e3:.2f}',round(float(a[0]),1),bool(a[4])) for d in(.44e-3,.46e-3,.48e-3) for a in[run(M,np.array([0,0,h/2]),I,np.zeros(3),h,d,9,.013,OD=7.55e-3)]],'| the old stiff spring:',round(float(run(M,np.array([0,0,h/2]),I,np.zeros(3),h,.66e-3,3.8,.0183)[0]),1))
+print('his spring of 17:20 (photo beside the tape: rings 2.6 mm apart, 5-6 open rings over 20 mm, both end rings bent closed but slanted):')
+for d in(.44e-3,.46e-3,.48e-3):
+    a=[run(*H[n][0],H[n][1]-[-1.2 if n=="HIM" else 1.2,0,s],H[n][2],d,4.7,t.FREE*1e-3,OD=7.55e-3) for n in('HIM','HER')]; M=2*7.71e-3; h=3.54; I=np.diag([M*(3*13.5**2+h*h)/12]*2+[M*13.5**2/2]); c=run(M,np.array([0,0,h/2]),I,np.zeros(3),h,d,6,.020,OD=7.55e-3); print(f'  wire {d*1e3:.2f}: in the 12.5 mm place 4.7 rings move: HIM {a[0][0]:.1f}/s, HER {a[1][0]:.1f}/s | whole on the table with 2 coins: {c[0]:.1f}/s{"" if c[4] else " FALLS OVER"}')
