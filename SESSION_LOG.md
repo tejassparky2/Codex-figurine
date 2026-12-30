@@ -4679,3 +4679,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec ~18:15 order 61: his new spring is right in the middle (9 rings, 1.2 cm). WAIT: end rings flat, coin test; A1 ~01:15 tail lights, then pins + lock v5.
 - 30 Dec ~18:55 order 61: two good springs (A twist lock, B pins). WAIT: A1 prints the parts (file v5) tonight; coin test; her neck photo.
 - 30 Dec ~19:00 order 61: both springs ready except the wire ends (A flush, B 1.5 mm). WAIT: A1 prints the lock + pin parts (file v5) tonight.
+- 30 Dec ~19:15 order 61: her neck rim cut by mistake; new ring in `Spring-Pins-Lock-Neck-Ring-A1-v6.3mf` (A1, Apricot, 59 min) instead of pins v5. WAIT: he trims the wall; A1 free ~01:15.

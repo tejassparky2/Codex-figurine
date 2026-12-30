@@ -1083,3 +1083,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~18:00 owner: "Should printin new one after a1 finish current running primt" -> yes, order of the A1 prints given; ~18:10 photo of the new spring: middle right, end rings to press flat.
 - 2026-12-30 ~18:50 owner (order 61): photo of two opened springs -> both good, A for the twist lock (cut the loose ring), B for the pins.
 - 2026-12-30 ~18:55 owner (order 61): photo of both springs after the cut -> rings good, wire ends to shorten.
+- 2026-12-30 ~19:00 owner (order 61): "Mistakenly cutted this" (rim of her neck) -> new neck ring added to tonight's A1 file (v6, Apricot instead of Black).
