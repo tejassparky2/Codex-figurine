@@ -131,3 +131,14 @@ My fault on 28 Dec: offered one 9x6x4.5 for everything. Prices read on the shops
 - Brown 8x4x4 (Flipkart Rs 339): outside 21.0 x 10.8 x 11.4 cm = 0.52, just OVER 0.5 kg, so it can be billed as 1 kg. The black one has a 2.1 mm board instead of 3.2.
 - Upack 10x8x6: brown Rs 1,157, black Rs 2,085. Black 10x5x5 only as a mailer, Rs 125 each. EconoFlex is cheaper a piece but packs of 250-500.
 - `box_size.py` now counts the folded outside (2 walls in length and width, 4 in height).
+
+## Links given again (owner 2026-12-30 ~14:04: "give me box link to buy again all box are out of stock"), all IN STOCK on the shop pages that day, 25 pieces, + 5 % GST
+| For | Box (inch) | Link | 25 pieces |
+|---|---|---|---|
+| Solo 13 + 15 | 8.5 x 4 x 4.5 | pethiyan.com/products/85-x-4-x-45-inch-corrugated-packaging-box | Rs 325 |
+| Solo 18 + 20 | 10 x 5 x 5 | pethiyan.com/products/10-x-5-x-5-inch-corrugated-packaging-box | Rs 275 |
+| Couple, family 13 + 15 | 9 x 6 x 4.5 | secureship.in/product/secureship-3-ply-corrugated-carton-box-brown-kraft-packaging-9x6x4-5-in/ | Rs 399, delivery in |
+| Couple, family 18 + 20 | 11 x 8 x 7 | pethiyan.com/products/11-x-8-x-7-inch-corrugated-packaging-box | Rs 425 |
+- 8.5 x 4 x 4.5 is new here: 0.61 = 1 kg courier step, like the brown 8x4x4 (0.52). Upack could not be opened that day (403).
+- Car order (292 x 130 x 180 mm): 14 x 9 x 12 inch 5 ply, SecureShip, 5 for Rs 399, but 5-7 days = too late for it; a local shop: about 13 x 7 x 9 inch.
+- Custom printed box offered to him (6 x 4 x 7 inch, about Rs 150 each, 100 least = Rs 15,000): 8-10 times a plain box; holds 13 cm figurines, too tight for 15 cm with base (7 inch = 178 mm, figurine 164), 15 cm couples too wide (105 against 102 mm). Fine as a gift box later, in 8.5 x 5 x 5 inch, after a sample.

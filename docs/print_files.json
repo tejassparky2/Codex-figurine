@@ -204,6 +204,30 @@
   "couple-remote/base": {
    "printer": "A1",
    "file": "projects/couple_remote_bag/base/a1/Wobble-Couple-Base-A1-v3.3mf"
+  },
+  "white-suv/car-rear": {
+   "printer": "A1",
+   "file": "projects/man_on_white_suv/ready/car/SUV-1-Rear-Half-A1-v1.3mf"
+  },
+  "white-suv/man": {
+   "printer": "U1",
+   "file": "projects/man_on_white_suv/ready/SUV-5-Man-U1-tilt45-READY-v1.3mf"
+  },
+  "white-suv/car-front": {
+   "printer": "U1",
+   "file": "projects/man_on_white_suv/ready/car/SUV-3-Front-Half-U1-v1.3mf"
+  },
+  "white-suv/car-black": {
+   "printer": "A1",
+   "file": "projects/man_on_white_suv/ready/car/SUV-2-Black-Parts-A1-v1.3mf"
+  },
+  "white-suv/tail-lights": {
+   "printer": "A1",
+   "file": "projects/man_on_white_suv/ready/car/SUV-4-Tail-Lights-A1-v1.3mf"
+  },
+  "white-suv/base": {
+   "printer": "A1",
+   "file": "projects/man_on_white_suv/ready/car/SUV-6-Base-A1-v1.3mf"
   }
  }
 }

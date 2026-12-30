@@ -17,7 +17,7 @@ for R in np.arange(np.ceil(hw)+1,hw+40,.5):
     if L0>=body[0]+1.5 and L1<=body[1]-1.5: best=(R,L0,L1); break
 R,L0,L1=best; c0,c1=L0+R,L1-R; n=240; q=lambda r:m3.CrossSection.circle(r,n)
 def prism(r,z0,z1): return m3.Manifold.batch_hull([m3.Manifold.cylinder(z1-z0,r,r,n).translate([cx,y,z0]) for y in (c0,c1)])
-base=m3.Manifold.batch_hull([prism(R,BEV,H-BEV),prism(R-BEV,0,H)])
+base=m3.Manifold.batch_hull([prism(R,.25,H-BEV),prism(R-.25,0,H-BEV),prism(R-BEV,2,H)])      # plate side: 0.25 mm at most, a big bevel hangs in the air and curls (rule holds-plate, 30 Dec)
 fit=BK.measure_fit(V,F,low_mm=a.low); feet=m3.CrossSection([np.array(p,float) for p in fit['feet1p5']],m3.FillRule.NonZero).offset(CLEAR,m3.JoinType.Round); base=base-feet.extrude(POCKET+1).translate([0,0,H-POCKET])
 P,_=BK.line_polygons(a.text); Q=np.vstack(P); k=a.ink/np.ptp(Q[:,1]); cs=m3.CrossSection([np.ascontiguousarray(p) for p in P],m3.FillRule.EvenOdd).translate([-(Q[:,0].min()+Q[:,0].max())/2,-(Q[:,1].min()+Q[:,1].max())/2]).scale([k,k]); tw=np.ptp(Q[:,0])*k
 sh=H-2*3.2; sw=min(tw+20,np.pi*(R-TS)*.80); rr=lambda w,h,r:m3.CrossSection.square([w-2*r,h-2*r],True).offset(r,m3.JoinType.Round,2,64); Rn=R-TS/2                      # neutral radius of the bent strip

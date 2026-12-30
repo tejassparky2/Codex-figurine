@@ -21,7 +21,7 @@ def read(path):
 
 def hanging(path):
     """layers 2..5: share of the outer wall that the slicer slowed down as overhang (edge printed over nothing)"""
-    typ, lay, f = "", 0, 0.; S = collections.defaultdict(collections.Counter)
+    typ, lay, f = "", 0, 0.; S = collections.defaultdict(collections.Counter); fast = collections.Counter()      # fast[layer] = quickest line of ANY kind: a whole layer that is slow = a tiny part cooling down, not an edge in the air (tail lights of the white SUV, 30 Dec 2026)
     for l in open(path, errors="ignore"):
         if l.startswith(("; CHANGE_LAYER", ";LAYER_CHANGE")): lay += 1
         elif l.startswith(("; FEATURE:", ";TYPE:")): typ = l.split(":")[1].strip()
@@ -29,8 +29,9 @@ def hanging(path):
             m = {k: float(v) for k, v in re.findall(r"([XYEF])(-?[\d.]+)", l.split(";")[0])}; f = m.get("F", f)
             if m.get("E", 0) > 0 and ("X" in m or "Y" in m): S[lay][round(f / 60)] += m["E"]
         elif l.startswith("G1") and lay <= 25 and " F" in l: f = float(re.search(r"F([\d.]+)", l).group(1))
+        if l.startswith("G1") and lay <= 25 and " E" in l and "E-" not in l and ("X" in l or "Y" in l) and typ.lower() not in ("", "custom", "prime tower"): fast[lay] = max(fast[lay], f / 60)
         if lay > 25: break
-    top = max((v for c in S.values() for v in c), default=0); return {k: sum(e for v, e in S[k].items() if v < .4 * top) / max(sum(S[k].values()), 1e-9) for k in range(2, 6) if S[k]}
+    top = max((v for c in S.values() for v in c), default=0); return {k: sum(e for v, e in S[k].items() if v < .4 * top) / max(sum(S[k].values()), 1e-9) for k in range(2, 6) if S[k] and fast[k] >= .4 * top}
 
 
 def main():

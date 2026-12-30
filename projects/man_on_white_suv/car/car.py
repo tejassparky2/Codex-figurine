@@ -53,7 +53,7 @@ def along_x(pts,u0,u1,rnd=0):                          # (y,z) outline on both f
 WHITE,BLACK,SILVER,ORANGE,RED=0,1,2,3,4
 parts=[[WHITE,L(0.)]]
 TAG={}                                          # name -> the lists of the parts that can be glued in instead of printed in (fewer colour changes)
-SPLIT='--split' in sys.argv; INS={}; PLAY=.145; BGAP=.12      # model mm: 0.12 mm all round and 0.1 mm behind every glued-in part at the real size
+SPLIT='--split' in sys.argv; INS={}; PLAY=.195; BGAP=.14      # model mm: 0.16 mm all round (our glue rule 0.16-0.25, 30 Dec; before 0.12) and 0.1 mm behind every glued-in part at the real size
 LF=lambda h:Lc(-(.1+.4*np.ceil((-h-.1)/.4-1e-6)),-40.,60.); FBOX=M.cube((200,100,200)).translate((-100,-40,-20))
 def shelf(C,hc,floor,region,hang=True,st=.4):          # black 45 deg fillet under a ledge in a black recess: black on black = not seen, but the ledge prints without support
     w=[]; k=1

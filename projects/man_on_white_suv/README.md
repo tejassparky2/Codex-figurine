@@ -63,3 +63,19 @@
   A1 then: rear 8 h 11 + black 5 h 16 + base 4 h 43 + tail lights about 15 min = 18 h 25; U1 16 h 40 as before. TO DO in `car.py --split` before the print files: reflectors + brake light back into the body (`put` instead of `insert`), rebuild, `fit.py`, `support_map.py`.
 - 30 Dec 13:46 owner: "got that car one order how can we make it 18cm can we increase figurine size?" -> ORDER IS ON. Yes: only the man grows, the car stays (`size_options.py NAME BASE HAIR`, sheet `size_sheet.py` -> `renders/Size-choices.jpg`, one scale): 1 = now (man 123.3 mm sitting, base 23.3, 180.0 in all), 2 = man x 1.089 (134.3 mm) + base 15 mm = 180.0, letters 7 instead of 13 mm (`base/pill15`), 3 = man x 1.24 (152.8 mm), 180 without the base, 194 with it. My pick 2. Waits: which size, solid or wobble.
 - 30 Dec 13:50 `car.py --split`: reflectors + brake light printed in again (`put`), `fit.py` + `plates.py` follow; parts before that = `car/w/before_30dec/`.
+- 30 Dec ~14:00 owner: "Yes 2" -> man x 1.089 on the 15 mm base, solid head. **SIX PRINT FILES BUILT, all rules PASS, in PRINT NOW and on the website (key white-suv/...)**, built by `ready/car.sh rear|black|front|lamps|base` and `ready/man/go.sh`:
+  | file | printer | time | colours |
+  |---|---|---|---|
+  | SUV-1-Rear-Half-A1-v1 (sent 14:04) | A1 | 9 h 13 | Pure White 217 g, Red 6 g |
+  | SUV-4-Tail-Lights-A1-v1 | A1 | 17 min | Red |
+  | SUV-6-Base-A1-v1 | A1 | 3 h 40 | Black 123, Pure White 2 |
+  | SUV-2-Black-Parts-A1-v1 | A1 | 5 h 11 | Black 123, Simply Silver 9 |
+  | SUV-5-Man-U1-tilt45-READY-v1 (sent 14:16) | U1 | 9 h 20, stop at +3 h 54 (layer 223): Royal Blue out, Silk Molten Gold in | Pure White 40, Royal Blue 18, Apricot 21, Black 22 |
+  | SUV-3-Front-Half-U1-v1 | U1 | 11 h 50, no stop | Pure White 182, Black 29, Simply Silver 13, Orange 2 |
+  Sum 442 g Pure White, 298 g Black. The SAME white on both halves.
+  - Changed for the files: play of every glued part 0.12 -> 0.16 mm (our rule 0.16-0.25; `PLAY` in car.py), `fit.py` again: all ways free, overlap 0. Both halves at 0.16 mm layers. Belly trimmed flat (rear 1.25, front 0.42 mm) = 3100 mm2 on the plate instead of 90. Supports had grown into the window pockets at 0.16 mm -> blockers above the belt line. Silver bar + emblem + mirrors on the front plate, left side.
+  - Man: heels touch the bumper = second glue place (72 mm2) beside the seat (660 mm2); way on: from the front top (`way_in.py`). Gap behind the arms of the glasses filled in skin (`arm_fill.py`); `fragile_fix.py` put ragged gold blocks round the rims = rejected. Upright 7 h 15 with 91 mm2 support on the face, tilted 9 h 17 with none -> tilted. Moved 25 mm forward so that the tower stands behind him.
+  - Base: bottom bevel of `pill_base.py` 1.2 -> 0.25 mm (hung in the air).
+  - Checkers: `first_layer.py` no longer calls a tiny part that cools slowly "hanging"; `new_islands.py` ignores solid crumbs inside the walls. Self-test 16/16.
+  - Date: needed 1 Jan, long way north; prints end about noon on 31 Dec. Not promised.
+  - STILL TO DO: gluing pictures (numbered), box about 13 x 7 x 9 inch (local shop).

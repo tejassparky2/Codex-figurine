@@ -12,4 +12,5 @@ for _ in range(14): s=(lo+hi)/2; u,a=place(s); lo,hi=(s,hi) if u[:,2].max()<hair
 print(name,'man x %.3f'%s,'| man %.1f mm high'%np.ptp(u[:,2]),'| hair %.1f above the road'%u[:,2].max(),'| soles %.1f above the road, %.1f mm in front of the car'%(u[:,2].min(),c['v'][:,1].min()-u[:,1].min()),'| glue %.0f mm2'%a,'| wide %.1f'%np.ptp(u[:,0]))
 r=np.load(J+'car/w/r.npz'); L=np.array([5,1,0,6,7])[l]; V=np.concatenate([r['v'],u]); F=np.concatenate([r['f'],f+len(r['v'])]); LL=np.concatenate([r['l'],L])
 if B>0: b=np.load(J+f'base/pill{"" if B>20 else int(B)}/assembled.npz'); V=V+b['fig_off']; n=len(V); V=np.concatenate([V,b['bv']]); F=np.concatenate([F,b['bf']+n]); LL=np.concatenate([LL,np.where(b['bl']==0,1,0)])
+np.savez(J+f'color_r1/work/f_{name}.npz',v=u-[0,Q['ty'],u[:,2].min()],f=f,l=l); json.dump(dict(ty=Q['ty'],tz=float(u[:,2].min()),scale=s),open(J+f'seat_{name}.json','w'))      # the man alone, soles on z = 0, for seat.py
 np.savez(J+f'car/w/opt_{name}.npz',v=V,f=F,l=LL); print('   all together %.1f high, %.1f long, %.1f wide'%tuple(np.ptp(V,0)[[2,1,0]]))
