@@ -1079,3 +1079,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~17:45 owner (order 61): Short "See how he attached the spring" -> pin in the neck, spring in the head; same way built, file v4 with pins and lock.
 - 2026-12-30 ~17:55 owner (order 61): "But won't head come off? Do research on how people do what is best and effective way" -> researched, pins with lip + wire end in a hole + gel, pull test, file v5.
 - 2026-12-30 ~18:00 owner (order 61): two YouTube videos on springs -> factory: tight rings on a stud, wide rings in the head; hand made: glue on the bottom ring, tape, 24 h. Our pins stay.
+- 2026-12-30 ~18:00 owner (order 61): "How it holds ?" -> cut-open picture of the pin joint.
