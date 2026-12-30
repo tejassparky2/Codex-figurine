@@ -1058,3 +1058,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~15:11 owner (picture of the gluing order): "Why suv has so many parts?" -> 19 car parts: 4 for the size and the supports, the rest to save colour changes; version with tail lights, bar and badge printed in being built (15 parts).
 - 2026-12-30 ~15:12 owner: "And why both printer for cone holder i only started a1 file to print" -> one is enough, A1 is right (caps printing on the A1 since about 15:10).
 - 2026-12-30 ~15:19 owner: "U1 can't print wheel and rest together?"; ~15:20 "The neck and spring seems bent not straight" (2 photos) -> spring bent, picture how to straighten.
+- 2026-12-30 ~15:30 owner (white SUV): "Let's use both printers" -> car in 19 parts, U1 + A1 at the same time.
