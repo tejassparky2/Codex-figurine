@@ -4690,3 +4690,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-31 02:12 order 61: new wobble design `projects/couple_remote_bag/wob2/` (same weight 19.6 / 19.9 g, one printed spring low in the neck), 2 A1 test files sent. NEXT: his test, his pick of the spring, then both heads in colour on the U1; car man the same way.
 - 2026-12-31 02:35 order 61: test head him (A1), test head her (A1), her new one-piece body (U1, 5 h 15, 1 stop) sent. NEXT: test result + spring choice -> both coloured heads for the U1 with the same weight as the tests.
 - 2026-12-31 02:47 A1: Wobble-Test-Him-A1-v3 started through Bambu Studio on the owner's request, end ~04:25. U1: car front, then her one-piece body.
+- 2026-12-31 03:05 order 61: holders with a wire hook for the metal spring (owner's sketch) sent, 22 min on the A1 after the running test (ends ~04:22).
