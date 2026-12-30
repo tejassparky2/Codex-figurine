@@ -293,6 +293,14 @@
    "rule": "glue faces always FLAT on FLAT and really touching: 60 mm2 or more a joint, half of the pushed face, one flat face of 40 mm2 or more; a curved joint only when it cannot be flat, and then he is told",
    "check": "auto:glue_flat",
    "was": "2026-12-30: Head not getting glued tried many / Why you didn't made then glue perfect? -> the glue must TOUCH both parts: scripts/qa/glue_area.py on every joint in its glued position, at least 60 mm2, and half of the pushed face; measured again after any change of a part"
+  },
+  {
+   "id": "wobble-head",
+   "on": "wobble",
+   "date": "2026-12-30",
+   "words": "Her head also turned wrongly (30 Dec; before: The neck and spring seems bent not straight / The head wobbles very little compared to prototype)",
+   "rule": "wobble heads: a flat or key on holder and head so the head goes on ONE way only; picture with the front marked; spring level and straight before the glue; 14 deg free all round",
+   "check": "look"
   }
  ]
 }
