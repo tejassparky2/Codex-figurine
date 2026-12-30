@@ -1095,3 +1095,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-31 02:56 owner (sketch): metal spring goes into a hole, the rest of its wire is bent through the wall and glued. Built as holders with a wire hook (order 61).
 - 2026-12-31 03:05 owner: small closed hole instead of the big gap in the spring holder, wire bent back the opposite way so it cannot go out (done, v2).
 - 2026-12-31 03:15 owner: "Start something long on a1 and u1 after both finish so i get time to sleep" -> long prints for the night have NO stop and no colour to change; files with a stop go in the daytime.
+- 2026-12-31 03:33 owner: "start u1 print" / "plate is empty start" (started through Snapmaker Orca). A print is started from here only after they say the plate is empty.

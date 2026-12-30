@@ -4692,3 +4692,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 2026-12-31 02:47 A1: Wobble-Test-Him-A1-v3 started through Bambu Studio on the owner's request, end ~04:25. U1: car front, then her one-piece body.
 - 2026-12-31 03:05 order 61: holders with a wire hook for the metal spring (owner's sketch) sent, 22 min on the A1 after the running test (ends ~04:22).
 - 2026-12-31 03:28 U1 free (car front half done). Night: U1 SUV-2-Black-Parts-U1-v1 (5 h), A1 SUV-6-Base-A1-v2 (3 h 45) after the wobble test (~04:21). The owner clears the plates, then I may start them on their word.
+- 2026-12-31 03:38 U1: SUV-2-Black-Parts-U1-v1 started on the owner's word ("plate is empty start"), end ~08:40. A1 next: SUV-6-Base-A1-v2 after 04:21, only when they say the plate is empty.
