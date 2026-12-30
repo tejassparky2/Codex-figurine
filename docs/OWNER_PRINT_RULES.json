@@ -325,6 +325,14 @@
    "words": "And make everything fit and easy assembly and efftive (30 Dec)",
    "rule": "wobble heads: at most 2 new parts a head, one size, screwed on, front marked; everything holds and swings DRY before any glue; 6 step pictures",
    "check": "look"
+  },
+  {
+   "id": "ready-made-first",
+   "on": "wobble",
+   "date": "2026-12-31",
+   "words": "If we try anything new before building from scratch do deep research use deep and see what other made we can adapt because we get working one on first try (31 Dec)",
+   "rule": "a NEW mechanism (wobble head, hinge, lock, clip): before designing, 3 or more well rated working models are opened (plate picture, assembly text, buyers' comments), the answer names them, what was taken over and what was changed and why",
+   "check": "look"
   }
  ]
 }

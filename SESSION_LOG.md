@@ -4686,3 +4686,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec ~21:30 order 61 kit v8 made easier once more (room for old wire stubs), step pictures for both heads; order 60 waits for solid / wobble head of the man (decides the dispatch date).
 - 30 Dec ~21:55 order 60: date is flexible (customer wants a bobble head, was told 10 days). Solid man not printed; wobble version after the couple dry test.
 - 2026-12-31 01:20 order 60 rear half printed; order 61 wobble kit v8 printing on the A1. Owner showed two ready printed bobbleheads (printed zig-zag spring in square holes): proposed for the car man, waits for his yes.
+- 2026-12-31 01:35 order 61 kit v8 printed (parts named on his photo, `renders/Kit-parts-named.jpg`), dry test of her head runs. Order 60: wobble test with a printed folded spring sent (`projects/man_on_white_suv/wobble/`), waits for print + his pick strong / soft.

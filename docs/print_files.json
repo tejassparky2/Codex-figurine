@@ -232,6 +232,10 @@
   "couple-remote/twist-lock": {
    "printer": "A1",
    "file": "projects/couple_remote_bag/twist/Wobble-Kit-Screw-On-A1-v8.3mf"
+  },
+  "white-suv/wobble-test": {
+   "printer": "A1",
+   "file": "projects/man_on_white_suv/wobble/Man-Wobble-Test-A1.3mf"
   }
  }
 }
