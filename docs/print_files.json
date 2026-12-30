@@ -218,8 +218,8 @@
    "file": "projects/man_on_white_suv/ready/car/SUV-3-Front-Half-U1-v2.3mf"
   },
   "white-suv/car-black": {
-   "printer": "A1",
-   "file": "projects/man_on_white_suv/ready/car/SUV-2-Black-Parts-A1-v3.3mf"
+   "printer": "U1",
+   "file": "projects/man_on_white_suv/ready/car/SUV-2-Black-Parts-U1-v1.3mf"
   },
   "white-suv/tail-lights": {
    "printer": "A1",
