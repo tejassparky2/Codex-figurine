@@ -1053,3 +1053,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 14:37 owner (white SUV): "Make sure the car is perfect and all glues fits well simulate everything give me renders" -> 21 parts simulated in gluing order, black parts, base, man and front half improved, 4 pictures sent.
 - 2026-12-30 14:57 owner (order 61, photo): "Head not getting glued tried many" -> holder was flat, hole is a cone: cone caps + step pictures.
 - 2026-12-30 15:04 owner (order 61): "Why you didn't made then glue perfect?" -> cause told, `glue_area.py` + rule glue-area for every glued file.
+- 2026-12-30 ~15:07 owner: "I said you to simulate all and said to make perfectly glue right still why it's not" -> own mistake admitted; cap checked against the real print lines of both heads.
