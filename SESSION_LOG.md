@@ -4671,3 +4671,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec ~16:40 order 61: both heads swing too little, measured; cause = balance of the real heads, not the spring. PROPOSED softer spring in small cups, him first. WAIT: his yes (cut the old spring). A1 free ~01:15.
 - 30 Dec ~16:45 order 61: twist lock for the spring built and sent (A1, Black, 48 min, after the back half of the car ~01:15). WAIT: his print + first try on HIS head; then new head for her.
 - 30 Dec ~16:55 order 61: twist lock v2 (three springs of his kit, his head socket under the balance point) replaces v1. WAIT: print on the A1 after the tail lights, try on HIM.
+- 30 Dec ~17:00 order 61: his spring measured (7.5 mm wide, wire 0.46), lock file v3, 10 rings pulled to 13 mm. WAIT: new spring piece + print after the tail lights.

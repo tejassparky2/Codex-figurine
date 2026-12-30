@@ -1,6 +1,6 @@
 """fit_lines.py : the twist lock from the PRINT LINES of the A1 file: does the holder go in, at which turn does it get tight, does it hold?  (grid 0.05 mm, height steps 0.04 mm)"""
 import re,math,sys,numpy as np,cv2; sys.path[:0]=['projects/couple_remote_bag/twist','projects/couple_remote_bag/heads']; import twist as t
-G='projects/couple_remote_bag/twist/w/s2/re/plate_1.gcode'; R=20.; n=280; L={}; z=x=y=0.; w=.42; h=.2; typ=''
+G='projects/couple_remote_bag/twist/w/s3/re/plate_1.gcode'; R=20.; n=280; L={}; z=x=y=0.; w=.42; h=.2; typ=''
 for ln in open(G,errors='ignore'):
     if ln[:1]==';':
         if ln.startswith('; FEATURE:'): typ=ln[10:].strip()
@@ -25,7 +25,7 @@ def grid(px,py):                                          # layers of one piece 
         if m.any(): o.append((zz-hh,zz,m))
     return o
 def at(g,zc): return next((m for a,b,m in g if a<=zc<b),None)
-S={'neck tight':(-22,16),'neck loose':(-7,16),'head tight':(9,16),'head loose':(26,16)}; H=[(a,b,m*(np.hypot(*np.mgrid[-n/2:n/2,-n/2:n/2])<5.0*R).astype(np.uint8)) for a,b,m in grid(-26+21,31)]; ZS=np.arange(.02,2.2,.04)
+S={'neck tight':(-22,16),'neck loose':(-7,16),'head tight':(9,16),'head loose':(26,16)}; H=[(a,b,m*(np.hypot(*np.mgrid[-n/2:n/2,-n/2:n/2])<5.0*R).astype(np.uint8)) for a,b,m in grid(-26+2*17,31)]; ZS=np.arange(.02,2.2,.04)
 def ov(sg,ang,dz,rot=cv2.getRotationMatrix2D):
     A=rot(((n-1)/2,(n-1)/2),-ang,1); v=0
     for zc in ZS:

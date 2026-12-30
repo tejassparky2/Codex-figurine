@@ -13,7 +13,8 @@ REL,FLOOR,AIR=.9,.55,.12                                           # room under 
 TURN=2*LIP+GAPA; UP=2.5                                            # turn to the stop; the head stands this much higher than before
 def sector(a0,a1,r=20.,h=20.,z=-5.): q=np.radians(np.linspace(a0,a1,max(3,int((a1-a0)/4)))); return M.extrude(mf.CrossSection([[(0,0)]+[(r*math.cos(t),r*math.sin(t)) for t in q]]),h).translate((0,0,z))
 SEAT=REL+FLOOR; ZR=lambda t:.25-PIT*t; ZL=lambda t:ZR(t-TIGHT)-(RW-FL/2)          # height of the 45 deg faces at the rim / at the wall; t = angle from the middle of the lip or gap
-SPR={1:('8 x 44.5',6.35,.62),2:('8 x 28.5',6.7,.48),3:('8 x 31.5',6.6,.52)}      # dots: spring of his kit (coil pitch read in his photo 0.73 / 0.55 / 0.60 = wire at most that thick), post width, post height a little under the wire
+SPR={1:('thin',6.2,.48),2:('thin',6.45,.48),3:('thin',6.65,.48)}      # dots: post width for the thin kit spring (label 8 x 28.5; on his tape 30 Dec, two photos: 7.2-7.7 mm wide, wire about 0.46: inside about 6.6), post height
+POSTS=(1,1,2,2,2,2,3,3)
 EHIM=(1.2,-1.0)                                                      # his balance point is 1.5 right, 1.2 back of the old holder: lock axis moved there (socket frame, upside down in the head)
 def socket(od,rel=True,loose=0.,e=None):                                            # stands on its floor, opening up
     z=SEAT; top=z+FH+.95; RW,RL=globals()['RW']+loose,globals()['RL']+loose*.5; s=(M.batch_hull([M.cylinder(.4,5.7).translate((-e[0],-e[1],0)),cyl(od,.1,1.36)])+cyl(od,top-1.36,1.36) if e else cyl(od,top) if od<12 or not rel else cyl(11.4,1.56,0,od)+cyl(od,top-1.55,1.55))-cyl(2*RW,9,z)      # head: foot only as wide as the old disc, so the whole foot touches
@@ -31,7 +32,7 @@ def holder(post,n=0,ph=None):                                               # fl
     for i in range(n): h=h-cyl(.9,.6,-.1).translate((2.35*math.cos(math.radians(150+45*i)),2.35*math.sin(math.radians(150+45*i)),0))
     return h
 POST,LD=.62,.8                                                       # post a little lower than the wire is thick (0.66-0.73): the lock disc presses the ring down; lock disc thickness
-def lock(): return cyl(8.3,LD)-(sector(-55,55)-cyl(6.3,9,-4))        # slides in over the last ring, glued flat on the post; gap of 110 deg for the rising wire (same way as the discs he already used)
+def lock(): return cyl(8.3,LD)-(sector(-55,55)-cyl(5.7,9,-4))        # slides in over the last ring, glued flat on the post; gap of 110 deg for the rising wire (same way as the discs he already used)
 DIST=18.3+UP-2*SEAT                                                 # flange bottom to flange bottom when the head is on (old disc faces are 18.3 mm apart in the plan)
 FREE=DIST-2*(FH+.7+LD)                                                # spring that can move
 def jig():
@@ -61,8 +62,7 @@ if __name__=='__main__':
         b,t=jig(); P=[b.translate((0,-22,0)),t.translate((0,-2,0))]
         for i,x in enumerate((-22,-7)): P.append(socket(11.3 if i==0 else 11.3,True,.1*i).translate((x,16,0)))
         for i,x in enumerate((9,26)): P.append(socket(13.,True,.1*i,EHIM).translate((x,16,0)))
-        for i in range(8): P.append(lock().translate((-27+i*9.6,43,0)))
-        for i in range(3):
-            for j in(0,1): P.append(holder(SPR[i+1][1],i+1,SPR[i+1][2]).translate((-26+i*21+j*10.6,31,0)))
+        for i in range(8): P.append(lock().translate((27+i%2*10,-27+i//2*10,0)))
+        for i,q in enumerate(POSTS): P.append(holder(SPR[q][1],q,SPR[q][2]).translate((-26+i%4*17.,31+i//4*11,0)))
         m=M.compose(P); print('pieces',len(m.decompose()),'box',[round(v,1) for v in m.bounding_box()],'volume cm3',round(m.volume()/1000,1)); save('plate',m)
         for n,q in(('neck_socket',socket(11.3)),('head_socket',socket(13.,True,0.,EHIM)),('holder',holder(6.4)),('lock',lock()),('jig_base',b),('jig_top',t)): save(n,q)
