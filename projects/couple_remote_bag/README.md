@@ -131,3 +131,7 @@
   - Sent `renders/More-wobble.jpg` (`free_steps.py`): paper strip between hair and back, push the head away from where it sticks, repeat. If still too little: new head with the hair ends 3 mm further from the back.
   - HIS head: 15-17 deg free all round = room like the test head; spring must stand straight BEFORE the head goes on.
   - LESSON: a wobble head needs 14 deg free in every direction like the test he liked; I had accepted 8.
+- 30 Dec ~15:50 owner: Drive folder with wobble videos, then "Have added 2 more check". Measured (rough, from the pictures): time until the swing is half as big: test head ~2.3 s, HIM ~0.7 s, HER ~0.4 s (hers is a weak measurement: hand-held, 30 fps).
+  - CORRECTION: the 15:35 answer was about HER head only. The first video is HIS head: it is glued and swings free (height as planned, smooth decay, no contact seen); his body was held in the fingers, the test plate was pressed on the floor. Fair test: him on the base, hold only the base. Not proven that the hand is the whole reason.
+  - HER: in the photo her head rests on the front of the neck (gap shut there, open on the ear side) with a small pale lump between them that is NOT in the model (dry glue or support). Sent `renders/Wobble-from-videos.jpg` (`heads/video_steps.py`): cut the lump, bend the head until the gap is the same all round, paper strip under the hair.
+  - If hers stays short after that: new head with the hair ends 3 mm further from the back.

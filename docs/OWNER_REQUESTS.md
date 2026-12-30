@@ -1060,3 +1060,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~15:19 owner: "U1 can't print wheel and rest together?"; ~15:20 "The neck and spring seems bent not straight" (2 photos) -> spring bent, picture how to straighten.
 - 2026-12-30 ~15:30 owner (white SUV): "Let's use both printers" -> car in 19 parts, U1 + A1 at the same time.
 - 2026-12-30 ~15:35 owner (order 61): "The head wobbles very little compared to prototype" -> hair touches the waist (9 deg free, less with the bent spring) + heavier long hair; steps with a paper strip sent.
+- 2026-12-30 ~15:40 owner (order 61): Drive folder "Wobble compare", then "Have added 2 more check" -> both heads measured against the test head; my earlier answer had only looked at her head; 3 steps for her, fair test on the base for him.

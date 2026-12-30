@@ -1,0 +1,16 @@
+"""video_steps.py : what the owner's wobble videos of 30 Dec show, and how to free her head -> renders/Wobble-from-videos.jpg (photo local only)."""
+import math; from PIL import Image,ImageDraw,ImageFont,ImageOps
+R='projects/couple_remote_bag/renders/'; f=lambda s:ImageFont.truetype('arialbd.ttf',s); G,RED,Y='#0A7A3D','#FF1F1F','#FFE27A'; w,h=1000,1050
+p=Image.open('docs/owner_photos_local_her_neck_2026-12-30.jpg').convert('RGB').rotate(33,expand=True,fillcolor=(150,150,150)); W,H=p.size; p=p.crop((int(W*.20),int(H*.05),int(W*.78),int(H*.86))); p=p.resize((1100,int(p.height*1100/p.width))); y0=int(p.height*.32)
+src=p.crop((120,y0+60,880,y0+720)).resize((1000,868),Image.LANCZOS); k=1000/760; T=lambda x,y:((x-120)*k,(y-210)*k+170)
+def card(im,n,t):
+    o=Image.new('RGB',(w,h),'white'); (o.paste(im,(0,170)) if im else None); d=ImageDraw.Draw(o); d.ellipse((24,24,134,134),fill=G); d.text((79,79),n,font=f(74),fill='white',anchor='mm'); d.multiline_text((160,79),t,font=f(47),fill='black',anchor='lm',spacing=8); d.rectangle((0,0,w-1,h-1),outline='#D0D4D8',width=3); return o,d
+def tag(d,x,y,t,s=36): q=d.multiline_textbbox((x,y),t,font=f(s),anchor='mm',align='center'); d.rounded_rectangle((q[0]-14,q[1]-10,q[2]+14,q[3]+12),12,fill='white',outline=G,width=4); d.multiline_text((x,y),t,font=f(s),fill='black',anchor='mm',align='center')
+def arr(d,a,b,wd=24): d.line((*a,*b),fill=RED,width=wd); L=math.hypot(b[0]-a[0],b[1]-a[1]); u=((b[0]-a[0])/L,(b[1]-a[1])/L); n=(-u[1],u[0]); s=wd*1.6; d.polygon([(b[0]+u[0]*wd*2.2,b[1]+u[1]*wd*2.2),(b[0]+n[0]*s,b[1]+n[1]*s),(b[0]-n[0]*s,b[1]-n[1]*s)],fill=RED)
+a,d=card(src,'1','HER: cut this small lump off.\nDry glue or support?'); x,y=T(430,393); d.ellipse((x-62,y-52,x+62,y+52),outline=RED,width=10); tag(d,500,985,'Here the head rests on the neck')
+b,d=card(src,'2','HER: bend the head this way until\nthe gap is the same all round'); arr(d,T(330,250),T(560,250)); x,y=T(425,405); d.line((x-60,y+110,x,y+16),fill=Y,width=8); tag(d,x-110,y+150,'touches',34); x,y=T(565,455); d.line((x+130,y+90,x+10,y),fill=Y,width=8); tag(d,x+190,y+125,'open',34)
+c=Image.open(R+'More-wobble.jpg').crop((1020,0,2020,1050)); d=ImageDraw.Draw(c); d.rectangle((4,4,996,168),fill='white'); d.ellipse((24,24,134,134),fill=G); d.text((79,79),'3',font=f(74),fill='white',anchor='mm'); d.multiline_text((160,79),'HER: paper strip from below. It must\nslide in everywhere',font=f(46),fill='black',anchor='lm',spacing=8)
+e,d=card(None,'!','Measured in your videos'); d.text((60,215),'Time until the wobble is half as big',font=f(40),fill='black')
+for n,(t,z,c0) in enumerate((('Test head',2.3,G),('HIM',.7,'#C9A227'),('HER',.4,'#D02020'))): yy=300+n*140; d.text((60,yy),t,font=f(44),fill='black'); d.rounded_rectangle((330,yy,330+int(z*170),yy+56),8,fill=c0); d.text((345+int(z*170),yy+28),f'about {z:.1f} s',font=f(40),fill='black',anchor='lm')
+d.multiline_text((60,745),'HIM: swings free, no rubbing seen.\nStand him on the base, hold only the\nbase and flick again. In the video your\nfingers hold his body, the test plate\nwas pressed on the floor.',font=f(40),fill='black',spacing=14)
+o=Image.new('RGB',(2020,2120),'white'); [o.paste(q,((n%2)*1020,(n//2)*1070)) for n,q in enumerate((e,a,b,c))]; o.save(R+'Wobble-from-videos.jpg',quality=92); print(o.size)
