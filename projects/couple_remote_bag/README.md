@@ -199,3 +199,4 @@
 - 30 Dec ~18:50 owner photo (no words): TWO opened springs on the tape, both usable (`twist/two_springs.py` -> `renders/Two-springs.jpg`).
   - A: 9 middle rings 1.43 mm apart, right end closed flat, left ring still 3 mm away. Cut that ring off = 1.3 cm, about 7.5 rings move: him 2.6, her 2.7 a second (video 2.7). For the TWIST LOCK.
   - B: 2 tight rings at each end, 14 mm open between (~6 rings), a 3 mm wire tail (goes into the hole of the pin): him 3.4, her 3.2. For the PINS.
+- 30 Dec ~18:55 owner photo (no words, dark, no tape): loose ring of spring A is cut off, the rings of both are unchanged (spacing ratio A : B as on the tape). Wire ends still stick out -> sent `renders/Spring-ends.jpg` (`twist/spring_tails.py`): A cut both ends close to the ring (the twist-lock holder has no hole for them); B leave 1.5 mm at each end (the hole in the pin foot is 1.5 mm deep, `pins.BASE`), its right end is about 4 mm now.
