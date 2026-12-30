@@ -27,7 +27,7 @@ for i,q in enumerate(split(*ld('i_glass_side.npz'))): put(B,(rz(q[0],np.pi/2),q[
 u,f,d=upright(*ld('i_glass_rear.npz')); print('rear glass turned %.0f deg'%d,put(B,(u,f),72,-18))
 cat(B,'b_black.npz'); cat(S,'b_silver.npz')
 R=[]; x=-40
-for n in ('i_lamps.npz','i_reflectors.npz','i_brake.npz'):
+for n in ('i_lamps.npz',):
     for q in split(*ld(n)): s=np.ptp(q[0],0); put(R,q,x+s[0]/2,0); x+=s[0]+6
 cat(R,'r_red.npz')
 # U1 front plate also takes the mirrors (their colours are there anyway), the silver bar and the emblem

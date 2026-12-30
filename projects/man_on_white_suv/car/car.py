@@ -134,7 +134,7 @@ L0=float(SY(1664))
 lens=[(70,984),(246,986),(228,1003),(74,1003)]; refl=poly(b2([(81,1219),(165,1221),(170,1228),(168,1248),(163,1253),(92,1250),(86,1243)]))
 if SPLIT:                                        # the white strip under the red lamp belongs to the body, the bar runs below it
     lens2=poly(b2([(40,970),(246,970),(246,986),(228,1003),(74,1003),(40,1003)])); cb=poly(b2(bar))-lens2; cb=CS.compose([q for q in cb.decompose() if q.area()>3])
-    insert('lamps',poly(b2(red)),lambda c:y(c,L0,B1),.3,RED,2.2); INS['lamps'][1]=INS['lamps'][1]-M.cube((200,L0+.16+50,200)).translate((-100,-50,0)); insert('bar',cb,lambda c:y(c,L0,B1),.3,SILVER,1.32); insert('reflectors',refl,lambda c:y(c,B0,B1),.2,RED,1.32)
+    insert('lamps',poly(b2(red)),lambda c:y(c,L0,B1),.3,RED,2.2); INS['lamps'][1]=INS['lamps'][1]-M.cube((200,L0+.16+50,200)).translate((-100,-50,0)); insert('bar',cb,lambda c:y(c,L0,B1),.3,SILVER,1.32); put(y(refl,B0,B1),-2.,.2,RED)      # reflectors + brake light printed in, not glued (owner 2026-12-29: only parts that save real time)
 else:
     put(y(poly(b2(red),grow=4)+poly(b2(bar),grow=4),L0-.6,B1),-.8,None,None); put(y(poly(b2(red)),L0,B1),-2.6,.3,RED); put(y(poly(b2(bar)),L0,B1),-2.6,.3,SILVER); put(y(poly(b2(lens)),L0,B1),-2.6,.3,WHITE)
     put(y(refl,B0,B1),-2.,.2,RED)
@@ -186,7 +186,7 @@ horn=[(262,600),(262,580),(268,564),(280,552),(298,547),(314,549),(324,557),(327
 rm=(sidr(rp)-sidr(hole[0])-sidr(hole[1]))^along_y(poly(horn),90,300)
 for q in parts:
     if q[0]==WHITE: q[1]=q[1]-M.batch_boolean([rm.translate(d) for d in ((0,0,0),(.18,0,0),(-.18,0,0),(0,.18,0),(0,-.18,0),(0,0,-.1))],mf.OpType.Add)      # rails: own black parts, they lie in a groove of the roof and bridge the joint
-sp_=[(a*YS,b) for a,b in ((226.,119.4),(233.,119.),(238.8,116.8),(238.8,115.6),(233.6,112.4),(224.,115.))]; spm=along_x(sp_,-1,33)-L(0.); hb=along_y(CS.square((22,1.9),True).offset(.4,mf.JoinType.Round).translate((0,115.9)),237.2*YS,BACK+5); HB=M.batch_boolean([hb.translate(d) for d in ((0,0,0),(PLAY,0,0),(-PLAY,0,0),(0,0,PLAY),(0,0,-PLAY),(0,-BGAP,0))],mf.OpType.Add) if SPLIT else hb; parts.append([WHITE,spm-HB]); parts.append([RED,spm^hb]) if not SPLIT else INS.update(brake=[RED,spm^hb])
+sp_=[(a*YS,b) for a,b in ((226.,119.4),(233.,119.),(238.8,116.8),(238.8,115.6),(233.6,112.4),(224.,115.))]; spm=along_x(sp_,-1,33)-L(0.); hb=along_y(CS.square((22,1.9),True).offset(.4,mf.JoinType.Round).translate((0,115.9)),237.2*YS,BACK+5); parts.append([WHITE,spm-hb]); parts.append([RED,spm^hb])
 # ---- mirrors
 def slab(pts,y0,y1,r):                           # convex cap, edges rounded to the front: hull of thin slices
     n=10; one=CS([np.stack([X([p[0] for p in pts]),Z([p[1] for p in pts])],1)],mf.FillRule.NonZero).offset(1.2*r*.5,mf.JoinType.Round).offset(-1.2*r*.5,mf.JoinType.Round)

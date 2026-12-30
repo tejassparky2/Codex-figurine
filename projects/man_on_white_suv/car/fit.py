@@ -15,7 +15,7 @@ def test(name,p,host,d,side):
     ok=way<.05 and rest<.05 and all(.06<=g<=.4 for g in pl[:-1]) and .02<=pl[-1]<=.4; bad+=not ok; print(('PASS ' if ok else 'LOOK ')+name.ljust(16),'way in %.2f mm3, at rest %.2f mm3, play to the sides'%(way,rest),pl[:-1],'behind',pl[-1],flush=True)
 X,Y,Z=(1,0,0),(0,1,0),(0,0,1); n=lambda v:tuple(-q for q in v)
 for i,p in enumerate(glass): s=np.sign(sum(p.bounding_box()[j] for j in (0,3))); test('side glass %d'%(i+1),p,body,(s,0,0),(Y,n(Y),Z,n(Z)))
-for k in ('glass_rear','lamps','bar','reflectors','emblem','brake'):
+for k in ('glass_rear','lamps','bar','emblem'):
     for i,p in enumerate(pcs(f'i_{k}.npz')): test(f'{k} {i+1}',p,body,Y,(X,n(X),Z,n(Z)))
 for i,p in enumerate(mir): s=np.sign(sum(p.bounding_box()[j] for j in (0,3))); test('mirror %d'%(i+1),p,body+allg,(s,0,0),(Y,n(Y),Z,n(Z)))
 fl=ld('u_floor.npz'); test('floor',fl,body,n(Z),(X,n(X),Y,n(Y)))
