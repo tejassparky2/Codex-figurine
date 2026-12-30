@@ -1,10 +1,12 @@
 """pins.py sim | plate : the way of the clay maker (YouTube Short 2EohKLq6-_c, owner 30 Dec "See how he attached the spring"): a pin stands up in the neck, the spring hangs in the hollow head, its last rings are pushed over the pin.
 Ours: a printed pin glued flat in the neck and in the head; 3 tight rings of the thin spring (inside about 6.6 mm) sit on each pin under a small lip; the middle rings are open.  The tight rings on the straight pin keep the spring upright by themselves."""
 import sys,math; A=sys.argv[1:]; sys.path[:0]=['projects/couple_remote_bag/twist','projects/couple_remote_bag/heads']; import numpy as np,manifold3d as mf,twist as t,seat; M,cyl,vol=t.M,t.cyl,t.vol
+LIP=.5; TAIL=1.1      # lip over the rings (0.25 mm all round), hole for the bent end of the wire
 BASE=t.REL+.6; GRIP=1.95; UP=1.5; WID={1:6.5,2:6.7,3:6.9}; MOVE=18.3-2*(BASE+3*.46)+UP                       # MOVE = open part of the spring in mm
 def pin(w,dots=0,e=(0.,0.)):                              # stands on its foot; e = pin beside the middle of the foot (his head)
-    f=M.batch_hull([M.cylinder(.4,5.65).translate((-e[0],-e[1],0)),M.cylinder(.1,min(5.65,5.65)).translate((-e[0]*.5,-e[1]*.5,BASE-.1))])+cyl(9.4,BASE); p=f+cyl(w,GRIP+.01,BASE-.01)+cyl(w,.18,BASE+GRIP-.001,w+.34)+cyl(w+.34,.62,BASE+GRIP+.178,w-.9)
+    f=M.batch_hull([M.cylinder(.4,5.65).translate((-e[0],-e[1],0)),M.cylinder(.1,min(5.65,5.65)).translate((-e[0]*.5,-e[1]*.5,BASE-.1))])+cyl(9.4,BASE); p=f+cyl(w,GRIP+.01,BASE-.01)+cyl(w,.25,BASE+GRIP-.001,w+LIP)+cyl(w+LIP,.68,BASE+GRIP+.248,w-.9)
     p=p-((cyl(20,t.REL+1,-1)-cyl(6.6,9,-4))^t.sector(100,250)).translate((-e[0],-e[1],0))
+    p=p-cyl(TAIL,BASE+4,-4).translate((3.62*math.cos(math.radians(20)),3.62*math.sin(math.radians(20)),0))                  # wire end bent down goes in here: the rings can not turn or slide off
     for i in range(dots): p=p-cyl(1.,2,BASE+GRIP+.45).translate((1.5*math.cos(2.1*i),1.5*math.sin(2.1*i),0))
     return p
 if __name__=='__main__' and 'sim' in A:

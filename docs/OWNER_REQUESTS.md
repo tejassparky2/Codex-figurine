@@ -1077,3 +1077,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~17:30 owner (order 61): step by step pictures for opening a new spring with 2 cutters -> 8 steps in 2 pictures.
 - 2026-12-30 ~17:40 owner (order 61): "Simulate how much and how many it boobles in 3d" -> 3D simulation + film with counted swings.
 - 2026-12-30 ~17:45 owner (order 61): Short "See how he attached the spring" -> pin in the neck, spring in the head; same way built, file v4 with pins and lock.
+- 2026-12-30 ~17:55 owner (order 61): "But won't head come off? Do research on how people do what is best and effective way" -> researched, pins with lip + wire end in a hole + gel, pull test, file v5.
