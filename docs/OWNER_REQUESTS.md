@@ -1093,3 +1093,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-31 02:20-02:35 owner: simplest assembly possible; her body reprinted with the neck in one piece; odd skin piece beside her jaw removed; "This time our test should be so perfect so it clearly works same on them".
 - 2026-12-31 02:43 owner: "Show me render of what all now goes to print on a1 and give me file if possible also start the print" (A1 print started for them through Bambu Studio; only on such a request).
 - 2026-12-31 02:56 owner (sketch): metal spring goes into a hole, the rest of its wire is bent through the wall and glued. Built as holders with a wire hook (order 61).
+- 2026-12-31 03:05 owner: small closed hole instead of the big gap in the spring holder, wire bent back the opposite way so it cannot go out (done, v2).
