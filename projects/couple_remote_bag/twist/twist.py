@@ -63,6 +63,6 @@ if __name__=='__main__':
         for i,x in enumerate((-22,-7)): P.append(socket(11.3 if i==0 else 11.3,True,.1*i).translate((x,16,0)))
         for i,x in enumerate((9,26)): P.append(socket(13.,True,.1*i,EHIM).translate((x,16,0)))
         for i in range(8): P.append(lock().translate((27+i%2*10,-27+i//2*10,0)))
-        for i,q in enumerate(POSTS): P.append(holder(SPR[q][1],q,SPR[q][2]).translate((-26+i%4*17.,31+i//4*11,0)))
+        for i,q in enumerate(POSTS): P.append(holder(SPR[q][1],q,SPR[q][2]).translate((-26+i%4*10.6,31+i//4*11,0)))
         m=M.compose(P); print('pieces',len(m.decompose()),'box',[round(v,1) for v in m.bounding_box()],'volume cm3',round(m.volume()/1000,1)); save('plate',m)
         for n,q in(('neck_socket',socket(11.3)),('head_socket',socket(13.,True,0.,EHIM)),('holder',holder(6.4)),('lock',lock()),('jig_base',b),('jig_top',t)): save(n,q)
