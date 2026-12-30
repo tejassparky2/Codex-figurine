@@ -53,7 +53,9 @@ def along_x(pts,u0,u1,rnd=0):                          # (y,z) outline on both f
 WHITE,BLACK,SILVER,ORANGE,RED=0,1,2,3,4
 parts=[[WHITE,L(0.)]]
 TAG={}                                          # name -> the lists of the parts that can be glued in instead of printed in (fewer colour changes)
-SPLIT='--split' in sys.argv; INS={}; PLAY=.195; BGAP=.14      # model mm: 0.16 mm all round (our glue rule 0.16-0.25, 30 Dec; before 0.12) and 0.1 mm behind every glued-in part at the real size
+SPLIT='--split' in sys.argv; INLAY='--inlay' in sys.argv;      # --inlay: tail lights, silver bar and badge are printed into the back half, written to w/in/
+if INLAY: D=D+'in/'
+INS={}; PLAY=.195; BGAP=.14      # model mm: 0.16 mm all round (our glue rule 0.16-0.25, 30 Dec; before 0.12) and 0.1 mm behind every glued-in part at the real size
 LF=lambda h:Lc(-(.1+.4*np.ceil((-h-.1)/.4-1e-6)),-40.,60.); FBOX=M.cube((200,100,200)).translate((-100,-40,-20))
 def shelf(C,hc,floor,region,hang=True,st=.4):          # black 45 deg fillet under a ledge in a black recess: black on black = not seen, but the ledge prints without support
     w=[]; k=1
@@ -132,7 +134,7 @@ put(y(poly(b2([(325,1000),(335,1080),(345,1112),(362,1126),(510,1126),(510,1000)
 red=[(90,878),(150,879),(258,886),(275,892),(285,903),(305,963),(290,966),(265,972),(250,977),(62,975),(60,965),(68,920),(76,890),(82,881)]; bar=[(60,978),(258,980),(275,973),(510,972),(510,1002),(285,1002),(262,1004),(240,1014),(225,1018),(70,1017),(60,1010)]
 L0=float(SY(1664))
 lens=[(70,984),(246,986),(228,1003),(74,1003)]; refl=poly(b2([(81,1219),(165,1221),(170,1228),(168,1248),(163,1253),(92,1250),(86,1243)]))
-if SPLIT:                                        # the white strip under the red lamp belongs to the body, the bar runs below it
+if SPLIT and not INLAY:                          # the white strip under the red lamp belongs to the body, the bar runs below it
     lens2=poly(b2([(40,970),(246,970),(246,986),(228,1003),(74,1003),(40,1003)])); cb=poly(b2(bar))-lens2; cb=CS.compose([q for q in cb.decompose() if q.area()>3])
     insert('lamps',poly(b2(red)),lambda c:y(c,L0,B1),.3,RED,2.2); INS['lamps'][1]=INS['lamps'][1]-M.cube((200,L0+.16+50,200)).translate((-100,-50,0)); insert('bar',cb,lambda c:y(c,L0,B1),.3,SILVER,1.32); put(y(refl,B0,B1),-2.,.2,RED)      # reflectors + brake light printed in, not glued (owner 2026-12-29: only parts that save real time)
 else:
@@ -144,7 +146,8 @@ else: put(y(apo,B0,B1),-2.2,-.2,BLACK); apron=parts.pop()[1]      # black rear b
 pl2=CS.square((262*.974*K-2.4,80*.974*K-2.4),True).offset(1.2,mf.JoinType.Round).translate((0,57.9)); put(y(pl2,B0,B1),-2.2,.3,WHITE)
 em=lambda q: q.scale((.62,.62)).translate((0,74.8-.62*float(Z(1016))))
 EMB=em(ring(512,1016,67,47,11)+ring(512,1016,17,39,8)+ring(512,997,43,20,8))
-if SPLIT:                                        # one solid silver oval with the sign raised on it (single rings would be 0.5 mm thin)
+if INLAY: ov=em(ell(512,1016,67,47,False)); put(y(ov,B0,B1),-1.2,.15,SILVER); put(y(EMB.offset(-.08,mf.JoinType.Round),B0,B1),.15,.75,SILVER)
+elif SPLIT:                                      # one solid silver oval with the sign raised on it (single rings would be 0.5 mm thin)
     ov=em(ell(512,1016,67,47,False)); insert('emblem',ov,lambda c:y(c,B0,B1),.15,SILVER,1.32); INS['emblem'][1]=INS['emblem'][1]+((y(EMB.offset(-.08,mf.JoinType.Round),B0,B1)^L(.75))-L(-.3))
 else: put(y(EMB,B0,B1),-1.2,.7,SILVER)
 fd=CS.square((12.4*YS-3,11.6-3),True).offset(1.5,mf.JoinType.Round); put(M.extrude(fd-fd.offset(-.75,mf.JoinType.Round),45).rotate((90,0,90)).translate((-75,215.*YS,68.)),-.6,None,None)      # fuel door, right side only

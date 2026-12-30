@@ -28,4 +28,13 @@ sys.argv = ["x", "say", str(f), str(t / "a.json"), "new-rule=I looked and saw th
 check("another paint: look again", st(mf("Y-130mm-U1.3mf", paint="4"), good, answers=t / "a.json")["new-rule"] == "LOOK")
 check("no PASS = not sent", O.passed(f)); O.stamp(f, None); check("PASS = may be sent", not O.passed(f)); f.write_bytes(f.read_bytes() + b" "); check("one byte changed after the check = not sent", O.passed(f))
 O.stamp(f, None); rules(A); check("a rule added or changed after the check = check again", O.passed(f))
+G = [r for r in R0["rules"] if r["id"] == "glue-area"]; rules(G); rep = f.with_suffix(".glue.json"); w = lambda **k: rep.write_text(json.dumps(dict(sha=O.sha(f), **k)), encoding="utf8")
+check("no glue report = refused", st(f, good)["glue-area"] == "FAIL")
+w(joints=[dict(joint="holder>head", ok=False, why=["only 26 % of the pushed face touches"])]); check("a glue face that does not touch is refused (wobble head, 2026-12-30)", st(f, good)["glue-area"] == "FAIL")
+w(joints=[dict(joint="cap>holder", ok=True, why=[])]); check("flat on flat passes", st(f, good)["glue-area"] == "OK")
+f.write_bytes(f.read_bytes() + b" "); check("a report of another version of the file is refused", st(f, good)["glue-area"] == "FAIL")
+import numpy as np, glue_area as GA
+def slab(z0, z1, r=8., cone=0.):       # a round plate; cone > 0 = its underside is a cone (the hole in the head)
+    k = 64; a = np.arange(k) * 2 * np.pi / k; ring = np.c_[r * np.cos(a), r * np.sin(a)]; v = np.r_[np.c_[ring, np.full(k, z0)], np.c_[ring, np.full(k, z1)], [[0, 0, z0 + cone], [0, 0, z1]]]; i = np.arange(k); j = (i + 1) % k; return v, np.r_[np.c_[j, i, np.full(k, 2 * k)], np.c_[i + k, j + k, np.full(k, 2 * k + 1)], np.c_[i, j, j + k], np.c_[i, j + k, i + k]]
+M = dict(holder=GA.pts(*slab(0, 2)), flat=GA.pts(*slab(2.1, 6)), hole=GA.pts(*slab(2.1, 12, cone=6.))); check("tool: flat on flat passes, flat under a cone fails", [q["ok"] for q in GA.judge(M, ["holder>flat@0,0,1", "holder>hole@0,0,1"])] == [True, False])
 print(f"{n[1]}/{n[0]} passed"); sys.exit(n[0] != n[1])

@@ -287,11 +287,12 @@
   },
   {
    "id": "glue-area",
-   "on": "split",
+   "on": "any",
    "date": "2026-12-30",
-   "words": "Head not getting glued tried many / Why you didn't made then glue perfect?",
-   "rule": "the glue must TOUCH both parts: scripts/qa/glue_area.py on every joint in its glued position, at least 60 mm2, and half of the pushed face; measured again after any change of a part",
-   "check": "look"
+   "words": "Please add glue faces should always flat touch add to tool and rules (30 Dec; before: Head not getting glued tried many / Why you didn't made then glue perfect?)",
+   "rule": "glue faces always FLAT on FLAT and really touching: 60 mm2 or more a joint, half of the pushed face, one flat face of 40 mm2 or more; a curved joint only when it cannot be flat, and then he is told",
+   "check": "auto:glue_flat",
+   "was": "2026-12-30: Head not getting glued tried many / Why you didn't made then glue perfect? -> the glue must TOUCH both parts: scripts/qa/glue_area.py on every joint in its glued position, at least 60 mm2, and half of the pushed face; measured again after any change of a part"
   }
  ]
 }

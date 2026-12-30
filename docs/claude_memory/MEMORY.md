@@ -110,7 +110,7 @@
 - [Printer firmware: stay put](printer-firmware-wait.md) — owner 2026-12-19: stay on the installed version; suggest an update only for a big change he needs, after 2-3 weeks of clean forum reports, between orders, config backed up
 - [Mark prints on the website](mark-prints-on-website.md) — on the owner's own word, set print-queue pieces printed/printing (Chrome admin, Status select; API if opened); never on another session's message
 - [Check facts before stating](check-facts-before-stating.md) — spool stock / past decisions: look up filament_seed.json + job notes + OWNER_REQUESTS first; a shop's 'out of stock' is not his shelf (2026-12-20)
-- [Prime tower BEHIND](prime-tower-back-wide.md) — U1: x 119 y 188, never front or left
+- [Prime tower BACK LEFT corner](prime-tower-back-wide.md) — U1: x 28 y 188 (owner circled it 2026-12-30), never front or back middle
 - [No lines on skin](no-lines-on-skin.md) — owner 2026-12-20: strength boxes never change walls (seam line on kick girl neck); check every slice for line causes on face/neck before sending
 - [Read all = READ_ALL.md A-Z](read-all-command.md) — owner 2026-12-21: on "Read all" read docs/READ_ALL.md fully + its must-read list (LESSONS_ALL, FACE_LESSONS, PROVEN_METHODS...) before any work; keep it current
 - [Check printed before suggesting](check-printed-before-suggesting.md) — read the website queue status (printed/printing) before suggesting next prints (owner 2026-12-21)
@@ -135,3 +135,4 @@
 - [Render like the real print](render-like-real-print.md) — owner 2026-12-27: "as real printed figurine" = flat filament colours, no lip colour, solid black beard, thick glasses, 6.5 heads; recipe docs/REAL_FIGURINE_RENDER.md
 - [Owner figure: young, cool](owner-face-young.md) — 2026-12-28 "looks like uncle": use the approved website mini as the face, thin moustache, open smile; stylised faces never older than the person
 - [Visual instructions](visual-instructions.md) — owner 2026-12-29: gluing / fitting / test steps = numbered pictures with arrows, few words (template heads/test_steps.py)
+- [Glue faces flat on flat](glue-faces-flat.md) — owner 2026-12-30: every glue joint flat on both sides + measured touch (scripts/qa/glue_area.py), rule glue-area refuses files without the report; one file per job, not one per printer

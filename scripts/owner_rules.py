@@ -131,6 +131,16 @@ def keep_infill(f):                                     # owner 2026-12-29 "don'
     d, p = str(f.c.get("sparse_infill_density")), str(f.c.get("sparse_infill_pattern")); return float(d.strip("%[]' ")) >= 10 and "lightning" not in p, f"infill {d} {p}"
 
 
+def glue_flat(f):                                       # owner 2026-12-30 "glue faces should always flat touch add to tool and rules": the report of qa/glue_area.py for exactly this file
+    r = f.path.with_suffix(".glue.json")
+    if not r.is_file(): return False, "scripts/qa/glue_area.py was not run for this file (glued parts: --joint ... --file; nothing glued: --none 'why' --file)"
+    d = json.loads(r.read_text(encoding="utf8"))
+    if d.get("sha") != sha(f.path): return False, "the glue report is of another version of this file: run glue_area.py again"
+    if d.get("none"): return True, "nothing glued to another printed part: " + d["none"]
+    bad = [q for q in d["joints"] if not q["ok"]]; c = [q for q in d["joints"] if q.get("curved")]
+    return not bad and bool(d["joints"]), "; ".join(q["joint"] + ": " + ", ".join(q["why"]) for q in bad) if bad else f"{len(d['joints'])} joints touch, {len(d['joints']) - len(c)} flat on flat" + ("; curved, tell him: " + "; ".join(q["joint"] + " (" + q["curved"] + ")" for q in c) if c else "")
+
+
 def not_started(f, failed=None):
     D = json.loads((ROOT / "docs/print_files.json").read_text(encoding="utf8"))["files"]; import publish_file as P
     key = [k for k, v in D.items() if v.get("file") and P.family(Path(v["file"]).name) == P.family(f.name)]
