@@ -162,3 +162,4 @@
   - How to open a new one: 10 tight rings, pull to 5 cm (one ring springs back from 3-4 mm), let go, a little further each time until it stays 13 mm. Picture `renders/Spring-length.jpg` (`twist/open_steps.py`, local).
   - `Twist-Lock-A1-v3.3mf` replaces v2 (never printed): 8 holders for this spring, post 6.2 / 6.45 / 6.65 mm = 1 / 2 / 3 dots (2 / 4 / 2 pieces), rest as v2. 48 min, 8 g Black, rules PASS (first plate failed holds-plate, packed closer).
   - LESSON: read a spring from a photo beside the tape BEFORE giving ring numbers; the label size is not the real size.
+- 30 Dec ~17:05 owner photo "New": fresh 8 x 28.5 spring, hooks off, bent in the middle. Counted: 11 tight rings | 4-5 open, bent | about 11 tight. Sent `renders/Cut-spring.jpg` (`twist/cut_spring.py`): two cuts = two springs (one for each head), pull each to 5 cm, a little further until it stays 13 mm. 11 rings = 9 move = about 3 swings a second.
