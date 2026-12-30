@@ -228,6 +228,10 @@
   "white-suv/base": {
    "printer": "A1",
    "file": "projects/man_on_white_suv/ready/car/SUV-6-Base-A1-v2.3mf"
+  },
+  "couple-remote/twist-lock": {
+   "printer": "A1",
+   "file": "projects/couple_remote_bag/twist/Twist-Lock-A1.3mf"
   }
  }
 }

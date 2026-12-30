@@ -1,0 +1,12 @@
+"""steps.py : the twist lock in pictures -> renders/Twist-lock.jpg"""
+import sys; sys.path[:0]=['scripts','projects/couple_remote_bag/heads','projects/couple_remote_bag/twist']; OUT=sys.argv[1]; import runpy,numpy as np,manifold3d as mf,quick_render as Q,twist as t; from PIL import Image,ImageDraw
+L=runpy.run_path('projects/couple_remote_bag/heads/lean_back_steps.py',run_name='x'); card,tag,arr,coil,f=[L[k] for k in('card','tag','arr','coil','f')]; pal=['#9FA6AD','#F07A1E','#30343A','#4AA3E0','#E6BAA8','#D9D9DC']; rz=lambda m,a:m.rotate((0,0,a))
+def msh(m,c): u=m.to_mesh(); return np.asarray(u.vert_properties[:,:3]),np.asarray(u.tri_verts),np.full(len(u.tri_verts),c)
+def shot(P,box,yaw,elev): V=np.vstack([p[0] for p in P]); o=np.cumsum([0]+[len(p[0]) for p in P]); F=np.vstack([p[1]+o[i] for i,p in enumerate(P)]); return Q.Studio(V.astype('f4'),F,np.concatenate([p[2] for p in P]),pal,-1).shot(yaw,box,1000,1000,elev=elev,margin=.02,fast=True)
+S,h=t.socket(11.3),t.holder(6.4); SE=t.SEAT; b,top=t.jig(); H=2*SE+t.DIST
+def sp(z0,z1,n=11): c=coil(np.array([0,0,z0]),np.array([0,0,z1]),np.array([0,0,1.]),n=n,R=3.65,r=.35); return c[0],c[1],np.full(len(c[2]),2)
+A,d=card(shot([msh(S,0),msh(rz(h,0).translate((0,0,9)),1)],[-7.5,7.5,-7.5,7.5,-.5,13.5],-20,38),'1','Your idea: push in, it fits\nonly ONE way'); arr(d,[(500,560),(500,640)],20); tag(d,790,420,'holder',s=36); tag(d,790,1000,'socket',s=36)
+B,d=card(shot([msh(S,0),msh(rz(h,33).translate((0,0,SE)),1)],[-7.5,7.5,-7.5,7.5,-2,8],-20,48),'2','Turn a little (35 degrees):\nit gets tight and locks'); arr(d,[(250,960),(420,1040),(620,1040),(770,960)],20)
+lk=t.lock().translate((0,0,t.FH+t.POST)); C,d=card(shot([msh(h,1),sp(t.FH+.35,t.FH+15,12),msh(lk,3)],[-7,7,-7,7,-1,17],-60,20),'3','Spring: last ring on the holder, blue\ndisc between the rings, glue it flat'); tag(d,500,1100,'10 free rings for him to start')
+J,d=card(shot([msh(b,5),msh(top.rotate((180,0,0)).translate((0,0,H)),5),msh(rz(h,33).translate((0,0,SE)),1),msh(rz(h,33).rotate((180,0,0)).translate((0,0,H-SE)),1),sp(SE+t.FH+.4,H-SE-t.FH-.4,11)],[-21,21,-12,12,-1,24],-18,12),'4','This stand keeps both ends level\nwhile the glue dries: no leaning')
+o=Image.new('RGB',(1000,4*1170+60),'white'); [o.paste(i,(0,n*1190)) for n,i in enumerate((A,B,C,J))]; o.save('projects/couple_remote_bag/renders/Twist-lock.jpg',quality=90); p=Image.new('RGB',(2000,2340)); [p.paste(i,((n%2)*1000,(n//2)*1170)) for n,i in enumerate((A,B,C,J))]; p.resize((1400,1638)).save(OUT)
