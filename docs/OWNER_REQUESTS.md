@@ -1069,3 +1069,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~17:00 owner (order 61): "Multiple spring in 1 head?"; photos "Expanded", "Cutter both side" -> spring pulled too far, picture with the right length, lock file v3 for the measured spring.
 - 2026-12-30 ~17:05 owner (order 61): photo "New" (fresh spring, bent in the middle) -> two cuts marked, two springs.
 - 2026-12-30 ~17:08 owner (order 61): photo "Cuttes" -> last two cuts marked.
+- 2026-12-30 ~17:15 owner (order 61): "This much small springs wobbles like that video?" -> coin test for the table sent.
