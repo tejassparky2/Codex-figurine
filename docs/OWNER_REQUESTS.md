@@ -1085,3 +1085,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~18:55 owner (order 61): photo of both springs after the cut -> rings good, wire ends to shorten.
 - 2026-12-30 ~19:00 owner (order 61): "Mistakenly cutted this" (rim of her neck) -> new neck ring added to tonight's A1 file (v6, Apricot instead of Black).
 - 2026-12-30 ~19:05 owner (order 61): "Men one is alright" -> nothing is cut or changed on the man; only her neck and head.
+- 2026-12-30 ~19:10 owner (order 61): "Both should swing like that video" -> both get the soft spring; special tilted pin keeps her printed head; A1 file v7 (Apricot, 62 min).

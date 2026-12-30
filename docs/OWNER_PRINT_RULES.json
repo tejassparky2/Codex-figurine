@@ -301,6 +301,14 @@
    "words": "Her head also turned wrongly (30 Dec; before: The neck and spring seems bent not straight / The head wobbles very little compared to prototype)",
    "rule": "wobble heads: a flat or key on holder and head so the head goes on ONE way only; picture with the front marked; spring level and straight before the glue; 14 deg free all round",
    "check": "look"
+  },
+  {
+   "id": "wobble-swing",
+   "on": "wobble",
+   "date": "2026-12-30",
+   "words": "Both should swing like that video | They both wobbles very little (30 Dec)",
+   "rule": "wobble heads: slow wide sway like the YouTube clay heads, 2.5-4 swings a second and 12 mm or more side to side at the top; calculated with the REAL head (weight, balance point, hair) before printing; the head hangs upright at rest: spring under the balance point or a tilted pin (her_pin.py)",
+   "check": "look"
   }
  ]
 }

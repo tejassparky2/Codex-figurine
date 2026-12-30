@@ -4681,3 +4681,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec ~19:00 order 61: both springs ready except the wire ends (A flush, B 1.5 mm). WAIT: A1 prints the lock + pin parts (file v5) tonight.
 - 30 Dec ~19:15 order 61: her neck rim cut by mistake; new ring in `Spring-Pins-Lock-Neck-Ring-A1-v6.3mf` (A1, Apricot, 59 min) instead of pins v5. WAIT: he trims the wall; A1 free ~01:15.
 - 30 Dec ~19:05 order 61: the man stays as he is ("Men one is alright"), only her side is reworked.
+- 30 Dec ~20:00 order 61: "Both should swing like that video": A1 file v7 `Wobble-Kit-Both-Heads` (Apricot, 62 min) with tilted pins for her old head; no new head needed by calculation. WAIT: photo into the hole of her head; A1 free ~01:15.
