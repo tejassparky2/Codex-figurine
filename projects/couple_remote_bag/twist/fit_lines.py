@@ -1,6 +1,6 @@
 """fit_lines.py : the twist lock from the PRINT LINES of the A1 file: does the holder go in, at which turn does it get tight, does it hold?  (grid 0.05 mm, height steps 0.04 mm)"""
 import re,math,sys,numpy as np,cv2; sys.path[:0]=['projects/couple_remote_bag/twist','projects/couple_remote_bag/heads']; import twist as t
-G='projects/couple_remote_bag/twist/w/s/re/plate_1.gcode'; R=20.; n=280; L={}; z=x=y=0.; w=.42; h=.2; typ=''
+G='projects/couple_remote_bag/twist/w/s2/re/plate_1.gcode'; R=20.; n=280; L={}; z=x=y=0.; w=.42; h=.2; typ=''
 for ln in open(G,errors='ignore'):
     if ln[:1]==';':
         if ln.startswith('; FEATURE:'): typ=ln[10:].strip()
