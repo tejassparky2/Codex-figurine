@@ -1,0 +1,15 @@
+"""pull_steps.py : owner 30 Dec, photo of the 10-ring spring after pulling: it stays ~5 cm long (ring 7.5 mm = 70 px, length 500 px) -> renders/Pull-spring.jpg: use the tight piece, pull in small steps"""
+import sys; OUT=sys.argv[1]; import runpy; from PIL import Image,ImageDraw,ImageOps
+sys.argv=['x',OUT]; O=runpy.run_path('projects/couple_remote_bag/twist/open_steps.py',run_name='x'); f,L,G,RED=[O[k] for k in('f','L','G','RED')]; arr=L['arr']; W=1200
+def card(h,n,t,c=G): o=Image.new('RGB',(W,h),'white'); d=ImageDraw.Draw(o); d.ellipse((24,24,134,134),fill=c); d.text((79,79),n,font=f(74),fill='white',anchor='mm'); d.multiline_text((165,79),t,font=f(50),fill='black',anchor='lm',spacing=8); d.rectangle((0,0,W-1,h-1),outline='#D0D4D8',width=3); return o,d
+def tag(d,x,y,t,c): b=d.multiline_textbbox((x,y),t,font=f(42),anchor='mm',align='center'); d.rounded_rectangle((b[0]-12,b[1]-8,b[2]+12,b[3]+12),10,fill='white',outline=c,width=5); d.multiline_text((x,y),t,font=f(42),fill='black',anchor='mm',align='center')
+def spr(d,x0,x1,y,n=9,h=120,w=7): p=(x1-x0)/n; [d.ellipse((x0+i*p-12,y-h/2,x0+i*p+12,y+h/2),outline='#30343A',width=w) for i in range(n+1)]
+i=ImageOps.exif_transpose(Image.open('docs/owner_photos_local_spring_too_long2_2026-12-30.jpg')).convert('RGB'); k=i.width/1500; b=(560,800,1500,1420); H=int(W*(b[3]-b[1])/(b[2]-b[0])); s=W/(b[2]-b[0]); T=lambda x,y:((x-b[0])*s,(y-b[1])*s+170)
+A,d=card(170+H,'X','This one stays 5 cm: too long.\nTake the tight one that is left','#D02020'); A.paste(i.crop([int(v*k) for v in b]).resize((W,H),Image.LANCZOS),(0,170)); x=T(640,0)[0]; y0,y1=T(0,880)[1],T(0,1380)[1]; d.line((x,y0,x,y1),fill=RED,width=9); [d.line((x-22,y,x+22,y),fill=RED,width=9) for y in(y0,y1)]; tag(d,T(870,0)[0],T(0,1060)[1],'5 cm now\nmust be 1.3 cm',RED); c=T(1400,1315); d.ellipse((c[0]-75,c[1]-75,c[0]+75,c[1]+75),outline=G,width=10); tag(d,c[0]-110,c[1]-135,'use this one',G)
+B,d=card(960,'1','Pull a little, LET GO, look how long it\nstays. Then a little more'); cm=150; X=330
+for n,(a,t) in enumerate(((3,'pull to 3 cm, let go'),(3.5,'pull to 3.5 cm, let go'),(4,'pull to 4 cm, let go'),(4.5,'then half a cm more each time'))): y=265+n*150; spr(d,X,X+a*cm,y); arr(d,[(X+a*cm+25,y),(X+a*cm+70,y)],14); d.text((40,y),t.split(',')[0].replace('pull to ','') if n<3 else 'and so on',font=f(44),fill='black',anchor='lm'); d.text((40,y+44),'let go, measure',font=f(30),fill='#666',anchor='lm')
+d.text((W/2,900),'3, 3.5, 4 cm is only WHILE you pull',font=f(46),fill=RED,anchor='mm')
+C,d=card(520,'2','STOP when it stays 1.3 cm by itself'); spr(d,500,500+1.3*cm,300); y=410; d.line((490,y,505+1.3*cm,y),fill=G,width=9); [d.line((x,y-22,x,y+22),fill=G,width=9) for x in(490,505+1.3*cm)]; d.text((593,465),'1.3 cm on your tape',font=f(42),fill='black',anchor='mm')
+o=Image.new('RGB',(W,A.height+B.height+C.height+40),'white'); y=0
+for x in(A,B,C): o.paste(x,(0,y)); y+=x.height+20
+o.save('projects/couple_remote_bag/renders/Pull-spring.jpg',quality=90); o.resize((780,int(o.height*.65))).save(OUT)
