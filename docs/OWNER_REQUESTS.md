@@ -1075,3 +1075,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~17:13 owner (order 61): "1.3cm small ring makes wobbles like video? Please do deep research use deep intelligent" -> second exact calculation, web figures, video of the expected wobble.
 - 2026-12-30 ~17:20 owner (order 61): 2 Shorts, "It wobbles as long as in this videos there's does?" -> measured (half after 4.5 s, seen for 12 s); ours calculated 3 to 8 s.
 - 2026-12-30 ~17:30 owner (order 61): step by step pictures for opening a new spring with 2 cutters -> 8 steps in 2 pictures.
+- 2026-12-30 ~17:40 owner (order 61): "Simulate how much and how many it boobles in 3d" -> 3D simulation + film with counted swings.
