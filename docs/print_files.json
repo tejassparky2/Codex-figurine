@@ -240,6 +240,14 @@
   "couple-remote/her-neck": {
    "printer": "A1",
    "file": "projects/couple_remote_bag/twist/Her-Neck-Drop-In-A1-v9.3mf"
+  },
+  "couple-remote/test-him": {
+   "printer": "A1",
+   "file": "projects/couple_remote_bag/wob2/Wobble-Test-1-Him-Necks-Springs-A1.3mf"
+  },
+  "couple-remote/test-her": {
+   "printer": "A1",
+   "file": "projects/couple_remote_bag/wob2/Wobble-Test-2-Her-A1.3mf"
   }
  }
 }
