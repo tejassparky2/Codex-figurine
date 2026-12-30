@@ -26,6 +26,7 @@ for i,q in enumerate(split(*ld('u_rail.npz'))): v=q[0]; s=1 if v[:,0].mean()>0 e
 a=ld('u_apron.npz'); put(B,(np.stack([a[0][:,0],-a[0][:,2],a[0][:,1]],1),a[1]),72,38)
 for i,q in enumerate(split(*ld('i_glass_side.npz'))): put(B,(rz(q[0],np.pi/2),q[1]),-40,62+i*18)
 u,f,d=upright(*ld('i_glass_rear.npz')); print('rear glass turned %.0f deg'%d,put(B,(u,f),72,-18))
+v,f=ld('i_emblem2.npz'); put(S,(rx(v,-np.pi/2),f),112,92)
 cat(B,'b_black.npz'); cat(S,'b_silver.npz')
 R=[]; x=-40
 for n in ('i_lamps.npz',):

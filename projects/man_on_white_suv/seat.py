@@ -6,7 +6,7 @@ def M(v,f,ids=None): return mf.Manifold(mf.Mesh(v.astype(np.float32),f.astype(np
 m=M(v,f,np.arange(len(f),dtype=np.uint32)); print('man',m.status(),'%.1f cm3'%(m.volume()/1000)); oid=m.original_id() if hasattr(m,'original_id') else None
 car=[]
 for n in ('white','black','silver','orange'): c=np.load(J+f'car/w/c_{n}.npz'); q=M(c['v']-T,c['f']); car.append(q^mf.Manifold.cube((80,60,200)).translate((-40,-30,-60)))
-C=mf.Manifold.batch_boolean(car,mf.OpType.Add); C=mf.Manifold.batch_boolean([C.translate(d) for d in ((0,0,0),(0,0,play),(0,-play,0),(play,0,0),(-play,0,0),(0,-.7*play,.7*play))],mf.OpType.Add); o=m-C
+C=mf.Manifold.batch_boolean(car,mf.OpType.Add); C=mf.Manifold.batch_boolean([C.translate(d) for d in [(0,0,0),(0,0,play),(0,-play,0),(play,0,0),(-play,0,0),(0,-.7*play,.7*play),(0,0,-play),(0,-play,-play)]+[(x,.643*q-.643*play,-.766*q+.766*play) for q in (.25,.5,1,1.5,2.5,4,6) for x in (0,play,-play)]],mf.OpType.Add); o=m-C      # + free on the whole way in, from the front top (40 deg)
 parts=sorted(o.decompose(),key=lambda q:-q.volume()); o=parts[0]; print('cut away %.2f cm3, loose crumbs %d (%.2f mm3)'%((m.volume()-o.volume())/1000,len(parts)-1,sum(q.volume() for q in parts[1:])))
 u=o.to_mesh(); V=np.asarray(u.vert_properties)[:,:3].astype(np.float64); F=np.asarray(u.tri_verts).astype(np.int64); fid=np.asarray(u.face_id); ri=np.asarray(u.run_index)//3; ro=np.asarray(u.run_original_id); mine=np.zeros(len(F),bool); r0=ro[0]
 src=m.to_mesh(); r0=np.asarray(src.run_original_id)[0]

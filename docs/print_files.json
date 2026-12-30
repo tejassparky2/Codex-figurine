@@ -211,15 +211,15 @@
   },
   "white-suv/man": {
    "printer": "U1",
-   "file": "projects/man_on_white_suv/ready/SUV-5-Man-U1-tilt45-READY-v1.3mf"
+   "file": "projects/man_on_white_suv/ready/SUV-5-Man-U1-tilt45-READY-v2.3mf"
   },
   "white-suv/car-front": {
    "printer": "U1",
-   "file": "projects/man_on_white_suv/ready/car/SUV-3-Front-Half-U1-v1.3mf"
+   "file": "projects/man_on_white_suv/ready/car/SUV-3-Front-Half-U1-v2.3mf"
   },
   "white-suv/car-black": {
    "printer": "A1",
-   "file": "projects/man_on_white_suv/ready/car/SUV-2-Black-Parts-A1-v1.3mf"
+   "file": "projects/man_on_white_suv/ready/car/SUV-2-Black-Parts-A1-v2.3mf"
   },
   "white-suv/tail-lights": {
    "printer": "A1",
@@ -227,7 +227,7 @@
   },
   "white-suv/base": {
    "printer": "A1",
-   "file": "projects/man_on_white_suv/ready/car/SUV-6-Base-A1-v1.3mf"
+   "file": "projects/man_on_white_suv/ready/car/SUV-6-Base-A1-v2.3mf"
   }
  }
 }

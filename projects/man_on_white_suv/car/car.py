@@ -86,7 +86,7 @@ crease=[(109,918),(110,900),(115,881),(130,860),(150,842),(166,827),(182,814)]
 def line(pts,w): c=CS.circle(w/2); p=np.stack([X([a for a,_ in pts]),Z([b for _,b in pts])],1); g=CS.batch_boolean([CS.batch_hull([c.translate(p[i]),c.translate(p[i+1])]) for i in range(len(p)-1)],mf.OpType.Add); return g+g.mirror((1,0))
 y=along_y; g=4.5
 put(y(line(crease,.9),F0,72*YS),-.7,None,None)
-k_=len(parts); put(y(poly(wind),64.3*YS,64.3*YS+48),-1.8,-.4,BLACK)
+k_=len(parts); put(y(poly(wind),64.3*YS,64.3*YS+41.4),-1.8,-.4,BLACK)      # +48 left a thin black tail along the roof at both corners (30 Dec)
 clip_=lambda q: along_x(np.stack([SY([a for a,_ in q]),SZ([b for _,b in q])],1),-1,70)
 lampclip=clip_([(-150,380),(188,380),(187,425),(170,490),(-150,490)]); orclip=clip_([(-150,440),(182,440),(172,490),(160,520),(140,548),(-150,560)])
 bk=poly(frame,grow=g)+poly(grille,grow=1.5)+poly(strip,grow=g)

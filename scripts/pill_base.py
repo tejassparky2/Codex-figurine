@@ -7,8 +7,8 @@ import numpy as np, manifold3d as m3
 R_=Path(__file__).resolve().parent.parent; sys.path[:0]=[str(R_),str(R_/'scripts')]
 import npz_store                                       # noqa: F401
 from pipeline import basekit as BK
-a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('figure'); a.add_argument('out'); a.add_argument('--text',required=True); a.add_argument('--height',type=float,default=27.5); a.add_argument('--ink',type=float,default=15.); a.add_argument('--width',type=float,default=0.); a.add_argument('--low',type=float,default=3.); a=a.parse_args()
-H,POCKET,CLEAR,RIM,BEV,TS,RAISE,GAP=a.height,1.,.4,2.6,1.2,1.,.6,.12; out=Path(a.out); out.mkdir(parents=True,exist_ok=True); g=np.load(a.figure); V,F=g['v'].astype(float),g['f'].astype(np.int64)
+a=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument('figure'); a.add_argument('out'); a.add_argument('--text',required=True); a.add_argument('--height',type=float,default=27.5); a.add_argument('--ink',type=float,default=15.); a.add_argument('--width',type=float,default=0.); a.add_argument('--low',type=float,default=3.); a.add_argument('--clear',type=float,default=.4); a=a.parse_args()
+H,POCKET,CLEAR,RIM,BEV,TS,RAISE,GAP=a.height,1.,a.clear,2.6,1.2,1.,.6,.12; out=Path(a.out); out.mkdir(parents=True,exist_ok=True); g=np.load(a.figure); V,F=g['v'].astype(float),g['f'].astype(np.int64)
 s=V[V[:,2]<a.low]; x0,x1,y0,y1=s[:,0].min(),s[:,0].max(),s[:,1].min(),s[:,1].max(); cx=(x0+x1)/2; hw=(x1-x0)/2+CLEAR+RIM; body=(V[:,1].min(),V[:,1].max())
 best=None                                              # radius: small = narrow but long, large = wide and short; the narrowest whose ends stay under the car
 for R in np.arange(np.ceil(hw)+1,hw+40,.5):
