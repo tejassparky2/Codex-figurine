@@ -79,3 +79,4 @@
   - Checkers: `first_layer.py` no longer calls a tiny part that cools slowly "hanging"; `new_islands.py` ignores solid crumbs inside the walls. Self-test 16/16.
   - Date: needed 1 Jan, long way north; prints end about noon on 31 Dec. Not promised.
   - STILL TO DO: gluing pictures (numbered), box about 13 x 7 x 9 inch (local shop).
+- 30 Dec 14:33 owner: "Give car files for both printer we print man after making sure this peinted couples wobbles good" -> U1 = front half now (Apricot + Red out, Simply Silver + Orange in), A1 = rear half; the MAN WAITS until the couple wobbles: he may get a wobble head after all (then cut the neck + spring seat first, new man file).
