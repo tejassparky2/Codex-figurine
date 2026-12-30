@@ -3,11 +3,11 @@ import sys; OUT=sys.argv[1]; SP=sys.argv[2] if len(sys.argv)>2 else '#8F9399'; s
 import pins8 as p8,seat,neck_ring as r; from touch_where_lib import D,man; import quick_render as Q; Q.whiten(); PAL=f'#E6BAA8,#0E0E10,#FFFFFF,#01387B,#BB1D11,{SP}'.split(',')
 L=lambda k,t=(0,0,0):(lambda z:(z['v'].astype(float)+t,z['f'].astype(np.int64),z['l'].astype(int)))(np.load(D+k+'.npz'))
 def msh(k,c): u=k.to_mesh(); return np.asarray(u.vert_properties[:,:3]),np.asarray(u.tri_verts),np.full(len(u.tri_verts),c)
-LO=13.0; UPN={}
+LO=p8.LOPEN; UPN={}
 def spring(d=.46,ID=6.6,N=6.2,L=LO,n=60,s=10):                       # 2 tight rings, N open, 2 tight; z=0 = under the first ring
     R=ID/2+d/2; t=np.linspace(0,1,int((4+N)*n)); a=t*(4+N)*2*np.pi; k=t*(4+N); zz=np.interp(k,[0,2,2+N,4+N],[d/2,.92,.92+L,L+1.84-d/2]); X=np.c_[R*np.cos(a),R*np.sin(a),zz]; T=np.gradient(X,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; U=np.c_[np.cos(a),np.sin(a),0*a]; V=np.cross(T,U); q=np.linspace(0,2*np.pi,s,endpoint=False); P=(X[:,None]+d/2*(np.cos(q)[None,:,None]*U[:,None]+np.sin(q)[None,:,None]*V[:,None])).reshape(-1,3); i=np.arange(len(X)-1)[:,None]*s; j=np.arange(s)[None]; a0=(i+j).ravel(); a1=(i+(j+1)%s).ravel(); F=np.r_[np.c_[a0,a1,a1+s],np.c_[a0,a1+s,a0+s]]; return P,F
 def parts(k):                                                         # neck pin, spring, head pin, head shift: everything where it goes
-    x,y,zt,_=seat.SEATS[k]; pl=zt+1; o=np.array(p8.OFF[k])+p8.SH[k]; top=pl+p8.HN[k]+1.84+LO+p8.BH; up=top-(zt+seat.FREE-1); hp=p8.head_pin(k).rotate((180,0,0)).translate((x+p8.SH[k][0],y+p8.SH[k][1],top)); P,F=spring(); return p8.neck_pin(k).translate((x,y,pl)),(P+[x+o[0],y+o[1],pl+p8.HN[k]],F),hp,(p8.SH[k][0],p8.SH[k][1],up)
+    x,y,zt,_=seat.SEATS[k]; pl=zt+1; o=np.array(p8.OFF[k])+p8.SH[k]; top=pl+p8.HN[k]+1.84+LO+p8.BHK[k]; up=top-(zt+seat.FREE-1); hp=p8.head_pin(k).rotate((180,0,0)).translate((x+p8.SH[k][0],y+p8.SH[k][1],top)); P,F=spring(); return p8.neck_pin(k).translate((x,y,pl)),(P+[x+o[0],y+o[1],pl+p8.HN[k]],F),hp,(p8.SH[k][0],p8.SH[k][1],up)
 if __name__=='__main__':
     G=[L('w_body_u2'),L('m_body')]
     for k in 'wm':
