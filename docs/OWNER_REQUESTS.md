@@ -1086,3 +1086,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~19:00 owner (order 61): "Mistakenly cutted this" (rim of her neck) -> new neck ring added to tonight's A1 file (v6, Apricot instead of Black).
 - 2026-12-30 ~19:05 owner (order 61): "Men one is alright" -> nothing is cut or changed on the man; only her neck and head.
 - 2026-12-30 ~19:10 owner (order 61): "Both should swing like that video" -> both get the soft spring; special tilted pin keeps her printed head; A1 file v7 (Apricot, 62 min).
+- 30 Dec 2026 ~20:28: "Make sure everything prints perfectly glues perfectly and swings good then don't say i didn't checked this that" / "And make everything fit and easy assembly and efftive" / "Her neck should not looks bad it should look same from front" -> screw-on kit v8 (2 parts a head), her neck same from the front, tail lights v2 and black car parts v3; rules `neck-front`, `easy-assembly`.

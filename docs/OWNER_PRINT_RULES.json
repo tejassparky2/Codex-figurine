@@ -309,6 +309,22 @@
    "words": "Both should swing like that video | They both wobbles very little (30 Dec)",
    "rule": "wobble heads: slow wide sway like the YouTube clay heads, 2.5-4 swings a second and 12 mm or more side to side at the top; calculated with the REAL head (weight, balance point, hair) before printing; the head hangs upright at rest: spring under the balance point or a tilted pin (her_pin.py)",
    "check": "look"
+  },
+  {
+   "id": "neck-front",
+   "on": "wobble",
+   "date": "2026-12-30",
+   "words": "Her neck should not looks bad it should look same from front (30 Dec)",
+   "rule": "a repair part that is seen (neck, hand, shoe) has the same shape, width and colour from the front as the approved picture: before / after picture from the front and 35 deg to both sides, looked at",
+   "check": "look"
+  },
+  {
+   "id": "easy-assembly",
+   "on": "wobble",
+   "date": "2026-12-30",
+   "words": "And make everything fit and easy assembly and efftive (30 Dec)",
+   "rule": "wobble heads: at most 2 new parts a head, one size, screwed on, front marked; everything holds and swings DRY before any glue; 6 step pictures",
+   "check": "look"
   }
  ]
 }

@@ -1,0 +1,7 @@
+"""screw_in.py : can the spring be SCREWED on the pins of kit v8 without spoiling it?  The wire (2 turns under the lip, one above) as an elastic line between its limits: foot, own turns, underside and top of the lip; free way up only in the 140 deg gap.  Extra bending stress where it climbs, for three ring widths (hard spring wire sets at about 1500 MPa)."""
+import sys; sys.path[:0]=['projects/couple_remote_bag/twist','projects/couple_remote_bag/heads']; import numpy as np,pins8 as p8; from scipy.optimize import lsq_linear
+E=206000.
+for ID,d in((6.3,.48),(6.6,.46),(6.9,.46)):
+    R=(ID+d)/2; th=np.arange(0,1081,8.); h=np.radians(8)*R; free=np.interp(th,[0,360,720,1080],[d/2,d/2+.0*d+d*1,d/2+d+.02,d/2+d+2.1]); free=np.where(th<360,d/2+th/360*d,np.where(th<720,1.5*d,1.5*d+(th-720)/360*2.1)); a=th%360; lip=a>p8.GAP; under=p8.H0+(R-p8.CORE/2)-d/2*2**.5; top=p8.POST+d/2
+    lo=np.where(th<360,d/2,1.5*d)-1e-6; hi=np.full(len(th),9.); hi[lip&(th<720)]=max(under,1.5*d+.01); lo[lip&(th>720)]=top
+    A=(np.eye(len(th),k=1)-2*np.eye(len(th))+np.eye(len(th),k=-1))[1:-1]/h**2; r=lsq_linear(np.r_[A,1e-4*np.eye(len(th))],np.zeros(len(A)+len(th)),(lo-free,hi-free),method='bvls',max_iter=4000,tol=1e-12); k=A@r.x; z=free+r.x; print(f'rings {ID} mm inside, wire {d}: extra stress {E*d/2*abs(k).max():.0f} MPa; ring 2 has {under-1.5*d:.2f} mm play under the lip; climbs {z[lip&(th>720)][0]-z[lip&(th<720)][-1]:.2f} mm in the gap')

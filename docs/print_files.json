@@ -219,11 +219,11 @@
   },
   "white-suv/car-black": {
    "printer": "A1",
-   "file": "projects/man_on_white_suv/ready/car/SUV-2-Black-Parts-A1-v2.3mf"
+   "file": "projects/man_on_white_suv/ready/car/SUV-2-Black-Parts-A1-v3.3mf"
   },
   "white-suv/tail-lights": {
    "printer": "A1",
-   "file": "projects/man_on_white_suv/ready/car/SUV-4-Tail-Lights-A1-v1.3mf"
+   "file": "projects/man_on_white_suv/ready/car/SUV-4-Tail-Lights-A1-v2.3mf"
   },
   "white-suv/base": {
    "printer": "A1",
@@ -231,7 +231,7 @@
   },
   "couple-remote/twist-lock": {
    "printer": "A1",
-   "file": "projects/couple_remote_bag/twist/Wobble-Kit-Both-Heads-A1-v7.3mf"
+   "file": "projects/couple_remote_bag/twist/Wobble-Kit-Screw-On-A1-v8.3mf"
   }
  }
 }
