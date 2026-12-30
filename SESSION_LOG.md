@@ -4677,3 +4677,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec ~17:25 order 61: thin 13 mm spring confirmed by a second calculation; how long it swings compared with the owner's Shorts. WAIT: coin test, photos of her neck and head hole, print of lock v3.
 - 30 Dec ~17:50 order 61: pins like the clay maker + twist lock in one A1 file v4 (Black, 56 min, after the tail lights). WAIT: his 13-ring spring, print, pull test, photos of her neck.
 - 30 Dec ~18:15 order 61: his new spring is right in the middle (9 rings, 1.2 cm). WAIT: end rings flat, coin test; A1 ~01:15 tail lights, then pins + lock v5.
+- 30 Dec ~18:55 order 61: two good springs (A twist lock, B pins). WAIT: A1 prints the parts (file v5) tonight; coin test; her neck photo.

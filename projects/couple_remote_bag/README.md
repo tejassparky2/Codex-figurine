@@ -196,3 +196,6 @@
 - 30 Dec ~18:00 owner: "Should printin new one after a1 finish current running primt" -> yes: A1 after the back half: tail lights (red stays, 17 min), pins + lock v5 (Black, 57 min), black car parts, base.
 - 30 Dec ~18:10 owner photo (no words): NEW SPRING ON THE TAPE, GOOD: 9 middle rings 1.53 mm apart over 12.2 mm; end rings off (left flat but 3.9 mm away, right slanted). Sent `renders/Good-spring.jpg` (`twist/good_spring.py`): press both end rings flat against the next ring, stands straight, ~1.3 cm. Calculated: with both end rings kept 9 rings move = him 1.8, her 2.3 a second (a little slower than the video); both cut off 7 move = 3.0 / 2.9. So: coin test first, too slow or leaning = one ring less.
   - This spring has no tight end rings: it fits the TWIST LOCK parts (holder + small disc) of file v5; the PINS want 3 tight rings at each end (13 rings).
+- 30 Dec ~18:50 owner photo (no words): TWO opened springs on the tape, both usable (`twist/two_springs.py` -> `renders/Two-springs.jpg`).
+  - A: 9 middle rings 1.43 mm apart, right end closed flat, left ring still 3 mm away. Cut that ring off = 1.3 cm, about 7.5 rings move: him 2.6, her 2.7 a second (video 2.7). For the TWIST LOCK.
+  - B: 2 tight rings at each end, 14 mm open between (~6 rings), a 3 mm wire tail (goes into the hole of the pin): him 3.4, her 3.2. For the PINS.

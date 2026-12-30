@@ -1,0 +1,12 @@
+"""two_springs.py : owner 30 Dec ~18:50, two opened springs on the tape.  A: 9 middle rings 1.43 mm apart, right end closed flat, left ring 3 mm away.  B: 2 tight rings at each end, 14 mm open between, a 3 mm wire tail -> swing + renders/Two-springs.jpg"""
+import sys; OUT=sys.argv[1]; sys.path[:0]=['projects/couple_remote_bag/twist','projects/couple_remote_bag/heads']; import runpy; from PIL import Image,ImageDraw
+sys.argv=['x',OUT]; O=runpy.run_path('projects/couple_remote_bag/twist/expand_steps.py',run_name='x'); card,tag,f,G,RED=[O[k] for k in('card','tag','f','G','RED')]; W=1200; src=Image.open('docs/owner_photos_local_two_springs_flat_2026-12-30.png').convert('RGB')
+def pic(n,t,b,H=560,low=150): o,d=card(170+90+H+low,n,t); o.paste(src.crop(b).resize((W,H),Image.LANCZOS),(0,260)); return o,ImageDraw.Draw(o),(lambda x,y:((x-b[0])*W/(b[2]-b[0]),(y-b[1])*H/(b[3]-b[1])+260))
+A,d,T=pic('A','Good. Cut off only the loose ring on\nthe left. Then it is for the TWIST LOCK',(60,90,860,463)); a,b=T(293,0)[0],T(735,0)[0]; d.line((a,232,b,232),fill=G,width=9); [d.line((x,212,x,252),fill=G,width=9) for x in(a,b)]; tag(d,(a+b)/2,205,'1.3 cm: right',G,34); d.line((*T(243,165),*T(262,455)),fill=RED,width=13); y=260+560+70; tag(d,T(190,0)[0],y,'cut off',RED,38); tag(d,T(470,0)[0],y,'middle even: good',G,38); tag(d,1050,y,'end flat: good',G,36)
+B,d,T=pic('B','Also good, for the PINS: 2 tight rings at\neach end. Do not cut or pull it any more',(1180,130,1980,503)); a,b=T(1385,0)[0],T(1880,0)[0]; d.line((a,232,b,232),fill=G,width=9); [d.line((x,212,x,252),fill=G,width=9) for x in(a,b)]; tag(d,(a+b)/2,205,'open part 1.4 cm: right',G,34)
+for q in((1325,215,1412,512),(1850,265,1965,520)): d.ellipse((*T(q[0],q[1]),*T(q[2],q[3])),outline=G,width=8)
+tag(d,T(1275,0)[0]+30,y,'wire end: into\nthe small hole',G,34); tag(d,T(1600,0)[0]+20,y,'2 tight rings on each pin',G,34)
+Z=Image.new('RGB',(W,A.height+B.height+20),'white'); Z.paste(A,(0,0)); Z.paste(B,(0,A.height+20)); Z.save('projects/couple_remote_bag/renders/Two-springs.jpg',quality=90); Z.resize((900,int(Z.height*.75))).save(OUT)
+import sim3d as M,pins as p
+for w,N,L,sh in(('A, loose ring cut, twist lock',7.5,.0125,M.SE),('A, loose ring kept',9,.0135,M.SE),('B, pins',6,.014,1+p.BASE+1.4)):
+    for n in('HIM','HER'): h=M.Head(n,.46e-3,N,L,7.55e-3,sh,.038,True).tap(M.P0,M.DR); q=M.stats(h); print(w,n,f"{q['per_s']:.1f} a second, {q['top_mm']:.0f} mm, {q['end_n']:.0f} swings")

@@ -1081,3 +1081,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~18:00 owner (order 61): two YouTube videos on springs -> factory: tight rings on a stud, wide rings in the head; hand made: glue on the bottom ring, tape, 24 h. Our pins stay.
 - 2026-12-30 ~18:00 owner (order 61): "How it holds ?" -> cut-open picture of the pin joint.
 - 2026-12-30 ~18:00 owner: "Should printin new one after a1 finish current running primt" -> yes, order of the A1 prints given; ~18:10 photo of the new spring: middle right, end rings to press flat.
+- 2026-12-30 ~18:50 owner (order 61): photo of two opened springs -> both good, A for the twist lock (cut the loose ring), B for the pins.
