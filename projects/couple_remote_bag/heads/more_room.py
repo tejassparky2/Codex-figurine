@@ -1,0 +1,10 @@
+"""more_room.py k deg [up] : what must go from the inside of a head so it can lean `deg` in every direction round the middle of the spring, and how thick is the head still there?  Writes w/room_<k>.npz (head minus the room)."""
+import sys,math; sys.path[:0]=['projects/couple_remote_bag/heads']; import numpy as np,manifold3d as mf,trimesh; from touch_where_lib import *
+k,deg,up=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]) if len(sys.argv)>3 else 0.; x,y,zt,_=seat.SEATS[k]; pv=np.array([x,y,zt+seat.FREE/2+up/2]); BD=(B[k]+N[k]).simplify(.08); S=[]
+lo=HD[k].bounding_box()[2]-6; BD=BD.trim_by_plane((0,0,1),lo)
+for r in(deg*.55,deg):
+    for a in range(0,360,30): S.append(BD.transform((lambda R:np.c_[R,pv-R@pv-[0,0,up]])(rot(-r,(math.cos(math.radians(a)),math.sin(math.radians(a)),0)))))
+S.append(BD.translate((0,0,-up))); sw=mf.Manifold.batch_boolean(S,mf.OpType.Add); H0=HD[k]; H1=H0-sw; cut=H0^sw; print(k,deg,'deg: removed',round(cut.volume()),'mm3 of',round(H0.volume()),'| pieces left',[round(p.volume()) for p in sorted(H1.decompose(),key=lambda p:-p.volume())[:4]],flush=True)
+u=H1.to_mesh(); V,F=np.asarray(u.vert_properties[:,:3]),np.asarray(u.tri_verts); np.savez_compressed(f'projects/couple_remote_bag/heads/w/room_{k}.npz',v=V,f=F)
+m=trimesh.Trimesh(V,F,process=False); m0=trimesh.Trimesh(np.asarray(H0.to_mesh().vert_properties[:,:3]),np.asarray(H0.to_mesh().tri_verts),process=False); from scipy.spatial import cKDTree
+d,_=cKDTree(m0.sample(150000)).query(m.triangles_center); new=(d>.35)&(m.area_faces>.01); c,n=m.triangles_center[new],m.face_normals[new]; a=m.area_faces[new]; i=np.random.default_rng(0).choice(len(c),min(2500,len(c)),p=a/a.sum()); l,ir,_=m.ray.intersects_location(c[i]-n[i]*.02,-n[i],multiple_hits=False); t=np.linalg.norm(l-c[i][ir],axis=1); print('   thickness left behind the new surface: thinnest 1 %',round(float(np.percentile(t,1)),1),' 10 %',round(float(np.percentile(t,10)),1),' middle',round(float(np.median(t)),1),'mm; cut depth max',round(float(d[new].max()),1),'middle',round(float(np.median(d[new])),1))

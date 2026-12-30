@@ -4668,3 +4668,4 @@ ends ~23:30); next U1 = Kick girl (KickGirl-180mm-U1-tilt45-READY.3mf, 25 h, 1 p
 - 30 Dec 16:00 order 60: back half printing on the A1, ends ~01:15. Then tail lights, black parts, base. Man on the U1 from ~03:50, waits for the owner on solid or wobble head.
 - 30 Dec ~16:10 order 61: cut marked on his photo (white dot at the chin). WAIT: his next flick test.
 - 30 Dec ~16:35 order 61: her head leans 12 deg left (measured from his photos), steps sent to pull up and lean back. WAIT: did it stay straight; if not, new head for her with key and shorter hair ends.
+- 30 Dec ~16:40 order 61: both heads swing too little, measured; cause = balance of the real heads, not the spring. PROPOSED softer spring in small cups, him first. WAIT: his yes (cut the old spring). A1 free ~01:15.

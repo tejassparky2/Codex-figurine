@@ -1063,3 +1063,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-30 ~15:40 owner (order 61): Drive folder "Wobble compare", then "Have added 2 more check" -> both heads measured against the test head; my earlier answer had only looked at her head; 3 steps for her, fair test on the base for him.
 - 2026-12-30 ~16:10 owner (order 61, 2 photos): "What to cut?" -> marked on his photo: only the white dot between chin and neck.
 - 2026-12-30 ~16:25 owner (order 61, 2 photos): "Her head also turned wrongly" -> measured, 3 steps to lean it back without unglueing; new rule wobble-head.
+- 2026-12-30 ~16:15 owner (order 61): "They both wobbles very little"; ~16:25 "Added another video to drive", "Added another video of her head turning all ways", "Same spring on prototype wobbling well" -> measured, he is right about the spring; softer spring in small cups proposed, waits for his yes (his old spring must be cut).
