@@ -26,3 +26,5 @@ Bambu-format compatibility has never actually been tested here. If a slicer
 shows the wrong filament per region, suspect `PAINT_CODES` before the mesh.
 
 Related: [[figurines-live-api-status]]
+
+- The owner bought his U1 from Robocraze, Bengaluru (said 2026-12-31). Warranty claims go to Robocraze; terms read that day: https://robocraze.com/pages/after-sale-support (Snapmaker tab) and https://wiki.snapmaker.com/en/FAQ/u1/U1_Warranty_Policy. Purchase date not known yet.
