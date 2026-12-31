@@ -1,0 +1,5 @@
+"""plate3.py : small golf parts for the A1, print_sequence by object: first the red flag, then all gold parts together (badge: 5 layers blue), so only a few colour changes"""
+import numpy as np; A='projects/golf_manager_200/parts/a/'; W='projects/golf_manager_200/parts/w/'
+def put(src,dst,xy,lab=None,flip=False):
+    z=np.load(src); f=z['f'] if lab is None else z['f'][np.isin(z['l'],lab)]; v=z['v'].astype(float); u=np.unique(f); g=np.full(len(v),-1); g[u]=np.arange(len(u)); v=v[u]; f=g[f]; all_=z['v']; c=[(all_[:,0].min()+all_[:,0].max())/2,(all_[:,1].min()+all_[:,1].max())/2,all_[:,2].min()]; np.savez(A+dst,v=v-c+[xy[0],xy[1],0],f=f,l=np.zeros(len(f),int))
+put(A+'pr_redflag.npz','q_flag',(-60,106)); put(A+'gold_line.npz','q_line',(0,-60)); put(A+'pr_plaque.npz','q_plaque',(-45,-60)); put(W+'p_badge.npz','q_badge_blue',(45,-60),[3]); put(W+'p_badge.npz','q_badge_gold',(45,-60),[5]); put(A+'pr_cup.npz','q_cup',(0,-60))

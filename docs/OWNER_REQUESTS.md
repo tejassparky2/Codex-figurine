@@ -1109,3 +1109,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-31 ~14:52 owner: "next a1 print" -> golf flags + name plate for the A1 (97 min) sent 15:04.
 - 2026-12-31 ~14:58 owner: "Make sure all slides fits and glues perfectly" -> every flag pushed into the bag in simulation, D-shaped poles, glue faces measured (12 joints, all flat on flat).
 - 2026-12-31 ~15:35 owner: "Brown or black for words?" -> dark brown (as in the customer's picture, and the base needs it next). ~15:50: "start a1 print 2 gold , 3 brown it shows as black because there is no brow color to select in screen" -> started 15:58, letters on slot A3.
+- 2026-12-31 ~16:05 owner: "Yes, both" -> golf bag (U1) and golf base (A1) may be printed; bag starts when her body is off the U1 (~18:30), base when the flags are off the A1 (~17:35).
