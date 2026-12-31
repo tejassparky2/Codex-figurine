@@ -16,3 +16,9 @@ Website: XL 20 cm, ship by 7 Jan 2027; same picture as sent (difference 0.0).
 - Tripo: man (front + back), golf bag (front + back). Our own shapes, no credits: base, name plate, flags with letters printed flat, poles, trophy, red flag, basket, balls; golf club printed lying and glued into the hand.
 - Base must be narrower than in the picture (272 mm at this scale; A1 plate 256): props closer together, about 240 mm.
 - Hours, estimated from the 180 mm kick girl (25 h): man about 25, bag about 10 on the U1; base and small parts about 15 on the A1.
+## Head C and the shirt badge (31 Dec 13:36-13:45)
+- Owner: "Go for C"; customer (chat 13:36) OK with the bigger head, "check the logo on the shirt"; owner sent a close-up: "Correct the L and T logo".
+- `art/head_c.py`: head x 1.07 on the clean front AND back picture (face pixels unchanged): 4.29 heads, head 46.6 mm, eyes 12.2 mm apart.
+- Badge: ChatGPT and the customer picture had it wrong (one bar right through). Drawn from the company's own SVG, 9.1 mm wide (6.3 before): thinnest line 0.57 mm = printable lying flat. Script and pictures are local only (`art/badge_local.py`).
+- Tripo gets the shirt PLAIN (`golf_man_front_C_plain.png`), otherwise it sculpts a blurred badge; the exact badge is printed flat and set into a shallow pocket on the chest.
+- LESSON: a logo in a customer picture made by AI is often wrong: compare it with the real one BEFORE the picture goes out.

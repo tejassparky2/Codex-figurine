@@ -1,0 +1,9 @@
+"""head_c.py : head C (owner 31 Dec 13:36 "Go for C") on the clean Tripo pictures: head scaled 1.07 round chin / collar in the FRONT and the BACK picture, face pixels unchanged -> golf_man_front_C.png, golf_man_back_C.png, 64 px more white on top"""
+import cv2,numpy as np
+S=1.07; PAD=64
+JOB={'golf_man_front_2':((511,362),[(330,-40),(330,293),(405,293),(414,291),(419,302),(426,316),(433,324),(441,331),(448,337),(456,346),(470,355),(490,361),(511,363),(530,361),(550,355),(562,346),(572,338),(580,331),(588,324),(595,315),(602,302),(605,291),(612,293),(690,293),(690,-40)],'golf_man_front_C'),
+     'golf_man_back_1':((508,327),[(330,-40),(330,293),(410,292),(418,290),(424,304),(431,316),(438,325),(443,330),(460,328),(508,326),(556,328),(576,330),(580,325),(587,314),(594,302),(597,290),(608,292),(690,293),(690,-40)],'golf_man_back_C')}
+for n,(pv,P,out) in JOB.items():
+    im=cv2.copyMakeBorder(cv2.imread(n+'.png'),PAD,0,0,0,cv2.BORDER_CONSTANT,value=(255,255,255)).astype(np.float32); H,W=im.shape[:2]; im[(im.min(2)>=247)]=255; p=np.array(P,float)+[0,PAD]; pv=np.array(pv,float)+[0,PAD]; m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[np.round(p*16).astype(np.int32)],255,cv2.LINE_AA,4); m=cv2.GaussianBlur(m,(0,0),.8).astype(np.float32)/255
+    A=np.array([[S,0,pv[0]*(1-S)],[0,S,pv[1]*(1-S)]]); h=cv2.warpAffine(im,A,(W,H),flags=cv2.INTER_CUBIC,borderValue=(255,255,255)); a=cv2.warpAffine(m,A,(W,H),flags=cv2.INTER_LINEAR)[...,None]; r=np.clip(h*a+im*(1-a),0,255).astype(np.uint8); cv2.imwrite(out+'.png',r); ys=np.where((r.min(2)<235)[:,330:690].any(1))[0]; print(out,r.shape,'top',ys.min(),'soles',ys.max())
+    if 'front' in out: chin=pv[1]; print('heads tall %.2f, head %.1f mm, eye to eye %.1f mm at 200 mm'%((ys.max()-ys.min())/(chin-ys.min()),200*(chin-ys.min())/(ys.max()-ys.min()),200*85*S/(ys.max()-ys.min())))
