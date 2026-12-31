@@ -1,0 +1,6 @@
+"""glue_base.py : parts in their glued place on the golf base, one file each, for scripts/qa/glue_area.py (only the few mm at the joint)"""
+import json,numpy as np,manifold3d as mf; J='projects/golf_manager_200/parts/'; A=J+'a/'; pl=json.load(open(A+'place.json')); T=pl['top']-pl['deep']; M=mf.Manifold
+def ld(n,off=(0,0,0),rot=None): z=np.load(J+n+'.npz'); v=z['v']@np.array(rot,float).T if rot else z['v']; return M(mf.Mesh((v+np.array(off,float)).astype(np.float32),z['f'].astype(np.uint32)))
+def sv(n,m): u=m.to_mesh(); np.savez(A+n+'.npz',v=np.asarray(u.vert_properties)[:,:3],f=np.asarray(u.tri_verts).astype(int),l=np.zeros(len(u.tri_verts),int)); print(n,'%.1f cm3 overlap with the base %.3f'%(m.volume()/1000,(m^B).volume()))
+B=ld('a/base_brown')+ld('a/base_green')+ld('a/base_sand'); cut=lambda m,h:m.trim_by_plane((0,0,-1),-(T+h)); R=[[1,0,0],[0,0,-1],[0,1,0]]
+sv('g_base',B); sv('g_man',cut(ld('w/man',(*pl['man'],T)),4)); sv('g_club',cut(ld('w/club',(*pl['man'],T)),4)); sv('g_foot',cut(ld('b/foot',(*pl['bag'],T)),4)); sv('g_trophy',cut(ld('a/trophy_foot',(*pl['trophy'],T)),2)); sv('g_line',ld('a/gold_line',(0,0,pl['h1']))); sv('g_plate',ld('a/plate_gold',(0,pl['plate_y'],pl['plate_z']+12),R))

@@ -1,0 +1,13 @@
+"""split_bag.py : golf bag for the U1 without a stop: black foot off (flat disc, printed apart, glued flat), the two doubled clubs behind go, five holes for the flag poles in a row behind the clubs.
+b1.npz (0 navy 1 black 2 rust 3 silver 4 gold) -> parts/b/bag.npz (0 navy 1 rust 2 silver 3 gold), foot.npz, poles.json"""
+import sys,json; sys.path[:0]=['scripts','scripts/auto']; import numpy as np,manifold3d as mf; from paint_bool import Paint,biggest; J='projects/golf_manager_200/'; O=J+'parts/b/'; M=mf.Manifold; mf.set_circular_segments(96)
+z=np.load(J+'color_bag/work/b1.npz'); v,F,l=z['v'].astype(float),z['f'].astype(np.int64),z['l'].astype(int).copy(); P=Paint(); g=P.add(v,F,l); cyl=lambda x,y,r,z0,z1:M.cylinder(z1-z0,r).translate((x,y,z0)); C=np.array([.5,3.])
+m=mf.Manifold(mf.Mesh(v.astype(np.float32),F.astype(np.uint32))); fl=[]                                                    # floor of the mouth
+for x,y in((2,12),(-4,13),(8,11),(0,-6),(5,-5)): s=m^M.cube((.2,.2,30)).translate((x-.1,y-.1,55)); fl.append(max(q.bounding_box()[5] for q in s.decompose() if q.bounding_box()[2]<55.1))
+FL=float(np.median(fl)); print('mouth floor at z',np.round(fl,2)); CUT=4.35
+box=lambda x0,x1,y0,y1,z0,z1:M.cube((x1-x0,y1-y0,z1-z0)).translate((x0,y0,z0)); rear=box(-40,-11.9,4.7,30,FL+.02,120)+box(-12,1,6.45,30,FL+.02,120); rear=(rear^cyl(*C,14.05,FL,78.2))+(rear^box(-60,60,-60,60,78.15,130)); X=[-8.5,-4.0,.5,5.0,9.5]; Y0=9.6; R=1.75
+# flat at the back, round in front: a pole goes in one way only and the flag looks forward
+H=R+.15; poles=sum((cyl(x,Y0,H,FL-16.,FL+20)+box(x-H,x+H,Y0,Y0+H,FL-16.,FL+20) for x in X),M()); g=biggest(g-P.solid(rear,3),1); g=biggest(g-P.solid(poles,0)-P.solid(box(-60,60,-60,60,-5,CUT),0)); V,f,L,new=P.out(g); V[:,2]-=CUT; L=np.where(L==1,2,L); c=V[f].mean(1); L[(L==3)&(c[:,1]>4.75)&(c[:,0]<-9)&(c[:,2]<82-CUT)&(np.hypot(c[:,0]-.5,c[:,1]-3)>13.1)]=0; K=np.array([0,1,1,2,3])[L]      # what is left of a doubled club on the rim takes the rim's colour
+T=V[f]; a=np.linalg.norm(np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]),axis=1)/2; e=np.sort(np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]],1); print('open edges',(np.unique(e,axis=0,return_counts=True)[1]!=2).sum(),'height',V[:,2].max().round(1),'glue face %.0f mm2'%a[(T[:,:,2]<.01).all(1)].sum())
+for i,n in enumerate('navy rust silver gold'.split()): print('  ',n,T[K==i][:,:,2].min().round(1),T[K==i][:,:,2].max().round(1),a[K==i].sum().round())
+np.savez(O+'bag.npz',v=V,f=f,l=K.astype(np.int16)); ft=m.trim_by_plane((0,0,-1),-CUT); u=ft.to_mesh(); np.savez(O+'foot.npz',v=np.asarray(u.vert_properties)[:,:3].astype(float),f=np.asarray(u.tri_verts).astype(np.int64),l=np.zeros(len(u.tri_verts),int)); json.dump(dict(x=X,y=Y0,r=R,floor=FL-CUT,deep=16.,foot=CUT),open(O+'poles.json','w'))

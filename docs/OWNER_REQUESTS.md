@@ -1105,3 +1105,6 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-31 13:22 owner: "This 200mm need to be porterd on 6th it's possible to print by then as our orders there?" -> yes by estimate, about 2 days spare, when pictures + credits are OK today and colours on 1 Jan.
 - 2026-12-31 13:36 owner (golf figure): "Go for C" (head 46-47 mm at 200 mm); 13:38 customer chat: bigger head okay, check the logo on the shirt; ~13:42 owner with a close-up: "Correct the ... logo" -> exact badge from the company's own drawing, bigger (9 mm), Tripo gets a plain shirt.
 - 2026-12-31 13:47 owner (golf figure): "Both printer are running? Yes for tripo 110 credits? 70 right?" -> both running; Tripo man + bag made, 55 each = 110, balance 1640.
+- 2026-12-31 14:27 owner: "Today will be out from 7 to 2 am so plan accordingly" -> no stop on either printer 19:00-02:00: golf bag on the U1 (6 h 42), golf base on the A1 (4 h 43); the golf man (3 stops) by day on 1 Jan.
+- 2026-12-31 ~14:52 owner: "next a1 print" -> golf flags + name plate for the A1 (97 min) sent 15:04.
+- 2026-12-31 ~14:58 owner: "Make sure all slides fits and glues perfectly" -> every flag pushed into the bag in simulation, D-shaped poles, glue faces measured (12 joints, all flat on flat).

@@ -260,6 +260,10 @@
   "couple-remote/heads-new": {
    "printer": "U1",
    "file": "projects/couple_remote_bag/wob2/u4/upright/Wobble-Heads-2-U1-upright-READY-v2.3mf"
+  },
+  "golf-manager/flags": {
+   "printer": "A1",
+   "file": "projects/golf_manager_200/ready/Golf-1-Flags-NamePlate-A1-v1.3mf"
   }
  }
 }
