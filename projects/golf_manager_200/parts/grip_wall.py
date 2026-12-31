@@ -1,0 +1,10 @@
+"""grip_wall.py IN.npz OUT.npz : the wall behind the club's grip in his hand was 1 mm thin (3 mm2: strength check failed with the real supports).  Now a half-round rod like the grip, 3.7 mm thick, grown into the palm; flat glue face y -8.95 and the hole for the grip stay as they were"""
+import sys; sys.path[:0]=['scripts','scripts/auto']; import numpy as np,manifold3d as mf; from paint_bool import Paint,biggest; from scipy.spatial import cKDTree; M=mf.Manifold; CS=mf.CrossSection; mf.set_circular_segments(64)
+z=np.load(sys.argv[1]); v,f,l=z['v'].astype(float),z['f'].astype(np.int64),z['l'].astype(int); P=Paint(); g=P.add(v,f,l); old=M(mf.Mesh(v.astype(np.float32),f.astype(np.uint32)))
+a0,a1=np.array([25.81,-10.98,57.]),np.array([24.99,-11.18,83.]); ax=(a1-a0)/(a1-a0)[2]; at=lambda q:a0+ax*(q-57.); BOT=74.9
+E=lambda q,rx,ry,rz:M.sphere(1.).scale((rx,ry,rz)).translate((at(q)[0],-8.95,q)); palm=M.batch_hull([E(77.9,3.0,3.75,3.),E(84.2,3.05,3.8,3.4)])      # half-round like the grip itself, inside its width: not seen from the front
+hole=M.batch_hull([M.cylinder(.1,3.33,3.33).translate((at(q)[0],at(q)[1],q)) for q in(60.,84.3)]).trim_by_plane((0,-1,0),8.95); palm=palm-hole-M.cube((40,20,40)).translate((5,-28.95,50))      # nothing in front of the flat face
+thin=M.cube((6.9,2.6,BOT-70)).translate((at(74)[0]-3.45,-8.96,70.)); g=biggest(g-P.solid(thin,0)); g=biggest(g+P.solid(palm,0))
+b=np.array(palm.to_mesh().vert_properties)[:,:3]; print('least room to the trousers %.2f mm'%cKDTree(v[np.unique(f[l==4])]).query(b)[0].min(),'palm %.0f mm3, joined over %.0f mm3'%(palm.volume(),(palm^old).volume()))
+V,F,L,new=P.out(g); m=M(mf.Mesh(V.astype(np.float32),F.astype(np.uint32))); print('pieces at z 78',[(np.round(q.bounds(),1).tolist(),round(q.area(),1)) for q in (CS([p]) for p in m.slice(78.).to_polygons()) if q.bounds()[2]>21 and q.bounds()[0]>17])
+e=np.sort(np.r_[F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]],1); print('open edges',(np.unique(e,axis=0,return_counts=True)[1]!=2).sum(),'faces',len(F),'skin starts at z %.2f'%V[F[L==0]][:,:,2].min()); np.savez(sys.argv[2],v=V,f=F,l=L.astype(np.int16))
