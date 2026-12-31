@@ -1,9 +1,9 @@
-"""pic_base_colour.py : customer's picture | base Dark Brown | Rust Copper | Black (1 Jan 2027: Dark Brown spool is empty)"""
+"""pic_base_colour.py : customer's picture | base Beige Brown | Rust Copper | Black (1 Jan 2027: Dark Brown spool is empty)"""
 import sys; sys.path[:0]=['scripts']; import numpy as np,quick_render as Q; from PIL import Image,ImageDraw,ImageFont; from skimage.color import rgb2lab,deltaE_ciede2000 as dE; J='projects/golf_manager_200/'; z=np.load(J+'parts/a/scene.npz'); v,f,l=z['v'].astype('f4'),z['f'],z['l'].astype(int).copy()
 B=np.load(J+'parts/a/base_brown.npz'); T=np.load(J+'parts/a/trophy_foot.npz'); c=v[f].mean(1); lo=B['v'][:,2].max(); own=(l==6)&(c[:,2]<lo+.01); tx=(l==6)&(c[:,2]>=lo+.01)&(c[:,2]<lo+16)&(c[:,0]<-30)&(c[:,0]>-90); py=(l==6)&own&(c[:,1]<B['v'][:,1].min()-.05); own=(own&~py)|tx; l[own]=11; print('faces of the base and trophy foot',int(own.sum()))
 Q.shine(.25); F=ImageFont.truetype('arialbd.ttf',44); W,H=1270,1125; I=Image.new('RGB',(2*W+20,2*H+190),'white'); D=ImageDraw.Draw(I); a=Image.open(J+'input/customer_art.jpg').convert('RGB'); k=min(W/a.width,H/a.height); L=[("Customer's picture",a.resize((int(a.width*k),int(a.height*k)),Image.LANCZOS))]
 art=np.median(np.asarray(a).reshape(a.height,a.width,3)[int(.955*a.height):int(.975*a.height),int(.12*a.width):int(.15*a.width)].reshape(-1,3),0); print('photo base colour',art); lab=lambda q: rgb2lab(np.array(q,float).reshape(1,1,3)/255)
-for t,h in(('Dark Brown (as planned)','#4C2C21'),('Rust Copper','#8D4931'),('Black','#17171A')):
+for t,h in(('Beige Brown (shop colour, not measured)','#986E52'),('Rust Copper','#8D4931'),('Black','#17171A')):
     print(t,'difference to the photo %.1f'%dE(lab(art),lab([int(h[i:i+2],16) for i in(1,3,5)]))[0,0]); L.append((t,Q.Studio(v,f,l,['#E6BAA8','#17171A','#F4F4F2','#01387B','#D7CAAB','#E8B923','#4C2C21','#A9B1B5','#8D4931','#19A83A','#C8102E',h],5).shot(0,[-120,145,-50,50,0,228],W,H,elev=6,margin=.02)))
 for i,(t,p) in enumerate(L): x,y=(i%2)*(W+20),(i//2)*(H+95); I.paste(p,(x+(W-p.width)//2,y+80)); D.text((x+W/2,y+40),t,font=F,fill='black',anchor='mm')
-I.save(J+'renders/Golf-base-colour-choice.jpg',quality=91)
+I.save(J+'renders/Golf-base-colour-choice-2.jpg',quality=91)
