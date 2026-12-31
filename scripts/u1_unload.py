@@ -21,7 +21,13 @@ if '--go' not in sys.argv: sys.exit(0)
 send('AUTO_FEEDING_BATCH ACTION=START')
 try:
     for n,i in enumerate(sl):
-        nx=f' NEXT_EXTRUDER={sl[n+1]}' if n+1<len(sl) else ''; send(f'AUTO_FEEDING_BATCH ACTION=DOING STAGE=prepare EXTRUDER={i}{nx} UNLOAD=1'); send(f'AUTO_FEEDING_BATCH ACTION=DOING STAGE=doing EXTRUDER={i} UNLOAD=1'); c=ch(state())[i]; print('  ',near[i],c['channel_state'],c['channel_error'],'filament seen' if c['filament_detected'] else 'empty',flush=True)
+        nx=f' NEXT_EXTRUDER={sl[n+1]}' if n+1<len(sl) else ''; send(f'AUTO_FEEDING_BATCH ACTION=DOING STAGE=prepare EXTRUDER={i}{nx} UNLOAD=1'); time.sleep(2); c=ch(state())[i]        # the screen itself sends "doing" for the last spool: a second one ends in error 0002-0525-0003-0070 "state mismatch" although the spool is out (31 Dec 2026)
+        if c['channel_state']=='unload_heat_finish': send(f'AUTO_FEEDING_BATCH ACTION=DOING STAGE=doing EXTRUDER={i} UNLOAD=1')
+        for _ in range(60):
+            c=ch(state())[i]
+            if c['channel_state'] in('unload_finish','unload_fail'): break
+            time.sleep(2)
+        print('  ',near[i],c['channel_state'],c['channel_error'],'filament seen' if c['filament_detected'] else 'empty',flush=True)
         if c['channel_error']!='ok' or 'fail' in c['channel_state']: print('STOPPED: this one did not come out'); break
 finally: send('AUTO_FEEDING_BATCH ACTION=STOP')
 q=state(); print('end',{near[i]:(v['channel_state'],v['filament_detected']) for i,v in sorted(ch(q).items())})
