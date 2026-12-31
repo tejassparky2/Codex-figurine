@@ -1,5 +1,5 @@
 """pics.py : the man with all his parts in the spool colours (4 sides + face beside the approved picture) -> renders/Golf-man-colours.jpg"""
-import sys; sys.path[:0]=['scripts']; import numpy as np,quick_render as Q; from PIL import Image,ImageDraw,ImageFont; J='projects/golf_manager_200/'; SK=sys.argv[1] if len(sys.argv)>1 else '#C1A084'; PAL=[SK,'#17171A','#FFFFFF','#01387B','#D7CAAB','#E8B923','#4C2C21','#A9B1B5']
+import sys; sys.path[:0]=['scripts']; import numpy as np,quick_render as Q; from PIL import Image,ImageDraw,ImageFont; J='projects/golf_manager_200/'; SK=sys.argv[1] if len(sys.argv)>1 else '#E6BAA8'; PAL=[SK,'#17171A','#FFFFFF','#01387B','#D7CAAB','#E8B923','#4C2C21','#A9B1B5']
 A=[np.load(J+'parts/w/'+n+'.npz') for n in('man','on_man')]; n=len(A[0]['v']); v=np.vstack([a['v'] for a in A]); f=np.vstack([A[0]['f'],A[1]['f']+n]); l=np.concatenate([a['l'] for a in A]).astype(int); Q.shine(.3); S=Q.Studio(v.astype('f4'),f.astype(np.int64),l,PAL,5)
 F=lambda k:ImageFont.truetype('arialbd.ttf',k); W,H=620,1500; I=Image.new('RGB',(4*W+1100,H+90),'white'); D=ImageDraw.Draw(I); bx=[-40,40,-24,24,-1,201]
 for i,(t,y) in enumerate((('Front',0),('Right side',90),('Back',180),('Left side',-90))): I.paste(S.shot(y,bx,W-10,H,elev=4,margin=.02),(i*W+5,90)); D.text((i*W+W//2,46),t,font=F(46),fill='black',anchor='mm')

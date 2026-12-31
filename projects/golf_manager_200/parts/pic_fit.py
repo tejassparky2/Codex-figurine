@@ -5,5 +5,5 @@ top=max(set(K),key=lambda k:g['v'][K==k][:,2].max()); hi=g['v'][K==top][:,2].min
 mv=g['v'].copy(); own=g['v'][:,2]>152; own|=K==top; mv[own,2]+=26.; G2=(mv,g['f'],G[2])
 F=ImageFont.truetype('arialbd.ttf',46); I=Image.new('RGB',(2700,1500),'white'); D=ImageDraw.Draw(I)
 for x,wd,t,(v,f,l),bx,y,e in((0,1150,'Ready',ld(B,T,G),[-32,92,-26,26,-1,178],0,4),(1160,820,'Slides straight down',ld(B,T,G2),[-28,34,-20,20,66,125],155,38),(1990,700,'Flat back, one way only',ld(G2),[-14,2,6,13,76,92],155,-28)):
-    S=Q.Studio(v,f,l,C,0); I.paste(S.shot(y,bx,wd,1370,elev=e,margin=.03),(x+5,110)); D.text((x+wd/2,55),t,font=F,fill='black',anchor='mm')
+    S=Q.Studio(v,f,l,C,3); I.paste(S.shot(y,bx,wd,1370,elev=e,margin=.03),(x+5,110)); D.text((x+wd/2,55),t,font=F,fill='black',anchor='mm')
 I.save(J+'renders/Golf-flags-in-bag.jpg',quality=92)
