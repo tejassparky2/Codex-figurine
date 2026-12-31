@@ -1,5 +1,8 @@
 # figurines — project context
 
+> **HARD RULE, EVERY MODEL (owner 2026-12-31): "no check failes all should fit perfectly slid perfectly print perfectly if anything not possible you inform me".** Simulate every loose part, measure every glue face,
+> lay the front beside the ORIGINAL photo at the same scale (1:1); a failing part is redesigned, never excused; what cannot be done is told to him BEFORE printing. Never write that he was told or approved unless he said it.
+
 > **HIS RULES ARE TESTED, NOT REMEMBERED (owner 2026-12-27 "add everything i say to you checker ... can't trust you anymore"):** every rule he says about a print file goes into
 > `docs/OWNER_PRINT_RULES.json` in the SAME turn: `python scripts/owner_rules.py add ID ON "his words" "rule"`. `check_ready.py` tests every row, `publish_file.py` sends nothing without its PASS
 > (A1 files: `owner_rules.py check FILE --gcode G --answers A.json`). An answer about one job never changes a standing rule. Rows marked "look" are answered only after really looking.

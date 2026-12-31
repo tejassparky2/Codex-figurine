@@ -336,10 +336,10 @@
   },
   {
    "id": "no-exceptions",
-   "on": "split",
+   "on": "any",
    "date": "2026-12-31",
-   "words": "There is no expectations all should be perfect fit glue and look same from front this is important rule no mistakes allowed",
-   "rule": "every loose part pushed into its place in simulation, 0 overlap, 0.10-0.25 mm room, flat glue face; the whole order from the front laid beside the approved picture and it looks the same; a part that fails is changed, never excused",
+   "words": "Not only for this for everything evry model all please save it as hard rule no check failes all should fit perfectly slid perfectly print perfectly if anything not possible you inform me this is hard rule (31 Dec 18:05; before: There is no expectations all should be perfect fit glue and look same from front this is important rule no mistakes allowed)",
+   "rule": "HARD RULE, every model and every file: no check may fail; every part fits, slides in, glues flat and prints clean (simulated from outside into its place, 0 overlap, 0.10-0.25 mm room); looks the same from the front as the approved picture. A part that fails is changed. If something is NOT POSSIBLE: tell him in chat before anything is printed, and wait for his answer",
    "check": "look",
    "where": "picture"
   }
