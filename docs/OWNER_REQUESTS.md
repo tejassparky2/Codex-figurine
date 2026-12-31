@@ -1108,3 +1108,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2026-12-31 14:27 owner: "Today will be out from 7 to 2 am so plan accordingly" -> no stop on either printer 19:00-02:00: golf bag on the U1 (6 h 42), golf base on the A1 (4 h 43); the golf man (3 stops) by day on 1 Jan.
 - 2026-12-31 ~14:52 owner: "next a1 print" -> golf flags + name plate for the A1 (97 min) sent 15:04.
 - 2026-12-31 ~14:58 owner: "Make sure all slides fits and glues perfectly" -> every flag pushed into the bag in simulation, D-shaped poles, glue faces measured (12 joints, all flat on flat).
+- 2026-12-31 ~15:35 owner: "Brown or black for words?" -> dark brown (as in the customer's picture, and the base needs it next). ~15:50: "start a1 print 2 gold , 3 brown it shows as black because there is no brow color to select in screen" -> started 15:58, letters on slot A3.
