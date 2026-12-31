@@ -22,3 +22,8 @@ Website: XL 20 cm, ship by 7 Jan 2027; same picture as sent (difference 0.0).
 - Badge: ChatGPT and the customer picture had it wrong (one bar right through). Drawn from the company's own SVG, 9.1 mm wide (6.3 before): thinnest line 0.57 mm = printable lying flat. Script and pictures are local only (`art/badge_local.py`).
 - Tripo gets the shirt PLAIN (`golf_man_front_C_plain.png`), otherwise it sculpts a blurred badge; the exact badge is printed flat and set into a shallow pocket on the chest.
 - LESSON: a logo in a customer picture made by AI is often wrong: compare it with the real one BEFORE the picture goes out.
+## Tripo models (31 Dec 13:50-13:54), 2 x 55 credits, balance 1640
+- Owner 13:47: "Yes for tripo 110 credits? 70 right?" -> price read on the button: 55 each (H3.5, HD, Ultra Mesh, 2 M, 2K, Remove Lighting, private, front + back). 70 was seen earlier with other settings (T3).
+- Man `e1ca3fb9-78df-40bd-94d2-67d49127942c`: ready in about 2 minutes, 1 999 572 faces, closed, one body, 200 mm = 77 x 45 x 200; eyes 12.4 mm apart, eye openings 4.6 x 1.3 mm, mouth 13.6 mm; `model_check.json` all ok.
+- Bag `1d5b46cb-12c1-43be-813a-69050076d9bc`: 1 999 556 faces, 112 mm high with clubs, foot flat 100 %. Tripo made 7 clubs instead of 5 (two doubled behind each other); the gold ring is orange in the texture.
+- NEXT: skin spool (Apricot or Matte Beige, `renders/Golf-skin-choice.jpg`), colouring, club off the man as its own part, holes for the flag poles in the bag, base.
