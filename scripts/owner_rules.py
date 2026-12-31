@@ -124,6 +124,26 @@ def islands(f): c, t = run(H / "qa/new_islands.py", f.g); return c == 0, t[-1] i
 def first_layer(f): c, t = run(H / "qa/first_layer.py", f.g); return c == 0, next((q for q in t if "WARN" in q), t[-1] if t else "no answer")[:200]
 
 
+def brim(f):                                            # owner 2026-12-31 "no need brim for big parts make brim only small parts": big = longer than 100 mm on the plate
+    from scipy import ndimage as nd
+    typ, lay, x, y, z0 = "", 0, 0., 0., 9e9; Q = {0: [], 1: []}
+    for l in open(f.g, errors="ignore"):
+        if l.startswith(("; Z_HEIGHT:", ";Z:")): z = float(l.split(":")[1]); z0 = min(z0, z); lay = 1 if z <= z0 + 1e-6 else 2            # by-object prints start again at the plate for every object: all their first layers count
+        elif l.startswith(("; FEATURE:", ";TYPE:")): typ = l.split(":")[1].strip().lower()
+        elif l.startswith(("G1", "G2", "G3")):
+            m = {k: float(v) for k, v in re.findall(r"([XYE])(-?[\d.]+)", l.split(";")[0])}; nx, ny = m.get("X", x), m.get("Y", y)
+            if m.get("E", 0) > 0 and lay == 1 and typ and not any(w in typ for w in ("tower", "support", "skirt", "custom")): n = int(np.hypot(nx - x, ny - y) / .5) + 2; Q[int(typ == "brim")].append(np.c_[np.linspace(x, nx, n), np.linspace(y, ny, n)])
+            x, y = nx, ny
+    if not Q[1]: return True, "no brim in this file"
+    G = [np.zeros((420, 420), bool) for _ in (0, 1)]
+    for k in (0, 1):
+        q = np.clip(np.vstack(Q[k]).round().astype(int) + 30, 0, 419) if Q[k] else np.zeros((0, 2), int); G[k][q[:, 0], q[:, 1]] = True
+    L, n = nd.label(nd.binary_dilation(G[0], iterations=1), np.ones((3, 3)))
+    if not n: return True, "brim only"
+    size = np.array([0] + [max(b.stop - b.start - 2 for b in o) for o in nd.find_objects(L)]); I = nd.distance_transform_edt(L == 0, return_distances=False, return_indices=True); own = np.unique(L[I[0], I[1]][G[1]]); big = [int(size[i]) for i in own if size[i] > 100]
+    return not big, f"brim on {len(own)} of {n} parts" + (f"; also on a big part of {max(big)} mm: take it off (brim_type=no_brim for that part)" if big else ", none longer than 100 mm")
+
+
 def lines(f): c, t = run(H / "qa/line_check.py", f.g, "--3mf", f.path); return c == 0, t[-1] if t else "no answer"
 
 

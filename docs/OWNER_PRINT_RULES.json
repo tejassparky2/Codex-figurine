@@ -342,6 +342,14 @@
    "rule": "HARD RULE, every model and every file: no check may fail; every part fits, slides in, glues flat and prints clean (simulated from outside into its place, 0 overlap, 0.10-0.25 mm room); looks the same from the front as the approved picture. A part that fails is changed. If something is NOT POSSIBLE: tell him in chat before anything is printed, and wait for his answer",
    "check": "look",
    "where": "picture"
+  },
+  {
+   "id": "brim-small-only",
+   "on": "any",
+   "date": "2026-12-31",
+   "words": "Well no need brim for big parts make brim only small parts",
+   "rule": "big parts (longer than 100 mm on the plate: bases, plaques, long lines) get NO brim; only small parts get one",
+   "check": "auto:brim"
   }
  ]
 }
