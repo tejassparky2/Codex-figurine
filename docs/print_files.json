@@ -223,7 +223,7 @@
   },
   "white-suv/tail-lights": {
    "printer": "A1",
-   "file": "projects/man_on_white_suv/ready/car/SUV-4-Tail-Lights-A1-v2.3mf"
+   "file": "projects/couple_remote_bag/wob2/A1-All-Red-Lights-Holders-TestHead-v1.3mf"
   },
   "white-suv/base": {
    "printer": "A1",
@@ -247,7 +247,7 @@
   },
   "couple-remote/test-her": {
    "printer": "A1",
-   "file": "projects/couple_remote_bag/wob2/Wobble-Test-Her-A1-v2.3mf"
+   "file": "projects/couple_remote_bag/wob2/A1-All-Red-Lights-Holders-TestHead-v1.3mf"
   },
   "couple-remote/her-body": {
    "printer": "U1",
@@ -255,7 +255,7 @@
   },
   "couple-remote/metal-hook": {
    "printer": "A1",
-   "file": "projects/couple_remote_bag/wob2/Wobble-Metal-Spring-Hook-Holders-A1-v2.3mf"
+   "file": "projects/couple_remote_bag/wob2/A1-All-Red-Lights-Holders-TestHead-v1.3mf"
   }
  }
 }
