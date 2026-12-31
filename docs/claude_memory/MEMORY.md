@@ -28,7 +28,7 @@
 - [Keep improving colouring](keep-improving-coloring.md) — read docs/COLORING_PLAYBOOK.md before each job, retrospective after; merge ours + Codex + research
 - [Codex-figurine repo](codex-figurine-repo.md) — user's Codex A–Z workflow cloned + skill wedding-figurine-u1; e3d venv + Windows EGL shim
 - [Tilt breaks height swaps](tilt-breaks-height-swaps.md) — −34.5° tilt made red/black overlap 7.7 mm; ≤10° clean; Orca Pause swaps the mounted head
-- [Printed eye construction](printed-eye-construction.md) — PIXAR: white socket + BIG black iris + white dot on the art's side + thick upper lash, never brown; SEMI-REAL: iris clipped by lids, no dot; light dot needs 0.95 mm black round it, iris < 2.9 mm no dot (2026-12-25)
+- [Printed eye construction](printed-eye-construction.md) — PIXAR: white socket, BIG black iris, white dot, thick upper lash, never brown; SEMI-REAL: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Lit previews, not flat or shadow](previews-normal-not-shadow.md) — review renders = filament colours WITH light/shade (rv mode lit, r_lit.py); unlit flat looks 2D (owner 2026-12-14); no AO shadow
 - [Print tilted face-up](print-tilt-face-up.md) — ~45° face up only with 0-2 stops, else STRAIGHT; ask tilt or upright; support enforcer on the base of tilted files; 0.16 mm for the whole print; one piece as from Tripo
@@ -46,7 +46,7 @@
 - [Measure colour rounds](measure-colour-rounds.md) — leak_score + re-render circled spots before sending; circles -> corrections.json; log experiments
 - [The session does the work](fable-improves-opus-runs.md) — owner 2026-12-20/22: this session works itself on Opus 5.6, no agents; Fable only if he asks
 - [Auto-check before sending](auto-check-before-sending.md) — owner goal: no leaks out in 1-2 tries; ALWAYS scripts/colour_cleanup.py + autocheck; fig.py gate fails without it
-- [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py, GMAX_ARM/LOW/UP joins where supports touch; no skin fins); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
+- [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
 - [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file
 - [Push everything useful to GitHub](push-everything-to-github.md) — after EVERY step: code, findings, rules, owner decisions to branch `figurines`; NEVER models, meshes, renders, photos
 - [Sizes 130/150/180 (+200 semi-real)](sizes-130-150-180.md) — never 120; 200 mm for semi-realistic full body (face detail); ask which; export does not rescale
@@ -71,7 +71,7 @@
 - [Chibi neck: solid band](chibi-neck-solid.md) — elf neck snapped 2026-12-12: measure neck, widen hidden, solid infill band + easy supports on every big-head figure
 - [Paint fix = patch READY in place](paint-fix-patch-ready.md) — colour-only fixes: repaint triangles in the READY 3MF + one check_ready, never re-export (owner 2026-12-12)
 - [U1 maintenance by print hours](u1-maintenance-by-print-hours.md) — log every print in scripts/print_hours.py; remind at 300/1000/1500 h
-- [No open rows before sending](no-open-rows-before-sending.md) — never READY/send while the report has OPEN faults; every round ends with the whole-body B4 sweep (owner 2026-12-14, couple collar/stole leaks shipped); 2026-12-23: also scripts/qa/off_fold.py on every figure, never pass a seen spot as too small
+- [No open rows before sending](no-open-rows-before-sending.md) — never send while the report has OPEN faults; end with the whole-body B4 sweep + scripts/qa/off_fold.py, never pass a seen spot as too small
 - [One GPU job at a time](one-gpu-job-at-a-time.md) — ONE AI upscale at a time (two 4x runs froze the PC 2026-12-14); scripts/upscale_art.py is tiled + locked
 - [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before anything else (2026-12-14)
 - [Clay is the target](clay-is-the-target.md) — ART decides WHICH colour each sculpted part gets, CLAY decides every edge (owner 2026-12-14 twice); score vs clay, art IoU info only
@@ -93,9 +93,9 @@
 - [Open print file from website](open-print-file-from-website.md) — send/list/link a print file ONLY when finished AND owner-approved; list = docs/print_files.json
 - [Quick Pixar recipe](quick-pixar-recipe.md) — OLDER (face lessons, hiding places): docs/QUICK_PIXAR_RECIPE.md; the default is fast-colour-method
 - ["Make print file" = the whole chain](make-print-file-means.md) — owner 2026-12-17: leak + bare-edge fixes, fragile fixes, strong to ship, our settings, support paint, checks; pictures first, file after his OK
-- [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in, never a toolhead number; his alarm app sets itself from the website at print start, re-checks from 15 min before, rings only AT the pause (owner 2026-12-19); website pause data must be right at send
+- [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in, never a toolhead number; the alarm rings only AT the pause, pause data on the website must be right
 - [Upright or tilted: always report](upright-or-tilted-report.md) — owner 2026-12-18: slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; pause while he is awake (up till ~4 AM); default: full figures TILTED, busts UPRIGHT
-- [Printed lessons 2026-12-18](printed-lessons-2026-12-18.md) — bindi min 2.2 mm, hanging earrings must be fused or glued separately, support top gap 0.2 = one layer in places (0.28 + spacing 0.5 to test)
+- [Printed lessons 2026-12-18](printed-lessons-2026-12-18.md) — bindi min 2.2 mm, hanging earrings fused or glued separately, support top gap 0.2
 - [Clay follows paint](clay-follows-paint.md) — owner 2026-12-18: paint matches the art but is off the clay line = smooth the leftover clay (scripts/auto/clay_smooth.py), check past both ends
 - [Quick render engine](quick-render-engine.md) — pictures = scripts/quick_render.py (ours, 1-2 s), not Blender (1-3.5 min) nor Forma (200k-face limit)
 - [Tripo 2-year plan](tripo-plan-2-year.md) — Starter, 750 credits a month until ~Dec 2028 (~13 models at 55 cr; 2190 on 2026-12-18 + $20 referral), Studio + MCP, 3 at once; still ask before each spend
@@ -119,14 +119,14 @@
 - [Glue = super glue, never epoxy](glue-is-super-glue.md) — super glue / gel only; gaps 0.16-0.25 mm (0.30 over support marks)
 - [New orders: pull from website](pull-new-orders-from-website.md) — owner 2026-12-22: scripts/pull_orders.py for size, base text and render of every new order; never ask him; flag ship date on or after the need date
 - [U1 "downloading" stuck](cloud-stuck-send-over-wifi.md) — cloud slow: restart, or copy the G-code over Wi-Fi (print=false); he starts it
-- [Opus 5.6 measured](opus-5-6-measured.md) — stricter reviewer, found 5 real bugs in our print scripts; marked spots: scripts/qa/spot_fix.py with named colours, never blind; new models: model_look.py first (docs/OPUS_5_6.md)
-- [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22: print small glued parts on their hidden side, letters flat + raised; scripts/qa/first_layer.py must show a drawn brim
-- [Fast colour method](fast-colour-method.md) — DEFAULT for every new model (owner 2026-12-22 "quick and good save the method"): scripts/quick_start.py JOB + docs/FAST_COLOUR_METHOD.md; edge_finish.py is never skipped
+- [Opus 5.6 measured](opus-5-6-measured.md) — stricter reviewer; marked spots: scripts/qa/spot_fix.py with named colours; new models: model_look.py first (docs/OPUS_5_6.md)
+- [Small parts lie down](small-parts-lie-down.md) — owner 2026-12-22: print small glued parts on their hidden side, letters flat; brim ONLY on small parts, never on big ones (2026-12-31)
+- [Fast colour method](fast-colour-method.md) — DEFAULT for every new model: scripts/quick_start.py JOB + docs/FAST_COLOUR_METHOD.md; edge_finish.py is never skipped
 - [Check back + hands in Tripo first](check-back-and-hands-in-tripo.md) — owner 2026-12-23: check back, arms, hands in Tripo; missing = new run with FRONT + BACK pictures; glued groups get a FLAT base
 - [Teeth same as the art](teeth-same-as-art.md) — owner 2026-12-23: open smiles = single teeth traced from the approved picture (`teeth_fill.py --art`), never a plain white band; check the mouth against the picture in round 1
-- [Face against the art](face-against-art.md) — owner 2026-12-23 (dog Muffin "so many leaks ... why not catched"): every face, animals too, through scripts/qa/art_face.py against the approved picture before sending
+- [Face against the art](face-against-art.md) — owner 2026-12-23: every face, animals too, through scripts/qa/art_face.py against the approved picture before sending
 - [Face lines check](face-lines-check.md) — owner 2026-12-24: scripts/qa/face_lines.py on every face, every row answered, before pictures and files; check_ready.py --faces FAILS without it
-- [Ankles: parcel strength](ankles-parcel-strength.md) — owner 2026-12-24 (kurta boy arrived with a leg off): ship_strength.py >= 120 g on every standing figure (in check_ready), else strong_ankles.py; foam holds body + head
+- [Ankles: parcel strength](ankles-parcel-strength.md) — owner 2026-12-24: ship_strength.py >= 120 g on every standing figure (in check_ready), else strong_ankles.py; foam holds body + head
 - [U1 loads the new spool late](u1-runout-recovers-itself.md) — "runout" at the FIRST use after a swap = the printer loading the new spool (~95 s, by itself); tell the layer + time beforehand
 - [Printed connectors](printed-connectors.md) — owner 2026-12-24: connector printed ON the glued piece + slot in the other part; never loose keys or filament bits
 - [PC Wi-Fi card drops](pc-wifi-card-drops.md) — "printer not reached" is often the PC: its Wi-Fi card crashes and vanishes until power is cut (hibernate `shutdown /h` or LAN cable); the prints go on (2026-12-25)
@@ -135,4 +135,6 @@
 - [Render like the real print](render-like-real-print.md) — owner 2026-12-27: "as real printed figurine" = flat filament colours, no lip colour, solid black beard, thick glasses, 6.5 heads; recipe docs/REAL_FIGURINE_RENDER.md
 - [Owner figure: young, cool](owner-face-young.md) — 2026-12-28 "looks like uncle": use the approved website mini as the face, thin moustache, open smile; stylised faces never older than the person
 - [Visual instructions](visual-instructions.md) — owner 2026-12-29: gluing / fitting / test steps = numbered pictures with arrows, few words (template heads/test_steps.py)
-- [Glue faces flat on flat](glue-faces-flat.md) — owner 2026-12-30: every glue joint flat on both sides + measured touch (scripts/qa/glue_area.py), rule glue-area refuses files without the report; one file per job, not one per printer
+- [HARD RULE: no exceptions](hard-rule-no-exceptions.md) — owner 2026-12-31, every model: all checks pass, all fits, 1:1 like the photo; not possible = tell him; [glue faces flat](glue-faces-flat.md)
+- [Ready-made first](ready-made-first.md) — owner 2026-12-31: before inventing a mechanism look at working MakerWorld models and show the simplest first
+- [Bed leveling only when asked](bed-leveling-only-when-asked.md) — owner 2027-01-01: Auto Leveling OFF at every start, ON only on his word for that print
