@@ -131,11 +131,11 @@
       "open": [
         {
           "where": "table",
-          "gramsEstimated": 350
+          "gramsEstimated": 0
         }
       ],
       "sealedGrams": [],
-      "note": "no sealed spare"
+      "note": "EMPTY since the night of 2026-12-31 (golf base ran out on the A1); no sealed spare: order 1"
     },
     {
       "name": "Rust Copper",
