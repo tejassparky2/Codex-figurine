@@ -14,9 +14,9 @@ out=curve([(6.1,1.5),(4.6,2.8),(3.1,5.4),(2.7,7.4)],8).tolist()+[(3.5,8.4),(3.5,
 h=curve([(6.9,14.6),(9.4,16.9),(12.6,20.0),(14.6,23.4),(14.4,26.3),(12.2,27.0),(10.2,25.8),(8.6,24.6)],7); hn=tube(np.c_[h[:,0],0*h[:,0],h[:,1]],1.25); curl=M.batch_hull([M.sphere(1.7,48).translate((8.1,0,16.)),M.sphere(.7,24).translate((5.0,0,12.2))]); side=hn+curl; core=lathe([(0,13.6)]+[(3.0,14.3)]+[(5.3,16.4),(6.7,19.8),(7.0,24.5),(7.5,28.5),(0,28.5)]); cup=cup+((side+side.mirror((1,0,0)))-core); cup=cup.trim_by_plane((0,0,1),0)
 def rr(w,d,r): return CS.batch_hull([CS.circle(r,48).translate((x*(w/2-r),y*(d/2-r))) for x in(-1,1) for y in(-1,1)])
 plaque=M.extrude(rr(14.,6.,.5),1.3)
-# red flag lying: open sleeve that drops over the pole from the front, back flush with the pole's flat back
-r=2.15; D=lambda q:CS.circle(q,96)+CS([[(-q,-r),(q,-r),(q,0),(-q,0)]],NZ); SL=16.4; sl=M.extrude(D(3.35)-D(r)-CS([[(-r,-9),(r,-9),(r,0),(-r,0)]],NZ),SL).rotate((90,0,0)).translate((0,0,r))      # x across, y down the pole 0..-SL, z up from the plate
-f=CS([np.vstack([curve([(2.6,-.6),(6,-.7),(10,-2.6),(15,-5.6),(20.4,-7.7)],8),curve([(20.6,-8.9),(15,-11.6),(10,-14.6),(6,-15.7),(2.6,-15.8)],8)])[::-1]],NZ).offset(.5,mf.JoinType.Round).offset(-.1); flag=sl+(M.extrude(f,2.2)-M.extrude(CS([[(-r,-30),(r,-30),(r,9),(-r,9)]],NZ),9))
+# red flag lying: closed sleeve with the pole's own D shape, 1 mm back wall flat on the plate; the pole is pushed through it from below, up to the ball
+r=2.15; BW=1.0; D=lambda q:CS.circle(q,96)+CS([[(-q,-r),(q,-r),(q,0),(-q,0)]],NZ); SL=16.4; hol=M.extrude(D(r),SL+4).translate((0,0,-2)); sl=(M.extrude(CS.circle(3.35,96)+CS([[(-3.35,-r-BW),(3.35,-r-BW),(3.35,0),(-3.35,0)]],NZ),SL)-hol).rotate((90,0,0)).translate((0,0,r+BW))      # x across, y down the pole 0..-SL, z up from the plate
+f=CS([np.vstack([curve([(2.6,-.6),(6,-.7),(10,-2.6),(15,-5.6),(20.4,-7.7)],8),curve([(20.6,-8.9),(15,-11.6),(10,-14.6),(6,-15.7),(2.6,-15.8)],8)])[::-1]],NZ).offset(.5,mf.JoinType.Round).offset(-.1); flag=sl+(M.extrude(f,2.2)-hol.rotate((90,0,0)).translate((0,0,r+BW))); flag=flag.trim_by_plane((0,0,1),0)      # the round outside must not reach under the flat back
 # basket: wall 1.6, 12 x 3 windows, two inner posts with a square hole for the handle; balls + core in one white piece
 rb,rt,H=9.2,12.2,19.4; w=1.6; body=lathe([(0,0),(rb,0),(rt,H-3.4),(rt+.9,H-2.4),(rt+.9,H-.6),(rt+.4,H),(rt-w,H),(rt-w-.3,H-3.),(rb-w,1.4),(0,1.4)]); win=[]
 for k,(z0,z1) in enumerate(((2.2,5.0),(6.4,9.6),(11.,14.4))):
@@ -32,6 +32,7 @@ z=np.load(J+'parts/w/club.npz'); ld=lambda k:M(mf.Mesh(z['v'].astype(np.float32)
 for k in(7,1):
     m=ld(k).rotate((90,0,0)); u=m.translate((0,0,-0.)); b=m.bounding_box(); m2=m.rotate((0,0,0)); zf=lambda y:-y      # (x,y,z)->(x,-z,y): turn so that the back (+y) looks down
     m=ld(k).transform(np.array([[1,0,0,0],[0,0,1,0],[0,-1,0,0]],float)); zb,zc_=-yb,-yc; top=m.trim_by_plane((0,0,1),zc_); sil=m.trim_by_plane((0,0,1),zb).project().simplify(.01); cl[k]=(top+M.extrude(sil,zc_-zb+.01).translate((0,0,zb))).translate((0,0,-zb))
+    if k==1: cl[k]=cl[k].trim_by_plane((0,-1,0),-70.)+m.trim_by_plane((0,1,0),69.99).trim_by_plane((0,0,1),9.1).translate((0,0,-zb))      # inside the hand: round grip with the back cut flat = the hole in the hand
 print('club back to front',{k:np.round(m.bounding_box(),1).tolist() for k,m in cl.items()})
 def arr(m,k=0): u=m.to_mesh(); f=np.asarray(u.tri_verts).astype(np.int64); return np.asarray(u.vert_properties)[:,:3].astype(float),f,np.full(len(f),k)
 def save(n,L): c=np.cumsum([0]+[len(a[0]) for a in L]); np.savez(A+n+'.npz',v=np.vstack([a[0] for a in L]),f=np.vstack([a[1]+c[i] for i,a in enumerate(L)]),l=np.concatenate([a[2] for a in L]))
@@ -41,4 +42,4 @@ tx,ty=pl['trophy']; bx,by=pl['basket']; fx,fy=pl['flag']; th=11.; POLE=66-13+pl[
 up=lambda m:m.rotate((90,0,0)); P=[arr(cup.translate((tx,ty,T+th-.6)),5),arr(up(plaque).translate((tx,ty-7.8,T+6.9)),5),arr(body.translate((bx,by,T)),8),arr(balls.translate((bx,by,T+1.5)),2),arr(up(handle).translate((bx,by+q/2,T+H)),8)]+[arr(one.translate((x,y,T)),2) for x,y in pl['balls']]
 pole=np.load(A+'gold_rod.npz') if False else None
 bar=lambda r_,L:M.extrude(CS([[(-r_+.2,0),(r_-.2,0),(r_,.2)]+[(r_*np.cos(a),r_+r_*np.sin(a)) for a in np.linspace(0,np.pi,40)]+[(-r_,.2)]],NZ),L).rotate((90,0,0)); rod=bar(2.0,66)+M.sphere(2.7).translate((0,1.,2.7)).trim_by_plane((0,0,1),2.7)+M.cylinder(2.701,2.7).translate((0,1.,0)); zt=pl['top']-13+66.1
-P+=[arr(up(rod).translate((fx,fy+2.0,zt)),5),arr(up(flag).translate((fx,fy+2.0,zt-2.2)),10)]; save('pr_all',P)
+P+=[arr(up(rod).translate((fx,fy+2.0,zt)),5),arr(up(flag).translate((fx,fy+2.0+BW+.15,zt-2.2)),10)]; save('pr_all',P)

@@ -290,7 +290,7 @@
    "on": "any",
    "date": "2026-12-30",
    "words": "Please add glue faces should always flat touch add to tool and rules (30 Dec; before: Head not getting glued tried many / Why you didn't made then glue perfect?)",
-   "rule": "glue faces always FLAT on FLAT and really touching: 60 mm2 or more a joint, half of the pushed face, one flat face of 40 mm2 or more; a curved joint only when it cannot be flat, and then he is told",
+   "rule": "glue faces always FLAT on FLAT and really touching: 60 mm2 or more a joint, half of the pushed face, one flat face of 40 mm2 or more; NO exception, a curved joint is a FAIL: change the part (31 Dec)",
    "check": "auto:glue_flat",
    "was": "2026-12-30: Head not getting glued tried many / Why you didn't made then glue perfect? -> the glue must TOUCH both parts: scripts/qa/glue_area.py on every joint in its glued position, at least 60 mm2, and half of the pushed face; measured again after any change of a part"
   },
@@ -333,6 +333,15 @@
    "words": "If we try anything new before building from scratch do deep research use deep and see what other made we can adapt because we get working one on first try (31 Dec)",
    "rule": "a NEW mechanism (wobble head, hinge, lock, clip): before designing, 3 or more well rated working models are opened (plate picture, assembly text, buyers' comments), the answer names them, what was taken over and what was changed and why",
    "check": "look"
+  },
+  {
+   "id": "no-exceptions",
+   "on": "split",
+   "date": "2026-12-31",
+   "words": "There is no expectations all should be perfect fit glue and look same from front this is important rule no mistakes allowed",
+   "rule": "every loose part pushed into its place in simulation, 0 overlap, 0.10-0.25 mm room, flat glue face; the whole order from the front laid beside the approved picture and it looks the same; a part that fails is changed, never excused",
+   "check": "look",
+   "where": "picture"
   }
  ]
 }

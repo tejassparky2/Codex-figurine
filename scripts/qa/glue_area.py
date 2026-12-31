@@ -1,11 +1,12 @@
 """glue_area.py : do the glue faces TOUCH, FLAT ON FLAT?  Run on every glued file, all parts in their glued position, one frame.
-  glue_area.py NAME=part.npz ... --joint "holder>head@0,0,1" --joint "wheel>body+floor@1,0,0" --file PRINT.3mf ... [--curved "man=why it cannot be flat, told him"]
+  glue_area.py NAME=part.npz ... --joint "holder>head@0,0,1" --joint "wheel>body+floor@1,0,0" --file PRINT.3mf ... [--curved "man=note: why it is hard to make flat"]
         holder>head@0,0,1 = holder goes into head, pushed along 0,0,1.  Per joint: area where two faces look at each other within --gap mm, how much of the pushed face touches, and the biggest FLAT face that lies parallel on a flat face.
         --file writes PRINT.glue.json beside the print file; scripts/owner_rules.py (rule glue-area) refuses a file without it.
   glue_area.py --none "one piece, only its flat soles go on the base" --file PRINT.3mf        nothing of this file is glued to another printed part
 Owner 2026-12-30: "Head not getting glued tried many" / "Why you didn't made then glue perfect?" / "Please add glue faces should always flat touch add to tool and rules".  The spare holder of the wobble heads was flat, the hole in the head a cone:
 it passed "goes in, no overlap, 0.15 mm room" and touched the head along its edge only.
-FAIL (exit 1): under --min mm2 of glue area | less than --share of the pushed face touches | no flat-on-flat face of --flat mm2 (unless named in --curved with the reason: then it is written down, and it has to be told to him)."""
+FAIL (exit 1): under --min mm2 of glue area | less than --share of the pushed face touches | no flat-on-flat face of --flat mm2.
+NO EXCEPTIONS (owner 2026-12-31 "There is no expectations all should be perfect fit glue and look same from front this is important rule no mistakes allowed"): --curved only writes the note, the joint still FAILS: change the part."""
 import argparse, hashlib, json, sys, time, numpy as np; from pathlib import Path; from scipy.spatial import cKDTree
 def pts(v, f, per=12, top=1500000):
     T = v[f]; k = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); a = np.linalg.norm(k, axis=1); g = a > 1e-9; T, k, a = T[g], k[g], a[g]; S = a.sum() / 2; N = int(min(top, max(S * per, 20000))); r = np.random.default_rng(1); i = r.choice(len(T), N, p=a / a.sum()); u = r.random((N, 2)); s = u.sum(1) > 1; u[s] = 1 - u[s]
@@ -29,7 +30,7 @@ def judge(M, joints, curved=None, mn=60., gap=.45, share=.5, flat=40.):
     for j in joints:
         j, _, push = j.partition("@"); x, B = j.split(">"); S, h, g, m2 = area(M[x], [M[b] for b in B.split("+")], gap); F = flats(M[x], h, m2); r = None
         if push: d = np.array([float(q) for q in push.split(",")]); d /= np.linalg.norm(d); f = M[x][1] @ d > .5; r = round(float((h & f).sum() / max(f.sum(), 1)), 2)
-        why = [t for t, bad in ((f"only {S:.0f} mm2 of glue area", S < mn), (f"only {100 * (r or 0):.0f} % of the pushed face touches", r is not None and r < share), (f"no flat face: biggest flat on flat {F[0] if F else 0:.0f} mm2", (F[0] if F else 0) < flat and x not in curved)) if bad]
+        why = [t for t, bad in ((f"only {S:.0f} mm2 of glue area", S < mn), (f"only {100 * (r or 0):.0f} % of the pushed face touches", r is not None and r < share), (f"no flat face: biggest flat on flat {F[0] if F else 0:.0f} mm2", (F[0] if F else 0) < flat)) if bad]
         R.append(dict(joint=j, mm2=round(float(S)), gap=round(float(np.median(g[h])), 2) if h.any() else None, touches=r, flat=F[:4], ok=not why, why=why, **({"curved": curved[x]} if x in curved else {})))
         print(f"{'PASS' if not why else 'FAIL'}  {j:26s} {S:6.0f} mm2, gap {R[-1]['gap']} mm" + (f", {100 * r:3.0f} % of the pushed face" if r is not None else "") + f", flat on flat {F[:4]}" + ("   <- " + "; ".join(why) if why else "") + (f"   [curved: {curved[x]}]" if x in curved else ""), flush=True)
     return R
