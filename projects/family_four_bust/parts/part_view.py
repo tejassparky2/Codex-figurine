@@ -1,0 +1,6 @@
+"""part_view.py OUT : every part alone, in the colours of its own PRINT FILE (foreign paint mapped as build.sh does), from 8 sides"""
+import sys, numpy as np; sys.path[:0] = ['scripts', 'scripts/qa']; import quick_render as Q, review_crops as RC; from PIL import Image
+J = 'projects/family_four_bust/'; D = sys.argv[2] if len(sys.argv) > 2 else 'parts/e9'; n, h = RC.hexes(open(J + 'color_r1/pal.txt').read().strip()); MAP = dict(small=[0, 1, 2, 3, 3, 3, 3, 3, 3], father=[0, 1, 2, 3, 4, 4, 4, 7, 4], mother=[0, 1, 2, 5, 5, 5, 6, 8, 8])
+for k in ('father', 'mother', 'small'):
+    z = np.load(J + f'{D}/{k}.npz'); l = z['l'].astype(int); m = np.array(MAP[k]); a = np.linalg.norm(np.cross(z['v'][z['f'][:, 1]] - z['v'][z['f'][:, 0]], z['v'][z['f'][:, 2]] - z['v'][z['f'][:, 0]]), axis=1) / 2; print(k, {n[i]: round(a[l == i].sum(), 1) for i in np.unique(l)}, 'repainted to its own spools', round(a[m[l] != l].sum(), 1), 'mm2')
+    S = Q.Studio(z['v'].astype(np.float32), z['f'].astype(np.int64), m[l], h, 6); [S.shot(y, None, 2400, 2400, elev=e, margin=.01).save(f'{sys.argv[1]}_{k}_{i}.jpg', quality=90) for i, (y, e) in enumerate(((0, 0), (45, 0), (90, 0), (135, 0), (180, 0), (225, 0), (270, 0), (315, 0)))]
