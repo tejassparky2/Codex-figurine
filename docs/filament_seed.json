@@ -292,6 +292,19 @@
       "note": "the brighter of the two WOL3D blues; owner does not remember the maker's name; swatch not measured"
     },
     {
+      "name": "Denim Blue",
+      "hex": "#24388A",
+      "maker": "PLA PRO+ (maker not on the label)",
+      "open": [
+        {
+          "where": "U1",
+          "gramsEstimated": 400
+        }
+      ],
+      "sealedGrams": [],
+      "note": "owner photo 2027-01-02 01:08, label: PLA PRO+ 1.75 mm, 210-230 C, bed 40-50 optional, made 24/10/2026; hex read from the photo, balanced on the white label, NOT measured; grams estimated from the windings; used for the father's kurta (family of four)"
+    },
+    {
       "name": "Royal Blue",
       "hex": "#01387B",
       "maker": "WOL3D",
