@@ -1146,3 +1146,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-01 13:38 owner: "A1 loaded start print" -> `Golf-3` small gold parts started on the A1 13:41, leveling off (gold A2, red A3, blue A4).
 - 2027-01-01 15:06 owner: "done print a1" -> plate seen empty, `Golf-6` loose balls started on the A1 15:10 (Pure White, leveling off, 13 min).
 - 2027-01-01 15:34 owner: picture of a family of four (bust) + "3d model" -> pictures prepared, credits asked.
+- 2027-01-01 15:44 owner (family of four bust, two circles on the father's back): "His back seems wrong and this is urgent order need to be shipped in 3-4 days"; 15:45 "They need it delivered on Chennai on 4th".
