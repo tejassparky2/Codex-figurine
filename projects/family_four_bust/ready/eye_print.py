@@ -1,6 +1,7 @@
 """eye_print.py OUT.jpg : what the print paths really put on the front of the eyes (colour per layer and place, front-most line), beside the approved picture"""
 import json, re, sys, numpy as np; from PIL import Image, ImageDraw, ImageFont
 R = 'projects/family_four_bust/'; W = json.load(open(R + 'color_r1/dot/iris.json')); PAL = dict(small=['#FFFFFF', '#0B5D3B', '#E6BAA8', '#0E0E10'], mother=['#FFFFFF', '#BB1D11', '#E6BAA8', '#0E0E10'], father=['#FFFFFF', '#8C979D', '#E6BAA8', '#0E0E10']); T = [('small', 'b2R', 'b2L', 'Small boy'), ('mother', 'mR', 'mL', 'Mother'), ('father', 'dR', 'dL', 'Father'), ('father', 'b1R', 'b1L', 'Older boy')]; G = {}
+T = [q for q in T if len(sys.argv) < 3 or q[0] in sys.argv[2].split(",")]
 def read(k):
     V = np.load(R + f'ready/{k}/n.npz')['v']; x = y = z = 0; t = 0; typ = ''; S, xs, ys = [], [], []; zz = [W[e][1] for q in T if q[0] == k for e in q[1:3]]; lo, hi = min(zz) - 4, max(zz) + 4
     for l in open(R + f'ready/{k}/slice/plate_1.gcode', encoding='utf-8', errors='ignore'):
