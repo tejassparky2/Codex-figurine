@@ -1165,3 +1165,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-01 20:17 owner (family of four): "The white dot in eye seems so big compare to art" -> flat oval 0.90 x 0.54 mm in all 8 eyes, 3 layers each in the print paths; pictures sent 20:27.
 - 2027-01-01 20:31 owner (family of four): "Make is small and round as art" -> round 0.64 mm dots (the picture's size) as tiny bodies in the file; all 8 laid in 3 layers; pictures + as-printed picture sent 20:45.
 - 2027-01-01 ~21:02 owner: "Snapmaker u1 or p3c?" (Bambu Lab P3C); ~21:03 owner: "Family of 4 ok" = yes to the asked question: family print files with these eyes (1.6 mm bindi, 3 glued parts), copied to the U1.
+- 2027-01-01 21:18 owner (family of four, after the December photo and the risk were shown): "No paint all printed" -> white eye dots PRINTED, no hand painting. His decision for this model.
