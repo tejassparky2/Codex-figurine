@@ -1,0 +1,7 @@
+"""spring3_pic.py OUT : the plate of the new springs, and the wedge end in its hole cut open"""
+import sys,numpy as np; sys.path[:0]=['scripts','projects/couple_remote_bag/wob2']; import quick_render as Q,wob2 as q,spring3 as s3,manifold3d as mf; from PIL import Image,ImageDraw,ImageFont
+PAL=['#E6BAA8','#3A3A3E','#F07A1E']; M=mf.Manifold; f=lambda n:ImageFont.truetype('arialbd.ttf',n)
+def msh(m,k,L=.5): u=m.refine_to_length(L).to_mesh(); t=np.asarray(u.tri_verts); return np.asarray(u.vert_properties)[:,:3].astype(float),t,np.full(len(t),k)
+def st(*G): V=np.vstack([g[0] for g in G]); n=np.cumsum([0]+[len(g[0]) for g in G]); return Q.Studio(V.astype('f4'),np.vstack([g[1]+n[i] for i,g in enumerate(G)]),np.concatenate([g[2] for g in G]),PAL,-1)
+ld=lambda n:(lambda z:(z['v'].astype(float),z['f'],np.full(len(z['f']),1)))(np.load(q.O+n+'.npz')); a,b=ld('s3_couple'),ld('s3_car'); I=Image.new('RGB',(2200,1180),'white'); D=ImageDraw.Draw(I); I.paste(st(a,b).shot(0,[-36,36,-67,20,0,5],1180,1100,elev=62,margin=.03),(0,80)); D.text((20,16),'On the plate: 9 springs, Black',font=f(44),fill='#111')
+x,y=q.AX['m']; half=M.cube((60,60,140)).translate((x-30,y,40)); sp=q.stand(s3.spring(*q.SPR['2']),'m'); I.paste(st(msh(q.neck('m')^half,0),msh(sp,2)).shot(0,[x-9,x+9,y-8,y+8,84,120],980,1100,elev=5,margin=.03),(1210,80)); D.text((1220,16),'Wedge end: thin at the tip, always goes in',font=f(40),fill='#111'); I.save(sys.argv[1],quality=90)
