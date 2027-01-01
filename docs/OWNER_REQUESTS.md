@@ -1158,3 +1158,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-01 18:10 owner: "Will try all woblles tonight and send me family model to check" ; 18:27 owner: "What next on u1?"
 - 2027-01-01 18:35 owner: "Will go to service center then make them check laptop charger and socket" -> day not said. Advice: not before the family files are made and copied to the U1; best Saturday after the father's color stop (~14:15); hardware only, no reset (the models exist only on this laptop).
 - 2027-01-01 19:23 owner: "rixed just the charger pin was bend" (laptop charger repaired at the service center: bent pin).
+- 2027-01-01 19:54 owner: "For family send me face closeup and also make happy new year poster for yours3d" -> faces beside the picture sent; poster 1080 x 1350 + story 1080 x 1920 sent 20:08 (`projects/new_year_2027/`: scene.py in Blender, poster.py words + logo).
+- 2027-01-01 19:58 owner (family of four): "Add white dot to eyes as in art" -> 8 dots, upper left like the picture, 0.92 mm (0.74 mm was dropped by the slicer); pictures sent.
