@@ -161,6 +161,13 @@ def glue_flat(f):                                       # owner 2026-12-30 "glue
     return not bad and bool(d["joints"]), "; ".join(q["joint"] + ": " + ", ".join(q["why"] or ["an exception (curved) is not allowed: change the part"]) for q in bad) if bad else f"{len(d['joints'])} joints touch, {len(d['joints']) - len(c)} flat on flat" + ("; curved, tell him: " + "; ".join(q["joint"] + " (" + q["curved"] + ")" for q in c) if c else "")
 
 
+def necks(f):                                          # owner 2027-01-02 "Why our thin fragline part checkers didn't caught it in first?" (golf sticks, necks 3.6 mm, printed standing): qa/neck_check.py on this file as it stands on the plate
+    sys.path.insert(0, str(ROOT / "scripts" / "qa")); import neck_check as N
+    K = N.check(f.path); bad = [r for r in K if r[1] < 15.]
+    t = lambda r: f"{r[1]:.0f} N at x {r[4]:.0f} y {r[5]:.0f} z {r[6]:.0f} (section {r[2]:.0f} mm2, far end {r[3]:.0f} mm away)"
+    return not bad, f"{len(bad)} neck(s) snap off under 15 N: " + "; ".join(map(t, bad[:6])) if bad else ("weakest neck " + t(K[0]) if K else "no neck thinner than 90 mm2")
+
+
 def not_started(f, failed=None):
     D = json.loads((ROOT / "docs/print_files.json").read_text(encoding="utf8"))["files"]; import publish_file as P
     key = [k for k, v in D.items() if v.get("file") and P.family(Path(v["file"]).name) == P.family(f.name)]

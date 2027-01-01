@@ -358,6 +358,14 @@
    "words": "Some how pushed it was very hard from next time give little more gap to push (2 Jan 2027, golf flag pole)",
    "rule": "everything that is pushed in or slid on by hand (pole, peg, plug, sleeve, tongue, mirror foot, head, family part) has 0.30 mm air a side or more, measured with min_gap and written in the answer; 0.12-0.15 is too tight; closed sleeves become open clips; flat glue faces keep 0.16-0.25",
    "check": "look"
+  },
+  {
+   "id": "necks",
+   "on": "any",
+   "date": "2027-01-02",
+   "words": "Gulf stick were too week they just snapping off / Why our thin fragline part checkers didn't caught it in first? (2 Jan 2027)",
+   "rule": "no neck, stick, pole, arm or finger may snap along a print layer under 15 N at its far end (qa/neck_check.py on this file as it stands on the plate); a stick that fails is its own piece printed lying, or gets a web behind it",
+   "check": "auto:necks"
   }
  ]
 }
