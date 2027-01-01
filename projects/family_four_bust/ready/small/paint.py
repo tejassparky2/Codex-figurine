@@ -1,1 +1,1 @@
-import subprocess, sys; sys.exit(subprocess.call([sys.executable, 'projects/family_four_bust/ready/eye_parts.py', sys.argv[1], sys.argv[2], 'projects/family_four_bust/ready/small/n.npz', 'small']))
+import subprocess, sys; sys.exit(subprocess.call([sys.executable, 'scripts/face_block.py', sys.argv[1], 'projects/family_four_bust/ready/small/n.npz', sys.argv[2], '--box=53,86,-35,-10,52.5,75.5']))
