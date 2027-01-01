@@ -12,6 +12,8 @@
 > **ALL LESSONS (owner 2026-12-20 "don't keep forgetting"): `docs/LESSONS_ALL.md`** (every non-face lesson by stage + the
 > BEFORE ANY ROUND / PRINT FILE pre-flight every brief copies) and **`docs/FACE_LESSONS.md`** (faces).
 
+> **COLOUR CHECKPOINT (owner 2027-01-02 "make a checkpoint on current version"): `docs/checkpoints/COLOUR_2027-01-02.md`, tag `colour-2027-01-02`.** After ANY change to a colour tool: `python scripts/checkpoint_colour.py test colour-2027-01-02`; WORSE = the change goes back.
+
 > **TOOLS + SPEED (owner 2026-12-20): `docs/READ_FIRST_TOOLS.md`** = which tool fixes which fault, the gates before
 > pictures, the speed rules. Copy its sections 2-4 into EVERY worker brief. Never re-invent a method it lists.
 
