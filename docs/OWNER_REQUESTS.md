@@ -1157,3 +1157,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-01 17:45 owner: "Now how we manage without a1 it is ordered and will come tomorrow maybe evening" (heater assembly + nozzle ordered, arriving 2 Jan).
 - 2027-01-01 18:10 owner: "Will try all woblles tonight and send me family model to check" ; 18:27 owner: "What next on u1?"
 - 2027-01-01 18:35 owner: "Will go to service center then make them check laptop charger and socket" -> day not said. Advice: not before the family files are made and copied to the U1; best Saturday after the father's color stop (~14:15); hardware only, no reset (the models exist only on this laptop).
+- 2027-01-01 19:23 owner: "rixed just the charger pin was bend" (laptop charger repaired at the service center: bent pin).
