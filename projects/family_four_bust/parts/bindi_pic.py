@@ -1,0 +1,6 @@
+import sys, numpy as np; sys.path[:0] = ['scripts', 'scripts/qa']; import quick_render as Q, review_crops as RC; from PIL import Image, ImageDraw, ImageFont
+n, h = RC.hexes(open('projects/family_four_bust/color_r1/pal.txt').read().strip()); f = lambda s: ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf', s); W = Image.new('RGB', (1500, 640), 'white'); d = ImageDraw.Draw(W)
+im = Image.open('projects/family_four_bust/input/render_owner_local.png').convert('RGB'); k = 1251 / 193; cx, cz = 2 + (26.5 + 96.5) * k, 1046 - 93 * 851 / 130; r = 15 * k; W.paste(im.crop((int(cx - r), int(cz - r), int(cx + r), int(cz + r))).resize((490, 490), 3), (5, 100))
+for i, (g, t) in enumerate((('g10', '1.0 mm = as the picture'), ('g16', '1.6 mm = for printing'))):
+    z = np.load(f'projects/family_four_bust/color_r1/work/{g}.npz'); S = Q.Studio(z['v'].astype(np.float32), z['f'].astype(np.int64), z['l'].astype(int), h, 6); q = 20; a = S.shot(0, [26.5 - q, 26.5 + q, -18 - q, -18 + q, 93 - q, 93 + q], 980, 980, margin=-.25, fast=True).resize((490, 490), 3); W.paste(a, (505 + i * 500, 100)); d.text((515 + i * 500, 25), t, font=f(36), fill=(20, 20, 20))
+d.text((15, 25), 'Your picture', font=f(36), fill=(20, 20, 20)); W.crop((0, 0, 1500, 600)).save('projects/family_four_bust/renders/r1/Bindi-size.jpg', quality=93)
