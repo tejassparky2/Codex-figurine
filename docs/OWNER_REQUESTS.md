@@ -1155,3 +1155,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-01 17:11 owner (family bust pictures): "Make her bindi small as art" -> measured in the picture: 0.9-1.0 mm; printed bindi of 1.4 x 1.1 mm smeared on 18 Dec (rule S10: 2.2 mm), so shown at 1.0 (as art) and 1.6 mm (smallest worth a try); his pick asked. The colours + 3 parts question is still open.
 - 2027-01-01 17:14 owner (photo of the A1 heater plate, one wire torn out of the yellow cement): "Would I do soldering here directly?" -> no: the joint sits on the heating plate itself, normal solder melts below its temperature; new assembly.
 - 2027-01-01 17:45 owner: "Now how we manage without a1 it is ordered and will come tomorrow maybe evening" (heater assembly + nozzle ordered, arriving 2 Jan).
+- 2027-01-01 18:10 owner: "Will try all woblles tonight and send me family model to check" ; 18:27 owner: "What next on u1?"
