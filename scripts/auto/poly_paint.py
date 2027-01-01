@@ -28,6 +28,6 @@ def paint(a):
         m = m[np.abs(h[m] - top) < q.get("deep", .6)]; m = m[[cv2.pointPolygonTest(c, (float(a_), float(b_)), False) > 0 for a_, b_ in zip(x[m], y[m])]]
         if "from" in q: m = m[np.isin(L[m], [names.index(w) for w in q["from"]])]
         w = names.index(q["to"]); print(f"{q['view']:8s} -> {q['to']:6s} {ar[m][L[m] != w].sum() / 2:.3f} mm2 changed"); near.append(G[m]); L[m] = w
-    L = crumbs(V, F, L, np.vstack(near)) if near else L; np.savez(a.out, v=V.astype(np.float32), f=F.astype(np.int32), l=L.astype(z["l"].dtype)); print("faces", len(z["f"]), "->", len(F))
+    L = crumbs(V, F, L, np.vstack(near)) if near else L; from scipy.spatial import cKDTree; keep = {"protect": z["protect"][cKDTree(z["v"][z["f"]].mean(1)).query(V[F].mean(1), workers=-1)[1]]} if "protect" in z else {}; np.savez(a.out, v=V.astype(np.float32), f=F.astype(np.int32), l=L.astype(z["l"].dtype), **keep); print("faces", len(z["f"]), "->", len(F))
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sp = ap.add_subparsers(dest="c", required=True); p = sp.add_parser("look"); p.add_argument("mesh"); p.add_argument("dir"); p.add_argument("--pal", required=True); p.add_argument("--at", action="append", default=[]); p = sp.add_parser("paint"); [p.add_argument(x) for x in ("mesh", "dir", "out")]; p.add_argument("--pal", required=True); p.add_argument("--do", required=True); a = ap.parse_args(); dict(look=look, paint=paint)[a.c](a)
