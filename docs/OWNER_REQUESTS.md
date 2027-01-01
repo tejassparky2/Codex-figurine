@@ -1147,3 +1147,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-01 15:06 owner: "done print a1" -> plate seen empty, `Golf-6` loose balls started on the A1 15:10 (Pure White, leveling off, 13 min).
 - 2027-01-01 15:34 owner: picture of a family of four (bust) + "3d model" -> pictures prepared, credits asked.
 - 2027-01-01 15:44 owner (family of four bust, two circles on the father's back): "His back seems wrong and this is urgent order need to be shipped in 3-4 days"; 15:45 "They need it delivered on Chennai on 4th".
+- 2027-01-01 15:50 owner (after the new back picture, 55 credits and the 130 mm plan): "Go on make 3d model".
+- 2027-01-01 15:52 owner: "Next on a1?" / "Nothing printed on a1 that blob attached to nozzle" (photo) -> balls v1 had no brim; `Golf-6-Three-Loose-Balls-A1-v2` with a 6 mm brim made, cleaning steps sent as a picture. 15:56 "Cutted that by mistake" (photo, circle on a thin wire beside the A1 nozzle).
