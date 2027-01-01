@@ -1,5 +1,5 @@
 import cv2,numpy as np
-c=cv2.VideoCapture('s.mp4'); fps=c.get(5); ok,f=c.read(); print(f.shape,fps)
+import sys; VID=sys.argv[1] if len(sys.argv)>1 else 's.mp4'; c=cv2.VideoCapture(VID); fps=c.get(5); ok,f=c.read(); print(f.shape,fps)
 h,w=f.shape[:2]; s=h/454.   # overview tiles were 255 x 454 (w x h)
 g0=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY)
 P0=[(112,135),(108,185)]; T=int(26*s); R=[]  # crown edge, eyes
