@@ -280,6 +280,14 @@
   "golf-manager/man": {
    "printer": "U1",
    "file": "projects/golf_manager_200/ready/upright/Golf-Man-200mm-U1-upright-READY-v5.3mf"
+  },
+  "golf-manager/basket-buckle": {
+   "printer": "A1",
+   "file": "projects/golf_manager_200/ready/Golf-4-Basket-Buckle-A1-v2.3mf"
+  },
+  "golf-manager/club": {
+   "printer": "A1",
+   "file": "projects/golf_manager_200/ready/Golf-5-Club-BagFoot-A1-v1.3mf"
   }
  }
 }
