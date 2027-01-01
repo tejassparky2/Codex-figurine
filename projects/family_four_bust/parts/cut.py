@@ -4,7 +4,7 @@ Each joint is a height field along the way in on a .2 mm grid: behind the seam w
 Room: GAP along the way in, SIDE to the sides; the outer skin is never touched, so nothing changes from outside."""
 import sys, json, time, numpy as np; from pathlib import Path; sys.path[:0] = ['projects/family_four_bust/parts', 'scripts']
 import rays, manifold3d as M; from who import person, edges; from scipy import ndimage as ndi; from scipy.spatial import cKDTree
-H, GAP, SIDE, K = .2, .18, .15, 1.4; ANG2, SL, FLOOR = (float(sys.argv[3]) if len(sys.argv) > 3 else 30), .45, 1.
+H, GAP, SIDE, K = .2, .18, .15, 1.4; ANG2, SL, FLOOR = (float(sys.argv[3]) if len(sys.argv) > 3 else 36), .45, 1.
 N = 'skin black white green blue purple gold silver red'.split()
 def loops(e, n):
     from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
@@ -42,7 +42,9 @@ def joint(v, f, front, back, ang, name, rep, p):
     for x3, c0, nr, _ in own:
         hu = x3[ConvexHull(x3[:, :2]).vertices, :2]; ins = MP(hu).contains_points(np.c_[U.ravel(), W.ravel()], radius=.3).reshape(D.shape) & D; pl = c0[2] - ((U - c0[0]) * nr[0] + (W - c0[1]) * nr[1]) / nr[2]; S = np.where(ins, np.clip(pl, np.minimum(en, ex), np.maximum(en, ex)), S); flat |= ins; L2, U2 = np.where(ins, S - .02, L2), np.where(ins, S + .02, U2); a_own = S.copy() if x3 is own[0][0] else a_own; a_own = np.where(ins, S, a_own)
     near = ndi.distance_transform_edt(~D, return_indices=True)[1]; O = S[near[0], near[1]]; lo_, hi_ = np.where(np.isfinite(lo), lo, -1e3), np.where(np.isfinite(hi), hi, 1e3); ld, he = ndi.maximum_filter(np.where(D, -1e3, lo_), 5), ndi.minimum_filter(np.where(D, 1e3, hi_), 5); room = he - ld; mg = np.clip(room / 2, 0, .6); O = np.where(room > 0, np.clip(O, ld + mg, he - mg), np.clip((lo_ + hi_) / 2, -500, 500)); O = np.where((room <= 0) & ((lo_ < -900) | (hi_ > 900)), np.where(lo_ < -900, hi_ - .3, lo_ + .3), O); S = np.where(D, S, O); S = np.where(D, np.clip(ndi.gaussian_filter(S, .8), L2, U2), S); S = np.where(flat, np.where(np.isfinite(a_own) & (np.abs(a_own - a * U - b) > 1e-6), a_own, a * U + b) if own else a * U + b, S)
-    r = int(np.ceil(SIDE / H)); fp = np.hypot(*np.mgrid[-r:r + 1, -r:r + 1]) * H <= SIDE + .06; Fr = ndi.grey_erosion(S, footprint=fp) - GAP / 2; Bk = ndi.grey_dilation(S, footprint=fp) + GAP / 2; Fr = np.where(D, Fr, S); Bk = np.where(D, Bk, S)
+    r = int(np.ceil(SIDE / H)); fp = np.hypot(*np.mgrid[-r:r + 1, -r:r + 1]) * H <= SIDE + .06; pl = a * U; g_ = GAP / 2 * np.hypot(1, a); Fr = ndi.grey_erosion(S - pl, footprint=fp) + pl - g_; Bk = ndi.grey_dilation(S - pl, footprint=fp) + pl + g_      # room to the sides only at the walls, not on the flat face
+    free = ndi.minimum_filter(np.where(D, 1e3, hi_), footprint=fp) - .03      # where skin lies beside skin: the moving part stays clear of the other one even .1-.2 mm off its way
+    Fr = np.where(D, np.minimum(Fr, np.maximum(free, en + .3)), np.minimum(S, free)); Bk = np.where(D, Bk, S)
     return (U, W, Fr, Bk, R, D, S)
 def slab(U, W, Z, R, behind):
     """closed solid in front of (or behind) the height field"""
@@ -54,7 +56,7 @@ def slab(U, W, Z, R, behind):
 def man(v, f, i): m = M.Mesh(vert_properties=np.ascontiguousarray(v, np.float32), tri_verts=np.ascontiguousarray(f, np.uint32), run_index=np.array([0, 3 * len(f)], np.uint32), run_original_id=np.array([i], np.uint32), face_id=np.arange(len(f), dtype=np.uint32)); o = M.Manifold(m); assert o.status() == M.Error.NoError, o.status(); return o
 if __name__ == '__main__':
     t0 = time.time(); z = np.load(sys.argv[1]); out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); v, f, l = z['v'].astype(float), z['f'].astype(np.int64), z['l'].astype(int); p = person(v, f, l)[0]; rep = {}
-    j1 = joint(v, f, p >= 2, p < 2, 15, 'mother > father', rep, p); j2 = joint(v, f, np.isin(p, [3, 6]), ~np.isin(p, [3, 6]), ANG2, 'small > mother', rep, p); print(f'{time.time() - t0:.0f} s', flush=True)
+    j1 = joint(v, f, p >= 2, p < 2, 12, 'mother > father', rep, p); j2 = joint(v, f, np.isin(p, [3, 6]), ~np.isin(p, [3, 6]), ANG2, 'small > mother', rep, p); print(f'{time.time() - t0:.0f} s', flush=True)
     np.savez_compressed(out / 'joints.npz', D1=j1[5], S1=j1[6], D2=j2[5], S2=j2[6]); ids = M.Manifold.reserve_ids(1); m = man(v, f, ids).trim_by_plane((0, 0, 1), FLOOR).translate((0, 0, -FLOOR)); S1f, S1b, S2f, S2b = [man(*slab(j[0], j[1], j[2 + k], j[4], k == 1), M.Manifold.reserve_ids(1)) for j in (j1, j2) for k in (0, 1)]; print(f'solids {time.time() - t0:.0f} s', flush=True)
     R = {'father': m ^ S1b, 'mother': (m ^ S1f) ^ S2b, 'small': (m ^ S1f) ^ S2f}; C = v[f].mean(1)
     for k, o in R.items():
