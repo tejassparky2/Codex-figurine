@@ -1145,3 +1145,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-01 13:28 owner: "Loaded light beige on H2 and started u1 and a1 finished" -> U1 resumed 13:29:42 (printing 13:31), golf base done on the A1. Next U1 stops about 15:35 (layer 612), 16:17 (650), 20:50 (985), end about 23:40.
 - 2027-01-01 13:38 owner: "A1 loaded start print" -> `Golf-3` small gold parts started on the A1 13:41, leveling off (gold A2, red A3, blue A4).
 - 2027-01-01 15:06 owner: "done print a1" -> plate seen empty, `Golf-6` loose balls started on the A1 15:10 (Pure White, leveling off, 13 min).
+- 2027-01-01 15:34 owner: picture of a family of four (bust) + "3d model" -> pictures prepared, credits asked.
