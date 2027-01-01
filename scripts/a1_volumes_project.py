@@ -15,6 +15,16 @@ Z = zipfile.ZipFile(tpl); obj, comp, groups, k = [], [], {}, 0; SUB = {"BLOCK": 
 for a in items:
     p, *r = a.split(":"); e = r[0]; g = r[1] if len(r) > 1 else "1"; z = np.load(p); v, f = z["v"], z["f"]; k += 1; groups.setdefault(g, []).append((k, e, Path(p).stem.replace("p_", ""), len(f)))
     obj.append(f'<object id="{k}" type="model"><mesh><vertices>' + "".join('<vertex x="%.5f" y="%.5f" z="%.5f"/>' % tuple(x) for x in v) + "</vertices><triangles>" + "".join('<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(x) for x in f) + "</triangles></mesh></object>")
+# two different parts that lie INTO each other on the plate print as one piece (golf gold line + flag plate, owner photo 2 Jan 2027): stop, unless overlap_ok=1
+if not int(SET.pop("overlap_ok", 0)):
+    import manifold3d as mf_
+    S_ = [(a.split(":")[0], mf_.Manifold(mf_.Mesh(np.asarray(np.load(a.split(":")[0])["v"], np.float32), np.asarray(np.load(a.split(":")[0])["f"], np.uint32)))) for a in items if a.split(":")[1] not in SUB]
+    for i_ in range(len(S_)):
+        for j_ in range(i_):
+            A_, B_ = S_[i_][1].bounding_box(), S_[j_][1].bounding_box()
+            if all(A_[q] < B_[q + 3] and B_[q] < A_[q + 3] for q in range(3)):
+                o_ = (S_[i_][1] ^ S_[j_][1]).volume()
+                if o_ > 1.: sys.exit(f"STOP: {Path(S_[i_][0]).name} and {Path(S_[j_][0]).name} overlap by {o_:.1f} mm3 on the plate = they print as ONE piece (overlap_ok=1 only when that is wanted)")
 NS = 'unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06"'
 objects = f'<?xml version="1.0" encoding="UTF-8"?>\n<model {NS} requiredextensions="p"><metadata name="BambuStudio:3mfVersion">1</metadata><resources>' + "".join(obj) + "</resources><build/></model>"
 res = build = conf = inst = ""
