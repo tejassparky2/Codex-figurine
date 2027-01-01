@@ -332,7 +332,7 @@
     },
     {
       "name": "Dark Green",
-      "hex": null,
+      "hex": "#0B5D3B",
       "maker": "WOL3D",
       "open": [
         {
@@ -341,7 +341,7 @@
         }
       ],
       "sealedGrams": [],
-      "note": "bottle green; swatch not measured"
+      "note": "bottle green; hex ASSUMED from the name on 2027-01-01 for the family of four bust, swatch not measured"
     }
   ],
   "gramsUsed": {
