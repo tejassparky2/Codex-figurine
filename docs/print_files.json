@@ -288,6 +288,22 @@
   "golf-manager/club": {
    "printer": "A1",
    "file": "projects/golf_manager_200/ready/Golf-5-Club-BagFoot-A1-v1.3mf"
+  },
+  "family-64/base": {
+   "printer": "A1",
+   "file": "projects/family_four_bust/base/Family64-Base-A1-v1.3mf"
+  },
+  "family-64/small-boy": {
+   "printer": "U1",
+   "file": "projects/family_four_bust/ready/Family-3-Small-Boy-150mm-U1-upright-READY-v4.3mf"
+  },
+  "family-64/father": {
+   "printer": "U1",
+   "file": "projects/family_four_bust/ready/Family-1-Father-Older-Boy-150mm-U1-upright-READY-v4.3mf"
+  },
+  "family-64/mother": {
+   "printer": "U1",
+   "file": "projects/family_four_bust/ready/Family-2-Mother-150mm-U1-upright-READY-v5.3mf"
   }
  }
 }
