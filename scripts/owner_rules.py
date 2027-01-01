@@ -168,6 +168,18 @@ def necks(f):                                          # owner 2027-01-02 "Why o
     return not bad, f"{len(bad)} neck(s) snap off under 15 N: " + "; ".join(map(t, bad[:6])) if bad else ("weakest neck " + t(K[0]) if K else "no neck thinner than 90 mm2")
 
 
+def size_web(f):                                       # owner 2027-01-02 "You should have confirmed with website and me the cm before print they paid for 15cm why I give them 13cm" (family, order 64): the size in the file = the size on the website + his own words
+    a = (getattr(f, "ans", {}).get("size-web") or {}).get("text", ""); m = re.search(r"order (\d+): website (\d{3}) mm; owner: *(\S.*)", a); n = re.search(r"(\d{3})mm", f.name)
+    if re.match(r"no order: *\S", a) and "u1fig" not in f.kinds: return True, a[:90]
+    if not m: return False, "the size was not confirmed: answer 'size-web=order N: website NNN mm; owner: his words' (read the order with scripts/pull_orders.py first)"
+    if not n and "u1fig" in f.kinds: return False, "the file name does not say the size (…-150mm-…)"
+    if n and int(n[1]) != int(m[2]): return False, f"the file is {n[1]} mm, the order on the website says {m[2]} mm"
+    import publish_file as P; d = P.web(); o = [x for x in (d.get("ordersWithoutJob") or []) + (d.get("jobs") or []) if x.get("orderNumber") == int(m[1])]
+    if not o: return False, f"order {m[1]} is not on the website"
+    w = {int(x["sizeMm"]) if x.get("sizeMm") else round(float(q[1]) * 10) if (q := re.search(r"([\d.]+)\s*cm", f"{x.get('size')} {x.get('product')}")) else None for x in o} - {None}
+    return w == {int(m[2])}, f"order {m[1]}: website {sorted(w)} mm, file {n[1] if n else "part"} mm, owner: {m[3][:80]}"
+
+
 def not_started(f, failed=None):
     D = json.loads((ROOT / "docs/print_files.json").read_text(encoding="utf8"))["files"]; import publish_file as P
     key = [k for k, v in D.items() if v.get("file") and P.family(Path(v["file"]).name) == P.family(f.name)]
@@ -180,7 +192,7 @@ def not_started(f, failed=None):
 def judge(path, gcode, answers=None, kinds=(), failed=None, ready=None):
     """[(id, state, text)] ; state OK | FAIL | LOOK.  ready = True when called from check_ready, which tests its own rows and fails by itself"""
     from concurrent.futures import ThreadPoolExecutor
-    f = F(path, gcode, kinds); A = json.loads(Path(answers).read_text(encoding="utf8")) if answers and Path(answers).is_file() else {}; f.boxes
+    f = F(path, gcode, kinds); A = json.loads(Path(answers).read_text(encoding="utf8")) if answers and Path(answers).is_file() else {}; f.ans = A; f.boxes
     def one(r):
         c = r["check"]
         if r["on"] not in f.kinds: return None

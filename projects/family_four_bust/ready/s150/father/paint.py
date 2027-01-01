@@ -1,0 +1,3 @@
+import subprocess, sys; Q = 'projects/family_four_bust/ready/'; W = Q + 's150/'; P = sys.executable
+subprocess.run([P, 'scripts/face_block.py', sys.argv[1], W + 'father/n.npz', W + 'father/t2b.3mf', '--box=-90.00,-47.31,-48.46,-11.54,96.35,123.46', '--box=-41.54,6.92,-36.92,4.62,102.69,130.38', '--under=-28,-6,-30,2,106,121', '--under=-12,3,16,31,111,121', '--under=-43,-31,14,30,111,121', '--under=-46.15,11.54,-23.08,16.15,113.65,129.23'], check=True)
+subprocess.run([P, Q + 'eye_parts.py', W + 'father/t2b.3mf', sys.argv[2], W + 'father/n.npz', 'father', 'scale=1.153846', 'obj:brim_type=no_brim'], check=True)

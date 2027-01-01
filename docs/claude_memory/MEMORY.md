@@ -138,3 +138,4 @@
 - [HARD RULE: no exceptions](hard-rule-no-exceptions.md) — owner 2026-12-31, every model: all checks pass, all fits, 1:1 like the photo; not possible = tell him; [glue faces flat](glue-faces-flat.md)
 - [Ready-made first](ready-made-first.md) — owner 2026-12-31: before inventing a mechanism look at working MakerWorld models and show the simplest first
 - [Bed leveling only when asked](bed-leveling-only-when-asked.md) — owner 2027-01-01: Auto Leveling OFF at every start, ON only on his word for that print
+- [Size: website AND owner, every order](confirm-size-website-and-owner.md) — owner 2027-01-02: before every print read the order again (cm, base text, date) and get his yes to the cm; never choose a smaller size myself

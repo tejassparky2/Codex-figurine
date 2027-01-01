@@ -366,6 +366,14 @@
    "words": "Gulf stick were too week they just snapping off / Why our thin fragline part checkers didn't caught it in first? (2 Jan 2027)",
    "rule": "no neck, stick, pole, arm or finger may snap along a print layer under 15 N at its far end (qa/neck_check.py on this file as it stands on the plate); a stick that fails is its own piece printed lying, or gets a web behind it",
    "check": "auto:necks"
+  },
+  {
+   "id": "size-web",
+   "on": "any",
+   "date": "2027-01-02",
+   "words": "You should have confirmed with website and me the cm before print they paid for 15cm why I give them 13cm / please save this as rule (2 Jan 2027) / Please for every order check with website and with me (2 Jan 2027 03:2x)",
+   "rule": "EVERY order, before ANY print file: read the order on the website again (size, base text, need date) and confirm the cm with him; answer = 'order N: website NNN mm; owner: his words' (small parts and tests without an order: 'no order: why'); a figure file must have exactly that size in its name; order not on the website yet = ask him the size, and look again right before the print starts",
+   "check": "auto:size_web"
   }
  ]
 }
