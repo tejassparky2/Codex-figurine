@@ -15,7 +15,10 @@ def person(v, f, l, N='skin black white green blue purple gold silver red'.split
         elif k in ('purple', 'gold', 'red'): p[i] = 2
         elif k == 'silver': p[i] = 1
         else: p[i] = W[T.query(cen[i])[1]]
-    return p[q], A, B, E, a, c, q, ar, cen, col
+    r = p[q]; nn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-20)      # the father's left hand touches the small boy's cheek: part them at the folds (little finger too)
+    k = (l == 0) & (r == 3); o = k[A] & k[B] & ~((((c[B] - c[A]) * nn[A]).sum(1) > 0) & ((nn[A] * nn[B]).sum(1) < np.cos(np.radians(20)))); w = connected_components(coo_matrix((np.ones(o.sum()), (A[o], B[o])), shape=(len(f),) * 2), directed=False)[1]; aw = np.bincount(w, a * k); big = aw.argmax(); cw = np.stack([np.bincount(w, a * k * c[:, i]) for i in range(3)], 1) / np.maximum(aw, 1e-12)[:, None]
+    r[k & (w != big) & (cw[w, 0] < 58) & (cw[w, 2] > 62)] = 5
+    return r, A, B, E, a, c, q, ar, cen, col
 if __name__ == '__main__':
     z = np.load(sys.argv[1]); v, f, l = z['v'].astype(float), z['f'].astype(np.int64), z['l'].astype(int); N = 'skin black white green blue purple gold silver red'.split()
     p, A, B, E, a, c, q, ar, cen, col = person(v, f, l)

@@ -25,7 +25,8 @@ def main():
     z = dict(np.load(a.inp)); names, _ = RC.hexes(a.pal); V, F, L = z["v"].astype(float), z["f"].astype(np.int64), z["l"].astype(int); P = Part(V, F, L); C = P.cent; N = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-20)
     o = openness(V, F, C, N); print(f"seen from: none {(P.area[o == 0]).sum():.0f} mm2, 1-3 {(P.area[(o > 0) & (o < 4)]).sum():.0f}, more {(P.area[o >= 4]).sum():.0f} | {time.time() - t:.0f} s", flush=True)
     _, ke, E = CL.curvature(P, .12); fa, fb = E["fa"], E["fb"]; el = np.linalg.norm(V[E["e"][:, 0]] - V[E["e"][:, 1]], axis=1); w = a.mu * el * edge_price(ke); print(f"clay read | {time.time() - t:.0f} s", flush=True)
-    K = len(names); U = np.repeat(np.clip(o / a.full, a.min, 1)[:, None], K, 1); U[np.arange(len(F)), L] = 0; fix = np.isin(L, [names.index(k) for k in a.keep.split(",") if k in names]); fix |= z["protect"].astype(bool) if "protect" in z else False; U[fix] *= 1e6 / np.maximum(np.clip(o[fix] / a.full, a.min, 1), 1e-9)[:, None]
+    K = len(names); U = np.repeat(np.clip(o / a.full, a.min, 1)[:, None], K, 1); U[np.arange(len(F)), L] = 0; fix = np.isin(L, [names.index(k) for k in a.keep.split(",") if k in names]); fix &= o >= 2; fix |= z["protect"].astype(bool) if "protect" in z else False;      # a pale stain in a slot nobody sees is not a designed white
+    U[fix] *= 1e6 / np.maximum(np.clip(o[fix] / a.full, a.min, 1), 1e-9)[:, None]
     for k in a.keep.split(","): U[~fix, names.index(k)] += 1e3                  # designed colours do not grow either
     M = expand(U, P.area, fa, fb, w, L.copy(), 2); M = np.where(fix, L, crumbs(M, P.area, fa, fb, el, a.small)); ch = M != L
     for i in range(K):
