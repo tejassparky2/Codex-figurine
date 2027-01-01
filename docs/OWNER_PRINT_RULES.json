@@ -350,6 +350,14 @@
    "words": "Well no need brim for big parts make brim only small parts",
    "rule": "big parts (longer than 100 mm on the plate: bases, plaques, long lines) get NO brim; only small parts get one",
    "check": "auto:brim"
+  },
+  {
+   "id": "push-gap",
+   "on": "split",
+   "date": "2027-01-02",
+   "words": "Some how pushed it was very hard from next time give little more gap to push (2 Jan 2027, golf flag pole)",
+   "rule": "everything that is pushed in or slid on by hand (pole, peg, plug, sleeve, tongue, mirror foot, head, family part) has 0.30 mm air a side or more, measured with min_gap and written in the answer; 0.12-0.15 is too tight; closed sleeves become open clips; flat glue faces keep 0.16-0.25",
+   "check": "look"
   }
  ]
 }
