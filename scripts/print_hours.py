@@ -10,7 +10,11 @@ expressed in print hours:
   pogo     every 1500 h: + pogo pins (1-2 drops alcohol on a cloth, one direction, dry)
 Any toolhead/hotend change, bump or blob clearing -> Multi-toolhead Offset Calibration (not hour based).
 
+The hours come from the U1's own history (`sync`, run by itself before every status; 2027-01-02: the hand-kept log said
+216 h, the printer 336 h). Without the printer the last synced hours count. The A1 is not in it.
+
 usage:
+  print_hours.py sync                       read the U1's history into docs/print_log.json (no file names kept)
   print_hours.py add JOB HOURS [--file F] [--date YYYY-MM-DD] [--status printing|printed|failed]
   print_hours.py mark JOB printing|printed|failed   (latest entry of that job; planned entries do not count)
   print_hours.py done KIND [--date D]       KIND = regular | quarter | pogo (quarter also resets regular; pogo resets all)
@@ -42,11 +46,34 @@ def arg(a, k, default=None):
     return a[a.index(k) + 1] if k in a else default
 
 
+def sync(d):
+    """Add the U1's finished, stopped and running prints (id -> start, hours) to d['u1']; False when it is not reached."""
+    import urllib.request
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        import printer_status
+        base, got, st = printer_status.url(), d.setdefault("u1", {}), 0
+        while True:
+            r = json.load(urllib.request.urlopen(f"{base}/server/history/list?limit=100&start={st}&order=desc", timeout=8))["result"]
+            for j in r["jobs"]:
+                got[str(j["job_id"])] = [datetime.datetime.fromtimestamp(j["start_time"]).isoformat(timespec="minutes"),
+                                         round(j["print_duration"] / 3600, 2)]
+            st += 100
+            if st >= r["count"] or not r["jobs"]:
+                return True
+    except Exception as e:
+        print("U1 not reached, last synced hours are used:", type(e).__name__)
+        return False
+
+
 def since(d, kind):
     """print hours (status printing/printed) logged after the last maintenance that covers `kind`."""
     covers = {"regular": ("regular", "quarter", "pogo"), "quarter": ("quarter", "pogo"), "pogo": ("pogo",)}[kind]
     last = max([i for i, m in enumerate(d["maintenance"]) if m["kind"] in covers], default=None)
     cut = d["maintenance"][last]["after_print"] if last is not None else 0
+    if d.get("u1"):                          # the printer's own count, from the day of that maintenance
+        day = d["maintenance"][last]["date"] if last is not None else ""
+        return sum(h for s, h in d["u1"].values() if s[:10] >= day), day or None
     return sum(p["hours"] for p in d["prints"][cut:] if p["status"] in ("printing", "printed")), \
         (d["maintenance"][last]["date"] if last is not None else None)
 
@@ -81,6 +108,8 @@ def main(a):
         m = re.search(r"estimated printing time.*?=\s*(?:(\d+)d\s*)?(?:(\d+)h\s*)?(?:(\d+)m)?", t)
         dd, hh, mm = (int(x) if x else 0 for x in m.groups())
         print(f"{dd * 24 + hh + mm / 60:.2f}"); return
+    if sync(d):
+        save(d)
     print(status(d))
 
 
