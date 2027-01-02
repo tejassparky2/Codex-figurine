@@ -22,3 +22,4 @@
 - `hidden_solve.py` made it WORSE here (borders in a fold 92 % -> 56 %): not used. `spot_fix.py` cannot move a border inside `protect`: lift `protect` round the spot first (brow tail).
 - Flowers: Tripo made three bunches round the bun instead of one. Dress is plain.
 - Pictures `renders/r1/`. WAIT: owner's OK to the colours. Then: wall = our own block with the text plate, glue plan, print files.
+- Round 2 (17:20): owner "how many time I have said no black in mouth" -> `w/mouth_skin.py` (= `scripts/qa/mouth_black.py --fix`), final meshes `work/him_f3.npz`, `work/her_f3.npz`, pictures `renders/r2/`.

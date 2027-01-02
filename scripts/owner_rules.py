@@ -87,11 +87,12 @@ def size(f):
     n = int(re.search(r"(\d{3})mm", f.name)[1]); return n in (130, 150, 180, 200), f"{n} mm"
 
 
-def printer(f):                                         # owner 2 Jan 2027 "We should print that small plate in a1 rather then u1?": a U1 plate of low parts (up to 30 mm) in 1-2 colours without a stop belongs on the A1 too
+def printer(f):                                         # owner 2 Jan 2027: "We should print that small plate in a1 rather then u1?", then, told 2 h 43 against 1 h: "Well it's triple the time and nothing to lose if it goes on u1 so let's keep it for u1 only"
     if f.a1 or f.base: return f.a1, f"{f.c.get('printer_model')}, {'base' if f.base else 'figure or part'}"
-    b = f.boxes; n = len(np.unique(b["T"][b["m"] & (b["c"] == 1)])); h = max([float(m) for m in re.findall(r"\n;\s*(?:Z_HEIGHT|Z): ?([\d.]+)", Path(f.g).read_text(errors="ignore"))] or [999.])
-    small = h <= 30 and n <= 2 and not f.pauses and "u1fig" not in f.kinds and f.name not in next((r.get("allow", []) for r in rules() if r["id"] == "right-printer"), [])
-    return "u1" in f.kinds and not small, f"{f.c.get('printer_model')}, " + (f"small parts ({h:.0f} mm high, {n} colours, no stop): make it for the A1; on the U1 only on his word (file name into \"allow\" of this rule)" if small else f"figure or part, {h:.0f} mm high, {n} colours")
+    q = Path(f.g).read_text(errors="ignore"); b = f.boxes; n = len(np.unique(b["T"][b["m"] & (b["c"] == 1)])); h = max([float(m) for m in re.findall(r"\n;\s*(?:Z_HEIGHT|Z): ?([\d.]+)", q)] or [999.])
+    w = (re.search(r"estimated printing time \(normal mode\) = ([^\n]*)", q) or [0, ""])[1]; u = sum(int(a) * {"d": 1440, "h": 60, "m": 1, "s": 0}[c] for a, c in re.findall(r"(\d+)([dhms])", w)); k = re.search(r"total filament change = (\d+)", q); a1 = u + 1.9 * int(k[1] if k else 0)          # 1.9 min a colour change on the A1: this plate, 53 changes, 62 -> 163 min
+    small = h <= 30 and n <= 2 and not f.pauses and "u1fig" not in f.kinds and u > 0 and a1 <= 2 * u
+    return "u1" in f.kinds and not small, f"{f.c.get('printer_model')}, {h:.0f} mm high, {n} colours, {u} min here, about {a1:.0f} min on the A1" + (": small parts, make them for the A1" if small else "")
 
 
 def spools(f):

@@ -2,6 +2,7 @@
 Looks at the head from 10 sides round the way the face looks (--yaw as in quick_render) at 0.03 mm a pixel and lists
   RAGGED  a colour line that jumps more than --rag mm off its own smooth course (torn hairline, notched lash, white tab on the lip), where both colours lie on the same surface
   BARE    skin in a hollow beside white: mouth corner, inner eye corner, a gap at the teeth (tooth clay = white, lip = skin, NEVER black: RULES 4.3)
+  MOUTH   black inside a mouth (mouth_black.py): teeth white, the rest skin, also when the approved picture is dark there.  Cannot be answered away
   DOT     a light dot in the eye with less than 0.85 mm of black to the next white: it prints as a bite out of the pupil.  Cannot be answered away: move it to the middle or leave it out
   SPILL   0.5 mm2 or more of a colour past the fold of the clay (black on the smooth lip under a moustache, on the nose, beside a brow).  The CLAY decides: repair it; "designed" is no answer
   SLIT    a narrow slit in the skin beside the hair (stubs of hair strands left skin)
@@ -34,7 +35,7 @@ def say(f, items):
     R = json.loads(Path(f).read_text(encoding="utf-8"))
     for q in items:
         a, w = q.split("=", 1); ks = [k for p in a.split(",") for k in (range(int(p.split("-")[0]), int(p.split("-")[-1]) + 1))]
-        for r in R["rows"]: r["answer"] = w if r["no"] in ks and r["kind"] != "DOT" else r.get("answer")      # a DOT is repaired, never answered away
+        for r in R["rows"]: r["answer"] = w if r["no"] in ks and r["kind"] not in ("DOT", "MOUTH") else r.get("answer")      # a DOT and black in a mouth are repaired, never answered away
     Path(f).write_text(json.dumps(R, indent=1), encoding="utf-8"); print(len(R["rows"]), "rows, still open:", open_rows(R) or "none")
 def dots(V, F, L, wh, bk, least=.85):
     """light dots whose black rim to the next white is thinner than two nozzle lines: painted round, printed as a bite out of the pupil (owner's photo 2026-12-25, hugging couple: gaps 0.03-0.1 mm; coder v8 0.65 leaked too, v9 0.97 printed clean)"""
@@ -77,8 +78,9 @@ def main():
     out.sort(key=lambda r: ({"BARE": 0, "SLIT": 1, "RAGGED": 2}[r[0]], -r[4] * (1 + .3 * r[8])))
     out = [("SPILL", *q, a.yaw, 0, 1, 8) for q in spills(V, F2, L2, names, b)] + out
     out = [("DOT", *q, a.yaw, 0, 1, 9) for q in dots(V, F2, L2, wh, bk) if ((np.array(q[:3]) >= b[:, 0]) & (np.array(q[:3]) <= b[:, 1])).all()] + out
+    import mouth_black as MB; out = [("MOUTH", *q[:4], a.yaw, 0, 1, 9) for q in MB.find(V, F, L, sk, wh, bk) if ((np.array(q[:3]) >= b[:, 0]) & (np.array(q[:3]) <= b[:, 1])).all()] + out                    # owner 2 Jan 2027: "how many time I have said no black in mouth"
     for i, r in enumerate(out, 1): print(f"{i:3d} {r[0]:7s} at {r[1]:.2f},{r[2]:.2f},{r[3]:.2f}  {r[4]:.3f} {'mm black between the light dot and the white: under 0.85 prints as one, REPAIR' if r[0] == 'DOT' else 'mm off' if r[0] == 'RAGGED' else 'mm2'}  seen from {r[8]} sides, best {r[5]:.0f},{r[6]:.0f}")
-    cnt = {k: sum(r[0] == k for r in out) for k in ("DOT", "SPILL", "BARE", "SLIT", "RAGGED")}; print("TOTAL", cnt)
+    cnt = {k: sum(r[0] == k for r in out) for k in ("MOUTH", "DOT", "SPILL", "BARE", "SLIT", "RAGGED")}; print("TOTAL", cnt)
     if a.known: Q = np.array([[float(v) for v in q.split(",")] for q in a.known.split(";")]); X = np.array([r[1:4] for r in out]).reshape(-1, 3); D = [np.linalg.norm(X - q, axis=1).min() if len(X) else 99 for q in Q]; print("known places found (within 2.5 mm):", sum(d < 2.5 for d in D), "of", len(Q), [round(d, 1) for d in D])
     if a.report:      # several faces in one file: each face adds its rows
         f = Path(a.report); R = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}; R = R if R.get("stamp") == stamp(L) else {"stamp": stamp(L), "rows": []}; keep = [r for r in R["rows"] if r["face"] != a.name]; old = {(r["kind"], *np.round(r["at"], 1)): r.get("answer") for r in R["rows"] if r["face"] == a.name}

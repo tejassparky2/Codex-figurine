@@ -1181,3 +1181,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-02 ~16:36 owner: "Ok" (to: start the 3D model of order 63 for 55 Tripo credits) -> started, 1730 credits left.
 - 2027-01-02 ~17:00 owner: "We should print that small plate in a1 rather then u1?" -> yes; A1 file made, U1 goes straight to the small boy after the father; rule test extended.
 - 2027-01-02 ~17:08 owner (order 63): "This couple skin in apricote" -> skin is Apricot.
+- 2027-01-02 ~17:13 owner: "Well it's triple the time and nothing to lose if it goes on u1 so let's keep it for u1 only" (small golf + car plate) -> done.
+- 2027-01-02 ~17:15 owner (order 63 pictures): "Why you don't follow rules how many time I have said no black in mouth" -> mouths are skin with white teeth; the picture tool now refuses black mouths.

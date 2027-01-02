@@ -2,7 +2,7 @@
 import numpy as np,sys; sys.path[:0]=['projects/family_four_bust/parts']; from who import edges; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc
 S='projects/couple_on_wall_63/color_r1/work/'; V=[];F=[];L=[];n=0
 for p in ('him','her'):
-    z=np.load(S+p+'_f2.npz'); v,f,l=z['v'].astype(float),z['f'].astype(np.int64),z['l'].astype(int); V.append(v);F.append(f+n);L.append(l);n+=len(v)
+    z=np.load(S+p+'_f3.npz'); v,f,l=z['v'].astype(float),z['f'].astype(np.int64),z['l'].astype(int); V.append(v);F.append(f+n);L.append(l);n+=len(v)
     a=np.linalg.norm(np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]),axis=1)/2; c=v[f].mean(1); A,B,_=edges(f,len(v)); ok=l[A]==l[B]; q=cc(coo_matrix((np.ones(ok.sum()),(A[ok],B[ok])),shape=(len(f),)*2),False)[1]; ar=np.bincount(q,a)
     for k in np.unique(q[l==2]):
         m=q==k

@@ -127,7 +127,7 @@
    "on": "any",
    "date": "2026-12-06",
    "words": "bases always goes to bmabu lab A1 and figurine U1",
-   "rule": "bases and plates of small parts in 1-2 colours on the A1, figurines on the U1 (2 Jan 2027: \"We should print that small plate in a1 rather then u1?\")",
+   "rule": "bases on the A1, figurines on the U1; plates of small parts on the A1 too, unless the colour changes make the A1 more than twice as slow (2 Jan 2027: 2 h 43 against 1 h, \"let's keep it for u1 only\")",
    "check": "auto:printer"
   },
   {
@@ -192,7 +192,7 @@
    "on": "u1fig",
    "date": "2026-12-24",
    "words": "I said you never black on face it was our rule why you break it?",
-   "rule": "no black in the mouth or on the skin of the face; teeth white like the art",
+   "rule": "no black in the mouth or on the skin of the face, also when the approved picture is dark there: teeth white, the rest of the mouth skin (2 Jan 2027: \"how many time I have said no black in mouth\"; test: scripts/qa/mouth_black.py)",
    "check": "look",
    "where": "picture"
   },
