@@ -283,6 +283,7 @@ including saying plainly if the file has not been opened in a slicer.
 - **Print notes always state the tilt angle and the pause heights for that tilt.** Design the colour → head plan for the tilt from the start of colouring, not after slicing.
 
 ## Fragile parts: glasses and anything thin (owner rule, 2026-12-02)
+- **Glasses: follow `docs/GLASSES_RECIPE.md`** (owner 2027-01-02), rule `glasses` tests every figure file.
 - Every file with glasses, fingers, staffs, strands or other thin features goes through the **fragile parts gate**
   (`scripts/fragile_gate.py`, or `fig.py gate --fragile --slice`, with supports, at the print tilt).
 - If it fails, `scripts/fragile_fix.py` can strengthen glasses, but it is **experimental**: it can show black between

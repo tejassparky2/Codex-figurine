@@ -382,6 +382,14 @@
    "words": "Make sure gulf man stick touches base and won't flot (2 Jan 2027)",
    "rule": "a club, stick, staff or leg that stands on the base has a FLAT foot on it (area in mm2) and at least 1.5 mm room to slide in the hand, so it touches even when the figure is glued a little higher or lower; measured, and the gluing picture says: first flat on the base, then glue",
    "check": "look"
+  },
+  {
+   "id": "glasses",
+   "on": "u1fig",
+   "date": "2027-01-02",
+   "words": "The glass is strong for support removal and shipping? / See how we made previously glasses strong so we have receipy for it see what all figurine glass was good previously (2 Jan 2027)",
+   "rule": "every figure with glasses follows docs/GLASSES_RECIPE.md and passes scripts/qa/glasses_check.py (held 95 % with 3 mm free, or 2.7 mm2 thick); answer = 'no glasses: who' or 'report PATH.json'",
+   "check": "auto:glasses"
   }
  ]
 }

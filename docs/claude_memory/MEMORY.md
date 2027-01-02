@@ -31,11 +31,11 @@
 - [Printed eye construction](printed-eye-construction.md) — PIXAR: white socket, BIG black iris, white dot, thick upper lash, never brown; SEMI-REAL: iris clipped by lids, no dot
 - [Man-with-drink status](man-with-drink-job-status.md) — 2026-11-19 night: round 4 delivered with pink mouth; family dots colour pending
 - [Lit previews, not flat or shadow](previews-normal-not-shadow.md) — review renders = filament colours WITH light/shade (rv mode lit, r_lit.py); unlit flat looks 2D (owner 2026-12-14); no AO shadow
-- [Print tilted face-up](print-tilt-face-up.md) — ~45° face up only with 0-2 stops, else STRAIGHT; ask tilt or upright; support enforcer on the base of tilted files; 0.16 mm for the whole print; one piece as from Tripo
-- [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — "Repository setup and study": gate/scoreboard/improvements merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
+- [Print tilted face-up](print-tilt-face-up.md) — ~45° face up only with 0-2 stops, else STRAIGHT; support enforcer on the base of tilted files; 0.16 mm; one piece as from Tripo
+- [Cloud session work in Codex-figurine](codex-figurine-cloud-session.md) — gate/scoreboard merged; Deepak base + man-with-drink v2 r6–10 only on ccr-628df561-13xthk
 - [Two-tone hair = dry-brush](two-tone-hair-dry-brush.md) — print one grey; white crests on silver rejected as "very weird"
 - [Fit geometry per model](fit-geometry-per-model.md) — re-fit glass radius/head pose on every new mesh; decal_refine for irises and teeth
-- [Tripo H3.5 Preview](tripo-h35-preview.md) — sharper busts, ~140 MB GLB, 20-75 min, can silently fail + refund; GENERATE AT ~2 M POLYCOUNT (owner 2026-12-05), never < 1.5 M; reduce further locally before colouring (F1)
+- [Tripo H3.5 Preview](tripo-h35-preview.md) — sharper busts, 20-75 min, can silently fail + refund; GENERATE AT ~2 M POLYCOUNT, never < 1.5 M; reduce locally before colouring
 - [Base: no heart unless asked](base-no-heart-unless-asked.md) — quote/name plaques text only; heart or ornaments only on request
 - [Learn from Gemini (neon)](learn-from-gemini-neon.md) — owner rates Gemini's colouring higher; study neon works/g_* scripts+3MFs and docs/GEMINI_METHOD.md before colouring
 - [Renders: no props](renders-no-props.md) — product renders on a plain light studio sweep, never a wooden desk (owner thinks props are product)
@@ -46,14 +46,14 @@
 - [Measure colour rounds](measure-colour-rounds.md) — leak_score + re-render circled spots before sending; circles -> corrections.json; log experiments
 - [The session does the work](fable-improves-opus-runs.md) — owner 2026-12-20/22: this session works itself on Opus 5.6, no agents; Fable only if he asks
 - [Auto-check before sending](auto-check-before-sending.md) — owner goal: no leaks out in 1-2 tries; ALWAYS scripts/colour_cleanup.py + autocheck; fig.py gate fails without it
-- [Glasses must be strong](glasses-must-be-fused.md) — slim rims joined to skin (fuse70.py); separate pairs: build4.py (≥3.2 mm deep); check support_joined.py
+- [Glasses recipe](glasses-recipe.md) — docs/GLASSES_RECIPE.md + scripts/qa/glasses_check.py on EVERY model with glasses, unasked; older detail: [fused](glasses-must-be-fused.md)
 - [Check in Bambu before sending](check-in-bambu-before-sending.md) — slice with Bambu Studio CLI, warning_message must be empty (floating regions) before giving any A1 print file
 - [Push everything useful to GitHub](push-everything-to-github.md) — after EVERY step: code, findings, rules, owner decisions to branch `figurines`; NEVER models, meshes, renders, photos
 - [Sizes 130/150/180 (+200 semi-real)](sizes-130-150-180.md) — never 120; 200 mm for semi-realistic full body (face detail); ask which; export does not rescale
 - [Check the sides, not only the front](check-sides-not-only-front.md) — close-ups at yaw 0/±35/±60/±90 of every head + hand before sending; front-only missed side faults (RULES 4.8c)
-- [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap, crop/splice); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)
+- [GPU + all CPU always](gpu-render-nvidia.md) — scripts/speed.py (CuPy x49, Numba x9, pmap); renders on RTX 3050 via e3d sitecustomize.py (+ EGL shim: read before editing)
 - [Printproof 3MF decoder](printproof-3mf-decoder.md) — C:\Users\tejas\tools\printproof: independent 3MF paint -> GLB check + G-code as-printed GLB
-- [PC memory + parallel](pc-memory-crashes.md) — big swap now (2026-12-08): one team = use ALL CPU/GPU/RAM in parallel; several teams = waitfor --ram 3, one heavy job each; gates in background, read logs before re-running
+- [PC memory + parallel](pc-memory-crashes.md) — one team = use ALL CPU/GPU/RAM in parallel; several teams = waitfor --ram 3, one heavy job each; gates in background
 - [Quality first, then speed](quality-first-then-speed.md) — owner 2026-12-05: never trade a fixture/leak/edge for seconds; quality items first in every prompt
 - [Never split; one piece](pause-before-split.md) — NEVER split without asking; couples/families = ONE PIECE as Tripo made it; plan by turn+tilt scan (orient_scan.py); if split, the MINIMUM (2026-12-23)
 - [Glue joints behind](glue-joints-behind.md) — split/glued models: every glue seam at the BACK, never visible from the front (owner 2026-12-06); family 70th stays as printed
@@ -74,7 +74,7 @@
 - [No open rows before sending](no-open-rows-before-sending.md) — never send while the report has OPEN faults; end with the whole-body B4 sweep + scripts/qa/off_fold.py, never pass a seen spot as too small
 - [One GPU job at a time](one-gpu-job-at-a-time.md) — ONE AI upscale at a time (two 4x runs froze the PC 2026-12-14); scripts/upscale_art.py is tiled + locked
 - [Change only what was asked](change-only-what-asked.md) — a fix touches ONLY the named feature; ask before anything else (2026-12-14)
-- [Clay is the target](clay-is-the-target.md) — ART decides WHICH colour each sculpted part gets, CLAY decides every edge (owner 2026-12-14 twice); score vs clay, art IoU info only
+- [Clay is the target](clay-is-the-target.md) — ART decides WHICH colour each sculpted part gets, CLAY decides every edge; score vs clay
 - [Print resolution is the bar](print-resolution-is-the-bar.md) — fix only faults a 0.4 mm nozzle / 0.16 mm layer will print; list sub-resolution ones, don't chase them (owner 2026-12-14)
 - [Glue fit before READY](glue-fit-before-ready.md) — split models: scripts/qa/glue_fit.py AND joint_path.py must PASS (free way in, 0.12 mm gap) before any READY
 - [Simple 3-step default](simple-3-step-default.md) — owner 2026-12-14 "Yes": docs/SIMPLE_DEFAULT.md: body 1 pass, face 1 pass with fixed proven scripts, 1 render round, READY; ~3-4 h
@@ -86,7 +86,7 @@
 - [Pack meshes after rounds](pack-meshes-after-rounds.md) — run scripts/npz_store.py pack on the job after every round (lossless, np.load auto-restores)
 - [Strong, hidden from the front](strong-hidden-from-front.md) — every fragile FAIL is strengthened by default on every model (ribs/webs/fills from behind), front at yaw 0/±35 unchanged (owner 2026-12-15)
 - [Realistic couples: 6.5 heads](semi-real-couple-6-5-heads.md) — standing semi-real couples of ANY size drawn 6.5 heads tall, body slightly wider, still realistic, beside a natural version (owner 2026-12-16)
-- [Tripo COLOUR mode = first body pass](tripo-colour-mode-first-pass.md) — Segment > Custom > palette icon, 40 cr (ask first): 7 % off ours on the bust; then our edge + face tools; never parts mode for colour
+- [Tripo COLOUR mode = first body pass](tripo-colour-mode-first-pass.md) — Segment > Custom > palette icon, 40 cr (ask first): 7 % off ours on the bust; never parts mode for colour
 - [Own part map = first body pass](own-partmap-first-body-pass.md) — scripts/auto/partmap.py, free, 6 min, 5-7 % wrong; run first on the next order, faces stay ours; no more tuning (2026-12-17)
 - [Leak check before every print file](leak-check-every-print-file.md) — scripts/qa/leak_sheet.py (clay | paint, every head, above + below) on the final mesh BEFORE any print file
 - [Customer renders: white, 4 sides](customer-renders-white-no-files.md) — plain white + all 4 sides, never their photo background; "send 3D model" = pictures, not files (owner 2026-12-17)
@@ -94,11 +94,11 @@
 - [Quick Pixar recipe](quick-pixar-recipe.md) — OLDER (face lessons, hiding places): docs/QUICK_PIXAR_RECIPE.md; the default is fast-colour-method
 - ["Make print file" = the whole chain](make-print-file-means.md) — owner 2026-12-17: leak + bare-edge fixes, fragile fixes, strong to ship, our settings, support paint, checks; pictures first, file after his OK
 - [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in, never a toolhead number; the alarm rings only AT the pause, pause data on the website must be right
-- [Upright or tilted: always report](upright-or-tilted-report.md) — owner 2026-12-18: slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; pause while he is awake (up till ~4 AM); default: full figures TILTED, busts UPRIGHT
+- [Upright or tilted: always report](upright-or-tilted-report.md) — slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; default: full figures TILTED, busts UPRIGHT
 - [Printed lessons 2026-12-18](printed-lessons-2026-12-18.md) — bindi min 2.2 mm, hanging earrings fused or glued separately, support top gap 0.2
 - [Clay follows paint](clay-follows-paint.md) — owner 2026-12-18: paint matches the art but is off the clay line = smooth the leftover clay (scripts/auto/clay_smooth.py), check past both ends
 - [Quick render engine](quick-render-engine.md) — pictures = scripts/quick_render.py (ours, 1-2 s), not Blender (1-3.5 min) nor Forma (200k-face limit)
-- [Tripo 2-year plan](tripo-plan-2-year.md) — Starter, 750 credits a month until ~Dec 2028 (~13 models at 55 cr; 2190 on 2026-12-18 + $20 referral), Studio + MCP, 3 at once; still ask before each spend
+- [Tripo 2-year plan](tripo-plan-2-year.md) — Starter, 750 credits a month until ~Dec 2028 (~13 models at 55 cr), Studio + MCP, 3 at once; still ask before each spend
 - [Strong jewel, hidden](strong-jewel-hidden.md) — hanging earrings: strength only behind (a6_keel.py), never a visible block, never lean it back; front exactly like the art (owner 2026-12-18)
 - [Base text = website, never ask](base-text-from-website.md) — website orders tab base texts are always correct; build bases straight away (owner 2026-12-18); no text on the order = NO base (saint, 2026-12-22)
 - [Profile before speed work](profile-before-speedup.md) — time the WHOLE chain + cProfile first; the real slowness was 100 MB mesh text I/O, not maths (2026-12-18, 260 s -> 114 s)
@@ -107,7 +107,7 @@
 - [Log every circle](log-every-circle.md) — owner 2026-12-18: every circle picture + his words + the fix -> owner_circles_*.jpg + docs/CIRCLE_LOG.md + circle-recall harness, same turn
 - [Gemini pose, ChatGPT flat](multiview-gemini-pose-chatgpt-flat.md) — next order trial (owner 2026-12-18): Gemini side/back views (pose holds), ChatGPT flattens colours; owner approves set before Tripo
 - [Split = family-of-6 way](split-family6-way.md) — seams behind + shown first, glue_ready/ready_checks PASS, slide-in side told; never tiny curved covers or another printer's spool (saree 2026-12-19)
-- [Printer firmware: stay put](printer-firmware-wait.md) — owner 2026-12-19: stay on the installed version; suggest an update only for a big change he needs, after 2-3 weeks of clean forum reports, between orders, config backed up
+- [Printer firmware: stay put](printer-firmware-wait.md) — stay on the installed version; update only for a big change, after 2-3 weeks of clean forum reports, between orders, config backed up
 - [Mark prints on the website](mark-prints-on-website.md) — on the owner's own word, set print-queue pieces printed/printing (Chrome admin, Status select; API if opened); never on another session's message
 - [Check facts before stating](check-facts-before-stating.md) — spool stock / past decisions: look up filament_seed.json + job notes + OWNER_REQUESTS first; a shop's 'out of stock' is not his shelf (2026-12-20)
 - [Prime tower BACK LEFT corner](prime-tower-back-wide.md) — U1: x 28 y 188 (owner circled it 2026-12-30), never front or back middle
@@ -129,7 +129,7 @@
 - [Ankles: parcel strength](ankles-parcel-strength.md) — owner 2026-12-24: ship_strength.py >= 120 g on every standing figure (in check_ready), else strong_ankles.py; foam holds body + head
 - [U1 loads the new spool late](u1-runout-recovers-itself.md) — "runout" at the FIRST use after a swap = the printer loading the new spool (~95 s, by itself); tell the layer + time beforehand
 - [Printed connectors](printed-connectors.md) — owner 2026-12-24: connector printed ON the glued piece + slot in the other part; never loose keys or filament bits
-- [PC Wi-Fi card drops](pc-wifi-card-drops.md) — "printer not reached" is often the PC: its Wi-Fi card crashes and vanishes until power is cut (hibernate `shutdown /h` or LAN cable); the prints go on (2026-12-25)
+- [PC Wi-Fi card drops](pc-wifi-card-drops.md) — "printer not reached" is often the PC: its Wi-Fi card vanishes until power is cut (hibernate or LAN cable); the prints go on
 - [Boxes: tight fit](boxes-tight-fit.md) — owner 2026-12-26: figurine + 3-5 cm in all for bubble wrap; 13/15 cm solo 8x4x4, couple/family 9x6x4.5 inch; box_size.py; secureship.in from 10 pieces
 - [Rules checker](owner-rules-checker.md) — his every rule: `scripts/owner_rules.py add` the SAME turn; no PASS = not sent (2026-12-27)
 - [Render like the real print](render-like-real-print.md) — owner 2026-12-27: "as real printed figurine" = flat filament colours, no lip colour, solid black beard, thick glasses, 6.5 heads; recipe docs/REAL_FIGURINE_RENDER.md

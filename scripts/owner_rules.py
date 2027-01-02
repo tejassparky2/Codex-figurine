@@ -180,6 +180,16 @@ def size_web(f):                                       # owner 2027-01-02 "You s
     return w == {int(m[2])}, f"order {m[1]}: website {sorted(w)} mm, file {n[1] if n else "part"} mm, owner: {m[3][:80]}"
 
 
+def glasses(f):                                        # owner 2027-01-02 "See how we made previously glasses strong so we have receipy for it": docs/GLASSES_RECIPE.md, measured by scripts/qa/glasses_check.py
+    a = (getattr(f, "ans", {}).get("glasses") or {}).get("text", "")
+    if re.match(r"no glasses: *\S", a): return True, a[:90]
+    m = re.match(r"report (\S+\.json)", a)
+    if not m: return False, "answer 'glasses=no glasses: who is in the file' or 'glasses=report PATH.json' (scripts/qa/glasses_check.py MODEL LABEL --json PATH.json)"
+    r = json.loads((ROOT / m[1]).read_text(encoding="utf8")); w = r["worst"]; src = ROOT / r["model"]
+    if not src.exists() or sha(src) != r["sha"]: return False, f"the report is of another version of {Path(r['model']).name}: measure again"
+    return bool(r["ok"]), f"held {w['joined']:.0f} %, free {w['free']:.1f} mm, thinnest {w['section']:.2f} mm2" + (f" (way {r['way']})" if r["ok"] else ": below the recipe")
+
+
 def not_started(f, failed=None):
     D = json.loads((ROOT / "docs/print_files.json").read_text(encoding="utf8"))["files"]; import publish_file as P
     key = [k for k, v in D.items() if v.get("file") and P.family(Path(v["file"]).name) == P.family(f.name)]
