@@ -390,6 +390,15 @@
    "words": "The glass is strong for support removal and shipping? / See how we made previously glasses strong so we have receipy for it see what all figurine glass was good previously (2 Jan 2027)",
    "rule": "every figure with glasses follows docs/GLASSES_RECIPE.md and passes scripts/qa/glasses_check.py (held 95 % with 3 mm free, or 2.7 mm2 thick); answer = 'no glasses: who' or 'report PATH.json'",
    "check": "auto:glasses"
+  },
+  {
+   "id": "eye-dot-semi",
+   "on": "u1fig",
+   "date": "2027-01-02",
+   "words": "will try white dot little bigger in next semi realstic figurine not this family",
+   "rule": "SEMI-REALISTIC figures after the family of four: white dot of the eye 0.85 mm at a 2.6 mm iris = 0.30 to 0.35 of the iris width (family: 0.69 mm = 0.26, he said 'Eyes good'), round, upper middle of the iris, as a body of its own (eye_parts.py), 0.85 mm of black to the white. Pixar eyes and the family of four stay as they are",
+   "check": "look",
+   "where": "picture"
   }
  ]
 }

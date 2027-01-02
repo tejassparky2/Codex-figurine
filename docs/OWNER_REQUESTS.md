@@ -1183,3 +1183,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-02 ~17:08 owner (order 63): "This couple skin in apricote" -> skin is Apricot.
 - 2027-01-02 ~17:13 owner: "Well it's triple the time and nothing to lose if it goes on u1 so let's keep it for u1 only" (small golf + car plate) -> done.
 - 2027-01-02 ~17:15 owner (order 63 pictures): "Why you don't follow rules how many time I have said no black in mouth" -> mouths are skin with white teeth; the picture tool now refuses black mouths.
+- 2027-01-02 ~19:09 owner, photo of the printed father + older boy: "Eyes good start next print will try white dot little bigger in next semi realstic figurine not this family" -> small plate started 19:18; rule `eye-dot-semi` (0.85 mm, next semi-realistic figure only).
+- 2027-01-02 ~19:15 owner: "Why keep asking permission always" -> the app's screen control lapses after 2 hours without use and asks again; asked him whether starts may go straight to the printer over Wi-Fi instead.

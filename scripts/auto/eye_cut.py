@@ -50,7 +50,8 @@ def main():
         c = V[F].mean(1); x, y, t = pix(c); k = np.flatnonzero((x > 1) & (x < G - 2) & (y > 1) & (y < G - 2)); k = k[np.abs(t[k] - look(dep, x[k], y[k])) < .1]; X, Y = np.round(x[k]).astype(int), np.round(y[k]).astype(int); o, l_, i_, d_, zn = op[Y, X], la[Y, X], iris[Y, X], dot[Y, X], zone[Y, X]
         new = L[k].copy(); eye = [I(e) for e in ("white", "black", "brown") if e in names]; own = (new == I("black")) & (Y < low[X]) if d.get("keep_lash") else np.zeros(len(new), bool); new[zn & ~o & ~l_ & ~own & np.isin(new, eye)] = I("skin"); new[o] = I("white"); new[o & i_] = I("black"); new[o & d_] = I("white"); new[l_] = I("black"); L[k] = new; prot[k[zn]] = True
         wmm = np.ptp(np.r_[up[:, 0], lo[:, 0]]) / ppm; col = op[:, int(ix)]; h = col.sum() / ppm; hid = (up[np.abs(up[:, 0] - ix).argmin(), 1] - (iy - ir)) / (2 * ir); row = np.flatnonzero(op[int(iy)]); W0[n] = wmm
-        print(f"{n}: almond {wmm:.2f} x {h:.2f} mm | iris {2 * ir / ppm:.2f} mm = {2 * ir / ppm / wmm:.2f} of the width, {hid:.0%} under the upper lid | white left {(ix - ir - row[0]) / ppm:.2f}, right {(row[-1] - ix - ir) / ppm:.2f} mm | lash {np.interp(.5, s, w):.2f} mm | faces {len(F)}")
+        dt = f" | dot {2 * d['dot'][2] * UP / ppm:.2f} mm = {d['dot'][2] * UP / ir:.2f} of the iris (semi-realistic 0.30-0.35, owner 2 Jan 2027)" if d.get("dot") else ""
+        print(f"{n}: almond {wmm:.2f} x {h:.2f} mm | iris {2 * ir / ppm:.2f} mm = {2 * ir / ppm / wmm:.2f} of the width, {hid:.0%} under the upper lid | white left {(ix - ir - row[0]) / ppm:.2f}, right {(row[-1] - ix - ir) / ppm:.2f} mm | lash {np.interp(.5, s, w):.2f} mm{dt} | faces {len(F)}")
     z.update(v=V.astype(np.float32), f=F.astype(np.int32), l=L, protect=prot); z.pop("rgb", None); np.savez(a.out, **z)
 
 
