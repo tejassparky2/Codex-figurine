@@ -1179,3 +1179,5 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-02 16:19 owner: "Well will do later currently my website session checking something with chatgpt merchant you continue" (ChatGPT account change later).
 - 2027-01-02 16:24 owner on order 63: "All fingers are right for tripo?" / "Band hands don't looks right and proportions to front you can use gemini" -> knee hand got its thumb, back hands redrawn with Gemini.
 - 2027-01-02 ~16:36 owner: "Ok" (to: start the 3D model of order 63 for 55 Tripo credits) -> started, 1730 credits left.
+- 2027-01-02 ~17:00 owner: "We should print that small plate in a1 rather then u1?" -> yes; A1 file made, U1 goes straight to the small boy after the father; rule test extended.
+- 2027-01-02 ~17:08 owner (order 63): "This couple skin in apricote" -> skin is Apricot.

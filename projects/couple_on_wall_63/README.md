@@ -14,3 +14,11 @@
 - Plan idea: the wall is our own printed block = the base, with the text plate in front (few colours); the two people do not touch each other, so they are two pieces by nature, flat seat and flat hands on the wall. Ask before cutting.
 - Colours: skin, Black, orange-brown (Rust Copper is darker, look for a spool), Light Beige trousers, Pure White borders, Simply Silver buttons + watch, cream flowers = Light Beige, wall = grey (no grey block spool noted: Simply Silver, or ask).
 - Sent to the owner 2 Jan 2027 ~16:25: front + back. Owner ~16:36: "Ok" = start. Tripo task f681055a-9cf6-4f5f-8110-0cbfed80c8af, 55 credits, 1730 left.
+
+## Colours, round 1 (2 Jan 2027 ~17:10)
+- Mesh `w/h4.npz` -> body `a1`, lash ends, eyes, teeth, six repairs -> `w/cut_wall.py` (Tripo's wall taken away with two flat planes: seats and backs of the legs are flat glue faces; him 505 + 185 mm2, her 832 + 903 mm2) -> `w/tidy.py` (one colour per glue face) -> repairs -> `protect.py` -> `edge_finish.py` -> `w/scar.py` (rough clay of the removed fingers smoothed: 3 wrists, his thigh) -> `work/him_f2.npz`, `work/her_f2.npz`; `w/join.py` = both on our own plain wall block for pictures (`work/final.npz`).
+- Spools: Apricot (owner 17:0x: "This couple skin in apricote"), Black, Pure White (also the cream borders and flowers), Orange for the dress (nearest to the picture: colour distance 15.7; Rust Copper 31.7), Light Beige trousers, Simply Silver watch + buttons. Her: 4 colours. Him: 5 colours.
+- Looked at: 16 zoom sheets (274 squares from 12 directions), `off_fold.py` (17 + 13 rows: eye whites under the lashes, lip, buttons, the hem's glue edge = wanted), `art_face.py` both faces (only shifts of a head turned a few degrees differently, no wrong colour), `face_lines.py` (no DOT; rest under 0.2 mm wide or glue side).
+- `hidden_solve.py` made it WORSE here (borders in a fold 92 % -> 56 %): not used. `spot_fix.py` cannot move a border inside `protect`: lift `protect` round the spot first (brow tail).
+- Flowers: Tripo made three bunches round the bun instead of one. Dress is plain.
+- Pictures `renders/r1/`. WAIT: owner's OK to the colours. Then: wall = our own block with the text plate, glue plan, print files.

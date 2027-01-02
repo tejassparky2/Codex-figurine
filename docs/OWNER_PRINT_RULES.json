@@ -127,7 +127,7 @@
    "on": "any",
    "date": "2026-12-06",
    "words": "bases always goes to bmabu lab A1 and figurine U1",
-   "rule": "bases on the A1, figurines on the U1",
+   "rule": "bases and plates of small parts in 1-2 colours on the A1, figurines on the U1 (2 Jan 2027: \"We should print that small plate in a1 rather then u1?\")",
    "check": "auto:printer"
   },
   {

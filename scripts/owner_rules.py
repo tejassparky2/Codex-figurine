@@ -87,7 +87,11 @@ def size(f):
     n = int(re.search(r"(\d{3})mm", f.name)[1]); return n in (130, 150, 180, 200), f"{n} mm"
 
 
-def printer(f): return f.a1 if f.base else (True if f.a1 else "u1" in f.kinds), f"{f.c.get('printer_model')}, {'base' if f.base else 'figure or part'}"
+def printer(f):                                         # owner 2 Jan 2027 "We should print that small plate in a1 rather then u1?": a U1 plate of low parts (up to 30 mm) in 1-2 colours without a stop belongs on the A1 too
+    if f.a1 or f.base: return f.a1, f"{f.c.get('printer_model')}, {'base' if f.base else 'figure or part'}"
+    b = f.boxes; n = len(np.unique(b["T"][b["m"] & (b["c"] == 1)])); h = max([float(m) for m in re.findall(r"\n;\s*(?:Z_HEIGHT|Z): ?([\d.]+)", Path(f.g).read_text(errors="ignore"))] or [999.])
+    small = h <= 30 and n <= 2 and not f.pauses and "u1fig" not in f.kinds and f.name not in next((r.get("allow", []) for r in rules() if r["id"] == "right-printer"), [])
+    return "u1" in f.kinds and not small, f"{f.c.get('printer_model')}, " + (f"small parts ({h:.0f} mm high, {n} colours, no stop): make it for the A1; on the U1 only on his word (file name into \"allow\" of this rule)" if small else f"figure or part, {h:.0f} mm high, {n} colours")
 
 
 def spools(f):

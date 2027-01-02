@@ -1,0 +1,5 @@
+"""protect.py IN OUT : the designed eyes, lashes and brows (small black patches) with .5 mm of skin round them stay exactly as they are in edge_finish.py"""
+import sys, numpy as np; sys.path[:0] = ['projects/family_four_bust/parts']; from who import edges; from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components; from scipy.spatial import cKDTree
+z = dict(np.load(sys.argv[1])); v, f, l = z['v'].astype(float), z['f'].astype(np.int64), z['l'].astype(int); a = np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1) / 2; c = v[f].mean(1)
+A, B, _ = edges(f, len(v)); ok = l[A] == l[B]; q = connected_components(coo_matrix((np.ones(ok.sum()), (A[ok], B[ok])), shape=(len(f),) * 2), directed=False)[1]; ar = np.bincount(q, a)
+m = (l == 1) & (ar[q] < 40) & (c[:, 2] > 95) | z['protect'].astype(bool); d = cKDTree(c[m]).query(c, distance_upper_bound=.5, workers=-1)[0]; m |= np.isfinite(d) & np.isin(l, [0, 1, 2]); z['protect'] = m; print('kept', m.sum(), 'triangles', round(a[m].sum(), 1), 'mm2'); np.savez(sys.argv[2], **z)
