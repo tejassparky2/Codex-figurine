@@ -1189,3 +1189,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-02 ~19:50 owner, photo of the old A1 nozzle with white filament in it: "Will reuse old nozzle only for now it seems good how to pull that filament inside it's not coming" -> cut the tip flat, put it in, heat to 220, new filament pushes it out (picture sent).
 - 2027-01-02 ~20:57 owner: "start a` print", then "no need clips start basr" -> no clip test on the A1, straight to the family base.
 - 2027-01-02 ~21:05 owner: "black loaded in 2" -> family base started on the A1 21:07.
+- 2027-01-02 ~21:35 owner (A1): "It got out of bed i cleared bed and restarted"; ~21:36 "Tick tick sound maybe nozzle not set properly".
