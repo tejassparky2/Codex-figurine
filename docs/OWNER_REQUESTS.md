@@ -1178,3 +1178,4 @@ Newest at the bottom. No email addresses, customer names or photos here: the rep
 - 2027-01-02 ~16:00 owner: "For #00063 we started model(" -> no; pictures started. 16:18 "Let me change chatgpt account to $20 plan one" -> ChatGPT left alone until he says it is done.
 - 2027-01-02 16:19 owner: "Well will do later currently my website session checking something with chatgpt merchant you continue" (ChatGPT account change later).
 - 2027-01-02 16:24 owner on order 63: "All fingers are right for tripo?" / "Band hands don't looks right and proportions to front you can use gemini" -> knee hand got its thumb, back hands redrawn with Gemini.
+- 2027-01-02 ~16:36 owner: "Ok" (to: start the 3D model of order 63 for 55 Tripo credits) -> started, 1730 credits left.
