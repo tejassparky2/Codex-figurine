@@ -94,6 +94,7 @@
 - [Quick Pixar recipe](quick-pixar-recipe.md) — OLDER (face lessons, hiding places): docs/QUICK_PIXAR_RECIPE.md; the default is fast-colour-method
 - ["Make print file" = the whole chain](make-print-file-means.md) — owner 2026-12-17: leak + bare-edge fixes, fragile fixes, strong to ship, our settings, support paint, checks; pictures first, file after his OK
 - [Pause alarm = pause time](pause-alarm-at-pause-time.md) — exact pause time + colour out -> in, never a toolhead number; the alarm rings only AT the pause, pause data on the website must be right
+- [Alarm needs the name](alarm-needs-the-name.md) — after EVERY U1 start run scripts/alarm_check.py (ALARM OK), copy with send_u1.py LOCAL NAME JOB/PIECE
 - [Upright or tilted: always report](upright-or-tilted-report.md) — slice BOTH before every print file (scripts/qa/up_or_tilt.py), report hours + supports on faces; default: full figures TILTED, busts UPRIGHT
 - [Printed lessons 2026-12-18](printed-lessons-2026-12-18.md) — bindi min 2.2 mm, hanging earrings fused or glued separately, support top gap 0.2
 - [Clay follows paint](clay-follows-paint.md) — owner 2026-12-18: paint matches the art but is off the clay line = smooth the leftover clay (scripts/auto/clay_smooth.py), check past both ends
